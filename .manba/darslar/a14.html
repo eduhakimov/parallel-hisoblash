@@ -1,0 +1,589 @@
+<!--meta
+{
+  "lead": "Bugun siz federatsiya brokerining optimallashtirish muhandisisiz. Beshta ish yukini (bank bazasi, klinika tizimi, onlayn do‘kon, sug‘urta CRM’i va analitika) to‘rtta provayderga taqsimlash masalasini matematik model ko‘rinishida yozasiz, xavfsizlik, xarajat, unumdorlik va xizmat sifati mezonlarini aniqlaysiz, Pareto fronti, ε-cheklov va TOPSIS bilan yechim topasiz, so‘ng natijalarni gipervolyum va xavfsizlik ko‘rsatkichlari bo‘yicha taqqoslaysiz. Boss levelda esa qidiruvni bir nechta «orol»ga bo‘lib, parallel tasodifiy qidiruv qanchalik yaxshi front topishini o‘lchaysiz.",
+  "goals": [
+    "federatsiyalangan bulutda resurslarni taqsimlash masalasini qaror o‘zgaruvchilari, cheklovlar va maqsad funksiyalari bilan shakllantira olasiz",
+    "xavfsizlik, xarajat, unumdorlik va xizmat sifati mezonlarini aniqlab, normallashtira olasiz",
+    "berilgan taqsimot uchun cheklovlarni tekshirib, mezonlarni hisoblovchi dastur yoza olasiz",
+    "ε-cheklov va TOPSIS usullari bilan front ichidan yechim tanlay olasiz",
+    "yechimlar to‘plamlarini gipervolyum ko‘rsatkichi bilan taqqoslay olasiz",
+    "qidiruvni parallel «orollar»ga bo‘lib, lokal frontlarni birlashtira olasiz"
+  ],
+  "z": "Murosani raqam bilan asosla",
+  "pyto": "Bu amaliyotda «to‘g‘ri javob» bitta emas. Lekin har bir tanlovingiz uchun uchta narsani ko‘rsatishingiz shart: yechim <b>ruxsat etilgan</b> (cheklovlar), <b>Pareto-optimal</b> (yaxshirog‘i yo‘q) va <b>asoslangan</b> (nega aynan shu murosa)."
+}
+-->
+<div class="hook"><b class="q">Direktor so‘raydi: «Eng xavfsiz variant qancha turadi? Eng arzoni qanchalik xavfli? O‘rtasida nima bor?»</b><p>Bu uch savolga «menimcha…» deb javob bersangiz, muhokama tugaydi. Agar grafikda barcha ruxsat etilgan variantlarni, ularning ichidan «yomonligi isbotlanmagan» o‘nta yechimni va har bir qadamdagi murosa narxini («yana 12 mln so‘m — xavf 4 ball kam») ko‘rsatsangiz, qaror bir necha daqiqada qabul qilinadi. Bugun aynan shunday grafik va hisob-kitobni tayyorlaymiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Qaror o‘zgaruvchisi","d":"Optimallashtirish natijasida tanlanadigan qiymat: xⱼ — j-ish yuki joylashadigan provayder."},
+   {"t":"Maqsad funksiyasi","d":"Minimallashtiriladigan yoki maksimallashtiriladigan ko‘rsatkich: narx, xavf, kechikish, mavjudlik."},
+   {"t":"Qat’iy cheklov","d":"Har qanday yechim bajarishi shart bo‘lgan shart: ishonch darajasi, rezidentlik, sig‘im, manfaatlar devori."},
+   {"t":"Min-max normallashtirish","d":"f̂ = (f − f_min) / (f_max − f_min): turli birlikdagi mezonlarni [0; 1] oralig‘iga keltirish."},
+   {"t":"ε-cheklov usuli","d":"Bitta mezon minimallashtiriladi, qolganlari chegaralanadi: «xavf ≤ ε bo‘lsin, narxni minimallashtir»."},
+   {"t":"TOPSIS","d":"Ideal yechimga eng yaqin va eng yomon yechimdan eng uzoq variantni tanlash usuli (Hwang va Yoon, 1981)."},
+   {"t":"Gipervolyum (hypervolume)","d":"Front va tanlangan tayanch (yomon) nuqta orasida dominatsiya qilinadigan soha o‘lchami. Katta bo‘lsa — front yaxshiroq."},
+   {"t":"Orol modeli (island model)","d":"Qidiruvni bir nechta mustaqil populyatsiya (orol)ga bo‘lib, ularni turli protsessorlarda parallel olib borish."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="14.1-mavzu">
+  <h2>Xavfsizlikni ko‘p maqsadli optimallashtirish asosida resurslarni taqsimlash</h2>
+  <p class="lead-p">9-ma’ruzada federatsiya, Pareto dominatsiyasi va asosiy usullarni ko‘rdik. Amaliyot uchun formulalarni bir joyga yig‘amiz.</p>
+  <div class="table-wrap"><div class="cap">14.1-jadval. Amaliyot formulalari</div>
+  <table><thead><tr><th>Tushuncha</th><th>Formula</th><th>Izoh</th></tr></thead><tbody>
+    <tr><td>Dominatsiya</td><td>a ≺ b ⇔ ∀i: aᵢ ≤ bᵢ va ∃i: aᵢ &lt; bᵢ</td><td>barcha mezonlar minimallashtiriladi</td></tr>
+    <tr><td>Normallashtirish</td><td>f̂ = (f − f<sub>min</sub>) / (f<sub>max</sub> − f<sub>min</sub>)</td><td>max = min bo‘lsa, f̂ = 0</td></tr>
+    <tr><td>Vaznli yig‘indi</td><td>S = Σ wᵢ · f̂ᵢ, Σ wᵢ = 1</td><td>kichik S — yaxshi</td></tr>
+    <tr><td>ε-cheklov</td><td>min f₁, shart: f₂ ≤ ε</td><td>frontning botiq qismini ham topadi</td></tr>
+    <tr><td>TOPSIS</td><td>C = d⁻ / (d⁺ + d⁻)</td><td>d⁺ — idealgacha, d⁻ — eng yomongacha masofa; katta C — yaxshi</td></tr>
+    <tr><td>Gipervolyum (2D)</td><td>HV = Σ (x<sub>i+1</sub> − xᵢ) · (r<sub>y</sub> − yᵢ)</td><td>front x bo‘yicha tartiblanadi, x<sub>k+1</sub> = r<sub>x</sub></td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"(narx 170, xavf 30) yechim (narx 170, xavf 30) yechimni dominatsiya qiladi.","a":false,"e":"Teng yechimlar bir-birini dominatsiya qilmaydi — kamida bitta qat’iy yaxshilanish kerak."},
+   {"s":"Normallashtirishsiz vaznli yig‘indida mln so‘mdagi narx ms dagi kechikishdan «og‘irroq» bo‘lib qoladi.","a":true,"e":"Katta sonli mezon natijani belgilaydi — shuning uchun normallashtiriladi."},
+   {"s":"TOPSIS da C = 1 yechim ideal nuqtaning o‘zi.","a":true,"e":"d⁺ = 0 bo‘lsa, C = 1."},
+   {"s":"Gipervolyum qancha kichik bo‘lsa, front shuncha yaxshi.","a":false,"e":"Aksincha: front tayanch nuqtadan qancha uzoq soha dominatsiya qilsa, shuncha yaxshi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Masalani shakllantirish" data-sub="14.2-mavzu">
+  <h2>Federatsiyalangan bulut muhitida resurslarni taqsimlash masalasini shakllantirish</h2>
+  <p class="lead-p">Yaxshi shakllantirilgan masala — yarim yechim. Avval kim (ish yuklari), qayerga (provayderlar), qanday shartlarda (cheklovlar) va nima maqsadda (mezonlar) — hammasini jadvalga tushiramiz.</p>
+
+  <h3>Namunaviy topshiriq. Model ma’lumotlari</h3>
+  <div class="grid c2">
+    <div class="table-wrap"><div class="cap">14.2-jadval. Provayderlar (shartli)</div>
+    <table><thead><tr><th>Provayder</th><th>Ishonch</th><th>Tarif</th><th>Kechikish</th><th>Sig‘im</th><th>Davlat</th></tr></thead><tbody>
+      <tr><td>P1 mahalliy DC</td><td>3</td><td>10</td><td>8 ms</td><td>7</td><td>UZ</td></tr>
+      <tr><td>P2 global bulut</td><td>5</td><td>16</td><td>45 ms</td><td>10</td><td>XO</td></tr>
+      <tr><td>P3 xususiy bulut</td><td>4</td><td>22</td><td>5 ms</td><td>6</td><td>UZ</td></tr>
+      <tr><td>P4 qo‘shni mintaqa</td><td>4</td><td>14</td><td>25 ms</td><td>6</td><td>XO</td></tr>
+    </tbody></table></div>
+    <div class="table-wrap"><div class="cap">14.3-jadval. Ish yuklari</div>
+    <table><thead><tr><th>Ish yuki</th><th>Yuk</th><th>Talab</th><th>Faqat UZ</th><th>Sinf</th></tr></thead><tbody>
+      <tr><td>Bank</td><td>3</td><td>4</td><td>ha</td><td>moliya</td></tr>
+      <tr><td>Klinika</td><td>2</td><td>3</td><td>ha</td><td>tibbiyot</td></tr>
+      <tr><td>Do‘kon</td><td>3</td><td>2</td><td>yo‘q</td><td>savdo</td></tr>
+      <tr><td>Sug‘urta</td><td>2</td><td>3</td><td>yo‘q</td><td>moliya</td></tr>
+      <tr><td>Analitika</td><td>2</td><td>2</td><td>yo‘q</td><td>ilm</td></tr>
+    </tbody></table></div>
+  </div>
+  <ol class="steps">
+    <li><div class="st-title">Qaror o‘zgaruvchilari</div><p>x = (x₁, …, x₅), xⱼ ∈ {P1, P2, P3, P4}. Qidiruv maydoni: 4⁵ = 1024 ta variant.</p></li>
+    <li><div class="st-title">Qat’iy cheklovlar</div><p>(1) ishonch(xⱼ) ≥ talabⱼ; (2) «faqat UZ» bo‘lsa, davlat(xⱼ) = UZ; (3) har provayderda Σ yuk ≤ sig‘im; (4) bir sinfdagi ish yuklari (bank va sug‘urta) bitta provayderda emas.</p></li>
+    <li><div class="st-title">Maqsad funksiyalari (min)</div><p><b>Narx</b> = Σ yukⱼ · tarif(xⱼ) (mln so‘m/oy); <b>Xavf</b> = Σ yukⱼ · (6 − ishonch(xⱼ)) + 2 · (bitta provayderda birga joylashgan ish yuklari juftliklari soni); <b>Kechikish</b> = Σ yukⱼ · kechikish(xⱼ) / Σ yukⱼ.</p></li>
+    <li><div class="st-title">Nima uchun xavfga «birga joylashish» jarimasi?</div><p>Ko‘p ijarachilik: bitta provayderdagi har bir begona qo‘shni — yon kanal, noto‘g‘ri sozlama yoki provayder buzilishida birga zarar ko‘rish ehtimoli (9-ma’ruza). Jarima diversifikatsiyani rag‘batlantiradi.</p></li>
+  </ol>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-match" data-title="1. Model elementi va misol"><script type="application/json">
+  [["Qaror o‘zgaruvchisi","x₃ = P2 — do‘kon global bulutga joylashadi"],["Qat’iy cheklov (rezidentlik)","Klinika faqat P1 yoki P3 da"],["Qat’iy cheklov (sig‘im)","P3 dagi umumiy yuk 6 dan oshmaydi"],["Qat’iy cheklov (Brewer–Nash)","Bank va sug‘urta turli provayderlarda"],["Maqsad funksiyasi (xavfsizlik)","Σ yuk · (6 − ishonch) + birga joylashish jarimasi"],["Maqsad funksiyasi (unumdorlik)","Yuk bo‘yicha o‘rtacha kechikish (ms)"]]
+  </script></div>
+
+  <div class="w-py" data-title="2. Taqsimotni tekshirish va baholash" data-stdin="P3 P1 P1 P1 P4" data-rows="30" data-desc="Kiritish: bir qatorda 5 ta provayder (Bank, Klinika, Do‘kon, Sug‘urta, Analitika uchun). Buzilishlarni shu tartibda chiqaring: har ish yuki uchun «ISHONCH: nom» va «REZIDENTLIK: nom»; har provayder (P1..P4) uchun sig‘im oshsa «SIG‘IM: Pk (yuk/sig‘im)»; har juftlik uchun «DEVOR: nom1 va nom2». Buzilish bo‘lsa — oxirida «Taqsimot yaroqsiz». Aks holda «Narx: N», «Xavf: X», «Kechikish: K ms» (1 xona).">
+  <script type="text/plain" class="kod">
+P = {"P1": (3, 10, 8, 7, "UZ"), "P2": (5, 16, 45, 10, "XO"),
+     "P3": (4, 22, 5, 6, "UZ"), "P4": (4, 14, 25, 6, "XO")}
+# provayder: (ishonch, tarif, kechikish, sig'im, davlat)
+W = [("Bank", 3, 4, True, "moliya"), ("Klinika", 2, 3, True, "tibbiyot"),
+     ("Dokon", 3, 2, False, "savdo"), ("Sugurta", 2, 3, False, "moliya"),
+     ("Analitika", 2, 2, False, "ilm")]
+# ish yuki: (nom, yuk, talab, faqat_UZ, sinf)
+x = input().split()
+buz = []
+# tekshiring va hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in": "P3 P1 P1 P1 P4", "out": "Narx: 164\nXavf: 37\nKechikish: 10.1 ms", "nom": "eng arzon yechim"}, {"in": "P2 P1 P1 P1 P1", "out": "REZIDENTLIK: Bank\nSIG‘IM: P1 (9/7)\nTaqsimot yaroqsiz", "nom": "rezidentlik va sig‘im"}, {"in": "P3 P3 P2 P3 P2", "out": "SIG‘IM: P3 (7/6)\nDEVOR: Bank va Sugurta\nTaqsimot yaroqsiz", "nom": "sig‘im va devor"}, {"in": "P3 P1 P2 P2 P4", "out": "Narx: 194\nXavf: 23\nKechikish: 25.5 ms", "nom": "eng xavfsiz yechim"}]</script>
+  <script type="text/plain" class="yechim">
+P = {"P1": (3, 10, 8, 7, "UZ"), "P2": (5, 16, 45, 10, "XO"),
+     "P3": (4, 22, 5, 6, "UZ"), "P4": (4, 14, 25, 6, "XO")}
+W = [("Bank", 3, 4, True, "moliya"), ("Klinika", 2, 3, True, "tibbiyot"),
+     ("Dokon", 3, 2, False, "savdo"), ("Sugurta", 2, 3, False, "moliya"),
+     ("Analitika", 2, 2, False, "ilm")]
+x = input().split()
+buz = []
+for j, (nom, yuk, talab, uz, sinf) in enumerate(W):
+    ishonch, tarif, kech, sigim, davlat = P[x[j]]
+    if ishonch < talab:
+        buz.append("ISHONCH: " + nom)
+    if uz and davlat != "UZ":
+        buz.append("REZIDENTLIK: " + nom)
+for p in P:
+    yuk = sum(W[j][1] for j in range(5) if x[j] == p)
+    if yuk > P[p][3]:
+        buz.append(f"SIG‘IM: {p} ({yuk}/{P[p][3]})")
+for a in range(5):
+    for b in range(a + 1, 5):
+        if W[a][4] == W[b][4] and x[a] == x[b]:
+            buz.append(f"DEVOR: {W[a][0]} va {W[b][0]}")
+if buz:
+    for s in buz:
+        print(s)
+    print("Taqsimot yaroqsiz")
+else:
+    narx = sum(W[j][1] * P[x[j]][1] for j in range(5))
+    juft = sum(1 for a in range(5) for b in range(a + 1, 5) if x[a] == x[b])
+    xavf = sum(W[j][1] * (6 - P[x[j]][0]) for j in range(5)) + 2 * juft
+    kech = sum(W[j][1] * P[x[j]][2] for j in range(5)) / sum(w[1] for w in W)
+    print("Narx:", narx)
+    print("Xavf:", xavf)
+    print(f"Kechikish: {kech:.1f} ms")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mezonlarni aniqlash" data-sub="14.3-mavzu">
+  <h2>Resurslarni taqsimlashda xavfsizlik, xarajat, unumdorlik va xizmat sifatini optimallashtirish mezonlarini aniqlash</h2>
+  <p class="lead-p">Mezon — o‘lchanadigan, takrorlanadigan va qaror qabul qiluvchi uchun ma’noli raqam. «Xavfsizroq» degan so‘z mezon emas; «Σ yuk · (6 − ishonch) + jarima» — mezon.</p>
+
+  <h3>Namunaviy topshiriq. Mezonlar kartasi</h3>
+  <div class="table-wrap"><div class="cap">14.4-jadval. To‘rt guruh mezonlar</div>
+  <table><thead><tr><th>Guruh</th><th>Mezon</th><th>Yo‘nalish</th><th>Manba</th></tr></thead><tbody>
+    <tr><td>Xavfsizlik</td><td>Xavf balli (ishonch, birga joylashish), shifrlash qamrovi, auditdan o‘tganlik</td><td>min / max</td><td>sertifikatlar, audit hisobotlari, 13-amaliyot reyestri</td></tr>
+    <tr><td>Xarajat</td><td>Oylik to‘lov, uzatish (egress), ko‘chirish xarajati</td><td>min</td><td>tariflar, shartnomalar</td></tr>
+    <tr><td>Unumdorlik</td><td>O‘rtacha kechikish, o‘tkazuvchanlik</td><td>min / max</td><td>o‘lchovlar, sinov yuklamalari</td></tr>
+    <tr><td>Xizmat sifati (QoS)</td><td>SLA mavjudligi, RTO/RPO, qo‘llab-quvvatlash javob vaqti</td><td>max / min</td><td>SLA (11-amaliyot)</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Mezon yoki cheklov?</span><p>Oddiy qoida: agar talab buzilsa yechim <b>umuman qabul qilinmasa</b> — bu cheklov (rezidentlik, minimal ishonch, SLA’dagi 99,9%). Agar «qancha yaxshi bo‘lsa, shuncha yaxshi», lekin murosa mumkin bo‘lsa — mezon (narx, xavf balli, kechikish).</p></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-py" data-title="3. Normallashtirish va vaznli yig‘indi" data-stdin="0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3" data-rows="16" data-desc="Kiritish: uchta vazn (narx, xavf, kechikish), n, so‘ng n qator «nom narx xavf kechikish». Har mezonni min-max bo‘yicha normallashtiring (max = min bo‘lsa 0), S = Σ w · f̂. Kiritish tartibida «nom: S» (3 xona), so‘ng «Eng yaxshi: nom» (eng kichik S; teng bo‘lsa — oldingisi).">
+  <script type="text/plain" class="kod">
+w = list(map(float, input().split()))
+n = int(input())
+R = []
+for _ in range(n):
+    q = input().split()
+    R.append((q[0], [float(v) for v in q[1:]]))
+  </script>
+  <script type="application/json" class="testlar">[{"in": "0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "A: 0.410\nB: 0.390\nC: 0.505\nD: 0.533\nE: 0.657\nEng yaxshi: B", "nom": "muvozanatli vaznlar"}, {"in": "0.1 0.8 0.1\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "A: 0.805\nB: 0.419\nC: 0.266\nD: 0.183\nE: 0.614\nEng yaxshi: D", "nom": "xavfsizlik ustuvor"}, {"in": "1 0 0\n2\nX 5 9 9\nY 5 1 1", "out": "X: 0.000\nY: 0.000\nEng yaxshi: X", "nom": "teng narx"}]</script>
+  <script type="text/plain" class="yechim">
+w = list(map(float, input().split()))
+n = int(input())
+R = []
+for _ in range(n):
+    q = input().split()
+    R.append((q[0], [float(v) for v in q[1:]]))
+mn = [min(r[1][k] for r in R) for k in range(3)]
+mx = [max(r[1][k] for r in R) for k in range(3)]
+eng = None
+for nom, v in R:
+    S = 0
+    for k in range(3):
+        f = (v[k] - mn[k]) / (mx[k] - mn[k]) if mx[k] > mn[k] else 0
+        S += w[k] * f
+    print(f"{nom}: {S:.3f}")
+    if eng is None or S < eng[1] - 1e-12:
+        eng = (nom, S)
+print("Eng yaxshi:", eng[0])
+  </script></div>
+
+  <div class="w-quiz" data-title="4. Mezonni to‘g‘ri tasniflang"><script type="application/json">
+  [{"q":"«Bank ma’lumotlari faqat ISO/IEC 27001 sertifikatiga ega provayderda» — bu…","o":["qat’iy cheklov","minimallashtiriladigan mezon","maksimallashtiriladigan mezon","ahamiyatsiz"],"a":0,"e":"Bajarilmasa — yechim yaroqsiz."},
+   {"q":"SLA mavjudligi (99,5%, 99,9%, 99,95%) qanday mezon?","o":["Maksimallashtiriladigan (yoki −mavjudlik minimallashtiriladi)","Minimallashtiriladigan","Har doim cheklov","Mezon emas"],"a":0,"e":"Minimallashtirishga keltirish uchun minus ishora yoki (100 − A) ishlatiladi."},
+   {"q":"Ko‘chirish (migratsiya) soni qaysi guruhga kiradi?","o":["Xarajat va xavfsizlik (har ko‘chirish — uzatish xavfi)","Faqat unumdorlik","Faqat QoS","Hech qaysi"],"a":0,"e":"Ko‘chirish ham pul, ham provayderlararo uzatish xavfi (13-amaliyot)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Optimal taqsimlash modeli" data-sub="14.4-mavzu">
+  <h2>Ko‘p maqsadli optimallashtirish asosida resurslarni optimal taqsimlash modelini ishlab chiqish</h2>
+  <p class="lead-p">Model tayyor: endi uni yechamiz. Kichik masalada barcha 1024 variantni ko‘rib chiqish mumkin — bu bizga «haqiqiy» frontni beradi va usullarni solishtirish uchun etalon bo‘ladi.</p>
+
+  <h3>Interaktiv: taqsimlash optimizatori</h3>
+  <p>Har bir ish yuki uchun provayderni tanlang. Panel cheklovlarni tekshiradi va mezonlarni hisoblaydi; grafikda barcha ruxsat etilgan variantlar (kulrang), Pareto fronti (yashil) va sizning yechimingiz (sariq halqa) ko‘rinadi. <b>Vazifa:</b> qo‘lda Pareto-optimal yechim toping, so‘ng tugmalar bilan tayyor yechimlarni solishtiring.</p>
+  <div class="card" id="a14-opt">
+    <style>
+      #a14-opt .a14-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+      @media (max-width:760px){#a14-opt .a14-g{grid-template-columns:1fr}}
+      #a14-opt .a14-row{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;margin:5px 0;font:600 .84rem var(--f-mono)}
+      #a14-opt select{padding:4px 6px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .82rem var(--f-mono)}
+      #a14-opt .a14-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+      #a14-opt .a14-btn{padding:6px 12px;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:600 .8rem var(--f-mono);cursor:pointer}
+      #a14-opt .a14-btn:hover{background:rgba(var(--accent-rgb),.12)}
+      #a14-opt .a14-svg{width:100%;height:auto;display:block;background:var(--surface-2);border-radius:12px}
+      #a14-opt .a14-out{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font:500 .82rem var(--f-mono);white-space:pre-wrap}
+    </style>
+    <h4 style="margin-top:0">:ik-sozlama: Broker paneli: 5 ish yuki → 4 provayder</h4>
+    <div class="a14-g">
+      <div>
+        <div class="a14-sel"></div>
+        <div class="a14-btns">
+          <button type="button" class="a14-btn" data-b="arzon">:ik-pul: Eng arzon</button>
+          <button type="button" class="a14-btn" data-b="xavfsiz">:ik-qalqon: Eng xavfsiz</button>
+          <button type="button" class="a14-btn" data-b="topsis">:ik-tarozi: TOPSIS</button>
+        </div>
+        <div class="a14-out" aria-live="polite"></div>
+      </div>
+      <svg class="a14-svg" viewBox="0 0 420 320" role="img" aria-label="Ruxsat etilgan taqsimotlar: narx va xavf grafigi"></svg>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a14-opt'); if(!w) return;
+    var PN=['P1','P2','P3','P4'], P=[[3,10,8,7,'UZ'],[5,16,45,10,'XO'],[4,22,5,6,'UZ'],[4,14,25,6,'XO']];
+    var W=[['Bank',3,4,true,'moliya'],['Klinika',2,3,true,'tibbiyot'],['Do‘kon',3,2,false,'savdo'],['Sug‘urta',2,3,false,'moliya'],['Analitika',2,2,false,'ilm']];
+    function check(x){ var b=[], load=[0,0,0,0];
+      W.forEach(function(t,j){ var p=P[x[j]]; if(p[0]<t[2]) b.push('ISHONCH: '+t[0]); if(t[3]&&p[4]!=='UZ') b.push('REZIDENTLIK: '+t[0]); load[x[j]]+=t[1]; });
+      load.forEach(function(l,i){ if(l>P[i][3]) b.push('SIG‘IM: '+PN[i]+' ('+l+'/'+P[i][3]+')'); });
+      for(var a=0;a<5;a++) for(var c=a+1;c<5;c++) if(W[a][4]===W[c][4]&&x[a]===x[c]) b.push('DEVOR: '+W[a][0]+' va '+W[c][0]);
+      return b; }
+    function f(x){ var n=0,r=0,k=0,s=0,j2=0; W.forEach(function(t,j){ var p=P[x[j]]; n+=t[1]*p[1]; r+=t[1]*(6-p[0]); k+=t[1]*p[2]; s+=t[1]; });
+      for(var a=0;a<5;a++) for(var c=a+1;c<5;c++) if(x[a]===x[c]) j2++; return [n,r+2*j2,Math.round(k/s*10)/10]; }
+    var ALL=[]; for(var i=0;i<1024;i++){ var x=[],t=i; for(var j=0;j<5;j++){ x.push(t%4); t=Math.floor(t/4); } x.reverse(); if(!check(x).length) ALL.push({x:x,v:f(x)}); }
+    function dom(a,b){ return a[0]<=b[0]&&a[1]<=b[1]&&(a[0]<b[0]||a[1]<b[1]); }
+    ALL.forEach(function(s){ s.front=!ALL.some(function(o){return dom(o.v,s.v);}); });
+    function best(fn){ var b=null; ALL.forEach(function(s){ if(!b||fn(s,b)<0) b=s; }); return b.x.slice(); }
+    function topsis(){ var nr=[0,0,0]; ALL.forEach(function(s){ for(var k=0;k<3;k++) nr[k]+=s.v[k]*s.v[k]; }); nr=nr.map(Math.sqrt);
+      var V=ALL.map(function(s){ return s.v.map(function(v,k){return v/nr[k]/3;}); }), lo=[0,1,2].map(function(k){return Math.min.apply(null,V.map(function(v){return v[k];}));}), hi=[0,1,2].map(function(k){return Math.max.apply(null,V.map(function(v){return v[k];}));});
+      var bi=0,bc=-1; V.forEach(function(v,i){ var dp=0,dm=0; for(var k=0;k<3;k++){ dp+=Math.pow(v[k]-lo[k],2); dm+=Math.pow(v[k]-hi[k],2); } var c=Math.sqrt(dm)/(Math.sqrt(dp)+Math.sqrt(dm)); if(c>bc+1e-12){bc=c;bi=i;} });
+      return ALL[bi].x.slice(); }
+    var cur=[2,0,0,0,3];
+    w.querySelector('.a14-sel').innerHTML=W.map(function(t,j){ return '<div class="a14-row"><span>'+t[0]+'</span><select data-j="'+j+'" aria-label="'+t[0]+' provayderi">'+PN.map(function(p,i){return '<option value="'+i+'">'+p+'</option>';}).join('')+'</select></div>'; }).join('');
+    w.querySelector('.a14-sel').addEventListener('change',function(e){ cur[+e.target.getAttribute('data-j')]=+e.target.value; draw(); });
+    w.querySelector('.a14-btns').addEventListener('click',function(e){ var b=e.target.closest('[data-b]'); if(!b) return; var k=b.getAttribute('data-b');
+      if(k==='arzon') cur=best(function(a,b){return (a.v[0]-b.v[0])||(a.v[1]-b.v[1]);});
+      else if(k==='xavfsiz') cur=best(function(a,b){return (a.v[1]-b.v[1])||(a.v[0]-b.v[0]);});
+      else cur=topsis(); draw(); });
+    function draw(){
+      w.querySelectorAll('.a14-sel select').forEach(function(s,j){ s.value=cur[j]; });
+      var b=check(cur), v=f(cur), t;
+      var X0=160,X1=240,Y0=20,Y1=48; function sx(a){return 45+(a-X0)/(X1-X0)*360;} function sy(a){return 290-(a-Y0)/(Y1-Y0)*265;}
+      var h='<g font-family="JetBrains Mono, monospace" font-size="10" fill="#A6C3BA"><line x1="45" y1="290" x2="410" y2="290" stroke="#3B5560"/><line x1="45" y1="290" x2="45" y2="18" stroke="#3B5560"/>';
+      for(var g=X0;g<=X1;g+=20) h+='<text x="'+sx(g)+'" y="304" text-anchor="middle">'+g+'</text>';
+      for(var q=Y0;q<=Y1;q+=7) h+='<text x="40" y="'+(sy(q)+3)+'" text-anchor="end">'+q+'</text>';
+      h+='<text x="228" y="318" text-anchor="middle">narx (mln so‘m/oy) →</text><text x="12" y="150" transform="rotate(-90 12 150)" text-anchor="middle">xavf →</text></g>';
+      var fp=ALL.filter(function(s){return s.front;}).map(function(s){return s.v;}).sort(function(a,c){return a[0]-c[0];});
+      var d=''; fp.forEach(function(p,i){ d+=(i?' L':'M')+sx(p[0])+' '+sy(p[1]); }); h+='<path d="'+d+'" fill="none" stroke="#22E3A0" stroke-dasharray="4 3"/>';
+      ALL.forEach(function(s){ h+='<circle cx="'+sx(s.v[0])+'" cy="'+sy(s.v[1])+'" r="'+(s.front?5:4)+'" fill="'+(s.front?'#22E3A0':'#5B7380')+'" fill-opacity=".8"/>'; });
+      if(!b.length) h+='<circle cx="'+sx(v[0])+'" cy="'+sy(v[1])+'" r="10" fill="none" stroke="#FBBF24" stroke-width="2.5"/>';
+      w.querySelector('.a14-svg').innerHTML=h;
+      if(b.length) t='Yaroqsiz taqsimot:\n  '+b.join('\n  ');
+      else { var me=ALL.filter(function(s){return s.x.join()===cur.join();})[0], dl=ALL.filter(function(s){return dom(s.v,v);});
+        t='Narx: '+v[0]+' mln so‘m/oy\nXavf: '+v[1]+'\nKechikish: '+v[2]+' ms\n'+(me.front?'Pareto-optimal (narx–xavf) ✓':'Dominatsiya qilinadi: '+dl.length+' ta yechim yaxshiroq.\nMasalan: '+dl[0].x.map(function(i){return PN[i];}).join(' ')+' → '+dl[0].v[0]+' / '+dl[0].v[1]); }
+      w.querySelector('.a14-out').textContent=t+'\n\nRuxsat etilgan: '+ALL.length+' / 1024 · frontda: '+ALL.filter(function(s){return s.front;}).length;
+    }
+    draw();
+  })();
+  </script>
+  <div class="w-trials" data-title="Optimizatorda tajriba"><script type="application/json">
+  [{"t":"Cheklovlar qanchasini «yeydi»?","task":"<p>Panel pastidagi «Ruxsat etilgan» sonini o‘qing.</p>","predict":{"q":"1024 variantdan nechtasi barcha cheklovlardan o‘tadi?","o":["69 ta","1024 ta","512 ta","5 ta"],"a":0},"result":"69 ta (taxminan 7%).","why":"Xavfsizlik cheklovlari qidiruv maydonini keskin toraytiradi: bank faqat P3 ga tushadi (ishonch 4 va UZ), klinika — P1 yoki P3, sig‘im va devor ham qo‘shimcha filtrlaydi. Real masalalarda shuning uchun avval cheklovlar, keyin optimallashtirish."},
+   {"t":"Arzondan xavfsizgacha","task":"<p>«Eng arzon», so‘ng «Eng xavfsiz» tugmasini bosing.</p>","predict":{"q":"Xavfni 37 dan 23 ga tushirish oyiga qancha qo‘shimcha xarajat talab qiladi?","o":["30 mln so‘m","5 mln so‘m","100 mln so‘m","Hech qancha"],"a":0},"result":"164 → 194 mln so‘m: +30 mln so‘m/oy, xavf −14 ball.","why":"Bu — rahbariyatga taqdim etiladigan asosiy raqam: «xavfning har bir balli o‘rtacha ~2 mln so‘m turadi». Front bo‘ylab bu narx bir xil emas: ba’zi qadamlarda bir ball xavf 1 mln so‘m, ba’zilarida 6 mln so‘m turadi (masalan, 182 → 188). Eng «arzon» qadamlarni topish — tahlilchining asosiy vazifasi."},
+   {"t":"TOPSIS tanlovi","task":"<p>«TOPSIS» ni bosing va natijani grafikda toping.</p>","predict":{"q":"TOPSIS yechimi narx–xavf frontida yotadimi?","o":["Yo‘q — u uchinchi mezon (kechikish) hisobiga tanlangan","Ha, har doim","U yaroqsiz yechim","U eng arzon yechim bilan bir xil"],"a":0},"result":"TOPSIS: P3 P1 P3 P1 P4 → narx 200, xavf 32, kechikish 9,3 ms — narx–xavf frontidan tashqarida.","why":"TOPSIS uchala mezonni (kechikishni ham) hisobga oldi. 3 mezonda bu yechim Pareto-optimal, 2 mezonli grafikda esa dominatsiyalangan ko‘rinadi. Saboq: frontni qaysi mezonlar bo‘yicha qurganingizni doim aniq yozing."}]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-py" data-title="5. ε-cheklov usuli" data-stdin="30" data-rows="30" data-desc="Kiritish: ε (maksimal ruxsat etilgan xavf). Barcha 4⁵ variantni (itertools.product, P1..P4 tartibida) ko‘rib, cheklovlardan o‘tgan va xavfi ≤ ε bo‘lganlar ichidan narxi eng kichigini tanlang (teng bo‘lsa — xavfi kichigi, so‘ng birinchi uchragani). «Yechim: P? P? P? P? P?» va «Narx: N, xavf: X, kechikish: K ms» chiqaring; yechim bo‘lmasa «Yechim yo‘q».">
+  <script type="text/plain" class="kod">
+import itertools
+P = {"P1": (3, 10, 8, 7, "UZ"), "P2": (5, 16, 45, 10, "XO"),
+     "P3": (4, 22, 5, 6, "UZ"), "P4": (4, 14, 25, 6, "XO")}
+W = [("Bank", 3, 4, True, "moliya"), ("Klinika", 2, 3, True, "tibbiyot"),
+     ("Dokon", 3, 2, False, "savdo"), ("Sugurta", 2, 3, False, "moliya"),
+     ("Analitika", 2, 2, False, "ilm")]
+eps = int(input())
+
+def ruxsat(x):
+    pass  # 2-topshiriqdagi tekshiruvlar
+
+def baho(x):
+    pass  # (narx, xavf, kechikish)
+  </script>
+  <script type="application/json" class="testlar">[{"in": "40", "out": "Yechim: P3 P1 P1 P1 P4\nNarx: 164, xavf: 37, kechikish: 10.1 ms", "nom": "cheklov yumshoq — eng arzon"}, {"in": "30", "out": "Yechim: P3 P1 P1 P2 P4\nNarx: 176, xavf: 29, kechikish: 16.2 ms", "nom": "ε = 30"}, {"in": "25", "out": "Yechim: P3 P1 P2 P4 P4\nNarx: 190, xavf: 25, kechikish: 22.2 ms", "nom": "ε = 25"}, {"in": "22", "out": "Yechim yo‘q", "nom": "imkonsiz talab"}]</script>
+  <script type="text/plain" class="yechim">
+import itertools
+P = {"P1": (3, 10, 8, 7, "UZ"), "P2": (5, 16, 45, 10, "XO"),
+     "P3": (4, 22, 5, 6, "UZ"), "P4": (4, 14, 25, 6, "XO")}
+W = [("Bank", 3, 4, True, "moliya"), ("Klinika", 2, 3, True, "tibbiyot"),
+     ("Dokon", 3, 2, False, "savdo"), ("Sugurta", 2, 3, False, "moliya"),
+     ("Analitika", 2, 2, False, "ilm")]
+eps = int(input())
+
+def ruxsat(x):
+    for j, (nom, yuk, talab, uz, sinf) in enumerate(W):
+        if P[x[j]][0] < talab or (uz and P[x[j]][4] != "UZ"):
+            return False
+    for p in P:
+        if sum(W[j][1] for j in range(5) if x[j] == p) > P[p][3]:
+            return False
+    for a in range(5):
+        for b in range(a + 1, 5):
+            if W[a][4] == W[b][4] and x[a] == x[b]:
+                return False
+    return True
+
+def baho(x):
+    narx = sum(W[j][1] * P[x[j]][1] for j in range(5))
+    juft = sum(1 for a in range(5) for b in range(a + 1, 5) if x[a] == x[b])
+    xavf = sum(W[j][1] * (6 - P[x[j]][0]) for j in range(5)) + 2 * juft
+    kech = sum(W[j][1] * P[x[j]][2] for j in range(5)) / sum(w[1] for w in W)
+    return narx, xavf, kech
+
+eng = None
+for x in itertools.product(P, repeat=5):
+    if ruxsat(x):
+        n, r, k = baho(x)
+        if r <= eps and (eng is None or (n, r) < (eng[1], eng[2])):
+            eng = (x, n, r, k)
+if eng is None:
+    print("Yechim yo‘q")
+else:
+    print("Yechim:", *eng[0])
+    print(f"Narx: {eng[1]}, xavf: {eng[2]}, kechikish: {eng[3]:.1f} ms")
+  </script></div>
+
+  <div class="w-py" data-title="6. TOPSIS bilan yakuniy tanlov" data-stdin="0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3" data-rows="18" data-desc="Kiritish: vaznlar (narx, xavf, kechikish), n, so‘ng n qator «nom narx xavf kechikish» (hammasi minimallashtiriladi). Vektor normallashtirish: rᵢⱼ = vᵢⱼ / √Σvⱼ²; vᵢⱼ = wⱼ · rᵢⱼ. Ideal — har ustun minimumi, eng yomon — maksimumi. C = d⁻ / (d⁺ + d⁻). Natijalarni C kamayish tartibida «nom: C» (3 xona; teng bo‘lsa kiritish tartibi), so‘ng «Tanlov: nom».">
+  <script type="text/plain" class="kod">
+import math
+w = list(map(float, input().split()))
+n = int(input())
+R = []
+for _ in range(n):
+    q = input().split()
+    R.append((q[0], [float(v) for v in q[1:]]))
+  </script>
+  <script type="application/json" class="testlar">[{"in": "0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "B: 0.580\nE: 0.573\nC: 0.516\nA: 0.500\nD: 0.496\nTanlov: B", "nom": "muvozanatli"}, {"in": "0.1 0.8 0.1\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "D: 0.804\nC: 0.781\nB: 0.572\nE: 0.400\nA: 0.190\nTanlov: D", "nom": "xavfsizlik ustuvor"}, {"in": "0.5 0.5 0\n2\nX 10 20 1\nY 20 10 1", "out": "X: 0.500\nY: 0.500\nTanlov: X", "nom": "simmetrik holat"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+w = list(map(float, input().split()))
+n = int(input())
+R = []
+for _ in range(n):
+    q = input().split()
+    R.append((q[0], [float(v) for v in q[1:]]))
+nr = [math.sqrt(sum(r[1][k] ** 2 for r in R)) for k in range(3)]
+V = [[w[k] * r[1][k] / nr[k] for k in range(3)] for r in R]
+ideal = [min(v[k] for v in V) for k in range(3)]
+yomon = [max(v[k] for v in V) for k in range(3)]
+natija = []
+for (nom, _), v in zip(R, V):
+    dp = math.sqrt(sum((v[k] - ideal[k]) ** 2 for k in range(3)))
+    dm = math.sqrt(sum((v[k] - yomon[k]) ** 2 for k in range(3)))
+    natija.append((nom, dm / (dp + dm)))
+natija.sort(key=lambda t: -round(t[1], 12))
+for nom, c in natija:
+    print(f"{nom}: {c:.3f}")
+print("Tanlov:", natija[0][0])
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Natijalarni taqqoslash" data-sub="14.5-mavzu">
+  <h2>Olingan natijalarni xavfsizlik va samaradorlik ko‘rsatkichlari bo‘yicha taqqoslash</h2>
+  <p class="lead-p">Turli usullar turli yechim beradi. Ularni bir jadvalda — xavfsizlik va samaradorlik ko‘rsatkichlari bilan — solishtirib, tanlovni asoslaymiz.</p>
+
+  <h3>Namunaviy topshiriq. Yechimlar jadvali</h3>
+  <div class="table-wrap"><div class="cap">14.5-jadval. Usullar bo‘yicha yechimlar (to‘liq saralash natijalari)</div>
+  <table><thead><tr><th>Usul</th><th>Taqsimot (Bank, Klinika, Do‘kon, Sug‘urta, Analitika)</th><th>Narx</th><th>Xavf</th><th>Kechikish</th><th>Izoh</th></tr></thead><tbody>
+    <tr><td>Faqat narx</td><td>P3 P1 P1 P1 P4</td><td>164</td><td>37</td><td>10,1</td><td>arzon, lekin P1 ga 3 ta ish yuki — birga joylashish jarimasi</td></tr>
+    <tr><td>Faqat xavf</td><td>P3 P1 P2 P2 P4</td><td>194</td><td>23</td><td>25,5</td><td>eng xavfsiz, kechikish yuqori (global bulut)</td></tr>
+    <tr><td>ε-cheklov (xavf ≤ 30)</td><td>P3 P1 P1 P2 P4</td><td>176</td><td>29</td><td>16,2</td><td>+12 mln — xavf −8 ball: yaxshi murosa</td></tr>
+    <tr><td>ε-cheklov (xavf ≤ 25)</td><td>P3 P1 P2 P4 P4</td><td>190</td><td>25</td><td>22,2</td><td>xavfsizlikka yaqin, arzonroq</td></tr>
+    <tr><td>TOPSIS (teng vaznlar, 3 mezon)</td><td>P3 P1 P3 P1 P4</td><td>200</td><td>32</td><td>9,3</td><td>tezlik hisobiga tanlangan</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Qanday asoslash kerak?</span><p>Bitta yechim tanlanmaydi — <b>siyosat</b> tanlanadi: «xavf 30 dan oshmasin (risk appetit), shu shart bilan eng arzoni» → ε-cheklov, 176 mln so‘m. Bu ifoda auditor ham, moliya bo‘limi ham tushunadigan va keyin tekshiriladigan qoida.</p></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-py" data-title="7. Gipervolyum: qaysi algoritm yaxshiroq front topdi?" data-stdin="260 60\n4\n164 37\n180 28\n194 23\n200 40\n3\n168 35\n176 29\n192 24" data-rows="20" data-desc="Kiritish: tayanch nuqta rx ry; nA, so‘ng A algoritm topgan nA ta nuqta «narx xavf»; nB va B nuqtalari. Har to‘plamdan avval frontni ajrating (dominatsiyalanganlarni tashlang, takrorlarni bittaga), so‘ng 2D gipervolyumni hisoblang. «A: front k, HV = v», «B: front k, HV = v» (butun son) va «Yaxshiroq: A», «Yaxshiroq: B» yoki «Teng».">
+  <script type="text/plain" class="kod">
+rx, ry = map(int, input().split())
+
+def oqi():
+    n = int(input())
+    return [tuple(map(int, input().split())) for _ in range(n)]
+
+def front(N):
+    pass
+
+def hv(F):
+    pass
+  </script>
+  <script type="application/json" class="testlar">[{"in": "260 60\n4\n164 37\n180 28\n194 23\n200 40\n3\n168 35\n176 29\n192 24", "out": "A: front 3, HV = 3258\nB: front 3, HV = 3144\nYaxshiroq: A", "nom": "namuna"}, {"in": "10 10\n2\n2 5\n5 2\n1\n3 3", "out": "A: front 2, HV = 55\nB: front 1, HV = 49\nYaxshiroq: A", "nom": "kichik misol"}, {"in": "10 10\n1\n5 5\n2\n5 5\n6 6", "out": "A: front 1, HV = 25\nB: front 1, HV = 25\nTeng", "nom": "teng"}]</script>
+  <script type="text/plain" class="yechim">
+rx, ry = map(int, input().split())
+
+def oqi():
+    n = int(input())
+    return [tuple(map(int, input().split())) for _ in range(n)]
+
+def front(N):
+    N = set(N)
+    return sorted(a for a in N if not any(b[0] <= a[0] and b[1] <= a[1] and b != a for b in N))
+
+def hv(F):
+    s = 0
+    for i, (x, y) in enumerate(F):
+        keyingi = F[i + 1][0] if i + 1 < len(F) else rx
+        s += (keyingi - x) * (ry - y)
+    return s
+
+A, B = front(oqi()), front(oqi())
+ha, hb = hv(A), hv(B)
+print(f"A: front {len(A)}, HV = {ha}")
+print(f"B: front {len(B)}, HV = {hb}")
+print("Yaxshiroq: A" if ha > hb else "Yaxshiroq: B" if hb > ha else "Teng")
+  </script></div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Gipervolyum tayanch nuqtaga bog‘liq: uni barcha taqqoslanayotgan to‘plamlar uchun <b>bir xil</b> va har qanday yechimdan biroz yomonroq tanlash kerak. Turli tayanch nuqta bilan olingan HV qiymatlarini solishtirib bo‘lmaydi.</p></div>
+
+  <div class="w-match" data-title="8. Ko‘rsatkich → nimani o‘lchaydi"><script type="application/json">
+  [["Narx (mln so‘m/oy)","Samaradorlik: moliyaviy xarajat"],["Xavf balli","Xavfsizlik: provayder ishonchi va birga joylashish"],["O‘rtacha kechikish","Unumdorlik: foydalanuvchi tajribasi"],["Gipervolyum","Butun front sifati: yaqinlik va qamrov birga"],["Front nuqtalari soni","Qaror qabul qiluvchiga taqdim etilgan murosalar xilma-xilligi"],["Ruxsat etilganlar ulushi","Cheklovlar qanchalik qat’iy ekanligi"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Cheklovni «katta jarimali mezon» qilib yozish</td><td>Jarima yetarli bo‘lmasa, yaroqsiz yechim optimal chiqadi</td><td>Qat’iy talablar — filtr</td></tr>
+    <tr><td>Normallashtirishni boshqa to‘plam min/max bilan qilish</td><td>Natijalar solishtirib bo‘lmaydigan bo‘ladi</td><td>Bir xil to‘plam va bir xil chegara</td></tr>
+    <tr><td>TOPSIS’da foyda va xarajat mezonlarini aralashtirish</td><td>Ideal nuqta noto‘g‘ri tomonda</td><td>Har mezonning yo‘nalishini (min/max) aniq belgilang</td></tr>
+    <tr><td>2 mezonli grafikdan 3 mezonli xulosa chiqarish</td><td>Optimal yechim «dominatsiyalangan» ko‘rinadi</td><td>Front qaysi mezonlarda qurilganini yozing</td></tr>
+    <tr><td>Gipervolyumni turli tayanch nuqtalar bilan solishtirish</td><td>Noto‘g‘ri «g‘olib»</td><td>Yagona tayanch nuqta</td></tr>
+    <tr><td>Parallel orollarda bir xil tasodifiy urug‘ (seed)</td><td>Hamma orol bir xil yechimlarni qidiradi — parallellik foydasiz</td><td>Har orolga alohida urug‘</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: parallel orollarda tasodifiy qidiruv</h3>
+    <p>Real masalada 4⁵ emas, 4⁵⁰ variant bo‘ladi — to‘liq saralash imkonsiz. Broker qidiruvni <b>K</b> ta orolga (protsessorga) bo‘ladi, har orol o‘z tasodifiy namunalarini baholaydi. Kiritish: K va S (har oroldagi namunalar soni). <span class="xp">+70 XP</span></p>
+    <ul>
+      <li>i-orol (1 dan) urug‘i: <code>s = 1000 + i</code>. Tasodifiy son generatori (LCG): <code>s = (1103515245 · s + 12345) mod 2³¹</code>; har ish yuki uchun yangi s hisoblanadi va provayder = <code>P[(s // 65536) % 4]</code>.</li>
+      <li>Har orol S ta variant yaratadi, ruxsat etilganlarini baholaydi va (narx, xavf) bo‘yicha lokal frontni tuzadi (faqat turli (narx, xavf) juftliklari). Chiqish: <code>orol i: r ruxsat, f lokal front</code>.</li>
+      <li>Reduce: lokal frontlar birlashmasidan global front. <code>Global front: g nuqta</code>.</li>
+      <li>To‘liq saralash bilan haqiqiy frontni toping va <code>Haqiqiy frontdan topildi: h/H</code> chiqaring.</li>
+      <li><code>Gipervolyum: topilgan / haqiqiy</code> — tayanch nuqta (260, 60).</li>
+    </ul>
+    <div class="w-py" data-title="Orollar modeli" data-stdin="2\n100" data-rows="30">
+    <script type="text/plain" class="kod">
+import itertools
+P = {"P1": (3, 10, 8, 7, "UZ"), "P2": (5, 16, 45, 10, "XO"),
+     "P3": (4, 22, 5, 6, "UZ"), "P4": (4, 14, 25, 6, "XO")}
+PN = list(P)
+W = [("Bank", 3, 4, True, "moliya"), ("Klinika", 2, 3, True, "tibbiyot"),
+     ("Dokon", 3, 2, False, "savdo"), ("Sugurta", 2, 3, False, "moliya"),
+     ("Analitika", 2, 2, False, "ilm")]
+K = int(input())
+S = int(input())
+# ruxsat(x), baho(x) -> (narx, xavf), front(nuqtalar), hv(front)
+# har orol: s = 1000 + i, LCG bilan S ta variant
+    </script>
+    <script type="application/json" class="testlar">[{"in": "1\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\nGlobal front: 4 nuqta\nHaqiqiy frontdan topildi: 3/10\nGipervolyum: 3092 / 3338", "nom": "bitta orol"}, {"in": "2\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\norol 2: 7 ruxsat, 3 lokal front\nGlobal front: 5 nuqta\nHaqiqiy frontdan topildi: 4/10\nGipervolyum: 3214 / 3338", "nom": "ikki orol"}, {"in": "4\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\norol 2: 7 ruxsat, 3 lokal front\norol 3: 6 ruxsat, 4 lokal front\norol 4: 8 ruxsat, 4 lokal front\nGlobal front: 5 nuqta\nHaqiqiy frontdan topildi: 4/10\nGipervolyum: 3214 / 3338", "nom": "to‘rt orol"}, {"in": "8\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\norol 2: 7 ruxsat, 3 lokal front\norol 3: 6 ruxsat, 4 lokal front\norol 4: 8 ruxsat, 4 lokal front\norol 5: 6 ruxsat, 2 lokal front\norol 6: 9 ruxsat, 3 lokal front\norol 7: 10 ruxsat, 5 lokal front\norol 8: 11 ruxsat, 4 lokal front\nGlobal front: 8 nuqta\nHaqiqiy frontdan topildi: 6/10\nGipervolyum: 3324 / 3338", "nom": "sakkiz orol"}]</script>
+    <script type="text/plain" class="yechim">
+import itertools
+P = {"P1": (3, 10, 8, 7, "UZ"), "P2": (5, 16, 45, 10, "XO"),
+     "P3": (4, 22, 5, 6, "UZ"), "P4": (4, 14, 25, 6, "XO")}
+PN = list(P)
+W = [("Bank", 3, 4, True, "moliya"), ("Klinika", 2, 3, True, "tibbiyot"),
+     ("Dokon", 3, 2, False, "savdo"), ("Sugurta", 2, 3, False, "moliya"),
+     ("Analitika", 2, 2, False, "ilm")]
+K = int(input())
+S = int(input())
+
+def ruxsat(x):
+    for j, (nom, yuk, talab, uz, sinf) in enumerate(W):
+        if P[x[j]][0] < talab or (uz and P[x[j]][4] != "UZ"):
+            return False
+    for p in P:
+        if sum(W[j][1] for j in range(5) if x[j] == p) > P[p][3]:
+            return False
+    for a in range(5):
+        for b in range(a + 1, 5):
+            if W[a][4] == W[b][4] and x[a] == x[b]:
+                return False
+    return True
+
+def baho(x):
+    narx = sum(W[j][1] * P[x[j]][1] for j in range(5))
+    juft = sum(1 for a in range(5) for b in range(a + 1, 5) if x[a] == x[b])
+    return narx, sum(W[j][1] * (6 - P[x[j]][0]) for j in range(5)) + 2 * juft
+
+def front(N):
+    N = set(N)
+    return sorted(a for a in N if not any(b[0] <= a[0] and b[1] <= a[1] and b != a for b in N))
+
+def hv(F, rx=260, ry=60):
+    return sum(((F[i + 1][0] if i + 1 < len(F) else rx) - x) * (ry - y) for i, (x, y) in enumerate(F))
+
+def orol(i):
+    s = 1000 + i
+    topilgan = []
+    for _ in range(S):
+        x = []
+        for _ in range(5):
+            s = (1103515245 * s + 12345) % 2 ** 31
+            x.append(PN[(s // 65536) % 4])
+        if ruxsat(x):
+            topilgan.append(baho(x))
+    return len(topilgan), front(topilgan)
+
+lokal = []
+for i in range(1, K + 1):
+    r, f = orol(i)
+    print(f"orol {i}: {r} ruxsat, {len(f)} lokal front")
+    lokal.extend(f)
+G = front(lokal)
+H = front([baho(x) for x in itertools.product(P, repeat=5) if ruxsat(x)])
+print(f"Global front: {len(G)} nuqta")
+print(f"Haqiqiy frontdan topildi: {len(set(G) & set(H))}/{len(H)}")
+print(f"Gipervolyum: {hv(G) if G else 0} / {hv(H)}")
+    </script></div>
+    <p><b>Muhokama:</b> orollar sonini oshirganda (bir xil S bilan) jami baholangan variantlar soni K marta oshadi, lekin har orol o‘z yadrosida ishlagani uchun vaqt deyarli o‘zgarmaydi — bu parallellikning to‘g‘ridan-to‘g‘ri foydasi. Nega bir xil urug‘ (seed) bilan ishlovchi orollar foyda bermaydi? NSGA-II’da orollar vaqti-vaqti bilan eng yaxshi yechimlarini almashadi (migratsiya) — bu sizning modelingizda qanday ko‘rinishda bo‘lardi va u qaysi qismni ketma-ket qiladi?</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Narx 164 dan 176 ga oshib, xavf 37 dan 29 ga tushdi. Bu murosaning «narxi» bir ball xavf uchun qancha?","o":["1,5 mln so‘m","12 mln so‘m","8 mln so‘m","0,67 mln so‘m"],"a":0,"e":"12 / 8 = 1,5 mln so‘m/ball."},
+   {"q":"ε-cheklov usulida ε = 22 bo‘lsa va hech bir ruxsat etilgan yechim xavfi 22 dan kichik bo‘lmasa?","o":["Yechim yo‘q — ε ni yumshatish yoki yangi chora kerak","Eng arzon yechim chiqadi","Xavf avtomatik 22 bo‘ladi","Cheklovlar e’tiborsiz qoldiriladi"],"a":0,"e":"Talab joriy provayderlar bilan bajarilmaydi."},
+   {"q":"TOPSIS’da C qiymati qaysi oraliqda bo‘ladi?","o":["[0; 1]","[−1; 1]","[0; ∞)","Faqat 0 yoki 1"],"a":0,"e":"C = d⁻ / (d⁺ + d⁻)."},
+   {"q":"Ikki algoritm frontlarini solishtirish uchun gipervolyumda nima bir xil bo‘lishi shart?","o":["Tayanch nuqta","Nuqtalar soni","Algoritm tezligi","Rang"],"a":0,"e":"Turli tayanch nuqtali HV taqqoslanmaydi."},
+   {"q":"Orollar modelida global frontni olish uchun nima qilinadi?","o":["Lokal frontlar birlashmasidan front hisoblanadi","Eng ko‘p nuqtali orol tanlanadi","Lokal frontlar o‘rtachasi olinadi","Birinchi orol natijasi olinadi"],"a":0,"e":"Reduce: birlashma → front."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Federatsiyalangan bulutda resurslarni taqsimlash masalasi qanday elementlardan iborat?</summary><p>Qaror o‘zgaruvchilari (har ish yuki qaysi provayderda), qat’iy cheklovlar (ishonch, rezidentlik, sig‘im, devor) va maqsad funksiyalari (narx, xavf, kechikish, QoS).</p></details>
+    <details class="qa"><summary>Xavf mezoniga birga joylashish jarimasi nima uchun qo‘shildi?</summary><p>Ko‘p ijarachilik xavfini (yon kanal, umumiy nosozlik) hisobga olish va diversifikatsiyani rag‘batlantirish uchun.</p></details>
+    <details class="qa"><summary>Mezon va cheklovni qanday farqlaysiz?</summary><p>Buzilganda yechim yaroqsiz bo‘lsa — cheklov; «qancha yaxshi bo‘lsa shuncha yaxshi» va murosa mumkin bo‘lsa — mezon.</p></details>
+    <details class="qa"><summary>Min-max normallashtirish qanday bajariladi va qachon zarur?</summary><p>(f − min)/(max − min); turli birlikdagi mezonlarni qo‘shishdan oldin.</p></details>
+    <details class="qa"><summary>ε-cheklov usulining vaznli yig‘indidan afzalligi nimada?</summary><p>Frontning botiq qismidagi yechimlarni ham topadi va «xavf ≤ ε» kabi tushunarli siyosat ko‘rinishida ifodalanadi.</p></details>
+    <details class="qa"><summary>TOPSIS qadamlarini sanang.</summary><p>Vektor normallashtirish, vaznlash, ideal va eng yomon nuqtalarni aniqlash, masofalarni hisoblash, C = d⁻/(d⁺ + d⁻), kamayish bo‘yicha tartiblash.</p></details>
+    <details class="qa"><summary>Gipervolyum nimani o‘lchaydi va qanday hisoblanadi (2D)?</summary><p>Front va tayanch nuqta orasidagi dominatsiya qilinadigan soha; front x bo‘yicha tartiblanib, to‘g‘ri to‘rtburchaklar yuzalari yig‘iladi.</p></details>
+    <details class="qa"><summary>Orollar modeli qanday parallellanadi va uning cheklovlari nimada?</summary><p>Har orol mustaqil protsessorda qidiradi, natijalar reduce bilan birlashtiriladi; cheklovlar — urug‘lar xilma-xilligi, migratsiya va birlashtirish ketma-ket qismi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (6 soat): <b>«Parallel algoritmlarni ishlab chiqish va masalalarni parallellashtirish usullari»</b>.</p>
+  <p>Ushbu amaliyot bilan bog‘lab bajaring: (1) variantingizdagi stsenariy uchun kamida 5 ta ish yuki va 3–4 provayderli model tuzing (cheklovlar, 3 ta mezon); (2) to‘liq saralash bilan frontni toping, ε-cheklov va TOPSIS yechimlarini 14.5-jadval shaklida taqqoslang; (3) <b>parallellashtirish qismi:</b> qidiruv maydonini bo‘lishning ikki usulini (indeks oraliqlari bo‘yicha va orollar/tasodifiy namunalar bo‘yicha) solishtiring — bo‘laklash (decomposition), aloqa (lokal frontlarni uzatish), yuk muvozanati va ketma-ket qism (reduce) nuqtai nazaridan; Amdal qonuni bilan K = 2, 4, 8 uchun kutilgan tezlanishni baholang va Boss level dasturini kompyuteringizda <code>multiprocessing.Pool</code> bilan ishga tushirib, haqiqiy vaqtni o‘lchang.</p>
+  <div class="w-variant" data-title="Individual topshiriq: taqsimlash stsenariysi"><script type="application/json">
+  ["Uchta bank filiali tizimlari + to‘lov shlyuzi + analitika","Shifoxonalar tarmog‘i: EHR, laboratoriya, telemeditsina, zaxira","Universitet: LMS, imtihon tizimi, ilmiy klaster, kutubxona, pochta","Onlayn do‘kon: vitrina, to‘lov, ombor, tavsiyalar, loglar","Davlat portali: autentifikatsiya, murojaatlar, arxiv, statistika","Logistika: kuzatuv, marshrutlash, mijozlar kabineti, hisob-faktura","Telekom: billing, CRM, SMS-shlyuz, tarmoq monitoringi","Sug‘urta: polislar, da’volar, firibgarlik tahlili, mijozlar portali","Media: video saqlash, transkodlash, CDN, obunalar","Energetika: SCADA hisobotlari, billing, prognozlash, mijozlar portali","Ta’lim platformasi: video darslar, testlar, to‘lovlar, analitika","Aqlli shahar: kameralar arxivi, transport, parkovka to‘lovi, dispetcherlik"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Model to‘g‘ri shakllantirilgan (o‘zgaruvchilar, cheklovlar, mezonlar)</td><td>1</td></tr>
+    <tr><td>Front topilgan, ε-cheklov va TOPSIS yechimlari taqqoslangan</td><td>1,5</td></tr>
+    <tr><td>Yechim tanlovi siyosat sifatida asoslangan</td><td>1</td></tr>
+    <tr><td>Parallellashtirish usullari taqqoslanishi, Amdal bahosi va o‘lchovlar</td><td>1,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Shakllantirish</b>O‘zgaruvchilar + qat’iy cheklovlar + zid mezonlar — yaxshi model yarim yechim.</div>
+    <div><b>Mezonlar</b>Xavfsizlik, xarajat, unumdorlik, QoS: har biri o‘lchanadigan formula va yo‘nalish bilan.</div>
+    <div><b>Cheklovlar filtrlaydi</b>1024 variantdan 69 tasi qoldi — xavfsizlik talablari qidiruvni toraytiradi.</div>
+    <div><b>Front</b>Qaror faqat Pareto-optimal yechimlar ichida; murosa narxini raqam bilan ko‘rsating.</div>
+    <div><b>Tanlash usullari</b>ε-cheklov — siyosat sifatida tushunarli; TOPSIS — idealga yaqinlik bo‘yicha.</div>
+    <div><b>Taqqoslash</b>Gipervolyum yagona tayanch nuqta bilan butun front sifatini o‘lchaydi.</div>
+    <div><b>Parallel qidiruv</b>Orollar mustaqil qidiradi, reduce lokal frontlarni birlashtiradi; urug‘lar turli bo‘lsin.</div>
+  </div>
+</section>

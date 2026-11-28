@@ -1,0 +1,580 @@
+<!--meta
+{
+  "lead": "Telegram’da «Uzum’dan 1 000 000 so‘mlik sovg‘a — havolani bosing!» degan xabar keldi. Bitta bosish — va onlayn do‘kon, to‘lov tizimi hamda xaridorning puli bir vaqtda xavf ostida. Bu ma’ruzada <b>elektron biznes</b> qanday qurilganini, uning qaysi joylari zaif ekanini, phishing, malware, ransomware, spyware, worm va troyanlar qanday ishlashini hamda himoya mexanizmlarini o‘rganasiz. Eng muhimi — millionlab xat va hodisalarni soniyalarda tekshiradigan <b>parallel himoya</b> qanday ishlashini simulyatorda ko‘rasiz.",
+  "goals": [
+    "elektron biznes va elektron tijorat tushunchalarini, modellarini (B2B, B2C, C2C, B2G) va rivojlanish bosqichlarini tushuntira olasiz",
+    "zaiflik, tahdid va xavf (risk) tushunchalarini farqlab, CIA triadasi va OWASP Top 10 asosida e-biznes muammolarini tasniflay olasiz",
+    "phishing, malware, ransomware, spyware, worm va troyan hujumlarining ishlash mexanizmi va belgilarini aniqlay olasiz",
+    "shubhali havolani evristik qoidalar bilan baholovchi Python dasturini yoza olasiz",
+    "ko‘p qatlamli himoya (defense in depth) mexanizmlarini tanlab, hodisaga javob berish bosqichlarini tartiblay olasiz",
+    "Amdal qonuni yordamida xavfsizlik ma’lumotlarini parallel tekshirishdan olinadigan tezlanishni hisoblay olasiz"
+  ],
+  "z": "Bitta bosish — butun biznes",
+  "pyto": "Xavfsizlikda eng qimmat savol: <b>«Agar shu havola soxta bo‘lsa-chi?»</b>. Har bir xabarga hujumchi ko‘zi bilan qarang: kim yubordi, qayerga olib boradi, nima so‘rayapti va nega shoshiltiryapti?"
+}
+-->
+<div class="hook"><b class="q">Nega hujumchiga minglab serverni buzish shart emas?</b><p>Yirik marketplace’da yuzlab server, WAF, shifrlash va 24/7 monitoring bor. Lekin hujumchi ularni chetlab o‘tib, <b>bitta xodimga</b> «Hisob-faktura.pdf.exe» yuboradi yoki xaridorga «To‘lovingiz to‘xtatildi» degan soxta SMS jo‘natadi. Elektron biznes — texnologiya, odamlar va jarayonlar zanjiri, zanjir esa eng zaif halqasi qadar mustahkam. Bugun shu halqalarni topamiz va ularni himoya qiluvchi parallel «qo‘riqchilar» qanday ishlashini ko‘ramiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Elektron biznes (e-business)","d":"Tashkilotning biznes jarayonlarini (savdo, ta’minot, moliya, mijozlar bilan ishlash, HR) raqamli tarmoqlar va axborot tizimlari orqali yuritishi. Elektron tijorat — uning savdo qismi."},
+   {"t":"Zaiflik (vulnerability)","d":"Tizimdagi kamchilik: eskirgan dastur, noto‘g‘ri sozlama, kuchsiz parol, tekshirilmagan kiritish. Hujumchi undan foydalanishi mumkin."},
+   {"t":"Tahdid (threat)","d":"Zaiflikdan foydalanib zarar yetkazishi mumkin bo‘lgan hodisa yoki manba: hujumchi guruhi, zararli dastur, insayder, tabiiy ofat."},
+   {"t":"Xavf (risk)","d":"Tahdid zaiflikdan foydalanish ehtimoli va bunda yetadigan zarar kattaligining birikmasi. Soddalashtirilgan baho: Risk = Ehtimollik × Ta’sir."},
+   {"t":"Phishing","d":"Ishonchli tashkilot nomidan soxta xat, SMS yoki sayt orqali parol, karta ma’lumoti yoki SMS-kodni aldab olish. Nishonli turi — spear phishing."},
+   {"t":"Malware","d":"Zararli dasturlarning umumiy nomi (malicious software): virus, worm, troyan, ransomware, spyware, rootkit va boshqalar."},
+   {"t":"Ransomware","d":"Fayllarni shifrlab (ko‘pincha ma’lumotni o‘g‘irlab ham) to‘lov talab qiluvchi zararli dastur. Zamonaviy turi — «ikki karra tovlamachilik» (double extortion)."},
+   {"t":"Worm (chuvalchang)","d":"Foydalanuvchi aralashuvisiz tarmoq orqali o‘zini o‘zi ko‘paytiradigan zararli dastur. Ko‘pincha yamoqlanmagan xizmat zaifligidan foydalanadi."},
+   {"t":"Troyan (Trojan Horse)","d":"Foydali dastur niqobidagi zararli kod: «tekin o‘yin», «hisob-faktura», «yangilanish». O‘zi ko‘paymaydi — foydalanuvchi o‘zi ishga tushiradi."},
+   {"t":"Amdal qonuni","d":"Parallel tezlanish chegarasi: S(N) = 1 / ((1 − p) + p/N), bu yerda p — parallellashadigan ulush, N — protsessorlar soni."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Elektron biznes" data-sub="3.1-mavzu">
+  <h2>Elektron biznes tushunchasi, uning rivojlanishi va zamonaviy axborot tizimlaridagi o‘rni</h2>
+  <p class="lead-p">Uzum Market’dan buyurtma berdingiz: sayt omborda mahsulot borligini tekshiradi, Payme orqali to‘lov o‘tadi, kuryer xizmatiga topshiriq ketadi, sizga SMS keladi, buxgalteriya hisobni yozadi. Bu — bitta «savdo» emas, o‘nlab tizimlarning kelishilgan ishi. Ana shu yaxlit raqamli jarayonlar <b>elektron biznes</b> deyiladi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Elektron biznes</strong> — tashkilotning ichki va tashqi biznes jarayonlarini (sotish, xarid, ta’minot zanjiri, mijozlar bilan munosabat, moliya, kadrlar) Internet, korporativ tarmoqlar va axborot tizimlari yordamida amalga oshirish. <strong>Elektron tijorat</strong> (e-commerce) — elektron biznesning tovar va xizmatlarni onlayn sotish-sotib olish qismi. Har qanday e-tijorat — e-biznes, lekin aksincha emas.</p></div>
+
+  <h3>Rivojlanish bosqichlari</h3>
+  <div class="table-wrap"><div class="cap">3.1-jadval. Elektron biznes evolyutsiyasi (umumlashtirilgan)</div>
+  <table><thead><tr><th>Bosqich</th><th>Texnologiya</th><th>Nima o‘zgardi</th><th>Yangi xavfsizlik muammosi</th></tr></thead><tbody>
+    <tr><td>1970–80-yillar</td><td>EDI (Electronic Data Interchange) — korxonalar o‘rtasida standart hujjat almashinuvi</td><td>Buyurtma va hisob-fakturalar qog‘ozsiz</td><td>Yopiq kanallar, xavf asosan ichki</td></tr>
+    <tr><td>1990-yillar</td><td>Veb, birinchi onlayn do‘konlar, SSL</td><td>B2C savdo ommalashdi</td><td>Karta ma’lumotini tarmoqda himoyalash</td></tr>
+    <tr><td>2000-yillar</td><td>Marketplace’lar, onlayn to‘lov tizimlari</td><td>Millionlab sotuvchi va xaridor bitta platformada</td><td>Phishing, SQL injection, karta ma’lumotlari sizishi</td></tr>
+    <tr><td>2010-yillar</td><td>Mobil ilovalar, bulut, API</td><td>Biznes smartfonga ko‘chdi, mikroservislar</td><td>Mobil troyanlar, API zaifliklari, bulut sozlama xatolari</td></tr>
+    <tr><td>2020-yillar</td><td>Super-ilovalar, sun’iy intellekt, taqsimlangan arxitektura</td><td>To‘lov, yetkazish, kredit — bitta ilovada</td><td>Ransomware-xizmat (RaaS), ta’minot zanjiri hujumlari, deepfake</td></tr>
+  </tbody></table></div>
+
+  <h3>Elektron biznes modellari</h3>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">B2C</div><h4>Biznes → iste’molchi</h4><p>Onlayn do‘konlar, oziq-ovqat yetkazish, kino chiptalari. Asosiy xavf: xaridor hisoblarini egallash, karta ma’lumotlari.</p></div>
+    <div class="feature"><div class="ic">B2B</div><h4>Biznes → biznes</h4><p>Ulgurji xarid, sotuvchi kabinetlari, ta’minot zanjiri. Asosiy xavf: soxta hisob-faktura (BEC), hamkor orqali kirish.</p></div>
+    <div class="feature"><div class="ic">C2C</div><h4>Iste’molchi → iste’molchi</h4><p>E’lonlar saytlari. Asosiy xavf: «xavfsiz to‘lov» niqobidagi soxta sahifalar, firibgar xaridorlar.</p></div>
+    <div class="feature"><div class="ic">B2G</div><h4>Biznes ↔ davlat</h4><p>Elektron davlat xaridlari, soliq hisobotlari, my.gov.uz xizmatlari. Asosiy xavf: ERI kalitlarini o‘g‘irlash, soxta davlat portallari.</p></div>
+  </div>
+
+  <h3>Zamonaviy e-biznes arxitekturasi — bu taqsimlangan tizim</h3>
+  <p>Katta e-biznes platformasi bitta serverda ishlamaydi. Bayram aksiyasi paytida so‘rovlar o‘nlab barobar oshadi — tizim <b>gorizontal masshtablanadi</b>: bir xil ilova serverlari soni ko‘paytiriladi, yuk balanslagich so‘rovlarni ular orasida taqsimlaydi. Demak, bugungi e-biznes — tabiatan <b>parallel va taqsimlangan</b> tizim.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 270" role="img" aria-label="Elektron biznes platformasining taqsimlangan arxitekturasi">
+      <defs><linearGradient id="m03-g1" x1="0" x2="1"><stop offset="0" stop-color="#22E3A0" stop-opacity=".25"/><stop offset="1" stop-color="#38BDF8" stop-opacity=".12"/></linearGradient>
+      <marker id="m03-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
+      <g font-family="JetBrains Mono, monospace" font-size="12" fill="#E6F4EF">
+        <rect x="10" y="105" width="96" height="56" rx="10" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="58" y="129" text-anchor="middle">Xaridor</text><text x="58" y="147" text-anchor="middle" fill="#A6C3BA" font-size="10">brauzer/ilova</text>
+        <rect x="140" y="105" width="96" height="56" rx="10" fill="url(#m03-g1)" stroke="#38BDF8"/><text x="188" y="129" text-anchor="middle">CDN + WAF</text><text x="188" y="147" text-anchor="middle" fill="#A6C3BA" font-size="10">filtr, DDoS</text>
+        <rect x="270" y="105" width="96" height="56" rx="10" fill="url(#m03-g1)" stroke="#38BDF8"/><text x="318" y="129" text-anchor="middle">Balanslagich</text><text x="318" y="147" text-anchor="middle" fill="#A6C3BA" font-size="10">load balancer</text>
+        <rect x="400" y="30" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="55" text-anchor="middle">Ilova 1</text>
+        <rect x="400" y="83" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="108" text-anchor="middle">Ilova 2</text>
+        <rect x="400" y="136" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="161" text-anchor="middle">Ilova …</text>
+        <rect x="400" y="189" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="214" text-anchor="middle">Ilova N</text>
+        <rect x="560" y="20" width="150" height="44" rx="9" fill="url(#m03-g1)" stroke="#FBBF24"/><text x="635" y="47" text-anchor="middle">To‘lov shlyuzi</text>
+        <rect x="560" y="80" width="150" height="44" rx="9" fill="url(#m03-g1)" stroke="#FBBF24"/><text x="635" y="107" text-anchor="middle">Ma’lumotlar bazasi</text>
+        <rect x="560" y="140" width="150" height="44" rx="9" fill="url(#m03-g1)" stroke="#FBBF24"/><text x="635" y="167" text-anchor="middle">Xabarlar navbati</text>
+        <rect x="560" y="200" width="150" height="44" rx="9" fill="url(#m03-g1)" stroke="#FB7185"/><text x="635" y="227" text-anchor="middle">SIEM / loglar</text>
+        <g stroke="#7FA89C" stroke-width="1.6" fill="none" marker-end="url(#m03-ar)">
+          <path d="M106 133H138"/><path d="M236 133H268"/><path d="M366 125L398 52"/><path d="M366 130L398 104"/><path d="M366 136L398 156"/><path d="M366 141L398 208"/>
+          <path d="M510 50H558"/><path d="M510 103L558 102"/><path d="M510 156L558 162"/><path d="M510 209L558 222"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>3.1-rasm.</b> E-biznes platformasi: so‘rovlar N ta parallel ilova serveriga taqsimlanadi, barcha komponentlar loglari SIEM’ga oqib keladi</figcaption>
+  </figure>
+  <div class="callout info"><span class="ct">Parallel hisoblash bilan bog‘liqlik</span><p>Parallellik e-biznesda ikki tomonlama ishlaydi. <b>Biznes uchun</b>: ko‘p ilova serveri bir vaqtda minglab buyurtmani bajaradi, SIEM esa sekundiga minglab hodisani bir nechta tugunda parallel tahlil qiladi. <b>Hujumchi uchun</b>: botnetdagi minglab qurilma bir vaqtda parol tanlaydi (credential stuffing) yoki saytni so‘rovlar bilan «ko‘mib» tashlaydi (DDoS). Xavfsizlik — kimning parallel resursi ko‘proq va aqlliroq ishlatilishi poygasi.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 3.1-mavzu"><script type="application/json">
+  [{"s":"Har qanday elektron biznes elektron tijoratdir.","a":false,"e":"Aksincha: e-tijorat e-biznesning savdo qismi. Masalan, xodimlarni elektron boshqarish (HR tizimi) — e-biznes, lekin e-tijorat emas."},
+   {"s":"Soliq hisobotini elektron topshirish B2G modeliga misol bo‘ladi.","a":true,"e":"Biznes davlat organi bilan elektron o‘zaro aloqada."},
+   {"s":"Gorizontal masshtablash — bitta serverga ko‘proq RAM qo‘yish.","a":false,"e":"Bu vertikal masshtablash. Gorizontal — bir xil serverlar sonini ko‘paytirib, yukni ular orasida taqsimlash."},
+   {"s":"Credential stuffing hujumi parallel hisoblashdan foydalanadi.","a":true,"e":"Botnet minglab tugunda sizib chiqqan login-parol juftliklarini bir vaqtda sinaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Muammolar va zaifliklar" data-sub="3.2-mavzu">
+  <h2>Elektron biznes tizimlaridagi asosiy xavfsizlik muammolari, zaifliklar va tahdidlar</h2>
+  <p class="lead-p">Xavfsizlikni tahlil qilishda uchta so‘zni chalkashtirmaslik kerak: <b>zaiflik</b> — ochiq qolgan deraza, <b>tahdid</b> — tunda aylanib yurgan o‘g‘ri, <b>xavf</b> — o‘g‘ri aynan shu derazadan kirishi ehtimoli va yo‘qotish narxi.</p>
+
+  <h3>CIA triadasi: e-biznes nimani yo‘qotishi mumkin?</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">C</div><h4>Maxfiylik (Confidentiality)</h4><p>Xaridorlar bazasi, karta ma’lumotlari, narx siyosati begonaga ochilmasligi kerak. Buzilishi: ma’lumot sizishi, jarima, obro‘ yo‘qotilishi.</p></div>
+    <div class="feature"><div class="ic">I</div><h4>Yaxlitlik (Integrity)</h4><p>Narx, buyurtma summasi, hisob raqami o‘zgartirilmasligi kerak. Buzilishi: 1 000 000 so‘mlik telefon 1 000 so‘mga «sotiladi».</p></div>
+    <div class="feature"><div class="ic">A</div><h4>Mavjudlik (Availability)</h4><p>Sayt va to‘lov 24/7 ishlashi kerak. Buzilishi: DDoS yoki ransomware tufayli bir soatlik to‘xtash — yo‘qotilgan savdo.</p></div>
+  </div>
+
+  <h3>Zaifliklarning tipik manbalari: OWASP Top 10</h3>
+  <p>Veb-ilovalardagi eng xavfli zaiflik toifalari ro‘yxatini xalqaro OWASP hamjamiyati muntazam yangilab boradi. 2021-yilgi nashri e-biznes tizimlarini tekshirishda keng qo‘llanadi:</p>
+  <div class="table-wrap"><div class="cap">3.2-jadval. OWASP Top 10 (2021) va e-biznesdagi misollar</div>
+  <table><thead><tr><th>Kod</th><th>Toifa</th><th>E-biznesdagi misol</th></tr></thead><tbody>
+    <tr><td>A01</td><td>Broken Access Control — kirish nazoratining buzilishi</td><td>URL’dagi <code>order_id=1001</code> ni <code>1002</code> ga o‘zgartirib, birovning buyurtmasini ko‘rish (IDOR)</td></tr>
+    <tr><td>A02</td><td>Cryptographic Failures — kriptografik kamchiliklar</td><td>Parollarni MD5 bilan yoki tuzsiz saqlash, HTTP orqali login</td></tr>
+    <tr><td>A03</td><td>Injection — in’ektsiya (SQL, buyruq)</td><td>Qidiruv maydoniga <code>' OR 1=1 --</code> yozib, bazadagi barcha yozuvlarni olish</td></tr>
+    <tr><td>A04</td><td>Insecure Design — xavfsiz bo‘lmagan loyiha</td><td>Promokodni cheksiz qayta ishlatish mumkinligi</td></tr>
+    <tr><td>A05</td><td>Security Misconfiguration — noto‘g‘ri sozlash</td><td>Ommaviy ochiq qolgan bulut saqlovchisi, standart admin paroli</td></tr>
+    <tr><td>A06</td><td>Vulnerable and Outdated Components — eskirgan komponentlar</td><td>Yamoqlanmagan CMS plagini</td></tr>
+    <tr><td>A07</td><td>Identification and Authentication Failures</td><td>Login urinishlari cheklanmagan — parol tanlash mumkin</td></tr>
+    <tr><td>A08</td><td>Software and Data Integrity Failures</td><td>Imzosiz yangilanish yoki tekshirilmagan kutubxona</td></tr>
+    <tr><td>A09</td><td>Security Logging and Monitoring Failures</td><td>Hujum oylab sezilmaydi, chunki loglar yig‘ilmaydi</td></tr>
+    <tr><td>A10</td><td>Server-Side Request Forgery (SSRF)</td><td>«Rasmni URL’dan yuklash» funksiyasi orqali ichki serverlarga so‘rov</td></tr>
+  </tbody></table></div>
+
+  <h3>Tahdidlarni tasniflash: STRIDE</h3>
+  <p>Microsoft’da ishlab chiqilgan <b>STRIDE</b> modeli tahdidlarni oltita toifaga ajratadi va har birini xavfsizlik xossasiga bog‘laydi. Taqsimlangan e-biznes tizimining har bir komponenti (sayt, API, baza, to‘lov shlyuzi) uchun shu oltita savol beriladi:</p>
+  <div class="table-wrap"><div class="cap">3.3-jadval. STRIDE modeli</div>
+  <table><thead><tr><th>Harf</th><th>Tahdid</th><th>Buziladigan xossa</th><th>E-biznes misoli</th></tr></thead><tbody>
+    <tr><td>S</td><td>Spoofing — soxtalashtirish</td><td>Autentifikatsiya</td><td>Soxta «bank» sahifasi, boshqa xaridor nomidan kirish</td></tr>
+    <tr><td>T</td><td>Tampering — o‘zgartirish</td><td>Yaxlitlik</td><td>Savatchadagi narxni brauzerda o‘zgartirib yuborish</td></tr>
+    <tr><td>R</td><td>Repudiation — rad etish</td><td>Rad etib bo‘lmaslik</td><td>«Men bu buyurtmani bermaganman» — loglar yo‘q</td></tr>
+    <tr><td>I</td><td>Information disclosure — ma’lumot oshkor bo‘lishi</td><td>Maxfiylik</td><td>Xato sahifasida baza paroli ko‘rinib qolishi</td></tr>
+    <tr><td>D</td><td>Denial of service — xizmatdan mahrum qilish</td><td>Mavjudlik</td><td>Aksiya kuni DDoS</td></tr>
+    <tr><td>E</td><td>Elevation of privilege — huquqni oshirish</td><td>Avtorizatsiya</td><td>Oddiy sotuvchi admin paneliga kirib olishi</td></tr>
+  </tbody></table></div>
+
+  <h3>Risk reyestri: xavflarni raqam bilan tartiblash</h3>
+  <p>Resurs cheklangan: hamma zaiflikni bir kunda yopib bo‘lmaydi. Shuning uchun xavflar <b>ehtimollik (1–5) × ta’sir (1–5)</b> bo‘yicha baholanib, eng xavflisidan boshlab yopiladi. Kodni ishga tushiring, so‘ng o‘z baholaringizni kiriting.</p>
+  <div class="w-py" data-title="Risk reyestri (demo)" data-desc="Ro‘yxatga o‘z xavfingizni qo‘shing yoki ballarni o‘zgartiring. 15 va undan yuqori — kritik, 8–14 — yuqori, qolgani — o‘rta/past.">
+  <script type="text/plain" class="kod">
+xavflar = [
+    # (nomi, ehtimollik 1-5, ta'sir 1-5)
+    ("Xodimlarga phishing xat", 5, 4),
+    ("Yamoqlanmagan CMS plagini", 4, 5),
+    ("Admin panelida MFA yo'q", 3, 5),
+    ("Aksiya kunidagi DDoS", 3, 4),
+    ("Sotuvchi kabinetida IDOR", 2, 4),
+    ("Server xonasida suv toshqini", 1, 5),
+]
+
+def daraja(r):
+    if r >= 15:
+        return "KRITIK"
+    if r >= 8:
+        return "YUQORI"
+    return "O'RTA/PAST"
+
+reyestr = sorted(((e * t, nom) for nom, e, t in xavflar), reverse=True)
+for r, nom in reyestr:
+    print(f"{r:>2}  {daraja(r):<10} {nom}")
+  </script></div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Risk = ehtimollik × ta’sir — <b>soddalashtirilgan</b> sifat bahosi. Professional amaliyotda zaifliklar uchun CVSS ballari, aktivlar qiymati va mavjud himoya choralari ham hisobga olinadi (ular 7-ma’ruza va amaliy mashg‘ulotlarda chuqurroq ko‘riladi).</p></div>
+
+  <div class="w-quiz" data-title="STRIDE: tahdidni toping"><script type="application/json">
+  [{"q":"Hujumchi to‘lov so‘rovidagi <code>amount=450000</code> ni <code>amount=450</code> ga o‘zgartirdi. STRIDE bo‘yicha bu qaysi toifa?","o":["Tampering","Spoofing","Repudiation","Denial of service"],"a":0,"e":"Ma’lumot yo‘lda o‘zgartirildi — yaxlitlik buzildi."},
+   {"q":"Sotuvchi «men bu narxni o‘zgartirmaganman» deydi, tizimda esa kim qachon o‘zgartirgani yozilmagan. Bu qaysi muammo?","o":["Repudiation","Information disclosure","Elevation of privilege","Tampering"],"a":0,"e":"Harakatni isbotlovchi audit loglari bo‘lmasa, rad etish mumkin."},
+   {"q":"Mijozlar bazasi zaxirasi ommaviy havola orqali ochiq qolgan. Qaysi OWASP toifasi?","o":["A05 Security Misconfiguration","A03 Injection","A10 SSRF","A08 Integrity Failures"],"a":0,"e":"Noto‘g‘ri sozlangan saqlovchi — klassik misconfiguration."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Kiberhujum turlari" data-sub="3.3-mavzu">
+  <h2>Elektron biznesga qaratilgan phishing, malware, ransomware, spyware, worms va Trojan Horse kabi kiberhujumlar</h2>
+  <p class="lead-p">Har bir hujum turining o‘z «imzosi» bor: qanday kiradi, qanday tarqaladi va nimani nishonga oladi. Ularni farqlash — to‘g‘ri himoya tanlashning birinchi sharti.</p>
+
+  <div class="table-wrap"><div class="cap">3.4-jadval. Hujum turlarining qiyosiy tavsifi</div>
+  <table><thead><tr><th>Turi</th><th>Kirish yo‘li</th><th>Tarqalishi</th><th>Maqsadi</th><th>E-biznesdagi belgisi</th></tr></thead><tbody>
+    <tr><td><b>Phishing</b></td><td>Xat, SMS, messenjer, soxta sayt</td><td>Ommaviy yoki nishonli yuborish</td><td>Login, parol, karta, SMS-kod</td><td>Xaridorlardan «pulim yechildi» shikoyatlari</td></tr>
+    <tr><td><b>Malware</b> (umumiy)</td><td>Ilova, yuklama, zaif xizmat</td><td>Turiga bog‘liq</td><td>Nazorat, ma’lumot, pul</td><td>Antivirus/EDR ogohlantirishlari</td></tr>
+    <tr><td><b>Ransomware</b></td><td>Phishing, RDP/VPN paroli, zaiflik</td><td>Tarmoq ichida yon tomonga harakat</td><td>Shifrlash + ma’lumot o‘g‘irlash, to‘lov</td><td>Fayllar ochilmaydi, to‘lov talabnomasi</td></tr>
+    <tr><td><b>Spyware</b></td><td>Troyan ichida, shubhali ilova</td><td>Odatda ko‘paymaydi</td><td>Kuzatish: klavish bosishlar, ekran, SMS</td><td>Hisob ma’lumotlari sezdirmay sizadi</td></tr>
+    <tr><td><b>Worm</b></td><td>Yamoqlanmagan tarmoq xizmati</td><td><b>O‘zi</b>, avtomatik, juda tez</td><td>Tarqalish, keyin yuk (payload)</td><td>Tarmoq trafigining keskin oshishi</td></tr>
+    <tr><td><b>Troyan</b></td><td>«Foydali» fayl yoki ilova niqobi</td><td>Foydalanuvchi o‘zi ishga tushiradi</td><td>Orqa eshik (backdoor), bank troyani</td><td>Noma’lum tashqi ulanishlar</td></tr>
+  </tbody></table></div>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-xat: Phishing turlari</h4><ul>
+      <li><b>Ommaviy phishing</b> — minglab odamga bir xil «Hisobingiz bloklandi» xati.</li>
+      <li><b>Spear phishing</b> — aniq shaxsga, uning ismi va lavozimi bilan.</li>
+      <li><b>BEC</b> (Business Email Compromise) — rahbar yoki hamkor nomidan «hisob raqamimiz o‘zgardi» xati.</li>
+      <li><b>Smishing / vishing</b> — SMS va telefon qo‘ng‘irog‘i orqali («bank xavfsizlik xizmati»dan).</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qulf: Ransomware hayot sikli</h4><ul>
+      <li>Kirish: phishing yoki MFA’siz masofaviy kirish paroli.</li>
+      <li>Joylashish va yon tomonga harakat: administrator huquqlarini egallash.</li>
+      <li>Zaxira nusxalarni o‘chirish va ma’lumotni tashqariga ko‘chirish.</li>
+      <li>Ko‘p kompyuterda <b>bir vaqtda</b> shifrlash — parallel hujum!</li>
+    </ul></div>
+  </div>
+
+  <h3>O‘yin: fishingmi yoki haqiqiy xabar?</h3>
+  <p>Quyida o‘quv maqsadida tuzilgan 8 ta xabar bor (nomlar va havolalar shartli). Har birini «hujumchi ko‘zi» bilan o‘qing va qaror qiling. Har javobdan keyin «qizil bayroqlar» ko‘rsatiladi.</p>
+  <div class="card" id="m03-phish">
+    <style>
+      #m03-phish .m03-msg{border:1px solid var(--line-2);border-radius:14px;padding:14px 16px;background:var(--surface-2);min-height:120px}
+      #m03-phish .m03-from{font:600 .85rem var(--f-mono);color:var(--accent-2);margin-bottom:6px}
+      #m03-phish .m03-txt{font-size:1rem;line-height:1.55}
+      #m03-phish .m03-link{display:inline-block;margin-top:8px;font:500 .85rem var(--f-mono);color:var(--warn);word-break:break-all}
+      #m03-phish .m03-btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+      #m03-phish .m03-exp{min-height:44px;padding:10px 12px;border-radius:10px;font-size:.94rem}
+      #m03-phish .m03-exp.ok{border-left:4px solid var(--ok);background:rgba(52,211,153,.08)}
+      #m03-phish .m03-exp.no{border-left:4px solid var(--bad);background:rgba(251,113,133,.08)}
+      #m03-phish .m03-bar{height:6px;border-radius:4px;background:var(--surface-2);overflow:hidden;margin-bottom:10px}
+      #m03-phish .m03-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+      #m03-phish .m03-sc{font:700 .9rem var(--f-mono);color:var(--muted)}
+    </style>
+    <h4 style="margin-top:0">:ik-ayg-oqchi: Fishing detektori</h4>
+    <div class="m03-bar"><i></i></div>
+    <div class="m03-msg"><div class="m03-from"></div><div class="m03-txt"></div><span class="m03-link"></span></div>
+    <div class="m03-btns">
+      <button class="btn sm" type="button" data-v="1">Fishing</button>
+      <button class="btn sm" type="button" data-v="0">Haqiqiy</button>
+    </div>
+    <div class="m03-exp"></div>
+    <div class="row"><span class="m03-sc"></span><button class="btn sm primary m03-next" type="button">Keyingisi</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-phish'); if(!w) return;
+    var Q=[
+      {f:'SMS: +998 9X XXX XX XX',t:'Payme: Hisobingiz vaqtincha bloklandi. 24 soat ichida tasdiqlamasangiz, mablag‘ muzlatiladi.',l:'http://payme-uz.verify-account.top/login',p:1,e:'Qizil bayroqlar: oddiy raqamdan kelgan SMS, shoshiltirish («24 soat»), qo‘rqitish, domen payme.uz emas, https yo‘q.'},
+      {f:'Click (rasmiy qisqa raqam)',t:'To‘lov: 45 000 so‘m. Uzcard *4821. Balans: 312 400 so‘m.',l:'',p:0,e:'Havola yo‘q, hech narsa so‘ralmayapti — oddiy tranzaksiya xabari. Agar bu to‘lovni siz qilmagan bo‘lsangiz, ilovani o‘zingiz ochib tekshirasiz.'},
+      {f:'Telegram: «Uzum Market | Sovg‘alar»',t:'Tabriklaymiz! Siz 1 000 000 so‘mlik sovg‘a yutdingiz. Olish uchun karta raqami va SMS-kodni kiriting.',l:'https://uzum-sovga.online/olish',p:1,e:'Qizil bayroqlar: siz qatnashmagan «yutuq», SMS-kod so‘ralmoqda (hech bir xizmat SMS-kodni so‘ramaydi!), domen uzum.uz emas.'},
+      {f:'buxgalteriya@hamkor-firma.uz',t:'Assalomu alaykum. Hisob raqamimiz o‘zgardi, iltimos bugungi to‘lovni yangi rekvizitlarga o‘tkazing. Rahbar telefonda emas, shoshilinch.',l:'',p:1,e:'Klassik BEC: rekvizit o‘zgarishi + shoshilinch + tekshirish imkonini cheklash. Qoida: rekvizit o‘zgarishini <b>ma’lum telefon raqami</b> orqali tasdiqlang.'},
+      {f:'noreply@github.com',t:'Sizning hisobingizga yangi SSH kalit qo‘shildi. Agar bu siz bo‘lmasangiz, xavfsizlik sozlamalarini tekshiring.',l:'https://github.com/settings/keys',p:0,e:'Domen to‘g‘ri, havola rasmiy sozlamalar sahifasiga olib boradi, parol so‘ralmaydi. Bunday ogohlantirishlar foydali — e’tiborsiz qoldirmang.'},
+      {f:'IT bo‘limi <it-support@company-helpdesk.co>',t:'Pochta qutingiz to‘ldi. Hajmni oshirish uchun korporativ login va parolingizni 30 daqiqa ichida tasdiqlang.',l:'http://company-helpdesk.co/owa/auth',p:1,e:'Qizil bayroqlar: tashqi domen (kompaniya domeni emas), parol so‘ralmoqda, vaqt bosimi. IT bo‘limi hech qachon parolni xat orqali so‘ramaydi.'},
+      {f:'my.gov.uz',t:'Arizangiz ko‘rib chiqildi. Natijani shaxsiy kabinetingizda ko‘rishingiz mumkin.',l:'https://my.gov.uz',p:0,e:'Rasmiy domen, https, hech narsa yuklab olish yoki kod kiritish so‘ralmaydi. Baribir eng xavfsiz yo‘l — saytni o‘zingiz yozib ochish.'},
+      {f:'Kuryer xizmati',t:'Posilkangiz yetkazilmadi. Manzilni yangilash uchun ilovani o‘rnating: Yetkazish.apk',l:'https://dostavka-track.site/Yetkazish.apk',p:1,e:'Qizil bayroqlar: .apk fayl rasmiy do‘kondan emas — bu Android troyani (ko‘pincha SMS-kodlarni o‘g‘irlaydi). Rasmiy ilovalar faqat Google Play / App Store’dan.'}
+    ];
+    var o=Q.map(function(_,i){return i;}).sort(function(){return Math.random()-.5;}), i=0, ok=0, done=false;
+    function $(c){return w.querySelector(c);}
+    var B=w.querySelectorAll('.m03-btns button'), ex=$('.m03-exp'), nx=$('.m03-next');
+    function show(){
+      if(i>=Q.length){ $('.m03-from').textContent='Natija'; $('.m03-txt').innerHTML='<b>'+ok+' / '+Q.length+'</b> to‘g‘ri. '+(ok>=7?':ik-kubok: Siz SOC tahlilchisi darajasidasiz! <span class="xp">+30 XP</span>':'Qizil bayroqlarni yana bir bor ko‘rib chiqing va qayta urinib ko‘ring.'); $('.m03-link').textContent=''; ex.textContent=''; ex.className='m03-exp'; nx.textContent='Qaytadan'; [].forEach.call(B,function(b){b.disabled=true;}); $('.m03-bar i').style.width='100%'; return; }
+      var q=Q[o[i]]; done=false; $('.m03-from').textContent=(i+1)+'/'+Q.length+' · '+q.f; $('.m03-txt').textContent=q.t; $('.m03-link').textContent=q.l?('Havola: '+q.l):'';
+      ex.textContent=''; ex.className='m03-exp'; nx.textContent='Keyingisi'; [].forEach.call(B,function(b){b.disabled=false;});
+      $('.m03-sc').textContent='To‘g‘ri: '+ok; $('.m03-bar i').style.width=(i/Q.length*100)+'%';
+    }
+    [].forEach.call(B,function(b){ b.addEventListener('click',function(){
+      if(done) return; done=true; var q=Q[o[i]], v=+b.getAttribute('data-v');
+      if(v===q.p){ ok++; ex.className='m03-exp ok'; ex.innerHTML=':ik-ok: To‘g‘ri. '+q.e; } else { ex.className='m03-exp no'; ex.innerHTML=':ik-xato: Noto‘g‘ri. '+q.e; }
+      [].forEach.call(B,function(x){x.disabled=true;}); $('.m03-sc').textContent='To‘g‘ri: '+ok;
+    }); });
+    nx.addEventListener('click',function(){ if(i>=Q.length){ i=0; ok=0; o.sort(function(){return Math.random()-.5;}); show(); return; } if(!done){ ex.className='m03-exp no'; ex.textContent='Avval javobni tanlang.'; return; } i++; show(); });
+    show();
+  })();
+  </script>
+
+  <h3>Havolani avtomatik baholash: evristik qoidalar</h3>
+  <p>Pochta shlyuzlari har bir xatdagi havolani soniyaning ulushida baholaydi. Eng sodda usul — <b>evristik ballar</b>: har bir shubhali belgi uchun ball qo‘shiladi. Quyidagi topshiriqda shunday baholagichni o‘zingiz yozasiz.</p>
+  <div class="table-wrap"><div class="cap">3.5-jadval. Baholash qoidalari</div>
+  <table><thead><tr><th>Belgi</th><th>Ball</th><th>Nega shubhali?</th></tr></thead><tbody>
+    <tr><td>URL <code>https://</code> bilan boshlanmaydi</td><td>+1</td><td>Shifrlanmagan aloqa (lekin https ham kafolat emas!)</td></tr>
+    <tr><td>URL’da <code>@</code> bor</td><td>+2</td><td><code>http://uzum.uz@evil.example/</code> — haqiqiy xost <code>@</code> dan keyingi qism</td></tr>
+    <tr><td>Xost — IP-manzil</td><td>+2</td><td>Qonuniy do‘konlar domen nomidan foydalanadi</td></tr>
+    <tr><td>URL’da login, verify, bonus, sovga, free, update so‘zlaridan biri</td><td>+1</td><td>Phishing sahifalarining tipik so‘zlari</td></tr>
+    <tr><td>Xostda brend nomi (uzum, payme, click) bor, lekin xost rasmiy domen (uzum.uz, payme.uz, click.uz) yoki uning subdomeni emas</td><td>+3</td><td>Brendga taqlid — eng kuchli belgi</td></tr>
+  </tbody></table></div>
+  <div class="w-py" data-title="Topshiriq: phishing havola baholagichi" data-stdin="http://uzum-sovga.top/login" data-rows="22" data-desc="URL kiritiladi. Ikki qator chiqaring: «Ball: X» va «Xulosa: …». 4 va undan ko‘p — «Phishing ehtimoli yuqori», 2–3 — «Shubhali», 0–1 — «Xavfsiz ko‘rinadi».">
+  <script type="text/plain" class="kod">
+url = input().strip()
+past = url.lower()
+# 1) xostni ajrating: "://" dan keyin, birinchi "/" gacha;
+#    agar "@" bo'lsa - xost "@" dan keyingi qism; ":port" ni olib tashlang
+# 2) qoidalar bo'yicha ballni hisoblang
+ball = 0
+
+print("Ball:", ball)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"https://uzum.uz/uz/product/123","out":"Ball: 0\nXulosa: Xavfsiz ko‘rinadi","nom":"rasmiy sayt"},{"in":"http://uzum-sovga.top/login","out":"Ball: 5\nXulosa: Phishing ehtimoli yuqori","nom":"brend taqlidi"},{"in":"http://192.168.4.7/payme/verify","out":"Ball: 4\nXulosa: Phishing ehtimoli yuqori","nom":"IP-manzil"},{"in":"https://click.uz@secure-pay.example.com/","out":"Ball: 2\nXulosa: Shubhali","nom":"@ hiylasi"},{"in":"https://my.payme.uz/login","out":"Ball: 1\nXulosa: Xavfsiz ko‘rinadi","nom":"rasmiy subdomen"},{"in":"https://PAYME.uz.bonus-free.xyz:8443/a","out":"Ball: 4\nXulosa: Phishing ehtimoli yuqori","nom":"aldamchi subdomen va port"}]</script>
+  <script type="text/plain" class="yechim">
+url = input().strip()
+past = url.lower()
+ball = 0
+if not past.startswith("https://"):
+    ball += 1
+qolgan = past.split("://", 1)[1] if "://" in past else past
+xost = qolgan.split("/", 1)[0]
+if "@" in past:
+    ball += 2
+xost = xost.split("@")[-1].split(":")[0]
+qismlar = xost.split(".")
+if len(qismlar) == 4 and all(q.isdigit() for q in qismlar):
+    ball += 2
+sozlar = ["login", "verify", "bonus", "sovga", "free", "update"]
+if any(s in past for s in sozlar):
+    ball += 1
+rasmiy = {"uzum": "uzum.uz", "payme": "payme.uz", "click": "click.uz"}
+for brend, domen in rasmiy.items():
+    if brend in xost and not (xost == domen or xost.endswith("." + domen)):
+        ball += 3
+        break
+print("Ball:", ball)
+if ball >= 4:
+    print("Xulosa: Phishing ehtimoli yuqori")
+elif ball >= 2:
+    print("Xulosa: Shubhali")
+else:
+    print("Xulosa: Xavfsiz ko‘rinadi")
+  </script></div>
+  <div class="callout tip"><span class="ct">Hayotda</span><p>Haqiqiy pochta filtrlari yuzlab belgidan, domen yoshi va obro‘sidan, mashinali o‘qitish modellaridan foydalanadi. Kuniga milliardlab xat keladigan provayderlar bu tekshiruvni <b>klasterdagi minglab parallel ishchida</b> bajaradi: har bir xat boshqalaridan mustaqil baholanadi, ya’ni vazifa deyarli to‘liq parallellashadi.</p></div>
+
+  <h3>Worm nega bunchalik tez tarqaladi?</h3>
+  <p>Worm har bir zararlangan kompyuterni yangi «hujumchi»ga aylantiradi: u ham boshqa manzillarni skanerlay boshlaydi. Bu — <b>parallel hujum</b>, uning tezligi zararlanganlar soniga proporsional o‘sadi. 2017-yilgi WannaCry shu tarzda Windows’ning yamoqlanmagan SMBv1 zaifligi (MS17-010, EternalBlue eksployti) orqali bir necha kunda 150 dan ortiq mamlakatdagi kompyuterlarga tarqalgan. Quyidagi model buni soddalashtirib ko‘rsatadi.</p>
+  <div class="w-py" data-title="Worm tarqalish modeli" data-desc="yamoq ulushini 0.5 va 0.9 ga, skan sonini 1 ga o‘zgartirib ko‘ring. Yamoqlangan kompyuterlar epidemiyani qanday to‘xtatadi?">
+  <script type="text/plain" class="kod">
+import random
+random.seed(7)
+
+N = 2000          # tarmoqdagi kompyuterlar
+yamoq = 0.30      # yamoq o'rnatilganlar ulushi (zararlanmaydi)
+skan = 3          # har zararlangan kompyuter bir qadamda nechta manzilni sinaydi
+
+holat = ["toza"] * N
+for i in range(N):
+    if random.random() < yamoq:
+        holat[i] = "yamoqli"
+holat[holat.index("toza")] = "zararlangan"
+
+for qadam in range(1, 13):
+    hujumchilar = [i for i in range(N) if holat[i] == "zararlangan"]
+    for _ in hujumchilar:              # hammasi BIR VAQTDA skanerlaydi
+        for _ in range(skan):
+            j = random.randrange(N)
+            if holat[j] == "toza":
+                holat[j] = "zararlangan"
+    z = holat.count("zararlangan")
+    print(f"{qadam:>2}-qadam: zararlangan {z:>4}  " + "#" * (z * 40 // N))
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Himoya mexanizmlari" data-sub="3.4-mavzu">
+  <h2>Elektron biznes tizimlarini himoyalash va xavfsizlik tahdidlarining oldini olish mexanizmlari</h2>
+  <p class="lead-p">Yagona «sehrli» himoya yo‘q. Shuning uchun <b>ko‘p qatlamli himoya</b> (defense in depth) qo‘llanadi: bir qatlam o‘tkazib yuborgan hujumni keyingisi to‘xtatadi.</p>
+
+  <div class="table-wrap"><div class="cap">3.6-jadval. Himoya qatlamlari va ular to‘xtatadigan hujumlar</div>
+  <table><thead><tr><th>Qatlam</th><th>Mexanizmlar</th><th>Asosan nimaga qarshi</th></tr></thead><tbody>
+    <tr><td>Odamlar</td><td>Xavfsizlik bo‘yicha o‘qitish, phishing mashqlari, «ikki kishi tasdig‘i» qoidasi</td><td>Phishing, BEC, troyanlar</td></tr>
+    <tr><td>Pochta va veb</td><td>SPF, DKIM, DMARC; havola va ilova filtrlari; WAF</td><td>Domen soxtalashtirish, zararli ilovalar, in’ektsiyalar</td></tr>
+    <tr><td>Kirish nazorati</td><td>MFA, eng kam huquq tamoyili, kuchli parol siyosati, login urinishlarini cheklash</td><td>Parol tanlash, credential stuffing, huquqni oshirish</td></tr>
+    <tr><td>Qurilmalar</td><td>Yamoqlarni boshqarish, EDR/antivirus, ilovalar oq ro‘yxati</td><td>Worm, malware, spyware</td></tr>
+    <tr><td>Tarmoq</td><td>Segmentatsiya, xavfsizlik devori, IDS/IPS, DDoS himoyasi</td><td>Worm tarqalishi, yon tomonga harakat, DDoS</td></tr>
+    <tr><td>Ma’lumotlar</td><td>Shifrlash, 3-2-1 zaxiralash (oflayn nusxa bilan), tiklashni sinash</td><td>Ransomware, sizish</td></tr>
+    <tr><td>Monitoring</td><td>Markaziy loglar, SIEM, SOC, hodisaga javob berish rejasi</td><td>Hamma turlar — erta aniqlash</td></tr>
+  </tbody></table></div>
+
+  <div class="callout def"><span class="ct">3-2-1 qoidasi</span><p>Ma’lumotning kamida <b>3</b> nusxasi, <b>2</b> xil saqlash vositasida, ulardan <b>1</b> tasi boshqa joyda (va ransomware yeta olmaydigan oflayn yoki o‘zgartirib bo‘lmaydigan holatda). Zaxira faqat <b>tiklash sinovdan o‘tgan</b> bo‘lsagina zaxira hisoblanadi.</p></div>
+
+  <h3>Hodisaga javob berish bosqichlari</h3>
+  <p>Hujum baribir sodir bo‘lishi mumkin. NIST tavsiyalarida (SP 800-61) hodisaga javob berish sikli bosqichlarga bo‘lingan. Ularni to‘g‘ri tartibga keltiring:</p>
+  <div class="w-order" data-title="Incident response tartibi" data-desc="Bosqichlarni sudrang yoki ↑ ↓ tugmalarini bosing."><script type="application/json">
+  ["Tayyorgarlik: reja, jamoa, aloqa ro‘yxati, zaxiralar, mashqlar","Aniqlash va tahlil: SIEM ogohlantirishi, hodisani tasdiqlash va baholash","Cheklash (containment): zararlangan serverlarni tarmoqdan ajratish","Yo‘q qilish (eradication): zararli dastur va orqa eshiklarni tozalash","Tiklash (recovery): toza zaxiradan tiklash va monitoringni kuchaytirish","Hodisadan keyingi tahlil: xulosalar, jarayon va himoyani yaxshilash"]
+  </script></div>
+
+  <h3>SOC ichida: millionlab hodisani parallel tekshirish</h3>
+  <p>Kichik onlayn do‘kon ham kuniga yuz minglab log yozuvi hosil qiladi; yirik platformada esa bu raqam milliardlarga yetadi. Bunday oqimni bitta jarayon ketma-ket tekshira olmaydi — ma’lumot bo‘laklarga bo‘linib, ko‘p ishchida <b>parallel</b> qayta ishlanadi (map), keyin natijalar birlashtiriladi (reduce). Lekin tezlanish cheksiz emas: ishning bir qismi baribir ketma-ket bajariladi (bo‘laklarga ajratish, natijani birlashtirish, hisobot). Buni <b>Amdal qonuni</b> ifodalaydi:</p>
+  <div class="callout def"><span class="ct">Amdal qonuni</span><p>S(N) = 1 / ((1 − p) + p / N), bu yerda <b>p</b> — parallellashadigan ulush, <b>N</b> — ishchilar soni. N → ∞ bo‘lganda S → 1 / (1 − p). Masalan, p = 0,95 bo‘lsa, minglab yadro bilan ham tezlanish 20 martadan oshmaydi.</p></div>
+
+  <div class="card" id="m03-amd">
+    <style>
+      #m03-amd .m03-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:10px}
+      #m03-amd label{display:block;font-size:.9rem;color:var(--text-2)}
+      #m03-amd input[type=range]{width:100%;accent-color:var(--accent)}
+      #m03-amd .m03-v{font:700 1.05rem var(--f-mono);color:var(--accent)}
+      #m03-amd .m03-cv{width:100%;height:220px;display:block;border-radius:12px;background:var(--code-bg)}
+      #m03-amd .m03-wk{display:grid;gap:4px;margin-top:10px}
+      #m03-amd .m03-row{display:flex;align-items:center;gap:8px;font:600 .75rem var(--f-mono);color:var(--muted)}
+      #m03-amd .m03-tr{flex:1;height:12px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+      #m03-amd .m03-tr i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+      #m03-amd .m03-tr.ser i{background:var(--warn)}
+      #m03-amd .m03-out{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font:500 .9rem var(--f-mono);white-space:pre-wrap}
+    </style>
+    <h4 style="margin-top:0">:ik-tez: Pochta skaneri: Amdal qonuni simulyatori</h4>
+    <p style="margin-top:0;font-size:.93rem">Vazifa: 1 000 000 ta xatni tekshirish. Bitta ishchi bir xatni 2 ms da tekshiradi (ketma-ket jami ≈ 33 daqiqa).</p>
+    <div class="m03-ctl">
+      <div><label>Ishchilar (yadrolar) soni N: <span class="m03-v m03-nv">8</span></label><input type="range" class="m03-n" min="1" max="64" value="8" aria-label="Ishchilar soni"></div>
+      <div><label>Ketma-ket ulush (1 − p): <span class="m03-v m03-sv">5%</span></label><input type="range" class="m03-s" min="0" max="50" value="5" aria-label="Ketma-ket ulush"></div>
+    </div>
+    <canvas class="m03-cv" width="640" height="220"></canvas>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m03-run" type="button">:ik-ijro: Skanerlashni boshlash</button></div>
+    <div class="m03-wk"></div>
+    <div class="m03-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-amd'); if(!w) return;
+    var nI=w.querySelector('.m03-n'), sI=w.querySelector('.m03-s'), cv=w.querySelector('.m03-cv'), out=w.querySelector('.m03-out'), wk=w.querySelector('.m03-wk');
+    var T1=1000000*0.002, anim=null;
+    function S(n,s){ return 1/(s+(1-s)/n); }
+    function fmt(t){ return t>=60?(t/60).toFixed(1)+' daqiqa':t.toFixed(1)+' s'; }
+    function draw(){
+      var n=+nI.value, s=+sI.value/100, c=cv.getContext('2d'), W=cv.width, H=cv.height;
+      w.querySelector('.m03-nv').textContent=n; w.querySelector('.m03-sv').textContent=sI.value+'%';
+      c.clearRect(0,0,W,H); var L=44,B=H-28,R=W-14,T=14, ymax=Math.max(8,Math.min(64,s>0?1/s:64));
+      ymax=Math.ceil(ymax/8)*8;
+      c.strokeStyle='rgba(255,255,255,.15)'; c.fillStyle='#A6C3BA'; c.font='11px JetBrains Mono, monospace'; c.lineWidth=1;
+      for(var y=0;y<=ymax;y+=ymax/4){ var py=B-(B-T)*y/ymax; c.beginPath(); c.moveTo(L,py); c.lineTo(R,py); c.stroke(); c.fillText(y.toFixed(0)+'x',6,py+4); }
+      for(var x=1;x<=64;x*=2){ var px=L+(R-L)*(x-1)/63; c.fillText(x,px-4,H-10); }
+      c.strokeStyle='rgba(56,189,248,.6)'; c.setLineDash([5,4]); c.beginPath(); c.moveTo(L,B-(B-T)*1/ymax); c.lineTo(R,B-(B-T)*Math.min(64,ymax)/ymax); c.stroke(); c.setLineDash([]);
+      c.strokeStyle='#22E3A0'; c.lineWidth=2.5; c.beginPath();
+      for(var k=1;k<=64;k++){ var px2=L+(R-L)*(k-1)/63, py2=B-(B-T)*Math.min(S(k,s),ymax)/ymax; if(k===1) c.moveTo(px2,py2); else c.lineTo(px2,py2); } c.stroke();
+      var cx=L+(R-L)*(n-1)/63, cy=B-(B-T)*S(n,s)/ymax; c.fillStyle='#FBBF24'; c.beginPath(); c.arc(cx,cy,5,0,7); c.fill();
+      c.fillStyle='#E6F4EF'; c.fillText('S('+n+') = '+S(n,s).toFixed(2)+'x', Math.min(cx+8,R-110), Math.max(cy-8,T+10));
+      c.fillStyle='#A6C3BA'; c.fillText('kesik chiziq: ideal S = N', L+6, T+12);
+      var tp=T1/S(n,s);
+      out.textContent='Tezlanish S = '+S(n,s).toFixed(2)+'x   |   vaqt: '+fmt(tp)+' (ketma-ket: '+fmt(T1)+')\nSamaradorlik E = S/N = '+(S(n,s)/n*100).toFixed(0)+'%   |   nazariy chegara 1/(1-p) = '+(s>0?(1/s).toFixed(1)+'x':'cheksiz');
+    }
+    function run(){
+      if(anim) clearTimeout(anim);
+      var n=+nI.value, s=+sI.value/100, show=Math.min(n,16), html='<div class="m03-row"><span style="width:62px">ketma-ket</span><div class="m03-tr ser"><i></i></div></div>';
+      for(var i=0;i<show;i++) html+='<div class="m03-row"><span style="width:62px">ishchi '+(i+1)+'</span><div class="m03-tr"><i></i></div></div>';
+      if(n>show) html+='<div class="m03-row">… va yana '+(n-show)+' ta ishchi</div>';
+      wk.innerHTML=html;
+      var ser=wk.querySelector('.m03-tr.ser i'), par=wk.querySelectorAll('.m03-tr:not(.ser) i');
+      var total=s+(1-s)/n, dur=2600, t0=Date.now();
+      function step(){ var f=Math.min(1,(Date.now()-t0)/dur), t=f*total;
+        var a=s>0?Math.min(1,t/s):1; ser.style.width=(a*100)+'%';
+        var b=t>s?Math.min(1,(t-s)/((1-s)/n)):0; [].forEach.call(par,function(x,j){ x.style.width=Math.min(100,b*100*(0.92+0.08*((j*37)%10)/10))+'%'; });
+        if(f<1) anim=setTimeout(step,30); else { [].forEach.call(par,function(x){x.style.width='100%';}); }
+      }
+      anim=setTimeout(step,30);
+    }
+    nI.addEventListener('input',draw); sI.addEventListener('input',draw); w.querySelector('.m03-run').addEventListener('click',run);
+    draw();
+  })();
+  </script>
+  <p>Tajriba qiling: ketma-ket ulushni 0% ga qo‘ysangiz, grafik ideal chiziq bilan ustma-ust tushadi. 20% da esa 64 ishchi bilan ham tezlanish 5 martadan oshmaydi. <b>Xulosa:</b> parallel himoya tizimini loyihalashda ishchilar sonini oshirishdan oldin ketma-ket «tor bo‘g‘iz»ni (yagona baza, yagona navbat, yagona hisobot generatori) kamaytirish kerak.</p>
+
+  <h3>Map-reduce: SPF tekshiruvidan o‘tmagan xatlarni sanash</h3>
+  <p>Quyidagi kod pochta loglarini 4 ta «ishchi»ga bo‘lib beradi. Har bir ishchi o‘z bo‘lagida SPF tekshiruvi muvaffaqiyatsiz bo‘lgan xatlarni domen bo‘yicha sanaydi (<b>map</b>), so‘ng natijalar birlashtiriladi (<b>reduce</b>). Brauzerdagi Python haqiqiy parallel jarayonlarni ishga tushira olmaydi, shuning uchun ishchilar ketma-ket chaqiriladi — lekin ular bir-biriga bog‘liq emas, demak real klasterda bir vaqtda ishlay oladi.</p>
+  <div class="w-py" data-title="Map-reduce: pochta loglari" data-desc="ISHCHI ni 2 yoki 8 ga o‘zgartiring — yakuniy natija o‘zgarmasligi kerak. Bu map-reduce to‘g‘riligining asosiy belgisi.">
+  <script type="text/plain" class="kod">
+loglar = """from=info@uzum.uz spf=pass
+from=support@payme-uz.top spf=fail
+from=hr@company.uz spf=pass
+from=noreply@payme-uz.top spf=fail
+from=bonus@uzum-sovga.online spf=fail
+from=ceo@company-helpdesk.co spf=fail
+from=news@kun.uz spf=pass
+from=pay@payme-uz.top spf=fail
+from=gift@uzum-sovga.online spf=fail""".split("\n")
+
+ISHCHI = 4
+
+def map_bosqich(bolak):                  # har bir ishchida mustaqil bajariladi
+    sanoq = {}
+    for qator in bolak:
+        manzil, spf = qator.split()
+        domen = manzil.split("@")[1]
+        if spf == "spf=fail":
+            sanoq[domen] = sanoq.get(domen, 0) + 1
+    return sanoq
+
+def reduce_bosqich(natijalar):           # ketma-ket qism
+    jami = {}
+    for s in natijalar:
+        for d, k in s.items():
+            jami[d] = jami.get(d, 0) + k
+    return jami
+
+bolaklar = [loglar[i::ISHCHI] for i in range(ISHCHI)]
+oraliq = [map_bosqich(b) for b in bolaklar]
+for i, r in enumerate(oraliq, 1):
+    print(f"ishchi {i}: {r}")
+for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
+    print(f"BLOKLASH NOMZODI: {d} ({k} ta)")
+  </script></div>
+
+  <div class="w-match" data-title="Hujum va eng samarali himoya"><script type="application/json">
+  [["Rahbar nomidan «rekvizit o‘zgardi» xati (BEC)","Rekvizit o‘zgarishini mustaqil kanal orqali tasdiqlash"],["Sizib chiqqan parollar bilan ommaviy kirish urinishlari","MFA va login urinishlarini cheklash"],["Yamoqlanmagan SMB orqali tarqaluvchi worm","Yamoqlarni boshqarish va tarmoq segmentatsiyasi"],["Fayllarni shifrlovchi ransomware","Oflayn/o‘zgarmas zaxira va tiklashni sinash"],["Soxta domen nomidan xatlar yuborish","SPF, DKIM, DMARC"],["Qidiruv maydoni orqali SQL in’ektsiya","Parametrlangan so‘rovlar va WAF"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri fikr</th><th>Nega xato?</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Saytda qulfcha (https) bor — demak xavfsiz»</td><td>Phishing saytlari ham bepul TLS sertifikat oladi</td><td>https — faqat kanal shifrlangani; domen nomini tekshiring</td></tr>
+    <tr><td>«Antivirus bor — yetadi»</td><td>Phishing va BEC zararli dasturisiz ishlaydi</td><td>Ko‘p qatlamli himoya: odamlar + jarayonlar + texnologiya</td></tr>
+    <tr><td>«Zaxira bor — ransomware qo‘rqinchli emas»</td><td>Tarmoqqa ulangan zaxira ham shifrlanadi; zamonaviy guruhlar ma’lumotni o‘g‘irlab ham ketadi</td><td>Oflayn/o‘zgarmas nusxa, shifrlash, tiklashni muntazam sinash</td></tr>
+    <tr><td>«Worm va troyan — bir xil narsa»</td><td>Worm o‘zi tarqaladi, troyan foydalanuvchi tomonidan ishga tushiriladi</td><td>Worm’ga qarshi — yamoq va segmentatsiya; troyanga — o‘qitish va ilova nazorati</td></tr>
+    <tr><td>«Yadrolarni 2 baravar ko‘paytirsak, log tahlili 2 baravar tezlashadi»</td><td>Ketma-ket qism tezlashmaydi (Amdal qonuni)</td><td>Avval ketma-ket «tor bo‘g‘iz»ni kamaytiring</td></tr>
+    <tr><td>«Kichik do‘kon hujumchiga qiziq emas»</td><td>Ko‘p hujumlar avtomatlashtirilgan va nishon tanlamaydi</td><td>Asosiy gigiyena: MFA, yamoqlar, zaxira — har qanday hajmda</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>E-biznes — barcha raqamli biznes jarayonlari; e-tijorat — uning savdo qismi. Modellar: B2C, B2B, C2C, B2G.</li>
+    <li>Zaiflik — kamchilik, tahdid — uni ishlatishi mumkin bo‘lgan manba, risk ≈ ehtimollik × ta’sir.</li>
+    <li>CIA: maxfiylik, yaxlitlik, mavjudlik. Tahdidlarni tasniflash — STRIDE; veb zaifliklari — OWASP Top 10.</li>
+    <li>Worm o‘zi tarqaladi, troyan niqob ostida ishga tushiriladi, spyware kuzatadi, ransomware shifrlaydi va tovlamachilik qiladi.</li>
+    <li>Himoya — ko‘p qatlamli: MFA, yamoq, segmentatsiya, SPF/DKIM/DMARC, 3-2-1 zaxira, SIEM/SOC, o‘qitish.</li>
+    <li>Parallel tahlil tezlanishi Amdal qonuni bilan cheklanadi: S = 1 / ((1 − p) + p/N).</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-telefon:</span><b>Telefoningizda</b>«Sovg‘a yutdingiz, SMS-kodni yuboring» — klassik phishing. Hech bir bank va to‘lov tizimi SMS-kodni so‘ramaydi.</div>
+    <div><span class="e">:ik-savat:</span><b>Onlayn do‘konda</b>Aksiya kuni sayt ko‘p parallel serverda ishlaydi; WAF va DDoS himoyasi ham taqsimlangan tugunlarda turadi.</div>
+    <div><span class="e">:ik-qalqon:</span><b>SOC markazida</b>Millionlab log yozuvi map-reduce uslubida parallel tahlil qilinadi, tahlilchi faqat yuqori xavfli ogohlantirishlarni ko‘radi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Troyan o‘zini tarmoq orqali avtomatik ko‘paytiradi.","a":false,"e":"Bu worm’ning xossasi. Troyan foydali dastur niqobida foydalanuvchi tomonidan ishga tushiriladi."},
+   {"s":"BEC hujumi uchun zararli dastur shart emas.","a":true,"e":"Ijtimoiy muhandislik va soxta yoki egallangan pochta qutisi yetarli."},
+   {"s":"p = 0,9 bo‘lsa, Amdal qonuni bo‘yicha maksimal tezlanish 10 marta.","a":true,"e":"1 / (1 − 0,9) = 10."},
+   {"s":"Zaxira nusxa tarmoqqa doimiy ulangan bo‘lsa, ransomware unga yeta olmaydi.","a":false,"e":"Aksincha, tarmoqdagi zaxiralar ko‘pincha birinchi bo‘lib o‘chiriladi yoki shifrlanadi."},
+   {"s":"Map-reduce’da ishchilar sonini o‘zgartirish yakuniy natijani o‘zgartirmasligi kerak.","a":true,"e":"Map bosqichlari mustaqil, reduce esa natijalarni to‘liq birlashtiradi."}]
+  </script></div>
+  <div class="w-match" data-title="Zararli dastur va uning belgisi"><script type="application/json">
+  [["Ransomware","Fayllar shifrlangan, to‘lov talabnomasi"],["Spyware","Klavish bosishlar va ekran sezdirmay yozib olinadi"],["Worm","Tarmoq trafigi keskin oshadi, zararlanganlar soni eksponensial o‘sadi"],["Troyan","«Hisob-faktura.pdf.exe» ochilgach orqa eshik paydo bo‘ladi"],["Phishing","Soxta login sahifasi orqali parollar yig‘iladi"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="3-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Elektron biznes va elektron tijorat o‘rtasidagi to‘g‘ri munosabat qaysi?","o":["E-tijorat — e-biznesning savdo qismi","Ular sinonim","E-biznes — e-tijoratning bir qismi","Ular umuman bog‘liq emas"],"a":0,"e":"E-biznes kengroq: ichki jarayonlar, ta’minot, HR va boshqalar."},
+   {"q":"«Risk» tushunchasining eng to‘g‘ri soddalashtirilgan ifodasi qaysi?","o":["Ehtimollik × ta’sir","Zaifliklar soni","Tahdidlar soni + zaifliklar soni","Himoya vositalari narxi"],"a":0,"e":"Risk tahdid ro‘y berish ehtimoli va zarar kattaligini birlashtiradi."},
+   {"q":"URL’dagi <code>order_id</code> ni o‘zgartirib, boshqa xaridor buyurtmasini ko‘rish qaysi OWASP toifasiga kiradi?","o":["A01 Broken Access Control","A03 Injection","A02 Cryptographic Failures","A09 Logging Failures"],"a":0,"e":"Server foydalanuvchining shu obyektga huquqini tekshirmagan (IDOR)."},
+   {"q":"Qaysi zararli dastur foydalanuvchi aralashuvisiz tarmoq orqali o‘zini ko‘paytiradi?","o":["Worm","Troyan","Spyware","Adware"],"a":0,"e":"Worm — o‘zi tarqaluvchi dastur."},
+   {"q":"WannaCry (2017) asosan qaysi zaiflikdan foydalanib tarqalgan?","o":["Windows SMBv1 zaifligi (MS17-010, EternalBlue)","Veb-brauzerdagi XSS","Wi-Fi WPA2 zaifligi","SQL in’ektsiya"],"a":0,"e":"Yamoqlanmagan SMBv1 xizmati orqali worm sifatida tarqaldi."},
+   {"q":"«Ikki karra tovlamachilik» (double extortion) nimani anglatadi?","o":["Fayllar shifrlanadi va o‘g‘irlangan ma’lumotni oshkor qilish bilan qo‘rqitiladi","To‘lov ikki marta so‘raladi","Ikki xil antivirus o‘chiriladi","Ikki kompyuter bir vaqtda zararlanadi"],"a":0,"e":"Zaxiradan tiklash endi yetarli emas — sizish xavfi qoladi."},
+   {"q":"Soxta domen nomidan xat yuborishga qarshi qaysi texnologiyalar ishlatiladi?","o":["SPF, DKIM, DMARC","RAID, NAS, SAN","VLAN, STP, OSPF","JPEG, PNG, GIF"],"a":0,"e":"Ular yuboruvchi serverni va xat imzosini tekshiradi."},
+   {"q":"p = 0,8 va N = 4 bo‘lsa, Amdal qonuni bo‘yicha tezlanish qancha?","o":["2,5","4","3,2","5"],"a":0,"e":"1 / (0,2 + 0,8/4) = 1 / 0,4 = 2,5."},
+   {"q":"Hodisaga javob berishda zararlangan serverni tarmoqdan ajratish qaysi bosqich?","o":["Cheklash (containment)","Tayyorgarlik","Hodisadan keyingi tahlil","Aniqlash"],"a":0,"e":"Tarqalishni to‘xtatish — cheklash bosqichi."},
+   {"q":"Nega pochta xatlarini phishingga tekshirish vazifasi yaxshi parallellashadi?","o":["Har bir xat boshqalaridan mustaqil baholanadi","Xatlar har doim bir xil hajmda","Parallel hisoblash shifrlashni o‘chiradi","Bitta yadro har doim sekin"],"a":0,"e":"Mustaqil vazifalar (embarrassingly parallel) ishchilarga oson taqsimlanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Elektron biznes nima va u elektron tijoratdan nimasi bilan farq qiladi?</summary><p>E-biznes — tashkilotning barcha biznes jarayonlarini raqamli tarmoqlar va axborot tizimlari orqali yuritish; e-tijorat — uning faqat onlayn sotish-sotib olish qismi.</p></details>
+    <details class="qa"><summary>E-biznesning asosiy modellarini misollar bilan ayting.</summary><p>B2C (onlayn do‘kon), B2B (ulgurji xarid platformasi), C2C (e’lonlar sayti), B2G (soliq hisobotini elektron topshirish, davlat xaridlari).</p></details>
+    <details class="qa"><summary>Zaiflik, tahdid va xavf tushunchalarini farqlang.</summary><p>Zaiflik — tizimdagi kamchilik; tahdid — undan foydalanishi mumkin bo‘lgan manba yoki hodisa; xavf — tahdid ro‘y berish ehtimoli va zarar kattaligining birikmasi.</p></details>
+    <details class="qa"><summary>CIA triadasining har bir elementi e-biznesda nimani anglatadi?</summary><p>Maxfiylik — mijoz va karta ma’lumotlari sir saqlanadi; yaxlitlik — narx, buyurtma va rekvizitlar o‘zgartirilmaydi; mavjudlik — sayt va to‘lovlar uzluksiz ishlaydi.</p></details>
+    <details class="qa"><summary>STRIDE modeli qaysi tahdid toifalarini o‘z ichiga oladi?</summary><p>Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.</p></details>
+    <details class="qa"><summary>Worm, troyan va spyware’ning asosiy farqi nimada?</summary><p>Worm tarmoq orqali o‘zi tarqaladi; troyan foydali dastur niqobida foydalanuvchi tomonidan ishga tushiriladi; spyware yashirincha kuzatib, ma’lumot yig‘adi.</p></details>
+    <details class="qa"><summary>Ransomware hujumi qanday bosqichlarda kechadi?</summary><p>Kirish (phishing, parol, zaiflik) → joylashish va huquqni oshirish → yon tomonga harakat → zaxiralarni yo‘q qilish va ma’lumot o‘g‘irlash → ko‘p tugunda bir vaqtda shifrlash → to‘lov talabi.</p></details>
+    <details class="qa"><summary>Phishing havolasini qanday belgilar orqali aniqlash mumkin?</summary><p>Domen rasmiy emas yoki brendga taqlid qiladi, URL’da <code>@</code> yoki IP-manzil, shoshiltirish, parol/SMS-kod/karta ma’lumoti so‘rash, kutilmagan ilova yoki .apk fayl.</p></details>
+    <details class="qa"><summary>Defense in depth tamoyilini tushuntiring.</summary><p>Himoya bir nechta mustaqil qatlamdan iborat bo‘ladi (odamlar, pochta, kirish nazorati, qurilmalar, tarmoq, ma’lumotlar, monitoring) — bitta qatlam yiqilsa, keyingisi hujumni to‘xtatadi.</p></details>
+    <details class="qa"><summary>Amdal qonuni SOC tizimlarini loyihalashda nima uchun muhim?</summary><p>U parallel tezlanish ketma-ket qism bilan cheklanishini ko‘rsatadi; shuning uchun ishchilarni ko‘paytirishdan oldin markaziy «tor bo‘g‘iz»larni kamaytirish kerak.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (8 soat): <b>«Axborot xavfsizligida parallel hisoblash: IDS/IPS, SIEM va tarmoq monitoringi»</b>.</p>
+  <p>Ushbu ma’ruza bilan bog‘lab bajaring: variantingizdagi e-biznes uchun (1) arxitektura sxemasini chizing va unda IDS/IPS, WAF va SIEM qayerda turishini ko‘rsating; (2) STRIDE bo‘yicha kamida 6 ta tahdid va risk reyestrini tuzing; (3) SIEM loglarni qanday parallel qayta ishlashini (map-reduce, bo‘laklarga ajratish) tushuntiring va Amdal qonuni bo‘yicha 1, 4, 16 ishchi uchun tezlanishni hisoblang (ketma-ket ulushni o‘zingiz asoslang); (4) 3 ta asosiy hujum turi uchun himoya choralarini taklif qiling.</p>
+  <div class="w-variant" data-title="Individual topshiriq: e-biznes obyekti"><script type="application/json">
+  ["Oziq-ovqat yetkazib berish xizmati (mobil ilova, kuryerlar, restoranlar kabineti)","Onlayn kitob do‘koni (B2C, elektron va qog‘oz kitoblar)","Ulgurji qurilish materiallari platformasi (B2B, hamkorlar kabineti)","E’lonlar sayti (C2C, «xavfsiz bitim» xizmati)","Avia va temir yo‘l chiptalari agregatori","Onlayn ta’lim platformasi (pullik kurslar, sertifikatlar)","Mahalliy marketplace (ko‘p sotuvchili, o‘z to‘lov tizimi bilan)","Davlat xaridlari elektron platformasi (B2G)","Dorixona tarmog‘ining onlayn buyurtma tizimi","Taksi va yetkazish super-ilovasi","Mebel ishlab chiqaruvchining dilerlar portali (B2B)","Kino va konsert chiptalari sotish xizmati"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Arxitektura sxemasi, IDS/IPS, WAF, SIEM joylashuvi to‘g‘ri</td><td>1</td></tr>
+    <tr><td>STRIDE tahdidlari va risk reyestri (kamida 6 ta, asoslangan ballar bilan)</td><td>1,5</td></tr>
+    <tr><td>Parallel log tahlili sxemasi va Amdal hisob-kitobi</td><td>1,5</td></tr>
+    <tr><td>Himoya choralari aniq, hujum turiga mos va amalga oshirsa bo‘ladigan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>E-biznes</b>Raqamli biznes jarayonlari zanjiri; zamonaviy platformalar tabiatan taqsimlangan va parallel.</div>
+    <div><b>Uch so‘z</b>Zaiflik — kamchilik, tahdid — manba, risk — ehtimollik × ta’sir.</div>
+    <div><b>Tasniflash</b>CIA xossalari, STRIDE tahdidlari, OWASP Top 10 zaifliklari.</div>
+    <div><b>Hujum imzolari</b>Phishing aldaydi, worm o‘zi tarqaladi, troyan niqoblanadi, spyware kuzatadi, ransomware shifrlaydi va tovlamachilik qiladi.</div>
+    <div><b>Ko‘p qatlam</b>MFA, yamoq, segmentatsiya, SPF/DKIM/DMARC, oflayn zaxira, SIEM/SOC va odamlarni o‘qitish birgalikda ishlaydi.</div>
+    <div><b>Javob berish</b>Tayyorgarlik → aniqlash → cheklash → yo‘q qilish → tiklash → xulosa.</div>
+    <div><b>Parallel himoya</b>Mustaqil tekshiruvlar (xat, log) yaxshi parallellashadi, lekin tezlanish Amdal qonuni bilan cheklangan.</div>
+  </div>
+</section>

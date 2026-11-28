@@ -1,0 +1,459 @@
+<!--meta
+{
+  "lead": "2015-yil dekabrida Ukrainaning bir necha viloyatida chiroqlar o‘chdi — sabab bo‘ron emas, elektr taqsimlash kompaniyalarining boshqaruv tizimlariga masofadan kirgan hujumchilar edi. Raqamli dunyoda tank va raketasiz ham davlatning energetikasi, banklari va kasalxonalarini to‘xtatish mumkin. Bu ma’ruzada <b>kiberurush</b> nima ekanini, u qanday sabablar bilan paydo bo‘lishini, Stuxnet, WannaCry, NotPetya va Colonial Pipeline kabi real holatlardan nima o‘rganish kerakligini hamda davlat va tashkilotlar qanday himoyalanishini ko‘rib chiqamiz. Tarmoq bo‘ylab bir vaqtda tarqaladigan worm’ni simulyatorda o‘zingiz to‘xtatib ko‘rasiz.",
+  "goals": [
+    "kiberurush, kiberjinoyat, kiberjosuslik va haktivizmni farqlab, kiberurushning yuzaga kelish sabablari va xususiyatlarini tushuntira olasiz",
+    "Cyber Kill Chain bosqichlari asosida murakkab hujumni tahlil qila olasiz",
+    "kiberhujumlarning davlat, tashkilot va muhim infratuzilmaga ta’sirini, jumladan zanjirsimon (kaskad) oqibatlarni baholay olasiz",
+    "Stuxnet, WannaCry, NotPetya, Colonial Pipeline holatlarining asosiy faktlari va saboqlarini aytib bera olasiz",
+    "taqsimlangan sensorlar loglarini birlashtirib, DDoS manbalarini aniqlovchi dastur yoza olasiz",
+    "NIST CSF funksiyalari va milliy darajadagi choralar asosida kiberurush xavfini kamaytirish rejasini taklif qila olasiz"
+  ],
+  "z": "Jim, lekin vayronkor urush",
+  "pyto": "Kiberurush haqida gapirganda faktlarga qat’iy bo‘ling: kim hujum qilgani (atributsiya) ko‘pincha yillar o‘tib ham bahsli qoladi. «Kim?» savolidan ko‘ra <b>«Qanday kirdi va qanday to‘xtatsa bo‘lardi?»</b> savoli mutaxassis uchun foydaliroq."
+}
+-->
+<div class="hook"><b class="q">Bir qator kod tankdan xavfliroq bo‘lishi mumkinmi?</b><p>2017-yil iyunida Ukrainadagi buxgalteriya dasturining «yangilanishi» bilan tarqalgan NotPetya bir necha soat ichida dunyo bo‘ylab yirik kompaniyalarning minglab kompyuterlarini ishdan chiqardi: konteyner portlari to‘xtadi, dori ishlab chiqarish sekinlashdi. Hujumchi bitta zaif nuqtani topdi — qolganini worm <b>parallel</b> ravishda o‘zi bajardi. Bugun kiberurush mexanikasini, uning qurbonlarini va himoya yo‘llarini tahlil qilamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Kiberurush (cyber warfare)","d":"Davlatlar yoki ular nomidan harakat qiluvchi guruhlarning boshqa davlatga siyosiy yoki harbiy maqsadda kiberhujumlar orqali zarar yetkazishi. Xalqaro huquqda yagona qat’iy ta’rifi hali kelishilmagan."},
+   {"t":"APT (Advanced Persistent Threat)","d":"Murakkab va uzoq muddatli tahdid: yaxshi moliyalashtirilgan guruh nishon tarmog‘ida oylab yashirin qolib, maqsadiga erishadi."},
+   {"t":"Muhim infratuzilma","d":"Ishdan chiqishi davlat xavfsizligi, iqtisodiyot va aholi hayotiga jiddiy ta’sir qiladigan tizimlar: energetika, suv, transport, aloqa, sog‘liqni saqlash, moliya."},
+   {"t":"OT (Operational Technology)","d":"Fizik jarayonlarni boshqaruvchi texnologiyalar: SCADA, PLC (dasturlanuvchi mantiqiy kontroller), HMI. IT ma’lumot bilan, OT esa jarayon bilan ishlaydi."},
+   {"t":"Atributsiya","d":"Hujum kim tomonidan amalga oshirilganini aniqlash. Texnik izlar soxtalashtirilishi mumkinligi sababli kiberurushdagi eng qiyin masalalardan biri."},
+   {"t":"Wiper","d":"Ma’lumotlarni qayta tiklab bo‘lmaydigan qilib yo‘q qiluvchi zararli dastur. Ba’zan ransomware niqobida bo‘ladi."},
+   {"t":"Ta’minot zanjiri hujumi","d":"Nishonga to‘g‘ridan-to‘g‘ri emas, u ishonadigan yetkazib beruvchi (dastur yangilanishi, xizmat ko‘rsatuvchi) orqali kirish."},
+   {"t":"DDoS","d":"Taqsimlangan xizmatdan mahrum qilish: minglab zararlangan qurilmalar (botnet) bir vaqtda so‘rov yuborib, xizmatni ishdan chiqaradi."},
+   {"t":"Cyber Kill Chain","d":"Lockheed Martin modeli: razvedka → qurollantirish → yetkazish → eksploytatsiya → o‘rnatish → boshqaruv kanali (C2) → maqsadga erishish."},
+   {"t":"Gibrid urush","d":"Harbiy, iqtisodiy, axborot (dezinformatsiya) va kiber vositalarning birgalikda qo‘llanishi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Kiberurush tushunchasi" data-sub="4.1-mavzu">
+  <h2>Kiberurush tushunchasi, uning yuzaga kelish sabablari va asosiy xususiyatlari</h2>
+  <p class="lead-p">An’anaviy urushda chegara, front va qo‘shin bor. Kiberurushda «front» — har bir server, router va xodimning pochta qutisi; «o‘q» esa — eksployt yoki phishing xati.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Kiberurush</strong> — davlatlar yoki ular nazorati, qo‘llab-quvvatlashi ostidagi guruhlarning boshqa davlatning axborot tizimlari, muhim infratuzilmasi va jamiyatiga siyosiy, harbiy yoki strategik maqsadda kiber vositalar orqali ta’sir ko‘rsatishi. Mavjud xalqaro huquqning kiber makonga qo‘llanishi bo‘yicha ekspertlar tahlili «Tallin qo‘llanmasi»da (Tallinn Manual, 2013 va 2017-yil nashrlari) bayon etilgan, ammo u majburiy shartnoma emas.</p></div>
+
+  <h3>Kiber faoliyat turlarini farqlaymiz</h3>
+  <div class="table-wrap"><div class="cap">4.1-jadval. Kiber tahdid aktorlari va maqsadlari</div>
+  <table><thead><tr><th>Turi</th><th>Kim?</th><th>Maqsad</th><th>Tipik usullar</th></tr></thead><tbody>
+    <tr><td>Kiberjinoyat</td><td>Jinoiy guruhlar</td><td>Pul</td><td>Ransomware, phishing, karta firibgarligi</td></tr>
+    <tr><td>Kiberjosuslik</td><td>Davlat razvedkasi, APT guruhlari</td><td>Maxfiy ma’lumot</td><td>Nishonli phishing, yashirin orqa eshiklar</td></tr>
+    <tr><td>Haktivizm</td><td>G‘oyaviy guruhlar</td><td>Siyosiy bayonot, e’tibor</td><td>DDoS, saytlarni buzib xabar joylash</td></tr>
+    <tr><td>Kiberurush / sabotaj</td><td>Davlatlar va ularning proksi guruhlari</td><td>Infratuzilmani ishdan chiqarish, bosim</td><td>OT hujumlari, wiper, ta’minot zanjiri</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">Chegaralar xira</span><p>Amalda bu toifalar aralashadi: davlat jinoiy guruh qo‘li bilan harakat qilishi, ransomware esa sabotaj vositasiga aylanishi mumkin. Shuning uchun tahlilda «niyat»dan ko‘ra <b>oqibat va texnika</b> ustuvor.</p></div>
+
+  <h3>Nega kiberurush paydo bo‘ldi? Asosiy sabablar</h3>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">1</div><h4>Raqamli qaramlik</h4><p>Energiya, suv, bank va davlat xizmatlari kompyuter tarmoqlari orqali boshqariladi. Qaramlik qanchalik katta bo‘lsa, zarba shunchalik og‘ir.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Arzonlik va assimetriya</h4><p>Kichik jamoa kuchli davlatga katta zarar yetkaza oladi; hujum himoyadan ancha arzon.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Inkor etish imkoniyati</h4><p>Atributsiya qiyin: hujum boshqa mamlakatdagi serverlar orqali, soxta izlar bilan o‘tkaziladi.</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Masofa va tezlik</h4><p>Chegarani kesib o‘tish shart emas; worm soatlar ichida qit’alar bo‘ylab tarqaladi.</p></div>
+  </div>
+
+  <h3>Asosiy xususiyatlari</h3>
+  <ul>
+    <li><b>Yashirinlik va uzoq tayyorgarlik</b> — APT guruhlari nishon tarmog‘ida oylab yashirinib, «hal qiluvchi lahza»ni kutadi.</li>
+    <li><b>Masshtab va parallellik</b> — botnetlar minglab qurilmadan bir vaqtda hujum qiladi; worm har bir zararlangan tugunni yangi hujumchiga aylantiradi.</li>
+    <li><b>Ikki tomonlama qo‘llanish</b> — bir xil vosita (masalan, tarmoq skaneri) ham himoyachi, ham hujumchi qo‘lida.</li>
+    <li><b>Kaskad oqibatlar</b> — bitta sektorning ishdan chiqishi boshqalariga zanjir bo‘ylab ta’sir qiladi.</li>
+    <li><b>Fuqarolik obyektlarining nishonga aylanishi</b> — kasalxona, bank, port ham front chizig‘ida.</li>
+  </ul>
+
+  <h3>Hujum anatomiyasi: Cyber Kill Chain</h3>
+  <p>Murakkab hujum bir harakatda bo‘lmaydi. Lockheed Martin taklif qilgan modelda u yetti bosqichga bo‘linadi va himoyachining maqsadi — zanjirni <b>imkon qadar erta</b> uzish. Bosqichlarni tartibga keltiring:</p>
+  <div class="w-order" data-title="Cyber Kill Chain" data-desc="Bosqichlarni to‘g‘ri tartibga keltiring (sudrang yoki ↑ ↓ bosing)."><script type="application/json">
+  ["Razvedka: xodimlar, domenlar, ochiq xizmatlar haqida ma’lumot yig‘ish","Qurollantirish: eksployt va zararli yukni tayyorlash","Yetkazish: phishing xat, USB, zararlangan yangilanish","Eksploytatsiya: zaiflikdan foydalanib kodni ishga tushirish","O‘rnatish: tizimda mustahkamlanish, orqa eshik","Boshqaruv kanali (C2): hujumchi serveri bilan aloqa","Maqsadga erishish: ma’lumot o‘g‘irlash, shifrlash yoki sabotaj"]
+  </script></div>
+  <div class="callout info"><span class="ct">Parallel hisoblash bilan bog‘liqlik</span><p>Razvedka bosqichida hujumchilar butun IPv4 manzillar maydonini (≈ 4,3 milliard manzil) skanerlashi mumkin. ZMap va masscan kabi ochiq tadqiqot vositalari yaxshi kanalda bu ishni bir soat atrofida yoki undan ham tezroq bajara olishi xabar qilingan — bu so‘rovlarni juda ko‘p parallel yuborish hisobiga. Himoyachi ham xuddi shunday: o‘z tarmog‘ini parallel skanerlab, zaif xizmatlarni hujumchidan oldin topishi kerak.</p></div>
+</section>
+
+<section class="sec" data-toc="Davlat va infratuzilmaga ta’sir" data-sub="4.2-mavzu">
+  <h2>Kiberhujumlarning davlatlar, tashkilotlar va muhim infratuzilmalarga ta’siri</h2>
+  <p class="lead-p">Kiberhujum oqibati faqat «buzilgan server» bilan tugamaydi. U pul, ishonch, xavfsizlik va hatto inson hayotiga ta’sir qilishi mumkin.</p>
+
+  <div class="table-wrap"><div class="cap">4.2-jadval. Ta’sir darajalari</div>
+  <table><thead><tr><th>Nishon</th><th>Bevosita ta’sir</th><th>Bilvosita ta’sir</th></tr></thead><tbody>
+    <tr><td>Davlat</td><td>Davlat xizmatlari portallari to‘xtashi, maxfiy hujjatlar sizishi</td><td>Fuqarolar ishonchining pasayishi, saylovlar va jamoatchilik fikriga bosim, diplomatik inqiroz</td></tr>
+    <tr><td>Tashkilot</td><td>Ish to‘xtashi, tiklash xarajatlari, to‘lov talabi</td><td>Mijozlarni yo‘qotish, jarimalar, aksiyalar narxi tushishi, sug‘urta badallari oshishi</td></tr>
+    <tr><td>Muhim infratuzilma</td><td>Elektr, suv, gaz yetkazib berish uzilishi; transport to‘xtashi</td><td>Kasalxonalar, aloqa, bank tizimi ishiga zanjirsimon ta’sir; aholi xavfsizligi</td></tr>
+  </tbody></table></div>
+
+  <h3>IT va OT: nega infratuzilmani himoyalash qiyinroq?</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-kompyuter: IT (ofis tarmog‘i)</h4><ul>
+      <li>Ustuvorlik: maxfiylik → yaxlitlik → mavjudlik</li>
+      <li>Qurilmalar 3–5 yilda almashadi, yamoqlar tez-tez</li>
+      <li>Qayta yuklash — oddiy holat</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-zavod: OT (texnologik jarayon)</h4><ul>
+      <li>Ustuvorlik: <b>mavjudlik va jismoniy xavfsizlik</b> birinchi</li>
+      <li>Kontrollerlar o‘n yillab ishlaydi, yamoq o‘rnatish uchun jarayonni to‘xtatish kerak</li>
+      <li>Eski protokollar (masalan, Modbus) dastlab autentifikatsiyasiz loyihalangan</li>
+    </ul></div>
+  </div>
+
+  <h3>Kaskad ta’sir: sektorlar bir-biriga bog‘liq</h3>
+  <p>Energetika to‘xtasa, suv nasoslari, aloqa minoralari, kasalxonalar va bankomatlar ham to‘xtaydi (zaxira generatorlar yoqilmaguncha). Bu bog‘liqliklarni graf ko‘rinishida tasvirlash va hujum qaysi sektorlarga yetib borishini <b>graf bo‘ylab qidiruv</b> (BFS) bilan hisoblash mumkin.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 700 230" role="img" aria-label="Muhim infratuzilma sektorlari o‘rtasidagi bog‘liqlik grafi">
+      <defs><marker id="m04-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
+      <g stroke="#7FA89C" stroke-width="1.6" fill="none" marker-end="url(#m04-ar)">
+        <path d="M120 112L222 48"/><path d="M120 115L222 115"/><path d="M120 118L222 185"/><path d="M300 48L398 48"/><path d="M300 115L398 115"/><path d="M300 185L398 185"/><path d="M300 52L398 108"/><path d="M478 48L568 108"/><path d="M478 115L568 115"/><path d="M120 110C200 10 420 0 398 40"/>
+      </g>
+      <g font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">
+        <rect x="20" y="92" width="100" height="44" rx="10" fill="rgba(251,113,133,.18)" stroke="#FB7185"/><text x="70" y="119" fill="#E6F4EF">Energetika</text>
+        <rect x="222" y="26" width="78" height="44" rx="10" fill="rgba(34,227,160,.12)" stroke="#22E3A0"/><text x="261" y="53" fill="#E6F4EF">Telekom</text>
+        <rect x="222" y="93" width="78" height="44" rx="10" fill="rgba(34,227,160,.12)" stroke="#22E3A0"/><text x="261" y="120" fill="#E6F4EF">Suv</text>
+        <rect x="222" y="163" width="78" height="44" rx="10" fill="rgba(34,227,160,.12)" stroke="#22E3A0"/><text x="261" y="190" fill="#E6F4EF">Transport</text>
+        <rect x="398" y="26" width="80" height="44" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="438" y="53" fill="#E6F4EF">Moliya</text>
+        <rect x="398" y="93" width="80" height="44" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="438" y="120" fill="#E6F4EF">Sog‘liq</text>
+        <rect x="398" y="163" width="80" height="44" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="438" y="190" fill="#E6F4EF">Savdo</text>
+        <rect x="568" y="93" width="120" height="44" rx="10" fill="rgba(251,191,36,.12)" stroke="#FBBF24"/><text x="628" y="120" fill="#E6F4EF">Davlat xizm.</text>
+      </g>
+    </svg>
+    <figcaption><b>4.1-rasm.</b> Soddalashtirilgan bog‘liqlik grafi: strelka «A ishlamasa, B ga ta’sir qiladi» degani (o‘quv modeli)</figcaption>
+  </figure>
+  <div class="w-py" data-title="Topshiriq: kaskad ta’sir kalkulyatori" data-stdin="telekom" data-rows="22" data-desc="Hujumga uchragan sektor nomi kiritiladi. Undan graf bo‘ylab ta’sir yetadigan BARCHA sektorlarni (o‘zidan tashqari) alifbo tartibida «Ta’sirlanganlar: a, b, c» va «Soni: k» ko‘rinishida chiqaring. Hech kim ta’sirlanmasa — «Ta’sirlanganlar: yo‘q».">
+  <script type="text/plain" class="kod">
+bog = {
+    "energetika": ["suv", "telekom", "sogliq", "transport", "moliya"],
+    "telekom": ["moliya", "davlat_xizmatlari"],
+    "suv": ["sogliq"],
+    "moliya": ["savdo"],
+    "transport": ["savdo"],
+}
+boshi = input().strip()
+korilgan = set()
+navbat = [boshi]
+# BFS: navbatdan sektor olib, unga bog'liq sektorlarni qo'shing
+  </script>
+  <script type="application/json" class="testlar">[{"in":"telekom","out":"Ta’sirlanganlar: davlat_xizmatlari, moliya, savdo\nSoni: 3"},{"in":"energetika","out":"Ta’sirlanganlar: davlat_xizmatlari, moliya, savdo, sogliq, suv, telekom, transport\nSoni: 7","nom":"energetika — eng katta kaskad"},{"in":"suv","out":"Ta’sirlanganlar: sogliq\nSoni: 1"},{"in":"savdo","out":"Ta’sirlanganlar: yo‘q\nSoni: 0","nom":"hech kimga bog‘liq emas"},{"in":"transport","out":"Ta’sirlanganlar: savdo\nSoni: 1"}]</script>
+  <script type="text/plain" class="yechim">
+bog = {
+    "energetika": ["suv", "telekom", "sogliq", "transport", "moliya"],
+    "telekom": ["moliya", "davlat_xizmatlari"],
+    "suv": ["sogliq"],
+    "moliya": ["savdo"],
+    "transport": ["savdo"],
+}
+boshi = input().strip()
+korilgan = set()
+navbat = [boshi]
+while navbat:
+    s = navbat.pop(0)
+    for t in bog.get(s, []):
+        if t not in korilgan and t != boshi:
+            korilgan.add(t)
+            navbat.append(t)
+if korilgan:
+    print("Ta’sirlanganlar:", ", ".join(sorted(korilgan)))
+else:
+    print("Ta’sirlanganlar: yo‘q")
+print("Soni:", len(korilgan))
+  </script></div>
+  <div class="callout tip"><span class="ct">Taqsimlangan tahlil</span><p>Real milliy modelda grafda minglab obyekt (podstansiya, nasos stansiyasi, ma’lumotlar markazi) bo‘ladi va yuzlab «nima bo‘ladi, agar…» ssenariysi hisoblanadi. Har bir ssenariy mustaqil — ular klasterda parallel hisoblanadi. Bu — xavfsizlik tahlilida parallel hisoblashning to‘g‘ridan-to‘g‘ri qo‘llanilishi.</p></div>
+</section>
+
+<section class="sec" data-toc="Ransomware va real holatlar" data-sub="4.3-mavzu">
+  <h2>Ransomware va boshqa kiberhujumlarning kiberurushdagi o‘rni hamda real holatlar</h2>
+  <p class="lead-p">Quyidagi holatlar keng o‘rganilgan va ochiq manbalarda batafsil tahlil qilingan. Raqamlarni yodlash shart emas — asosiysi, har bir holat qaysi zaiflikdan foydalangani va undan qanday saboq olingani.</p>
+
+  <div class="table-wrap"><div class="cap">4.3-jadval. Mashhur holatlar va saboqlar</div>
+  <table><thead><tr><th>Holat</th><th>Nima bo‘ldi?</th><th>Kirish/tarqalish yo‘li</th><th>Asosiy saboq</th></tr></thead><tbody>
+    <tr><td><b>Estoniya, 2007</b></td><td>Davlat idoralari, banklar va ommaviy axborot vositalari saytlariga bir necha hafta davom etgan DDoS</td><td>Taqsimlangan botnetlar</td><td>Raqamli davlat uchun DDoS himoyasi va xalqaro hamkorlik zarur; keyinroq Tallinda NATO kiber mudofaa markazi (CCDCOE) tashkil etildi</td></tr>
+    <tr><td><b>Stuxnet</b> (2010-yilda aniqlangan)</td><td>Eronning Natanz shahridagi uran boyitish sentrifugalarini boshqaruvchi Siemens PLC’larga ta’sir qilgan kiberqurol</td><td>USB orqali izolyatsiyalangan tarmoqqa; bir nechta nol-kun zaifligi</td><td>«Havo bo‘shlig‘i» (air gap) mutlaq himoya emas; kiberhujum fizik uskunani buzishi mumkin</td></tr>
+    <tr><td><b>Ukraina energetikasi, 2015-yil dekabr</b></td><td>Uch taqsimlash kompaniyasida SCADA orqali podstansiyalar o‘chirildi, yuz minglab iste’molchi bir necha soat elektrsiz qoldi</td><td>Phishing (BlackEnergy), o‘g‘irlangan hisob ma’lumotlari, masofaviy boshqaruv</td><td>IT va OT segmentatsiyasi, masofaviy kirishda MFA, qo‘lda boshqarishga o‘tish rejasi</td></tr>
+    <tr><td><b>WannaCry</b>, 2017-yil may</td><td>Ransomware-worm 150 dan ortiq mamlakatda kompyuterlarni shifrladi; Buyuk Britaniya sog‘liqni saqlash tizimi (NHS) jiddiy zarar ko‘rdi</td><td>Yamoqlanmagan SMBv1 (MS17-010, EternalBlue)</td><td>Yamoqlar o‘z vaqtida; eskirgan protokollarni o‘chirish; tarqalishni tasodifan topilgan «kill switch» domeni sekinlashtirdi</td></tr>
+    <tr><td><b>NotPetya</b>, 2017-yil iyun</td><td>Ransomware niqobidagi, aslida ma’lumotni tiklab bo‘lmas darajada buzuvchi (wiper) dastur; xalqaro logistika va farmatsevtika kompaniyalari zarar ko‘rdi, zarar milliardlab dollarga baholangan</td><td>Ukrainaning M.E.Doc buxgalteriya dasturi yangilanishi (ta’minot zanjiri), so‘ng EternalBlue va o‘g‘irlangan administrator hisob ma’lumotlari bilan tarqalish</td><td>Ta’minot zanjiri xavfi; tekis (segmentatsiyasiz) tarmoq bir soatda butunlay zararlanishi mumkin</td></tr>
+    <tr><td><b>Colonial Pipeline</b>, 2021-yil may</td><td>AQShdagi yirik yoqilg‘i quvuri operatori ransomware tufayli quvurni bir necha kunga ehtiyot chorasi sifatida to‘xtatdi; to‘lov to‘landi, uning bir qismi keyinroq huquq-tartibot organlari tomonidan qaytarildi</td><td>MFA’siz VPN hisobining sizib chiqqan paroli (DarkSide guruhi)</td><td>Bitta parol + MFA yo‘qligi = muhim infratuzilmani to‘xtatish; IT hujumi OT’ni ham to‘xtatishga majbur qilishi mumkin</td></tr>
+  </tbody></table></div>
+
+  <h3>Ransomware kiberurushda qanday rol o‘ynaydi?</h3>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">1</div><h4>Niqob</h4><p>Sabotaj «oddiy tovlamachilik» sifatida ko‘rsatiladi (NotPetya) — bu atributsiyani qiyinlashtiradi.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Proksi kuchlar</h4><p>Ransomware-xizmat (RaaS) guruhlari davlat manfaatiga mos nishonlarga hujum qilishi mumkin, rasmiy aloqasi esa inkor qilinadi.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Iqtisodiy bosim</h4><p>Yoqilg‘i, sog‘liqni saqlash, logistika to‘xtashi jamiyatda vahima va iqtisodiy zarar keltiradi.</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Parallel zarba</h4><p>Shifrlash yuzlab serverda bir vaqtda ishga tushiriladi, shuning uchun aniqlangandan keyin to‘xtatishga vaqt juda kam qoladi.</p></div>
+  </div>
+
+  <h3>Simulyator: worm tarmoqda — uni to‘xtata olasizmi?</h3>
+  <p>Quyida 4 ta bo‘limdan (ofis, buxgalteriya, serverlar, OT) iborat 160 ta kompyuterli tarmoq. Worm bitta kompyuterda paydo bo‘ladi va har qadamda har bir zararlangan tugun <b>parallel ravishda</b> bir nechta qo‘shnini sinaydi. Yamoq ulushini, segmentatsiyani va aniqlash tezligini o‘zgartirib, NotPetya ssenariysini «tinchlantirishga» harakat qiling.</p>
+  <div class="card" id="m04-net">
+    <style>
+      #m04-net .m04-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px;margin-bottom:10px}
+      #m04-net label{display:block;font-size:.88rem;color:var(--text-2)}
+      #m04-net input[type=range]{width:100%;accent-color:var(--accent)}
+      #m04-net .m04-v{font:700 .95rem var(--f-mono);color:var(--accent)}
+      #m04-net .m04-cv{width:100%;max-width:640px;height:auto;aspect-ratio:2/1;display:block;margin:0 auto;border-radius:12px;background:var(--code-bg)}
+      #m04-net .m04-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+      #m04-net .m04-st div{padding:8px 10px;border-radius:10px;background:var(--surface-2);font:600 .85rem var(--f-mono)}
+      #m04-net .m04-st b{display:block;font-size:1.2rem}
+      #m04-net .m04-lg{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--muted);margin-top:6px}
+      #m04-net .m04-lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+      #m04-net .m04-msg{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:.92rem;min-height:22px}
+      #m04-net .m04-chk{display:flex;align-items:center;gap:8px;font-size:.9rem;cursor:pointer}
+    </style>
+    <h4 style="margin-top:0">:ik-tarmoq: Worm tarqalish simulyatori</h4>
+    <div class="m04-ctl">
+      <div><label>Yamoqlangan kompyuterlar: <span class="m04-v m04-pv">30%</span></label><input type="range" class="m04-p" min="0" max="95" value="30" aria-label="Yamoq ulushi"></div>
+      <div><label>Har qadamda skanlar soni: <span class="m04-v m04-kv">3</span></label><input type="range" class="m04-k" min="1" max="6" value="3" aria-label="Skanlar soni"></div>
+      <div><label>SOC aniqlash va izolyatsiya qadami: <span class="m04-v m04-dv">yo‘q</span></label><input type="range" class="m04-d" min="0" max="10" value="0" aria-label="Aniqlash qadami"></div>
+      <div style="display:flex;flex-direction:column;gap:6px;justify-content:center">
+        <label class="m04-chk"><input type="checkbox" class="m04-seg"> Tarmoq segmentatsiyasi (bo‘limlar orasida filtr)</label>
+        <label class="m04-chk"><input type="checkbox" class="m04-ks"> «Kill switch» (WannaCry kabi)</label>
+      </div>
+    </div>
+    <canvas class="m04-cv" width="640" height="320"></canvas>
+    <div class="m04-lg"><span><i style="background:#2A3B42"></i>toza</span><span><i style="background:#22E3A0"></i>yamoqlangan</span><span><i style="background:#FB7185"></i>zararlangan</span><span><i style="background:#FBBF24"></i>izolyatsiya qilingan</span></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m04-run" type="button">:ik-ijro: Hujumni boshlash</button><button class="btn sm m04-reset" type="button">:ik-takror: Qayta</button></div>
+    <div class="m04-st"><div>Qadam<b class="m04-s1">0</b></div><div>Zararlangan<b class="m04-s2">0</b></div><div>OT zararlangan<b class="m04-s3">0</b></div><div>Himoyalangan<b class="m04-s4">0</b></div></div>
+    <div class="m04-msg">Parametrlarni tanlang va «Hujumni boshlash»ni bosing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m04-net'); if(!w) return;
+    function $(c){return w.querySelector(c);}
+    var cv=$('.m04-cv'), c=cv.getContext('2d'), COLS=20, ROWS=8, N=COLS*ROWS, st=[], step=0, tm=null, seed=1;
+    var NAMES=['Ofis','Buxgalteriya','Serverlar','OT (sex)'];
+    function rnd(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }
+    function seg(i){ return Math.floor((i%COLS)/5); }
+    function label(){ $('.m04-pv').textContent=$('.m04-p').value+'%'; $('.m04-kv').textContent=$('.m04-k').value; var d=+$('.m04-d').value; $('.m04-dv').textContent=d?d+'-qadam':'yo‘q'; }
+    function reset(){
+      if(tm){clearInterval(tm);tm=null;} seed=12345+(+$('.m04-p').value)*7; step=0; st=[];
+      var p=+$('.m04-p').value/100; for(var i=0;i<N;i++) st.push(rnd()<p?1:0);
+      var s0=COLS*3+1; st[s0]=2; draw(); stats(); $('.m04-msg').textContent='Bemor nol: ofisdagi bitta kompyuter (phishing xatidagi ilova ochildi).';
+    }
+    function draw(){
+      var W=cv.width,H=cv.height; c.clearRect(0,0,W,H); var cw=W/COLS, ch=(H-24)/ROWS;
+      c.font='12px JetBrains Mono, monospace'; c.fillStyle='#A6C3BA';
+      for(var g=0;g<4;g++){ c.fillText(NAMES[g],g*5*cw+6,15); if(g) { c.strokeStyle=$('.m04-seg').checked?'#38BDF8':'rgba(255,255,255,.12)'; c.lineWidth=$('.m04-seg').checked?3:1; c.beginPath(); c.moveTo(g*5*cw,20); c.lineTo(g*5*cw,H); c.stroke(); } }
+      var col=['#2A3B42','#22E3A0','#FB7185','#FBBF24'];
+      for(var i=0;i<N;i++){ var x=(i%COLS)*cw+cw/2, y=24+Math.floor(i/COLS)*ch+ch/2; c.fillStyle=col[st[i]]; c.beginPath(); c.arc(x,y,Math.min(cw,ch)*0.32,0,7); c.fill(); }
+    }
+    function stats(){ var z=0,o=0,h=0; for(var i=0;i<N;i++){ if(st[i]===2){z++; if(seg(i)===3) o++;} if(st[i]===1||st[i]===3) h++; } $('.m04-s1').textContent=step; $('.m04-s2').textContent=z; $('.m04-s3').textContent=o; $('.m04-s4').textContent=h; return z; }
+    function tick(){
+      step++; var k=+$('.m04-k').value, sg=$('.m04-seg').checked, d=+$('.m04-d').value, inf=[];
+      for(var i=0;i<N;i++) if(st[i]===2) inf.push(i);
+      if($('.m04-ks').checked && step===4){ clearInterval(tm); tm=null; $('.m04-msg').innerHTML=':ik-ok: Kill switch ishladi: worm tarqalishni to‘xtatdi. Lekin bunga tayanib bo‘lmaydi — keyingi variantlarda kill switch bo‘lmasligi mumkin.'; stats(); return; }
+      inf.forEach(function(i){ for(var t=0;t<k;t++){
+        var j; if(rnd()<0.75){ j=Math.floor(rnd()*N); } else { j=i+[1,-1,COLS,-COLS][Math.floor(rnd()*4)]; if(j<0||j>=N) continue; }
+        if(sg && seg(j)!==seg(i) && rnd()<0.998) continue;
+        if(st[j]===0) st[j]=2; } });
+      if(d && step>=d){ for(var q=0;q<N;q++) if(st[q]===2) st[q]=3; }
+      draw(); var z=stats();
+      if(z===0 || step>=14){ clearInterval(tm); tm=null; var o=+$('.m04-s3').textContent, iz=0; for(var r=0;r<N;r++) if(st[r]===3) iz++;
+        var lost=0; for(var r2=0;r2<N;r2++) if(st[r2]>=2) lost++;
+        $('.m04-msg').innerHTML=(lost>N*0.5?':ik-xato: Tarmoqning '+Math.round(lost/N*100)+'% i ishdan chiqdi — NotPetya ssenariysi.':lost>N*0.15?':ik-info: Zarar o‘rtacha: '+lost+' ta kompyuter yo‘qotildi.':':ik-kubok: Ajoyib! Zarar '+lost+' ta kompyuter bilan cheklandi.')+(o?' OT bo‘limida '+o+' ta tugun zararlangan — ishlab chiqarish to‘xtaydi.':' OT bo‘limi omon qoldi.');
+      }
+    }
+    $('.m04-run').addEventListener('click',function(){ reset(); tm=setInterval(tick,450); });
+    $('.m04-reset').addEventListener('click',reset);
+    ['.m04-p','.m04-k','.m04-d'].forEach(function(s){ $(s).addEventListener('input',function(){ label(); if(!tm) reset(); }); });
+    $('.m04-seg').addEventListener('change',function(){ if(!tm) reset(); else draw(); });
+    label(); reset();
+  })();
+  </script>
+  <div class="w-trials" data-title="Simulyatorda tajriba: avval bashorat qiling"><script type="application/json">
+  [{"t":"Faqat yamoq","task":"<p>Yamoqni 30% dan 80% ga oshiring, segmentatsiya va SOC o‘chiq.</p>","predict":{"q":"Zararlanganlar soni qanday o‘zgaradi?","o":["Keskin kamayadi — worm «yoqilg‘isi» tugaydi","Deyarli o‘zgarmaydi","Ko‘payadi","Faqat OT zararlanadi"],"a":0},"result":"Zararlanganlar soni keskin kamayadi.","why":"Epidemiologiyadagi kabi: zaif tugunlar kam bo‘lsa, har bir zararlangan tugun yangilarini topishga qiynaladi va tarqalish so‘nadi."},
+   {"t":"Segmentatsiya","task":"<p>Yamoq 30%, segmentatsiyani yoqing.</p>","predict":{"q":"OT bo‘limiga nima bo‘ladi?","o":["Ko‘pincha omon qoladi yoki kam zararlanadi","Birinchi bo‘lib zararlanadi","Segmentatsiya hech narsani o‘zgartirmaydi","OT o‘chib qoladi"],"a":0},"result":"OT bo‘limi ko‘pincha omon qoladi.","why":"Bo‘limlar orasidagi filtr tarqalishni sekinlashtiradi: hujumchi har bir chegarani alohida yengishi kerak. Shuning uchun IT va OT o‘rtasida qat’iy chegara (DMZ) quriladi."},
+   {"t":"Tez aniqlash","task":"<p>SOC izolyatsiya qadamini 3 ga qo‘ying.</p>","predict":{"q":"Natija?","o":["Zarar ancha kichik bo‘ladi","Hech narsa o‘zgarmaydi","Zararlanganlar ko‘payadi","Worm darhol yo‘qoladi, bitta ham zararlanmaydi"],"a":0},"result":"Zarar kichik bo‘ladi, lekin nolga teng emas.","why":"Worm eksponensial tarqaladi: har bir kechikkan qadam zararni bir necha barobar oshiradi. Shuning uchun SIEM loglarni real vaqtda parallel tahlil qilishi muhim."}]
+  </script></div>
+
+  <h3>DDoS: taqsimlangan hujumga taqsimlangan javob</h3>
+  <p>DDoS paytida hujum trafigi ko‘plab mintaqadagi sensorlar (CDN tugunlari, chegaraviy routerlar) orqali o‘tadi. Har bir sensor o‘z logini yig‘adi, so‘ng markazda ular <b>birlashtiriladi</b> va bloklanadigan manbalar aniqlanadi. Bu ham map-reduce: sensorlar — map, markaz — reduce.</p>
+  <div class="w-py" data-title="Topshiriq: sensorlar loglaridan DDoS manbalari" data-stdin="1000\n6\n10.0.0.5 600\n10.0.0.7 120\n10.0.0.5 500\n10.0.0.9 999\n10.0.0.9 1\n10.0.0.7 30" data-rows="18" data-desc="1-qator — chegara T, 2-qator — yozuvlar soni n, keyin n qator «ip so‘rovlar» (turli sensorlardan, bir IP bir necha marta kelishi mumkin). Har bir IP bo‘yicha jami so‘rovni hisoblang. Jami ≥ T bo‘lgan IP’larni jami bo‘yicha kamayish (teng bo‘lsa IP alifbosi) tartibida «ip jami» ko‘rinishida chiqaring. Bunday IP yo‘q bo‘lsa — «Hujum aniqlanmadi».">
+  <script type="text/plain" class="kod">
+T = int(input())
+n = int(input())
+jami = {}
+for _ in range(n):
+    ip, soni = input().split()
+    # shu yerda jamlang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1000\n6\n10.0.0.5 600\n10.0.0.7 120\n10.0.0.5 500\n10.0.0.9 999\n10.0.0.9 1\n10.0.0.7 30","out":"10.0.0.5 1100\n10.0.0.9 1000","nom":"ikki sensor yig‘indisi"},{"in":"500\n3\n1.1.1.1 100\n2.2.2.2 200\n1.1.1.1 100","out":"Hujum aniqlanmadi"},{"in":"10\n4\n9.9.9.9 10\n8.8.8.8 10\n7.7.7.7 5\n7.7.7.7 6","out":"7.7.7.7 11\n8.8.8.8 10\n9.9.9.9 10","nom":"tenglikda alifbo tartibi"},{"in":"1\n1\n5.5.5.5 1","out":"5.5.5.5 1","nom":"chegara aynan teng"}]</script>
+  <script type="text/plain" class="yechim">
+T = int(input())
+n = int(input())
+jami = {}
+for _ in range(n):
+    ip, soni = input().split()
+    jami[ip] = jami.get(ip, 0) + int(soni)
+hujum = [(s, ip) for ip, s in jami.items() if s >= T]
+hujum.sort(key=lambda x: (-x[0], x[1]))
+if not hujum:
+    print("Hujum aniqlanmadi")
+for s, ip in hujum:
+    print(ip, s)
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Xavfni kamaytirish" data-sub="4.4-mavzu">
+  <h2>Kiberurush xavfini kamaytirish va davlat hamda tashkilotlarning kiberxavfsizlik choralarini takomillashtirish</h2>
+  <p class="lead-p">Kiberurushga qarshi yagona «qalqon» yo‘q. Himoya uch darajada quriladi: davlat, tarmoq (sektor) va alohida tashkilot.</p>
+
+  <h3>Davlat darajasidagi choralar</h3>
+  <ul>
+    <li><b>Qonunchilik</b> — O‘zbekistonda 2022-yilda «Kiberxavfsizlik to‘g‘risida»gi Qonun qabul qilingan. U kiberxavfsizlik sohasidagi davlat siyosatini, vakolatli organni, kiberxavfsizlik subyektlarining huquq va majburiyatlarini hamda muhim axborot infratuzilmasi obyektlarini himoyalash talablarini belgilaydi.</li>
+    <li><b>Milliy CERT/CSIRT</b> — kompyuter hodisalariga javob berish markazi: ogohlantirishlar, tahdid ma’lumotlarini almashish, hodisalarni muvofiqlashtirish.</li>
+    <li><b>Muhim infratuzilma reyestri va talablari</b> — qaysi obyektlar muhimligi, ular uchun majburiy himoya, audit va hodisa haqida xabar berish tartibi.</li>
+    <li><b>Mashqlar va kadrlar</b> — milliy va xalqaro kiber mashqlar, mutaxassislar tayyorlash.</li>
+    <li><b>Xalqaro hamkorlik</b> — tahdid razvedkasini almashish, transchegaraviy tergov.</li>
+  </ul>
+
+  <h3>Tashkilot darajasida: NIST Cybersecurity Framework</h3>
+  <p>AQSh Milliy standartlar va texnologiyalar instituti (NIST) ishlab chiqqan freymvork butun dunyoda keng qo‘llanadi. Uning 2.0 versiyasi (2024) oltita funksiyadan iborat:</p>
+  <div class="table-wrap"><div class="cap">4.4-jadval. NIST CSF 2.0 funksiyalari va kiberurush kontekstidagi misollar</div>
+  <table><thead><tr><th>Funksiya</th><th>Mazmuni</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Govern (Boshqarish)</td><td>Strategiya, rollar, siyosatlar, ta’minot zanjiri xavfi</td><td>Rahbariyat darajasida kiber-xavf egasi tayinlanadi</td></tr>
+    <tr><td>Identify (Aniqlash)</td><td>Aktivlar, xavflar, bog‘liqliklar ro‘yxati</td><td>Barcha OT qurilmalari va masofaviy kirish nuqtalari inventari</td></tr>
+    <tr><td>Protect (Himoyalash)</td><td>Kirish nazorati, o‘qitish, ma’lumot himoyasi</td><td>Barcha masofaviy kirishda MFA, IT/OT segmentatsiyasi</td></tr>
+    <tr><td>Detect (Topish)</td><td>Monitoring, anomaliyalarni aniqlash</td><td>SIEM, OT trafigida IDS, 24/7 SOC</td></tr>
+    <tr><td>Respond (Javob berish)</td><td>Hodisani boshqarish, aloqa, tahlil</td><td>Ransomware uchun tayyor harakat rejasi (playbook)</td></tr>
+    <tr><td>Recover (Tiklash)</td><td>Tiklash rejasi, xulosalar</td><td>Oflayn zaxiralardan tiklash, qo‘lda boshqarish rejimi mashqi</td></tr>
+  </tbody></table></div>
+  <div class="w-match" data-title="Chora qaysi NIST funksiyasiga tegishli?"><script type="application/json">
+  [["Barcha PLC va SCADA serverlarining ro‘yxatini tuzish","Identify"],["VPN’ga kirishda MFA joriy etish","Protect"],["OT tarmog‘idagi g‘ayrioddiy Modbus buyruqlarini IDS bilan kuzatish","Detect"],["Ransomware aniqlanganda segmentni tarmoqdan uzish","Respond"],["Oflayn zaxiradan serverlarni tiklash va mashq qilish","Recover"],["Kiberxavfsizlik bo‘yicha mas’ul rahbar va siyosatni tasdiqlash","Govern"]]
+  </script></div>
+
+  <h3>Zamonaviy yondashuvlar</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-qulf: Zero Trust</h4><p>«Hech kimga avtomatik ishonma, har doim tekshir»: tarmoq ichidagi foydalanuvchi ham har bir so‘rovda autentifikatsiya va avtorizatsiyadan o‘tadi. NotPetya kabi «tekis tarmoq bo‘ylab yugurish»ni qiyinlashtiradi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-globus: Tahdid razvedkasini almashish</h4><p>Bir tashkilotda topilgan zararli IP, domen va fayl xeshlari (IoC) boshqalariga tezda tarqatiladi — himoya ham taqsimlangan tarmoqqa aylanadi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-baza: Katta ma’lumotlar tahlili</h4><p>SIEM va EDR tizimlari kuniga milliardlab hodisani taqsimlangan klasterlarda (masalan, Apache Kafka oqimlari, Spark kabi vositalar) parallel qayta ishlaydi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-takror: Mashq va tiklash</h4><p>Hujum «agar» emas, «qachon» savoli. Tiklash rejasini muntazam sinash — kiberurush sharoitida omon qolish kafolati.</p></div>
+  </div>
+
+  <div class="w-py" data-title="Taqsimlangan SIEM: ogohlantirishlar korrelyatsiyasi" data-desc="Uch xil tugundan kelgan hodisalar bitta jadvalga birlashtiriladi. Bir xil IP bir nechta tugunda shubhali harakat qilsa — korrelyatsiya ogohlantirishi chiqadi. CHEGARA ni 3 ga o‘zgartirib ko‘ring. 10.1.1.4 nega ogohlantirish oldi — bu yolg‘on signal (false positive) bo‘lishi mumkinmi yoki VPN orqali kirib OT’ga yozgan hujumchimi? Tahlilchi qanday qo‘shimcha ma’lumot so‘raydi?">
+  <script type="text/plain" class="kod">
+tugunlar = {
+    "vpn-gw":    ["185.0.2.10 login_fail", "185.0.2.10 login_fail", "10.1.1.4 login_ok"],
+    "web-waf":   ["185.0.2.10 sqli_block", "203.0.113.8 scan", "203.0.113.8 scan"],
+    "ot-ids":    ["10.1.1.4 modbus_write", "185.0.2.10 port_scan"],
+}
+CHEGARA = 2   # nechta TURLI tugunda ko'rinsa - ogohlantirish
+
+# map: har bir tugun o'z hodisalarini IP bo'yicha guruhlaydi (parallel bajarilishi mumkin)
+oraliq = []
+for tugun, hodisalar in tugunlar.items():
+    korildi = {}
+    for h in hodisalar:
+        ip, tur = h.split()
+        korildi.setdefault(ip, set()).add(tur)
+    oraliq.append((tugun, korildi))
+
+# reduce: IP qaysi tugunlarda ko'ringanini birlashtiramiz
+ip_tugun = {}
+for tugun, korildi in oraliq:
+    for ip, turlar in korildi.items():
+        ip_tugun.setdefault(ip, []).append(f"{tugun}:{','.join(sorted(turlar))}")
+
+for ip, iz in sorted(ip_tugun.items()):
+    belgi = "OGOHLANTIRISH" if len(iz) >= CHEGARA else "ok"
+    print(f"{ip:<13} {belgi:<13} {' | '.join(iz)}")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri fikr</th><th>Nega xato?</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Har qanday katta hujum — kiberurush»</td><td>Ko‘p yirik hujumlar sof jinoiy, pul uchun</td><td>Aktor, maqsad va oqibatni tahlil qiling; atributsiyada ehtiyot bo‘ling</td></tr>
+    <tr><td>«Izolyatsiyalangan (air gap) tarmoq buzilmaydi»</td><td>Stuxnet USB orqali kirgan</td><td>Olinadigan tashuvchilar nazorati, OT monitoringi</td></tr>
+    <tr><td>«NotPetya — oddiy ransomware»</td><td>To‘lov ma’lumotni qaytarmagan; amalda wiper</td><td>Ma’lumotni qaytarishning yagona ishonchli yo‘li — oflayn zaxira</td></tr>
+    <tr><td>«OT’ni IT kabi yamoqlash mumkin»</td><td>Jarayonni to‘xtatish xavfli va qimmat</td><td>Kompensatsion choralar: segmentatsiya, monitoring, rejali texnik oynalar</td></tr>
+    <tr><td>«Bitta VPN paroli — kichik masala»</td><td>Colonial Pipeline aynan MFA’siz hisob orqali boshlangan</td><td>Barcha masofaviy kirishda MFA, ishlatilmaydigan hisoblarni o‘chirish</td></tr>
+    <tr><td>«DDoS’ni bitta kuchli server bilan qaytaramiz»</td><td>Taqsimlangan hujum bitta nuqtaning sig‘imidan ko‘p</td><td>Taqsimlangan himoya: CDN, anycast, provayder bilan filtrlash</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Kiberurush — davlat (yoki proksi) tomonidan siyosiy/harbiy maqsadda kiber vositalar bilan ta’sir; qat’iy xalqaro ta’rifi yo‘q.</li>
+    <li>Sabablari: raqamli qaramlik, arzonlik, inkor etish imkoniyati, masofa va tezlik.</li>
+    <li>Kill Chain: razvedka → qurollantirish → yetkazish → eksploytatsiya → o‘rnatish → C2 → maqsad.</li>
+    <li>OT’da mavjudlik va jismoniy xavfsizlik birinchi; sektorlar bog‘liq — kaskad ta’sir.</li>
+    <li>Saboqlar: Stuxnet — air gap yetmaydi; WannaCry — yamoq; NotPetya — ta’minot zanjiri va segmentatsiya; Colonial — MFA.</li>
+    <li>Himoya: qonun va CERT, NIST CSF (Govern, Identify, Protect, Detect, Respond, Recover), Zero Trust, parallel SIEM tahlili.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-uy:</span><b>Uyingizda</b>Elektr, suv va mobil aloqa — bir-biriga bog‘liq muhim infratuzilma. Ularning har biri ortida SCADA va tarmoqlar turadi.</div>
+    <div><span class="e">:ik-pul:</span><b>Bankda</b>To‘lov tizimlari DDoS’dan taqsimlangan filtrlash va zaxira ma’lumotlar markazlari bilan himoyalanadi.</div>
+    <div><span class="e">:ik-qalqon:</span><b>Kasbingizda</b>Axborot xavfsizligi magistri — muhim infratuzilma obyektlarida aynan shu choralarni loyihalaydigan mutaxassis.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Stuxnet fizik uskunaga — sentrifugalarga — zarar yetkazgan.","a":true,"e":"U PLC’lar orqali sentrifugalarning ishlash rejimini buzgan."},
+   {"s":"Colonial Pipeline hujumi OT kontrollerlarini to‘g‘ridan-to‘g‘ri buzish bilan boshlangan.","a":false,"e":"Hujum IT tizimlariga ransomware bilan bo‘lgan; quvur kompaniya qarori bilan ehtiyot chorasi sifatida to‘xtatilgan."},
+   {"s":"NotPetya tarqalishining boshlang‘ich nuqtasi buxgalteriya dasturi yangilanishi bo‘lgan.","a":true,"e":"Bu ta’minot zanjiri hujumiga klassik misol."},
+   {"s":"Tarmoq segmentatsiyasi worm tarqalishini sekinlashtiradi.","a":true,"e":"Har bir segment chegarasi qo‘shimcha to‘siq."},
+   {"s":"Atributsiya kiberhujumdan keyin bir necha soatda aniq belgilanadi.","a":false,"e":"Ko‘pincha oylar va yillar talab qilinadi, ba’zan bahsli qoladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="4-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Kiberurushni kiberjinoyatdan ajratuvchi asosiy belgi qaysi?","o":["Davlat manfaati yo‘lidagi siyosiy yoki harbiy maqsad","Faqat pul talab qilinishi","Faqat DDoS ishlatilishi","Hujum hajmi"],"a":0,"e":"Kiberjinoyatning asosiy motivi — pul; kiberurushniki — strategik/siyosiy."},
+   {"q":"Cyber Kill Chain’da «Yetkazish» bosqichidan keyin qaysi bosqich keladi?","o":["Eksploytatsiya","Razvedka","Boshqaruv kanali (C2)","Qurollantirish"],"a":0,"e":"Yuk yetkazilgach, zaiflikdan foydalanib ishga tushiriladi."},
+   {"q":"OT tizimlarida eng ustuvor xavfsizlik xossasi odatda qaysi?","o":["Mavjudlik va jismoniy xavfsizlik","Maxfiylik","Anonimlik","Rad etib bo‘lmaslik"],"a":0,"e":"Jarayon to‘xtamasligi va odamlar xavfsizligi birinchi."},
+   {"q":"Stuxnet izolyatsiyalangan tarmoqqa asosan qanday kirgan deb hisoblanadi?","o":["USB tashuvchilar orqali","Wi-Fi orqali","Phishing SMS orqali","DDoS orqali"],"a":0,"e":"Air gap USB orqali chetlab o‘tilgan."},
+   {"q":"WannaCry qaysi xususiyati tufayli juda tez tarqaldi?","o":["Worm kabi SMBv1 zaifligi orqali o‘zi tarqaldi","Faqat qo‘lda o‘rnatilgan","Faqat Linux’ni zararladi","Bluetooth orqali tarqaldi"],"a":0,"e":"Ransomware va worm birikmasi."},
+   {"q":"NotPetya’ni ko‘pchilik tahlilchilar nima deb baholaydi?","o":["Ransomware niqobidagi wiper","Haqiqiy ransomware, to‘lovdan keyin fayllar qaytarilgan","Reklama dasturi","Antivirus"],"a":0,"e":"Shifrlangan ma’lumotni tiklash mexanizmi amalda ishlamagan."},
+   {"q":"Colonial Pipeline holatidagi dastlabki kirish nuqtasi?","o":["MFA’siz VPN hisobining sizib chiqqan paroli","USB fleshka","SCADA’dagi nol-kun zaifligi","Fizik bostirib kirish"],"a":0,"e":"Bitta hisob — butun quvurni to‘xtatishga sabab."},
+   {"q":"NIST CSF 2.0 da avvalgi 1.1 versiyaga nisbatan qo‘shilgan yangi funksiya qaysi?","o":["Govern","Detect","Recover","Protect"],"a":0,"e":"2.0 versiyada boshqaruv (Govern) alohida funksiya sifatida qo‘shildi."},
+   {"q":"Energetika ishdan chiqqanda suv, aloqa va kasalxonalarga ta’sir qilishi qanday ataladi?","o":["Kaskad (zanjirsimon) ta’sir","Atributsiya","Eksploytatsiya","Haktivizm"],"a":0,"e":"Sektorlar o‘zaro bog‘liq."},
+   {"q":"Nima uchun DDoS’ga qarshi himoya ham taqsimlangan bo‘lishi kerak?","o":["Hujum ko‘p manbadan keladi va bitta nuqtaning sig‘imidan oshadi","Taqsimlangan tizim arzonroq bo‘lgani uchun","DDoS faqat bitta IP’dan keladi","Qonun shuni talab qiladi"],"a":0,"e":"CDN, anycast va provayder filtrlari trafikni ko‘p nuqtada so‘ndiradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Kiberurush deganda nimani tushunasiz va uning qat’iy xalqaro ta’rifi bormi?</summary><p>Davlatlar yoki ular nomidan harakat qiluvchilarning siyosiy/harbiy maqsadda kiber vositalar bilan boshqa davlatga ta’siri. Qat’iy kelishilgan xalqaro ta’rif yo‘q; Tallin qo‘llanmasi ekspertlar tahlili sifatida keng tilga olinadi.</p></details>
+    <details class="qa"><summary>Kiberurush yuzaga kelishining asosiy sabablarini sanang.</summary><p>Jamiyatning raqamli tizimlarga qaramligi, hujumning arzonligi va assimetriyasi, atributsiya qiyinligi tufayli inkor etish imkoniyati, masofa va tezlik.</p></details>
+    <details class="qa"><summary>Kiberjinoyat, kiberjosuslik, haktivizm va kiberurush qanday farqlanadi?</summary><p>Motivi bo‘yicha: pul; maxfiy ma’lumot; g‘oyaviy bayonot; davlatning strategik maqsadi (sabotaj, bosim).</p></details>
+    <details class="qa"><summary>Cyber Kill Chain bosqichlarini ayting va himoyachi uchun ahamiyatini tushuntiring.</summary><p>Razvedka, qurollantirish, yetkazish, eksploytatsiya, o‘rnatish, C2, maqsadga erishish. Zanjirni qancha erta uzsangiz, zarar shuncha kam.</p></details>
+    <details class="qa"><summary>Nima uchun OT tizimlarini himoyalash IT’dan qiyinroq?</summary><p>Uzoq xizmat muddati, yamoqlash uchun jarayonni to‘xtatish zarurati, autentifikatsiyasiz eski protokollar, mavjudlik va jismoniy xavfsizlik ustuvorligi.</p></details>
+    <details class="qa"><summary>Kaskad ta’sir nima? Misol keltiring.</summary><p>Bir sektor ishdan chiqishi unga bog‘liq boshqa sektorlarni to‘xtatishi: energetika → suv nasoslari, aloqa, kasalxonalar, to‘lov tizimlari.</p></details>
+    <details class="qa"><summary>Stuxnet va Ukraina 2015 holatlaridan qanday saboqlar olinadi?</summary><p>Air gap mutlaq himoya emas va kiberhujum fizik uskunaga ta’sir qilishi mumkin; IT/OT segmentatsiyasi, masofaviy kirishda MFA va qo‘lda boshqarish rejasi zarur.</p></details>
+    <details class="qa"><summary>Ransomware kiberurushda qanday rol o‘ynashi mumkin?</summary><p>Sabotajni niqoblash (NotPetya), proksi guruhlar orqali inkor etiladigan bosim, muhim xizmatlarni to‘xtatib iqtisodiy-ijtimoiy zarar yetkazish.</p></details>
+    <details class="qa"><summary>Davlat darajasida kiberurush xavfini kamaytirish choralari qaysilar?</summary><p>Qonunchilik (O‘zbekistonda 2022-yilgi «Kiberxavfsizlik to‘g‘risida»gi Qonun), milliy CERT, muhim infratuzilma talablari va auditi, mashqlar, kadrlar, xalqaro hamkorlik.</p></details>
+    <details class="qa"><summary>Parallel va taqsimlangan hisoblash kiberurushga qarshi kurashda qanday qo‘llanadi?</summary><p>Taqsimlangan sensorlar va SIEM loglarini parallel tahlil, DDoS’ni taqsimlangan filtrlash, kaskad ssenariylarini klasterda parallel modellashtirish, tahdid razvedkasini tez almashish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (8 soat): <b>«Katta hajmdagi xavfsizlik ma’lumotlarini parallel va taqsimlangan qayta ishlash»</b>.</p>
+  <p>Ushbu ma’ruza bilan bog‘lab bajaring: variantingizdagi holat yoki ssenariy bo‘yicha (1) ochiq manbalar asosida qisqa tahlil yozing (Kill Chain bosqichlari bo‘yicha; manbalarni ko‘rsating, raqamlarni faqat ishonchli manbadan oling); (2) bunday hujumni aniqlash uchun qaysi loglar kerakligini va ularning taxminiy hajmini asoslang; (3) loglarni parallel qayta ishlash sxemasini (sensorlar → navbat → parallel ishchilar → korrelyatsiya → SOC) chizing; (4) darsdagi DDoS yoki SIEM korrelyatsiya dasturini o‘z ssenariyingizga moslab kengaytiring.</p>
+  <div class="w-variant" data-title="Individual topshiriq: holat yoki ssenariy"><script type="application/json">
+  ["Estoniya 2007: davlat saytlariga DDoS","Stuxnet: OT tizimiga yo‘naltirilgan kiberqurol","Ukraina energetikasi 2015: SCADA orqali o‘chirish","WannaCry 2017: ransomware-worm va sog‘liqni saqlash","NotPetya 2017: ta’minot zanjiri orqali wiper","Colonial Pipeline 2021: VPN paroli va yoqilg‘i ta’minoti","Shartli ssenariy: viloyat suv ta’minoti korxonasiga ransomware","Shartli ssenariy: aeroport check-in tizimiga DDoS va phishing","Shartli ssenariy: shahar metrosining signal tizimiga OT hujumi","Shartli ssenariy: bank to‘lov tizimiga taqsimlangan credential stuffing","Shartli ssenariy: telekom operatoriga ta’minot zanjiri hujumi","Shartli ssenariy: kasalxonalar tarmog‘idagi tibbiy tasvir serverlariga hujum"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Kill Chain bo‘yicha tahlil, faktlar manbalar bilan tasdiqlangan</td><td>1,5</td></tr>
+    <tr><td>Kerakli loglar va ularning hajmi asoslangan</td><td>1</td></tr>
+    <tr><td>Parallel qayta ishlash sxemasi to‘g‘ri va tushunarli</td><td>1,5</td></tr>
+    <tr><td>Dastur kengaytmasi ishlaydi va izohlangan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Kiberurush</b>Strategik maqsadli davlat darajasidagi kiber ta’sir; jinoyat, josuslik va haktivizm bilan chegarasi xira.</div>
+    <div><b>Sabablar</b>Raqamli qaramlik, arzonlik, inkor etish imkoniyati, masofa va tezlik.</div>
+    <div><b>Kill Chain</b>Yetti bosqich — zanjirni imkon qadar erta uzing.</div>
+    <div><b>Infratuzilma</b>OT’da mavjudlik birinchi; sektorlar bog‘liq, ta’sir kaskad bo‘lib tarqaladi.</div>
+    <div><b>Holatlar</b>Stuxnet, Ukraina 2015, WannaCry, NotPetya, Colonial Pipeline — yamoq, segmentatsiya, MFA, ta’minot zanjiri saboqlari.</div>
+    <div><b>Himoya</b>Qonun va CERT, NIST CSF 2.0, Zero Trust, oflayn zaxira va mashqlar.</div>
+    <div><b>Parallellik</b>Worm va botnet parallel hujum qiladi — javob ham taqsimlangan sensorlar va parallel SIEM tahlili bo‘lishi kerak.</div>
+  </div>
+</section>

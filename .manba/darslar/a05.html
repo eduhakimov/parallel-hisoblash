@@ -1,0 +1,491 @@
+<!--meta
+{
+  "lead": "Bugun siz shartli «SavdoPlus» onlayn do‘konining xavfsizlik tahlilchisisiz. Avval tizim komponentlari va axborot oqimlarini xaritaga tushirasiz, so‘ng zaiflik va tahdidlarni STRIDE bo‘yicha tahlil qilasiz, phishing va ransomware zararini so‘mda hisoblaysiz va cheklangan byudjetda eng foydali himoya choralarini tanlaysiz. Boss levelda esa login loglarini bir nechta «ishchi»ga bo‘lib, parol tanlash hujumini parallel aniqlaysiz.",
+  "goals": [
+    "e-biznes tizimining komponentlari, ishonch zonalari va axborot oqimlarini aniqlab, xavfli oqimlarni topa olasiz",
+    "STRIDE va risk matritsasi yordamida zaiflik va tahdidlarni tahlil qilib, xavflarni tartiblay olasiz",
+    "SLE, ARO, ALE ko‘rsatkichlari va to‘xtash vaqti orqali phishing, ransomware ta’sirini pulda baholay olasiz",
+    "parallel tiklash jamoalari soni to‘xtash vaqtiga qanday ta’sir qilishini hisoblay olasiz",
+    "byudjet cheklovida himoya choralarini samaradorlik bo‘yicha tanlay olasiz",
+    "loglarni bo‘laklarga ajratib (map-reduce) parol tanlash hujumini aniqlovchi dastur yoza olasiz"
+  ],
+  "z": "Xaritala, o‘lcha, himoyala",
+  "pyto": "Amaliyot qoidasi: har bir tahdid uchun <b>uch savol</b> — qayerdan kiradi (oqim), nimaga zarar yetkazadi (aktiv va CIA), qancha turadi (so‘m). Uchala javob bo‘lmasa, himoya chorasi taxmin bo‘lib qoladi."
+}
+-->
+<div class="hook"><b class="q">Xavfsizlik bo‘limi direktorga qanday gapirishi kerak?</b><p>«Bizda 47 ta zaiflik bor» degan gap direktorga hech narsa demaydi. «Ransomware hujumi bizni 40 soat to‘xtatadi va 80 million so‘m yo‘qotishga olib keladi; 15 million so‘mlik zaxira tizimi bu raqamni to‘rt barobar kamaytiradi» — mana bu qaror qabul qilishga yetarli. Bugun texnik tahlilni pul va vaqt tiliga tarjima qilishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Aktiv (asset)","d":"Tashkilot uchun qiymatga ega bo‘lgan har qanday narsa: mijozlar bazasi, sayt, to‘lov integratsiyasi, obro‘, xodimlar."},
+   {"t":"Axborot oqimi diagrammasi (DFD)","d":"Ma’lumot qayerdan qayerga, qanday kanal orqali oqishini ko‘rsatuvchi sxema. Tahdidlarni modellashtirishning asosi."},
+   {"t":"Ishonch chegarasi (trust boundary)","d":"Ishonch darajasi turlicha bo‘lgan zonalar chegarasi: Internet → DMZ → ichki tarmoq. Chegarani kesib o‘tuvchi har oqim tekshirilishi shart."},
+   {"t":"SLE (Single Loss Expectancy)","d":"Bitta hodisadan kutiladigan zarar: SLE = AV × EF (aktiv qiymati × zarar ulushi)."},
+   {"t":"ARO (Annualized Rate of Occurrence)","d":"Hodisaning yiliga kutiladigan takrorlanish soni: 0,5 — ikki yilda bir marta."},
+   {"t":"ALE (Annualized Loss Expectancy)","d":"Yillik kutiladigan zarar: ALE = SLE × ARO. Himoya chorasi narxi bilan solishtiriladi."},
+   {"t":"Qoldiq xavf (residual risk)","d":"Himoya choralari qo‘llangandan keyin qolgan xavf. Uni nolga tushirib bo‘lmaydi — qabul qilinadi, sug‘urtalanadi yoki yana kamaytiriladi."},
+   {"t":"Map-reduce","d":"Katta ma’lumotni bo‘laklarga bo‘lib, har birini parallel qayta ishlash (map) va natijalarni birlashtirish (reduce) modeli."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="5.1-mavzu">
+  <h2>Elektron biznesdagi xavfsizlik tahdidlari va zaifliklar</h2>
+  <p class="lead-p">3-ma’ruzada e-biznes tahdidlari (phishing, malware, ransomware, spyware, worm, troyan), CIA triadasi, STRIDE va OWASP Top 10 bilan tanishgansiz. Amaliyot uchun kerakli formulalar va qoidalarni bir joyga yig‘amiz.</p>
+  <div class="table-wrap"><div class="cap">5.1-jadval. Amaliyot uchun formulalar</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Formula</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Sifat bahosi</td><td>Risk = Ehtimollik (1–5) × Ta’sir (1–5)</td><td>4 × 5 = 20 → kritik</td></tr>
+    <tr><td>Bitta hodisa zarari</td><td>SLE = AV × EF</td><td>500 mln × 40% = 200 mln so‘m</td></tr>
+    <tr><td>Yillik zarar</td><td>ALE = SLE × ARO</td><td>200 mln × 0,5 = 100 mln so‘m/yil</td></tr>
+    <tr><td>Chora foydasi</td><td>ALE<sub>oldin</sub> − ALE<sub>keyin</sub> − chora narxi</td><td>100 − 25 − 15 = 60 mln so‘m/yil</td></tr>
+    <tr><td>To‘xtash vaqti (parallel tiklash)</td><td>T = h + ⌈S / k⌉ × t</td><td>h = 4, S = 12, k = 4, t = 3 → 13 soat</td></tr>
+    <tr><td>Amdal qonuni</td><td>S(N) = 1 / ((1 − p) + p/N)</td><td>p = 0,9, N = 8 → 4,7 marta</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">5.2-jadval. Risk darajalari (ushbu amaliyotda)</div>
+  <table><thead><tr><th>Ball</th><th>Daraja</th><th>Qaror</th></tr></thead><tbody>
+    <tr><td>15–25</td><td>KRITIK</td><td>Darhol choralar, rahbariyat nazorati</td></tr>
+    <tr><td>8–14</td><td>YUQORI</td><td>Yaqin rejada kamaytirish</td></tr>
+    <tr><td>4–7</td><td>O‘RTA</td><td>Rejali choralar, monitoring</td></tr>
+    <tr><td>1–3</td><td>PAST</td><td>Qabul qilish mumkin</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"AV = 300 mln, EF = 50%, ARO = 2 bo‘lsa, ALE = 300 mln so‘m.","a":true,"e":"SLE = 150 mln; ALE = 150 × 2 = 300 mln."},
+   {"s":"Agar chora narxi ALE kamayishidan katta bo‘lsa, u iqtisodiy jihatdan oqlanadi.","a":false,"e":"Aksincha: himoya kutilgan zarardan qimmat bo‘lmasligi kerak (me’yoriy talablar bundan mustasno)."},
+   {"s":"Ishonch chegarasini kesib o‘tuvchi oqim shifrlanishi va autentifikatsiya qilinishi kerak.","a":true,"e":"Chegaradan o‘tuvchi oqim — hujumchi «tinglashi» yoki «soxtalashtirishi» mumkin bo‘lgan joy."},
+   {"s":"Tiklash jamoalari sonini ikki baravar oshirsak, to‘xtash vaqti har doim aynan ikki baravar kamayadi.","a":false,"e":"Tayyorgarlik vaqti h ketma-ket qism va ⌈S/k⌉ butun songa yaxlitlanadi — Amdal qonuniga o‘xshash cheklov."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Komponentlar va oqimlar" data-sub="5.2-mavzu">
+  <h2>Elektron biznes tizimining asosiy komponentlari va axborot oqimlarini aniqlash</h2>
+  <p class="lead-p">Tahlil har doim xaritadan boshlanadi: nima bor, qayerda turadi va ma’lumot qanday harakatlanadi.</p>
+
+  <h3>Namunaviy topshiriq. «SavdoPlus» axborot oqimlari xaritasi</h3>
+  <p><b>Vaziyat (shartli):</b> SavdoPlus — o‘rta hajmdagi onlayn do‘kon. Xaridorlar sayt va mobil ilova orqali buyurtma beradi, to‘lov tashqi provayder orqali o‘tadi, buyurtmalar CRM’ga tushadi, mijozlarga pochta va SMS yuboriladi, buxgalteriya kunlik hisobotni oladi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Aktivlarni sanang</div><p>Mijozlar bazasi, buyurtmalar bazasi, sayt va API, to‘lov integratsiyasi kalitlari, CRM, xodimlar pochtasi, zaxira nusxalar.</p></li>
+    <li><div class="st-title">Zonalarni belgilang</div><p><b>Internet</b> (xaridor brauzeri), <b>DMZ</b> (CDN, API serverlari), <b>ichki</b> (baza, CRM, buxgalteriya), <b>tashqi xizmatlar</b> (to‘lov provayderi, pochta/SMS xizmati).</p></li>
+    <li><div class="st-title">Oqimlarni chizing</div><p>Har bir strelka: manba → qabul qiluvchi, qanday ma’lumot, qanday protokol, shifrlanganmi.</p></li>
+    <li><div class="st-title">Ishonch chegaralarini toping</div><p>Zonalar almashadigan har bir strelka — tekshiriladigan nuqta: shifrlash, autentifikatsiya, kiritishni tekshirish.</p></li>
+  </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 720 280" role="img" aria-label="SavdoPlus axborot oqimlari diagrammasi va ishonch zonalari">
+      <defs><marker id="a05-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
+      <g font-family="JetBrains Mono, monospace" font-size="11">
+        <rect x="6" y="20" width="128" height="240" rx="12" fill="rgba(251,113,133,.06)" stroke="#FB7185" stroke-dasharray="6 4"/><text x="70" y="38" text-anchor="middle" fill="#FB7185">Internet</text>
+        <rect x="160" y="20" width="170" height="240" rx="12" fill="rgba(251,191,36,.06)" stroke="#FBBF24" stroke-dasharray="6 4"/><text x="245" y="38" text-anchor="middle" fill="#FBBF24">DMZ</text>
+        <rect x="356" y="20" width="190" height="240" rx="12" fill="rgba(34,227,160,.06)" stroke="#22E3A0" stroke-dasharray="6 4"/><text x="451" y="38" text-anchor="middle" fill="#22E3A0">Ichki tarmoq</text>
+        <rect x="572" y="20" width="142" height="240" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8" stroke-dasharray="6 4"/><text x="643" y="38" text-anchor="middle" fill="#38BDF8">Tashqi xizmatlar</text>
+        <g fill="#E6F4EF" text-anchor="middle">
+          <rect x="22" y="120" width="96" height="40" rx="8" fill="#0D171C" stroke="#FB7185"/><text x="70" y="144">brauzer</text>
+          <rect x="190" y="70" width="110" height="36" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="245" y="92">cdn</text>
+          <rect x="190" y="160" width="110" height="36" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="245" y="182">api</text>
+          <rect x="396" y="70" width="110" height="36" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="451" y="92">crm</text>
+          <rect x="396" y="160" width="110" height="36" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="451" y="182">baza</text>
+          <rect x="596" y="70" width="96" height="36" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="644" y="92">tolov</text>
+          <rect x="596" y="190" width="96" height="36" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="644" y="212">pochta</text>
+        </g>
+        <g stroke="#7FA89C" stroke-width="1.5" fill="none" marker-end="url(#a05-ar)">
+          <path d="M118 132L188 92"/><path d="M118 146L188 176"/><path d="M300 178L394 178"/><path d="M451 160L451 108"/><path d="M300 168C420 130 520 100 594 90"/><path d="M300 188C420 230 520 220 594 208"/>
+        </g>
+        <g fill="#A6C3BA" font-size="10"><text x="140" y="104">rasm</text><text x="140" y="172">login, buyurtma</text><text x="318" y="172">buyurtma</text><text x="456" y="134">mijoz</text><text x="470" y="120">token</text><text x="470" y="232">xabar</text></g>
+      </g>
+    </svg>
+    <figcaption><b>5.1-rasm.</b> SavdoPlus DFD: kesik chiziqlar — ishonch zonalari; zonani kesib o‘tgan har bir strelka tekshiriladi</figcaption>
+  </figure>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-match" data-title="1. Komponent va uning vazifasi"><script type="application/json">
+  [["CDN","Statik fayllarni xaridorga yaqin tugunlardan tarqatadi va DDoS yukini taqsimlaydi"],["API serveri","Buyurtma, savatcha va login mantiqini bajaradi"],["To‘lov provayderi","Karta ma’lumotini qabul qilib, do‘konga token va natija qaytaradi"],["CRM","Mijozlar va buyurtmalar tarixi bilan ishlash tizimi"],["Zaxira ombori","Ransomware va nosozlikdan keyin tiklash uchun nusxalar"],["SIEM","Barcha komponentlar loglarini yig‘ib, hodisalarni korrelyatsiya qiladi"]]
+  </script></div>
+
+  <div class="w-py" data-title="2. Xavfli oqimlarni toping" data-stdin="4\nbrauzer api login ha\napi baza buyurtma yoq\napi tolov karta ha\ncrm baza mijoz yoq" data-rows="16" data-desc="Birinchi qatorda oqimlar soni n, keyin n qator: «manba qabul ma’lumot shifr» (shifr: ha/yoq). Zonalar lug‘atda berilgan. Zonani kesib o‘tuvchi (manba va qabul qiluvchi zonasi turli) va shifrlanmagan oqim uchun «XAVF: manba -> qabul (ma’lumot)» chiqaring, oxirida «Jami xavfli oqim: k».">
+  <script type="text/plain" class="kod">
+zona = {"brauzer": "internet", "cdn": "dmz", "api": "dmz", "baza": "ichki",
+        "crm": "ichki", "tolov": "tashqi", "pochta": "tashqi"}
+n = int(input())
+xavfli = 0
+for _ in range(n):
+    m, q, mal, shifr = input().split()
+    # shu yerda tekshiring
+print("Jami xavfli oqim:", xavfli)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nbrauzer api login ha\napi baza buyurtma yoq\napi tolov karta ha\ncrm baza mijoz yoq","out":"XAVF: api -> baza (buyurtma)\nJami xavfli oqim: 1","nom":"ichki oqim xavfli emas"},{"in":"2\nbrauzer cdn rasm ha\napi tolov token ha","out":"Jami xavfli oqim: 0","nom":"hammasi shifrlangan"},{"in":"3\nbrauzer cdn rasm yoq\napi pochta xabar yoq\nbaza crm hisobot yoq","out":"XAVF: brauzer -> cdn (rasm)\nXAVF: api -> pochta (xabar)\nJami xavfli oqim: 2","nom":"ikki chegara"}]</script>
+  <script type="text/plain" class="yechim">
+zona = {"brauzer": "internet", "cdn": "dmz", "api": "dmz", "baza": "ichki",
+        "crm": "ichki", "tolov": "tashqi", "pochta": "tashqi"}
+n = int(input())
+xavfli = 0
+for _ in range(n):
+    m, q, mal, shifr = input().split()
+    if zona[m] != zona[q] and shifr == "yoq":
+        print(f"XAVF: {m} -> {q} ({mal})")
+        xavfli += 1
+print("Jami xavfli oqim:", xavfli)
+  </script></div>
+  <div class="callout note"><span class="ct">Muhokama</span><p>«Ichki tarmoqda shifrlash shart emas» degan qoida bugun eskirgan: Zero Trust yondashuvida ichki oqimlar ham shifrlanadi, chunki hujumchi ko‘pincha aynan ichkarida yon tomonga harakat qiladi. Topshiriqdagi qoida — o‘quv soddalashtirishi.</p></div>
+</section>
+
+<section class="sec" data-toc="Zaiflik va tahdidlar tahlili" data-sub="5.3-mavzu">
+  <h2>Elektron biznes tizimlarida uchraydigan zaiflik va xavfsizlik tahdidlarini tahlil qilish</h2>
+  <p class="lead-p">Xarita tayyor. Endi har bir komponentga STRIDE savollarini beramiz va topilgan tahdidlarni risk matritsasiga joylashtiramiz.</p>
+
+  <h3>Namunaviy topshiriq. API serveri uchun STRIDE</h3>
+  <div class="table-wrap"><div class="cap">5.3-jadval. SavdoPlus API: STRIDE tahlili (namuna)</div>
+  <table><thead><tr><th>STRIDE</th><th>Topilgan tahdid</th><th>Zaiflik</th><th>E</th><th>T</th><th>Risk</th></tr></thead><tbody>
+    <tr><td>S</td><td>Sizgan parollar bilan kirish (credential stuffing)</td><td>MFA yo‘q, urinishlar cheklanmagan</td><td>4</td><td>4</td><td>16</td></tr>
+    <tr><td>T</td><td>Savatcha narxini so‘rovda o‘zgartirish</td><td>Narx brauzerdan olinadi</td><td>3</td><td>4</td><td>12</td></tr>
+    <tr><td>R</td><td>Admin narxni o‘zgartirganini inkor qilishi</td><td>Audit logi yo‘q</td><td>2</td><td>3</td><td>6</td></tr>
+    <tr><td>I</td><td>Xato sahifasida stack trace va baza nomi</td><td>Debug rejimi yoqilgan</td><td>3</td><td>3</td><td>9</td></tr>
+    <tr><td>D</td><td>Aksiya kuni so‘rovlar oqimi</td><td>Rate limiting yo‘q</td><td>3</td><td>4</td><td>12</td></tr>
+    <tr><td>E</td><td>Sotuvchi boshqa sotuvchi buyurtmasini ko‘rishi (IDOR)</td><td>Obyekt egasi tekshirilmaydi</td><td>2</td><td>4</td><td>8</td></tr>
+  </tbody></table></div>
+
+  <h3>Risk matritsasi: xom va qoldiq xavf</h3>
+  <p>Quyidagi interaktiv matritsada SavdoPlus’ning 8 ta asosiy tahdidi bor. Ehtimollik (E) va ta’sirni (T) o‘zingiz baholang, keyin himoya choralarini yoqib, <b>qoldiq xavf</b> qanday kamayishini kuzating. Jami xavf balli — barcha qatorlar yig‘indisi.</p>
+  <div class="card" id="a05-heat">
+    <style>
+      #a05-heat .a05-wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+      @media (max-width:760px){#a05-heat .a05-wrap{grid-template-columns:1fr}}
+      #a05-heat table{width:100%;border-collapse:collapse;font-size:.84rem}
+      #a05-heat td,#a05-heat th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:middle}
+      #a05-heat select{padding:3px 4px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .82rem var(--f-mono)}
+      #a05-heat .a05-n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--bg);font:700 .72rem var(--f-mono)}
+      #a05-heat .a05-ctl{font-size:.78rem;color:var(--text-2);cursor:pointer;display:flex;gap:5px;align-items:flex-start}
+      #a05-heat .a05-r{font:700 .85rem var(--f-mono)}
+      #a05-heat .a05-grid{display:grid;grid-template-columns:22px repeat(5,1fr);grid-template-rows:repeat(5,1fr) 22px;gap:3px;aspect-ratio:1/1;max-width:360px;margin:0 auto}
+      #a05-heat .a05-c{border-radius:6px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;padding:2px}
+      #a05-heat .a05-ax{font:600 .72rem var(--f-mono);color:var(--muted);display:flex;align-items:center;justify-content:center}
+      #a05-heat .a05-sum{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font:500 .9rem var(--f-mono);white-space:pre-wrap}
+    </style>
+    <h4 style="margin-top:0">:ik-grafik: SavdoPlus risk matritsasi</h4>
+    <div class="a05-wrap">
+      <div style="overflow-x:auto"><div class="table-wrap"><table><thead><tr><th>#</th><th>Tahdid</th><th>E</th><th>T</th><th>Chora</th><th>Risk</th></tr></thead><tbody class="a05-tb"></tbody></table></div></div>
+      <div>
+        <div class="a05-grid"></div>
+        <p style="text-align:center;font-size:.8rem;color:var(--muted);margin:6px 0 0">vertikal — ehtimollik (E), gorizontal — ta’sir (T)</p>
+      </div>
+    </div>
+    <div class="a05-sum"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a05-heat'); if(!w) return;
+    var R=[
+      ['Xodimlarga phishing xati',5,4,'Phishing mashqlari + pochta filtri','E',-2],
+      ['Credential stuffing (xaridor hisoblari)',4,4,'MFA va urinishlarni cheklash','E',-3],
+      ['Ransomware (serverlar)',3,5,'Oflayn zaxira + tiklash rejasi','T',-3],
+      ['Yamoqlanmagan CMS plagini',4,5,'Yamoqlarni boshqarish jarayoni','E',-3],
+      ['Narxni so‘rovda o‘zgartirish',3,4,'Narxni serverda hisoblash','E',-2],
+      ['Aksiya kuni DDoS',3,4,'CDN + rate limiting','T',-2],
+      ['Mijozlar bazasi sizishi (noto‘g‘ri sozlama)',2,5,'Konfiguratsiya auditi + shifrlash','T',-2],
+      ['Insayder: xodim bazani nusxalaydi',2,4,'Eng kam huquq + DLP + loglar','E',-1]
+    ];
+    var st=R.map(function(r){return {e:r[1],t:r[2],on:false};});
+    function cls(v){ return v>=15?['KRITIK','#FB7185']:v>=8?['YUQORI','#FBBF24']:v>=4?['O‘RTA','#38BDF8']:['PAST','#22E3A0']; }
+    function res(i){ var s=st[i], e=s.e, t=s.t; if(s.on){ if(R[i][4]==='E') e=Math.max(1,e+R[i][5]); else t=Math.max(1,t+R[i][5]); } return [e,t]; }
+    function opt(v){ var h=''; for(var k=1;k<=5;k++) h+='<option'+(k===v?' selected':'')+'>'+k+'</option>'; return h; }
+    var tb=w.querySelector('.a05-tb');
+    tb.innerHTML=R.map(function(r,i){ return '<tr><td><span class="a05-n">'+(i+1)+'</span></td><td>'+r[0]+'</td><td><select data-i="'+i+'" data-k="e" aria-label="Ehtimollik">'+opt(r[1])+'</select></td><td><select data-i="'+i+'" data-k="t" aria-label="Ta’sir">'+opt(r[2])+'</select></td><td><label class="a05-ctl"><input type="checkbox" data-i="'+i+'">'+r[3]+' ('+r[4]+' '+r[5]+')</label></td><td class="a05-r" data-r="'+i+'"></td></tr>'; }).join('');
+    tb.addEventListener('change',function(e){ var x=e.target, i=+x.getAttribute('data-i'); if(x.tagName==='SELECT') st[i][x.getAttribute('data-k')]=+x.value; else st[i].on=x.checked; draw(); });
+    function draw(){
+      var g=w.querySelector('.a05-grid'), h='', cells={}, sum0=0, sum1=0, kr0=0, kr1=0;
+      st.forEach(function(s,i){ var r=res(i), v0=s.e*s.t, v1=r[0]*r[1]; sum0+=v0; sum1+=v1; if(v0>=15) kr0++; if(v1>=15) kr1++;
+        var c=cls(v1), td=w.querySelector('[data-r="'+i+'"]'); td.textContent=(s.on?v0+' → ':'')+v1+' '+c[0]; td.style.color=c[1];
+        var key=r[0]+'_'+r[1]; (cells[key]=cells[key]||[]).push(i+1); });
+      for(var e=5;e>=1;e--){ h+='<div class="a05-ax">'+e+'</div>'; for(var t=1;t<=5;t++){ var c=cls(e*t)[1], k=e+'_'+t; h+='<div class="a05-c" style="background:'+c+'22;border:1px solid '+c+'55">'+(cells[k]||[]).map(function(n){return '<span class="a05-n">'+n+'</span>';}).join('')+'</div>'; } }
+      h+='<div></div>'; for(var t2=1;t2<=5;t2++) h+='<div class="a05-ax">'+t2+'</div>'; g.innerHTML=h;
+      w.querySelector('.a05-sum').textContent='Xom xavf jami: '+sum0+' (kritik: '+kr0+')   →   qoldiq xavf jami: '+sum1+' (kritik: '+kr1+')\nKamayish: '+(sum0?Math.round((sum0-sum1)/sum0*100):0)+'%';
+    }
+    draw();
+  })();
+  </script>
+  <div class="w-trials" data-title="Matritsada tajriba"><script type="application/json">
+  [{"t":"Bitta chora","task":"<p>Faqat 2-qatordagi chorani (MFA) yoqing.</p>","predict":{"q":"Credential stuffing riski qanday o‘zgaradi?","o":["16 → 4 (YUQORI/KRITIKdan O‘RTAga)","16 → 12","O‘zgarmaydi","16 → 0"],"a":0},"result":"E 4 → 1, risk 16 → 4.","why":"MFA sizgan parol bilan kirish ehtimolini keskin kamaytiradi, lekin ta’sir (hisob egallansa nima bo‘lishi) o‘zgarmaydi. Xavf hech qachon nolga tushmaydi."},
+   {"t":"Ransomware","task":"<p>3-qatordagi chorani (oflayn zaxira) yoqing.</p>","predict":{"q":"Zaxira E ni kamaytiradimi yoki T ni?","o":["T ni — hujum bo‘ladi, lekin oqibati yengillashadi","E ni — hujum kamroq bo‘ladi","Ikkalasini","Hech birini"],"a":0},"result":"T 5 → 2, risk 15 → 6.","why":"Zaxira hujumni to‘xtatmaydi, u <b>tiklash</b> chorasi. Ehtimolni kamaytirish uchun boshqa choralar (yamoq, EDR, MFA) kerak — shu sababli himoya ko‘p qatlamli bo‘ladi."}]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-quiz" data-title="3. STRIDE toifasini aniqlang"><script type="application/json">
+  [{"q":"Xaridor pochtasiga do‘kon nomidan, lekin <code>savdoplus-uz.shop</code> domenidan «buyurtmangizni tasdiqlang» xati keldi.","o":["Spoofing","Tampering","Repudiation","Elevation of privilege"],"a":0,"e":"Do‘kon nomi soxtalashtirilgan."},
+   {"q":"CRM’dagi oddiy operator so‘rovdagi <code>role=operator</code> ni <code>role=admin</code> ga o‘zgartirib, admin funksiyalariga kirdi.","o":["Elevation of privilege","Information disclosure","Denial of service","Spoofing"],"a":0,"e":"Huquq server tomonda tekshirilmagan."},
+   {"q":"Zaxira fayllari ommaviy havola orqali hamma uchun ochiq qolgan.","o":["Information disclosure","Tampering","Repudiation","Denial of service"],"a":0,"e":"Maxfiylik buzilishi."},
+   {"q":"Bot sekundiga minglab so‘rov bilan qidiruv sahifasini sekinlashtirmoqda.","o":["Denial of service","Spoofing","Tampering","Repudiation"],"a":0,"e":"Mavjudlikka hujum."}]
+  </script></div>
+
+  <div class="w-py" data-title="4. Risk reyestri" data-stdin="3\nPhishing;5;4\nDDoS;3;4\nIDOR;2;3" data-rows="16" data-desc="n va n qator «nom;E;T» kiritiladi. Har biri uchun «risk daraja nom» chiqaring: risk kamayish tartibida, teng bo‘lsa nom alifbosi bo‘yicha. Daraja: 15+ KRITIK, 8–14 YUQORI, 4–7 O‘RTA, 1–3 PAST. Oxirida «Kritiklar: k».">
+  <script type="text/plain" class="kod">
+n = int(input())
+reyestr = []
+for _ in range(n):
+    nom, e, t = input().split(";")
+    # reyestr ga (risk, nom) qo'shing
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\nPhishing;5;4\nDDoS;3;4\nIDOR;2;3","out":"20 KRITIK Phishing\n12 YUQORI DDoS\n6 O‘RTA IDOR\nKritiklar: 1"},{"in":"3\nB;4;4\nA;4;4\nC;1;1","out":"16 KRITIK A\n16 KRITIK B\n1 PAST C\nKritiklar: 2","nom":"teng risk — alifbo tartibi"},{"in":"1\nToshqin;1;5","out":"5 O‘RTA Toshqin\nKritiklar: 0"},{"in":"2\nX;2;4\nY;3;5","out":"15 KRITIK Y\n8 YUQORI X\nKritiklar: 1","nom":"chegaralar 15 va 8"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+reyestr = []
+for _ in range(n):
+    nom, e, t = input().split(";")
+    reyestr.append((int(e) * int(t), nom))
+reyestr.sort(key=lambda x: (-x[0], x[1]))
+kritik = 0
+for r, nom in reyestr:
+    if r >= 15:
+        d = "KRITIK"
+        kritik += 1
+    elif r >= 8:
+        d = "YUQORI"
+    elif r >= 4:
+        d = "O‘RTA"
+    else:
+        d = "PAST"
+    print(r, d, nom)
+print("Kritiklar:", kritik)
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tahdidlar ta’sirini baholash" data-sub="5.4-mavzu">
+  <h2>Phishing, zararli dasturlar, ransomware va boshqa tahdidlarning ta’sirini baholash</h2>
+  <p class="lead-p">Ta’sirni baholash — «qanchalik yomon?» savoliga raqamli javob: to‘xtash soatlari, yo‘qotilgan daromad, tiklash xarajati, sizgan yozuvlar soni.</p>
+
+  <h3>Namunaviy topshiriq. Ransomware: parallel tiklash qancha vaqt tejaydi?</h3>
+  <p><b>Vaziyat (shartli):</b> SavdoPlus’ning 12 ta serveri shifrlandi. Har birini toza zaxiradan tiklash 3 soat oladi. Aniqlash, tarqalishni to‘xtatish va toza muhit tayyorlash uchun 4 soat ketadi (bu qism parallellashmaydi). Do‘kon soatiga 2 mln so‘m daromad keltiradi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Ketma-ket va parallel qismni ajrating</div><p>Tayyorgarlik h = 4 soat — ketma-ket. Serverlarni tiklash — har bir server mustaqil, demak bir nechta jamoa parallel ishlay oladi.</p></li>
+    <li><div class="st-title">Formula</div><p>T = h + ⌈S / k⌉ × t. Bitta jamoa (k = 1): 4 + 12 × 3 = <b>40 soat</b>, zarar 80 mln so‘m.</p></li>
+    <li><div class="st-title">Jamoalarni ko‘paytiring</div><p>k = 4: 4 + 3 × 3 = 13 soat; k = 5: ⌈12/5⌉ = 3 → yana 13 soat (!); k = 12: 4 + 3 = 7 soat.</p></li>
+    <li><div class="st-title">Xulosa</div><p>12 jamoa bilan ham 7 soatdan kam bo‘lmaydi — ketma-ket qism (4 soat) va bitta serverni tiklash vaqti chegarani belgilaydi. Bu Amdal qonunining «hayotiy» ko‘rinishi.</p></li>
+  </ol>
+  <div class="w-trials" data-title="Bashorat qiling"><script type="application/json">
+  [{"t":"5 jamoa","task":"<p>S = 12, t = 3, h = 4, k = 5.</p>","predict":{"q":"To‘xtash vaqti?","o":["13 soat","11,2 soat","10 soat","7 soat"],"a":0},"result":"13 soat","why":"⌈12/5⌉ = 3 «to‘lqin»: 5 + 5 + 2 server. Oxirgi to‘lqinda 3 ta jamoa bo‘sh turadi. Butun songa yaxlitlash parallel samaradorlikni pasaytiradi (yuk muvozanati muammosi)."},
+   {"t":"Phishing kampaniyasi","task":"<p>Xodimlarga 400 ta phishing xati keldi; 10% havolani bosdi, bosganlarning 25% i parolini kiritdi.</p>","predict":{"q":"Nechta hisob ma’lumoti sizgan?","o":["10","40","100","25"],"a":0},"result":"400 × 0,10 × 0,25 = 10 ta hisob","why":"Har bir bosqich voronka kabi kamaytiradi, lekin 10 ta hisob — 10 ta potensial kirish nuqtasi. MFA bo‘lsa, ularning ko‘pchiligi foydasiz bo‘lib qoladi."}]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-py" data-title="5. Ransomware: to‘xtash va yo‘qotish" data-stdin="2000000\n12\n3\n1\n4" data-rows="14" data-desc="Kiritish (har biri alohida qatorda, butun sonlar): soatlik daromad (so‘m), serverlar soni S, bitta serverni tiklash vaqti t (soat), parallel jamoalar soni k, tayyorgarlik vaqti h (soat). «To‘xtash: X soat» va «Yo‘qotish: Y so‘m» chiqaring.">
+  <script type="text/plain" class="kod">
+import math
+daromad = int(input())
+S = int(input())
+t = int(input())
+k = int(input())
+h = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"2000000\n12\n3\n1\n4","out":"To‘xtash: 40 soat\nYo‘qotish: 80000000 so‘m","nom":"bitta jamoa"},{"in":"2000000\n12\n3\n4\n4","out":"To‘xtash: 13 soat\nYo‘qotish: 26000000 so‘m","nom":"4 jamoa"},{"in":"2000000\n12\n3\n5\n4","out":"To‘xtash: 13 soat\nYo‘qotish: 26000000 so‘m","nom":"5 jamoa — yaxlitlash"},{"in":"2000000\n12\n3\n20\n4","out":"To‘xtash: 7 soat\nYo‘qotish: 14000000 so‘m","nom":"jamoalar serverlardan ko‘p"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+daromad = int(input())
+S = int(input())
+t = int(input())
+k = int(input())
+h = int(input())
+T = h + math.ceil(S / k) * t
+print(f"To‘xtash: {T} soat")
+print(f"Yo‘qotish: {T * daromad} so‘m")
+  </script></div>
+
+  <div class="w-py" data-title="6. SLE va ALE kalkulyatori" data-stdin="500000000\n40\n0.5" data-rows="12" data-desc="Aktiv qiymati AV (so‘m, butun), zarar ulushi EF (%, butun) va yillik takrorlanish ARO (kasr) kiritiladi. «SLE: X so‘m» va «ALE: Y so‘m» chiqaring (butun songa yaxlitlab: int(round(...))).">
+  <script type="text/plain" class="kod">
+AV = int(input())
+EF = int(input())
+ARO = float(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"500000000\n40\n0.5","out":"SLE: 200000000 so‘m\nALE: 100000000 so‘m","nom":"ma’lumotlar bazasi sizishi"},{"in":"120000000\n25\n2","out":"SLE: 30000000 so‘m\nALE: 60000000 so‘m","nom":"yiliga ikki marta"},{"in":"80000000\n10\n0.25","out":"SLE: 8000000 so‘m\nALE: 2000000 so‘m","nom":"to‘rt yilda bir marta"}]</script>
+  <script type="text/plain" class="yechim">
+AV = int(input())
+EF = int(input())
+ARO = float(input())
+SLE = AV * EF / 100
+ALE = SLE * ARO
+print(f"SLE: {int(round(SLE))} so‘m")
+print(f"ALE: {int(round(ALE))} so‘m")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Himoya choralari" data-sub="5.5-mavzu">
+  <h2>Aniqlangan zaifliklar uchun himoyalash va oldini olish choralarini ishlab chiqish</h2>
+  <p class="lead-p">Choralar ro‘yxati cheksiz, byudjet esa cheklangan. Shuning uchun har bir chora «so‘m boshiga qancha xavfni kamaytiradi» degan mezon bilan tanlanadi.</p>
+
+  <h3>Namunaviy topshiriq. Choralar rejasi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Har bir kritik va yuqori xavfga chora</div><p>Phishing → o‘qitish + pochta filtri + DMARC; credential stuffing → MFA + urinishlarni cheklash; ransomware → oflayn zaxira + EDR + segmentatsiya; CMS → yamoqlarni boshqarish.</p></li>
+    <li><div class="st-title">Choraning turini belgilang</div><p><b>Oldini oluvchi</b> (MFA, yamoq), <b>aniqlovchi</b> (SIEM, EDR), <b>tiklovchi</b> (zaxira, tiklash rejasi). Yaxshi reja uchala turni ham o‘z ichiga oladi.</p></li>
+    <li><div class="st-title">Narx va foydani baholang</div><p>Risk kamayishi / narx nisbati — birinchi yaqinlashish. Nisbat yuqoriroq bo‘lgan choralar birinchi navbatda.</p></li>
+    <li><div class="st-title">Mas’ul va muddat</div><p>Har bir chorada egasi, muddati va muvaffaqiyat ko‘rsatkichi bo‘lsin (masalan, «MFA qamrovi 100% — 1-oy oxirigacha»).</p></li>
+  </ol>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-py" data-title="7. Byudjet bo‘yicha choralarni tanlash" data-stdin="100\n5\nMFA;20;40\nEDR;60;50\nZaxira;30;45\nOqitish;10;15\nWAF;50;30" data-rows="18" data-desc="Byudjet B (mln so‘m), choralar soni n, keyin n qator «nom;narx;kamaytirish». Ochko‘z (greedy) usul: choralarni kamaytirish/narx nisbati bo‘yicha kamayish tartibida (teng bo‘lsa nom alifbosi) ko‘rib, byudjetga sig‘sa olasiz. Tanlanganlarni «+ nom» ko‘rinishida chiqaring (hech biri bo‘lmasa «Hech narsa tanlanmadi»), so‘ng «Sarflandi: X» va «Kamaytirildi: Y».">
+  <script type="text/plain" class="kod">
+B = int(input())
+n = int(input())
+choralar = []
+for _ in range(n):
+    nom, narx, foyda = input().split(";")
+    choralar.append((nom, int(narx), int(foyda)))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"100\n5\nMFA;20;40\nEDR;60;50\nZaxira;30;45\nOqitish;10;15\nWAF;50;30","out":"+ MFA\n+ Oqitish\n+ Zaxira\nSarflandi: 60\nKamaytirildi: 100","nom":"SavdoPlus rejasi"},{"in":"10\n1\nA;20;100","out":"Hech narsa tanlanmadi\nSarflandi: 0\nKamaytirildi: 0","nom":"byudjet yetmaydi"},{"in":"50\n3\nX;25;25\nY;25;30\nZ;30;60","out":"+ Z\nSarflandi: 30\nKamaytirildi: 60","nom":"qimmatroq, lekin samaraliroq"}]</script>
+  <script type="text/plain" class="yechim">
+B = int(input())
+n = int(input())
+choralar = []
+for _ in range(n):
+    nom, narx, foyda = input().split(";")
+    choralar.append((nom, int(narx), int(foyda)))
+choralar.sort(key=lambda c: (-c[2] / c[1], c[0]))
+sarf = kam = 0
+tanlandi = []
+for nom, narx, foyda in choralar:
+    if sarf + narx <= B:
+        sarf += narx
+        kam += foyda
+        tanlandi.append(nom)
+if not tanlandi:
+    print("Hech narsa tanlanmadi")
+for nom in tanlandi:
+    print("+", nom)
+print("Sarflandi:", sarf)
+print("Kamaytirildi:", kam)
+  </script></div>
+  <div class="callout warn"><span class="ct">Diqqat: ochko‘z usul har doim optimal emas</span><p>3-testda ochko‘z usul Z ni oldi (60). Lekin X + Y = 50 mln ga 55 beradi — kamroq. Boshqa ma’lumotlarda esa aksincha bo‘lishi mumkin: bu «ryukzak masalasi» (knapsack) va aniq yechim uchun dinamik dasturlash kerak. Ko‘p maqsadli optimallashtirish 9-ma’ruza va 14-amaliyotda chuqurroq ko‘riladi.</p></div>
+
+  <div class="w-match" data-title="8. Tahdid → eng mos chora turi"><script type="application/json">
+  [["Xodimlar phishing havolasini bosadi","Oldini oluvchi: o‘qitish va pochta filtri"],["Hujumchi tarmoqda haftalab sezilmay yuribdi","Aniqlovchi: SIEM va EDR monitoringi"],["Serverlar shifrlandi","Tiklovchi: oflayn zaxiradan tiklash"],["Sizgan parollar bilan kirish","Oldini oluvchi: MFA"],["Kim narxni o‘zgartirgani noma’lum","Aniqlovchi: audit loglari"],["Yong‘in ma’lumotlar markazini yo‘q qildi","Tiklovchi: boshqa hududdagi zaxira sayt"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Faqat texnik komponentlarni xaritalash</td><td>Odamlar va jarayonlar (buxgalter, pochta) tahlildan chetda qoladi</td><td>DFD’ga xodimlar rollari va tashqi xizmatlarni ham kiriting</td></tr>
+    <tr><td>Ehtimollik va ta’sirni «sezgi» bilan qo‘yish</td><td>Turli tahlilchilar turli natija oladi</td><td>Shkala mezonlarini oldindan yozib qo‘ying (masalan, «5 — oyiga bir marta»)</td></tr>
+    <tr><td>EF ni foizda emas, ulushda yozish (40 o‘rniga 0,4) va yana 100 ga bo‘lish</td><td>Zarar 100 marta kam chiqadi</td><td>Birliklarni bir xil saqlang</td></tr>
+    <tr><td>Parallel jamoalar sonini oshirib, chiziqli tezlanish kutish</td><td>Ketma-ket qism va yaxlitlash hisobga olinmaydi</td><td>T = h + ⌈S/k⌉ × t; Amdal qonuni</td></tr>
+    <tr><td>Faqat oldini oluvchi choralar</td><td>Hujum o‘tib ketsa, sezilmaydi va tiklanmaydi</td><td>Oldini olish + aniqlash + tiklash</td></tr>
+    <tr><td>Map-reduce’da bo‘laklar chegarasini noto‘g‘ri hisoblash</td><td>Ba’zi log yozuvlari tushib qoladi yoki ikki marta sanaladi</td><td>Bo‘lak o‘lchami ⌈n/K⌉, oxirgi bo‘lak qisqaroq bo‘lishi mumkin — yozuvlar sonini tekshiring</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: login loglarida parol tanlashni parallel aniqlash</h3>
+    <p>SavdoPlus SIEM’i login loglarini <b>K</b> ta ishchiga bo‘lib tahlil qiladi. Kiritish: K, chegara T, yozuvlar soni n, keyin n qator <code>ip natija</code> (natija: <code>FAIL</code> yoki <code>OK</code>). <span class="xp">+60 XP</span></p>
+    <ul>
+      <li>Bo‘lak o‘lchami — ⌈n / K⌉; i-ishchi ketma-ket kelgan o‘z bo‘lagini oladi (oxirgi ishchilar bo‘sh qolishi mumkin). Har bir ishchi uchun <code>ishchi i: m yozuv</code> chiqaring.</li>
+      <li><b>Map:</b> har bir ishchi o‘z bo‘lagida IP bo‘yicha FAIL va OK sonini sanaydi. <b>Reduce:</b> natijalarni birlashtiring.</li>
+      <li>FAIL soni ≥ T bo‘lgan IP’lar uchun <code>BLOK ip soni</code> (FAIL soni kamayish, teng bo‘lsa IP alifbosi tartibida).</li>
+      <li>Shulardan kamida bitta OK bo‘lganlari uchun (o‘sha tartibda) <code>XAVF ip muvaffaqiyatli kirgan</code> — parol topilgan bo‘lishi mumkin!</li>
+      <li>Hech bir IP bloklanmasa — <code>Shubhali IP yo‘q</code>.</li>
+    </ul>
+    <div class="w-py" data-title="Parallel brute-force detektori" data-stdin="2\n3\n7\n1.1.1.1 FAIL\n1.1.1.1 FAIL\n2.2.2.2 OK\n1.1.1.1 FAIL\n3.3.3.3 FAIL\n1.1.1.1 OK\n3.3.3.3 FAIL" data-rows="22">
+    <script type="text/plain" class="kod">
+import math
+K = int(input())
+T = int(input())
+n = int(input())
+loglar = [input().split() for _ in range(n)]
+olcham = math.ceil(n / K)
+# 1) bo'laklarga ajrating va har bir ishchini "ishga tushiring" (map)
+# 2) natijalarni birlashtiring (reduce)
+    </script>
+    <script type="application/json" class="testlar">[{"in":"2\n3\n7\n1.1.1.1 FAIL\n1.1.1.1 FAIL\n2.2.2.2 OK\n1.1.1.1 FAIL\n3.3.3.3 FAIL\n1.1.1.1 OK\n3.3.3.3 FAIL","out":"ishchi 1: 4 yozuv\nishchi 2: 3 yozuv\nBLOK 1.1.1.1 3\nXAVF 1.1.1.1 muvaffaqiyatli kirgan","nom":"parol topilgan"},{"in":"3\n2\n4\n10.0.0.2 FAIL\n10.0.0.1 FAIL\n10.0.0.1 FAIL\n10.0.0.2 FAIL","out":"ishchi 1: 2 yozuv\nishchi 2: 2 yozuv\nishchi 3: 0 yozuv\nBLOK 10.0.0.1 2\nBLOK 10.0.0.2 2","nom":"bo‘sh ishchi, teng FAIL"},{"in":"4\n5\n2\n5.5.5.5 OK\n6.6.6.6 FAIL","out":"ishchi 1: 1 yozuv\nishchi 2: 1 yozuv\nishchi 3: 0 yozuv\nishchi 4: 0 yozuv\nShubhali IP yo‘q","nom":"hujum yo‘q"},{"in":"1\n2\n5\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n8.8.8.8 FAIL","out":"ishchi 1: 5 yozuv\nBLOK 8.8.8.8 3\nBLOK 9.9.9.9 2","nom":"bitta ishchi"}]</script>
+    <script type="text/plain" class="yechim">
+import math
+K = int(input())
+T = int(input())
+n = int(input())
+loglar = [input().split() for _ in range(n)]
+olcham = math.ceil(n / K)
+
+def ishchi(bolak):
+    fail, ok = {}, {}
+    for ip, natija in bolak:
+        if natija == "FAIL":
+            fail[ip] = fail.get(ip, 0) + 1
+        else:
+            ok[ip] = ok.get(ip, 0) + 1
+    return fail, ok
+
+natijalar = []
+for i in range(K):
+    bolak = loglar[i * olcham:(i + 1) * olcham]
+    print(f"ishchi {i + 1}: {len(bolak)} yozuv")
+    natijalar.append(ishchi(bolak))
+
+FAIL, OK = {}, {}
+for f, o in natijalar:
+    for ip, s in f.items():
+        FAIL[ip] = FAIL.get(ip, 0) + s
+    for ip, s in o.items():
+        OK[ip] = OK.get(ip, 0) + s
+
+blok = sorted([(s, ip) for ip, s in FAIL.items() if s >= T], key=lambda x: (-x[0], x[1]))
+if not blok:
+    print("Shubhali IP yo‘q")
+for s, ip in blok:
+    print("BLOK", ip, s)
+for s, ip in blok:
+    if OK.get(ip, 0) > 0:
+        print("XAVF", ip, "muvaffaqiyatli kirgan")
+    </script></div>
+    <p><b>Muhokama:</b> agar loglar IP bo‘yicha emas, vaqt bo‘yicha bo‘laklarga ajratilsa, bitta IP’ning urinishlari bir nechta ishchiga tarqaladi — shuning uchun reduce bosqichisiz to‘g‘ri natija olib bo‘lmaydi. Real SIEM’larda (masalan, Kafka + Spark kabi oqimli tizimlarda) ma’lumot ko‘pincha <b>kalit (IP) bo‘yicha</b> bo‘laklanadi: bir IP — bir ishchi. Bu qanday afzallik va qanday xavf (bitta «og‘ir» IP bitta ishchini to‘ldirib qo‘yishi) beradi?</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"DFD’da ishonch chegarasini kesib o‘tuvchi oqim uchun birinchi navbatda nima talab qilinadi?","o":["Shifrlash va autentifikatsiya","Faqat tezroq kanal","Hech narsa, agar oqim ichki bo‘lsa","Faqat loglash"],"a":0,"e":"Chegarada hujumchi trafikni tinglashi yoki soxtalashtirishi mumkin."},
+   {"q":"AV = 200 mln, EF = 25%, ARO = 4. ALE = ?","o":["200 mln so‘m","50 mln so‘m","800 mln so‘m","12,5 mln so‘m"],"a":0,"e":"SLE = 50 mln; ALE = 50 × 4 = 200 mln."},
+   {"q":"Oflayn zaxira risk formulasidagi qaysi ko‘paytuvchini kamaytiradi?","o":["Ta’sirni","Ehtimollikni","Ikkalasini ham teng","Hech birini"],"a":0,"e":"Hujum sodir bo‘ladi, lekin tiklash tezlashadi va zarar kamayadi."},
+   {"q":"h = 2, S = 10, t = 2, k = 3. To‘xtash vaqti?","o":["10 soat","8,7 soat","22 soat","6 soat"],"a":0,"e":"2 + ⌈10/3⌉ × 2 = 2 + 4 × 2 = 10."},
+   {"q":"Map-reduce log tahlilida reduce bosqichi nima uchun kerak?","o":["Turli ishchilardagi bir xil IP natijalarini birlashtirish uchun","Loglarni o‘chirish uchun","Ishchilarni tezlashtirish uchun","Shifrlash uchun"],"a":0,"e":"Bir IP yozuvlari turli bo‘laklarga tushishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>E-biznes tizimining asosiy komponentlarini va ishonch zonalarini sanang.</summary><p>Xaridor qurilmasi (Internet), CDN va API (DMZ), baza, CRM, buxgalteriya (ichki), to‘lov va pochta/SMS provayderlari (tashqi), shuningdek SIEM va zaxira tizimi.</p></details>
+    <details class="qa"><summary>DFD tahdidlarni modellashtirishda nima uchun kerak?</summary><p>U ma’lumot qayerdan qayerga oqishini va ishonch chegaralarini ko‘rsatadi — STRIDE savollari aynan shu oqim va komponentlarga beriladi.</p></details>
+    <details class="qa"><summary>Sifat (E × T) va miqdoriy (ALE) risk baholashning farqi nimada?</summary><p>Sifat bahosi tez va solishtirma (1–25 ball), miqdoriy baho pulda ifodalanadi va choralar narxi bilan bevosita solishtiriladi, lekin ko‘proq ma’lumot talab qiladi.</p></details>
+    <details class="qa"><summary>SLE, ARO va ALE qanday hisoblanadi?</summary><p>SLE = AV × EF; ARO — yillik takrorlanish; ALE = SLE × ARO.</p></details>
+    <details class="qa"><summary>Ransomware ta’sirini baholashda qaysi omillar hisobga olinadi?</summary><p>To‘xtash vaqti (aniqlash, tozalash, tiklash), yo‘qotilgan daromad, tiklash xarajatlari, ma’lumot sizishi oqibatlari, jarimalar va obro‘ yo‘qotilishi.</p></details>
+    <details class="qa"><summary>Nega tiklash jamoalari sonini oshirish tezlanishni cheksiz bermaydi?</summary><p>Ketma-ket qism (aniqlash, tayyorgarlik) qisqarmaydi, ⌈S/k⌉ yaxlitlanadi va bitta serverni tiklash vaqti pastki chegara bo‘ladi — Amdal qonuni mantiqi.</p></details>
+    <details class="qa"><summary>Oldini oluvchi, aniqlovchi va tiklovchi choralarga misollar keltiring.</summary><p>MFA, yamoqlar, o‘qitish; SIEM, EDR, audit loglari; oflayn zaxira, tiklash rejasi, zaxira ma’lumotlar markazi.</p></details>
+    <details class="qa"><summary>Byudjet cheklovida choralarni tanlashda ochko‘z usulning kamchiligi nimada?</summary><p>U har qadamda eng yaxshi nisbatni oladi, lekin umumiy optimal kombinatsiyani kafolatlamaydi (ryukzak masalasi); aniq yechim uchun dinamik dasturlash kerak.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (6 soat): <b>«Parallel algoritmlarni ishlab chiqish va masalalarni parallellashtirish usullari»</b>.</p>
+  <p>Ushbu amaliyot bilan bog‘lab bajaring: variantingizdagi e-biznes uchun (1) DFD va ishonch zonalarini chizing; (2) STRIDE bo‘yicha kamida 8 ta tahdidli risk reyestri tuzing; (3) eng xavfli ikki tahdid uchun SLE/ALE hisoblang; (4) bitta xavfsizlik vazifasini (log tahlili, xatlarni skanerlash, fayllar yaxlitligini tekshirish yoki zaxiradan tiklash) <b>parallellashtiring</b>: vazifani bo‘laklarga ajratish usuli (ma’lumot bo‘yicha / vazifa bo‘yicha), ketma-ket qism, kutilgan tezlanish (Amdal) va yuk muvozanati muammolarini yozing; Boss level dasturini shu vazifaga moslang.</p>
+  <div class="w-variant" data-title="Individual topshiriq: e-biznes obyekti"><script type="application/json">
+  ["Mahalliy kiyim brendining onlayn do‘koni","Avtomobil ijarasi xizmati (onlayn bron va to‘lov)","Restoranlar tarmog‘ining yetkazish ilovasi","Xususiy klinikaning onlayn navbat va to‘lov tizimi","Qurilish materiallari B2B portali","Onlayn repetitorlik platformasi","Turistik agentlikning tur sotish sayti","Mebel fabrikasining dilerlar kabineti","Elektron kitoblar va audiokitoblar do‘koni","Fitnes-klublar tarmog‘ining abonement tizimi","Qishloq xo‘jaligi mahsulotlari eksport platformasi","Mahalliy kuryer xizmatining kuzatuv tizimi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>DFD, zonalar va xavfli oqimlar aniq ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>STRIDE risk reyestri (8+ tahdid) va SLE/ALE hisoblari</td><td>1,5</td></tr>
+    <tr><td>Parallellashtirish sxemasi, Amdal bahosi, yuk muvozanati tahlili</td><td>1,5</td></tr>
+    <tr><td>Moslashtirilgan dastur ishlaydi va izohlangan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Avval xarita</b>Aktivlar, zonalar va oqimlar (DFD) — tahlilning poydevori.</div>
+    <div><b>Ishonch chegarasi</b>Zonani kesib o‘tgan har oqim — shifrlash va autentifikatsiya talab qiladi.</div>
+    <div><b>STRIDE + matritsa</b>Tahdidlar toifalanadi va E × T bo‘yicha tartiblanadi; choralar qoldiq xavfni kamaytiradi.</div>
+    <div><b>Pul tili</b>SLE = AV × EF, ALE = SLE × ARO — rahbariyat bilan shu tilda gaplashing.</div>
+    <div><b>Parallel tiklash</b>T = h + ⌈S/k⌉ × t: ketma-ket qism va yaxlitlash tezlanishni cheklaydi.</div>
+    <div><b>Choralar</b>Oldini olish + aniqlash + tiklash; byudjetda — samaradorlik nisbati bo‘yicha.</div>
+    <div><b>Map-reduce</b>Loglar bo‘laklarga bo‘linib parallel tahlil qilinadi, reduce esa yaxlit manzarani tiklaydi.</div>
+  </div>
+</section>

@@ -1,0 +1,534 @@
+<!--meta
+{
+  "lead": "Instagram’ga yuklangan oddiy manzara surati ichida butun bir hujjat yashiringan bo‘lishi mumkin — ko‘zga mutlaqo sezilmaydi. Kriptografiya xabar <b>mazmunini</b> yashiradi, steganografiya esa xabarning <b>mavjudligini</b>. Bu darsda raqamli tasvir, audio, matn va tarmoq protokollarida ma’lumot yashirish usullarini, ularni fosh qiluvchi steganaliz (vizual hujum, xi-kvadrat, RS tahlil, mashinali o‘qitish) va millionlab fayllarni parallel tekshirishni o‘rganasiz.",
+  "goals": [
+    "steganografiyani kriptografiya va raqamli suv belgisidan farqlab, Simmons «mahbuslar masalasi» modeli bilan tushuntira olasiz",
+    "LSB almashtirish, LSB moslashtirish, DCT (JPEG) va boshqa obyektlardagi (audio, matn, tarmoq) yashirish usullarini taqqoslay olasiz",
+    "rasm bit-tekisliklarini tahlil qilib, vizual hujum orqali LSB yashirishni payqay olasiz",
+    "juft qiymatlar (PoV) xi-kvadrat hujumi, RS tahlil va SRM+klassifikator yondashuvlarining g‘oyasini izohlay olasiz",
+    "sig‘im (bpp), MSE, PSNR va aniqlanuvchanlik mezonlari bo‘yicha steganografik tizimni baholay olasiz",
+    "katta hajmdagi tasvirlar to‘plamini parallel steganaliz qilish sxemasini loyihalay olasiz"
+  ],
+  "z": "Ko‘rinmasni ko‘ra bilish",
+  "pyto": "Steganografiyada eng muhim savol: <b>«qancha yashirdim?»</b> emas, <b>«meni qanchalik oson payqashadi?»</b>. Simulyatorda yuklama hajmini oshirib, xi-kvadrat egri chizig‘i qanday «sakrashini» kuzating — bu darsning eng muhim lahzasi."
+}
+-->
+<div class="hook"><b class="q">Bitta rasmda 13 KB matn bor, lekin uni hech kim ko‘ra olmaydi. Qanday qilib?</b><p>Har bir piksel rangi 0–255 oralig‘idagi uchta son (R, G, B). Sonning eng kichik biti (LSB) o‘zgarsa, rang atigi 1/255 ga o‘zgaradi — inson ko‘zi buni hech qachon sezmaydi. Bitta 240×150 o‘lchamli rasmda shunday bitlar 108 000 ta. Ularga xabar bitlarini yozib chiqsak — rasm «aynan o‘sha», ichida esa maxfiy hujjat. Lekin statistik tahlil bu «aynan o‘sha»ni fosh qila oladi. Bugun ikkala tomonni ham sinab ko‘ramiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Steganografiya","d":"Yunoncha «yopilgan yozuv»: xabarni boshqa, shubha uyg‘otmaydigan obyekt ichiga yashirib, uning <b>mavjudligini</b> sir tutish san’ati va fani."},
+   {"t":"Konteyner (cover)","d":"Xabar yashiriladigan asl obyekt: rasm, audio, video, matn, tarmoq paketi."},
+   {"t":"Stego-obyekt","d":"Ichiga yashirin xabar joylangan konteyner. Tashqi ko‘rinishi asl konteynerdan farqlanmasligi kerak."},
+   {"t":"Stego-kalit","d":"Yashirish va ochib olish uchun ishlatiladigan maxfiy parametr: masalan, piksellarni tanlash tartibini belgilovchi psevdotasodifiy generator boshlang‘ich qiymati."},
+   {"t":"LSB (Least Significant Bit)","d":"Sonning eng kichik (eng o‘ngdagi) biti. 154 = 10011010₂, LSB = 0. Uni o‘zgartirish qiymatni ±1 ga o‘zgartiradi."},
+   {"t":"Bit-tekislik (bit plane)","d":"Rasmning barcha piksellaridagi k-bitdan tuzilgan qora-oq tasvir. 7-tekislik — asosiy shakl, 0-tekislik (LSB) — shovqinga o‘xshash."},
+   {"t":"Steganaliz","d":"Obyektda yashirin xabar borligini aniqlash, imkon bo‘lsa uning hajmini baholash yoki ochib olish."},
+   {"t":"Sig‘im (capacity)","d":"Konteynerga yashirish mumkin bo‘lgan ma’lumot hajmi. Rasm uchun ko‘pincha bpp — piksel boshiga bit."},
+   {"t":"PSNR","d":"Peak Signal-to-Noise Ratio: <code>10·log10(255² / MSE)</code> dB. Qanchalik katta bo‘lsa, stego-rasm aslga shunchalik yaqin."},
+   {"t":"Ko‘r (blind) steganaliz","d":"Aniq yashirish algoritmini bilmasdan, umumiy statistik belgilar va o‘qitilgan klassifikator asosida aniqlash."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Steganografiya tushunchasi" data-sub="2.1-mavzu">
+  <h2>Steganografiya tushunchasi, uning maqsadi va axborotni yashirishning asosiy tamoyillari</h2>
+  <p class="lead-p">Shifrlangan xabar «Bu yerda sir bor!» deb baqirib turadi: kim ko‘rsa, uni ochishga urinadi yoki yuborishni taqiqlaydi. Steganografiya esa umuman e’tiborni tortmaslikka intiladi — oddiy rasm, oddiy qo‘shiq, oddiy xat.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Steganografiya</strong> — maxfiy xabarni ochiq aloqa kanali orqali uzatiladigan, zararsiz ko‘rinadigan obyekt (konteyner) ichiga shunday joylashtirish usullari majmuiki, uchinchi shaxs yashirin aloqa mavjudligining o‘zini payqay olmaydi.</p></div>
+
+  <h3>Qisqa tarix</h3>
+  <div class="timeline">
+    <div class="tl"><div class="yr">Mil. avv. V asr · Gerodot</div><p>Gistiey qulining sochini qirib, boshiga xabar yozdiradi, soch o‘sgach uni Aristagorga yuboradi. Demarat esa mum lavhaning mumini qirib, xabarni yog‘ochga yozib, ustidan yana mum surtgan.</p></div>
+    <div class="tl"><div class="yr">1499 · Tritemiy</div><p>Iogann Tritemiyning «Steganographia» asari yozildi (1606-yilda nashr etilgan) — atamaning o‘zi shundan keng tarqalgan.</p></div>
+    <div class="tl"><div class="yr">XX asr · ko‘rinmas siyoh va mikronuqtalar</div><p>Ikkinchi jahon urushida bir sahifa matn bitta nuqta o‘lchamigacha kichraytirilib, oddiy xatdagi tinish belgisi o‘rniga qo‘yilgan.</p></div>
+    <div class="tl"><div class="yr">1983 · Simmons</div><p>G. Simmons «mahbuslar masalasi»ni ta’rifladi — zamonaviy raqamli steganografiyaning nazariy modeli.</p></div>
+    <div class="tl"><div class="yr">1996 · Information Hiding</div><p>Kembrijda «Axborotni yashirish» mavzusidagi birinchi xalqaro seminar o‘tkazildi; R. Anderson «Stretching the Limits of Steganography» ishida steganografiya chegaralari va ochiq kalitli steganografiya g‘oyasini muhokama qildi (fan dasturidagi 4-adabiyot).</p></div>
+  </div>
+
+  <h3>Model: Simmons «mahbuslar masalasi»</h3>
+  <p>Alisa va Bob qamoqxonada, ular faqat qo‘riqchi Vendi (warden) ko‘rib chiqadigan xatlar orqali gaplasha oladi. Vendi shubhali narsa ko‘rsa, aloqani to‘xtatadi. Alisa qochish rejasini Bobga shunday yetkazishi kerakki, Vendi xatda oddiy so‘zlardan boshqa narsa ko‘rmasin.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 700 200" role="img" aria-label="Steganografik tizim modeli">
+      <g font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">
+        <rect x="10" y="30" width="120" height="44" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="70" y="57" fill="#38BDF8">Konteyner C</text>
+        <rect x="10" y="90" width="120" height="44" rx="10" fill="rgba(251,113,133,.12)" stroke="#FB7185"/><text x="70" y="117" fill="#FB7185">Xabar M</text>
+        <rect x="10" y="150" width="120" height="40" rx="10" fill="rgba(251,191,36,.12)" stroke="#FBBF24"/><text x="70" y="175" fill="#FBBF24">Kalit K</text>
+        <rect x="170" y="70" width="120" height="64" rx="12" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="230" y="98" fill="#22E3A0">Joylash</text><text x="230" y="118" fill="#A6C3BA" font-size="11">Emb(C,M,K)</text>
+        <g stroke="#6B8880" stroke-width="2" fill="none"><path d="M130 52 L170 86"/><path d="M130 112 L170 102"/><path d="M130 170 L170 122"/><path d="M290 102 L330 102"/><path d="M450 102 L490 102"/></g>
+        <rect x="330" y="60" width="120" height="84" rx="12" fill="rgba(255,255,255,.05)" stroke="#E6F4EF" stroke-dasharray="5 4"/><text x="390" y="88" fill="#E6F4EF">Kanal</text><text x="390" y="108" fill="#FBBF24" font-size="12">Vendi (qo‘riqchi)</text><text x="390" y="126" fill="#A6C3BA" font-size="11">steganaliz</text>
+        <rect x="490" y="70" width="120" height="64" rx="12" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="550" y="98" fill="#22E3A0">Ochib olish</text><text x="550" y="118" fill="#A6C3BA" font-size="11">Ext(S,K)</text>
+        <path d="M610 102 L650 102" stroke="#6B8880" stroke-width="2"/><text x="672" y="107" fill="#FB7185">M</text>
+        <text x="310" y="92" fill="#E6F4EF" font-size="12">S</text>
+      </g>
+    </svg>
+    <figcaption><b>2.1-rasm.</b> Steganografik tizim: S = Emb(C, M, K) kanal orqali o‘tadi, qo‘riqchi uni tekshiradi, qabul qiluvchi M = Ext(S, K) ni oladi</figcaption>
+  </figure>
+  <p>Qo‘riqchi uch xil bo‘lishi mumkin: <b>passiv</b> (faqat kuzatadi va shubha bo‘lsa to‘xtatadi), <b>faol</b> (har ehtimolga qarshi obyektni biroz o‘zgartiradi: siqadi, o‘lchamini o‘zgartiradi) va <b>yovuz</b> (soxta stego-xabar yuborib, tomonlarni aldashga urinadi).</p>
+
+  <h3>Asosiy tamoyillar va talablar</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-koz:</div><h4>Sezilmaslik</h4><p>Stego-obyekt ko‘z, quloq va <b>statistika</b> uchun asl konteynerdan farqlanmasligi kerak.</p></div>
+    <div class="feature"><div class="ic">:ik-quti:</div><h4>Sig‘im</h4><p>Konteynerga imkon qadar ko‘p ma’lumot sig‘ishi kerak (bpp, bayt).</p></div>
+    <div class="feature"><div class="ic">:ik-qalqon:</div><h4>Barqarorlik</h4><p>Siqish, o‘lcham o‘zgarishi, shovqindan keyin ham xabar saqlanib qolishi (ayniqsa suv belgilarida).</p></div>
+  </div>
+  <p>Bu uch talab bir-biriga zid: sig‘im oshsa, sezilmaslik kamayadi; barqarorlik uchun ortiqcha (kodlangan) ma’lumot qo‘shiladi — sig‘im kamayadi. Bu «uchburchak murosasi» har bir tizimni loyihalashda hisobga olinadi. Shuningdek, <b>Kerkxofs tamoyili</b> steganografiyada ham amal qiladi: algoritm hujumchiga ma’lum deb hisoblanadi, sir faqat kalitda.</p>
+
+  <div class="table-wrap"><div class="cap">2.1-jadval. Steganografiya, kriptografiya va raqamli suv belgisi</div>
+  <table><thead><tr><th>Mezon</th><th>Kriptografiya</th><th>Steganografiya</th><th>Raqamli suv belgisi</th></tr></thead><tbody>
+    <tr><td>Nima yashiriladi?</td><td>Xabar mazmuni</td><td>Xabar mavjudligi</td><td>Hech narsa — egalik belgisi qo‘shiladi</td></tr>
+    <tr><td>Asosiy talab</td><td>Kalitsiz o‘qib bo‘lmaslik</td><td>Payqab bo‘lmaslik</td><td>O‘chirib bo‘lmaslik (barqarorlik)</td></tr>
+    <tr><td>Muvaffaqiyatsizlik</td><td>Shifr buzildi</td><td>Yashirin aloqa borligi aniqlandi</td><td>Belgi olib tashlandi</td></tr>
+    <tr><td>Misol</td><td>AES-256, RSA</td><td>LSB, F5, S-UNIWARD</td><td>Kino nusxasidagi ko‘rinmas ID</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Amaliy qoida</span><p>Professional tizimlarda xabar <b>avval shifrlanadi, keyin yashiriladi</b>. Shifrlangan ma’lumot tasodifiy bitlarga o‘xshaydi — bu LSB bitlarini tabiiy shovqindan farqlashni qiyinlashtiradi, xabar topilsa ham o‘qib bo‘lmaydi.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 2.1-mavzu"><script type="application/json">
+  [{"s":"Steganografiyaning maqsadi xabar mazmunini kalitsiz o‘qib bo‘lmaydigan qilish.","a":false,"e":"Bu kriptografiyaning maqsadi. Steganografiya xabar mavjudligini yashiradi."},
+   {"s":"Simmons modelida qo‘riqchi kanalni kuzatadi va shubhali xatni to‘xtatishi mumkin.","a":true,"e":"Shuning uchun stego-tizim qo‘riqchi uchun «oddiy» ko‘rinishi kerak."},
+   {"s":"Sig‘imni oshirish odatda aniqlanish ehtimolini ham oshiradi.","a":true,"e":"Ko‘proq bit o‘zgaradi — statistik iz kuchayadi."},
+   {"s":"Kerkxofs tamoyiliga ko‘ra steganografik algoritm sir saqlanishi shart.","a":false,"e":"Algoritm ochiq deb hisoblanadi; xavfsizlik kalitga tayanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yashirish usullari" data-sub="2.2-mavzu">
+  <h2>Raqamli tasvirlar va boshqa raqamli obyektlarda ma’lumotlarni yashirish usullari</h2>
+  <p class="lead-p">Raqamli tasvir — sonlar matritsasi. Rangli rasmda har pikselda uch bayt: R, G, B. Yashirish usullari asosan ikki guruhga bo‘linadi: <b>fazoviy soha</b> (piksel qiymatlarining o‘zini o‘zgartirish) va <b>o‘zgartirish sohasi</b> (DCT, DWT koeffitsiyentlarini o‘zgartirish).</p>
+
+  <h3>LSB almashtirish (LSB replacement)</h3>
+  <p>Eng sodda va eng mashhur usul: piksel baytining eng kichik biti xabar bitiga almashtiriladi.</p>
+  <pre class="code"><span class="code-cap">LSB almashtirish</span>piksel = 154 = 1001101<b>0</b>₂     xabar biti = 1
+stego  = (154 &amp; 0b11111110) | 1 = 1001101<b>1</b>₂ = 155     <span class="tc"># +1, ko‘zga sezilmaydi</span>
+
+<span class="tc"># ochib olish: bit = piksel &amp; 1</span></pre>
+  <div class="table-wrap"><div class="cap">2.2-jadval. LSB almashtirishning muhim xossasi</div>
+  <table><thead><tr><th>Asl qiymat</th><th>Bit = 0 yozilsa</th><th>Bit = 1 yozilsa</th><th>Xulosa</th></tr></thead><tbody>
+    <tr><td>Juft (2k)</td><td>2k (o‘zgarmaydi)</td><td>2k + 1</td><td>faqat yuqoriga</td></tr>
+    <tr><td>Toq (2k+1)</td><td>2k</td><td>2k + 1 (o‘zgarmaydi)</td><td>faqat pastga</td></tr>
+  </tbody></table></div>
+  <p>Ya’ni qiymatlar faqat <b>juftlik ichida</b> almashadi: 154 ↔ 155, 200 ↔ 201, lekin hech qachon 155 → 156. Tasodifiy xabar bilan to‘liq yozilganda har bir juftlikning ikkala qiymati teng ehtimollikka ega bo‘lib qoladi — histogrammada «tekislangan juftliklar» paydo bo‘ladi. Aynan shu belgi xi-kvadrat hujumining asosi (2.3-mavzu).</p>
+  <p><b>LSB moslashtirish (LSB matching, ±1)</b>: bit mos kelmasa, qiymatga tasodifiy ravishda +1 yoki −1 qo‘shiladi. LSB bir xil natija beradi, lekin juftliklar asimmetriyasi yo‘qoladi — xi-kvadrat hujumi samarasiz bo‘ladi, ammo boshqa usullar (masalan, histogramma xarakteristik funksiyasi, SRM) uni payqaydi.</p>
+
+  <h3>Simulyator: LSB yashirish, bit-tekisliklar va xi-kvadrat hujumi</h3>
+  <p>Quyida sun’iy yaratilgan «manzara» rasmi. Matn yozing, tasodifiy (shifrlangan ma’lumotga o‘xshash) yuklama ulushini tanlang va <b>Yashirish</b>ni bosing. Keyin ko‘rinishni almashtiring: <b>LSB tekislik</b> va <b>farq ×255</b> rejimlarida yashirilgan soha ochiq ko‘rinadi, <b>xi-kvadrat</b> rejimi esa Westfeld–Pfitzmann hujumi natijasini chizadi.</p>
+
+  <div class="card" id="m02-lsb">
+    <style>
+      #m02-lsb .m02-g{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+      @media (max-width:760px){#m02-lsb .m02-g{grid-template-columns:1fr}}
+      #m02-lsb canvas.m02-cv{width:100%;image-rendering:pixelated;display:block;border-radius:12px;border:1px solid var(--line);background:#05080F}
+      #m02-lsb textarea{width:100%;box-sizing:border-box;min-height:70px;padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:13px/1.4 var(--f-mono)}
+      #m02-lsb label{display:block;font:600 .82rem var(--f-mono);color:var(--text-2);margin-top:8px}
+      #m02-lsb label b{color:var(--accent)}
+      #m02-lsb input[type=range]{width:100%;accent-color:#22E3A0}
+      #m02-lsb .m02-views{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+      #m02-lsb .m02-views button{padding:5px 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text-2);font:600 .76rem var(--f-mono);cursor:pointer}
+      #m02-lsb .m02-views button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+      #m02-lsb .m02-st{margin-top:10px;padding:10px 12px;border-radius:12px;background:#05080F;border:1px solid var(--line);font:12.5px/1.6 var(--f-mono);color:#CFFFE3;white-space:pre-wrap}
+      #m02-lsb .m02-cap{font:600 .78rem var(--f-mono);color:var(--muted);margin-top:6px;min-height:1.2em}
+    </style>
+    <h4 style="margin-top:0">:ik-rasm: LSB laboratoriyasi</h4>
+    <div class="m02-g">
+      <div>
+        <canvas class="m02-cv" width="240" height="150"></canvas>
+        <div class="m02-cap"></div>
+        <div class="m02-views">
+          <button type="button" data-v="cover" class="on">Asl</button>
+          <button type="button" data-v="stego">Stego</button>
+          <button type="button" data-v="p0">LSB tekislik</button>
+          <button type="button" data-v="p7">7-tekislik</button>
+          <button type="button" data-v="diff">Farq ×255</button>
+          <button type="button" data-v="chi">Xi-kvadrat</button>
+          <button type="button" data-v="hist">Histogramma</button>
+        </div>
+      </div>
+      <div>
+        <label>Yashirin matn<textarea class="m02-msg" spellcheck="false">Uchrashuv joyi: Bobur bog‘i, soat 18:00. Parol — «qalqon».</textarea></label>
+        <label>Tasodifiy yuklama (shifrlangan ma’lumot) = <b class="m02-rv">0%</b> sig‘imdan<input type="range" class="m02-r" min="0" max="100" value="0" aria-label="yuklama ulushi"></label>
+        <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn sm primary m02-emb">:ik-qulf: Yashirish</button>
+          <button type="button" class="btn sm m02-ext">:ik-qulf-ochiq: Ochib olish</button>
+          <button type="button" class="btn sm m02-rst">:ik-takror: Asl holat</button>
+        </div>
+        <div class="m02-st" aria-live="polite">Hali hech narsa yashirilmagan.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m02-lsb'); if(!w) return;
+    var cv=w.querySelector('.m02-cv'), cx=cv.getContext('2d'), W=cv.width, H=cv.height, NPX=W*H;
+    var st=w.querySelector('.m02-st'), cap=w.querySelector('.m02-cap'), R=w.querySelector('.m02-r'), view='cover';
+    var seed=7; function rnd(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; }
+    var cover=new Uint8ClampedArray(NPX*4), stego=null;
+    (function gen(){
+      for(var y=0;y<H;y++) for(var x=0;x<W;x++){
+        var i=(y*W+x)*4, sky=y/H, hill=72+18*Math.sin(x/23)+10*Math.sin(x/9+1), sun=Math.hypot(x-178,y-38)<20;
+        var r,g,b;
+        if(sun){ r=.98; g=.82; b=.35; }
+        else if(y<hill){ r=.25+.35*sky; g=.45+.3*sky; b=.75+.15*sky; }
+        else { var t=(y-hill)/(H-hill); r=.18+.2*t+.05*Math.sin(x/5); g=.42+.25*t; b=.2+.1*t; }
+        var n=function(){ return (rnd()-.5)*.035; };
+        var q=function(v){ v=Math.max(0,Math.min(1,v)); var l=Math.round(v*150); return Math.round(l*255/150); };
+        cover[i]=q(r+n()); cover[i+1]=q(g+n()); cover[i+2]=q(b+n()); cover[i+3]=255;
+      }
+    })();
+    function bitsOf(bytes){ var a=[]; for(var i=0;i<bytes.length;i++) for(var k=7;k>=0;k--) a.push((bytes[i]>>k)&1); return a; }
+    function enc(s){ return (window.TextEncoder? new TextEncoder().encode(s) : Uint8Array.from(unescape(encodeURIComponent(s)).split('').map(function(c){return c.charCodeAt(0);}))); }
+    function dec(b){ try{ return window.TextDecoder? new TextDecoder('utf-8',{fatal:false}).decode(b) : decodeURIComponent(escape(String.fromCharCode.apply(null,b))); }catch(e){ return '(dekodlab bo‘lmadi)'; } }
+    var CAPB=NPX*3;
+    function embed(){
+      var msg=enc(w.querySelector('.m02-msg').value), fill=+R.value/100, maxBytes=Math.floor(CAPB/8)-4;
+      var target=Math.max(msg.length, Math.floor(fill*maxBytes));
+      if(msg.length>maxBytes){ st.textContent='Xato: matn sig‘imdan katta ('+maxBytes+' bayt).'; return; }
+      var data=new Uint8Array(target); data.set(msg); for(var j=msg.length;j<target;j++) data[j]=Math.floor(rnd()*256);
+      var hdr=[(msg.length>>>24)&255,(msg.length>>>16)&255,(msg.length>>>8)&255,msg.length&255];
+      var bits=bitsOf(hdr).concat(bitsOf(data));
+      stego=new Uint8ClampedArray(cover); var ch=0, k=0;
+      for(var p=0;p<NPX && k<bits.length;p++) for(var c=0;c<3 && k<bits.length;c++){ var i=p*4+c, v=(stego[i]&254)|bits[k++]; if(v!==stego[i]) ch++; stego[i]=v; }
+      var mse=0; for(var p2=0;p2<NPX;p2++) for(var c2=0;c2<3;c2++){ var d=stego[p2*4+c2]-cover[p2*4+c2]; mse+=d*d; } mse/=NPX*3;
+      var psnr=mse>0?10*Math.log10(65025/mse):Infinity;
+      st.textContent='Yashirildi: '+msg.length+' bayt matn + '+(target-msg.length)+' bayt tasodifiy yuklama\n'+
+        'Ishlatilgan bitlar: '+bits.length+' / '+CAPB+' ('+(100*bits.length/CAPB).toFixed(1)+'%), bpp = '+(bits.length/NPX).toFixed(3)+'\n'+
+        'O‘zgargan baytlar: '+ch+' ('+(100*ch/Math.max(1,bits.length)).toFixed(1)+'% yozilgan bitlardan)\n'+
+        'MSE = '+mse.toFixed(4)+'   PSNR = '+(isFinite(psnr)?psnr.toFixed(2)+' dB':'∞');
+      setView(view==='cover'?'stego':view);
+    }
+    function extract(){
+      if(!stego){ st.textContent='Avval yashiring.'; return; }
+      var bits=[]; for(var p=0;p<NPX && bits.length<32;p++) for(var c=0;c<3 && bits.length<32;c++) bits.push(stego[p*4+c]&1);
+      var len=0; for(var i=0;i<32;i++) len=len*2+bits[i]; var need=32+len*8, all=[];
+      for(var p3=0;p3<NPX && all.length<need;p3++) for(var c3=0;c3<3 && all.length<need;c3++) all.push(stego[p3*4+c3]&1);
+      var out=new Uint8Array(len); for(var b=0;b<len;b++){ var v=0; for(var k=0;k<8;k++) v=v*2+all[32+b*8+k]; out[b]=v; }
+      st.textContent='Sarlavha: uzunlik = '+len+' bayt\nOchib olingan matn:\n'+dec(out);
+    }
+    function lgam(x){ var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.001208650973866179,-5395239384953e-18], y=x, t=x+5.5; t-=(x+.5)*Math.log(t); var s=1.000000000190015; for(var j=0;j<6;j++) s+=c[j]/++y; return -t+Math.log(2.5066282746310005*s/x); }
+    function gammp(a,x){ if(x<=0) return 0; var gl=lgam(a);
+      if(x<a+1){ var ap=a,sum=1/a,del=sum; for(var n=0;n<500;n++){ ap++; del*=x/ap; sum+=del; if(Math.abs(del)<Math.abs(sum)*1e-12) break; } return sum*Math.exp(-x+a*Math.log(x)-gl); }
+      var b=x+1-a,c=1e300,d=1/b,h=d; for(var i=1;i<500;i++){ var an=-i*(i-a); b+=2; d=an*d+b; if(Math.abs(d)<1e-300) d=1e-300; c=b+an/c; if(Math.abs(c)<1e-300) c=1e-300; d=1/d; var dl=d*c; h*=dl; if(Math.abs(dl-1)<1e-12) break; }
+      return 1-Math.exp(-x+a*Math.log(x)-gl)*h; }
+    function chiP(img,npx){ var h=new Array(256).fill(0); for(var p=0;p<npx;p++) for(var c=0;c<3;c++) h[img[p*4+c]]++;
+      var chi=0,k=0; for(var i=0;i<128;i++){ var e=(h[2*i]+h[2*i+1])/2; if(e>4){ chi+=(h[2*i]-e)*(h[2*i]-e)/e; k++; } }
+      if(k<2) return 0; return 1-gammp((k-1)/2,chi/2); }
+    function plane(img,bit){ var o=cx.createImageData(W,H); for(var i=0;i<NPX*4;i+=4){ for(var c=0;c<3;c++) o.data[i+c]=((img[i+c]>>bit)&1)*255; o.data[i+3]=255; } return o; }
+    function setView(v){
+      view=v; [].forEach.call(w.querySelectorAll('.m02-views button'),function(b){ b.classList.toggle('on',b.getAttribute('data-v')===v); });
+      var img=stego||cover, o;
+      if(v==='cover'){ o=new ImageData(new Uint8ClampedArray(cover),W,H); cx.putImageData(o,0,0); cap.textContent='Asl konteyner (cover).'; }
+      else if(v==='stego'){ o=new ImageData(new Uint8ClampedArray(img),W,H); cx.putImageData(o,0,0); cap.textContent=stego?'Stego-rasm: aslidan farqini ko‘z bilan topib ko‘ring.':'Hali yashirilmagan — asl rasm ko‘rsatilmoqda.'; }
+      else if(v==='p0'){ cx.putImageData(plane(img,0),0,0); cap.textContent='0-bit (LSB) tekislik: yozilgan soha tartibsiz shovqinga aylanadi.'; }
+      else if(v==='p7'){ cx.putImageData(plane(img,7),0,0); cap.textContent='7-bit (MSB) tekislik: rasmning asosiy shakli.'; }
+      else if(v==='diff'){ o=cx.createImageData(W,H); for(var i=0;i<NPX*4;i+=4){ for(var c=0;c<3;c++) o.data[i+c]=Math.abs(img[i+c]-cover[i+c])*255; o.data[i+3]=255; } cx.putImageData(o,0,0); cap.textContent='Farq ×255: oq nuqtalar — o‘zgargan baytlar.'; }
+      else if(v==='chi'){ drawChi(img); }
+      else if(v==='hist'){ drawHist(img); }
+    }
+    function axes(t){ cx.fillStyle='#05080F'; cx.fillRect(0,0,W,H); cx.strokeStyle='rgba(255,255,255,.15)'; cx.strokeRect(24,8,W-30,H-30); cx.fillStyle='#A6C3BA'; cx.font='9px monospace'; cx.fillText(t,28,18); }
+    function drawChi(img){
+      axes('p-qiymat (y) — rasmning tekshirilgan qismi % (x)');
+      cx.strokeStyle='#22E3A0'; cx.lineWidth=1.6; cx.beginPath();
+      for(var s=1;s<=30;s++){ var n=Math.round(NPX*s/30), p=chiP(img,n), X=24+(W-30)*s/30, Y=8+(H-30)*(1-p); if(s===1) cx.moveTo(X,Y); else cx.lineTo(X,Y); }
+      cx.stroke(); cx.fillStyle='#6B8880'; cx.fillText('1',14,14); cx.fillText('0',14,H-22); cx.fillText('0%',22,H-10); cx.fillText('100%',W-30,H-10);
+      cap.textContent='Westfeld–Pfitzmann: p ≈ 1 — juftliklar tekislangan (LSB yozilgan), p ≈ 0 — toza. Butun rasm: p = '+chiP(img,NPX).toFixed(4);
+    }
+    function drawHist(img){
+      var h=new Array(256).fill(0); for(var p=0;p<NPX;p++) for(var c=0;c<3;c++) h[img[p*4+c]]++;
+      var a=60,b=124, mx=1; for(var i=a;i<b;i++) mx=Math.max(mx,h[i]);
+      axes('histogramma, qiymatlar '+a+'–'+(b-1)+' (juft — yashil, toq — sariq)');
+      var bw=(W-30)/(b-a); for(var j=a;j<b;j++){ var hh=(H-34)*h[j]/mx; cx.fillStyle=j%2?'#FBBF24':'#22E3A0'; cx.fillRect(24+(j-a)*bw,H-22-hh,Math.max(1,bw-1),hh); }
+      cap.textContent='Toza rasmda qo‘shni juftliklar (2k, 2k+1) balandligi keskin farq qiladi; LSB to‘liq yozilganda ular tenglashadi.';
+    }
+    [].forEach.call(w.querySelectorAll('.m02-views button'),function(b){ b.addEventListener('click',function(){ setView(b.getAttribute('data-v')); }); });
+    R.addEventListener('input',function(){ w.querySelector('.m02-rv').textContent=R.value+'%'; });
+    w.querySelector('.m02-emb').addEventListener('click',embed);
+    w.querySelector('.m02-ext').addEventListener('click',extract);
+    w.querySelector('.m02-rst').addEventListener('click',function(){ stego=null; st.textContent='Asl holat tiklandi.'; setView('cover'); });
+    setView('cover');
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Tajriba ketma-ketligi</span><p><b>1)</b> Faqat matnni yashiring va «Xi-kvadrat»ni oching: 64 baytlik xabar juda kichik — egri chiziq deyarli butunlay 0 da qoladi (kichik yuklama statistik jihatdan ko‘rinmaydi). <b>2)</b> Yuklamani 50% ga qo‘yib yana yashiring: rasmning yarmigacha p ≈ 1. <b>3)</b> 100% da butun rasm «stego» deb topiladi. <b>4)</b> «Histogramma»da juftliklar qanday tenglashganini ko‘ring. Shu bilan birga PSNR 50 dB atrofida qoladi — ko‘z hech narsani sezmaydi, statistika esa hammasini ko‘radi.</p></div>
+
+  <h3>LSB ni Python’da</h3>
+  <p>Simulyatordagi mantiqni Python’da kichik piksel massivida ko‘ramiz. Kod har bir belgini 8 bitga aylantiradi va ketma-ket piksellarning LSB’siga yozadi.</p>
+  <div class="w-py" data-title="LSB: yashirish va ochib olish">
+  <script type="text/plain" class="kod">
+def matn_bitlar(matn):
+    return [int(b) for ch in matn.encode("utf-8") for b in format(ch, "08b")]
+
+def yashir(piksellar, matn):
+    bitlar = matn_bitlar(matn)
+    if len(bitlar) > len(piksellar):
+        raise ValueError("Sig'im yetarli emas")
+    s = piksellar[:]
+    for i, b in enumerate(bitlar):
+        s[i] = (s[i] & 0b11111110) | b
+    return s, len(bitlar)
+
+def och(piksellar, nbit):
+    bitlar = [p & 1 for p in piksellar[:nbit]]
+    baytlar = bytes(int("".join(map(str, bitlar[i:i+8])), 2) for i in range(0, nbit, 8))
+    return baytlar.decode("utf-8")
+
+asl = [154, 87, 200, 33, 64, 129, 250, 18, 77, 91, 140, 42, 199, 3, 66, 120] * 2
+stego, n = yashir(asl, "Hi")
+print("asl  :", asl[:16])
+print("stego:", stego[:16])
+ozgargan = sum(1 for a, b in zip(asl, stego) if a != b)
+print("O'zgargan piksellar:", ozgargan, "/", n)
+print("Ochib olindi:", och(stego, n))
+  </script></div>
+
+  <h3>O‘zgartirish sohasi: JPEG va DCT</h3>
+  <p>JPEG rasm piksel emas, 8×8 bloklarning <b>DCT koeffitsiyentlari</b> ko‘rinishida saqlanadi. Shuning uchun JPEG’da xabar kvantlangan koeffitsiyentlarga yoziladi: JSteg (koeffitsiyent LSB’sini almashtiradi), OutGuess (statistikani tiklashga urinadi), F5 (koeffitsiyent modulini kamaytiradi va matritsali kodlash bilan o‘zgarishlar sonini qisqartiradi). Fazoviy LSB esa JPEG’ga qayta siqishda butunlay yo‘qoladi — shuning uchun LSB faqat yo‘qotishsiz formatlar (PNG, BMP) uchun yaroqli.</p>
+  <p>Zamonaviy <b>kontekstga moslashuvchan</b> usullar (HUGO, WOW, S-UNIWARD) har bir piksel uchun «o‘zgartirish narxi»ni hisoblaydi va xabarni asosan murakkab teksturali sohalarga (o‘t, daraxt barglari) yozadi, silliq sohalarga (osmon) tegmaydi.</p>
+
+  <h3>Boshqa raqamli obyektlar</h3>
+  <div class="table-wrap"><div class="cap">2.3-jadval. Turli konteynerlarda yashirish usullari</div>
+  <table><thead><tr><th>Konteyner</th><th>Usullar</th><th>Izoh</th></tr></thead><tbody>
+    <tr><td>Audio</td><td>namunalar LSB’si, exo (echo) bilan yashirish, faza kodlash, yoyilgan spektr</td><td>Inson eshitish xususiyatlaridan foydalanadi</td></tr>
+    <tr><td>Video</td><td>kadrlar ichida, harakat vektorlarida</td><td>Sig‘im juda katta, lekin siqish kuchli</td></tr>
+    <tr><td>Matn</td><td>bo‘sh joylar soni, ko‘rinmas Unicode belgilar (masalan, U+200B), sinonim tanlash</td><td>Sig‘im kichik, oddiy tozalash bilan yo‘qoladi</td></tr>
+    <tr><td>Tarmoq protokollari</td><td>IP ID, TCP sarlavha maydonlari, paketlar orasidagi vaqt, DNS so‘rovlari</td><td>Yashirin kanal (covert channel): ma’lumot sizdirish va botnet boshqaruvi uchun</td></tr>
+    <tr><td>Fayl tuzilmasi</td><td>fayl oxiridan keyin qo‘shish, metama’lumotlar (EXIF), poliglot fayllar</td><td>Oson topiladi, lekin juda keng tarqalgan</td></tr>
+  </tbody></table></div>
+
+  <div class="w-py" data-title="Topshiriq: LSB’dan matnni ochib olish" data-desc="Birinchi qatorda probel bilan ajratilgan piksel qiymatlari (soni 8 ga karrali). Har bir pikselning LSB’sini olib, 8 tadan guruhlab (katta bit birinchi) ASCII belgilarga aylantiring. 0 qiymatli bayt uchrasa — to‘xtang (xabar oxiri). Natijaviy matnni chiqaring." data-stdin="128 91 90 128 33 90 200 154 90 65 91 64 201 32 90 129 0 0 0 0 0 0 0 0">
+  <script type="text/plain" class="kod">
+px = list(map(int, input().split()))
+# LSB larni yig'ing va baytlarga aylantiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"128 91 90 128 33 90 200 154 90 65 91 64 201 32 90 129 0 0 0 0 0 0 0 0","out":"Hi","nom":"Hi + 0 bayt"},{"in":"10 41 40 40 10 10 10 41","out":"A","nom":"bitta belgi"},{"in":"120 3 120 2 4 100 3 6 2 7 8 100 120 8 121 9 8 121 100 8 4 6 3 2 4 9 4 6 120 8 121 7","out":"BCBC"}]</script>
+  <script type="text/plain" class="yechim">
+px = list(map(int, input().split()))
+bitlar = [p & 1 for p in px]
+natija = ""
+for i in range(0, len(bitlar), 8):
+    v = 0
+    for b in bitlar[i:i+8]:
+        v = v * 2 + b
+    if v == 0:
+        break
+    natija += chr(v)
+print(natija)
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Steganaliz" data-sub="2.3-mavzu">
+  <h2>Steganaliz tushunchasi, uning vazifalari va yashirin ma’lumotlarni aniqlash usullari</h2>
+  <p class="lead-p">Kompaniya serveridan har kuni minglab rasm tashqariga chiqadi. Qaysi birida mijozlar bazasi yashirilgan? Steganalitik — «raqamli qo‘riqchi Vendi». Uning vazifasi faqat «bor/yo‘q» deyish bilan cheklanmaydi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Steganaliz</strong> — obyektda yashirin xabar mavjudligini aniqlash (asosiy vazifa), shuningdek yashirish usulini, yuklama hajmini, xabar joylashgan joyni va imkon bo‘lsa xabarning o‘zini aniqlash bilan shug‘ullanuvchi soha.</p></div>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Steganaliz vazifalari</h4><ol>
+      <li><b>Aniqlash</b> — toza yoki stego (ikkilik klassifikatsiya).</li>
+      <li><b>Miqdoriy baholash</b> — yuklama necha foiz (bpp)?</li>
+      <li><b>Usulni aniqlash</b> — LSB, F5, S-UNIWARD…?</li>
+      <li><b>Lokalizatsiya</b> — xabar qaysi piksellarda?</li>
+      <li><b>Ochib olish</b> — kalitni topish va xabarni o‘qish (kriptotahlil bilan birga).</li>
+    </ol></div>
+    <div class="card"><h4 style="margin-top:0">Yondashuvlar</h4><ul>
+      <li><b>Maqsadli (targeted)</b> — aniq bir algoritm izini qidiradi: LSB almashtirish uchun xi-kvadrat, RS, SPA.</li>
+      <li><b>Ko‘r / universal (blind)</b> — algoritmni bilmaydi: ko‘p statistik xususiyat (feature) olinadi va mashinali o‘qitish klassifikatori «toza/stego» deb ajratadi.</li>
+      <li><b>Vizual</b> — bit-tekisliklarni ko‘z bilan ko‘rish (faqat sodda holatlar uchun).</li>
+    </ul></div>
+  </div>
+
+  <h3>1. Vizual hujum</h3>
+  <p>Simulyatorda ko‘rganingizdek, LSB tekislikda tabiiy rasm odatda biroz tuzilmaga ega (ayniqsa silliq sohalarda), ketma-ket yozilgan xabar esa uni «oq shovqin»ga aylantiradi. Kamchiligi: shovqinli fotosuratlarda va xabar tasodifiy piksellarga sochilganda ishlamaydi.</p>
+
+  <h3>2. Juft qiymatlar xi-kvadrat hujumi (Westfeld va Pfitzmann, 1999)</h3>
+  <p>LSB almashtirishda qiymatlar faqat (2k, 2k+1) juftligi ichida almashadi va to‘liq yozilganda juftlik ichidagi chastotalar tenglashadi. Test: kutilgan chastota <code>e<sub>k</sub> = (h<sub>2k</sub> + h<sub>2k+1</sub>) / 2</code> deb olinadi va</p>
+  <pre class="code"><span class="code-cap">PoV xi-kvadrat</span>χ² = Σ (h[2k] − e_k)² / e_k ,  k = 0 … 127  (e_k > 4 bo‘lganlar)
+p  = 1 − F_χ²(χ², d−1)        <span class="tc"># d — hisobga olingan juftliklar soni</span>
+p ≈ 1  →  juftliklar tekislangan: LSB yashirilgan ehtimoli yuqori
+p ≈ 0  →  toza rasm</pre>
+  <p>Bu test ketma-ket yozilgan xabarni yaxshi topadi va rasmning boshidan boshlab tobora katta qismi uchun p ni hisoblab, yuklama chegarasini ham ko‘rsatadi (simulyatordagi egri chiziq).</p>
+
+  <div class="w-py" data-title="Topshiriq: xi-kvadrat statistikasi" data-desc="Bitta qatorda histogramma qiymatlari h0 h1 h2 … (juft sonda). Juftliklar (h0,h1), (h2,h3)… uchun e = (a+b)/2; e > 0 bo‘lgan juftliklar bo‘yicha χ² = Σ (a−e)²/e ni hisoblang. «chi2 = X.XX» (2 xona) va keyingi qatorda χ² < juftliklar soni bo‘lsa «Shubhali: LSB», aks holda «Toza» deb chiqaring (soddalashtirilgan qoida)." data-stdin="100 40 80 20 60 30">
+  <script type="text/plain" class="kod">
+h = list(map(int, input().split()))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"100 40 80 20 60 30","out":"chi2 = 35.86\nToza"},{"in":"50 51 49 50 30 29 10 11","out":"chi2 = 0.04\nShubhali: LSB","nom":"tekislangan juftliklar"},{"in":"0 0 10 10","out":"chi2 = 0.00\nShubhali: LSB","nom":"bo‘sh juftlik tashlab ketiladi"}]</script>
+  <script type="text/plain" class="yechim">
+h = list(map(int, input().split()))
+chi = 0.0
+d = 0
+for i in range(0, len(h), 2):
+    a, b = h[i], h[i + 1]
+    e = (a + b) / 2
+    if e > 0:
+        chi += (a - e) ** 2 / e
+        d += 1
+print(f"chi2 = {chi:.2f}")
+if chi < d:
+    print("Shubhali: LSB")
+else:
+    print("Toza")
+  </script></div>
+
+  <h3>3. RS tahlil (Fridrich, Goljan, Du, 2001)</h3>
+  <p>Rasm kichik guruhlarga (masalan, 4 ta qo‘shni piksel) bo‘linadi va har guruhning «notekisligi» (qo‘shni farqlar yig‘indisi f) o‘lchanadi. Keyin guruhga ikki xil «aylantirish» qo‘llanadi: <b>F₁</b> (2k ↔ 2k+1, ya’ni LSB’ni teskarilash) va <b>F₋₁</b> (2k−1 ↔ 2k). Notekisligi (f) oshgan guruhlar <b>R</b> (regular), kamaygan guruhlar <b>S</b> (singular) deb sanaladi. Toza rasmda R<sub>M</sub> ≈ R<sub>−M</sub> va S<sub>M</sub> ≈ S<sub>−M</sub>; LSB yozilgan sari R<sub>M</sub> va S<sub>M</sub> bir-biriga yaqinlashadi, R<sub>−M</sub> va S<sub>−M</sub> esa uzoqlashadi. Bu egri chiziqlardan <b>yuklama hajmi</b> ham baholanadi. Usul tasodifiy sochilgan LSB yozuvini ham topadi va 4-amaliy mashg‘ulotda chuqurroq ko‘riladi.</p>
+
+  <h3>4. Ko‘r steganaliz va mashinali o‘qitish</h3>
+  <p>Zamonaviy amaliyot: rasmdan juda ko‘p statistik belgilar olinadi — masalan, <b>SRM</b> (Spatial Rich Model, Fridrich va Kodovský, 2012) qoldiq (residual) filtrlar asosida o‘n minglab belgi hisoblaydi. Keyin ansambl klassifikator yoki konvolyutsion neyron tarmoq (masalan, SRNet kabi arxitekturalar) toza va stego rasmlarni ajratishga o‘rgatiladi. Bu juda katta hisoblash talab qiladi — aynan shu yerda <b>parallel va GPU hisoblash</b> hal qiluvchi rol o‘ynaydi.</p>
+
+  <div class="w-match" data-title="Usul → uning g‘oyasi"><script type="application/json">
+  [["Vizual hujum","LSB bit-tekislikni ko‘z bilan ko‘rish"],["Xi-kvadrat (PoV)","(2k, 2k+1) juftliklarining tekislanishi"],["RS tahlil","F₁ va F₋₁ aylantirishlarda silliqlik guruhlari R/S nisbati"],["SRM + klassifikator","Ko‘p qoldiq belgilar va mashinali o‘qitish (ko‘r steganaliz)"],["Fayl tuzilmasi tahlili","Fayl oxiridan keyingi ortiqcha baytlar va metama’lumotlar"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Xavfsizlik va samaradorlik" data-sub="2.4-mavzu">
+  <h2>Steganografik tizimlarning xavfsizligi, samaradorligi va steganografik tahlilning axborot xavfsizligidagi ahamiyati</h2>
+  <p class="lead-p">Steganografik tizim qanchalik «yaxshi»? Javob uchta o‘lchovga bog‘liq: qancha yashiradi (sig‘im), sifatni qancha buzadi (buzilish) va qanchalik oson payqanadi (xavfsizlik).</p>
+
+  <div class="table-wrap"><div class="cap">2.4-jadval. Steganografik tizimni baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>O‘lchov</th><th>Izoh</th></tr></thead><tbody>
+    <tr><td>Sig‘im</td><td>bpp (bit/piksel), bayt; nisbiy yuklama</td><td>24-bitli rasmda 1-LSB usul bilan nazariy maksimum 3 bpp</td></tr>
+    <tr><td>Buzilish</td><td><code>MSE = (1/n)·Σ(x−y)²</code>, <code>PSNR = 10·log10(255²/MSE)</code>, SSIM</td><td>PSNR taxminan 40 dB dan yuqori bo‘lsa, farq odatda ko‘zga sezilmaydi</td></tr>
+    <tr><td>Xavfsizlik (aniqlanmaslik)</td><td>Steganalizator xatolik ehtimoli; nazariy jihatdan — konteyner va stego taqsimotlari orasidagi Kulbak–Leybler masofasi (C. Cachin, ε-xavfsizlik)</td><td>Ideal holda steganalizator tanga tashlashdan yaxshiroq natija bera olmaydi</td></tr>
+    <tr><td>Barqarorlik</td><td>Siqish, o‘lcham o‘zgarishi, shovqindan keyin bit xatolik ulushi (BER)</td><td>Suv belgilarida asosiy mezon</td></tr>
+    <tr><td>Hisoblash narxi</td><td>Yashirish/ochish vaqti</td><td>Moslashuvchan usullar va ko‘r steganaliz og‘ir — parallellashtiriladi</td></tr>
+  </tbody></table></div>
+
+  <p>Muhim nazariy natija — <b>kvadrat ildiz qonuni</b> (square root law): agar konteynerlar statistikasi to‘liq ma’lum bo‘lmasa, n elementli konteynerga xavfsiz yashirish mumkin bo‘lgan ma’lumot hajmi taxminan <code>√n</code> ga proporsional o‘sadi, n ga emas. Ya’ni katta rasmga «chiziqli» ko‘p yashirish xavfsizlikni pasaytiradi.</p>
+
+  <div class="w-trials" data-title="Bashorat qiling"><script type="application/json">
+  [{"t":"To‘liq LSB yozuvining PSNR’i","task":"<p>Har bir baytning LSB’siga tasodifiy bit yozildi (100% yuklama). Taxminan yarmi o‘zgaradi, har biri ±1 ga.</p>","predict":{"q":"PSNR taxminan qancha?","o":["≈ 51 dB","≈ 20 dB","≈ 3 dB","∞"],"a":0},"result":"MSE ≈ 0,5 → PSNR = 10·log10(65025/0,5) ≈ 51,1 dB","why":"Xatolik juda kichik: ko‘z farqni ko‘rmaydi, lekin statistik testlar (xi-kvadrat, RS) bunday yozuvni oson topadi.","more":"Demak, PSNR — sifat o‘lchovi, xavfsizlik o‘lchovi emas!"},
+   {"t":"2 ta LSB ishlatilsa","task":"<p>Sig‘imni oshirish uchun har baytning ikkita kichik bitiga yoziladi.</p>","predict":{"q":"Nima bo‘ladi?","o":["Sig‘im 2 marta oshadi, PSNR pasayadi, aniqlash osonlashadi","Faqat sig‘im oshadi","PSNR oshadi","Hech narsa o‘zgarmaydi"],"a":0},"result":"Sig‘im 6 bpp, o‘zgarish ±3 gacha, MSE ortadi.","why":"Uchburchak murosasi: sig‘im ↔ sezilmaslik ↔ xavfsizlik."},
+   {"t":"Shifrlangan xabar va xi-kvadrat","task":"<p>Xabar avval AES bilan shifrlanib, keyin LSB bilan butun rasmga yozildi.</p>","predict":{"q":"Xi-kvadrat hujumi natijasi?","o":["p ≈ 1 — baribir payqaladi","p ≈ 0 — payqalmaydi","Test ishlamaydi","Xabar o‘qiladi"],"a":0},"result":"p ≈ 1: yashirish fakti aniqlanadi, lekin mazmun o‘qilmaydi.","why":"Shifrlash bitlarni tasodifiy qiladi — aynan shu juftliklarni tenglashtiradi. Shifrlash maxfiylikni beradi, yashirinlikni emas."}]
+  </script></div>
+
+  <h3>Axborot xavfsizligidagi ahamiyati</h3>
+  <ul>
+    <li><b>Ma’lumot sizib chiqishining oldini olish (DLP)</b>: ichki buzg‘unchi maxfiy fayllarni rasm yoki audio ichida tashqariga chiqarishga urinishi mumkin.</li>
+    <li><b>Zararli dasturlar</b>: konfiguratsiya, buyruqlar yoki zararli kod bo‘laklari rasmlar ichida yashirilgan holatlar xavfsizlik tadqiqotchilari tomonidan qayd etilgan; tarmoq filtri «oddiy rasm»ni o‘tkazib yuboradi.</li>
+    <li><b>Yashirin tarmoq kanallari</b>: DNS so‘rovlari yoki paket maydonlari orqali botnetni boshqarish.</li>
+    <li><b>Raqamli kriminalistika</b>: tergovda olingan qurilmalardagi millionlab fayllarni tekshirish.</li>
+    <li><b>Ijobiy qo‘llanish</b>: mualliflik huquqi uchun suv belgilari, hujjatlar autentikligi, senzura sharoitida xavfsiz aloqa.</li>
+  </ul>
+
+  <h3>Parallel steganaliz: millionlab rasmni qanday tekshirish mumkin?</h3>
+  <p>Har bir rasmni tekshirish boshqasiga bog‘liq emas — bu <b>«uyalmasdan parallel» (embarrassingly parallel)</b> masala: p ≈ 1. Klasterda tasvirlar to‘plami ishchilarga bo‘linadi (data parallelism), har ishchi belgi ajratish va klassifikatsiyani bajaradi, natijalar esa markaziy bazaga yig‘iladi. SRM kabi og‘ir belgilarni hisoblash va neyron tarmoq xulosasi GPU’da bajariladi. Tor bo‘g‘iz odatda hisoblash emas, <b>disk va tarmoqdan o‘qish</b> (I/O) bo‘lib qoladi.</p>
+  <div class="w-py" data-title="Parallel steganaliz vaqtini baholash">
+  <script type="text/plain" class="kod">
+rasmlar = 2_000_000          # tekshiriladigan rasmlar
+t_rasm = 0.040               # 1 rasm uchun belgi ajratish + klassifikatsiya, s (shartli)
+t_tayyor = 120               # ketma-ket qism: model yuklash, natijalarni birlashtirish, s
+
+def umumiy_vaqt(n):
+    return t_tayyor + rasmlar * t_rasm / n
+
+t1 = umumiy_vaqt(1)
+print(f"1 ishchi: {t1/3600:.1f} soat")
+for n in [8, 32, 128, 512]:
+    tn = umumiy_vaqt(n)
+    print(f"{n:>4} ishchi: {tn/60:7.1f} daqiqa, tezlanish {t1/tn:6.1f}x")
+p = rasmlar * t_rasm / t1
+print(f"Parallel ulush p = {p:.5f}, Amdahl chegarasi = {1/(1-p):.0f}x")
+  </script></div>
+  <div class="callout note"><span class="ct">Bog‘lanish</span><p>Bu hisob mustaqil ta’limdagi «Parallel algoritmlarni ishlab chiqish va masalalarni parallellashtirish usullari» mavzusiga bevosita misol: <b>ma’lumotlar bo‘yicha dekompozitsiya</b> (rasmlarni bo‘lish), <b>vazifalar bo‘yicha dekompozitsiya</b> (belgi ajratish va klassifikatsiyani turli tugunlarda konveyer qilish) va yuklamani muvozanatlash.</p></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri fikr</th><th>Nega xato?</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«PSNR yuqori — demak tizim xavfsiz»</td><td>PSNR faqat buzilishni o‘lchaydi; 51 dB’lik to‘liq LSB yozuvi xi-kvadrat bilan darhol topiladi</td><td>Xavfsizlikni steganalizator xatoligi bilan baholang</td></tr>
+    <tr><td>«LSB’ni JPEG’ga ham yozish mumkin»</td><td>JPEG qayta siqishda piksel LSB’lari yo‘qoladi</td><td>JPEG uchun DCT koeffitsiyentlari (F5 va h.k.) yoki PNG/BMP</td></tr>
+    <tr><td>«Shifrlangan xabarni yashirsak, aniqlab bo‘lmaydi»</td><td>Shifrlash mazmunni yashiradi, statistik izni emas</td><td>Kam yuklama + moslashuvchan usul + kalitga bog‘liq tasodifiy yo‘l</td></tr>
+    <tr><td>«Steganografiya va suv belgisi — bir narsa»</td><td>Maqsadlari teskari: yashirinlik ↔ barqarorlik</td><td>2.1-jadvalni eslang</td></tr>
+    <tr><td>«Xi-kvadrat barcha usullarni topadi»</td><td>LSB moslashtirish (±1) juftliklarni tenglashtirmaydi</td><td>Ko‘r steganaliz (SRM + klassifikator)</td></tr>
+    <tr><td>«Steganaliz faqat ilmiy masala»</td><td>DLP, zararli dasturlar va yashirin kanallar — real SOC vazifalari</td><td>Chegara shlyuzlarida avtomatik tekshiruv</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Kriptografiya — mazmunni, steganografiya — mavjudlikni yashiradi; Simmons modeli: Alisa, Bob, qo‘riqchi.</li>
+    <li>Talablar uchburchagi: sezilmaslik ↔ sig‘im ↔ barqarorlik.</li>
+    <li>LSB almashtirish: <code>(x &amp; 254) | bit</code>; qiymatlar faqat (2k, 2k+1) ichida almashadi.</li>
+    <li>Steganaliz: vizual, xi-kvadrat (PoV), RS, SPA, SRM + ML (ko‘r).</li>
+    <li>PSNR — sifat, xavfsizlik emas. Katta to‘plamlar steganalizi — deyarli to‘liq parallel masala.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-rasm:</span><b>Ijtimoiy tarmoqlar</b>Instagram va Telegram rasmlarni qayta siqadi — oddiy LSB xabar bunda buziladi (faol qo‘riqchi effekti).</div>
+    <div><span class="e">:ik-video:</span><b>Kino va striming</b>Filmlar nusxalarida ko‘rinmas suv belgisi — sizdirgan manbani topish uchun.</div>
+    <div><span class="e">:ik-server:</span><b>Korporativ DLP</b>Chiquvchi pochtadagi rasm va hujjatlarni avtomatik tekshirish.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"LSB almashtirishda 155 qiymati 156 ga aylanishi mumkin.","a":false,"e":"155 toq: faqat 154 ga tushishi yoki o‘zgarmasligi mumkin. Juftlik (154, 155) ichida qoladi."},
+   {"s":"Xi-kvadrat hujumida p-qiymat 1 ga yaqin bo‘lsa, rasm toza deb topiladi.","a":false,"e":"Aksincha: p ≈ 1 — juftliklar tekislangan, LSB yozilgan ehtimoli yuqori."},
+   {"s":"RS tahlil LSB yuklama hajmini baholashga ham imkon beradi.","a":true,"e":"R va S guruhlar egri chiziqlaridan yuklama ulushi taxmin qilinadi."},
+   {"s":"Ko‘r steganaliz aniq yashirish algoritmini bilishni talab qiladi.","a":false,"e":"Ko‘r (universal) steganaliz umumiy belgilar va o‘qitilgan klassifikatorga tayanadi."},
+   {"s":"24 bitli rasmda 1-LSB usul bilan maksimal sig‘im 3 bpp.","a":true,"e":"Har pikselda 3 ta bayt (R, G, B), har biridan 1 bit."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="2-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Steganografiyaning asosiy maqsadi nima?","o":["Xabar mavjudligini yashirish","Xabarni siqish","Xabar mazmunini shifrlash","Xabarni tezroq uzatish"],"a":0,"e":"Mazmunni yashirish — kriptografiya vazifasi."},
+   {"q":"Piksel qiymati 200, yoziladigan bit 1. LSB almashtirishdan keyin qiymat:","o":["201","200","199","202"],"a":0,"e":"200 = …0₂ → (200 &amp; 254) | 1 = 201."},
+   {"q":"Piksel qiymati 77, yoziladigan bit 0. Natija:","o":["76","77","78","0"],"a":0,"e":"77 toq → LSB 0 ga almashtirilsa 76."},
+   {"q":"Westfeld–Pfitzmann xi-kvadrat hujumi qaysi belgiga tayanadi?","o":["(2k, 2k+1) juftliklari chastotalarining tenglashishi","Rasm o‘lchamining o‘zgarishi","Fayl nomi","EXIF ma’lumotlari"],"a":0,"e":"LSB almashtirish faqat juftlik ichida almashtiradi."},
+   {"q":"Simmons «mahbuslar masalasi»da Vendi kim?","o":["Kanalni kuzatuvchi qo‘riqchi (steganalitik)","Xabar yuboruvchi","Kalit generatori","Konteyner"],"a":0,"e":"Qo‘riqchi shubhali xatni to‘xtatadi."},
+   {"q":"Nega oddiy piksel LSB usuli JPEG uchun yaroqsiz?","o":["Qayta siqishda LSB o‘zgarishlari yo‘qoladi","JPEG’da piksel bo‘lmaydi","JPEG faqat oq-qora","Sig‘im juda katta"],"a":0,"e":"JPEG DCT koeffitsiyentlarini kvantlaydi; LSB «shovqin» yo‘qoladi."},
+   {"q":"MSE = 0,5 bo‘lsa, PSNR taxminan:","o":["51 dB","25 dB","5 dB","100 dB"],"a":0,"e":"10·log10(65025/0,5) ≈ 51,1 dB."},
+   {"q":"Ko‘r (universal) steganalizning asosiy g‘oyasi:","o":["Ko‘p statistik belgilar + mashinali o‘qitish klassifikatori","Faqat ko‘z bilan qarash","Faqat fayl hajmini tekshirish","Kalitni tanlab ko‘rish"],"a":0,"e":"Masalan, SRM belgilari va ansambl klassifikator yoki CNN."},
+   {"q":"Kvadrat ildiz qonuniga ko‘ra xavfsiz yashirish hajmi konteyner hajmi n bilan qanday o‘sadi?","o":["√n ga proporsional","n ga proporsional","n² ga proporsional","O‘smaydi"],"a":0,"e":"Shuning uchun katta konteynerga «chiziqli» ko‘p yashirish xavfli."},
+   {"q":"2 mln rasmni steganaliz qilish nega yaxshi parallellashadi?","o":["Har bir rasm tahlili boshqalariga bog‘liq emas (p ≈ 1)","Rasmlar kichik","GPU rasmlarni siqadi","Xi-kvadrat ketma-ket hisoblanmaydi"],"a":0,"e":"Embarrassingly parallel masala: ma’lumotlar bo‘yicha dekompozitsiya."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Steganografiya, kriptografiya va raqamli suv belgisining farqi nimada?</summary><p>Kriptografiya mazmunni o‘qib bo‘lmaydigan qiladi, steganografiya xabar borligini yashiradi, suv belgisi esa egalik belgisini o‘chirib bo‘lmaydigan qilib qo‘shadi (barqarorlik asosiy talab).</p></details>
+    <details class="qa"><summary>Simmons modelidagi uch xil qo‘riqchini tavsiflang.</summary><p>Passiv — kuzatadi va shubhali xatni to‘xtatadi; faol — obyektni biroz o‘zgartiradi (siqish, o‘lcham); yovuz — soxta stego-xabarlar yuborib aldaydi.</p></details>
+    <details class="qa"><summary>Steganografik tizimga qo‘yiladigan uch asosiy talab va ularning murosasi.</summary><p>Sezilmaslik, sig‘im, barqarorlik. Biri oshsa, boshqasi kamayadi: ko‘p bit yozish izni kuchaytiradi, barqarorlik uchun ortiqchalik sig‘imni kamaytiradi.</p></details>
+    <details class="qa"><summary>LSB almashtirish va LSB moslashtirish (±1) farqi?</summary><p>Almashtirishda LSB to‘g‘ridan-to‘g‘ri bitga tenglanadi (juftlik asimmetriyasi paydo bo‘ladi); moslashtirishda mos kelmasa tasodifiy ±1 qo‘shiladi — xi-kvadrat hujumi ishlamaydi.</p></details>
+    <details class="qa"><summary>JPEG rasmlarda ma’lumot qayerga yashiriladi? Usullarga misol keltiring.</summary><p>Kvantlangan DCT koeffitsiyentlariga: JSteg, OutGuess, F5 (matritsali kodlash bilan).</p></details>
+    <details class="qa"><summary>Matn va tarmoq protokollarida yashirishga misollar keltiring.</summary><p>Matn: bo‘sh joylar, ko‘rinmas Unicode belgilar, sinonimlar. Tarmoq: IP ID, TCP sarlavha maydonlari, paketlar orasidagi vaqt, DNS tunnellash.</p></details>
+    <details class="qa"><summary>Xi-kvadrat hujumi qanday ishlaydi va qachon samarasiz?</summary><p>(2k, 2k+1) juftliklari chastotalarining tengligini tekshiradi: p ≈ 1 — LSB yozilgan. LSB moslashtirish va kontekstga moslashuvchan usullarda samarasiz.</p></details>
+    <details class="qa"><summary>RS tahlilning g‘oyasini tushuntiring.</summary><p>Piksel guruhlari silliqligi F₁ va F₋₁ aylantirishlardan keyin qanday o‘zgarishiga qarab R va S guruhlar sanaladi; toza rasmda R<sub>M</sub>≈R<sub>−M</sub>, LSB yozilganda ular farqlanadi — yuklama hajmi baholanadi.</p></details>
+    <details class="qa"><summary>Steganografik tizim qaysi mezonlar bilan baholanadi?</summary><p>Sig‘im (bpp), buzilish (MSE, PSNR, SSIM), xavfsizlik (steganalizator xatoligi, KL masofa), barqarorlik (BER), hisoblash narxi.</p></details>
+    <details class="qa"><summary>Katta hajmdagi steganaliz qanday parallellashtiriladi?</summary><p>Ma’lumotlar bo‘yicha dekompozitsiya: rasmlar ishchilarga bo‘linadi, har biri belgi ajratish va klassifikatsiyani mustaqil bajaradi (GPU), natijalar yig‘iladi; ketma-ket qism — model yuklash, birlashtirish va I/O.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Parallel algoritmlarni ishlab chiqish va masalalarni parallellashtirish usullari»</b> (6 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi steganografiya yoki steganaliz masalasini parallellashtirish rejasini tuzing: dekompozitsiya turi (ma’lumot / vazifa / konveyer), ishchilar orasidagi aloqa, ketma-ket qism.</li>
+    <li>Darsdagi «Parallel steganaliz vaqtini baholash» kodini o‘z parametrlaringiz bilan o‘zgartirib, N = 1…512 uchun tezlanish jadvalini oling.</li>
+    <li>Simulyatorda yuklamani 10%, 50%, 100% qilib, PSNR va xi-kvadrat p-qiymatini jadvalga yozing va xulosa chiqaring.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["10 000 ta PNG rasmni xi-kvadrat testi bilan tekshirish (har rasm mustaqil)","Bitta katta 8K rasmni kafellarga (tile) bo‘lib, LSB yashirishni parallel bajarish","1 soatlik WAV audio faylni bo‘laklarga bo‘lib, LSB statistikasini parallel hisoblash","Korporativ pochta shlyuzida chiquvchi rasmlarni real vaqtda tekshirish konveyeri","SRM belgilarini GPU’da hisoblash va klassifikatsiyani CPU’da bajarish (konveyer)","Video oqimining har bir kadrini parallel steganaliz qilish","DNS log’laridan yashirin kanal (tunnel) belgilarini map-reduce bilan qidirish","Raqamli kriminalistika: musodara qilingan diskdagi 500 000 faylni fayl oxiri qo‘shimchalariga tekshirish","Matnli hujjatlarda ko‘rinmas Unicode belgilarni ko‘p oqimli qidirish","Bir xil rasmning turli versiyalarini (Telegram, Instagram siqishidan keyin) solishtirish","Tasodifiy tartibda LSB yashirish (kalit asosida) va uni ko‘p ishchida bajarish","Stego-rasmlar bazasini yaratish: 5 xil yuklama × 2000 rasm, parallel generatsiya"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Dekompozitsiya to‘g‘ri tanlangan va sxemada ko‘rsatilgan</td><td>2</td></tr>
+    <tr><td>Tezlanish jadvali va Amdahl chegarasi hisoblangan</td><td>1</td></tr>
+    <tr><td>Simulyator tajribasi natijalari (PSNR, p) jadvalda</td><td>1</td></tr>
+    <tr><td>Xulosa asoslangan, xavfsizlik jihati yoritilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Maqsad</b>Steganografiya — xabar mavjudligini yashirish; kriptografiya bilan birga ishlatiladi.</div>
+    <div><b>Model</b>S = Emb(C, M, K); qo‘riqchi — passiv, faol yoki yovuz.</div>
+    <div><b>Murosa</b>Sezilmaslik ↔ sig‘im ↔ barqarorlik.</div>
+    <div><b>Usullar</b>Fazoviy (LSB, ±1), DCT (JSteg, F5), moslashuvchan (S-UNIWARD); audio, matn, tarmoq kanallari.</div>
+    <div><b>LSB izi</b>Qiymatlar faqat (2k, 2k+1) juftligi ichida — xi-kvadrat hujumining asosi.</div>
+    <div><b>Steganaliz</b>Vizual, xi-kvadrat, RS, SPA, SRM + ML (ko‘r).</div>
+    <div><b>Baholash</b>bpp, MSE/PSNR — sifat; aniqlanmaslik — xavfsizlik; √n qonuni.</div>
+    <div><b>Parallel</b>Katta to‘plamlar steganalizi — embarrassingly parallel: GPU + klaster, tor bo‘g‘iz — I/O.</div>
+  </div>
+</section>

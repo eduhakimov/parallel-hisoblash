@@ -1,0 +1,543 @@
+<!--meta
+{
+  "lead": "Bugun nazariya emas — qo‘l bilan yashirish kuni. O‘z rasmingizga (yoki tayyor rasmga) matn joylaysiz, 1, 2 va 3 bitli LSB ni solishtirasiz, kalit bilan tasodifiy joylashtirasiz, stego-rasmni PNG qilib yuklab olasiz va MSE, PSNR, fayl hajmi hamda sig‘imni o‘lchaysiz. Ish parallel ishchilarga qanday bo‘linishini ham hisoblab chiqasiz.",
+  "goals": [
+    "raqamli tasvir tuzilishini (piksel, kanal, bayt tartibi) va bit amallarini (AND, OR, siljitish) yashirish uchun qo‘llay olasiz",
+    "uzunlik sarlavhali LSB va k-LSB usullari bilan matnni piksel massiviga joylab, qayta ochib ola olasiz",
+    "kalit asosidagi psevdotasodifiy tartibda joylashtirish va ochib olishni amalga oshira olasiz",
+    "stego-tasvirning fayl hajmi (BMP, PNG) va vizual sifatini (MSE, PSNR) hisoblay olasiz",
+    "yashirish sig‘imi (bit, bayt, bpp) va samaradorligini (embedding efficiency) baholay olasiz",
+    "rasmni qatorlar bo‘yicha bo‘lib, parallel ishchilar uchun bit diapazonlarini to‘g‘ri taqsimlay olasiz"
+  ],
+  "z": "Har bit o‘z joyida",
+  "pyto": "LSB bilan ishlashda uchta sehrli ifoda yetarli: <code>x &amp; 1</code> — eng kichik bitni o‘qish, <code>x &amp; 254</code> — uni tozalash, <code>(x &gt;&gt; k) &lt;&lt; k</code> — k ta kichik bitni tozalash. Qolgani — tartib va hisob."
+}
+-->
+<div class="hook"><b class="q">Nega bir xil ko‘rinadigan ikki PNG faylning hajmi har xil?</b><p>Rasmga 5 KB matn yashirdingiz — ko‘z farq sezmaydi, piksellar atigi ±1 ga o‘zgardi. Lekin PNG fayl hajmi o‘zgardi — ayniqsa silliq grafika va skrinshotlarda sezilarli darajada oshadi. Sabab: PNG siqish algoritmi qonuniyatlarni «yaxshi ko‘radi», LSB’ga yozilgan shifrlangan bitlar esa qonuniyatsiz shovqin. Steganografning birinchi qoidasi: <b>ko‘zni aldash oson, statistikani — qiyin</b>. Bugun buni o‘lchab ko‘ramiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Piksel va kanal","d":"Rangli rasmda har piksel 3 bayt: R, G, B (ba’zan 4-chisi A — shaffoflik). Har bayt 0–255."},
+   {"t":"Bit-maska","d":"Bitlarni ajratish uchun son: <code>x &amp; 1</code> — LSB, <code>x &amp; 0b11111110</code> (254) — LSB’ni nolga tushirish."},
+   {"t":"k-LSB","d":"Har baytning k ta kichik bitiga yozish: sig‘im k marta oshadi, buzilish ham ortadi."},
+   {"t":"Uzunlik sarlavhasi","d":"Xabar oldidan yoziladigan uning uzunligi (masalan, 16 yoki 32 bit) — qabul qiluvchi qayerda to‘xtashni biladi."},
+   {"t":"Kalitli tartib","d":"Kalitdan hosil qilingan psevdotasodifiy almashtirish (permutatsiya) bo‘yicha piksellarni tanlash: xabar rasm bo‘ylab sochiladi."},
+   {"t":"MSE / PSNR","d":"O‘rtacha kvadratik xato va cho‘qqi signal–shovqin nisbati: <code>PSNR = 10·log10(255²/MSE)</code> dB."},
+   {"t":"bpp","d":"Bits per pixel — piksel boshiga yashirilgan bitlar soni. 1-LSB, RGB: maksimum 3 bpp."},
+   {"t":"Yashirish samaradorligi","d":"Embedding efficiency: yashirilgan bitlar soni / o‘zgartirilgan baytlar soni. Oddiy LSB’da tasodifiy xabar uchun ≈ 2."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Kirish va nazariya" data-sub="3.1-mavzu">
+  <h2>Steganografiya: raqamli ma’lumotlarni yashirish usullari</h2>
+  <p class="lead-p">2-ma’ruzada steganografiyaning g‘oyasi, LSB, DCT va boshqa usullarni ko‘rdik. Amaliyotda fazoviy sohadagi LSB usuliga e’tibor qaratamiz — u eng sodda, sig‘imi katta va barcha jarayonlarni «ko‘z bilan» kuzatish mumkin.</p>
+  <div class="table-wrap"><div class="cap">3.1-jadval. Amaliyot uchun formulalar</div>
+  <table><thead><tr><th>Nima?</th><th>Formula / ifoda</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>LSB yozish</td><td><code>y = (x &amp; 254) | b</code></td><td>154, b=1 → 155</td></tr>
+    <tr><td>k-LSB yozish</td><td><code>y = ((x &gt;&gt; k) &lt;&lt; k) | v</code>, 0 ≤ v &lt; 2^k</td><td>154, k=2, v=3 → 155</td></tr>
+    <tr><td>Ochib olish</td><td><code>b = y &amp; 1</code>, <code>v = y &amp; (2^k − 1)</code></td><td>155 &amp; 3 = 3</td></tr>
+    <tr><td>Sig‘im</td><td><code>W·H·kanallar·k</code> bit (minus sarlavha)</td><td>640×480, RGB, k=1 → 921 600 bit = 115 200 bayt</td></tr>
+    <tr><td>BMP (24 bit) hajmi</td><td><code>54 + ((24·W + 31) // 32)·4 · H</code> bayt</td><td>3×2 → 54 + 12·2 = 78</td></tr>
+    <tr><td>MSE, PSNR</td><td><code>MSE = Σ(x−y)²/n</code>; <code>PSNR = 10·log10(65025/MSE)</code></td><td>MSE = 0,5 → 51,14 dB</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">3.2-jadval. Konteyner formatlari va LSB</div>
+  <table><thead><tr><th>Format</th><th>Siqish</th><th>LSB uchun yaroqlimi?</th></tr></thead><tbody>
+    <tr><td>BMP</td><td>siqilmagan</td><td>ha; fayl hajmi o‘zgarmaydi</td></tr>
+    <tr><td>PNG</td><td>yo‘qotishsiz (DEFLATE)</td><td>ha; lekin hajm odatda oshadi</td></tr>
+    <tr><td>JPEG</td><td>yo‘qotishli (DCT + kvantlash)</td><td>yo‘q — qayta saqlashda LSB yo‘qoladi (DCT usullari kerak)</td></tr>
+    <tr><td>GIF</td><td>palitra (≤ 256 rang)</td><td>piksel indeksini o‘zgartirish rangni keskin o‘zgartirishi mumkin — palitrani saralash kerak</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"<code>201 &amp; 1</code> ning qiymati 1.","a":true,"e":"201 toq son — LSB 1."},
+   {"s":"Stego-rasmni JPEG qilib saqlasak, LSB xabar saqlanib qoladi.","a":false,"e":"JPEG yo‘qotishli siqadi: piksel qiymatlari o‘zgaradi, LSB xabar buziladi."},
+   {"s":"BMP faylga LSB yozilsa, fayl hajmi o‘zgarmaydi.","a":true,"e":"BMP siqilmagan: baytlar soni bir xil, faqat qiymatlar o‘zgaradi."},
+   {"s":"640×480 RGB rasmga 1-LSB bilan 115 200 baytgacha yashirish mumkin (sarlavhasiz).","a":true,"e":"640·480·3 = 921 600 bit = 115 200 bayt."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Joylashtirish jarayoni" data-sub="3.2-mavzu">
+  <h2>Raqamli tasvirda yashirin ma’lumot joylashtirish jarayonini o‘rganish</h2>
+  <p class="lead-p">Rasm xotirada bir o‘lchamli baytlar massivi: qator-qator (row-major), har pikselda R, G, B (canvas’da yana A). Joylashtirish — shu massiv bo‘ylab yurib, tanlangan baytlarning kichik bitlarini xabar bitlariga almashtirish.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 700 170" role="img" aria-label="LSB joylashtirish jarayoni">
+      <g font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">
+        <rect x="10" y="20" width="120" height="50" rx="10" fill="rgba(251,113,133,.12)" stroke="#FB7185"/><text x="70" y="42" fill="#FB7185">Xabar "Hi"</text><text x="70" y="60" fill="#A6C3BA" font-size="10">UTF-8 baytlar</text>
+        <rect x="165" y="20" width="150" height="50" rx="10" fill="rgba(251,191,36,.12)" stroke="#FBBF24"/><text x="240" y="42" fill="#FBBF24">bitlar oqimi</text><text x="240" y="60" fill="#A6C3BA" font-size="10">sarlavha + 01001000 01101001</text>
+        <rect x="350" y="20" width="150" height="50" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="425" y="42" fill="#38BDF8">pozitsiyalar</text><text x="425" y="60" fill="#A6C3BA" font-size="10">ketma-ket yoki kalitli</text>
+        <rect x="535" y="20" width="155" height="50" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="612" y="42" fill="#22E3A0">(x &amp; 254) | b</text><text x="612" y="60" fill="#A6C3BA" font-size="10">har baytga</text>
+        <g stroke="#6B8880" stroke-width="2"><line x1="130" y1="45" x2="165" y2="45"/><line x1="315" y1="45" x2="350" y2="45"/><line x1="500" y1="45" x2="535" y2="45"/></g>
+        <g font-size="12"><text x="120" y="118" fill="#E6F4EF">R=154</text><text x="120" y="138" fill="#A6C3BA">1001101<tspan fill="#FB7185">0</tspan></text>
+        <text x="250" y="118" fill="#E6F4EF">G=87</text><text x="250" y="138" fill="#A6C3BA">0101011<tspan fill="#FB7185">1</tspan></text>
+        <text x="380" y="118" fill="#E6F4EF">B=200</text><text x="380" y="138" fill="#A6C3BA">1100100<tspan fill="#FB7185">0</tspan></text>
+        <text x="560" y="118" fill="#22E3A0">bit 0,1,0 → 154, 87, 200</text><text x="560" y="138" fill="#A6C3BA">(bu holda hech biri o‘zgarmadi!)</text></g>
+      </g>
+    </svg>
+    <figcaption><b>3.1-rasm.</b> Xabar → bitlar → pozitsiyalar → LSB almashtirish. Tasodifiy xabarda baytlarning taxminan yarmi o‘zgarmaydi</figcaption>
+  </figure>
+
+  <h3>Namunaviy topshiriq. Bitta baytni joylashtirish</h3>
+  <ol class="steps">
+    <li><div class="st-title">Belgini bitlarga aylantiring</div><p><code>format(ord("H"), "08b")</code> → <code>01001000</code>. Katta bit birinchi (MSB first) — qabul qiluvchi ham shu tartibda o‘qishi shart.</p></li>
+    <li><div class="st-title">Har bitni bitta baytga yozing</div><p>8 bit uchun 8 bayt (≈ 2,7 piksel) kerak.</p></li>
+    <li><div class="st-title">O‘zgarishlarni sanang</div><p>Bayt LSB’si allaqachon bitga teng bo‘lsa, qiymat o‘zgarmaydi. O‘rtacha yarmi o‘zgaradi.</p></li>
+  </ol>
+  <div class="w-trace" data-title="H harfini 8 baytga joylashtirish">
+  <script type="text/plain" class="kod">
+baytlar = [154, 87, 200, 33, 64, 129, 250, 18]
+bitlar = format(ord("H"), "08b")
+ozgardi = 0
+for i in range(8):
+    b = int(bitlar[i])
+    yangi = (baytlar[i] & 254) | b
+    if yangi != baytlar[i]:
+        ozgardi += 1
+    baytlar[i] = yangi
+print(baytlar, "o'zgardi:", ozgardi)
+  </script></div>
+
+  <div class="w-trials" data-title="Bashorat qiling"><script type="application/json">
+  [{"t":"Juft qiymatga 0 yozish","task":"<p>x = 200, b = 0: <code>(200 &amp; 254) | 0</code></p>","predict":{"q":"Natija?","o":["200","199","201","0"],"a":0},"result":"200","why":"200 juft — LSB allaqachon 0, hech narsa o‘zgarmaydi."},
+   {"t":"255 ga 0 yozish","task":"<p>x = 255, b = 0</p>","predict":{"q":"Natija?","o":["254","256","0","255"],"a":0},"result":"254","why":"LSB almashtirish hech qachon 0–255 chegarasidan chiqmaydi: faqat pastga 1."},
+   {"t":"2-LSB","task":"<p>x = 154 (10011010), k = 2, v = 1 (01): <code>((154 &gt;&gt; 2) &lt;&lt; 2) | 1</code></p>","predict":{"q":"Natija?","o":["153","155","154","157"],"a":0},"result":"153","why":"154 &gt;&gt; 2 = 38, 38 &lt;&lt; 2 = 152, 152 | 1 = 153. Farq −1, lekin k = 2 da farq ±3 gacha bo‘lishi mumkin."}]
+  </script></div>
+
+  <div class="w-py" data-title="1. Bit amallari" data-desc="Birinchi qatorda n, keyin n ta «x b» qatori (x — 0..255, b — 0 yoki 1). Har biri uchun «x -> y (xxxxxxxx -> yyyyyyyy)» chiqaring, y = (x &amp; 254) | b; ikkilik ko‘rinish 8 xonali. Oxirida «O‘zgardi: k/n»." data-stdin="3\n154 1\n87 1\n255 0">
+  <script type="text/plain" class="kod">
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in": "3\n154 1\n87 1\n255 0", "out": "154 -> 155 (10011010 -> 10011011)\n87 -> 87 (01010111 -> 01010111)\n255 -> 254 (11111111 -> 11111110)\nO‘zgardi: 2/3"}, {"in": "2\n0 0\n0 1", "out": "0 -> 0 (00000000 -> 00000000)\n0 -> 1 (00000000 -> 00000001)\nO‘zgardi: 1/2"}, {"in": "4\n200 0\n201 0\n128 1\n127 1", "out": "200 -> 200 (11001000 -> 11001000)\n201 -> 200 (11001001 -> 11001000)\n128 -> 129 (10000000 -> 10000001)\n127 -> 127 (01111111 -> 01111111)\nO‘zgardi: 2/4"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+ozg = 0
+for _ in range(n):
+    x, b = map(int, input().split())
+    y = (x & 254) | b
+    if y != x:
+        ozg += 1
+    print(f"{x} -> {y} ({x:08b} -> {y:08b})")
+print(f"O‘zgardi: {ozg}/{n}")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="LSB bilan joylashtirish" data-sub="3.3-mavzu">
+  <h2>LSB kabi steganografik usul yordamida ma’lumotni raqamli tasvirga joylashtirish</h2>
+  <p class="lead-p">Endi to‘liq jarayon: rasm → sarlavha + xabar → k-LSB → stego-rasm → ochib olish. Laboratoriyada o‘z rasmingizni ham ishlatishingiz mumkin: u brauzerdan tashqariga chiqmaydi, barcha hisob shu sahifada bajariladi.</p>
+
+  <div class="card" id="a03-emb">
+    <style>
+      #a03-emb .a03-cvs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      @media (max-width:640px){#a03-emb .a03-cvs{grid-template-columns:1fr}}
+      #a03-emb canvas.a03-cv{width:100%;display:block;image-rendering:pixelated;border-radius:10px;border:1px solid var(--line);background:#05080F}
+      #a03-emb .a03-lb{font:700 .74rem var(--f-mono);color:var(--muted);margin:4px 0}
+      #a03-emb .a03-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:10px}
+      #a03-emb label{font:600 .78rem var(--f-mono);color:var(--text-2)}
+      #a03-emb select,#a03-emb input[type=text],#a03-emb textarea{width:100%;box-sizing:border-box;margin-top:3px;padding:6px 8px;border-radius:9px;background:var(--bg);color:var(--text);border:1px solid var(--line-2);font:600 .8rem var(--f-mono)}
+      #a03-emb textarea{min-height:58px;font-weight:400}
+      #a03-emb input[type=file]{font:600 .76rem var(--f-mono);color:var(--text-2);max-width:100%}
+      #a03-emb .a03-st{margin-top:10px;padding:10px 12px;border-radius:10px;background:#05080F;border:1px solid var(--line);font:12px/1.6 var(--f-mono);color:#CFFFE3;white-space:pre-wrap}
+      #a03-emb table.a03-lupa{width:100%;border-collapse:collapse;margin-top:8px;font:12px var(--f-mono)}
+      #a03-emb table.a03-lupa td,#a03-emb table.a03-lupa th{border:1px solid var(--line);padding:3px 6px;text-align:center}
+      #a03-emb table.a03-lupa b{color:#FB7185}
+    </style>
+    <h4 style="margin-top:0">:ik-rasm: Stego-ustaxona</h4>
+    <div class="a03-cvs">
+      <div><div class="a03-lb">ASL KONTEYNER</div><canvas class="a03-cv a03-c1" width="300" height="190"></canvas></div>
+      <div><div class="a03-lb a03-l2">STEGO</div><canvas class="a03-cv a03-c2" width="300" height="190"></canvas></div>
+    </div>
+    <div class="a03-ctl">
+      <label>O‘z rasmingiz (ixtiyoriy)<input type="file" class="a03-file" accept="image/*"></label>
+      <label>Bitlar soni k<select class="a03-k"><option value="1">1-LSB</option><option value="2">2-LSB</option><option value="3">3-LSB</option></select></label>
+      <label>Tartib<select class="a03-mode"><option value="seq">ketma-ket</option><option value="key">kalitli tasodifiy</option></select></label>
+      <label>Kalit (parol)<input type="text" class="a03-key" value="andijon2026" spellcheck="false"></label>
+      <label>Parallel ishchilar<select class="a03-p"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
+      <label>O‘ng oynada<select class="a03-view"><option value="stego">stego-rasm</option><option value="diff">farq (kuchaytirilgan)</option><option value="lsb">LSB tekislik</option></select></label>
+    </div>
+    <label style="display:block;margin-top:8px">Yashirin xabar<textarea class="a03-msg" spellcheck="false">Kiberxavfsizlik — bu jamoaviy ish. SOC navbatchisi: 21:00–09:00.</textarea></label>
+    <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn sm primary a03-go">:ik-qulf: Yashirish</button>
+      <button type="button" class="btn sm a03-ex">:ik-qulf-ochiq: Ochib olish</button>
+      <button type="button" class="btn sm a03-dl">:ik-saqlash: Stego PNG yuklab olish</button>
+    </div>
+    <div class="a03-st" aria-live="polite">Xabarni yozing va «Yashirish»ni bosing.</div>
+    <div class="table-wrap"><table class="a03-lupa"><thead><tr><th>#</th><th>pozitsiya</th><th>kanal</th><th>oldin</th><th>keyin</th><th>bitlar</th></tr></thead><tbody><tr><td colspan="6">Piksel lupasi: yashirgandan keyin birinchi 6 ta pozitsiya ko‘rsatiladi</td></tr></tbody></table></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a03-emb'); if(!w) return;
+    var c1=w.querySelector('.a03-c1'), c2=w.querySelector('.a03-c2'), x1=c1.getContext('2d'), x2=c2.getContext('2d');
+    var st=w.querySelector('.a03-st'), lupa=w.querySelector('.a03-lupa tbody');
+    var cover=null, stego=null, W=300, H=190, used={k:1,mode:'seq',key:'',bits:0}, anim=null;
+    function q(s){ return w.querySelector(s); }
+    function genCover(){
+      W=300; H=190; c1.width=c2.width=W; c1.height=c2.height=H;
+      var s=12345; function r(){ s=(s*1664525+1013904223)>>>0; return s/4294967296; }
+      var im=x1.createImageData(W,H), d=im.data;
+      for(var y=0;y<H;y++) for(var x=0;x<W;x++){ var i=(y*W+x)*4;
+        var sky=y<95+12*Math.sin(x/31);
+        var base= sky? [70+y*.6,120+y*.5,190+y*.2] : [60+30*Math.sin(x/7)*Math.cos(y/5),110+40*Math.sin((x+y)/13),50+20*Math.cos(x/9)];
+        if(Math.hypot(x-230,y-45)<24) base=[250,215,110];
+        if(Math.hypot(x-80,y-130)<30) base=[150+40*Math.sin(x/3),60,60+30*Math.cos(y/4)];
+        for(var c=0;c<3;c++) d[i+c]=Math.max(0,Math.min(255,Math.round(base[c]+(r()-.5)*5)));
+        d[i+3]=255; }
+      x1.putImageData(im,0,0); cover=x1.getImageData(0,0,W,H); stego=null; render();
+    }
+    function enc(t){ return new TextEncoder().encode(t); }
+    function hseed(t){ var h=2166136261>>>0; for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return h; }
+    function order(n,mode,key){ var a=new Uint32Array(n); for(var i=0;i<n;i++) a[i]=i; if(mode!=='key') return a;
+      var s=hseed(key); function r(){ s=(s+0x6D2B79F5)>>>0; var t=s; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }
+      for(var j=n-1;j>0;j--){ var m=Math.floor(r()*(j+1)), tmp=a[j]; a[j]=a[m]; a[m]=tmp; } return a; }
+    function pidx(p){ return Math.floor(p/3)*4+(p%3); }
+    function embed(){
+      if(anim) cancelAnimationFrame(anim);
+      var k=+q('.a03-k').value, mode=q('.a03-mode').value, key=q('.a03-key').value, msg=enc(q('.a03-msg').value);
+      var NPOS=W*H*3, capBits=NPOS*k, need=32+msg.length*8;
+      if(need>capBits){ st.textContent='Xato: xabar sig‘imdan katta. Sig‘im: '+Math.floor((capBits-32)/8)+' bayt, xabar: '+msg.length+' bayt.'; return; }
+      var bits=[], L=msg.length; for(var b=31;b>=0;b--) bits.push((L>>>b)&1);
+      for(var i=0;i<msg.length;i++) for(var t=7;t>=0;t--) bits.push((msg[i]>>t)&1);
+      while(bits.length%k) bits.push(0);
+      var ord=order(NPOS,mode,key), out=new Uint8ClampedArray(cover.data), mask=(1<<k)-1, ch=0, rows=[];
+      for(var g=0;g*k<bits.length;g++){ var v=0; for(var u=0;u<k;u++) v=v*2+bits[g*k+u];
+        var pi=pidx(ord[g]), old=out[pi], nw=(old&~mask&255)|v; if(nw!==old) ch++; out[pi]=nw; if(g<6) rows.push([g,ord[g],'RGB'[ord[g]%3],old,nw,k]); }
+      var mse=0; for(var p=0;p<NPOS;p++){ var dd=out[pidx(p)]-cover.data[pidx(p)]; mse+=dd*dd; } mse/=NPOS;
+      stego=new ImageData(out,W,H); used={k:k,mode:mode,key:key,bits:bits.length};
+      lupa.innerHTML=rows.map(function(r){ var bo=r[3].toString(2).padStart(8,'0'), ba=r[4].toString(2).padStart(8,'0');
+        return '<tr><td>'+(r[0]+1)+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+' ('+bo.slice(0,8-r[5])+'<b>'+bo.slice(8-r[5])+'</b>)</td><td>'+r[4]+' ('+ba.slice(0,8-r[5])+'<b>'+ba.slice(8-r[5])+'</b>)</td><td>'+ba.slice(8-r[5])+'</td></tr>'; }).join('');
+      var psnr=mse>0?(10*Math.log10(65025/mse)).toFixed(2)+' dB':'∞';
+      st.textContent='Sarlavha 32 bit + xabar '+msg.length+' bayt = '+(32+msg.length*8)+' bit\n'+
+        'Sig‘im: '+capBits+' bit ('+Math.floor(capBits/8)+' bayt), ishlatildi '+(100*bits.length/capBits).toFixed(2)+'%, bpp = '+(bits.length/(W*H)).toFixed(4)+'\n'+
+        'O‘zgargan baytlar: '+ch+' / '+Math.ceil(bits.length/k)+' pozitsiya;  samaradorlik = '+(ch?(bits.length/ch).toFixed(2):'∞')+' bit/o‘zgarish\n'+
+        'MSE = '+mse.toFixed(5)+'   PSNR = '+psnr+'\nPNG hajmi hisoblanmoqda…';
+      pngSizes(); animate(+q('.a03-p').value);
+    }
+    function pngSizes(){
+      if(!c1.toBlob) return; var tmp=document.createElement('canvas'); tmp.width=W; tmp.height=H; tmp.getContext('2d').putImageData(stego,0,0);
+      c1.toBlob(function(b1){ tmp.toBlob(function(b2){ st.textContent=st.textContent.replace(/PNG hajmi.*$/,'PNG hajmi: asl '+(b1.size/1024).toFixed(1)+' KB → stego '+(b2.size/1024).toFixed(1)+' KB ('+(b2.size>=b1.size?'+':'')+((b2.size/b1.size-1)*100).toFixed(1)+'%). BMP hajmi o‘zgarmas: '+(54+(Math.floor((24*W+31)/32)*4)*H)+' bayt'); },'image/png'); },'image/png');
+    }
+    function animate(P){
+      var t0=null, dur=900;
+      function fr(ts){ if(t0===null) t0=ts; var f=Math.min(1,(ts-t0)/dur), img=x2.createImageData(W,H), base=view();
+        for(var wk=0;wk<P;wk++){ var r0=Math.floor(wk*H/P), r1=Math.floor((wk+1)*H/P), lim=r0+Math.floor((r1-r0)*f);
+          for(var y=r0;y<r1;y++){ var src=y<lim?base:cover.data; for(var x=0;x<W*4;x++) img.data[y*W*4+x]=src[y*W*4+x]; } }
+        x2.putImageData(img,0,0); x2.strokeStyle='rgba(34,227,160,.9)'; x2.lineWidth=1;
+        for(var k2=1;k2<P;k2++){ var yy=Math.floor(k2*H/P)+.5; x2.beginPath(); x2.moveTo(0,yy); x2.lineTo(W,yy); x2.stroke(); }
+        x2.fillStyle='#22E3A0'; x2.font='bold 10px monospace'; for(var k3=0;k3<P;k3++) x2.fillText('ishchi '+(k3+1),4,Math.floor(k3*H/P)+11);
+        if(f<1) anim=requestAnimationFrame(fr); else { anim=null; render(); } }
+      anim=requestAnimationFrame(fr);
+    }
+    function view(){
+      var v=q('.a03-view').value, s=(stego||cover).data;
+      if(v==='stego') return s;
+      var o=new Uint8ClampedArray(s.length), amp=255/((1<<used.k)-1);
+      for(var i=0;i<s.length;i+=4){ for(var c=0;c<3;c++) o[i+c]= v==='diff'? Math.min(255,Math.abs(s[i+c]-cover.data[i+c])*amp) : (s[i+c]&1)*255; o[i+3]=255; }
+      return o;
+    }
+    function render(){ if(!cover) return; x2.putImageData(new ImageData(new Uint8ClampedArray(view()),W,H),0,0); q('.a03-l2').textContent={stego:'STEGO',diff:'FARQ (kuchaytirilgan)',lsb:'LSB TEKISLIK'}[q('.a03-view').value]; }
+    function extract(){
+      var src=(stego||cover).data, k=+q('.a03-k').value, mode=q('.a03-mode').value, key=q('.a03-key').value, mask=(1<<k)-1;
+      var NPOS=W*H*3, ord=order(NPOS,mode,key), bits=[], g=0;
+      function more(n){ while(bits.length<n && g<NPOS){ var v=src[pidx(ord[g++])]&mask; for(var u=k-1;u>=0;u--) bits.push((v>>u)&1); } }
+      more(32); var L=0; for(var i=0;i<32;i++) L=L*2+bits[i];
+      if(L<0||32+L*8>NPOS*k){ st.textContent='Ochib bo‘lmadi: sarlavha bo‘yicha uzunlik '+L+' bayt — sig‘imdan katta. Kalit, k yoki tartib noto‘g‘ri, yoki rasmda xabar yo‘q.'; return; }
+      more(32+L*8); var out=new Uint8Array(L); for(var b=0;b<L;b++){ var v2=0; for(var t=0;t<8;t++) v2=v2*2+bits[32+b*8+t]; out[b]=v2; }
+      var txt=new TextDecoder('utf-8',{fatal:false}).decode(out);
+      st.textContent='Sarlavha: '+L+' bayt (k='+k+', '+(mode==='key'?'kalit: '+key:'ketma-ket')+')\nOchib olindi:\n'+txt;
+    }
+    q('.a03-file').addEventListener('change',function(e){ var f=e.target.files&&e.target.files[0]; if(!f) return; var rd=new FileReader();
+      rd.onload=function(){ var im=new Image(); im.onload=function(){ var sc=Math.min(1,320/im.width,220/im.height); W=Math.max(8,Math.round(im.width*sc)); H=Math.max(8,Math.round(im.height*sc));
+        c1.width=c2.width=W; c1.height=c2.height=H; x1.drawImage(im,0,0,W,H); cover=x1.getImageData(0,0,W,H); for(var i=3;i<cover.data.length;i+=4) cover.data[i]=255; x1.putImageData(cover,0,0); stego=null; render();
+        st.textContent='Rasm yuklandi: '+W+'×'+H+' (sahifada kichraytirildi). Sig‘im 1-LSB: '+Math.floor((W*H*3-32)/8)+' bayt.'; }; im.src=rd.result; };
+      rd.readAsDataURL(f); });
+    q('.a03-go').addEventListener('click',embed); q('.a03-ex').addEventListener('click',extract);
+    q('.a03-view').addEventListener('change',render);
+    q('.a03-dl').addEventListener('click',function(){ if(!stego){ st.textContent='Avval yashiring.'; return; } var t=document.createElement('canvas'); t.width=W; t.height=H; t.getContext('2d').putImageData(stego,0,0);
+      t.toBlob(function(b){ var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='stego.png'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500); },'image/png'); });
+    genCover();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Laboratoriya vazifalari</span><p><b>1)</b> k = 1, ketma-ket: yashiring, «LSB tekislik»ni tanlang — yuqori qatorlarda shovqin chizig‘i ko‘rinadi. <b>2)</b> Tartibni «kalitli»ga o‘zgartiring — iz butun rasmga sochiladi. <b>3)</b> Noto‘g‘ri kalit bilan «Ochib olish» — sarlavha buziladi. <b>4)</b> k = 3 da PSNR va PNG hajmini yozib oling. <b>5)</b> Stego PNG’ni yuklab, Telegram’ga «rasm» sifatida yuboring va qayta yuklab oling: siqishdan keyin xabar ochiladimi? (Fayl sifatida yuborilsa-chi?)</p></div>
+
+  <div class="callout note"><span class="ct">Parallel joylashtirish</span><p>Simulyatordagi ishchilar rasmni <b>gorizontal polosalarga</b> bo‘ladi. Ketma-ket tartibda har bir ishchi o‘z polosasiga to‘g‘ri keladigan <b>bit diapazonini</b> bilishi kerak: polosa r₀…r₁ qatorlarni egallasa, uning bitlari <code>[r₀·W·3·k, r₁·W·3·k)</code>. Polosalar kesishmagani uchun ishchilar umumiy massivga <b>qulfsiz</b> (lock-free) yozadi — poyga holati yo‘q. Kalitli tartibda esa bitta ishchining bitlari butun rasmga sochiladi: ish permutatsiya bo‘yicha bo‘linadi va yozuvlar baribir kesishmaydi, chunki permutatsiya — o‘zaro bir qiymatli moslik.</p></div>
+
+  <div class="w-py" data-title="2. Sarlavhali LSB joylashtirish" data-desc="1-qatorda piksel baytlari (probel bilan), 2-qatorda ASCII xabar. Avval 8 bitli uzunlik sarlavhasi (xabar baytlari soni), keyin xabar bitlari (katta bit birinchi) ketma-ket baytlarning LSB’siga yoziladi. Stego baytlarni probel bilan chiqaring. Sig‘im yetmasa — «Sig‘im yetarli emas»." data-stdin="154 87 200 33 64 129 250 18 77 91 140 42 199 3 66 120\nA">
+  <script type="text/plain" class="kod">
+px = list(map(int, input().split()))
+xabar = input()
+  </script>
+  <script type="application/json" class="testlar">[{"in": "154 87 200 33 64 129 250 18 77 91 140 42 199 3 66 120\nA", "out": "154 86 200 32 64 128 250 19 76 91 140 42 198 2 66 121"}, {"in": "10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\nHi", "out": "10 10 10 10 10 10 11 10 10 11 10 10 11 10 10 10 10 11 11 10 11 10 10 11"}, {"in": "1 2 3 4 5 6 7 8 9 10\nOK", "out": "Sig‘im yetarli emas", "nom": "sig‘im kam"}]</script>
+  <script type="text/plain" class="yechim">
+px = list(map(int, input().split()))
+xabar = input()
+bitlar = format(len(xabar), "08b") + "".join(format(ord(c), "08b") for c in xabar)
+if len(bitlar) > len(px):
+    print("Sig‘im yetarli emas")
+else:
+    for i, b in enumerate(bitlar):
+        px[i] = (px[i] & 254) | int(b)
+    print(" ".join(map(str, px)))
+  </script></div>
+
+  <div class="w-py" data-title="3. k-LSB joylashtirish" data-desc="1-qatorda k (1..4), 2-qatorda piksel baytlari, 3-qatorda bitlar satri (0/1, uzunligi k ga karrali). Bitlar k tadan guruhlanadi va har guruh ketma-ket baytning k ta kichik bitiga yoziladi: y = ((x &gt;&gt; k) &lt;&lt; k) | v. Stego baytlarni va keyingi qatorda «Maksimal farq: d» chiqaring." data-stdin="2\n154 87 200 33\n11010010">
+  <script type="text/plain" class="kod">
+k = int(input())
+px = list(map(int, input().split()))
+bitlar = input().strip()
+  </script>
+  <script type="application/json" class="testlar">[{"in": "2\n154 87 200 33\n11010010", "out": "155 85 200 34\nMaksimal farq: 2"}, {"in": "1\n10 11 12\n101", "out": "11 10 13\nMaksimal farq: 1"}, {"in": "3\n255 0 128\n000111", "out": "248 7 128\nMaksimal farq: 7"}]</script>
+  <script type="text/plain" class="yechim">
+k = int(input())
+px = list(map(int, input().split()))
+bitlar = input().strip()
+asl = px[:]
+for g in range(len(bitlar) // k):
+    v = int(bitlar[g * k:(g + 1) * k], 2)
+    px[g] = ((px[g] >> k) << k) | v
+print(" ".join(map(str, px)))
+print("Maksimal farq:", max(abs(a - b) for a, b in zip(asl, px)))
+  </script></div>
+
+  <div class="w-py" data-title="4. Parallel ishchilar uchun bit diapazonlari" data-desc="Kirish: W H k P B — rasm kengligi, balandligi, k, ishchilar soni va yoziladigan jami bitlar (sarlavha bilan). Qatorlar blokli bo‘linadi (divmod, qoldiq birinchi ishchilarga +1). Har ishchi uchun: «ishchi i: qatorlar a-b, bitlar x-y (n ta)» — bu yerda x-y uning polosasiga tushadigan va B dan kichik bit indekslari; agar unga bit tushmasa — «ishchi i: qatorlar a-b, ish yo‘q»." data-stdin="100 10 1 4 2000">
+  <script type="text/plain" class="kod">
+W, H, k, P, B = map(int, input().split())
+  </script>
+  <script type="application/json" class="testlar">[{"in": "100 10 1 4 2000", "out": "ishchi 1: qatorlar 0-2, bitlar 0-899 (900 ta)\nishchi 2: qatorlar 3-5, bitlar 900-1799 (900 ta)\nishchi 3: qatorlar 6-7, bitlar 1800-1999 (200 ta)\nishchi 4: qatorlar 8-9, ish yo‘q"}, {"in": "10 4 2 2 500", "out": "ishchi 1: qatorlar 0-1, bitlar 0-119 (120 ta)\nishchi 2: qatorlar 2-3, bitlar 120-239 (120 ta)"}, {"in": "8 3 1 3 24", "out": "ishchi 1: qatorlar 0-0, bitlar 0-23 (24 ta)\nishchi 2: qatorlar 1-1, ish yo‘q\nishchi 3: qatorlar 2-2, ish yo‘q"}]</script>
+  <script type="text/plain" class="yechim">
+W, H, k, P, B = map(int, input().split())
+q, r = divmod(H, P)
+boshi = 0
+for i in range(P):
+    qator = q + (1 if i < r else 0)
+    a, b = boshi, boshi + qator - 1
+    x = a * W * 3 * k
+    y = min((b + 1) * W * 3 * k, B) - 1
+    if qator > 0 and x < B:
+        print(f"ishchi {i+1}: qatorlar {a}-{b}, bitlar {x}-{y} ({y - x + 1} ta)")
+    else:
+        print(f"ishchi {i+1}: qatorlar {a}-{b}, ish yo‘q")
+    boshi += qator
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Hajm va vizual sifat" data-sub="3.4-mavzu">
+  <h2>Hosil qilingan stego-tasvirning hajmi va vizual sifatini tahlil qilish</h2>
+  <p class="lead-p">Ikki savol: fayl hajmi o‘zgardimi (shubha uyg‘otadimi?) va sifat qanchalik buzildi? Birinchisiga format javob beradi, ikkinchisiga — MSE, PSNR va SSIM.</p>
+
+  <h3>Fayl hajmi</h3>
+  <ul>
+    <li><b>BMP</b>: hajm faqat o‘lchamga bog‘liq — 54 bayt sarlavha + qatorlar (har qator 4 baytga karrali qilib to‘ldiriladi). LSB yozuvi hajmni o‘zgartirmaydi.</li>
+    <li><b>PNG</b>: DEFLATE siqish qonuniyatlarni ixchamlaydi. LSB’dagi tasodifiy bitlar siqilmaydi — hajm oshadi: silliq grafika va skrinshotlarda ko‘p, shovqinli fotosuratda kam (uning LSB’lari allaqachon shovqinga yaqin). Ustaxonada katta xabar yashirib, o‘lchab ko‘ring. Steganalitik uchun bu ham belgi: «bunday rasm uchun fayl haddan tashqari katta».</li>
+    <li><b>JPEG</b>ga qayta saqlash xabarni yo‘q qiladi.</li>
+  </ul>
+  <div class="w-py" data-title="5. BMP hajmi va sig‘im" data-desc="Kirish: W H (24 bitli BMP). Chiqarish: «Qator: r bayt» (to‘ldirish bilan), «Fayl: s bayt» (54 + r·H), «Sig‘im (1-LSB): c bayt» (W·H·3 // 8), «Nisbat: p%» (sig‘im / fayl · 100, 1 xona)." data-stdin="3 2">
+  <script type="text/plain" class="kod">
+W, H = map(int, input().split())
+  </script>
+  <script type="application/json" class="testlar">[{"in": "3 2", "out": "Qator: 12 bayt\nFayl: 78 bayt\nSig‘im (1-LSB): 2 bayt\nNisbat: 2.6%"}, {"in": "640 480", "out": "Qator: 1920 bayt\nFayl: 921654 bayt\nSig‘im (1-LSB): 115200 bayt\nNisbat: 12.5%"}, {"in": "1 1", "out": "Qator: 4 bayt\nFayl: 58 bayt\nSig‘im (1-LSB): 0 bayt\nNisbat: 0.0%"}, {"in": "1921 1080", "out": "Qator: 5764 bayt\nFayl: 6225174 bayt\nSig‘im (1-LSB): 778005 bayt\nNisbat: 12.5%", "nom": "toq kenglik — to‘ldirish"}]</script>
+  <script type="text/plain" class="yechim">
+W, H = map(int, input().split())
+r = ((24 * W + 31) // 32) * 4
+s = 54 + r * H
+c = W * H * 3 // 8
+print(f"Qator: {r} bayt")
+print(f"Fayl: {s} bayt")
+print(f"Sig‘im (1-LSB): {c} bayt")
+print(f"Nisbat: {c / s * 100:.1f}%")
+  </script></div>
+
+  <h3>Vizual sifat: MSE va PSNR</h3>
+  <div class="table-wrap"><div class="cap">3.3-jadval. k-LSB, to‘liq tasodifiy yuklama: kutiladigan buzilish</div>
+  <table><thead><tr><th>k</th><th>Sig‘im (bpp, RGB)</th><th>Kutiladigan MSE = (4^k − 1)/6</th><th>PSNR</th><th>Ko‘z bilan</th></tr></thead><tbody>
+    <tr><td>1</td><td>3</td><td>0,5</td><td>≈ 51,1 dB</td><td>sezilmaydi</td></tr>
+    <tr><td>2</td><td>6</td><td>2,5</td><td>≈ 44,2 dB</td><td>sezilmaydi</td></tr>
+    <tr><td>3</td><td>9</td><td>10,5</td><td>≈ 37,9 dB</td><td>silliq sohalarda shovqin seziladi</td></tr>
+    <tr><td>4</td><td>12</td><td>42,5</td><td>≈ 31,9 dB</td><td>aniq ko‘rinadi</td></tr>
+  </tbody></table></div>
+  <p>(Formula: eski va yangi k-bitli qismlar mustaqil va tekis taqsimlangan bo‘lsa, ayirmaning kvadrati o‘rtachasi 2·(4^k − 1)/12.) PSNR — o‘rtacha ko‘rsatkich; SSIM esa tuzilma, yorug‘lik va kontrastni hisobga olib, inson idrokiga yaqinroq baho beradi.</p>
+  <div class="w-py" data-title="6. MSE va PSNR" data-desc="1-qatorda asl baytlar, 2-qatorda stego baytlar (bir xil uzunlikda). «MSE = x.xxxx» (4 xona) va «PSNR = y.yy dB» (2 xona) chiqaring; MSE = 0 bo‘lsa — «PSNR = cheksiz»." data-stdin="154 87 200 33\n155 87 201 32">
+  <script type="text/plain" class="kod">
+import math
+a = list(map(int, input().split()))
+b = list(map(int, input().split()))
+  </script>
+  <script type="application/json" class="testlar">[{"in": "154 87 200 33\n155 87 201 32", "out": "MSE = 0.7500\nPSNR = 49.38 dB"}, {"in": "10 20 30\n10 20 30", "out": "MSE = 0.0000\nPSNR = cheksiz"}, {"in": "0 0 0 0\n7 7 7 7", "out": "MSE = 49.0000\nPSNR = 31.23 dB", "nom": "3-LSB maksimal farq"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+a = list(map(int, input().split()))
+b = list(map(int, input().split()))
+mse = sum((x - y) ** 2 for x, y in zip(a, b)) / len(a)
+print(f"MSE = {mse:.4f}")
+if mse == 0:
+    print("PSNR = cheksiz")
+else:
+    print(f"PSNR = {10 * math.log10(255 ** 2 / mse):.2f} dB")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Sig‘im va samaradorlik" data-sub="3.5-mavzu">
+  <h2>Steganografik usulning yashirish sig‘imi va samaradorligini baholash</h2>
+  <p class="lead-p">«Samaradorlik» ikki ma’noda: <b>sig‘im samaradorligi</b> (qancha bit sig‘adi) va <b>yashirish samaradorligi</b> — bitta o‘zgartirish evaziga nechta bit yashirildi. Ikkinchisi xavfsizlik uchun muhimroq: o‘zgarishlar qancha kam bo‘lsa, statistik iz shuncha zaif.</p>
+  <div class="table-wrap"><div class="cap">3.4-jadval. Baholash ko‘rsatkichlari</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Formula</th><th>Izoh</th></tr></thead><tbody>
+    <tr><td>Xom sig‘im</td><td><code>W·H·C·k</code> bit</td><td>C — kanallar soni</td></tr>
+    <tr><td>Foydali sig‘im</td><td>xom − sarlavha (32 bit)</td><td>baytda: ⌊·/8⌋</td></tr>
+    <tr><td>Nisbiy yuklama</td><td>yashirilgan / xom sig‘im</td><td>xavfsizlik uchun past ushlang (√n qonuni)</td></tr>
+    <tr><td>bpp</td><td>yashirilgan bit / piksellar</td><td>tadqiqotlarda yuklama shunday beriladi</td></tr>
+    <tr><td>Yashirish samaradorligi e</td><td>yashirilgan bit / o‘zgargan bayt</td><td>LSB ≈ 2; matritsali kodlash (F5, Hamming) bilan yuqoriroq</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Matritsali kodlash g‘oyasi</span><p>Hamming (7,4) kodiga asoslangan usulda 7 ta LSB’ga 3 bit xabar yoziladi, bunda ko‘pi bilan <b>1 ta</b> bayt o‘zgaradi (ba’zan hech biri). Sig‘im kamayadi, lekin samaradorlik ortadi va aniqlash qiyinlashadi — F5 algoritmi shu g‘oyadan foydalanadi.</p></div>
+
+  <div class="w-py" data-title="7. Sig‘im kalkulyatori" data-desc="Kirish: W H C k L — o‘lcham, kanallar, bitlar soni, xabar uzunligi (bayt). Sarlavha 32 bit. Chiqarish: «Xom sig‘im: X bit», «Foydali: Y bayt», «Yuklama: Z%» ((32+8L)/X·100, 2 xona), «bpp: V» (3 xona) va «Sig‘adi» yoki «Sig‘maydi»." data-stdin="300 190 3 1 64">
+  <script type="text/plain" class="kod">
+W, H, C, k, L = map(int, input().split())
+  </script>
+  <script type="application/json" class="testlar">[{"in": "300 190 3 1 64", "out": "Xom sig‘im: 171000 bit\nFoydali: 21371 bayt\nYuklama: 0.32%\nbpp: 0.010\nSig‘adi"}, {"in": "64 64 3 2 6000", "out": "Xom sig‘im: 24576 bit\nFoydali: 3068 bayt\nYuklama: 195.44%\nbpp: 11.727\nSig‘maydi"}, {"in": "10 10 1 1 9", "out": "Xom sig‘im: 100 bit\nFoydali: 8 bayt\nYuklama: 104.00%\nbpp: 1.040\nSig‘maydi", "nom": "kulrang, sig‘maydi"}]</script>
+  <script type="text/plain" class="yechim">
+W, H, C, k, L = map(int, input().split())
+xom = W * H * C * k
+foydali = (xom - 32) // 8
+kerak = 32 + 8 * L
+print(f"Xom sig‘im: {xom} bit")
+print(f"Foydali: {foydali} bayt")
+print(f"Yuklama: {kerak / xom * 100:.2f}%")
+print(f"bpp: {kerak / (W * H):.3f}")
+print("Sig‘adi" if kerak <= xom else "Sig‘maydi")
+  </script></div>
+
+  <div class="w-py" data-title="8. Yashirish samaradorligi" data-desc="1-qatorda asl baytlar, 2-qatorda stego baytlar, 3-qatorda yashirilgan bitlar soni m. O‘zgargan baytlar sonini d hisoblab «O‘zgargan: d», «Samaradorlik: e» (m/d, 2 xona; d = 0 bo‘lsa «cheksiz») chiqaring." data-stdin="154 87 200 33 64 129 250 18\n155 87 200 32 65 129 250 18\n8">
+  <script type="text/plain" class="kod">
+a = list(map(int, input().split()))
+b = list(map(int, input().split()))
+m = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in": "154 87 200 33 64 129 250 18\n155 87 200 32 65 129 250 18\n8", "out": "O‘zgargan: 3\nSamaradorlik: 2.67"}, {"in": "1 2 3 4 5 6 7\n1 2 3 5 5 6 7\n3", "out": "O‘zgargan: 1\nSamaradorlik: 3.00", "nom": "matritsali kodlash"}, {"in": "9 9\n9 9\n2", "out": "O‘zgargan: 0\nSamaradorlik: cheksiz"}]</script>
+  <script type="text/plain" class="yechim">
+a = list(map(int, input().split()))
+b = list(map(int, input().split()))
+m = int(input())
+d = sum(1 for x, y in zip(a, b) if x != y)
+print("O‘zgargan:", d)
+print("Samaradorlik:", f"{m / d:.2f}" if d else "cheksiz")
+  </script></div>
+
+  <h3>Kompyuteringizda: oqimlar bilan parallel joylashtirish</h3>
+  <p>Quyidagi kod (o‘z kompyuteringizda ishlating) rasm baytlarini polosalarga bo‘lib, <code>ThreadPoolExecutor</code> oqimlarida LSB yozadi. Polosalar kesishmagani uchun qulf kerak emas. Diqqat: CPython’da GIL tufayli sof Python sikllari oqimlarda tezlashmaydi — haqiqiy tezlanish uchun <code>ProcessPoolExecutor</code> yoki NumPy’ning vektor amallari ishlatiladi (Python 3.13 dan GIL’siz tajribaviy yig‘ma ham mavjud). Bu — mustaqil ishdagi «oqimlar va sinxronlashtirish» mavzusi uchun tayyor laboratoriya.</p>
+  <pre class="code"><span class="code-cap">parallel_lsb.py</span><span class="tk">from</span> concurrent.futures <span class="tk">import</span> ThreadPoolExecutor
+
+<span class="tk">def</span> <span class="tb">ishchi</span>(baytlar, bitlar, a, b):           <span class="tc"># [a, b) — shu ishchining pozitsiyalari</span>
+    <span class="tk">for</span> i <span class="tk">in</span> <span class="tb">range</span>(a, <span class="tb">min</span>(b, <span class="tb">len</span>(bitlar))):
+        baytlar[i] = (baytlar[i] &amp; <span class="tn">254</span>) | bitlar[i]
+
+<span class="tk">def</span> <span class="tb">parallel_yoz</span>(baytlar, bitlar, P=<span class="tn">4</span>):
+    n = <span class="tb">len</span>(baytlar); q, r = <span class="tb">divmod</span>(n, P); boshi = <span class="tn">0</span>
+    <span class="tk">with</span> ThreadPoolExecutor(P) <span class="tk">as</span> ex:
+        <span class="tk">for</span> i <span class="tk">in</span> <span class="tb">range</span>(P):
+            hajm = q + (<span class="tn">1</span> <span class="tk">if</span> i &lt; r <span class="tk">else</span> <span class="tn">0</span>)
+            ex.submit(ishchi, baytlar, bitlar, boshi, boshi + hajm)   <span class="tc"># kesishmaydi → qulf kerak emas</span>
+            boshi += hajm
+    <span class="tk">return</span> baytlar                                <span class="tc"># with bloki barcha oqimlarni kutadi (to‘siq)</span></pre>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td><code>x | b</code> (oldin tozalamay)</td><td>b = 0 bo‘lsa LSB 1 bo‘lib qolaveradi</td><td><code>(x &amp; 254) | b</code></td></tr>
+    <tr><td>Bit tartibi yuboruvchi va qabul qiluvchida har xil</td><td>«Ã¤Ñ€» kabi buzuq belgilar</td><td>kelishilgan tartib: katta bit birinchi</td></tr>
+    <tr><td>Uzunlik sarlavhasisiz yashirish</td><td>qabul qiluvchi qayerda to‘xtashni bilmaydi</td><td>32 bitli uzunlik yoki tugash belgisi</td></tr>
+    <tr><td>Canvas alfa kanaliga yozish</td><td>shaffof piksellarda brauzer rangni o‘zgartirishi mumkin (premultiplied alpha)</td><td>faqat R, G, B; alfani 255 qoldirish</td></tr>
+    <tr><td>Stego-rasmni JPEG yoki messenjer «rasm» rejimida yuborish</td><td>xabar yo‘qoladi</td><td>PNG/BMP, «fayl» sifatida yuborish</td></tr>
+    <tr><td>Parallel ishchilarga bit diapazonini noto‘g‘ri berish</td><td>bitlar ikki marta yoziladi yoki tashlab ketiladi</td><td>polosa → <code>[r₀·W·3·k, r₁·W·3·k)</code></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: kalitli LSB xabarni ochib olish</h3>
+    <p>Siz qo‘lga kiritgan stego-baytlar va kalit (butun son) berilgan. Pozitsiyalar tartibi: <code>pos = list(range(n)); random.Random(kalit).shuffle(pos)</code>. Birinchi 16 pozitsiyaning LSB’lari — xabar uzunligi L (bayt, katta bit birinchi), keyingi 8·L pozitsiya — UTF-8 xabar. Xabarni chiqaring. Agar 16 + 8·L &gt; n bo‘lsa — «Kalit noto‘g‘ri yoki xabar yo‘q». <span class="xp">+50 XP</span></p>
+    <div class="w-py" data-title="Kalitli ochib olish" data-stdin="2026\n55 164 225 214 36 84 50 146 214 135 140 186 117 220 73 44 144 27 232 118 130 175 214 217 20 199 134 88 205 224 78 171 46 101 26 25 27 187 158 23 116 195 74 128 205 26 155 77 214 132 147 160 78 109 78 193 77 215 136 94 25 126 235 162" data-rows="14">
+    <script type="text/plain" class="kod">
+import random
+kalit = int(input())
+s = list(map(int, input().split()))
+n = len(s)
+# davom ettiring
+    </script>
+    <script type="application/json" class="testlar">[{"in":"2026\n55 164 225 214 36 84 50 146 214 135 140 186 117 220 73 44 144 27 232 118 130 175 214 217 20 199 134 88 205 224 78 171 46 101 26 25 27 187 158 23 116 195 74 128 205 26 155 77 214 132 147 160 78 109 78 193 77 215 136 94 25 126 235 162","out":"Salom"},{"in":"7\n35 43 40 112 233 63 208 227 190 98 84 174 75 174 28 168 194 60 130 182 120 224 205 151 115 159 133 148 88 29 27 112 138 100 117 128 154 63 163 64 80 79 26 64 103 64 54 150","out":"SOC"},{"in":"99\n80 170 158 52 114 174 141 180 168 36 174 23 234 141 86 161 79 69 203 141 159 234 161 141 121 183 58 79 182 58 152 119 208 22 191 218 36 60 214 170","out":"ok"},{"in":"1\n55 164 225 214 36 84 50 146 214 135 140 186 117 220 73 44 144 27 232 118 130 175 214 217 20 199 134 88 205 224 78 171 46 101 26 25 27 187 158 23 116 195 74 128 205 26 155 77 214 132 147 160 78 109 78 193 77 215 136 94 25 126 235 162","out":"Kalit noto‘g‘ri yoki xabar yo‘q","nom":"noto‘g‘ri kalit"}]</script>
+    <script type="text/plain" class="yechim">
+import random
+kalit = int(input())
+s = list(map(int, input().split()))
+n = len(s)
+pos = list(range(n))
+random.Random(kalit).shuffle(pos)
+L = int("".join(str(s[p] & 1) for p in pos[:16]), 2)
+if 16 + 8 * L > n:
+    print("Kalit noto‘g‘ri yoki xabar yo‘q")
+else:
+    bitlar = "".join(str(s[p] & 1) for p in pos[16:16 + 8 * L])
+    baytlar = bytes(int(bitlar[i:i + 8], 2) for i in range(0, len(bitlar), 8))
+    print(baytlar.decode("utf-8", errors="replace"))
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"x = 77, b = 0. LSB almashtirishdan keyin:","o":["76","77","78","0"],"a":0,"e":"77 toq → (77 &amp; 254) = 76."},
+   {"q":"800×600 RGB rasmga 2-LSB bilan nazariy xom sig‘im (bayt):","o":["360 000","180 000","720 000","1 440 000"],"a":0,"e":"800·600·3·2 = 2 880 000 bit = 360 000 bayt."},
+   {"q":"Nega stego PNG fayl ko‘pincha aslidan kattaroq?","o":["LSB’dagi tasodifiy bitlar DEFLATE bilan yomon siqiladi","PNG sarlavhasi o‘zgaradi","Rasm o‘lchami oshadi","Alfa kanal qo‘shiladi"],"a":0,"e":"Siqish qonuniyatga tayanadi, shifrlangan bitlarda qonuniyat yo‘q."},
+   {"q":"k = 2, to‘liq tasodifiy yuklamada kutiladigan PSNR:","o":["≈ 44 dB","≈ 51 dB","≈ 32 dB","≈ 20 dB"],"a":0,"e":"MSE = (16−1)/6 = 2,5 → PSNR ≈ 44,2 dB."},
+   {"q":"Ishchilarga rasm polosalari berilganda nega qulf (lock) kerak emas?","o":["Har ishchi kesishmaydigan bayt diapazoniga yozadi","GIL hammasini hal qiladi","Brauzer o‘zi sinxronlaydi","LSB atomar amal"],"a":0,"e":"Umumiy yozuv joyi yo‘q — poyga holati paydo bo‘lmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Rangli rasm xotirada qanday saqlanadi va LSB qaysi baytlarga yoziladi?</summary><p>Qator-qator baytlar massivi, har pikselda R, G, B (canvas’da yana A). LSB faqat R, G, B baytlariga yoziladi, alfa 255 qoldiriladi.</p></details>
+    <details class="qa"><summary>Nima uchun xabar oldidan uzunlik sarlavhasi yoziladi?</summary><p>Qabul qiluvchi nechta bitni o‘qishni bilishi uchun; aks holda xabar oxirini aniqlab bo‘lmaydi.</p></details>
+    <details class="qa"><summary>k-LSB’da yozish va o‘qish ifodalarini yozing.</summary><p>Yozish: <code>((x &gt;&gt; k) &lt;&lt; k) | v</code>; o‘qish: <code>x &amp; (2^k − 1)</code>.</p></details>
+    <details class="qa"><summary>Kalitli tasodifiy tartibning afzalligi nimada?</summary><p>Xabar rasm bo‘ylab sochiladi — vizual hujum va ketma-ket xi-kvadrat egri chizig‘i ishlamaydi; kalitsiz to‘g‘ri tartibni topish qiyin.</p></details>
+    <details class="qa"><summary>BMP va PNG formatlarida LSB yozilgandan keyin fayl hajmi qanday o‘zgaradi?</summary><p>BMP — o‘zgarmaydi (siqilmagan); PNG — odatda oshadi, chunki tasodifiy LSB bitlari siqilmaydi.</p></details>
+    <details class="qa"><summary>MSE va PSNR qanday hisoblanadi va PSNR’ning cheklovi nimada?</summary><p>MSE = Σ(x−y)²/n, PSNR = 10·log10(255²/MSE). PSNR faqat o‘rtacha buzilishni ko‘rsatadi; statistik aniqlanuvchanlikni o‘lchamaydi.</p></details>
+    <details class="qa"><summary>Yashirish samaradorligi nima va uni qanday oshirish mumkin?</summary><p>Yashirilgan bitlar / o‘zgargan baytlar. Oddiy LSB’da ≈ 2; matritsali kodlash (Hamming, F5) bilan oshiriladi.</p></details>
+    <details class="qa"><summary>Parallel joylashtirishda ishchi o‘z bit diapazonini qanday aniqlaydi?</summary><p>Polosa r₀…r₁ qatorlar bo‘lsa, bitlari <code>[r₀·W·C·k, r₁·W·C·k)</code> va B (jami bit) bilan cheklanadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Jarayonlar, oqimlar (thread) va ularni boshqarish. Sinxronlashtirish usullari»</b> (6 soat).</p>
+  <ol class="num-list">
+    <li>Darsdagi <code>parallel_lsb.py</code> asosida rasmga (Pillow kutubxonasi bilan) LSB yozuvchi dastur tuzing: 1, 2, 4, 8 ta oqim va 1, 2, 4, 8 ta jarayon (<code>ProcessPoolExecutor</code>) bilan vaqtni o‘lchang.</li>
+    <li>Ataylab kesishuvchi diapazonlar berib, poyga holatini ko‘rsating; keyin <code>threading.Lock</code> yoki diapazonlarni to‘g‘ri (kesishmaydigan qilib) bo‘lish bilan tuzating. Natijani tushuntiring.</li>
+    <li>Variantingiz bo‘yicha stego-tasvirlar yarating, jadvalda sig‘im, PSNR, fayl hajmi va vaqtni bering.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["1-LSB, ketma-ket, 512×512 rasm, 1/4/8 oqim","2-LSB, ketma-ket, 1024×768 rasm, oqim va jarayonlarni solishtirish","1-LSB, kalitli tartib (random.Random), 4 jarayon","3-LSB, faqat ko‘k kanal, 800×600 rasm","Kulrang rasm (1 kanal), 1-LSB, sig‘imni RGB bilan solishtirish","Matn faylini avval AES bilan shifrlab, keyin 1-LSB bilan yashirish","Hamming (7,4) matritsali kodlash: samaradorlikni oddiy LSB bilan solishtirish","LSB moslashtirish (±1) usulini yozish va PSNR’ni LSB almashtirish bilan solishtirish","Bitta katta rasmni 16 ta kafelga bo‘lib, har kafelni alohida jarayonda qayta ishlash","WAV audio fayl namunalariga 1-LSB yozish (wave moduli)","Stego PNG’ni Telegram’da «rasm» va «fayl» sifatida yuborib natijani tekshirish","Ishlab chiqaruvchi–iste’molchi (navbat) modeli: bitta oqim o‘qiydi, N oqim yozadi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Dastur xabarni to‘g‘ri yashiradi va ochib oladi</td><td>2</td></tr>
+    <tr><td>Oqim/jarayon o‘lchovlari va poyga holati tajribasi</td><td>1</td></tr>
+    <tr><td>Sig‘im, PSNR, fayl hajmi jadvali to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Xulosa (GIL, sinxronlashtirish, xavfsizlik) asoslangan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Bit amallari</b><code>x &amp; 1</code>, <code>(x &amp; 254) | b</code>, <code>((x &gt;&gt; k) &lt;&lt; k) | v</code>.</div>
+    <div><b>Sarlavha</b>Uzunlik (16/32 bit) — xabar chegarasini bildiradi.</div>
+    <div><b>Tartib</b>Ketma-ket — oson, lekin iz to‘planadi; kalitli — iz sochiladi.</div>
+    <div><b>Format</b>BMP — hajm o‘zgarmaydi; PNG — oshadi; JPEG — xabar yo‘qoladi.</div>
+    <div><b>Sifat</b>k = 1: ≈ 51 dB, k = 2: ≈ 44 dB, k = 3: ≈ 38 dB.</div>
+    <div><b>Sig‘im</b>W·H·C·k bit minus sarlavha; bpp va nisbiy yuklama.</div>
+    <div><b>Samaradorlik</b>LSB ≈ 2 bit/o‘zgarish; matritsali kodlash ko‘proq.</div>
+    <div><b>Parallel</b>Polosalar kesishmaydi → qulfsiz yozish; diapazon [r₀·W·C·k, r₁·W·C·k).</div>
+  </div>
+</section>

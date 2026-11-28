@@ -1,0 +1,536 @@
+<!--meta
+{
+  "lead": "Yakuniy amaliyot — fan bo‘yicha o‘rgangan hamma narsani bitta loyihaga yig‘ish. Siz shartli «SmartPay» taqsimlangan to‘lov tizimi uchun kompleks kiberxavfsizlik modelini ishlab chiqasiz: aktivlar va talablarni inventarizatsiya qilasiz, tahdid, zaiflik va xavflarni CVSS va aktiv kritikligi bilan baholaysiz, autentifikatsiya, avtorizatsiya, shifrlash, xavfsiz aloqa va monitoringni yagona qatlamli modelga birlashtirasiz, so‘ng uning samaradorligini MTTD, MTTR, qoldiq xavf va ROSI ko‘rsatkichlari bilan o‘lchaysiz. Boss levelda taqsimlangan SIEM uchun hujum zanjirini aniqlovchi parallel korrelyatorni yozasiz.",
+  "goals": [
+    "taqsimlangan tizimning axborot aktivlari, komponentlari va CIA talablarini inventarizatsiya qilib, kritiklik bo‘yicha tasniflay olasiz",
+    "tahdid, zaiflik va xavflarni STRIDE, CVSS va aktiv kritikligi asosida ustuvorlashtira olasiz",
+    "autentifikatsiya, avtorizatsiya, shifrlash, xavfsiz aloqa va monitoring choralarini qamrov matritsasi orqali yagona modelga birlashtira olasiz",
+    "qatlamli himoyada hujum muvaffaqiyati va aniqlanish ehtimolini hisoblay olasiz",
+    "modelning samaradorligini MTTD, MTTR, qoldiq xavf va ROSI ko‘rsatkichlari bilan baholab, takomillashtirish yo‘llarini belgilay olasiz",
+    "bir nechta tugun loglarini parallel qayta ishlab, hujum zanjirini korrelyatsiya qila olasiz"
+  ],
+  "z": "Bo‘laklardan — yagona qalqon",
+  "pyto": "Kompleks model — choralar ro‘yxati emas. U har bir tahdid uchun uchta savolga javob beradi: <b>qanday oldini olamiz, qanday sezamiz, qanday tiklanamiz?</b> Bitta ustun bo‘sh qolsa — model to‘liq emas."
+}
+-->
+<div class="hook"><b class="q">Sizda MFA ham, shifrlash ham, SIEM ham bor. Nega baribir buzishdi?</b><p>Real hodisalarni tahlil qilganda ko‘pincha «himoya yo‘q edi» emas, balki «himoya bor edi, lekin bir-biriga ulanmagan edi» degan xulosa chiqadi: SIEM ogohlantirdi — hech kim ko‘rmadi; zaxira bor edi — tiklash rejasi yo‘q edi; MFA yoqilgan edi — xizmat hisoblaridan tashqari. 2021-yilda AQShdagi Colonial Pipeline hodisasida hujumchilar MFA’siz qolgan eski VPN hisobi orqali kirgani haqida xabar berilgan. Bugun choralarni <b>yagona tizimga</b> — kompleks modelga birlashtiramiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Aktivlar inventari","d":"Tashkilot uchun qiymatli barcha ma’lumot, tizim, xizmat va kalitlarning egasi, joylashuvi va CIA talablari ko‘rsatilgan ro‘yxati."},
+   {"t":"Aktiv kritikligi","d":"Aktivning maxfiylik, yaxlitlik va mavjudlik buzilishidagi zarar darajasi (masalan, 1–3 shkalada); ustuvorlikni belgilaydi."},
+   {"t":"CVSS","d":"Zaifliklar og‘irligini 0–10 ballda baholash umumiy tizimi: 0,1–3,9 past, 4,0–6,9 o‘rta, 7,0–8,9 yuqori, 9,0–10,0 kritik (v3.1)."},
+   {"t":"Chuqurlashtirilgan himoya (defense in depth)","d":"Bir-birini to‘ldiruvchi bir nechta himoya qatlami: bittasi yengilsa, keyingisi ushlaydi."},
+   {"t":"Qamrov matritsasi","d":"Tahdidlar × funksiyalar (oldini olish, aniqlash, javob/tiklash) jadvali: har katakda shu vazifani bajaruvchi choralar."},
+   {"t":"MTTD / MTTR","d":"Mean Time To Detect — hodisani aniqlashgacha o‘rtacha vaqt; Mean Time To Respond/Recover — aniqlangandan bartaraf etilgunga qadar o‘rtacha vaqt."},
+   {"t":"ROSI","d":"Return on Security Investment: (ALE kamayishi − chora narxi) / chora narxi. Musbat bo‘lsa — sarmoya o‘zini oqlaydi."},
+   {"t":"PDCA","d":"Rejalashtir – Bajar – Tekshir – Takomillashtir sikli: xavfsizlik modeli bir martalik hujjat emas, doimiy jarayon."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="15.1-mavzu">
+  <h2>Taqsimlangan tizim uchun kompleks kiberxavfsizlik modelini ishlab chiqish</h2>
+  <p class="lead-p">Kompleks model — fan davomida o‘rganilgan barcha bo‘laklarning yig‘indisi: aktivlar va tahdidlar (1–2-amaliyotlar), zaifliklar va xavflar (5–9), autentifikatsiya va aloqa (10, 12, 13), SLA va me’yorlar (11), optimallashtirish (14).</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 230" role="img" aria-label="Kompleks kiberxavfsizlik modeli bosqichlari: aktivlar, tahdidlar, xavflar, choralar, monitoring, baholash va takomillashtirish sikli">
+      <defs><marker id="a15-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
+      <g font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
+        <g fill="#0D171C">
+          <rect x="10" y="40" width="110" height="56" rx="10" stroke="#FBBF24"/><rect x="150" y="40" width="110" height="56" rx="10" stroke="#FB7185"/><rect x="290" y="40" width="110" height="56" rx="10" stroke="#FB7185"/>
+          <rect x="430" y="40" width="130" height="56" rx="10" stroke="#22E3A0"/><rect x="590" y="40" width="120" height="56" rx="10" stroke="#38BDF8"/>
+          <rect x="290" y="150" width="140" height="50" rx="10" stroke="#A78BFA"/>
+        </g>
+        <g fill="#E6F4EF"><text x="65" y="64">Aktivlar</text><text x="205" y="64">Tahdidlar</text><text x="345" y="64">Xavflar</text><text x="495" y="64">Choralar</text><text x="650" y="64">Monitoring</text><text x="360" y="172">Baholash va</text><text x="360" y="188">takomillashtirish</text></g>
+        <g fill="#A6C3BA" font-size="9"><text x="65" y="82">CIA talablari</text><text x="205" y="82">STRIDE, zaiflik</text><text x="345" y="82">CVSS × kritiklik</text><text x="495" y="82">AuthN·AuthZ·shifr·aloqa</text><text x="650" y="82">SIEM, IDS, EDR</text></g>
+        <g stroke="#7FA89C" stroke-width="1.4" fill="none" marker-end="url(#a15-ar)"><path d="M120 68L148 68"/><path d="M260 68L288 68"/><path d="M400 68L428 68"/><path d="M560 68L588 68"/><path d="M650 96C650 150 520 175 432 175"/><path d="M290 175C120 175 65 150 65 98"/></g>
+        <text x="560" y="150" font-size="9" fill="#A6C3BA">MTTD, MTTR, qoldiq xavf</text><text x="150" y="150" font-size="9" fill="#A6C3BA">PDCA: qayta baholash</text>
+      </g>
+    </svg>
+    <figcaption><b>15.1-rasm.</b> Kompleks model — yopiq sikl: monitoring natijalari baholashga, baholash esa aktivlar va xavflarni qayta ko‘rib chiqishga qaytadi</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">15.1-jadval. Amaliyot formulalari</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Formula</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Ustuvorlik</td><td>CVSS × kritiklik vazni</td><td>9,8 × 3 = 29,4</td></tr>
+    <tr><td>Qatlamlardan o‘tish ehtimoli</td><td>P = ∏ (1 − pᵢ)</td><td>0,9 · 0,5 · 0,3 = 0,135 (pᵢ = 0,1; 0,5; 0,7)</td></tr>
+    <tr><td>Kamida bir marta aniqlash</td><td>D = 1 − ∏ (1 − dᵢ)</td><td>d = 0,6 va 0,5 → 1 − 0,4 · 0,5 = 0,8</td></tr>
+    <tr><td>MTTD, MTTR</td><td>o‘rtacha (aniqlash − boshlanish), o‘rtacha (bartaraf − aniqlash)</td><td>daqiqa yoki soatda</td></tr>
+    <tr><td>ROSI</td><td>(ALE<sub>oldin</sub> − ALE<sub>keyin</sub> − narx) / narx</td><td>(200 − 50 − 60) / 60 = 1,5</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Har biri hujumni 50% ehtimol bilan to‘xtatuvchi uchta mustaqil qatlamdan hujum 12,5% ehtimol bilan o‘tadi.","a":true,"e":"0,5³ = 0,125."},
+   {"s":"CVSS 7,5 li zaiflik har doim CVSS 9,0 li zaiflikdan keyin tuzatiladi.","a":false,"e":"Aktiv kritikligi va ekspluatatsiya qilinayotgani ham hisobga olinadi: kritik aktivdagi 7,5 kam ahamiyatli serverdagi 9,0 dan oldin bo‘lishi mumkin."},
+   {"s":"MTTD kamaysa, hujumchining tizimda sezilmay qolish vaqti qisqaradi.","a":true,"e":"Tezroq aniqlash — kamroq zarar."},
+   {"s":"ROSI manfiy bo‘lsa, chora iqtisodiy jihatdan o‘zini oqlamaydi.","a":true,"e":"Lekin qonuniy talab bo‘lsa, baribir joriy qilinadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Aktivlar va talablar" data-sub="15.2-mavzu">
+  <h2>Taqsimlangan tizimning axborot aktivlari, komponentlari va xavfsizlik talablarini aniqlash</h2>
+  <p class="lead-p">Bilmagan narsangizni himoya qila olmaysiz. Model inventarizatsiyadan boshlanadi: nima bor, qayerda, kimniki va qanchalik muhim.</p>
+
+  <h3>Namunaviy topshiriq. SmartPay aktivlari</h3>
+  <p><b>Vaziyat (shartli):</b> SmartPay — mobil to‘lov xizmati. Mobil ilova API shlyuzga murojaat qiladi; ichkarida 12 ta mikroxizmat uchta ma’lumotlar markazida ishlaydi; tranzaksiyalar xabarlar navbati orqali o‘tadi; hisoblar bazasi kvorum bilan replikalangan; karta tokenlari HSM’da; barcha loglar taqsimlangan SIEM’ga oqadi.</p>
+  <div class="table-wrap"><div class="cap">15.2-jadval. Aktivlar inventari (namuna; C, I, A: 1 — past, 3 — yuqori)</div>
+  <table><thead><tr><th>Aktiv</th><th>Egasi</th><th>Joylashuv</th><th>C</th><th>I</th><th>A</th><th>Asosiy talab</th></tr></thead><tbody>
+    <tr><td>Hisoblar va balanslar bazasi</td><td>Moliya bo‘limi</td><td>3 DC, kvorum replikatsiya</td><td>3</td><td>3</td><td>3</td><td>Yaxlitlik (ikki marta yechish yo‘q), mavjudlik</td></tr>
+    <tr><td>Karta tokenlari va kalitlar (HSM)</td><td>Xavfsizlik bo‘limi</td><td>HSM klasteri</td><td>3</td><td>3</td><td>2</td><td>Maxfiylik, kalitlarni boshqarish</td></tr>
+    <tr><td>Tranzaksiyalar navbati</td><td>Platforma jamoasi</td><td>3 DC</td><td>2</td><td>3</td><td>3</td><td>Yaxlitlik, tartib, takrorlanmaslik</td></tr>
+    <tr><td>Mobil ilova va API shlyuz</td><td>Mahsulot jamoasi</td><td>CDN + 3 DC</td><td>2</td><td>2</td><td>3</td><td>Mavjudlik, autentifikatsiya</td></tr>
+    <tr><td>SIEM loglari</td><td>SOC</td><td>Taqsimlangan klaster</td><td>2</td><td>3</td><td>2</td><td>Yaxlitlik (o‘zgartirib bo‘lmaydigan), saqlash muddati</td></tr>
+    <tr><td>Marketing sayti</td><td>Marketing</td><td>Ommaviy bulut</td><td>1</td><td>2</td><td>1</td><td>Asosiy gigiyena</td></tr>
+  </tbody></table></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-py" data-title="1. Aktivlarni kritiklik bo‘yicha tasniflash" data-stdin="6\nHisoblar_DB 3 3 3\nHSM_kalitlar 3 3 2\nNavbat 2 3 3\nAPI_shlyuz 2 2 3\nSIEM 2 3 2\nMarketing 1 2 1" data-rows="18" data-desc="Kiritish: n, so‘ng n qator «aktiv C I A» (1–3). Kritiklik = max(C, I, A); yig‘indi S = C + I + A. Sinf: max = 3 va S ≥ 8 → «KRITIK»; max = 3 → «YUQORI»; max = 2 → «O‘RTA»; aks holda «PAST». Aktivlarni S kamayish tartibida (teng bo‘lsa — nomi alifbosi) «sinf aktiv (S)» ko‘rinishida chiqaring, oxirida «Kritik aktivlar: k».">
+  <script type="text/plain" class="kod">
+n = int(input())
+A = []
+for _ in range(n):
+    nom, c, i, a = input().split()
+    A.append((nom, int(c), int(i), int(a)))
+  </script>
+  <script type="application/json" class="testlar">[{"in": "6\nHisoblar_DB 3 3 3\nHSM_kalitlar 3 3 2\nNavbat 2 3 3\nAPI_shlyuz 2 2 3\nSIEM 2 3 2\nMarketing 1 2 1", "out": "KRITIK Hisoblar_DB (9)\nKRITIK HSM_kalitlar (8)\nKRITIK Navbat (8)\nYUQORI API_shlyuz (7)\nYUQORI SIEM (7)\nO‘RTA Marketing (4)\nKritik aktivlar: 3", "nom": "SmartPay"}, {"in": "3\nB 1 1 1\nA 1 1 1\nC 2 1 1", "out": "O‘RTA C (4)\nPAST A (3)\nPAST B (3)\nKritik aktivlar: 0", "nom": "past va o‘rta"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+A = []
+for _ in range(n):
+    nom, c, i, a = input().split()
+    A.append((nom, int(c), int(i), int(a)))
+A.sort(key=lambda t: (-(t[1] + t[2] + t[3]), t[0]))
+k = 0
+for nom, c, i, a in A:
+    m, s = max(c, i, a), c + i + a
+    if m == 3 and s >= 8:
+        sinf = "KRITIK"
+        k += 1
+    elif m == 3:
+        sinf = "YUQORI"
+    elif m == 2:
+        sinf = "O‘RTA"
+    else:
+        sinf = "PAST"
+    print(f"{sinf} {nom} ({s})")
+print("Kritik aktivlar:", k)
+  </script></div>
+
+  <div class="w-match" data-title="2. Aktiv → birinchi navbatdagi talab"><script type="application/json">
+  [["Hisoblar bazasi (replikalar)","Yaxlitlik: kvorum yozuvi, tranzaksiyalar, ikki marta yechishning oldini olish"],["HSM’dagi kalitlar","Maxfiylik: kalit hech qachon HSM’dan ochiq holda chiqmaydi"],["Tranzaksiyalar navbati","Takrorlanmaslik va tartib: idempotentlik kaliti, imzolangan xabarlar"],["API shlyuz","Mavjudlik va autentifikatsiya: rate limit, anti-DDoS, token tekshiruvi"],["SIEM loglari","Yaxlitlik: faqat qo‘shish mumkin (append-only), xesh zanjiri"],["Xodimlar noutbuklari","EDR, disk shifrlash, MFA"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tahdid va xavflar tahlili" data-sub="15.3-mavzu">
+  <h2>Tizimdagi tahdidlar, zaifliklar va xavflarni tahlil qilish</h2>
+  <p class="lead-p">Aktivlar ma’lum. Endi har biriga: kim, qanday yo‘l bilan (tahdid), qaysi teshikdan (zaiflik) va qanchalik og‘ir oqibat bilan (xavf) ta’sir qilishi mumkin.</p>
+
+  <h3>Namunaviy topshiriq. SmartPay xavflar reyestri (parcha)</h3>
+  <div class="table-wrap"><div class="cap">15.3-jadval. Tahdid → zaiflik → xavf</div>
+  <table><thead><tr><th>Tahdid (STRIDE)</th><th>Zaiflik</th><th>Aktiv</th><th>CVSS / E×T</th><th>Izoh</th></tr></thead><tbody>
+    <tr><td>Phishing → hisob egallash (S)</td><td>Ichki portalda MFA yo‘q</td><td>Admin panel</td><td>E 4 × T 5</td><td>xodimlarga qaratilgan</td></tr>
+    <tr><td>Masofadan kod bajarish (E)</td><td>Yamoqlanmagan kutubxona</td><td>API shlyuz</td><td>CVSS 9,8</td><td>Internetdan ochiq</td></tr>
+    <tr><td>IDOR — boshqa hisob tarixi (I)</td><td>Obyekt egasi tekshirilmaydi</td><td>Tranzaksiyalar API</td><td>CVSS 6,5</td><td>ma’lumot sizishi</td></tr>
+    <tr><td>Xabarni qayta yuborish (T)</td><td>Navbatda idempotentlik kaliti yo‘q</td><td>Navbat</td><td>E 3 × T 5</td><td>ikki marta to‘lov</td></tr>
+    <tr><td>DDoS (D)</td><td>Rate limit faqat lokal</td><td>API shlyuz</td><td>E 4 × T 4</td><td>bayram kunlari</td></tr>
+    <tr><td>Insayder (I, R)</td><td>Admin harakatlari loglanmaydi</td><td>Hisoblar DB</td><td>E 2 × T 5</td><td>hisobdorlik yo‘q</td></tr>
+  </tbody></table></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-py" data-title="3. Zaifliklarni ustuvorlashtirish" data-stdin="5\nCVE-A 9.8 1\nCVE-B 7.5 3\nCVE-C 6.5 3\nCVE-D 4.3 2\nCVE-E 9.1 2" data-rows="18" data-desc="Kiritish: n, so‘ng n qator «id cvss kritiklik» (kritiklik 1–3 — aktivniki). Og‘irlik (CVSS v3.1): 0 — NONE, 0,1–3,9 LOW, 4,0–6,9 MEDIUM, 7,0–8,9 HIGH, 9,0–10,0 CRITICAL. Ustuvorlik = cvss × kritiklik (1 xona). Ustuvorlik kamayish tartibida (teng bo‘lsa — id alifbosi) «id og‘irlik ustuvorlik» chiqaring; oxirida ustuvorligi ≥ 20 bo‘lganlar soni: «Darhol tuzatish: k».">
+  <script type="text/plain" class="kod">
+n = int(input())
+Z = []
+for _ in range(n):
+    i, c, k = input().split()
+    Z.append((i, float(c), int(k)))
+  </script>
+  <script type="application/json" class="testlar">[{"in": "5\nCVE-A 9.8 1\nCVE-B 7.5 3\nCVE-C 6.5 3\nCVE-D 4.3 2\nCVE-E 9.1 2", "out": "CVE-B HIGH 22.5\nCVE-C MEDIUM 19.5\nCVE-E CRITICAL 18.2\nCVE-A CRITICAL 9.8\nCVE-D MEDIUM 8.6\nDarhol tuzatish: 1", "nom": "kritik aktivdagi HIGH oldinda"}, {"in": "3\nX 0.0 3\nY 3.9 3\nZ 4.0 1", "out": "Y LOW 11.7\nZ MEDIUM 4.0\nX NONE 0.0\nDarhol tuzatish: 0", "nom": "chegaralar"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+Z = []
+for _ in range(n):
+    i, c, k = input().split()
+    Z.append((i, float(c), int(k)))
+
+def ogirlik(c):
+    if c == 0:
+        return "NONE"
+    if c < 4.0:
+        return "LOW"
+    if c < 7.0:
+        return "MEDIUM"
+    if c < 9.0:
+        return "HIGH"
+    return "CRITICAL"
+
+Z.sort(key=lambda t: (-round(t[1] * t[2], 1), t[0]))
+d = 0
+for i, c, k in Z:
+    u = round(c * k, 1)
+    print(i, ogirlik(c), u)
+    if u >= 20:
+        d += 1
+print("Darhol tuzatish:", d)
+  </script></div>
+  <div class="callout note"><span class="ct">Muhokama</span><p>CVE-A (9,8 — CRITICAL) ro‘yxatda birinchi emas: u marketing saytida (kritiklik 1). CVE-B (7,5) esa hisoblar bazasida. Amalda ustuvorlikka yana bir omil qo‘shiladi: zaiflik hozir faol ekspluatatsiya qilinayaptimi (masalan, CISA’ning «Known Exploited Vulnerabilities» katalogida bormi) — bunday zaifliklar birinchi navbatda yopiladi.</p></div>
+
+  <div class="w-quiz" data-title="4. STRIDE toifasi"><script type="application/json">
+  [{"q":"Hujumchi navbatdagi to‘lov xabarini tutib olib, uni 10 marta qayta yubordi.","o":["Tampering (yaxlitlik) — takroriy xabar","Spoofing","Information disclosure","Elevation of privilege"],"a":0,"e":"Xabarlar oqimining yaxlitligi buzildi; yechim — idempotentlik kaliti va imzo."},
+   {"q":"Administrator mijoz balansini o‘zgartirdi va buni inkor qilmoqda, loglar yo‘q.","o":["Repudiation","Denial of service","Spoofing","Tampering emas"],"a":0,"e":"Hisobdorlik yo‘q — append-only audit logi kerak."},
+   {"q":"Oddiy foydalanuvchi API so‘rovidagi rol maydonini o‘zgartirib, admin funksiyalariga kirdi.","o":["Elevation of privilege","Repudiation","DoS","Information disclosure"],"a":0,"e":"Avtorizatsiya server tomonida tekshirilmagan."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yagona xavfsizlik modeli" data-sub="15.4-mavzu">
+  <h2>Autentifikatsiya, avtorizatsiya, shifrlash, xavfsiz aloqa va monitoring mexanizmlarini yagona xavfsizlik modeliga birlashtirish</h2>
+  <p class="lead-p">Alohida choralar — g‘ishtlar. Model esa devor: har bir tahdid uchun oldini olish, aniqlash va javob qatlamlari bo‘lishi va ular bir-birini to‘ldirishi kerak.</p>
+
+  <h3>Interaktiv: kompleks model konstruktori</h3>
+  <p>Chapda besh qatlam bo‘yicha 13 ta chora (qavsda — shartli narx, mln so‘m/oy). O‘ngda qamrov matritsasi: 8 ta tahdid × 3 ta funksiya (O — oldini olish, A — aniqlash, J — javob/tiklash). Model <b>to‘liq</b> hisoblanadi, agar har tahdidda kamida bitta O va bitta A bo‘lsa. <b>Vazifa:</b> byudjetdan oshmasdan to‘liq modelni yig‘ing va qoldiq xavfni minimallashtiring.</p>
+  <div class="card" id="a15-mdl">
+    <style>
+      #a15-mdl .a15-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+      @media (max-width:760px){#a15-mdl .a15-g{grid-template-columns:1fr}}
+      #a15-mdl .a15-l{font:700 .78rem var(--f-mono);color:var(--accent);margin:10px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+      #a15-mdl label{display:flex;gap:7px;align-items:flex-start;font-size:.84rem;margin:3px 0;cursor:pointer}
+      #a15-mdl table{width:100%;border-collapse:collapse;font-size:.82rem}
+      #a15-mdl td,#a15-mdl th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:center}
+      #a15-mdl td:first-child,#a15-mdl th:first-child{text-align:left}
+      #a15-mdl .a15-c{display:inline-block;min-width:26px;padding:2px 6px;border-radius:8px;font:700 .76rem var(--f-mono)}
+      #a15-mdl .a15-sum{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font:500 .84rem var(--f-mono);white-space:pre-wrap}
+      #a15-mdl input[type=range]{width:150px;vertical-align:middle}
+      #a15-mdl .a15-bud{font:600 .84rem var(--f-mono);color:var(--text-2);margin-bottom:6px}
+    </style>
+    <h4 style="margin-top:0">:ik-qalqon: SmartPay: kompleks model</h4>
+    <div class="a15-bud">Byudjet: <b class="a15-bv">25</b> mln so‘m/oy <input type="range" min="10" max="50" value="25" class="a15-b" aria-label="Byudjet"></div>
+    <div class="a15-g">
+      <div class="a15-ctl"></div>
+      <div><div class="table-wrap"><table><thead><tr><th>Tahdid</th><th>Xom</th><th>O</th><th>A</th><th>J</th><th>Qoldiq</th></tr></thead><tbody class="a15-t"></tbody></table></div></div>
+    </div>
+    <div class="a15-sum" aria-live="polite"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a15-mdl'); if(!w) return;
+    var T=[['Phishing → hisob egallash',20],['Credential stuffing',16],['Ichki MITM',10],['Ransomware',15],['DDoS',16],['Insayder sizdirishi',10],['API IDOR',12],['Ta’minot zanjiri',12]];
+    var C=[
+      ['Autentifikatsiya','mfa','SSO + MFA (hamma, xizmat hisoblari ham)',3,{0:'O',1:'O'}],
+      ['Autentifikatsiya','rate','Global rate limit + bot himoyasi',2,{1:'O',4:'O'}],
+      ['Avtorizatsiya','abac','ABAC + obyekt egasi tekshiruvi',3,{6:'O',5:'O'}],
+      ['Avtorizatsiya','pam','PAM: admin sessiyalari yozuvi',4,{5:'A',3:'O'}],
+      ['Shifrlash','kms','Saqlashda shifrlash + HSM/KMS',4,{5:'O'}],
+      ['Xavfsiz aloqa','mtls','TLS 1.3 + mTLS (service mesh)',3,{2:'O'}],
+      ['Xavfsiz aloqa','seg','Mikro-segmentatsiya',4,{3:'O',2:'O'}],
+      ['Xavfsiz aloqa','cdn','CDN / anti-DDoS',3,{4:'O'}],
+      ['Monitoring','siem','Taqsimlangan SIEM korrelyatsiyasi',5,{0:'A',1:'A',3:'A',5:'A',6:'A'}],
+      ['Monitoring','ids','Taqsimlangan tarmoq IDS',4,{2:'A',4:'A',6:'A'}],
+      ['Monitoring','edr','Serverlarda EDR',4,{3:'A',0:'A',7:'A'}],
+      ['Monitoring','sbom','SBOM + bog‘liqliklar skaneri',2,{7:'O'}],
+      ['Monitoring','ir','Oflayn zaxira + hodisaga javob rejasi',3,{3:'J',4:'J',7:'J',0:'J'}]
+    ];
+    var on={}, last='';
+    w.querySelector('.a15-ctl').innerHTML=C.map(function(c,i){ var h=(c[0]!==last)?'<div class="a15-l">'+c[0]+'</div>':''; last=c[0]; return h+'<label><input type="checkbox" data-i="'+i+'">'+c[2]+' ('+c[3]+')</label>'; }).join('');
+    w.querySelector('.a15-ctl').addEventListener('change',function(e){ on[e.target.getAttribute('data-i')]=e.target.checked; draw(); });
+    w.querySelector('.a15-b').addEventListener('input',draw);
+    function cell(n,f){ var c=n?'var(--ok)':(f==='J'?'var(--muted)':'var(--bad)'); return '<span class="a15-c" style="color:'+c+';border:1px solid '+c+'">'+(n?'✓'+(n>1?n:''):'–')+'</span>'; }
+    function draw(){
+      var B=+w.querySelector('.a15-b').value; w.querySelector('.a15-bv').textContent=B;
+      var cost=0, cnt=T.map(function(){return {O:0,A:0,J:0};});
+      C.forEach(function(c,i){ if(on[i]){ cost+=c[3]; Object.keys(c[4]).forEach(function(t){ cnt[t][c[4][t]]++; }); } });
+      var raw=0,res=0,full=true;
+      w.querySelector('.a15-t').innerHTML=T.map(function(t,i){ var k=cnt[i], r=t[1]*(k.O?0.4:1)*(k.A?0.7:1)*(k.J?0.8:1); raw+=t[1]; res+=r; if(!k.O||!k.A) full=false;
+        return '<tr><td>'+t[0]+'</td><td>'+t[1]+'</td><td>'+cell(k.O,'O')+'</td><td>'+cell(k.A,'A')+'</td><td>'+cell(k.J,'J')+'</td><td>'+r.toFixed(1)+'</td></tr>'; }).join('');
+      var s='Narx: '+cost+' / '+B+' mln so‘m'+(cost>B?'  — BYUDJETDAN OSHDI!':'')+'\nXom xavf: '+raw+'  →  qoldiq xavf: '+res.toFixed(1)+'  (kamayish '+Math.round((raw-res)/raw*100)+'%)\nModel: '+(full?'TO‘LIQ — har tahdidda oldini olish va aniqlash bor':'to‘liq emas — qizil «–» kataklarni yoping');
+      if(full && cost<=B) s+='\n:ik-kubok: Byudjet ichida to‘liq model! Endi qoldiq xavfni yana kamaytirib ko‘ring.';
+      w.querySelector('.a15-sum').textContent=s;
+    }
+    draw();
+  })();
+  </script>
+  <div class="w-trials" data-title="Konstruktorda tajriba"><script type="application/json">
+  [{"t":"Faqat oldini olish","task":"<p>Faqat O beradigan choralarni yoqing: MFA, rate limit, ABAC, KMS, mTLS, segmentatsiya, CDN, SBOM.</p>","predict":{"q":"Model to‘liqmi?","o":["Yo‘q — hech bir tahdidda aniqlash yo‘q","Ha — hamma tahdid oldi olingan","Ha, lekin byudjetdan oshgan","Faqat DDoS ochiq"],"a":0},"result":"To‘liq emas: A ustuni butunlay qizil.","why":"Oldini olish 100% bo‘lmaydi; o‘tib ketgan hujum sezilmasa, hujumchi haftalab tizimda qoladi. Monitoring (SIEM, IDS, EDR) — modelning majburiy qatlami."},
+   {"t":"Minimal to‘liq model","task":"<p>Byudjet 25. Har tahdidda O va A bo‘ladigan eng arzon to‘plamni toping.</p>","predict":{"q":"Taxminan qanday tarkib?","o":["MFA, ABAC, mTLS, CDN, SBOM, PAM + SIEM, IDS, EDR","Faqat SIEM","Faqat MFA va KMS","Hamma 13 ta chora"],"a":0},"result":"Masalan: MFA 3 + ABAC 3 + PAM 4 + mTLS 3 + CDN 3 + SBOM 2 + SIEM 5 + IDS 4 + EDR 4 = 31. Eng arzon to‘liq variant ham 27 turadi: segmentatsiya (4) mTLS va PAM o‘rnini, rate limit (2) esa CDN o‘rnini bosadi. Har ikkisi ham 25 ga sig‘maydi!","why":"Byudjet 25 da to‘liq modelni yig‘ish mumkin emas — bu 14-amaliyotdagi ko‘p maqsadli masalaning o‘zi: yo byudjetni oshirish, yo qaysi tahdid qoldiq xavfini qabul qilishni (risk appetit) rahbariyat bilan kelishish kerak. Arzonroq variantning narxi ham bor: bitta chora (segmentatsiya) ikki tahdidni yopadi — u yengilsa, ikkala tahdid ham ochiladi. Har almashtirishni matritsada va qoldiq xavf ustunida tekshiring."}]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-py" data-title="5. Qatlamli himoya ehtimollari" data-stdin="4\nWAF 0.6 0.3\nMFA 0.9 0.0\nSegmentatsiya 0.5 0.0\nEDR 0.4 0.7" data-rows="16" data-desc="Kiritish: n, so‘ng n qator «qatlam p d» — p: qatlam hujumni to‘xtatish ehtimoli, d: hujumni aniqlash ehtimoli (mustaqil deb faraz qilinadi). Hujum barcha qatlamlardan o‘tishi kerak. Chiqish: «O‘tish ehtimoli: X%» (∏(1 − p), 2 xona), «Aniqlash ehtimoli: Y%» (1 − ∏(1 − d), 2 xona) va «Eng kuchli qatlam: nom» (p eng katta; teng bo‘lsa — oldingisi).">
+  <script type="text/plain" class="kod">
+n = int(input())
+L = []
+for _ in range(n):
+    nom, p, d = input().split()
+    L.append((nom, float(p), float(d)))
+  </script>
+  <script type="application/json" class="testlar">[{"in": "4\nWAF 0.6 0.3\nMFA 0.9 0.0\nSegmentatsiya 0.5 0.0\nEDR 0.4 0.7", "out": "O‘tish ehtimoli: 1.20%\nAniqlash ehtimoli: 79.00%\nEng kuchli qatlam: MFA", "nom": "SmartPay qatlamlari"}, {"in": "1\nFirewall 0.5 0.5", "out": "O‘tish ehtimoli: 50.00%\nAniqlash ehtimoli: 50.00%\nEng kuchli qatlam: Firewall", "nom": "bitta qatlam"}, {"in": "3\nA 0.3 0.2\nB 0.3 0.2\nC 0.3 0.2", "out": "O‘tish ehtimoli: 34.30%\nAniqlash ehtimoli: 48.80%\nEng kuchli qatlam: A", "nom": "uchta zaif qatlam"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+L = []
+for _ in range(n):
+    nom, p, d = input().split()
+    L.append((nom, float(p), float(d)))
+otish = 1.0
+korinmaslik = 1.0
+for nom, p, d in L:
+    otish *= 1 - p
+    korinmaslik *= 1 - d
+eng = L[0]
+for q in L:
+    if q[1] > eng[1]:
+        eng = q
+print(f"O‘tish ehtimoli: {otish * 100:.2f}%")
+print(f"Aniqlash ehtimoli: {(1 - korinmaslik) * 100:.2f}%")
+print("Eng kuchli qatlam:", eng[0])
+  </script></div>
+  <div class="callout warn"><span class="ct">Mustaqillik farazi</span><p>Formula qatlamlar mustaqil deb hisoblaydi. Agar ikki qatlam bitta zaiflikka ega bo‘lsa (masalan, ikkala WAF bir xil ishlab chiqaruvchidan, bir xil qoidalar bilan), ular birga yengiladi. Shu sababli chuqurlashtirilgan himoyada <b>turli tabiatli</b> qatlamlar tanlanadi: tarmoq, identifikatsiya, ilova, ma’lumot, inson.</p></div>
+
+  <div class="w-py" data-title="6. Qamrov matritsasini tekshirish" data-stdin="phishing ransomware ddos idor\n5\nMFA O phishing\nSIEM A phishing,ransomware,idor\nCDN O ddos\nZaxira J ransomware,ddos\nABAC O idor" data-rows="18" data-desc="1-qator: tahdidlar. So‘ng n va n qator «chora funksiya tahdid1,tahdid2,…» (funksiya: O — oldini olish, A — aniqlash, J — javob). Har tahdid uchun (kiritish tartibida) «tahdid: O=k A=k J=k» chiqaring va kamchilik bo‘lsa yoniga « <- O yo‘q» va/yoki « <- A yo‘q» qo‘shing (O tekshiruvi birinchi). Oxirida «Model to‘liq» yoki «Model to‘liq emas: m ta kamchilik».">
+  <script type="text/plain" class="kod">
+tahdidlar = input().split()
+n = int(input())
+q = {t: {"O": 0, "A": 0, "J": 0} for t in tahdidlar}
+for _ in range(n):
+    nom, f, tl = input().split()
+    # q ni to'ldiring
+  </script>
+  <script type="application/json" class="testlar">[{"in": "phishing ransomware ddos idor\n5\nMFA O phishing\nSIEM A phishing,ransomware,idor\nCDN O ddos\nZaxira J ransomware,ddos\nABAC O idor", "out": "phishing: O=1 A=1 J=0\nransomware: O=0 A=1 J=1 <- O yo‘q\nddos: O=1 A=0 J=1 <- A yo‘q\nidor: O=1 A=1 J=0\nModel to‘liq emas: 2 ta kamchilik", "nom": "SmartPay qismi"}, {"in": "x y\n2\nP O x,y\nQ A x,y", "out": "x: O=1 A=1 J=0\ny: O=1 A=1 J=0\nModel to‘liq", "nom": "to‘liq"}]</script>
+  <script type="text/plain" class="yechim">
+tahdidlar = input().split()
+n = int(input())
+q = {t: {"O": 0, "A": 0, "J": 0} for t in tahdidlar}
+for _ in range(n):
+    nom, f, tl = input().split()
+    for t in tl.split(","):
+        if t in q:
+            q[t][f] += 1
+kam = 0
+for t in tahdidlar:
+    s = f"{t}: O={q[t]['O']} A={q[t]['A']} J={q[t]['J']}"
+    if q[t]["O"] == 0:
+        s += " <- O yo‘q"
+        kam += 1
+    if q[t]["A"] == 0:
+        s += " <- A yo‘q"
+        kam += 1
+    print(s)
+print("Model to‘liq" if kam == 0 else f"Model to‘liq emas: {kam} ta kamchilik")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Samaradorlikni baholash" data-sub="15.5-mavzu">
+  <h2>Ishlab chiqilgan kompleks kiberxavfsizlik modelining samaradorligini baholash va takomillashtirish yo‘llarini belgilash</h2>
+  <p class="lead-p">Model qog‘ozda chiroyli bo‘lishi mumkin. Haqiqiy sinov — raqamlar: hodisalarni qancha tez sezamiz, qancha tez bartaraf etamiz, xavf qanchaga kamaydi va sarmoya o‘zini oqladimi.</p>
+
+  <h3>Namunaviy topshiriq. Ko‘rsatkichlar paneli</h3>
+  <div class="table-wrap"><div class="cap">15.4-jadval. Samaradorlik ko‘rsatkichlari (KPI) va maqsadlar (shartli)</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Nimani o‘lchaydi</th><th>Maqsad (namuna)</th></tr></thead><tbody>
+    <tr><td>MTTD</td><td>Aniqlash tezligi (monitoring qatlami)</td><td>kritik hodisalar uchun &lt; 60 daqiqa</td></tr>
+    <tr><td>MTTR</td><td>Javob va tiklash tezligi</td><td>&lt; 4 soat (SLA’dagi RTO bilan mos)</td></tr>
+    <tr><td>MFA qamrovi</td><td>Autentifikatsiya qatlami to‘liqligi</td><td>100% (xizmat va admin hisoblari ham)</td></tr>
+    <tr><td>Kritik yamoqlar muddati</td><td>Zaifliklarni boshqarish</td><td>kritik — 7 kun ichida</td></tr>
+    <tr><td>Qamrov matritsasi to‘liqligi</td><td>Model yaxlitligi</td><td>har tahdidda O va A</td></tr>
+    <tr><td>Qoldiq xavf kamayishi va ROSI</td><td>Iqtisodiy samaradorlik</td><td>ROSI &gt; 0</td></tr>
+  </tbody></table></div>
+  <div class="w-order" data-title="Takomillashtirish sikli (PDCA)" data-desc="Modelni takomillashtirish bosqichlarini tartiblang."><script type="application/json">
+  ["Rejalashtirish: aktivlar, xavflar va maqsadli KPI’larni belgilash","Bajarish: choralarni joriy etish va monitoringni ulash","Tekshirish: MTTD, MTTR, qamrov, qoldiq xavfni o‘lchash; pentest va mashg‘ulotlar","Takomillashtirish: kamchiliklar bo‘yicha choralarni o‘zgartirish va modelni yangilash"]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-py" data-title="7. MTTD va MTTR" data-stdin="60 240\n4\nH1 0 30 200\nH2 100 220 400\nH3 50 70 150\nH4 10 40 400" data-rows="18" data-desc="1-qator: MTTD va MTTR maqsadlari (daqiqa). So‘ng n va n qator «id boshlanish aniqlash bartaraf» (daqiqa). Har hodisa uchun «id: aniqlash=a, javob=r» va maqsaddan oshsa yoniga « [MTTD]» va/yoki « [MTTR]». So‘ng «MTTD: x daq», «MTTR: y daq» (1 xona) va «Maqsadga mos: k/n» (ikkala maqsad bajarilgan hodisalar).">
+  <script type="text/plain" class="kod">
+mt, mr = map(int, input().split())
+n = int(input())
+H = [input().split() for _ in range(n)]
+  </script>
+  <script type="application/json" class="testlar">[{"in": "60 240\n4\nH1 0 30 200\nH2 100 220 400\nH3 50 70 150\nH4 10 40 400", "out": "H1: aniqlash=30, javob=170\nH2: aniqlash=120, javob=180 [MTTD]\nH3: aniqlash=20, javob=80\nH4: aniqlash=30, javob=360 [MTTR]\nMTTD: 50.0 daq\nMTTR: 197.5 daq\nMaqsadga mos: 2/4", "nom": "SmartPay choragi"}, {"in": "10 10\n1\nX 0 5 15", "out": "X: aniqlash=5, javob=10\nMTTD: 5.0 daq\nMTTR: 10.0 daq\nMaqsadga mos: 1/1", "nom": "bitta hodisa"}]</script>
+  <script type="text/plain" class="yechim">
+mt, mr = map(int, input().split())
+n = int(input())
+H = [input().split() for _ in range(n)]
+sd = sr = mos = 0
+for h, b, a, r in H:
+    d, j = int(a) - int(b), int(r) - int(a)
+    s = f"{h}: aniqlash={d}, javob={j}"
+    ok = True
+    if d > mt:
+        s += " [MTTD]"
+        ok = False
+    if j > mr:
+        s += " [MTTR]"
+        ok = False
+    print(s)
+    sd += d
+    sr += j
+    mos += ok
+print(f"MTTD: {sd / n:.1f} daq")
+print(f"MTTR: {sr / n:.1f} daq")
+print(f"Maqsadga mos: {mos}/{n}")
+  </script></div>
+
+  <div class="w-py" data-title="8. ROSI kalkulyatori" data-stdin="3\nSIEM 200 120 60\nMFA 150 30 25\nWAF 40 35 20" data-rows="16" data-desc="Kiritish: n, so‘ng n qator «chora ALE_oldin ALE_keyin narx» (mln so‘m/yil). ROSI = (ALE_oldin − ALE_keyin − narx) / narx. Har chora uchun «chora: ROSI = x» (2 xona), musbat bo‘lsa yoniga « (oqlaydi)», aks holda « (oqlamaydi)». Oxirida eng yuqori ROSI li chora: «Birinchi navbatda: nom» (eng yuqori ROSI ham musbat bo‘lmasa — «Hech bir chora o‘zini oqlamaydi»).">
+  <script type="text/plain" class="kod">
+n = int(input())
+R = []
+for _ in range(n):
+    nom, a, b, c = input().split()
+    R.append((nom, float(a), float(b), float(c)))
+  </script>
+  <script type="application/json" class="testlar">[{"in": "3\nSIEM 200 120 60\nMFA 150 30 25\nWAF 40 35 20", "out": "SIEM: ROSI = 0.33 (oqlaydi)\nMFA: ROSI = 3.80 (oqlaydi)\nWAF: ROSI = -0.75 (oqlamaydi)\nBirinchi navbatda: MFA", "nom": "uch chora"}, {"in": "1\nX 100 100 10", "out": "X: ROSI = -1.00 (oqlamaydi)\nHech bir chora o‘zini oqlamaydi", "nom": "foydasiz chora"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+R = []
+for _ in range(n):
+    nom, a, b, c = input().split()
+    R.append((nom, float(a), float(b), float(c)))
+eng = None
+for nom, a, b, c in R:
+    r = (a - b - c) / c
+    print(f"{nom}: ROSI = {r:.2f}" + (" (oqlaydi)" if r > 0 else " (oqlamaydi)"))
+    if eng is None or r > eng[1]:
+        eng = (nom, r)
+if eng[1] > 0:
+    print("Birinchi navbatda:", eng[0])
+else:
+    print("Hech bir chora o‘zini oqlamaydi")
+  </script></div>
+  <div class="callout tip"><span class="ct">Takomillashtirish yo‘llari</span><p>Baholash natijalariga ko‘ra tipik qarorlar: MTTD yuqori → SIEM korrelyatsiya qoidalari va taqsimlangan qayta ishlash quvvatini oshirish (Boss level), MTTR yuqori → avtomatik javob (SOAR) va tiklash mashg‘ulotlari; ROSI manfiy choralar → qayta ko‘rish yoki arzonroq muqobil; qamrovdagi bo‘sh katak → yangi chora yoki qoldiq xavfni rasman qabul qilish.</p></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Modelni choralar ro‘yxati sifatida yozish</td><td>Qaysi tahdid ochiq qolgani ko‘rinmaydi</td><td>Tahdid × funksiya qamrov matritsasi</td></tr>
+    <tr><td>Faqat CVSS bo‘yicha tuzatish tartibi</td><td>Kam ahamiyatli serverdagi kritik zaiflikka vaqt ketadi, muhim aktiv kutib turadi</td><td>CVSS × aktiv kritikligi × ekspluatatsiya holati</td></tr>
+    <tr><td>Qatlamlarni mustaqil deb hisoblash, lekin bir xil vositalar</td><td>Ehtimollar haddan tashqari optimistik</td><td>Turli tabiatli qatlamlar</td></tr>
+    <tr><td>Monitoringni oxiriga qoldirish</td><td>MTTD oylab o‘lchanadi</td><td>SIEM/IDS/EDR modelning birinchi kunidan</td></tr>
+    <tr><td>KPI’larni o‘lchamaslik</td><td>Model samaradormi — hech kim bilmaydi</td><td>MTTD, MTTR, qamrov, ROSI — muntazam hisobot</td></tr>
+    <tr><td>Bir martalik loyiha sifatida qarash</td><td>Yangi tahdid va komponentlar modeldan tashqarida qoladi</td><td>PDCA: har chorakda qayta ko‘rib chiqish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: taqsimlangan SIEM uchun hujum zanjiri korrelyatori</h3>
+    <p>SmartPay’ning <b>K</b> ta SIEM tugunining har biri o‘z ma’lumotlar markazi loglarini qabul qiladi. Bitta hujum turli markazlarda iz qoldiradi: phishing xati — pochta serverida, kirish — VPN’da, yonlama harakat — ichki tarmoqda, ma’lumot chiqarish — chegarada. Kiritish: K, so‘ng har tugun uchun m va m qator <code>vaqt host bosqich</code> (bosqich: phish, login, lateral, exfil). <span class="xp">+80 XP</span></p>
+    <ul>
+      <li><b>Map</b> (har tugun alohida, parallel): o‘z yozuvlarini host bo‘yicha guruhlaydi. Chiqish: <code>tugun i: m yozuv, h host</code>.</li>
+      <li><b>Reduce:</b> barcha tugunlar natijasini host bo‘yicha birlashtirib, har host hodisalarini vaqt bo‘yicha saralang.</li>
+      <li>Hostda phish → login → lateral → exfil bosqichlari shu tartibda (vaqt bo‘yicha, oraliqda boshqa hodisalar bo‘lishi mumkin) uchrasa: <code>HUJUM ZANJIRI: host (t1 -> t4)</code>, t1 — birinchi bosqich, t4 — exfil vaqti (eng erta to‘liq zanjir).</li>
+      <li>To‘liq zanjir bo‘lmasa-yu, tartib bilan kamida 2 bosqich mos kelsa: <code>OGOH: host k/4</code> (k — ketma-ket mos kelgan eng ko‘p bosqich).</li>
+      <li>Hostlar alifbo tartibida; hech narsa topilmasa — <code>Tahdid zanjirlari topilmadi</code>.</li>
+    </ul>
+    <div class="w-py" data-title="Parallel kill-chain korrelyatori" data-stdin="3\n3\n10 ws-07 phish\n12 ws-11 phish\n95 ws-07 exfil\n2\n30 ws-07 login\n31 ws-11 login\n2\n50 ws-07 lateral\n60 db-01 lateral" data-rows="28">
+    <script type="text/plain" class="kod">
+K = int(input())
+tugunlar = []
+for _ in range(K):
+    m = int(input())
+    tugunlar.append([input().split() for _ in range(m)])
+ZANJIR = ["phish", "login", "lateral", "exfil"]
+# map: har tugun -> {host: [(vaqt, bosqich), ...]}
+# reduce: birlashtirish, saralash, zanjirni qidirish
+    </script>
+    <script type="application/json" class="testlar">[{"in": "3\n3\n10 ws-07 phish\n12 ws-11 phish\n95 ws-07 exfil\n2\n30 ws-07 login\n31 ws-11 login\n2\n50 ws-07 lateral\n60 db-01 lateral", "out": "tugun 1: 3 yozuv, 2 host\ntugun 2: 2 yozuv, 2 host\ntugun 3: 2 yozuv, 2 host\nHUJUM ZANJIRI: ws-07 (10 -> 95)\nOGOH: ws-11 2/4", "nom": "uch tugunga tarqalgan hujum"}, {"in": "2\n2\n5 h1 exfil\n9 h1 phish\n1\n7 h1 login", "out": "tugun 1: 2 yozuv, 1 host\ntugun 2: 1 yozuv, 1 host\nTahdid zanjirlari topilmadi", "nom": "tartib buzilgan"}, {"in": "1\n1\n1 a lateral", "out": "tugun 1: 1 yozuv, 1 host\nTahdid zanjirlari topilmadi", "nom": "zanjir yo‘q"}, {"in": "2\n3\n1 x phish\n2 x login\n8 x exfil\n2\n5 x lateral\n3 x phish", "out": "tugun 1: 3 yozuv, 1 host\ntugun 2: 2 yozuv, 1 host\nHUJUM ZANJIRI: x (1 -> 8)", "nom": "bir nechta phish"}]</script>
+    <script type="text/plain" class="yechim">
+K = int(input())
+tugunlar = []
+for _ in range(K):
+    m = int(input())
+    tugunlar.append([input().split() for _ in range(m)])
+ZANJIR = ["phish", "login", "lateral", "exfil"]
+
+def map_tugun(yozuvlar):
+    d = {}
+    for t, host, b in yozuvlar:
+        d.setdefault(host, []).append((int(t), b))
+    return d
+
+natijalar = []
+for i, yoz in enumerate(tugunlar, 1):
+    d = map_tugun(yoz)
+    print(f"tugun {i}: {len(yoz)} yozuv, {len(d)} host")
+    natijalar.append(d)
+
+hammasi = {}
+for d in natijalar:
+    for host, h in d.items():
+        hammasi.setdefault(host, []).extend(h)
+
+topildi = False
+for host in sorted(hammasi):
+    hod = sorted(hammasi[host])
+    k = 0
+    t1 = None
+    for t, b in hod:
+        if k < 4 and b == ZANJIR[k]:
+            if k == 0:
+                t1 = t
+            k += 1
+            if k == 4:
+                print(f"HUJUM ZANJIRI: {host} ({t1} -> {t})")
+                topildi = True
+                break
+    if k < 4 and k >= 2:
+        print(f"OGOH: {host} {k}/4")
+        topildi = True
+if not topildi:
+    print("Tahdid zanjirlari topilmadi")
+    </script></div>
+    <p><b>Muhokama:</b> hech bir tugun alohida o‘zi to‘liq zanjirni ko‘rmaydi — ws-07 ning to‘rt bosqichi uch xil SIEM tuguniga tarqalgan. Shuning uchun taqsimlangan SIEM’da reduce (korrelyatsiya) bosqichi zarur. Real tizimlarda bu oqimli (streaming) rejimda ishlaydi: hodisalar host kaliti bo‘yicha bir ishchiga yo‘naltiriladi. Soatlar sinxronlanmagan bo‘lsa (8-ma’ruza), ketma-ketlik buzilib, zanjir topilmay qolishi mumkin — buni qanday hisobga olasiz? Ochko‘z «eng erta» qidiruv barcha hollarda to‘g‘ri ishlaydimi (4-testni tahlil qiling)?</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Kompleks model to‘liq hisoblanishi uchun har tahdid bo‘yicha minimal shart (ushbu amaliyotda)?","o":["Kamida bitta oldini olish va bitta aniqlash chorasi","Faqat oldini olish chorasi","Faqat zaxira","Kamida 5 ta chora"],"a":0,"e":"O va A — majburiy; J — kuchli tavsiya."},
+   {"q":"CVSS 9,8 marketing saytida (kritiklik 1) va CVSS 7,5 hisoblar bazasida (kritiklik 3). Ushbu modelda qaysi biri oldin?","o":["Hisoblar bazasidagi (7,5 × 3 = 22,5)","Marketing saytidagi (9,8)","Bir vaqtda","Hech qaysi"],"a":0,"e":"Ustuvorlik CVSS × kritiklik."},
+   {"q":"p = 0,8 va p = 0,5 bo‘lgan ikki mustaqil qatlamdan hujum o‘tish ehtimoli?","o":["10%","40%","65%","30%"],"a":0,"e":"0,2 × 0,5 = 0,1."},
+   {"q":"Hodisa 08:00 da boshlandi, 09:30 da aniqlandi, 13:30 da bartaraf etildi. Bu hodisa uchun aniqlash va javob vaqtlari?","o":["90 daqiqa va 4 soat","4 soat va 90 daqiqa","5,5 soat va 0","30 daqiqa va 4 soat"],"a":0,"e":"Aniqlash = 09:30 − 08:00; javob = 13:30 − 09:30."},
+   {"q":"Taqsimlangan SIEM’da hujum zanjirini aniqlash uchun reduce nima uchun shart?","o":["Zanjir bosqichlari turli tugunlar loglarida bo‘ladi","Reduce loglarni shifrlaydi","Tugunlar tezroq ishlashi uchun","Shart emas"],"a":0,"e":"Faqat birlashtirilgan ko‘rinish to‘liq zanjirni ko‘rsatadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Kompleks kiberxavfsizlik modeli qaysi bosqichlardan iborat?</summary><p>Aktivlar va talablar → tahdid, zaiflik, xavf → choralar (autentifikatsiya, avtorizatsiya, shifrlash, aloqa) → monitoring → baholash (KPI) → takomillashtirish (PDCA).</p></details>
+    <details class="qa"><summary>Aktivlar inventarida qanday ma’lumotlar bo‘lishi kerak?</summary><p>Aktiv nomi, egasi, joylashuvi (qaysi tugun/DC), C/I/A talablari, kritikligi, bog‘liqliklari.</p></details>
+    <details class="qa"><summary>Zaifliklarni ustuvorlashtirishda CVSS’dan tashqari nimalar hisobga olinadi?</summary><p>Aktiv kritikligi, Internetdan ochiqligi, faol ekspluatatsiya qilinayotgani, kompensatsiya qiluvchi choralar.</p></details>
+    <details class="qa"><summary>Qamrov matritsasi qanday tuziladi va nimani ko‘rsatadi?</summary><p>Satrlar — tahdidlar, ustunlar — oldini olish, aniqlash, javob; kataklarda — choralar. Bo‘sh kataklar modeldagi bo‘shliqlarni ko‘rsatadi.</p></details>
+    <details class="qa"><summary>Qatlamli himoyada o‘tish va aniqlash ehtimollari qanday hisoblanadi va qanday farazga tayanadi?</summary><p>O‘tish ∏(1 − pᵢ), aniqlash 1 − ∏(1 − dᵢ); qatlamlar mustaqilligi farazi.</p></details>
+    <details class="qa"><summary>MTTD va MTTR nimani o‘lchaydi va ularni qanday kamaytirish mumkin?</summary><p>Aniqlash va javob tezligini; MTTD — monitoring qamrovi, korrelyatsiya, parallel qayta ishlash bilan; MTTR — avtomatlashtirish (SOAR), tiklash rejasi va mashg‘ulotlar bilan.</p></details>
+    <details class="qa"><summary>ROSI qanday hisoblanadi va qachon chora manfiy ROSI bilan ham joriy qilinadi?</summary><p>(ALE_oldin − ALE_keyin − narx)/narx; qonuniy yoki shartnoma talabi bo‘lsa.</p></details>
+    <details class="qa"><summary>Taqsimlangan SIEM’da hujum zanjirini aniqlash qanday parallellanadi?</summary><p>Har tugun o‘z loglarini mustaqil qayta ishlaydi (map), host bo‘yicha birlashtirish va ketma-ketlikni tekshirish — reduce; oqimli tizimlarda host kaliti bo‘yicha bo‘laklash.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (8 soat): <b>«Axborot xavfsizligida parallel hisoblash: IDS/IPS, SIEM va tarmoq monitoringi»</b>.</p>
+  <p>Yakuniy loyiha sifatida bajaring: variantingizdagi taqsimlangan tizim uchun (1) aktivlar inventari va kritiklik tasnifi; (2) STRIDE asosidagi tahdidlar va CVSS × kritiklik bo‘yicha ustuvor zaifliklar ro‘yxati; (3) besh qatlamli (autentifikatsiya, avtorizatsiya, shifrlash, aloqa, monitoring) model va qamrov matritsasi; (4) MTTD, MTTR va ROSI maqsadlari; (5) <b>monitoring qismi:</b> IDS/IPS va SIEM tugunlarini qayerga qo‘yishingiz, loglar oqimini qanday bo‘laklab parallel qayta ishlashingiz (kalit bo‘yicha bo‘laklash, oqimli qayta ishlash, korrelyatsiya qoidalari) va tugunlar soni ortganda o‘tkazuvchanlik qanday o‘sishini (Amdal yoki Gustafson qonuni bilan) asoslang. Boss level dasturini o‘z stsenariyingizga moslang.</p>
+  <div class="w-variant" data-title="Individual topshiriq: yakuniy loyiha obyekti"><script type="application/json">
+  ["Mobil bank va uning mikroxizmatlari","Shahar shifoxonalari tarmog‘ining yagona tibbiy tizimi","Universitet: LMS, imtihon, ilmiy klaster, kutubxona","Elektron tijorat marketpleysi","Davlat xizmatlari yagona portali","Taksi va yetkazib berish platformasi","Telekom operatori billing va tarmoq monitoringi","Energetika kompaniyasi (billing, aqlli hisoblagichlar, SCADA hisobotlari)","Logistika va bojxona elektron tizimi","Onlayn ta’lim va sertifikatlash platformasi","Aviakompaniya bron qilish va check-in tizimi","Aqlli shahar videokuzatuv va transport tizimi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Aktivlar inventari, talablar va kritiklik</td><td>1</td></tr>
+    <tr><td>Tahdid, zaiflik va xavflar tahlili, ustuvorlik</td><td>1</td></tr>
+    <tr><td>Yagona qatlamli model va to‘liq qamrov matritsasi</td><td>1,5</td></tr>
+    <tr><td>KPI, ROSI va parallel monitoring arxitekturasi asoslangan; moslangan dastur ishlaydi</td><td>1,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Inventar</b>Aktivlar, egalar, joylashuv va CIA talablari — modelning poydevori.</div>
+    <div><b>Ustuvorlik</b>CVSS × aktiv kritikligi (+ ekspluatatsiya holati) — tuzatish tartibini belgilaydi.</div>
+    <div><b>Yagona model</b>Har tahdidda oldini olish + aniqlash (+ javob) — qamrov matritsasida tekshiriladi.</div>
+    <div><b>Qatlamlar</b>O‘tish ∏(1 − p), aniqlash 1 − ∏(1 − d); qatlamlar turli tabiatli bo‘lsin.</div>
+    <div><b>O‘lchov</b>MTTD, MTTR, qamrov, qoldiq xavf, ROSI — model samaradorligining raqamlari.</div>
+    <div><b>Takomillashtirish</b>PDCA: model doimiy jarayon, bir martalik hujjat emas.</div>
+    <div><b>Parallel SIEM</b>Tugunlar loglarni parallel ishlaydi; korrelyatsiya (reduce) taqsimlangan hujum zanjirini ochadi.</div>
+  </div>
+</section>

@@ -1,0 +1,569 @@
+<!--meta
+{
+  "lead": "Bugun siz kichik blokcheyn tarmog‘ining muhandisisiz. Python’da blok xeshini hisoblaysiz, nonce qazib bloklar zanjirini qurasiz, zanjir yaroqliligini tekshiruvchi validator yozasiz, so‘ng konsensus laboratoriyasida 51 % hujumi va Vizantiya tugunlarini sinab ko‘rasiz. Yakunda real ssenariy — universitet diplomlari reyestri xavfsizligini baholaysiz, Boss levelda esa nonce oralig‘ini bir nechta ishchiga bo‘lib, parallel qazishni yozasiz.",
+  "goals": [
+    "blok xeshini «indeks|oldingi xesh|ma’lumot|nonce» formatida hisoblab, Proof of Work bilan blok qaza olasiz",
+    "bloklar zanjirini qurib, uni xesh, murakkablik va bog‘lanish bo‘yicha tekshiruvchi validator yoza olasiz",
+    "blok, tranzaksiya va xeshlar orasidagi bog‘liqlikni o‘zgartirishlar ta’siri orqali tahlil qila olasiz",
+    "eng og‘ir zanjir qoidasi, PoS validator tanlovi va BFT kvorumini hisoblay olasiz",
+    "simulyatorda 51 % hujum ehtimolini Monte-Karlo usulida o‘lchab, Nakamoto bahosi bilan solishtira olasiz",
+    "nonce oralig‘ini ishchilarga bo‘lib parallel qazish dasturini yozib, tezlanishni tahlil qila olasiz"
+  ],
+  "z": "Qaz, tekshir, kelishib ol",
+  "pyto": "Bugungi asosiy savol: <b>«bu zanjirga nega ishonaman?»</b> Har topshiriqdan keyin javobni bitta jumlada yozing: xesh, murakkablik, bog‘lanish yoki konsensus — qaysi biri sizni himoya qildi?"
+}
+-->
+<div class="hook"><b class="q">Diplomingizni kim soxtalashtira oladi?</b><p>Tasavvur qiling: ADU bitiruvchilari diplomlarining xeshlari to‘rtta universitet tuguni yuritadigan blokcheynga yoziladi. Ish beruvchi diplom faylini yuklaydi — tizim xeshni reyestr bilan solishtiradi. Hujumchi bitta tugunni buzib, yozuvni o‘zgartirsa nima bo‘ladi? Ikkita tugunni buzsa-chi? Bugun javobni taxmin bilan emas, kod va simulyator bilan topamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Tugun (node)","d":"Blokcheyn dasturini ishga tushirib, reyestr nusxasini saqlovchi va bloklarni tekshiruvchi kompyuter."},
+   {"t":"Murakkablik (difficulty)","d":"Blok xeshi qanchalik «kichik» bo‘lishi kerakligi. Darsimizda: xesh boshidagi hex nollar soni d; o‘rtacha 16^d urinish kerak."},
+   {"t":"Qazish (mining)","d":"Sarlavha xeshi murakkablik shartini qanoatlantirguncha nonce’ni o‘zgartirib xeshlash jarayoni."},
+   {"t":"Validator","d":"Blokni qabul qilishdan oldin xesh, imzo, bog‘lanish va qoidalarni tekshiruvchi dastur yoki tugun (PoS da — garov qo‘ygan ishtirokchi)."},
+   {"t":"Ajralish (fork)","d":"Bir vaqtda ikki xil blok qazilib, zanjirning ikkiga bo‘linishi. Konsensus qoidasi qaysi tarmoq qolishini hal qiladi."},
+   {"t":"Eng og‘ir zanjir qoidasi","d":"Tugunlar eng ko‘p jami ish (murakkablik yig‘indisi) sarflangan zanjirni haqiqiy deb tanlaydi — bloklar soni emas, ish muhim."},
+   {"t":"Kvorum","d":"Qaror qabul qilish uchun zarur minimal ovozlar soni. PBFT da n = 3f + 1 tugun uchun 2f + 1."},
+   {"t":"Garov (stake)","d":"PoS da validator qo‘ygan mablag‘. Tanlanish ehtimoli garovga mutanosib; qoidabuzarlikda garov kesiladi (slashing)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="7.1-mavzu">
+  <h2>Blokcheyn texnologiyasiga kirish va uning xavfsizlik mexanizmlari</h2>
+  <p class="lead-p">5-ma’ruzada blokcheyn tarixi, turlari, blok tuzilishi va asosiy hujumlar bilan tanishgansiz. Amaliyot uchun kerakli mexanizmlar va formulalarni bir joyga yig‘amiz.</p>
+  <div class="table-wrap"><div class="cap">7.1-jadval. Blokcheyn xavfsizlik mexanizmlari va ular himoyalaydigan xususiyat</div>
+  <table><thead><tr><th>Mexanizm</th><th>Qanday ishlaydi</th><th>Himoyalaydi</th></tr></thead><tbody>
+    <tr><td>Xesh zanjiri</td><td>Har blok oldingi blok xeshini saqlaydi</td><td>Yaxlitlik: tarixni o‘zgartirish sezilib qoladi</td></tr>
+    <tr><td>Merkle ildizi</td><td>Barcha tranzaksiyalar bitta ildiz xeshga yig‘iladi</td><td>Blok ichidagi tranzaksiyalar yaxlitligi</td></tr>
+    <tr><td>Raqamli imzo</td><td>Har tranzaksiya egasining shaxsiy kaliti bilan</td><td>Autentifikatsiya, inkor etmaslik</td></tr>
+    <tr><td>PoW / PoS</td><td>Blok qo‘shish huquqi ish yoki garov evaziga</td><td>Sybil hujumi, tarixni arzon qayta yozish</td></tr>
+    <tr><td>P2P replikatsiya</td><td>Har to‘liq tugunda to‘liq nusxa</td><td>Mavjudlik, yagona nosozlik nuqtasi yo‘q</td></tr>
+    <tr><td>Iqtisodiy rag‘bat</td><td>Mukofot va komissiya halol qazishni foydali qiladi</td><td>Hujumni foydasiz qilish</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">7.2-jadval. Amaliyot formulalari</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Formula</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Blok xeshi (darsimizda)</td><td>SHA-256(«indeks|oldingi|ma’lumot|nonce»)</td><td><code>1|00b6…|Ali Vali 5|64</code></td></tr>
+    <tr><td>Bitta urinish muvaffaqiyati</td><td>p = 16<sup>−d</sup></td><td>d = 3 → 1/4096</td></tr>
+    <tr><td>O‘rtacha urinishlar</td><td>E = 16<sup>d</sup></td><td>d = 4 → 65 536</td></tr>
+    <tr><td>Blok «ishi»</td><td>W = 16<sup>d</sup>; zanjir ishi — yig‘indi</td><td>3 ta d = 2 blok → 768</td></tr>
+    <tr><td>BFT chidamlilik</td><td>f<sub>max</sub> = ⌊(n − 1)/3⌋, kvorum Q = 2f<sub>max</sub> + 1</td><td>n = 7 → f = 2, Q = 5</td></tr>
+    <tr><td>Parallel qazish</td><td>T(K) ≈ T(1)/K (o‘rtacha), Amdal: S = 1/(s + (1 − s)/K)</td><td>K = 8, s = 0,05 → 5,9 marta</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"d = 2 bo‘lganda o‘rtacha 256 ta urinish kerak.","a":true,"e":"16² = 256."},
+   {"s":"Ikki zanjirdan har doim blok soni ko‘prog‘i tanlanadi.","a":false,"e":"Jami ish ko‘p bo‘lgani tanlanadi: kam, lekin «og‘ir» bloklar ko‘p, lekin «yengil» bloklardan ustun bo‘lishi mumkin."},
+   {"s":"n = 4 tugunli PBFT tarmog‘i 1 ta Vizantiya tuguniga chidaydi.","a":true,"e":"⌊(4 − 1)/3⌋ = 1."},
+   {"s":"Raqamli imzo blokcheyndagi tranzaksiyani kim yuborganini isbotlaydi.","a":true,"e":"Imzo faqat shaxsiy kalit egasi tomonidan yaratiladi va ochiq kalit bilan tekshiriladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tarmoq tuzilishi" data-sub="7.2-mavzu">
+  <h2>Oddiy blokcheyn tarmog‘ining tuzilishi va ishlash prinsipini o‘rganish</h2>
+  <p class="lead-p">To‘rt universitet — Andijon, Namangan, Farg‘ona va Toshkent — umumiy diplomlar reyestrini yuritadi. Har birida bitta tugun bor. Avval bitta tugun nima ish qilishini dasturlaymiz.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 600 220" role="img" aria-label="To‘rt tugunli P2P tarmoq">
+      <g stroke="#22E3A0" stroke-width="2" opacity=".55"><line x1="120" y1="60" x2="480" y2="60"/><line x1="120" y1="60" x2="120" y2="170"/><line x1="480" y1="60" x2="480" y2="170"/><line x1="120" y1="170" x2="480" y2="170"/><line x1="120" y1="60" x2="480" y2="170"/><line x1="480" y1="60" x2="120" y2="170"/></g>
+      <g font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">
+        <circle cx="120" cy="60" r="34" fill="#0B1418" stroke="#22E3A0" stroke-width="2"/><text x="120" y="57" fill="#22E3A0">Andijon</text><text x="120" y="73" fill="#A7B4BC" font-size="11">tugun A</text>
+        <circle cx="480" cy="60" r="34" fill="#0B1418" stroke="#22E3A0" stroke-width="2"/><text x="480" y="57" fill="#22E3A0">Namangan</text><text x="480" y="73" fill="#A7B4BC" font-size="11">tugun B</text>
+        <circle cx="120" cy="170" r="34" fill="#0B1418" stroke="#22E3A0" stroke-width="2"/><text x="120" y="167" fill="#22E3A0">Farg‘ona</text><text x="120" y="183" fill="#A7B4BC" font-size="11">tugun C</text>
+        <circle cx="480" cy="170" r="34" fill="#0B1418" stroke="#22E3A0" stroke-width="2"/><text x="480" y="167" fill="#22E3A0">Toshkent</text><text x="480" y="183" fill="#A7B4BC" font-size="11">tugun D</text>
+        <rect x="235" y="98" width="130" height="36" rx="8" fill="#FBBF2422" stroke="#FBBF24"/><text x="300" y="121" fill="#FBBF24">reyestr × 4</text>
+      </g>
+    </svg>
+    <figcaption><b>7.1-rasm.</b> To‘liq bog‘langan to‘rt tugunli tarmoq: har tugunda reyestrning to‘liq nusxasi, yangi blok barcha qo‘shnilarga tarqatiladi</figcaption>
+  </figure>
+
+  <h3>Namunaviy topshiriq. Bitta tugunning ish sikli</h3>
+  <ol class="steps">
+    <li><div class="st-title">Tranzaksiyani qabul qilish</div><p>Tugun tranzaksiyani (masalan, «ADU-2026-0147 diplom xeshi = 9f2c…») oladi, imzosini tekshiradi va mempool’ga qo‘yadi.</p></li>
+    <li><div class="st-title">Blok nomzodini tuzish</div><p>Indeks = oxirgi blok + 1, oldingi xesh = oxirgi blok xeshi, ma’lumot = tranzaksiyalar.</p></li>
+    <li><div class="st-title">Qazish</div><p>nonce = 0, 1, 2, … — xesh <code>"0" * d</code> bilan boshlanguncha.</p></li>
+    <li><div class="st-title">Tarqatish va tekshirish</div><p>Blok qo‘shnilarga yuboriladi; har biri xeshni qayta hisoblaydi, murakkablikni va oldingi xesh bog‘lanishini tekshiradi.</p></li>
+    <li><div class="st-title">Zanjirga qo‘shish</div><p>Hamma tekshiruvdan o‘tsa — blok reyestr oxiriga qo‘shiladi, mempool’dan tegishli tranzaksiyalar o‘chiriladi.</p></li>
+  </ol>
+  <pre class="code"><span class="code-cap">Darsdagi blok xeshi formati</span><span class="tb">import</span> hashlib
+matn = <span class="ts">f"{indeks}|{oldingi}|{malumot}|{nonce}"</span>
+xesh = hashlib.sha256(matn.encode()).hexdigest()   <span class="tc"># 64 ta hex belgi = 256 bit</span></pre>
+
+  <div class="w-trials" data-title="Sinov ishlari: bashorat qiling"><script type="application/json">
+  [{"t":"Nonce va xesh","task":"<p>Pastdagi 1-topshiriqda nonce’ni 0 dan 1 ga o‘zgartiring.</p>","predict":{"q":"Xesh qanchalik o‘zgaradi?","o":["Butunlay boshqa, oldindan aytib bo‘lmaydigan qiymat","Faqat oxirgi belgi","1 ga oshadi","O‘zgarmaydi"],"a":0},"result":"Xesh to‘liq yangilanadi.","why":"Ko‘chki effekti: kirishdagi bitta bit o‘zgarishi chiqishdagi bitlarning taxminan yarmini o‘zgartiradi. Shuning uchun nonce’ni «aqlli» tanlab bo‘lmaydi — faqat sanab chiqiladi."},
+   {"t":"Murakkablik va vaqt","task":"<p>2-topshiriqda d ni 2 dan 4 ga oshiring.</p>","predict":{"q":"Qazish vaqti taxminan necha marta oshadi?","o":["256 marta","2 marta","4 marta","16 marta"],"a":0},"result":"O‘rtacha urinishlar 256 dan 65 536 ga oshadi.","why":"16⁴ / 16² = 256."}]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-py" data-title="1. Blok xeshi" data-stdin="1\nabc\nAli Vali 5\n42" data-rows="10" data-desc="Kiritish (har biri alohida qatorda): indeks, oldingi xesh, ma’lumot, nonce. SHA-256(«indeks|oldingi|ma’lumot|nonce») ning dastlabki 16 belgisini chiqaring.">
+  <script type="text/plain" class="kod">
+import hashlib
+i = input()
+prev = input()
+data = input()
+nonce = input()
+# xeshni hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1\nabc\nAli Vali 5\n42","out":"b0e5175246ad7fc9","nom":"oddiy blok"},{"in":"0\n0000000000000000000000000000000000000000000000000000000000000000\nGenezis\n0","out":"02f17b7c1924f549","nom":"genezis"},{"in":"7\n00ff\nsalom\n1000","out":"2d2d95afe289d6af","nom":"katta nonce"}]</script>
+  <script type="text/plain" class="yechim">
+import hashlib
+i = input()
+prev = input()
+data = input()
+nonce = input()
+h = hashlib.sha256(f"{i}|{prev}|{data}|{nonce}".encode()).hexdigest()
+print(h[:16])
+  </script></div>
+
+  <div class="w-py" data-title="2. Blokni qazish (Proof of Work)" data-stdin="2\nabc\nGul Ali 1\n2" data-rows="12" data-desc="Kiritish: indeks, oldingi xesh, ma’lumot, murakkablik d. nonce = 0 dan boshlab xesh «0»·d bilan boshlanguncha izlang. «nonce: N» va «xesh: dastlabki 16 belgi» chiqaring.">
+  <script type="text/plain" class="kod">
+import hashlib
+i = input()
+prev = input()
+data = input()
+d = int(input())
+nonce = 0
+# sikl bilan izlang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"2\nabc\nGul Ali 1\n2","out":"nonce: 39\nxesh: 009e9b994bd27439","nom":"d = 2"},{"in":"1\n0000000000000000000000000000000000000000000000000000000000000000\nAli Vali 5\n3","out":"nonce: 1864\nxesh: 000570d8993830ff","nom":"d = 3"},{"in":"5\nx\nADU\n3","out":"nonce: 3343\nxesh: 0005874f7b2b2cdc","nom":"yana d = 3"}]</script>
+  <script type="text/plain" class="yechim">
+import hashlib
+i = input()
+prev = input()
+data = input()
+d = int(input())
+nonce = 0
+while True:
+    h = hashlib.sha256(f"{i}|{prev}|{data}|{nonce}".encode()).hexdigest()
+    if h.startswith("0" * d):
+        break
+    nonce += 1
+print("nonce:", nonce)
+print("xesh:", h[:16])
+  </script></div>
+
+  <div class="w-py" data-title="3. Zanjirni qurish" data-stdin="2\n3\nGenezis\nAli Vali 5\nVali Gul 2" data-rows="14" data-desc="Kiritish: d, bloklar soni n, keyin n ta ma’lumot. Indekslar 0 dan, genezisning oldingi xeshi — 64 ta «0». Har blokni qazib, «indeks nonce xesh12» chiqaring; keyingi blokning oldingi xeshi — to‘liq 64 belgili xesh.">
+  <script type="text/plain" class="kod">
+import hashlib
+d = int(input())
+n = int(input())
+prev = "0" * 64
+# har blok uchun qazing
+  </script>
+  <script type="application/json" class="testlar">[{"in":"2\n3\nGenezis\nAli Vali 5\nVali Gul 2","out":"0 198 00b65daa327d\n1 64 00b770c1f45d\n2 90 00ea037c3430","nom":"3 blok, d = 2"},{"in":"3\n2\nA\nB","out":"0 1863 000f3335b467\n1 12132 0005b1bbd692","nom":"2 blok, d = 3"}]</script>
+  <script type="text/plain" class="yechim">
+import hashlib
+d = int(input())
+n = int(input())
+prev = "0" * 64
+for i in range(n):
+    data = input()
+    nonce = 0
+    while True:
+        h = hashlib.sha256(f"{i}|{prev}|{data}|{nonce}".encode()).hexdigest()
+        if h.startswith("0" * d):
+            break
+        nonce += 1
+    print(i, nonce, h[:12])
+    prev = h
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Blok, tranzaksiya, xesh" data-sub="7.3-mavzu">
+  <h2>Blok, tranzaksiya va kriptografik xeshlarning o‘zaro bog‘liqligini tahlil qilish</h2>
+  <p class="lead-p">Zanjirdagi har bir xesh bir nechta narsaga «bog‘langan». Qaysi maydon o‘zgarsa, qaysi tekshiruv birinchi bo‘lib «qizarishini» bilish — validator yozishning kaliti.</p>
+  <div class="table-wrap"><div class="cap">7.3-jadval. O‘zgarish va uni ushlaydigan tekshiruv</div>
+  <table><thead><tr><th>Hujumchi nimani o‘zgartirdi</th><th>Birinchi bo‘lib nima buziladi</th><th>Hujumchi buni «yashirishi» uchun nima qilishi kerak</th></tr></thead><tbody>
+    <tr><td>Blok ma’lumoti (tranzaksiya)</td><td>Saqlangan xesh qayta hisoblangan xeshga mos emas</td><td>Xeshni qayta hisoblash</td></tr>
+    <tr><td>Ma’lumot + xeshni qayta hisobladi</td><td>Yangi xesh murakkablik shartini qanoatlantirmaydi</td><td>Blokni qayta qazish (o‘rtacha 16<sup>d</sup> urinish)</td></tr>
+    <tr><td>Blokni qayta qazidi</td><td>Keyingi blokning «oldingi xesh» maydoni mos emas</td><td>Keyingi barcha bloklarni qayta qazish</td></tr>
+    <tr><td>Butun dumni qayta qazidi</td><td>Uning zanjiri boshqa tugunlarnikidan farq qiladi va kamroq ish to‘plagan</td><td>Halol tarmoqdan tezroq qazish — 51 % quvvat</td></tr>
+  </tbody></table></div>
+  <p>Ko‘rinib turibdiki, validatorning tekshiruv tartibi aynan shu jadvalga mos: <b>1)</b> xesh qayta hisoblanadi, <b>2)</b> murakkablik tekshiriladi, <b>3)</b> oldingi xesh bog‘lanishi tekshiriladi. Tekshiruvlar bloklar bo‘yicha mustaqil (3-tekshiruv faqat qo‘shni blok xeshini o‘qiydi), shuning uchun uzun zanjirni bo‘laklarga bo‘lib <b>parallel tekshirish</b> mumkin — yangi tugun tarmoqqa qo‘shilib, millionlab bloklarni yuklab olganda aynan shunday tezlashtiriladi.</p>
+
+  <div class="w-py" data-title="4. Zanjir validatori" data-stdin="2\n3\n0|0000000000000000000000000000000000000000000000000000000000000000|Genezis|198|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2\n1|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2|Ali Vali 5|64|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76\n2|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76|Vali Gul 2|90|00ea037c3430864864af7c696bdeff79aad2239f8049181466cd9aec8ee9a6a5" data-rows="22" data-desc="Kiritish: d, n, keyin n qator «indeks|oldingi|ma’lumot|nonce|xesh». Bloklarni tartib bilan tekshiring: (1) qayta hisoblangan xesh saqlanganiga teng — aks holda «XATO i xesh mos emas»; (2) xesh «0»·d bilan boshlanadi — aks holda «XATO i murakkablik bajarilmagan»; (3) oldingi xesh avvalgi blok xeshiga teng (genezis uchun 64 ta «0») — aks holda «XATO i zanjir uzilgan». Birinchi xatoda to‘xtang. Xato bo‘lmasa «ZANJIR YAROQLI».">
+  <script type="text/plain" class="kod">
+import hashlib
+d = int(input())
+n = int(input())
+bloklar = [input().split("|") for _ in range(n)]
+oldingi = "0" * 64
+# uchta tekshiruvni yozing
+  </script>
+  <script type="application/json" class="testlar">[{"in": "2\n3\n0|0000000000000000000000000000000000000000000000000000000000000000|Genezis|198|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2\n1|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2|Ali Vali 5|64|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76\n2|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76|Vali Gul 2|90|00ea037c3430864864af7c696bdeff79aad2239f8049181466cd9aec8ee9a6a5", "out": "ZANJIR YAROQLI", "nom": "halol zanjir"}, {"in": "2\n3\n0|0000000000000000000000000000000000000000000000000000000000000000|Genezis|198|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2\n1|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2|Ali Vali 50|64|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76\n2|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76|Vali Gul 2|90|00ea037c3430864864af7c696bdeff79aad2239f8049181466cd9aec8ee9a6a5", "out": "XATO 1 xesh mos emas", "nom": "faqat ma’lumot o‘zgargan"}, {"in": "2\n3\n0|0000000000000000000000000000000000000000000000000000000000000000|Genezis|198|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2\n1|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2|Ali Vali 50|64|54ac762d4e14f86d2c28b9a70a547c329877c8245487951cdb58ff44b8f1d673\n2|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76|Vali Gul 2|90|00ea037c3430864864af7c696bdeff79aad2239f8049181466cd9aec8ee9a6a5", "out": "XATO 1 murakkablik bajarilmagan", "nom": "xesh qayta hisoblangan, qazilmagan"}, {"in": "2\n3\n0|0000000000000000000000000000000000000000000000000000000000000000|Genezis|198|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2\n1|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2|Ali Vali 50|243|0050b072e7a75756ccda367b44eaa085160fe7f2496cfa2f5edc33b6fc2ea11c\n2|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76|Vali Gul 2|90|00ea037c3430864864af7c696bdeff79aad2239f8049181466cd9aec8ee9a6a5", "out": "XATO 2 zanjir uzilgan", "nom": "bitta blok qayta qazilgan"}]</script>
+  <script type="text/plain" class="yechim">
+import hashlib
+d = int(input())
+n = int(input())
+bloklar = [input().split("|") for _ in range(n)]
+xato = False
+oldingi = "0" * 64
+for b in bloklar:
+    i, prev, data, nonce, h = b
+    hisob = hashlib.sha256(f"{i}|{prev}|{data}|{nonce}".encode()).hexdigest()
+    if hisob != h:
+        print("XATO", i, "xesh mos emas")
+        xato = True
+        break
+    if not h.startswith("0" * d):
+        print("XATO", i, "murakkablik bajarilmagan")
+        xato = True
+        break
+    if prev != oldingi:
+        print("XATO", i, "zanjir uzilgan")
+        xato = True
+        break
+    oldingi = h
+if not xato:
+    print("ZANJIR YAROQLI")
+  </script></div>
+  <div class="callout tip"><span class="ct">Tahlil</span><p>Validatorning to‘rtta testi to‘rt xil hujumchini modellashtiradi: «dangasa» (faqat ma’lumotni o‘zgartirgan), «yarim tayyor» (xeshni qayta hisoblagan, lekin qazimagan), «mehnatkash, lekin yolg‘iz» (bitta blokni qayta qazigan, dumini emas) va halol zanjir. Har biri jadvaldagi bir qatorga mos.</p></div>
+  <div class="w-quiz" data-title="5. Qaysi tekshiruv ushlaydi?"><script type="application/json">
+  [{"q":"Hujumchi 2-blokdagi summani o‘zgartirib, xeshni ham qayta hisobladi, lekin qazimadi. Validator nima deydi?","o":["XATO 2 murakkablik bajarilmagan","XATO 2 xesh mos emas","XATO 3 zanjir uzilgan","ZANJIR YAROQLI"],"a":0,"e":"Xesh endi to‘g‘ri hisoblangan, lekin nollar bilan boshlanmaydi."},
+   {"q":"Hujumchi 2-blokni to‘liq qayta qazidi, 3-blokka tegmadi. Validator nima deydi?","o":["XATO 3 zanjir uzilgan","XATO 2 xesh mos emas","ZANJIR YAROQLI","XATO 2 murakkablik bajarilmagan"],"a":0,"e":"3-blokning «oldingi xesh» maydoni eski 2-blok xeshini saqlaydi."},
+   {"q":"Blok ma’lumoti o‘zgarmagan, lekin nonce maydoni o‘zgartirilgan. Natija?","o":["XATO i xesh mos emas","ZANJIR YAROQLI","XATO i zanjir uzilgan","Hech narsa"],"a":0,"e":"Nonce ham xeshlanadigan qatorga kiradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Konsensus roli" data-sub="7.4-mavzu">
+  <h2>Konsensus mexanizmining blokcheyn xavfsizligidagi rolini o‘rganish</h2>
+  <p class="lead-p">Validator bitta tugun ichidagi to‘g‘rilikni tekshiradi. Lekin tugunlar bir-biriga ishonmasa va bir vaqtda ikki xil «to‘g‘ri» blok paydo bo‘lsa, qaysi biri reyestrga kiradi? Bu — konsensus vazifasi.</p>
+  <div class="table-wrap"><div class="cap">7.4-jadval. Konsensus mexanizmlarini xavfsizlik nuqtai nazaridan taqqoslash</div>
+  <table><thead><tr><th>Mexanizm</th><th>Kim blok qo‘shadi</th><th>Chidamlilik chegarasi</th><th>Yakuniylik</th><th>Asosiy xavf</th></tr></thead><tbody>
+    <tr><td>PoW (Bitcoin)</td><td>Mos xeshni birinchi topgan qazuvchi</td><td>Hujumchi &lt; 50 % hisoblash quvvati</td><td>Ehtimoliy (tasdiqlar bilan oshadi)</td><td>51 %, qazuvchilar havzalarining markazlashuvi, energiya</td></tr>
+    <tr><td>PoS (Ethereum)</td><td>Garovga mutanosib tasodifiy tanlangan validator</td><td>Garovning katta qismi halol (yakuniylik uchun ⅔)</td><td>Iqtisodiy yakuniylik</td><td>Garov konsentratsiyasi, «nothing at stake» (slashing bilan kamaytiriladi)</td></tr>
+    <tr><td>PBFT</td><td>Lider taklif qiladi, ikki bosqichli ovoz</td><td>f &lt; n/3 Vizantiya tuguni</td><td>Darhol (deterministik)</td><td>Ko‘p tugunda xabarlar soni O(n²), lider hujumi</td></tr>
+    <tr><td>Raft</td><td>Saylangan lider</td><td>Faqat to‘xtash nosozliklari (Vizantiya emas)</td><td>Darhol</td><td>Yolg‘onchi tugunga chidamsiz — faqat ishonchli muhitda</td></tr>
+  </tbody></table></div>
+
+  <h3>Konsensus laboratoriyasi</h3>
+  <p><b>1-panel.</b> Hujumchi quvvat ulushi q va savdogar kutadigan tasdiqlar z ni tanlang. Simulyator hujum poygasini 3000 marta o‘ynaydi (har yangi blok q ehtimol bilan hujumchiniki) va muvaffaqiyat ulushini Nakamoto formulasi bilan solishtiradi. <b>2-panel.</b> Tugunlarni bosib, ularni Vizantiya (yolg‘onchi) qiling va PBFT kvorumi xavfsizligini tekshiring.</p>
+  <div class="card" id="a07-kons">
+    <style>
+      #a07-kons .a07-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+      #a07-kons .a07-p{display:none}
+      #a07-kons .a07-p.on{display:block}
+      #a07-kons .a07-ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.88rem;margin-bottom:10px}
+      #a07-kons select,#a07-kons input[type=range]{accent-color:var(--accent)}
+      #a07-kons select{padding:3px 6px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .85rem var(--f-mono)}
+      #a07-kons .a07-out{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font:500 .85rem var(--f-mono);white-space:pre-wrap}
+      #a07-kons .a07-bars{display:grid;grid-template-columns:150px 1fr 70px;gap:6px;align-items:center;font:500 .8rem var(--f-mono);margin-top:8px}
+      #a07-kons .a07-tr{height:14px;border-radius:7px;background:var(--surface);overflow:hidden}
+      #a07-kons .a07-fl{height:100%;border-radius:7px}
+      #a07-kons .a07-race{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px}
+      #a07-kons .a07-race span{width:12px;height:12px;border-radius:3px}
+      #a07-kons svg.a07-sv{width:100%;max-width:360px;display:block;margin:0 auto;cursor:pointer}
+    </style>
+    <h4 style="margin-top:0">:ik-tarozi: Konsensus laboratoriyasi</h4>
+    <div class="a07-tabs"><button type="button" class="btn sm primary" data-t="pow">1. PoW: hujum poygasi</button><button type="button" class="btn sm" data-t="bft">2. PBFT: Vizantiya tugunlari</button></div>
+    <div class="a07-p on" data-p="pow">
+      <div class="a07-ctl">
+        <label>Hujumchi ulushi q: <b class="a07-qv">25</b> % <input type="range" class="a07-q" min="5" max="45" step="5" value="25"></label>
+        <label>Tasdiqlar z <select class="a07-z"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>8</option><option>10</option></select></label>
+        <button type="button" class="btn sm primary a07-run">3000 ta poyga</button>
+      </div>
+      <div class="a07-res"></div>
+      <div class="a07-out a07-o1">«3000 ta poyga» tugmasini bosing.</div>
+    </div>
+    <div class="a07-p" data-p="bft">
+      <div class="a07-ctl">
+        <label>Tugunlar soni n <select class="a07-n"><option>4</option><option>5</option><option selected>7</option><option>10</option><option>13</option></select></label>
+        <button type="button" class="btn sm a07-clr">Hammasini halol qilish</button>
+      </div>
+      <svg class="a07-sv" viewBox="0 0 300 300" role="img" aria-label="PBFT tugunlari"></svg>
+      <div class="a07-out a07-o2"></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a07-kons'); if(!w) return;
+    function q(s){return w.querySelector(s)}
+    w.querySelectorAll('.a07-tabs button').forEach(function(b){b.addEventListener('click',function(){w.querySelectorAll('.a07-tabs button').forEach(function(x){x.classList.toggle('primary',x===b)});w.querySelectorAll('.a07-p').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-p')===b.getAttribute('data-t'))});});});
+    function fact(k){var r=1;for(var i=2;i<=k;i++)r*=i;return r}
+    function nak(qq,z){var p=1-qq;if(qq>=p)return 1;var lam=z*qq/p,s=1;for(var k=0;k<=z;k++)s-=Math.exp(-lam)*Math.pow(lam,k)/fact(k)*(1-Math.pow(qq/p,z-k));return s}
+    q('.a07-q').addEventListener('input',function(){q('.a07-qv').textContent=this.value});
+    q('.a07-run').addEventListener('click',function(){
+      var qq=+q('.a07-q').value/100, z=+q('.a07-z').value, N=3000, win=0, sample=null;
+      for(var r=0;r<N;r++){
+        var h=0,k=0,seq=[];
+        while(h<z){if(Math.random()<qq){k++;seq.push(1)}else{h++;seq.push(0)}}
+        var ok=false;
+        if(k>=z) ok=true; else {var d=z-k,st=0;while(d>0&&d<40&&st<4000){if(Math.random()<qq){d--;seq.push(1)}else{d++;seq.push(0)}st++}ok=(d===0)}
+        if(ok)win++; if(r===0)sample={s:seq,ok:ok};
+      }
+      var emp=win/N, th=nak(qq,z);
+      function bar(lbl,v,c){return '<div>'+lbl+'</div><div class="a07-tr"><div class="a07-fl" style="width:'+(v*100).toFixed(1)+'%;background:'+c+'"></div></div><div>'+(v*100).toFixed(2)+' %</div>'}
+      q('.a07-res').innerHTML='<div class="a07-bars">'+bar('Monte-Karlo',emp,'var(--warn)')+bar('Nakamoto bahosi',th,'var(--accent)')+'</div><div class="a07-race">'+sample.s.slice(0,120).map(function(x){return '<span style="background:'+(x?'var(--bad)':'var(--ok)')+'" title="'+(x?'hujumchi bloki':'halol blok')+'"></span>'}).join('')+'</div>';
+      q('.a07-o1').textContent='q = '+(qq*100)+' %, z = '+z+': hujumchi '+N+' poygadan '+win+' tasida yetib oldi.\nBirinchi poyga ('+(sample.ok?'hujumchi yutdi':'halol tarmoq yutdi')+'): yashil — halol blok, qizil — hujumchi bloki.\nEslatma: Nakamoto hujumchi bloklarini Puasson taqsimoti bilan taxminlagan; aniq jarayon (simulyatsiya) biroz yuqoriroq ehtimol berishi mumkin.';
+    });
+    var faulty={};
+    function drawB(){
+      var n=+q('.a07-n').value, sv=q('.a07-sv'), cx=150,cy=150,R=115, h='';
+      for(var i=0;i<n;i++){var a=-Math.PI/2+2*Math.PI*i/n, x=cx+R*Math.cos(a), y=cy+R*Math.sin(a);
+        for(var j=i+1;j<n;j++){var b=-Math.PI/2+2*Math.PI*j/n;h+='<line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+(cx+R*Math.cos(b)).toFixed(1)+'" y2="'+(cy+R*Math.sin(b)).toFixed(1)+'" stroke="#22E3A0" stroke-opacity=".12"/>';}}
+      for(i=0;i<n;i++){var a2=-Math.PI/2+2*Math.PI*i/n, x2=cx+R*Math.cos(a2), y2=cy+R*Math.sin(a2), f=!!faulty[i];
+        h+='<g data-i="'+i+'"><circle cx="'+x2.toFixed(1)+'" cy="'+y2.toFixed(1)+'" r="17" fill="'+(f?'#FB718533':'#22E3A022')+'" stroke="'+(f?'#FB7185':'#22E3A0')+'" stroke-width="2"/><text x="'+x2.toFixed(1)+'" y="'+(y2+4).toFixed(1)+'" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="'+(f?'#FB7185':'#22E3A0')+'">'+(f?'B':'')+(i+1)+'</text></g>';}
+      h+='<text x="150" y="155" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#A7B4BC">tugunni bosing</text>';
+      sv.innerHTML=h;
+      var f=0;for(i=0;i<n;i++)if(faulty[i])f++;
+      var fm=Math.floor((n-1)/3), Q=2*fm+1, inter=2*Q-n-f, live=n-f;
+      q('.a07-o2').textContent='n = '+n+', Vizantiya tugunlari f = '+f+'\nf_max = ⌊(n − 1)/3⌋ = '+fm+', kvorum Q = 2·f_max + 1 = '+Q+'\n'+
+        'Xavfsizlik (safety): ikki kvorum kesishmasidagi halol tugunlar ≥ 2Q − n − f = '+inter+(inter>=1?' ≥ 1':' < 1')+' → '+(inter>=1?'✓ ikki xil qaror qabul qilinmaydi':'✗ yolg‘onchilar ikki guruhga turlicha «ha» deb, ikki xil blokni tasdiqlatishi mumkin')+'\n'+
+        'Jonlilik (liveness): halol tugunlar n − f = '+live+(live>=Q?' ≥ ':' < ')+'Q = '+Q+' → '+(live>=Q?'✓ tizim yangi bloklarni qabul qila oladi':'✗ kvorum yig‘ilmaydi, tizim to‘xtaydi')+'\n'+
+        (f>fm?'Xulosa: f > f_max — PBFT kafolatlari endi amal qilmaydi.':'Xulosa: f ≤ f_max — PBFT xavfsiz ishlaydi.');
+    }
+    q('.a07-sv').addEventListener('click',function(e){var g=e.target.closest('g[data-i]');if(!g)return;var i=+g.getAttribute('data-i');faulty[i]=!faulty[i];drawB();});
+    q('.a07-n').addEventListener('change',function(){faulty={};drawB();});
+    q('.a07-clr').addEventListener('click',function(){faulty={};drawB();});
+    drawB();
+  })();
+  </script>
+  <div class="w-trials" data-title="Laboratoriyada bashorat qiling"><script type="application/json">
+  [{"t":"Tasdiqlar ko‘paysa","task":"<p>1-panel: q = 25 %. Avval z = 1, keyin z = 6 bilan ishga tushiring.</p>","predict":{"q":"Hujum muvaffaqiyati qanday o‘zgaradi?","o":["Keskin kamayadi (o‘nlab foizdan bir necha foizgacha)","Deyarli o‘zgarmaydi","Oshadi","Nolga aniq teng bo‘ladi"],"a":0},"result":"z = 1 da taxminan har ikkinchi poyga, z = 6 da esa bir necha foiz (Nakamoto bahosi ≈ 5 %).","why":"Hujumchi z blok ortda qolgach, uning yetib olish ehtimoli (q/p)^z kabi kamayadi."},
+   {"t":"q yarimga yaqinlashsa","task":"<p>q = 45 %, z = 10.</p>","predict":{"q":"Natija?","o":["Ko‘p tasdiqqa qaramay hujum tez-tez muvaffaqiyatli","Hujum deyarli imkonsiz","Aniq 50 %","0 %"],"a":0},"result":"Ehtimol 60–70 % atrofida.","why":"q/p = 0,82 — 1 ga yaqin, shuning uchun ortda qolish deyarli «unutiladi». Taqsimlanganlik yo‘qolsa, tasdiqlar ham yordam bermaydi."},
+   {"t":"Uchinchi yolg‘onchi","task":"<p>2-panel: n = 7. Ikki tugunni, keyin uchinchisini Vizantiya qiling.</p>","predict":{"q":"Qachon xavfsizlik buziladi?","o":["3-tugun qo‘shilganda","1-tugundayoq","Hech qachon","Faqat 7 tasi bo‘lganda"],"a":0},"result":"f = 3 &gt; f_max = 2 — xavfsizlik va jonlilik buziladi.","why":"n = 7 uchun 2Q − n − f = 10 − 7 − 3 = 0: kvorumlar kesishmasida birorta ham halol tugun kafolatlanmaydi."}]
+  </script></div>
+
+  <div class="w-py" data-title="6. Eng og‘ir zanjirni tanlash" data-stdin="2\nhalol 2 2 2 2 2\nhujumchi 3 3" data-rows="12" data-desc="Kiritish: ajralishlar soni k, keyin k qator «nom d1 d2 …» (har blokning murakkabligi). Blok ishi 16^d. Har ajralish uchun «nom: m blok, ish=W», oxirida «Tanlandi: nom» (eng ko‘p ish; teng bo‘lsa nomi alifboda oldin keladigani).">
+  <script type="text/plain" class="kod">
+k = int(input())
+eng = None
+for _ in range(k):
+    qism = input().split()
+    # davom ettiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"2\nhalol 2 2 2 2 2\nhujumchi 3 3","out":"halol: 5 blok, ish=1280\nhujumchi: 2 blok, ish=8192\nTanlandi: hujumchi","nom":"kam, lekin og‘ir bloklar"},{"in":"3\nA 3 3 3\nB 3 3 3 3\nC 4 4","out":"A: 3 blok, ish=12288\nB: 4 blok, ish=16384\nC: 2 blok, ish=131072\nTanlandi: C","nom":"uch ajralish"},{"in":"2\nB 2 2\nA 2 2","out":"B: 2 blok, ish=512\nA: 2 blok, ish=512\nTanlandi: A","nom":"teng ish"}]</script>
+  <script type="text/plain" class="yechim">
+k = int(input())
+eng = None
+for _ in range(k):
+    qism = input().split()
+    nom = qism[0]
+    ish = sum(16 ** int(x) for x in qism[1:])
+    print(f"{nom}: {len(qism) - 1} blok, ish={ish}")
+    if eng is None or ish > eng[0] or (ish == eng[0] and nom < eng[1]):
+        eng = (ish, nom)
+print("Tanlandi:", eng[1])
+  </script></div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Birinchi testda tarmoq hujumchi zanjirini tanladi! Shuning uchun real tarmoqlarda murakkablik har tugun tomonidan qoida bo‘yicha tekshiriladi: hujumchi o‘zi xohlagan murakkablikni «e’lon qila olmaydi». Bizning soddalashtirilgan modelimizda bu tekshiruv yo‘q — xavfsizlik bahosida aynan shunday bo‘shliqlarni topish kerak.</p></div>
+
+  <div class="w-py" data-title="7. PBFT kvorumi" data-stdin="10\n4" data-rows="10" data-desc="Kiritish: tugunlar soni n va haqiqiy Vizantiya tugunlari soni f. «f_max: X», «kvorum: Q» chiqaring, so‘ng f ≤ f_max bo‘lsa «XAVFSIZ», aks holda «XAVF: kelishuv kafolatlanmaydi».">
+  <script type="text/plain" class="kod">
+n = int(input())
+f = int(input())
+# hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"10\n4","out":"f_max: 3\nkvorum: 7\nXAVF: kelishuv kafolatlanmaydi","nom":"n=10, f=4"},{"in":"4\n1","out":"f_max: 1\nkvorum: 3\nXAVFSIZ","nom":"n=4, f=1"},{"in":"7\n2","out":"f_max: 2\nkvorum: 5\nXAVFSIZ","nom":"n=7, f=2"},{"in":"3\n0","out":"f_max: 0\nkvorum: 1\nXAVFSIZ","nom":"n=3"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+f = int(input())
+fmax = (n - 1) // 3
+print("f_max:", fmax)
+print("kvorum:", 2 * fmax + 1)
+if f <= fmax:
+    print("XAVFSIZ")
+else:
+    print("XAVF: kelishuv kafolatlanmaydi")
+  </script></div>
+
+  <div class="w-py" data-title="8. PoS: validatorni garov bo‘yicha tanlash" data-stdin="3\nAli 50\nVali 30\nGul 20\nblok\n5" data-rows="16" data-desc="Kiritish: validatorlar soni n, n qator «nom garov», urug‘ (seed) satri, slotlar soni m. Har slot s (1..m) uchun r = int(SHA-256(seed + str(s)), 16) mod jami_garov; validatorlarni berilgan tartibda garovlarini qo‘shib borib, r &lt; yig‘indi bo‘lgan birinchisini tanlang. «slot s: nom» chiqaring.">
+  <script type="text/plain" class="kod">
+import hashlib
+n = int(input())
+val = []
+for _ in range(n):
+    nom, garov = input().split()
+    val.append((nom, int(garov)))
+seed = input()
+m = int(input())
+# tanlang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\nAli 50\nVali 30\nGul 20\nblok\n5","out":"slot 1: Gul\nslot 2: Gul\nslot 3: Vali\nslot 4: Gul\nslot 5: Gul","nom":"3 validator"},{"in":"2\nA 1\nB 99\nx\n4","out":"slot 1: B\nslot 2: B\nslot 3: B\nslot 4: B","nom":"garov konsentratsiyasi"}]</script>
+  <script type="text/plain" class="yechim">
+import hashlib
+n = int(input())
+val = []
+for _ in range(n):
+    nom, garov = input().split()
+    val.append((nom, int(garov)))
+seed = input()
+m = int(input())
+jami = sum(g for _, g in val)
+for slot in range(1, m + 1):
+    r = int(hashlib.sha256(f"{seed}{slot}".encode()).hexdigest(), 16) % jami
+    s = 0
+    for nom, g in val:
+        s += g
+        if r < s:
+            print(f"slot {slot}: {nom}")
+            break
+  </script></div>
+  <p><b>Muhokama:</b> 1-testda eng kam garovli Gul 5 slotdan 4 tasini oldi — bu tasodif; slotlar ko‘paysa, ulushlar garovga yaqinlashadi (katta sonlar qonuni). Real PoS da urug‘ni hech bir validator oldindan bilmasligi va o‘zgartira olmasligi kerak — aks holda u o‘ziga qulay urug‘ tanlaydi. Shuning uchun urug‘ ko‘plab ishtirokchilar hissasidan taqsimlangan tarzda yig‘iladi (masalan, RANDAO).</p>
+</section>
+
+<section class="sec" data-toc="Xavfsizlikni baholash" data-sub="7.5-mavzu">
+  <h2>Blokcheyn tizimining asosiy xavfsizlik xususiyatlarini amaliy misol orqali baholash</h2>
+  <p class="lead-p">Endi to‘plangan bilimni real ssenariyga qo‘llaymiz: «Vodiy universitetlari diplom reyestri» (shartli) — 4 universitet tuguni, PoW (d = 4), har kuni bitta blok.</p>
+  <h3>Namunaviy topshiriq. Baholash varaqasi</h3>
+  <div class="table-wrap"><div class="cap">7.5-jadval. Diplom reyestri xavfsizligini baholash</div>
+  <table><thead><tr><th>Xususiyat</th><th>Savol</th><th>Topilma</th><th>Baho</th></tr></thead><tbody>
+    <tr><td>Yaxlitlik</td><td>Yozuvni yashirincha o‘zgartirib bo‘ladimi?</td><td>Xesh zanjiri va validator o‘zgarishni ushlaydi</td><td>Yaxshi</td></tr>
+    <tr><td>Konsensus chidamliligi</td><td>Nechta tugun buzilsa tizim aldanadi?</td><td>Atigi 4 tugun, PoW: bitta universitet katta GPU klaster bilan ko‘pchilik quvvatni egallashi mumkin</td><td>Zaif</td></tr>
+    <tr><td>Konsensus turi mosligi</td><td>Ishtirokchilar ma’lummi?</td><td>Ha — PoW o‘rniga konsorsium uchun PBFT (n = 4 → f = 1) mosroq va energiya tejaydi</td><td>Takomillashtirish</td></tr>
+    <tr><td>Autentifikatsiya</td><td>Yozuvni kim qo‘sha oladi?</td><td>Tranzaksiyalar imzolanmagan bo‘lsa, istalgan tugun soxta diplom qo‘shadi</td><td>Kritik</td></tr>
+    <tr><td>Maxfiylik</td><td>Reyestrda shaxsiy ma’lumot bormi?</td><td>Faqat fayl xeshi saqlanishi kerak, F.I.Sh. emas</td><td>Talab</td></tr>
+    <tr><td>Mavjudlik</td><td>Bitta tugun o‘chsa?</td><td>Qolgan 3 tasi ishlaydi; PBFT da 1 nosozlikka chidaydi</td><td>Yaxshi</td></tr>
+  </tbody></table></div>
+  <div class="w-py" data-title="9. Ikki marta sarflash xavfini baholash" data-stdin="30\n6" data-rows="14" data-desc="Kiritish: eng katta qazuvchi ulushi q (%) va kutilgan tasdiqlar z. Nakamoto formulasi bo‘yicha P ni 6 xona bilan «P = …» ko‘rinishida chiqaring (q ≥ 50 % bo‘lsa 1). So‘ng baho: P &lt; 0.001 — «Baho: YUQORI», P &lt; 0.05 — «Baho: O‘RTA», aks holda «Baho: PAST».">
+  <script type="text/plain" class="kod">
+import math
+q = float(input()) / 100
+z = int(input())
+p = 1 - q
+# hisoblang va baholang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"30\n6","out":"P = 0.132111\nBaho: PAST","nom":"q=30 %, z=6"},{"in":"10\n6","out":"P = 0.000243\nBaho: YUQORI","nom":"q=10 %, z=6"},{"in":"25\n2","out":"P = 0.315444\nBaho: PAST","nom":"q=25 %, z=2"},{"in":"51\n100","out":"P = 1.000000\nBaho: PAST","nom":"ko‘pchilik"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+q = float(input()) / 100
+z = int(input())
+p = 1 - q
+if q >= p:
+    P = 1.0
+else:
+    lam = z * q / p
+    P = 1.0
+    for k in range(z + 1):
+        P -= math.exp(-lam) * lam ** k / math.factorial(k) * (1 - (q / p) ** (z - k))
+print(f"P = {P:.6f}")
+if P < 0.001:
+    print("Baho: YUQORI")
+elif P < 0.05:
+    print("Baho: O‘RTA")
+else:
+    print("Baho: PAST")
+  </script></div>
+  <div class="w-quiz" data-title="10. Takomillashtirish choralari"><script type="application/json">
+  [{"q":"Diplom reyestrida eng kritik kamchilik qaysi?","o":["Tranzaksiyalar imzolanmagan — soxta yozuv qo‘shish mumkin","Blok har kuni qaziladi","SHA-256 ishlatiladi","4 ta tugun bor"],"a":0,"e":"Yozuvni kim qo‘shganini isbotlab bo‘lmasa, yaxlitlik ham ma’nosiz: soxta yozuv «o‘zgarmas» bo‘lib qoladi."},
+   {"q":"Ishtirokchilari ma’lum konsorsium uchun qaysi konsensus mosroq?","o":["PBFT","Ochiq PoW","Konsensussiz","Faqat Raft (Vizantiya nosozliklari kutilsa ham)"],"a":0,"e":"Ma’lum tugunlar, deterministik yakuniylik, energiya sarfi yo‘q."},
+   {"q":"Reyestrga nima yozilishi kerak?","o":["Diplom faylining xeshi va universitet imzosi","Talabaning to‘liq shaxsiy ma’lumotlari","Diplomning PDF fayli","Talaba paroli"],"a":0,"e":"Xesh tekshirishga yetarli va shaxsiy ma’lumotni oshkor qilmaydi; blokcheyndan ma’lumotni o‘chirib bo‘lmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Xeshni <code>f"{i}{prev}{data}{nonce}"</code> — ajratuvchisiz qurish</td><td>«1»+«23» va «12»+«3» bir xil qator beradi — noaniqlik (ambiguity) hujumi</td><td>Ajratuvchi yoki qat’iy uzunlikdagi maydonlar</td></tr>
+    <tr><td>Validatorda faqat oldingi xeshni tekshirish</td><td>Ma’lumoti o‘zgartirilgan, lekin bog‘lanishi to‘g‘ri blok o‘tib ketadi</td><td>Uchala tekshiruv: xesh, murakkablik, bog‘lanish</td></tr>
+    <tr><td>Xeshlarni <code>h[:12]</code> bilan solishtirish</td><td>Qisqartirilgan xeshda to‘qnashuv topish ancha oson</td><td>Har doim to‘liq 64 belgi</td></tr>
+    <tr><td><code>nonce</code> ni sikl ichida 0 ga qaytarmaslik</td><td>Keyingi blok qazish noto‘g‘ri nonce’dan boshlanadi (testlar mos kelmaydi)</td><td>Har blok uchun <code>nonce = 0</code></td></tr>
+    <tr><td>«Eng uzun zanjir» deb bloklar sonini sanash</td><td>Kam ishli uzun zanjir tanlanadi</td><td>Jami ish bo‘yicha tanlash</td></tr>
+    <tr><td>n = 3 tugunli BFT tarmoq qurish</td><td>Birorta ham Vizantiya tuguniga chidamaydi</td><td>Kamida n = 3f + 1 = 4</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: nonce oralig‘ini bo‘lib parallel qazish</h3>
+    <p>Qazuvchi fermada K ta ishchi (GPU) bor. Nonce maydoni <b>uzluksiz oraliqlarga</b> bo‘linadi: i-ishchi (0 dan) <code>[i·R, (i+1)·R)</code> oralig‘ini tekshiradi. Xesh: <code>SHA-256(ma’lumot + str(nonce))</code>, shart — «0»·d bilan boshlanish. Kiritish: ma’lumot, d, K, R. <span class="xp">+60 XP</span></p>
+    <ul>
+      <li>Har ishchi o‘z oralig‘ida <b>birinchi</b> mos nonce’ni izlaydi: <code>ishchi i: nonce N (s qadam)</code>, bu yerda s — oraliq boshidan qadamlar soni (1 dan); topmasa <code>ishchi i: topilmadi</code>.</li>
+      <li>Hamma ishchilar bir vaqtda ishlaydi, shuning uchun g‘olib — <b>eng kam qadam</b> qilgan ishchi (teng bo‘lsa kichik raqamlisi): <code>G‘olib: ishchi i, nonce N</code>.</li>
+      <li><code>Ketma-ket qadam: X</code> — bitta ishchi 0 dan izlaganda nechta qadam kerak bo‘lardi (eng kichik topilgan nonce + 1); <code>Parallel qadam: Y</code>; <code>Tezlanish: X/Y</code> (2 xona).</li>
+      <li>Hech kim topmasa — <code>Topilmadi: oraliqni kengaytiring</code>.</li>
+    </ul>
+    <div class="w-py" data-title="Parallel qazish fermasi" data-stdin="blok-7\n3\n4\n3000" data-rows="24">
+    <script type="text/plain" class="kod">
+import hashlib
+data = input()
+d = int(input())
+K = int(input())
+R = int(input())
+# har ishchi o'z oralig'ini tekshiradi (simulyatsiya)
+    </script>
+    <script type="application/json" class="testlar">[{"in":"blok-7\n3\n4\n3000","out":"ishchi 1: topilmadi\nishchi 2: topilmadi\nishchi 3: topilmadi\nishchi 4: nonce 9917 (918 qadam)\nG‘olib: ishchi 4, nonce 9917\nKetma-ket qadam: 9918\nParallel qadam: 918\nTezlanish: 10.80","nom":"superchiziqli omad"},{"in":"Andijon\n3\n4\n100","out":"ishchi 1: topilmadi\nishchi 2: topilmadi\nishchi 3: nonce 218 (19 qadam)\nishchi 4: nonce 351 (52 qadam)\nG‘olib: ishchi 3, nonce 218\nKetma-ket qadam: 219\nParallel qadam: 19\nTezlanish: 11.53","nom":"ikki ishchi topdi"},{"in":"ADU\n2\n3\n100","out":"ishchi 1: topilmadi\nishchi 2: nonce 139 (40 qadam)\nishchi 3: nonce 271 (72 qadam)\nG‘olib: ishchi 2, nonce 139\nKetma-ket qadam: 140\nParallel qadam: 40\nTezlanish: 3.50","nom":"d = 2"},{"in":"x\n4\n2\n10","out":"ishchi 1: topilmadi\nishchi 2: topilmadi\nTopilmadi: oraliqni kengaytiring","nom":"topilmadi"}]</script>
+    <script type="text/plain" class="yechim">
+import hashlib
+data = input()
+d = int(input())
+K = int(input())
+R = int(input())
+natija = []
+for i in range(K):
+    topildi = None
+    for off in range(R):
+        n = i * R + off
+        if hashlib.sha256(f"{data}{n}".encode()).hexdigest().startswith("0" * d):
+            topildi = (off, n)
+            break
+    natija.append(topildi)
+    print(f"ishchi {i + 1}:", f"nonce {topildi[1]} ({topildi[0] + 1} qadam)" if topildi else "topilmadi")
+topilganlar = [(t[0], i, t[1]) for i, t in enumerate(natija) if t]
+if not topilganlar:
+    print("Topilmadi: oraliqni kengaytiring")
+else:
+    off, i, n = min(topilganlar)
+    eng_kichik = min(t[2] for t in topilganlar)
+    print(f"G‘olib: ishchi {i + 1}, nonce {n}")
+    print(f"Ketma-ket qadam: {eng_kichik + 1}")
+    print(f"Parallel qadam: {off + 1}")
+    print(f"Tezlanish: {(eng_kichik + 1) / (off + 1):.2f}")
+    </script></div>
+    <p><b>Muhokama:</b> 4 ta ishchi 10,8 marta tezlanish berdi — «superchiziqli»! Bu omad: mos nonce tasodifan 4-oraliq boshiga yaqin chiqdi. O‘rtacha hisobda tezlanish ≈ K ga teng, chunki mos nonce’lar tasodifiy taqsimlangan. 5-ma’ruzadagi simulyatorda ishchilar nonce’larni <b>navbatma-navbat</b> (0, K, 2K…) olgan edi — u yerda tezlanish doim aniq ≈ K. Qaysi bo‘lish usuli yuk muvozanati, ishchilar orasidagi aloqa (topilganda boshqalarni to‘xtatish signali) va oraliq tugab qolishi jihatidan qulayroq? Real ASIC’lar uchun nonce maydoni (32 bit) juda tez tugaydi — shuning uchun qazuvchilar blok shablonining boshqa maydonlarini (masalan, coinbase tranzaksiyasidagi qo‘shimcha nonce) ham o‘zgartiradi.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"d = 3 da bitta xeshning mos kelish ehtimoli?","o":["1/4096","1/3","1/256","1/65536"],"a":0,"e":"16⁻³ = 1/4096."},
+   {"q":"Validator tekshiruvlarining to‘g‘ri tartibi?","o":["Xesh qayta hisobi → murakkablik → oldingi xesh bog‘lanishi","Faqat oldingi xesh","Murakkablik → imzo → hech narsa","Faqat bloklar soni"],"a":0,"e":"Har tekshiruv hujumchining keyingi «yashirish» qadamini ushlaydi."},
+   {"q":"Ajralishda tugunlar qaysi zanjirni tanlaydi?","o":["Jami ishi eng ko‘p zanjirni","Eng ko‘p blokli zanjirni har doim","Birinchi ko‘rganini abadiy","Tasodifiyni"],"a":0,"e":"Eng og‘ir zanjir qoidasi."},
+   {"q":"n = 13 tugunli PBFT nechta Vizantiya tuguniga chidaydi?","o":["4","3","6","13"],"a":0,"e":"⌊12/3⌋ = 4, kvorum 9."},
+   {"q":"Nonce oralig‘ini K ishchiga bo‘lganda o‘rtacha tezlanish?","o":["≈ K","Har doim aniq K dan ko‘p","1","K²"],"a":0,"e":"Alohida tajribada omad tufayli ko‘p yoki kam bo‘lishi mumkin, o‘rtacha ≈ K."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Blokcheyn tuguni qanday ish siklini bajaradi?</summary><p>Tranzaksiyani qabul qilib tekshiradi, mempool’ga qo‘yadi, blok nomzodini tuzadi, qazadi (yoki tanlanishini kutadi), blokni tarqatadi, boshqalarning bloklarini tekshirib zanjirga qo‘shadi.</p></details>
+    <details class="qa"><summary>Nega xeshlanadigan qatorda maydonlar orasiga ajratuvchi qo‘yiladi?</summary><p>Aks holda turli maydonlar kombinatsiyasi bir xil qator berishi mumkin va hujumchi ma’noni o‘zgartirib, xeshni saqlab qoladi.</p></details>
+    <details class="qa"><summary>Validator qaysi uchta tekshiruvni bajaradi va ular qaysi hujumni ushlaydi?</summary><p>Xesh qayta hisobi (ma’lumot o‘zgarishi), murakkablik (qazilmagan blok), bog‘lanish (keyingi bloklar qayta qazilmagan).</p></details>
+    <details class="qa"><summary>Zanjirni tekshirishni qanday parallellashtirish mumkin?</summary><p>Har blokning xesh va murakkablik tekshiruvi mustaqil; bog‘lanish tekshiruvi faqat qo‘shni blok xeshini talab qiladi. Zanjir bo‘laklarga bo‘linib ishchilarga beriladi, chegaradagi bog‘lanishlar oxirida tekshiriladi.</p></details>
+    <details class="qa"><summary>Eng og‘ir zanjir qoidasi nima uchun «eng uzun zanjir»dan to‘g‘riroq?</summary><p>Xavfsizlik bloklar soniga emas, sarflangan ishga tayanadi; aks holda yengil bloklarni tez yasab uzun zanjir qurish mumkin bo‘lardi.</p></details>
+    <details class="qa"><summary>PBFT da n ≥ 3f + 1 sharti qayerdan keladi?</summary><p>Ikki kvorum (2f + 1) kesishmasida kamida f + 1 tugun bo‘ladi, ulardan kamida bittasi halol — ikki xil qaror qabul qilinmaydi; shu bilan birga n − f halol tugun kvorum yig‘a oladi.</p></details>
+    <details class="qa"><summary>PoS da validatorni tanlashda urug‘ (seed) nima uchun muhim?</summary><p>Urug‘ni oldindan bilgan yoki boshqara oladigan validator o‘ziga qulay tanlovni ta’minlaydi; shuning uchun u taqsimlangan va manipulyatsiyaga chidamli usulda yig‘iladi.</p></details>
+    <details class="qa"><summary>Diplom reyestri misolida qaysi kamchiliklar topildi va qanday tuzatiladi?</summary><p>Tugunlar kam va PoW mos emas → PBFT; tranzaksiyalar imzosiz → universitet imzolari; shaxsiy ma’lumot → faqat xesh saqlash.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (6 soat): <b>«Parallel algoritmlarni ishlab chiqish va masalalarni parallellashtirish usullari»</b>.</p>
+  <p>Ushbu amaliyot bilan bog‘lab bajaring: variantingizdagi blokcheyn ilovasi uchun (1) tugunlar sxemasi va konsensus tanlovi (asoslangan); (2) darsdagi 3- va 4-topshiriq dasturlarini birlashtirib, o‘z ma’lumotlaringiz bilan 5 blokli zanjir quring va 3 xil buzilishni validatorda ko‘rsating; (3) zanjirni tekshirish yoki qazish vazifasini parallellashtirish sxemasini tuzing: bo‘lish usuli (navbatma-navbat yoki oraliqlar), aloqa (topilganda to‘xtatish), yuk muvozanati, Amdal bahosi; (4) 7.5-jadval kabi baholash varaqasini to‘ldiring.</p>
+  <div class="w-variant" data-title="Individual topshiriq: blokcheyn ilovasi"><script type="application/json">
+  ["Universitet diplomlari reyestri (5 universitet)","Dori partiyalarini kuzatish (ishlab chiqaruvchi, ombor, dorixona)","Paxta klasteri ta’minot zanjiri","Avtomobil yurgan masofasi tarixi (STO va YHXB)","Banklararo kliring konsorsiumi","SIEM loglari yaxlitligi (3 ta SOC)","Talabalar kengashi saylovi","Ko‘chmas mulk kadastri yozuvlari","Mualliflik huquqi vaqt belgilari (musiqa studiyalari)","Elektr energiyasi P2P savdosi (mahalla quyosh panellari)","Laboratoriya tahlil natijalari reyestri (klinikalar)","Davlat xaridlari tender takliflari"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Tugunlar sxemasi va konsensus tanlovi asoslangan</td><td>1</td></tr>
+    <tr><td>5 blokli zanjir va 3 buzilish validatorda ko‘rsatilgan</td><td>1,5</td></tr>
+    <tr><td>Parallellashtirish sxemasi, Amdal bahosi, yuk muvozanati</td><td>1,5</td></tr>
+    <tr><td>Baholash varaqasi va takomillashtirish choralari</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Blok xeshi</b>Ajratuvchili qator, to‘liq 64 belgi; nonce o‘zgarsa xesh butunlay o‘zgaradi.</div>
+    <div><b>PoW</b>O‘rtacha 16^d urinish; har qo‘shimcha nol ishni 16 baravar oshiradi.</div>
+    <div><b>Validator</b>Xesh → murakkablik → bog‘lanish; har biri boshqa hujumchini ushlaydi.</div>
+    <div><b>Konsensus</b>Eng og‘ir zanjir; PBFT: n ≥ 3f + 1, kvorum 2f + 1; PoS: garovga mutanosib tanlov.</div>
+    <div><b>51 %</b>Hujum ehtimoli tasdiqlar bilan kamayadi, lekin q → 50 % da tasdiqlar ham yordam bermaydi.</div>
+    <div><b>Baholash</b>Yaxlitlik yaxshi bo‘lsa ham, imzosiz kirish va noto‘g‘ri konsensus butun tizimni zaif qiladi.</div>
+    <div><b>Parallel qazish</b>Nonce maydonini bo‘lish o‘rtacha ≈ K tezlanish beradi; alohida holatda omad hal qiladi.</div>
+  </div>
+</section>

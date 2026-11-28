@@ -1,0 +1,482 @@
+<!--meta
+{
+  "lead": "Bugun siz shartli «BozorGo» marketplace’ining xavfsizlik muhandisisiz. Buyurtma hayot siklini tekshiruvchi holatlar mashinasini, kardingni ushlovchi tezlik qoidasini, tuzli parol xeshini tekshirishni va takroriy to‘lovlarni to‘xtatuvchi idempotentlik kalitlarini yozasiz. Eng qiziq qism — <b>poyga holati</b> simulyatori: bir vaqtda kelgan ikki parallel so‘rov qanday qilib balansdan ikki marta pul yechishini ko‘rasiz va uni qulf hamda atomar amal bilan tuzatasiz.",
+  "goals": [
+    "e-tijorat tizimining komponentlari va buyurtma hayot siklini tahlil qilib, ruxsat etilmagan holat o‘tishlarini aniqlay olasiz",
+    "to‘lov va foydalanuvchi ma’lumotlariga tahdidlarni aniqlab, karding uchun tezlik qoidasini dasturlay olasiz",
+    "tuzli PBKDF2 yozuvi asosida parolni xavfsiz tekshira olasiz",
+    "parallel so‘rovlardagi poyga holatini (race condition) tushuntirib, uni qulf va atomar amal bilan bartaraf eta olasiz",
+    "idempotentlik kalitlari bilan takroriy to‘lovlarni oldini oluvchi dastur yoza olasiz",
+    "kompleks himoya choralarini vaznli baholash modeli asosida baholay olasiz"
+  ],
+  "z": "Bir so‘rov — bir to‘lov",
+  "pyto": "Parallel tizimda «avval tekshiraman, keyin yozaman» degan ikki qadam orasida <b>boshqa oqim kirib qolishi mumkin</b>. Pul bilan ishlaganda har doim so‘rang: «Agar bu so‘rov bir vaqtning o‘zida ikki marta kelsa-chi?»"
+}
+-->
+<div class="hook"><b class="q">Qanday qilib 100 ming so‘mlik hamyondan 140 ming so‘m yechiladi?</b><p>Foydalanuvchi «To‘lash» tugmasini ikki marta tez bosdi yoki skript bir vaqtda ikkita so‘rov yubordi. Ikkala so‘rov ham «balans 100 000, 70 000 yechish mumkin» deb tekshiruvdan o‘tdi va ikkalasi ham pul yechdi. Bu xayoliy xato emas — parallel tizimlardagi <b>poyga holati</b> (race condition) bonuslar, promo kodlar va hamyonlarda qayta-qayta topilgan. Bugun uni o‘z ko‘zingiz bilan ko‘rasiz va tuzatasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Holatlar mashinasi (state machine)","d":"Obyekt (buyurtma) qaysi holatlarda bo‘lishi va qaysi holatdan qaysisiga o‘tishi mumkinligini belgilovchi model."},
+   {"t":"Poyga holati (race condition)","d":"Natija parallel oqimlar amallarining bajarilish tartibiga bog‘liq bo‘lib qolgan xato. Masalan, «tekshir → yoz» orasiga boshqa oqim kirib oladi."},
+   {"t":"Kritik seksiya","d":"Bir vaqtda faqat bitta oqim bajarishi kerak bo‘lgan kod qismi (balansni o‘qish-tekshirish-yozish)."},
+   {"t":"Mutex (qulf)","d":"Kritik seksiyaga faqat bitta oqimni kiritadigan sinxronlash vositasi: kirishda olinadi, chiqishda bo‘shatiladi."},
+   {"t":"Atomar amal","d":"Bo‘linmas amal: yoki to‘liq bajariladi, yoki umuman bajarilmaydi; o‘rtasiga boshqa amal kira olmaydi."},
+   {"t":"Idempotentlik kaliti","d":"So‘rovning noyob identifikatori. Bir xil kalit bilan takroriy so‘rov yangi to‘lov yaratmaydi, oldingi natijani qaytaradi."},
+   {"t":"Tuz (salt)","d":"Har bir foydalanuvchi uchun tasodifiy qiymat; parol xeshiga qo‘shiladi va bir xil parollar bir xil xesh berishiga yo‘l qo‘ymaydi."},
+   {"t":"Tezlik qoidasi (velocity rule)","d":"Qisqa vaqt ichida bir karta yoki qurilmadan juda ko‘p operatsiya bo‘lsa, shubha belgisini qo‘yuvchi firibgarlikka qarshi qoida."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="6.1-mavzu">
+  <h2>Elektron tijorat xavfsizligi: tahdidlar, muammolar va himoyalash usullari</h2>
+  <p class="lead-p">6-ma’ruzada e-tijorat arxitekturasi, unga xos tahdidlar, to‘lov himoyasi va xavfsizlikning hayotiy sikli o‘rganildi. Amaliyot uchun asosiy qoidalarni eslaymiz.</p>
+  <div class="table-wrap"><div class="cap">6.1-jadval. Tahdid → himoya usuli (qisqa eslatma)</div>
+  <table><thead><tr><th>Tahdid</th><th>Himoya usuli</th><th>Bugun nima qilamiz</th></tr></thead><tbody>
+    <tr><td>Buyurtma holatini soxtalashtirish (to‘lanmagan buyurtmani jo‘natish)</td><td>Server tomonda holatlar mashinasi</td><td>O‘tishlar validatori</td></tr>
+    <tr><td>Karding</td><td>3-D Secure, tezlik qoidalari, skoring</td><td>Tezlik qoidasi dasturi</td></tr>
+    <tr><td>Parollar bazasi sizishi</td><td>Tuzli sekin xesh</td><td>PBKDF2 yozuvini tekshirish</td></tr>
+    <tr><td>Ikki marta yechish, promo kodni qayta ishlatish</td><td>Qulflar, atomar tranzaksiyalar, idempotentlik</td><td>Poyga simulyatori, idempotentlik dasturi</td></tr>
+    <tr><td>Soxta to‘lov bildirishnomasi</td><td>HMAC imzosi</td><td>Boss levelda imzo tekshiruvi</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Ikki parallel so‘rov bitta balansni o‘qib, ikkalasi ham yozsa, birining o‘zgarishi «yo‘qolishi» mumkin.","a":true,"e":"Bu «yo‘qolgan yangilanish» (lost update) — poyga holatining klassik ko‘rinishi."},
+   {"s":"Tugmani bosilgandan keyin o‘chirib qo‘yish (frontend) poyga holatidan to‘liq himoya qiladi.","a":false,"e":"Hujumchi so‘rovlarni to‘g‘ridan-to‘g‘ri API’ga parallel yuboradi; himoya serverda bo‘lishi shart."},
+   {"s":"Tuz maxfiy saqlanishi shart, aks holda u foydasiz.","a":false,"e":"Tuz xesh yonida ochiq saqlanadi; uning vazifasi — har bir parol uchun alohida hisoblashni majburlash va tayyor jadvallardan (rainbow tables) himoyalash."},
+   {"s":"Idempotentlik kaliti tarmoq uzilib, mijoz so‘rovni qayta yuborganda ikki marta to‘lovni oldini oladi.","a":true,"e":"Server kalitni ko‘rib, oldingi natijani qaytaradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Komponentlar va jarayon" data-sub="6.2-mavzu">
+  <h2>Elektron tijorat tizimining asosiy komponentlari va ishlash jarayonini tahlil qilish</h2>
+  <p class="lead-p">BozorGo’da buyurtma bir nechta xizmat orqali o‘tadi: katalog, savatcha, buyurtmalar, to‘lov, ombor, yetkazish. Har bir xizmat buyurtmaning <b>holatini</b> o‘zgartiradi — xavfsizlik esa aynan noto‘g‘ri holat o‘tishlarini taqiqlashdan boshlanadi.</p>
+
+  <h3>Namunaviy topshiriq. Buyurtmaning hayot sikli</h3>
+  <ol class="steps">
+    <li><div class="st-title">Holatlarni sanang</div><p><code>yaratildi</code>, <code>tolandi</code>, <code>yuborildi</code>, <code>yetkazildi</code>, <code>bekor</code>, <code>qaytarildi</code>.</p></li>
+    <li><div class="st-title">Ruxsat etilgan o‘tishlar</div><p>yaratildi → tolandi | bekor; tolandi → yuborildi | bekor; yuborildi → yetkazildi; yetkazildi → qaytarildi. <code>bekor</code> va <code>qaytarildi</code> — yakuniy holatlar.</p></li>
+    <li><div class="st-title">Xavfli o‘tishlarni toping</div><p><code>yaratildi → yuborildi</code> — to‘lovsiz jo‘natish (firibgarlik!). <code>bekor → tolandi</code> — bekor qilingan buyurtmaga pul yechish. <code>yetkazildi → bekor</code> — tovar qo‘lda, pul qaytariladi.</p></li>
+    <li><div class="st-title">Kim o‘zgartiradi?</div><p>Har bir o‘tishni faqat bitta ishonchli xizmat bajaradi: <code>tolandi</code> — faqat imzosi tekshirilgan to‘lov bildirishnomasidan keyin; mijozning brauzeri esa hech qachon.</p></li>
+  </ol>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-order" data-title="1. Xavfsiz checkout tartibi" data-desc="BozorGo’dagi xarid jarayoni bosqichlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Xaridor tizimga kiradi (parol + MFA yangi qurilmada)","Savatcha serverda shakllanadi, narxlar bazadan olinadi","Buyurtma «yaratildi» holatida idempotentlik kaliti bilan saqlanadi","Xaridor to‘lov provayderi sahifasiga yo‘naltiriladi (karta do‘konga tushmaydi)","Emitent 3-D Secure orqali xaridorni tasdiqlaydi","Provayder HMAC imzoli bildirishnoma yuboradi, do‘kon imzoni tekshiradi","Buyurtma atomar ravishda «tolandi» holatiga o‘tadi va omborga topshiriq ketadi"]
+  </script></div>
+
+  <div class="w-py" data-title="2. Buyurtma holatlari validatori" data-stdin="yaratildi tolandi yuborildi yetkazildi" data-rows="16" data-desc="Bitta qatorda holatlar ketma-ketligi kiritiladi. Birinchi holat «yaratildi» bo‘lmasa — «Xato: boshlanish yaratildi emas». Ruxsat etilmagan birinchi o‘tish uchun «Xato: a -> b». Hammasi to‘g‘ri bo‘lsa — «To‘g‘ri».">
+  <script type="text/plain" class="kod">
+otish = {
+    "yaratildi": ["tolandi", "bekor"],
+    "tolandi": ["yuborildi", "bekor"],
+    "yuborildi": ["yetkazildi"],
+    "yetkazildi": ["qaytarildi"],
+    "bekor": [],
+    "qaytarildi": [],
+}
+h = input().split()
+  </script>
+  <script type="application/json" class="testlar">[{"in":"yaratildi tolandi yuborildi yetkazildi","out":"To‘g‘ri"},{"in":"yaratildi yuborildi","out":"Xato: yaratildi -> yuborildi","nom":"to‘lovsiz jo‘natish"},{"in":"yaratildi tolandi bekor tolandi","out":"Xato: bekor -> tolandi","nom":"bekordan keyin to‘lov"},{"in":"tolandi yuborildi","out":"Xato: boshlanish yaratildi emas"},{"in":"yaratildi tolandi yuborildi yetkazildi qaytarildi","out":"To‘g‘ri","nom":"qaytarish"}]</script>
+  <script type="text/plain" class="yechim">
+otish = {
+    "yaratildi": ["tolandi", "bekor"],
+    "tolandi": ["yuborildi", "bekor"],
+    "yuborildi": ["yetkazildi"],
+    "yetkazildi": ["qaytarildi"],
+    "bekor": [],
+    "qaytarildi": [],
+}
+h = input().split()
+if h[0] != "yaratildi":
+    print("Xato: boshlanish yaratildi emas")
+else:
+    for a, b in zip(h, h[1:]):
+        if b not in otish.get(a, []):
+            print(f"Xato: {a} -> {b}")
+            break
+    else:
+        print("To‘g‘ri")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="To‘lov tahdidlari" data-sub="6.3-mavzu">
+  <h2>Elektron to‘lovlar va foydalanuvchi ma’lumotlariga nisbatan mavjud xavfsizlik tahdidlarini aniqlash</h2>
+  <p class="lead-p">Tahdidlarni aniqlashning amaliy usuli — loglarga qarash: firibgarlik deyarli har doim «g‘ayrioddiy naqsh» qoldiradi.</p>
+
+  <h3>Namunaviy topshiriq. Karding naqshini topish</h3>
+  <p>BozorGo to‘lov logida bitta karta raqami (maskalangan) bilan 40 soniya ichida uchta 1 000 so‘mlik to‘lov urinishi bor. Haqiqiy xaridor bunday qilmaydi — bu karta «tirik»ligini sinash belgisi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Kalit bo‘yicha guruhlang</div><p>Operatsiyalarni karta (yoki qurilma, IP) bo‘yicha guruhlang.</p></li>
+    <li><div class="st-title">Vaqt bo‘yicha saralang</div><p>Loglar turli serverlardan keladi — tartib aralash bo‘lishi mumkin.</p></li>
+    <li><div class="st-title">Sirpanuvchi oyna</div><p>Ketma-ket 3 ta operatsiya 60 soniyaga sig‘sa (t<sub>i+2</sub> − t<sub>i</sub> ≤ 60) — shubha.</p></li>
+    <li><div class="st-title">Parallellashtirish</div><p>Har bir karta mustaqil tekshiriladi — kartalar ishchilarga taqsimlansa, millionlab operatsiya parallel tahlil qilinadi (bir karta — bir ishchi).</p></li>
+  </ol>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-quiz" data-title="3. Log yozuvi qaysi tahdidni ko‘rsatadi?"><script type="application/json">
+  [{"q":"Bitta IP’dan 10 daqiqada 4 000 ta turli login bilan kirish urinishi, 0,5% muvaffaqiyatli.","o":["Credential stuffing","Karding","Veb-skimming","Narx manipulyatsiyasi"],"a":0,"e":"Sizgan login-parollar ro‘yxati sinalmoqda."},
+   {"q":"Buyurtma so‘rovida <code>quantity=-3</code> va jami summa manfiy chiqqan.","o":["Kiritishni tekshirmaslik (narx/miqdor manipulyatsiyasi)","DDoS","Phishing","Spyware"],"a":0,"e":"Miqdor va narx faqat serverda, chegaralari bilan tekshirilishi kerak."},
+   {"q":"Bir foydalanuvchiga «birinchi xarid» bonusi 0,2 soniya ichida 5 marta berilgan.","o":["Poyga holati (race condition)","Karding","SQL in’ektsiya","Ransomware"],"a":0,"e":"Parallel so‘rovlar «bonus olinganmi?» tekshiruvidan bir vaqtda o‘tgan."},
+   {"q":"Admin paneliga kirish yangi mamlakatdan, tunda, yangi qurilmadan, MFA so‘ralmasdan bo‘lgan.","o":["Hisobni egallash (ATO) shubhasi","Normal holat","Karding","DDoS"],"a":0,"e":"Bir nechta anomaliya birgalikda — ATO belgisi; MFA majburiy bo‘lishi kerak edi."}]
+  </script></div>
+
+  <div class="w-py" data-title="4. Karding: tezlik qoidasi" data-stdin="6\n10 8600*1111 1000\n30 8600*1111 1000\n65 8600*1111 1000\n5 9860*2222 500\n100 9860*2222 500\n170 9860*2222 500" data-rows="18" data-desc="n va n qator «t karta summa» (t — soniya, tartibsiz bo‘lishi mumkin). Biror kartada ketma-ket 3 ta operatsiya 60 soniyaga sig‘sa (eng kechi − eng ertasi ≤ 60), «KARDING SHUBHASI: karta» chiqaring (kartalar alifbo tartibida). Bunday karta yo‘q bo‘lsa — «Toza».">
+  <script type="text/plain" class="kod">
+n = int(input())
+vaqtlar = {}
+for _ in range(n):
+    t, karta, summa = input().split()
+    vaqtlar.setdefault(karta, []).append(int(t))
+# har bir karta uchun vaqtlarni saralab, 3 talik oynalarni tekshiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"6\n10 8600*1111 1000\n30 8600*1111 1000\n65 8600*1111 1000\n5 9860*2222 500\n100 9860*2222 500\n170 9860*2222 500","out":"KARDING SHUBHASI: 8600*1111"},{"in":"6\n0 A 1\n30 A 1\n60 A 1\n0 B 1\n30 B 1\n61 B 1","out":"KARDING SHUBHASI: A","nom":"chegara: 60 va 61"},{"in":"2\n1 X 5\n2 X 5","out":"Toza","nom":"faqat 2 operatsiya"},{"in":"7\n50 C 1\n0 C 1\n20 C 1\n0 D 1\n100 D 1\n130 D 1\n150 D 1","out":"KARDING SHUBHASI: C\nKARDING SHUBHASI: D","nom":"tartibsiz vaqtlar"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+vaqtlar = {}
+for _ in range(n):
+    t, karta, summa = input().split()
+    vaqtlar.setdefault(karta, []).append(int(t))
+topildi = []
+for karta in sorted(vaqtlar):
+    v = sorted(vaqtlar[karta])
+    for i in range(len(v) - 2):
+        if v[i + 2] - v[i] <= 60:
+            topildi.append(karta)
+            break
+if not topildi:
+    print("Toza")
+for k in topildi:
+    print("KARDING SHUBHASI:", k)
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Autentifikatsiya va tranzaksiyalar" data-sub="6.4-mavzu">
+  <h2>Elektron tijorat tizimida autentifikatsiya, ma’lumotlarni himoyalash va xavfsiz tranzaksiyalarni tashkil etish usullarini o‘rganish</h2>
+  <p class="lead-p">Uchta mexanizmni qo‘lda yig‘amiz: parolni xavfsiz tekshirish, parallel so‘rovlarda balansni to‘g‘ri yechish va takroriy to‘lovlardan himoya.</p>
+
+  <h3>Namunaviy topshiriq 1. Parol yozuvi qanday tuzilgan?</h3>
+  <p>BozorGo parollarni <code>pbkdf2_sha256$iteratsiya$tuz$xesh</code> ko‘rinishida saqlaydi (Django kabi freymvorklarda shunga o‘xshash format ishlatiladi). Kirishda server yozuvdan tuz va iteratsiyani oladi, kiritilgan paroldan xuddi shunday xesh hisoblaydi va <b>doimiy vaqtda</b> solishtiradi. Real tizimda iteratsiya yuz minglab bo‘ladi; o‘quv topshirig‘ida tez ishlashi uchun 1000 olingan. Brauzerdagi Python’da <code>hashlib.pbkdf2_hmac</code> mavjud emas, shuning uchun PBKDF2 ni kodda o‘zimiz yozdik — bu uning ichki tuzilishini ham ko‘rsatadi: HMAC n marta takrorlanadi, aynan shu takrorlash hujumchi uchun har bir urinishni qimmatlashtiradi (lokal kompyuterda <code>hashlib.pbkdf2_hmac</code> xuddi shu natijani beradi).</p>
+  <div class="w-py" data-title="5. Parolni yozuv bo‘yicha tekshirish" data-stdin="Andijon2026!\npbkdf2_sha256$1000$a1b2c3d4e5f60718$7f00170818ff4757a6a6b765a9d5626e3448e4022028635d5fb4e237b3f74fe6" data-rows="14" data-desc="1-qator — kiritilgan parol, 2-qator — saqlangan yozuv. Kodda tayyor berilgan pbkdf2_sha256 funksiyasi bilan (tuz — hex) xeshlab, mos kelsa «Kirish ruxsat etildi», aks holda «Parol noto‘g‘ri». hmac.compare_digest dan foydalaning.">
+  <script type="text/plain" class="kod">
+import hashlib, hmac
+
+def pbkdf2_sha256(parol, tuz, n):
+    # PBKDF2-HMAC-SHA256 (bitta 32 baytli blok): n marta HMAC, natijalar XOR qilinadi
+    u = hmac.new(parol, tuz + (1).to_bytes(4, "big"), hashlib.sha256).digest()
+    r = int.from_bytes(u, "big")
+    for _ in range(n - 1):
+        u = hmac.new(parol, u, hashlib.sha256).digest()
+        r ^= int.from_bytes(u, "big")
+    return r.to_bytes(32, "big").hex()
+
+parol = input()
+yozuv = input().strip()
+algo, iteratsiya, tuz, xesh = yozuv.split("$")
+# pbkdf2_sha256(parol.encode(), bytes.fromhex(tuz), int(iteratsiya)) dan foydalaning
+  </script>
+  <script type="application/json" class="testlar">[{"in":"Andijon2026!\npbkdf2_sha256$1000$a1b2c3d4e5f60718$7f00170818ff4757a6a6b765a9d5626e3448e4022028635d5fb4e237b3f74fe6","out":"Kirish ruxsat etildi","nom":"to‘g‘ri parol"},{"in":"andijon2026!\npbkdf2_sha256$1000$a1b2c3d4e5f60718$7f00170818ff4757a6a6b765a9d5626e3448e4022028635d5fb4e237b3f74fe6","out":"Parol noto‘g‘ri","nom":"bitta harf kichik"},{"in":"qwerty\npbkdf2_sha256$1000$00ff00ff00ff00ff$6b8a5a301d7b1b9e71614ea84446ccddec28bba14713e94703e3013f8bd1cc9c","out":"Kirish ruxsat etildi","nom":"boshqa foydalanuvchi"},{"in":"Andijon2026!\npbkdf2_sha256$1000$a1b2c3d4e5f60719$7f00170818ff4757a6a6b765a9d5626e3448e4022028635d5fb4e237b3f74fe6","out":"Parol noto‘g‘ri","nom":"tuz o‘zgargan"}]</script>
+  <script type="text/plain" class="yechim">
+import hashlib, hmac
+
+def pbkdf2_sha256(parol, tuz, n):
+    # PBKDF2-HMAC-SHA256 (bitta 32 baytli blok): n marta HMAC, natijalar XOR qilinadi
+    u = hmac.new(parol, tuz + (1).to_bytes(4, "big"), hashlib.sha256).digest()
+    r = int.from_bytes(u, "big")
+    for _ in range(n - 1):
+        u = hmac.new(parol, u, hashlib.sha256).digest()
+        r ^= int.from_bytes(u, "big")
+    return r.to_bytes(32, "big").hex()
+
+parol = input()
+yozuv = input().strip()
+algo, iteratsiya, tuz, xesh = yozuv.split("$")
+hisob = pbkdf2_sha256(parol.encode(), bytes.fromhex(tuz), int(iteratsiya))
+print("Kirish ruxsat etildi" if hmac.compare_digest(hisob, xesh) else "Parol noto‘g‘ri")
+  </script></div>
+  <div class="callout tip"><span class="ct">Autentifikatsiyani kuchaytirish</span><p>Parol — faqat birinchi omil. Yangi qurilma, admin kirishi va katta summali operatsiyalarda <b>ikkinchi omil</b> (TOTP ilova, push-tasdiq, apparat kalit) so‘raladi. SMS-kod qulay, lekin SIM almashtirish va phishing’ga zaifroq; apparat kalitlar (FIDO2/WebAuthn) phishing’ga eng chidamli hisoblanadi.</p></div>
+
+  <h3>Namunaviy topshiriq 2. Poyga holati: ikki marta yechish</h3>
+  <p>Hamyonda 100 000 so‘m. Bir vaqtda bir nechta parallel so‘rov har biri 70 000 so‘m yechmoqchi. To‘g‘ri natija: <b>faqat bittasi</b> muvaffaqiyatli, balans 30 000. Simulyatorda uchta rejimni qadamma-qadam bajaring.</p>
+  <div class="card" id="a06-race">
+    <style>
+      #a06-race .a06-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+      #a06-race .a06-mode{max-width:100%;min-width:0}
+      #a06-race select{padding:7px 9px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .88rem var(--f-mono)}
+      #a06-race .a06-bal{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface-2);margin-bottom:10px}
+      #a06-race .a06-bal b{font:700 1.4rem var(--f-mono);color:var(--accent)}
+      #a06-race .a06-lock{font:600 .85rem var(--f-mono);padding:3px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line-2)}
+      #a06-race .a06-lock.on{border-color:var(--warn);color:var(--warn)}
+      #a06-race .a06-th{display:grid;gap:8px}
+      #a06-race .a06-col{border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:150px;background:var(--surface)}
+      #a06-race .a06-col h5{margin:0 0 6px;font:700 .85rem var(--f-mono);color:var(--accent-2)}
+      #a06-race .a06-ev{font:500 .78rem var(--f-mono);padding:4px 6px;border-radius:6px;margin-bottom:4px;background:var(--surface-2)}
+      #a06-race .a06-ev.ok{border-left:3px solid var(--ok)}
+      #a06-race .a06-ev.no{border-left:3px solid var(--bad)}
+      #a06-race .a06-ev.wt{border-left:3px solid var(--warn)}
+      #a06-race .a06-ev.cur{outline:2px solid var(--accent)}
+      #a06-race .a06-res{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.92rem;min-height:22px;background:var(--surface-2)}
+      #a06-race .a06-res.bad{border-left:4px solid var(--bad)}
+      #a06-race .a06-res.good{border-left:4px solid var(--ok)}
+    </style>
+    <h4 style="margin-top:0">:ik-tez: Poyga holati simulyatori</h4>
+    <div class="a06-top">
+      <select class="a06-mode" aria-label="Rejim">
+        <option value="0">1) Qulfsiz: o‘qi → tekshir → yoz</option>
+        <option value="1">2) Mutex qulf bilan</option>
+        <option value="2">3) Atomar UPDATE … WHERE balans &gt;= 70000</option>
+      </select>
+      <select class="a06-n" aria-label="Parallel so‘rovlar">
+        <option value="2">2 ta parallel so‘rov</option>
+        <option value="3">3 ta parallel so‘rov</option>
+        <option value="4">4 ta parallel so‘rov</option>
+      </select>
+      <button class="btn sm primary a06-step" type="button">Qadam</button>
+      <button class="btn sm a06-all" type="button">Oxirigacha</button>
+      <button class="btn sm a06-rst" type="button">:ik-takror: Qayta</button>
+    </div>
+    <div class="a06-bal"><span>Bazadagi balans:</span><b class="a06-b">100000</b><span class="a06-lock">qulf: bo‘sh</span><span class="a06-cnt" style="font:600 .85rem var(--f-mono);color:var(--muted)"></span></div>
+    <div class="a06-th"></div>
+    <div class="a06-res">«Qadam» tugmasini bosing: har bosishda bitta oqimning bitta amali bajariladi.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a06-race'); if(!w) return;
+    function $(c){return w.querySelector(c);}
+    var X=70000, bal, ev, pos, cols, lockOwner, okN, local;
+    function build(){
+      var m=+$('.a06-mode').value, n=+$('.a06-n').value; ev=[];
+      if(m===0){ ['read','check','write'].forEach(function(ph){ for(var i=0;i<n;i++) ev.push([i,ph]); }); }
+      else if(m===1){ for(var i=0;i<n;i++){ ev.push([i,'lock']); if(i===0) for(var j=1;j<n;j++) ev.push([j,'wait']); ev.push([i,'read']); ev.push([i,'check']); ev.push([i,'write']); ev.push([i,'unlock']); } }
+      else { for(var k=0;k<n;k++) ev.push([k,'atomic']); }
+      return n;
+    }
+    function reset(){
+      var n=build(); bal=100000; pos=0; lockOwner=-1; okN=0; local=[];
+      for(var i=0;i<n;i++) local.push({r:null,pass:null});
+      var h=''; for(var q=0;q<n;q++) h+='<div class="a06-col"><h5>Oqim T'+(q+1)+' (−70000)</h5><div class="a06-l"></div></div>';
+      var th=$('.a06-th'); th.innerHTML=h; th.style.gridTemplateColumns='repeat('+n+',minmax(0,1fr))'; cols=th.querySelectorAll('.a06-l');
+      upd(); var r=$('.a06-res'); r.className='a06-res'; r.textContent='«Qadam» tugmasini bosing: har bosishda bitta oqimning bitta amali bajariladi.';
+    }
+    function add(i,t,c){ [].forEach.call(w.querySelectorAll('.a06-ev.cur'),function(x){x.classList.remove('cur');}); var d=document.createElement('div'); d.className='a06-ev cur '+(c||''); d.textContent=t; cols[i].appendChild(d); }
+    function upd(){ $('.a06-b').textContent=bal; var l=$('.a06-lock'); l.textContent='qulf: '+(lockOwner<0?'bo‘sh':'T'+(lockOwner+1)); l.className='a06-lock'+(lockOwner<0?'':' on'); $('.a06-cnt').textContent='muvaffaqiyatli yechishlar: '+okN; }
+    function step(){
+      if(pos>=ev.length) return false; var e=ev[pos++], i=e[0], L=local[i];
+      switch(e[1]){
+        case 'read': L.r=bal; add(i,'SELECT balans → '+L.r); break;
+        case 'check': L.pass=L.r>=X; add(i,'tekshir: '+L.r+' >= 70000 ? '+(L.pass?'ha':'yo‘q'),L.pass?'':'no'); break;
+        case 'write': if(L.pass){ bal=L.r-X; okN++; add(i,'UPDATE balans = '+L.r+' − 70000 = '+bal,'ok'); } else add(i,'rad: mablag‘ yetarli emas','no'); break;
+        case 'lock': lockOwner=i; add(i,'qulfni oldi','ok'); break;
+        case 'wait': add(i,'qulf band (T'+(lockOwner+1)+') — kutmoqda…','wt'); break;
+        case 'unlock': lockOwner=-1; add(i,'qulfni bo‘shatdi'); break;
+        case 'atomic': if(bal>=X){ bal-=X; okN++; add(i,'UPDATE … WHERE balans>=70000 → 1 qator, balans '+bal,'ok'); } else add(i,'UPDATE … WHERE balans>=70000 → 0 qator (rad)','no'); break;
+      }
+      upd(); if(pos>=ev.length) fin(); return true;
+    }
+    function fin(){
+      var r=$('.a06-res'), yech=okN*X, ozg=100000-bal;
+      if(yech!==ozg){ r.className='a06-res bad'; r.innerHTML=':ik-xato: Poyga holati! Mijozga '+okN+' marta «muvaffaqiyatli» deyildi va jami '+yech+' so‘m tovar/xizmat berildi, lekin balans faqat '+ozg+' so‘mga kamaydi. Oqimlar eski qiymatni o‘qib, bir-birining yozuvini «yo‘qotdi» (lost update).'; }
+      else { r.className='a06-res good'; r.innerHTML=':ik-ok: To‘g‘ri: '+okN+' ta yechish, balans '+bal+'. '+(+$('.a06-mode').value===1?'Qulf kritik seksiyani ketma-ket qildi — to‘g‘ri, lekin oqimlar kutib qoldi (parallellik kamaydi).':'Atomar amal tekshirish va yozishni bitta bo‘linmas amalga birlashtirdi — qulfni baza o‘zi ta’minladi.'); }
+    }
+    $('.a06-step').addEventListener('click',step);
+    $('.a06-all').addEventListener('click',function(){ while(step()){} });
+    $('.a06-rst').addEventListener('click',reset);
+    $('.a06-mode').addEventListener('change',reset); $('.a06-n').addEventListener('change',reset);
+    reset();
+  })();
+  </script>
+  <div class="w-trials" data-title="Simulyatorda bashorat qiling"><script type="application/json">
+  [{"t":"Qulfsiz, 3 ta so‘rov","task":"<p>1-rejim, 3 ta parallel so‘rov, «Oxirigacha».</p>","predict":{"q":"Nechta yechish «muvaffaqiyatli» bo‘ladi?","o":["3","1","0","2"],"a":0},"result":"3 ta: mijoz 210 000 so‘mlik xizmat oladi, balans esa 30 000.","why":"Uchala oqim ham 100 000 ni o‘qib bo‘lganidan keyin tekshiradi — ularning hech biri boshqasining yozuvini ko‘rmaydi."},
+   {"t":"Mutex","task":"<p>2-rejim, 4 ta so‘rov.</p>","predict":{"q":"Yakuniy balans?","o":["30000","-180000","100000","0"],"a":0},"result":"30 000 — faqat T1 muvaffaqiyatli.","why":"Qulf kritik seksiyani (o‘qi-tekshir-yoz) bir vaqtda faqat bitta oqimga beradi. Narxi — boshqa oqimlarning kutishi; taqsimlangan tizimda esa qulf o‘zi ham taqsimlangan bo‘lishi kerak (masalan, baza qatoridagi qulf)."},
+   {"t":"Atomar amal","task":"<p>3-rejim. Nega bu yerda alohida «qulf» qadami yo‘q?</p>","predict":{"q":"Kim kelishuvni ta’minlaydi?","o":["Ma’lumotlar bazasi: shartli UPDATE bo‘linmas bajariladi","Brauzer","Hech kim — natija tasodifiy","Tarmoq"],"a":0},"result":"Baza qator darajasida qulflab, shartni va yozishni birga bajaradi.","why":"«Tekshir va yoz»ni bitta atomar so‘rovga birlashtirish — e-tijoratdagi eng sodda va ishonchli usul: <code>UPDATE hamyon SET balans = balans - 70000 WHERE id = 7 AND balans &gt;= 70000</code>; 0 qator o‘zgarsa — rad."}]
+  </script></div>
+
+  <h3>Namunaviy topshiriq 3. Idempotentlik kaliti</h3>
+  <p>Mobil tarmoq uzildi: ilova to‘lov so‘rovini yubordi, lekin javobni olmadi va qayta yubordi. Server ikkala so‘rovni ham bajarsa — ikki marta to‘lov. Yechim: har bir to‘lov urinishi uchun mijoz noyob <b>idempotentlik kaliti</b> yaratadi; server kalitni eslab qoladi va takroriy so‘rovga oldingi natijani qaytaradi.</p>
+  <div class="w-py" data-title="6. Takroriy to‘lovlarni to‘xtatish" data-stdin="4\nk1 1000\nk2 500\nk1 1000\nk3 200" data-rows="14" data-desc="n va n qator «kalit summa». Kalit avval ko‘rilgan bo‘lsa — «TAKROR kalit» chiqaring va pul yechmang. Oxirida «Yechildi: X so‘m» va «Takrorlar: k».">
+  <script type="text/plain" class="kod">
+n = int(input())
+korilgan = set()
+jami = 0
+takror = 0
+for _ in range(n):
+    kalit, summa = input().split()
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nk1 1000\nk2 500\nk1 1000\nk3 200","out":"TAKROR k1\nYechildi: 1700 so‘m\nTakrorlar: 1"},{"in":"1\na 5","out":"Yechildi: 5 so‘m\nTakrorlar: 0"},{"in":"3\nx 100\nx 100\nx 100","out":"TAKROR x\nTAKROR x\nYechildi: 100 so‘m\nTakrorlar: 2","nom":"uch marta bosildi"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+korilgan = set()
+jami = 0
+takror = 0
+for _ in range(n):
+    kalit, summa = input().split()
+    if kalit in korilgan:
+        print("TAKROR", kalit)
+        takror += 1
+    else:
+        korilgan.add(kalit)
+        jami += int(summa)
+print(f"Yechildi: {jami} so‘m")
+print("Takrorlar:", takror)
+  </script></div>
+  <div class="callout warn"><span class="ct">Taqsimlangan tizimda nozik joy</span><p>Agar BozorGo’ning to‘lov xizmati 5 ta parallel serverda ishlasa, «kalit ko‘rilganmi?» tekshiruvi har bir serverning o‘z xotirasida emas, <b>umumiy</b> omborda (baza, taqsimlangan kesh) va atomar bajarilishi kerak — masalan, kalit ustunida noyoblik cheklovi (UNIQUE) bilan. Aks holda ikki server bir vaqtda «yangi kalit» deb qaror qiladi — yana poyga holati.</p></div>
+</section>
+
+<section class="sec" data-toc="Kompleks himoya va baholash" data-sub="6.5-mavzu">
+  <h2>Tizim uchun kompleks himoya choralarini ishlab chiqish va baholash</h2>
+  <p class="lead-p">Alohida mexanizmlar tayyor. Endi ularni bitta reja sifatida yig‘amiz va himoya darajasini o‘lchanadigan qilamiz.</p>
+  <div class="table-wrap"><div class="cap">6.2-jadval. BozorGo kompleks himoya rejasi (namuna)</div>
+  <table><thead><tr><th>Yo‘nalish</th><th>Chora</th><th>Qaysi tahdidga qarshi</th><th>O‘lchov (KPI)</th><th>Vazn</th></tr></thead><tbody>
+    <tr><td>Autentifikatsiya</td><td>MFA (admin — majburiy, xaridor — yangi qurilmada)</td><td>ATO, credential stuffing</td><td>MFA qamrovi, %</td><td>20</td></tr>
+    <tr><td>Kanal</td><td>TLS 1.2+/HSTS</td><td>Tinglash, sessiya o‘g‘irlash</td><td>SSL tekshiruv bahosi</td><td>10</td></tr>
+    <tr><td>Parollar</td><td>Argon2id/bcrypt/PBKDF2 + tuz</td><td>Baza sizishi</td><td>Eski xeshlar ulushi</td><td>15</td></tr>
+    <tr><td>Karta ma’lumoti</td><td>Tokenizatsiya, provayder sahifasi</td><td>Veb-skimming, sizish</td><td>PAN saqlanadigan tizimlar soni</td><td>15</td></tr>
+    <tr><td>Tranzaksiyalar</td><td>HMAC imzo, idempotentlik, atomar yozish</td><td>Soxta bildirishnoma, ikki marta yechish</td><td>Poyga testlari natijasi</td><td>10</td></tr>
+    <tr><td>Tiklash</td><td>Oflayn zaxira, tiklash mashqi</td><td>Ransomware</td><td>Tiklash vaqti (RTO)</td><td>10</td></tr>
+    <tr><td>Monitoring</td><td>SIEM, firibgarlik qoidalari</td><td>Karding, anomaliyalar</td><td>Aniqlash vaqti</td><td>10</td></tr>
+    <tr><td>Odamlar</td><td>Xodimlarni o‘qitish, phishing mashqlari</td><td>Phishing, BEC</td><td>Mashqda bosganlar ulushi</td><td>10</td></tr>
+  </tbody></table></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-py" data-title="7. Himoya darajasini baholash" data-stdin="ha\nha\nha\nha\nha\nha\nha\nha" data-rows="18" data-desc="Jadvaldagi 8 ta chora uchun (tartib bilan) «ha»/«yoq» kiritiladi. «Ball: X/100» va daraja chiqaring: 85+ «Daraja: Yuqori», 60–84 «Daraja: O‘rta», qolgani «Daraja: Past». So‘ng vazni 15 va undan katta bo‘lgan, lekin «yoq» choralar uchun jadval tartibida «Ustuvor: nom».">
+  <script type="text/plain" class="kod">
+choralar = [("MFA", 20), ("TLS", 10), ("Parol xeshi", 15), ("Tokenizatsiya", 15),
+            ("Webhook imzosi", 10), ("Zaxira", 10), ("SIEM", 10), ("O‘qitish", 10)]
+javob = [input().strip() for _ in range(8)]
+  </script>
+  <script type="application/json" class="testlar">[{"in":"ha\nha\nha\nha\nha\nha\nha\nha","out":"Ball: 100/100\nDaraja: Yuqori"},{"in":"yoq\nha\nha\nha\nha\nha\nha\nha","out":"Ball: 80/100\nDaraja: O‘rta\nUstuvor: MFA","nom":"MFA yo‘q"},{"in":"yoq\nyoq\nyoq\nyoq\nyoq\nyoq\nyoq\nyoq","out":"Ball: 0/100\nDaraja: Past\nUstuvor: MFA\nUstuvor: Parol xeshi\nUstuvor: Tokenizatsiya","nom":"hech narsa yo‘q"},{"in":"ha\nyoq\nha\nha\nyoq\nha\nha\nha","out":"Ball: 80/100\nDaraja: O‘rta","nom":"kichik vaznlilar yo‘q"},{"in":"ha\nha\nha\nha\nha\nyoq\nha\nha","out":"Ball: 90/100\nDaraja: Yuqori","nom":"chegara 90"}]</script>
+  <script type="text/plain" class="yechim">
+choralar = [("MFA", 20), ("TLS", 10), ("Parol xeshi", 15), ("Tokenizatsiya", 15),
+            ("Webhook imzosi", 10), ("Zaxira", 10), ("SIEM", 10), ("O‘qitish", 10)]
+javob = [input().strip() for _ in range(8)]
+ball = sum(v for (nom, v), j in zip(choralar, javob) if j == "ha")
+print(f"Ball: {ball}/100")
+if ball >= 85:
+    print("Daraja: Yuqori")
+elif ball >= 60:
+    print("Daraja: O‘rta")
+else:
+    print("Daraja: Past")
+for (nom, v), j in zip(choralar, javob):
+    if j != "ha" and v >= 15:
+        print("Ustuvor:", nom)
+  </script></div>
+
+  <div class="w-match" data-title="8. Chora va u yopadigan zaiflik"><script type="application/json">
+  [["Atomar UPDATE … WHERE balans &gt;= summa","Parallel so‘rovlar bilan ikki marta yechish"],["Idempotentlik kaliti (UNIQUE)","Tarmoq uzilganda takroriy to‘lov"],["HMAC imzo tekshiruvi","Soxta «to‘landi» bildirishnomasi"],["Holatlar mashinasi serverda","To‘lanmagan buyurtmani jo‘natish"],["Tezlik qoidasi","Karta raqamlarini kichik to‘lovlar bilan sinash"],["Tuzli PBKDF2/Argon2","Sizgan parol xeshlarini GPU’da tanlash"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Balansni <code>SELECT</code> qilib, Python’da tekshirib, keyin <code>UPDATE</code></td><td>Poyga holati — ikki marta yechish</td><td>Shartli atomar <code>UPDATE … WHERE balans &gt;= x</code> yoki tranzaksiya + qator qulfi</td></tr>
+    <tr><td>Idempotentlik kalitini har bir serverning xotirasida saqlash</td><td>Turli serverlarga tushgan takrorlar ikkalasi ham bajariladi</td><td>Umumiy ombor va UNIQUE cheklov</td></tr>
+    <tr><td>Xeshni <code>==</code> bilan solishtirish</td><td>Timing hujumi xavfi</td><td><code>hmac.compare_digest</code></td></tr>
+    <tr><td>Hamma foydalanuvchiga bitta tuz</td><td>Bir xil parollar bir xil xesh beradi, bir hisob bilan hamma tekshiriladi</td><td>Har bir yozuvga noyob tasodifiy tuz</td></tr>
+    <tr><td>Tezlik qoidasida vaqtlarni saralamaslik</td><td>Turli serverlardan kelgan loglarda hujum ko‘rinmaydi</td><td>Kalit bo‘yicha guruhlab, vaqt bo‘yicha saralang</td></tr>
+    <tr><td>Buyurtma holatini mijoz so‘rovidan qabul qilish</td><td><code>status=tolandi</code> deb yuborib, tovarni tekin olish</td><td>Holatni faqat server, ruxsat etilgan o‘tishlar bo‘yicha o‘zgartiradi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: xavfsiz to‘lov protsessori</h3>
+    <p>BozorGo hamyon xizmatini yozing. Kiritish: boshlang‘ich balans B, so‘rovlar soni n, keyin n qator <code>kalit summa imzo</code> (imzo: <code>ha</code> — HMAC tekshiruvidan o‘tgan, <code>yoq</code> — o‘tmagan). So‘rovlar baza tomonidan ketma-ket (atomar) qayta ishlanadi: <span class="xp">+60 XP</span></p>
+    <ul>
+      <li>imzo <code>yoq</code> → <code>RAD kalit imzo</code> (kalit eslab qolinmaydi — hujumchi kalitni «band qila» olmasin);</li>
+      <li>kalit avval qayta ishlangan → <code>TAKROR kalit</code>;</li>
+      <li>summa balansdan katta → <code>RAD kalit balans</code> (kalit eslab qolinadi — qayta urinish ham shu natijani oladi);</li>
+      <li>aks holda yechib, <code>OK kalit summa qoldiq</code>;</li>
+      <li>oxirida <code>Balans: X</code>.</li>
+    </ul>
+    <div class="w-py" data-title="Xavfsiz hamyon" data-stdin="100000\n5\no1 70000 ha\no2 70000 ha\no1 70000 ha\no3 20000 yoq\no3 20000 ha" data-rows="20">
+    <script type="text/plain" class="kod">
+B = int(input())
+n = int(input())
+qayta_ishlangan = set()
+for _ in range(n):
+    kalit, summa, imzo = input().split()
+    summa = int(summa)
+    # qoidalarni shu yerda tekshiring
+    </script>
+    <script type="application/json" class="testlar">[{"in":"100000\n5\no1 70000 ha\no2 70000 ha\no1 70000 ha\no3 20000 yoq\no3 20000 ha","out":"OK o1 70000 30000\nRAD o2 balans\nTAKROR o1\nRAD o3 imzo\nOK o3 20000 10000\nBalans: 10000","nom":"to‘liq ssenariy"},{"in":"50\n2\na 50 ha\nb 1 ha","out":"OK a 50 0\nRAD b balans\nBalans: 0","nom":"balans aynan nolga"},{"in":"10\n2\nz 5 yoq\nz 5 ha","out":"RAD z imzo\nOK z 5 5\nBalans: 5","nom":"soxta so‘rov kalitni band qilmaydi"},{"in":"100\n2\nq 200 ha\nq 200 ha","out":"RAD q balans\nTAKROR q\nBalans: 100","nom":"rad etilgan so‘rov takrori"}]</script>
+    <script type="text/plain" class="yechim">
+B = int(input())
+n = int(input())
+qayta_ishlangan = set()
+for _ in range(n):
+    kalit, summa, imzo = input().split()
+    summa = int(summa)
+    if imzo != "ha":
+        print("RAD", kalit, "imzo")
+    elif kalit in qayta_ishlangan:
+        print("TAKROR", kalit)
+    elif summa > B:
+        qayta_ishlangan.add(kalit)
+        print("RAD", kalit, "balans")
+    else:
+        qayta_ishlangan.add(kalit)
+        B -= summa
+        print("OK", kalit, summa, B)
+print("Balans:", B)
+    </script></div>
+    <p><b>Muhokama:</b> bu dasturda so‘rovlar ketma-ket ishlanadi, shuning uchun poyga holati yo‘q. Agar xuddi shu mantiq 8 ta parallel ishchida, umumiy bazasiz ishlasa nima buzilardi? Qaysi qadamlar atomar bo‘lishi shart (kalitni tekshirish va yozish, balansni tekshirish va yechish)? Javobingizni simulyatordagi uchta rejim bilan bog‘lang.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Qaysi o‘tish BozorGo holatlar mashinasida ruxsat etilmagan va firibgarlik belgisi?","o":["yaratildi → yuborildi","yaratildi → tolandi","tolandi → bekor","yetkazildi → qaytarildi"],"a":0,"e":"To‘lovsiz jo‘natish."},
+   {"q":"Poyga holatini bartaraf etishning eng sodda ishonchli usuli qaysi?","o":["Tekshirish va yozishni bitta atomar shartli UPDATE ga birlashtirish","Tugmani 2 soniyaga o‘chirish","So‘rovlarni tezroq bajarish","Loglarni ko‘paytirish"],"a":0,"e":"Baza amalni bo‘linmas bajaradi."},
+   {"q":"Mutex qulfning narxi nima?","o":["Oqimlar kutadi — parallellik kamayadi","Ma’lumot yo‘qoladi","Balans manfiy bo‘ladi","Xavfsizlik pasayadi"],"a":0,"e":"Kritik seksiya ketma-ket bajariladi (Amdal qonunidagi ketma-ket qism ortadi)."},
+   {"q":"Tuzning asosiy vazifasi nima?","o":["Bir xil parollar uchun turli xesh va tayyor jadvallardan himoya","Parolni shifrlash","Tuzni bilmasdan parolni tekshirib bo‘lmaydi deb maxfiy saqlash","Xeshni qisqartirish"],"a":0,"e":"Tuz ochiq saqlanadi, lekin har bir yozuv uchun alohida hisoblashni majburlaydi."},
+   {"q":"Idempotentlik kaliti ko‘p serverli tizimda qayerda tekshirilishi kerak?","o":["Umumiy ombordagi noyob (UNIQUE) cheklov bilan","Har bir serverning o‘z xotirasida","Mijoz brauzerida","Tekshirish shart emas"],"a":0,"e":"Aks holda turli serverlar takrorni sezmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>E-tijorat tizimining asosiy komponentlari va buyurtma hayot sikli qanday?</summary><p>Katalog, savatcha, buyurtmalar, to‘lov, ombor, yetkazish, monitoring xizmatlari; buyurtma: yaratildi → tolandi → yuborildi → yetkazildi (→ qaytarildi), yoki bekor.</p></details>
+    <details class="qa"><summary>Nima uchun holatlar mashinasi server tomonda bo‘lishi kerak?</summary><p>Mijoz so‘rovi soxtalashtirilishi mumkin; faqat server ruxsat etilgan o‘tishlarni va ularni kim bajarishini nazorat qila oladi.</p></details>
+    <details class="qa"><summary>Karding uchun tezlik qoidasi qanday ishlaydi?</summary><p>Operatsiyalar karta bo‘yicha guruhlanib vaqt bo‘yicha saralanadi; qisqa oynada (masalan, 60 s) chegaradan ko‘p operatsiya bo‘lsa — shubha belgisi.</p></details>
+    <details class="qa"><summary>Parol yozuvi (algoritm$iteratsiya$tuz$xesh) qanday tekshiriladi?</summary><p>Yozuvdan algoritm, iteratsiya va tuz olinadi, kiritilgan paroldan xuddi shu parametrlar bilan xesh hisoblanadi va doimiy vaqtda solishtiriladi.</p></details>
+    <details class="qa"><summary>Poyga holati nima va u e-tijoratda qanday namoyon bo‘ladi?</summary><p>Natija parallel amallar tartibiga bog‘liq bo‘lib qolishi: ikki marta yechish, promo/bonusni qayta ishlatish, ombordagi qoldiqdan ko‘p sotish.</p></details>
+    <details class="qa"><summary>Mutex va atomar amalning farqi nimada?</summary><p>Mutex — kod qismini bir vaqtda bitta oqimga beruvchi qulf; atomar amal — o‘zi bo‘linmas bitta amal (masalan, shartli UPDATE). Ikkalasi ham kritik seksiyani himoyalaydi.</p></details>
+    <details class="qa"><summary>Idempotentlik kaliti qanday muammoni hal qiladi?</summary><p>Tarmoq uzilishi yoki takroriy bosishda bir xil to‘lov ikki marta bajarilishini oldini oladi — server takroriy kalitga oldingi natijani qaytaradi.</p></details>
+    <details class="qa"><summary>Kompleks himoya darajasini qanday baholash mumkin?</summary><p>Choralar vaznlari bilan ro‘yxatga olinadi, joriy etilganlari bo‘yicha ball hisoblanadi, katta vaznli yetishmayotgan choralar ustuvor qilinadi va KPI’lar bilan kuzatiladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (6 soat): <b>«Jarayonlar, oqimlar (thread) va ularni boshqarish. Sinxronlashtirish usullari»</b>.</p>
+  <p>Ushbu amaliyot bilan bog‘lab bajaring: (1) jarayon va oqim farqini, kritik seksiya, mutex, semafor, atomar amal tushunchalarini qisqa yozing; (2) o‘z kompyuteringizda Python’ning <code>threading</code> moduli bilan poyga holatini takrorlang: bir nechta oqim umumiy balansdan «o‘qi → kut (<code>time.sleep</code>) → yoz» tartibida pul yechsin, natijani yozib oling; keyin <code>threading.Lock</code> bilan tuzating va farqni izohlang (brauzerdagi Python haqiqiy oqimlarni ishga tushirmaydi — buni lokal kompyuterda bajaring); (3) variantingizdagi e-tijorat funksiyasi uchun poyga holati qanday paydo bo‘lishi va uni qanday bartaraf etishni (qulf, atomar SQL, idempotentlik) tavsiflang.</p>
+  <div class="w-variant" data-title="Individual topshiriq: poyga holati xavfi bor funksiya"><script type="application/json">
+  ["Hamyondan pul yechish (bir vaqtda ikki to‘lov)","Bir martalik promo kodni qo‘llash","Ombordagi oxirgi dona tovarni sotish","Kino zalidagi bitta o‘rinni bron qilish","«Birinchi xarid» bonusini berish","Kupon limitini (1000 ta) tarqatish","Bonus ballarini pulga almashtirish","Aviareysdagi oxirgi o‘rinni sotish","Referal mukofotini hisoblash","Kurs uchun cheklangan joylarga yozilish","Sovg‘a kartasi balansidan foydalanish","Flash-sale’da 1 so‘mlik tovarni sotish (100 ta)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Jarayon, oqim va sinxronlash tushunchalari to‘g‘ri yoritilgan</td><td>1</td></tr>
+    <tr><td>Poyga holati lokal kompyuterda takrorlangan va natija izohlangan</td><td>1,5</td></tr>
+    <tr><td>Lock bilan tuzatilgan versiya va farq tahlili</td><td>1,5</td></tr>
+    <tr><td>Variantdagi funksiya uchun himoya yechimi asoslangan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Holatlar mashinasi</b>Buyurtma faqat ruxsat etilgan o‘tishlar bilan, faqat server tomonidan o‘zgaradi.</div>
+    <div><b>Tezlik qoidasi</b>Kalit bo‘yicha guruhla, vaqt bo‘yicha sarala, oynada sana — karding ko‘rinadi.</div>
+    <div><b>Parol yozuvi</b>algoritm$iteratsiya$tuz$xesh; tekshiruv — compare_digest.</div>
+    <div><b>Poyga holati</b>«O‘qi → tekshir → yoz» orasiga parallel oqim kiradi; yechim — qulf yoki atomar amal.</div>
+    <div><b>Idempotentlik</b>Bir kalit — bir to‘lov; ko‘p serverda — umumiy UNIQUE cheklov.</div>
+    <div><b>Baholash</b>Vaznli choralar ro‘yxati va KPI’lar himoya darajasini o‘lchanadigan qiladi.</div>
+  </div>
+</section>

@@ -1,0 +1,508 @@
+<!--meta
+{
+  "lead": "Bitta bank ilovasi ortida o‘nlab mikroservis, bir nechta ma’lumotlar markazi va bulut provayderi turadi. Ular bir-biri bilan ishonchsiz tarmoq orqali gaplashadi, har biri istalgan paytda ishdan chiqishi mumkin. Bu ma’ruzada taqsimlangan tizimni qanday himoyalashni, xabar yo‘lda o‘zgartirilmaganini qanday isbotlashni, provayder bilan «qancha ishlashi kerak va buzilsa kim javob beradi» degan kelishuvni (SLA) qanday yozishni hamda bu ishlarni tartibga soluvchi qonun va standartlarni o‘rganasiz.",
+  "goals": [
+    "taqsimlangan tizimga xos xavfsizlik talablari va muammolarini (qisman nosozlik, ishonchsiz tarmoq, katta hujum sirti, Vizantiya nosozliklari) tushuntira olasiz",
+    "xesh, MAC (HMAC) va raqamli imzoni farqlab, TLS/mTLS xabar maxfiyligi, yaxlitligi va qayta yuborishdan himoyani qanday ta’minlashini tushuntira olasiz",
+    "MITM hujumini simulyatorda sinab, shifrlash yaxlitlikni kafolatlamasligini isbotlay olasiz",
+    "SLA turlari va tarkibiy qismlarini sanab, mavjudlik foizini yillik to‘xtash vaqtiga va RTO/RPO, MTTR ko‘rsatkichlariga aylantira olasiz",
+    "replikatsiya (parallel zaxira) tizim mavjudligini qanday oshirishini hisoblay olasiz",
+    "«Kiberxavfsizlik to‘g‘risida»gi Qonun, ISO/IEC 27001, NIST CSF kabi me’yoriy hujjatlar va ichki xavfsizlik hujjatlari ierarxiyasini bir-biridan ajrata olasiz"
+  ],
+  "z": "Ishonma, tekshir, kelishib ol",
+  "pyto": "Taqsimlangan tizimda ikki oltin qoida bor: <b>tarmoqqa ishonmang</b> (har xabar autentifikatsiya va yaxlitlik tekshiruvidan o‘tsin) va <b>va’dani raqamda yozing</b> (SLA’dagi har talab o‘lchanadigan bo‘lsin)."
+}
+-->
+<div class="hook"><b class="q">«Server 99,9 % ishlaydi» — bu yaxshimi yoki yomon?</b><p>Bir qarashda ajoyib. Lekin 99,9 % mavjudlik yiliga qariyb <b>8 soat 46 daqiqa</b> to‘xtashga ruxsat beradi. Agar bu 8 soat «Qora juma» aksiyasi kuniga to‘g‘ri kelsa-chi? Yoki o‘sha paytda mijozlar bazasi sizib chiqsa, provayder kimga, necha soat ichida xabar beradi? Taqsimlangan tizim xavfsizligi faqat shifrlash emas: u texnik himoya, aniq o‘lchanadigan kelishuvlar va qonunchilik talablarining birikmasi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Taqsimlangan tizim","d":"Tarmoq orqali xabar almashuvchi va foydalanuvchiga yagona tizim bo‘lib ko‘rinadigan mustaqil kompyuterlar (tugunlar) to‘plami."},
+   {"t":"Nol ishonch (Zero Trust)","d":"Tarmoqdagi joylashuvi tufayli hech bir tugun yoki foydalanuvchiga avtomatik ishonilmaydi: har so‘rov alohida autentifikatsiya va avtorizatsiya qilinadi (NIST SP 800-207)."},
+   {"t":"MAC / HMAC","d":"Xabarni autentifikatsiya qilish kodi: umumiy maxfiy kalit bilan hisoblanadi va xabar yo‘lda o‘zgartirilmaganini hamda kalit egasidan kelganini isbotlaydi."},
+   {"t":"mTLS (o‘zaro TLS)","d":"Ikkala tomon ham sertifikat ko‘rsatadigan TLS. Mikroservislar orasidagi aloqada xizmatlarning bir-birini autentifikatsiya qilishi uchun ishlatiladi."},
+   {"t":"Qayta yuborish hujumi (replay)","d":"Ushlab olingan haqiqiy xabarni keyinroq qayta yuborish. Nonce, vaqt belgisi va ketma-ketlik raqamlari bilan to‘xtatiladi."},
+   {"t":"SLA","d":"Service Level Agreement — xizmat ko‘rsatuvchi va mijoz o‘rtasidagi xizmat sifati ko‘rsatkichlari, javobgarlik va kompensatsiyalar bo‘yicha rasmiy kelishuv."},
+   {"t":"Mavjudlik (availability)","d":"Xizmat ishlab turgan vaqt ulushi: A = ishlagan vaqt / umumiy vaqt yoki A = MTBF / (MTBF + MTTR)."},
+   {"t":"RTO / RPO","d":"RTO — nosozlikdan keyin xizmat tiklanishi kerak bo‘lgan maksimal vaqt; RPO — yo‘qotilishi mumkin bo‘lgan ma’lumotning maksimal «yoshi» (oxirgi zaxiradan beri)."},
+   {"t":"MTTR / MTBF","d":"MTTR — tiklashning o‘rtacha vaqti; MTBF — nosozliklar orasidagi o‘rtacha vaqt."},
+   {"t":"ISMS","d":"Axborot xavfsizligini boshqarish tizimi: siyosat, risklarni baholash, nazorat choralari va doimiy takomillashtirish (ISO/IEC 27001)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tushuncha va muammolar" data-sub="7.1-mavzu">
+  <h2>Taqsimlangan tizimlarda kiberxavfsizlik tushunchasi, xavfsizlik talablari va asosiy muammolar</h2>
+  <p class="lead-p">Bitta kompyuterni himoyalash — bitta uyni qo‘riqlashga o‘xshaydi. Taqsimlangan tizimni himoyalash esa butun shaharni qo‘riqlashga o‘xshaydi: ko‘chalar (tarmoq) ochiq, uylar (tugunlar) ko‘p, ularning bir qismi har doim ta’mirda.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Taqsimlangan tizimda kiberxavfsizlik</strong> — tarmoq orqali o‘zaro ta’sir qiluvchi tugunlar, ular orasidagi aloqa kanallari, ma’lumotlar va boshqaruv jarayonlarini maxfiylik, yaxlitlik va mavjudlik buzilishidan himoyalovchi texnik, tashkiliy va huquqiy choralar majmui. Uning o‘ziga xosligi — <b>hech bir komponentga to‘liq ishonib bo‘lmasligi</b> va <b>qisman nosozlikning doimiy ehtimoli</b>.</p></div>
+
+  <h3>Xavfsizlik talablari</h3>
+  <div class="table-wrap"><div class="cap">7.1-jadval. Asosiy xavfsizlik talablari va taqsimlangan muhitdagi mazmuni</div>
+  <table><thead><tr><th>Talab</th><th>Taqsimlangan tizimdagi ma’nosi</th><th>Odatdagi mexanizm</th></tr></thead><tbody>
+    <tr><td>Maxfiylik (confidentiality)</td><td>Xabar tugunlar orasida yo‘lda ham, saqlanganda ham begona ko‘zdan yopiq</td><td>TLS 1.3, disk shifrlash, KMS</td></tr>
+    <tr><td>Yaxlitlik (integrity)</td><td>Xabar yoki replika yo‘lda/saqlanganda o‘zgarmagan</td><td>HMAC, AEAD, raqamli imzo, xesh zanjiri</td></tr>
+    <tr><td>Mavjudlik (availability)</td><td>Ba’zi tugunlar ishdan chiqsa ham xizmat ishlaydi</td><td>Replikatsiya, yuk muvozanatlash, DDoS himoyasi</td></tr>
+    <tr><td>Autentifikatsiya</td><td>Har bir tugun, xizmat va foydalanuvchi o‘zi da’vo qilgan subyekt ekani</td><td>mTLS sertifikatlari, Kerberos, OAuth 2.0 / OIDC tokenlari</td></tr>
+    <tr><td>Avtorizatsiya</td><td>Har so‘rov uchun ruxsat alohida tekshiriladi</td><td>RBAC/ABAC, siyosat dvigateli, eng kam huquq</td></tr>
+    <tr><td>Hisobdorlik va inkor etmaslik</td><td>Kim nima qilganini isbotlash mumkin</td><td>Markazlashgan, o‘zgartirib bo‘lmaydigan audit loglari, raqamli imzo</td></tr>
+  </tbody></table></div>
+
+  <h3>Asosiy muammolar</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-tarmoq: Tarmoq ishonchsiz</h4><p>«Taqsimlangan hisoblashning noto‘g‘ri tasavvurlari» ro‘yxatida (Peter Deutsch va boshqalar) «tarmoq ishonchli» va «tarmoq xavfsiz» degan tasavvurlar bor. Aslida paketlar yo‘qoladi, kechikadi, ushlab olinadi va soxtalashtiriladi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-ogoh: Qisman nosozlik</h4><p>Tugun javob bermasa, u o‘chganmi, sekinlashganmi yoki tarmoq uzilganmi — aniq bilib bo‘lmaydi. Hujumchi bu noaniqlikdan foydalanadi (masalan, tugunni «ko‘r» qilish).</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-aralash: Vizantiya nosozliklari</h4><p>Buzilgan tugun shunchaki to‘xtamaydi, balki turli tugunlarga turlicha yolg‘on gapiradi. n tugunli tizim f ta shunday tugunga chidashi uchun odatda n ≥ 3f + 1 kerak.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-strelka: Lateral harakat</h4><p>Bitta zaif mikroservis buzilsa, hujumchi ichki tarmoq bo‘ylab qo‘shnilariga o‘tadi. «Ichkarida hamma do‘st» degan perimetr modeli shu sababli eskirgan — Zero Trust kerak.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-soat: Vaqt va kelishuv</h4><p>Soatlar bir xil emas: sertifikat muddati, token amal qilish vaqti va loglar korrelyatsiyasi soat sinxronizatsiyasiga bog‘liq. CAP teoremasi: tarmoq bo‘linganda izchillik va mavjudlik o‘rtasida tanlov qilinadi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-quti: Ta’minot zanjiri</h4><p>Konteyner obrazlari, ochiq kutubxonalar, uchinchi tomon API’lari — har biri potensial kirish nuqtasi. Komponentlar ko‘p bo‘lgani sari hujum sirti kattalashadi.</p></div>
+  </div>
+
+  <h3>Parallel va taqsimlangan himoya</h3>
+  <p>Paradoks shundaki, taqsimlangan tizimni himoyalash uchun himoyaning o‘zi ham taqsimlangan bo‘lishi kerak. Har bir tugun loglar ishlab chiqaradi; ularni bitta serverda ketma-ket tahlil qilish ulgurmaydi. Shuning uchun SIEM va taqsimlangan IDS lar <b>map-reduce</b> mantiqida ishlaydi: loglar kalit (masalan, IP yoki foydalanuvchi) bo‘yicha bo‘laklanadi, bo‘laklar parallel tahlil qilinadi, natijalar korrelyatsiya qilinadi. Mustaqil ta’limdagi «Axborot xavfsizligida parallel hisoblash: IDS/IPS, SIEM va tarmoq monitoringi» mavzusi aynan shu haqida.</p>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 7.1-mavzu"><script type="application/json">
+  [{"s":"Zero Trust modelida ichki tarmoqdagi so‘rovlar avtomatik ishonchli hisoblanadi.","a":false,"e":"Aksincha: joylashuv ishonch manbai emas, har so‘rov tekshiriladi."},
+   {"s":"3 ta Vizantiya tuguniga chidash uchun kamida 10 ta tugun kerak.","a":true,"e":"n ≥ 3f + 1 = 3·3 + 1 = 10."},
+   {"s":"Taqsimlangan tizimda tugun javob bermasa, uning o‘chganini har doim aniq bilish mumkin.","a":false,"e":"Sekinlik, tarmoq uzilishi va o‘chish tashqaridan bir xil ko‘rinadi."},
+   {"s":"Loglarni kalit bo‘yicha bo‘laklab parallel tahlil qilish SIEM’ni masshtablashning asosiy usuli.","a":true,"e":"Map-reduce: bo‘laklash, parallel tahlil, birlashtirish."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Xavfsiz aloqa" data-sub="7.2-mavzu">
+  <h2>Taqsimlangan tizimlarda xavfsiz aloqa, xabarlar yaxlitligi va maxfiyligini ta’minlash usullari</h2>
+  <p class="lead-p">Payme ilovasi serverga «100 000 so‘m o‘tkaz» deydi. Yo‘lda kimdir uni «900 000» ga o‘zgartira oladimi? Uni o‘qiy oladimi? Bir soatdan keyin aynan shu xabarni qayta yubora oladimi? Uch savol — uch xil himoya.</p>
+
+  <h3>Xesh, MAC va raqamli imzo</h3>
+  <div class="table-wrap"><div class="cap">7.2-jadval. Yaxlitlik mexanizmlarini taqqoslash</div>
+  <table><thead><tr><th>Mexanizm</th><th>Kalit</th><th>Nimani kafolatlaydi</th><th>Qachon yetarli emas</th></tr></thead><tbody>
+    <tr><td>Xesh (SHA-256)</td><td>Yo‘q</td><td>Tasodifiy o‘zgarishni aniqlash (fayl yuklab olinganda)</td><td>Hujumchi xabarni ham, xeshni ham almashtira oladi</td></tr>
+    <tr><td>MAC (HMAC-SHA256)</td><td>Umumiy maxfiy kalit</td><td>Yaxlitlik + xabar kalit egasidan kelgani</td><td>Inkor etmaslik yo‘q: kalit ikkala tomonda ham bor</td></tr>
+    <tr><td>Raqamli imzo (ECDSA, Ed25519, RSA-PSS)</td><td>Shaxsiy/ochiq kalit jufti</td><td>Yaxlitlik + autentifikatsiya + inkor etmaslik</td><td>Hisoblash qimmatroq; kalitlar boshqaruvi (PKI) kerak</td></tr>
+    <tr><td>AEAD (AES-GCM, ChaCha20-Poly1305)</td><td>Simmetrik kalit</td><td>Maxfiylik + yaxlitlik bitta amalda (TLS 1.3 da majburiy)</td><td>Nonce takrorlansa xavfsizlik buziladi</td></tr>
+  </tbody></table></div>
+  <p>HMAC quyidagicha hisoblanadi: <code>HMAC(K, m) = H((K ⊕ opad) ‖ H((K ⊕ ipad) ‖ m))</code>. Ikki qavatli tuzilma oddiy <code>H(K ‖ m)</code> ning «uzunlikni kengaytirish» (length extension) zaifligidan himoyalaydi.</p>
+
+  <h3>MITM laboratoriyasi</h3>
+  <p>Tugun A tugun B ga to‘lov buyrug‘ini yuboradi, yo‘lda esa hujumchi M (Mallory) o‘tiribdi. Himoya rejimini va hujum turini tanlab, nima bo‘lishini kuzating. «Shifrlash, MACsiz» rejimiga alohida e’tibor bering: hujumchi kalitni bilmaydi, lekin baribir summani o‘zgartiradi!</p>
+  <div class="card" id="m07-mitm">
+    <style>
+      #m07-mitm .m07-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:10px}
+      #m07-mitm fieldset{border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;margin:0}
+      #m07-mitm legend{font:700 .8rem var(--f-mono);color:var(--accent);padding:0 4px}
+      #m07-mitm fieldset label{display:block;font-size:.85rem;margin:3px 0;cursor:pointer}
+      #m07-mitm .m07-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+      @media (max-width:700px){#m07-mitm .m07-flow{grid-template-columns:1fr}}
+      #m07-mitm .m07-box{border-radius:10px;padding:8px 10px;background:var(--surface-2);font:500 .76rem var(--f-mono);word-break:break-all;white-space:pre-wrap;min-height:90px}
+      #m07-mitm .m07-box b{display:block;font-size:.82rem;margin-bottom:4px;color:var(--text)}
+      #m07-mitm .m07-v{margin-top:10px;padding:10px 12px;border-radius:10px;font:600 .88rem var(--f-mono);white-space:pre-wrap}
+      #m07-mitm .m07-v.ok{background:rgba(34,227,160,.12);color:var(--ok)}
+      #m07-mitm .m07-v.bad{background:rgba(251,113,133,.12);color:var(--bad)}
+    </style>
+    <h4 style="margin-top:0">:ik-ayg-oqchi: A → M → B: o‘rtadagi odam hujumi</h4>
+    <div class="m07-ctl">
+      <fieldset><legend>Himoya rejimi</legend>
+        <label><input type="radio" name="m07-r" value="ochiq" checked> Ochiq matn (HTTP)</label>
+        <label><input type="radio" name="m07-r" value="xor"> Shifrlash, MACsiz (oqimli XOR)</label>
+        <label><input type="radio" name="m07-r" value="hmac"> HMAC-SHA256 (shifrsiz)</label>
+        <label><input type="radio" name="m07-r" value="tls"> TLS uslubi: shifr + MAC + ketma-ketlik raqami</label>
+      </fieldset>
+      <fieldset><legend>Hujumchi harakati</legend>
+        <label><input type="radio" name="m07-h" value="tinglash" checked> Faqat tinglash</label>
+        <label><input type="radio" name="m07-h" value="ozgart"> Summani 100000 → 900000 ga o‘zgartirish</label>
+        <label><input type="radio" name="m07-h" value="replay"> Xabarni ikkinchi marta yuborish (replay)</label>
+      </fieldset>
+    </div>
+    <button type="button" class="btn sm primary m07-go">Xabarni yuborish</button>
+    <div class="m07-flow"><div class="m07-box m07-a"></div><div class="m07-box m07-m"></div><div class="m07-box m07-b"></div></div>
+    <div class="m07-v"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-mitm'); if(!w) return;
+    var KK=[],HH=[];(function(){var c=0,p=2;function ip(x){for(var d=2;d*d<=x;d++)if(x%d===0)return false;return true}function fr(x){return ((x-Math.floor(x))*4294967296)|0}while(c<64){if(ip(p)){if(c<8)HH[c]=fr(Math.pow(p,0.5));KK[c]=fr(Math.pow(p,1/3));c++}p++}})();
+    function R(x,n){return (x>>>n)|(x<<(32-n))}
+    function shaB(m){var l=m.length,n=((l+72)>>6)<<6,B=new Uint8Array(n);B.set(m);B[l]=128;var dv=new DataView(B.buffer);dv.setUint32(n-4,(l*8)>>>0);dv.setUint32(n-8,Math.floor(l/536870912));var H=HH.slice(),W=new Array(64);for(var o=0;o<n;o+=64){for(var t=0;t<16;t++)W[t]=dv.getUint32(o+t*4);for(t=16;t<64;t++){var x=W[t-15],y=W[t-2];W[t]=(W[t-16]+(R(x,7)^R(x,18)^(x>>>3))+W[t-7]+(R(y,17)^R(y,19)^(y>>>10)))|0}var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];for(t=0;t<64;t++){var T1=(h+(R(e,6)^R(e,11)^R(e,25))+((e&f)^(~e&g))+KK[t]+W[t])|0,T2=((R(a,2)^R(a,13)^R(a,22))+((a&b)^(a&c)^(b&c)))|0;h=g;g=f;f=e;e=(d+T1)|0;d=c;c=b;b=a;a=(T1+T2)|0}H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}var out=new Uint8Array(32),ov=new DataView(out.buffer);for(var i=0;i<8;i++)ov.setUint32(i*4,H[i]>>>0);return out}
+    function enc(s){return new TextEncoder().encode(s)}
+    function hex(u){return Array.prototype.map.call(u,function(v){return ('0'+v.toString(16)).slice(-2)}).join('')}
+    function cat(a,b){var r=new Uint8Array(a.length+b.length);r.set(a);r.set(b,a.length);return r}
+    function hmac(k,m){var K=enc(k);if(K.length>64)K=shaB(K);var P=new Uint8Array(64);P.set(K);var i=P.map(function(v){return v^0x36}),o=P.map(function(v){return v^0x5c});return hex(shaB(cat(o,shaB(cat(i,enc(m))))))}
+    window.m07hmac=hmac;
+    function ks(n){var out=new Uint8Array(n),blk=shaB(enc('sessiya-kaliti|nonce-42'));for(var i=0;i<n;i++)out[i]=blk[i%32]^(i>>5);return out}
+    function xor(a,b){return a.map(function(v,i){return v^b[i]})}
+    var KEY='A-B-umumiy-kalit', SEQ=17, msg='seq='+SEQ+';to=8600-12xx;sum=100000';
+    function dec(u){return new TextDecoder().decode(u)}
+    w.querySelector('.m07-go').addEventListener('click',function(){
+      var r=w.querySelector('input[name=m07-r]:checked').value, h=w.querySelector('input[name=m07-h]:checked').value;
+      var A='', M='', Bt='', ok=true, why='';
+      var pos=msg.indexOf('sum=')+4;
+      if(r==='ochiq'){
+        A='Yuborildi (ochiq):\n'+msg; var got=msg;
+        M='Hujumchi ko‘radi:\n'+msg+'\n\nMaxfiylik: YO‘Q';
+        if(h==='ozgart'){got=msg.replace('sum=100000','sum=900000');M+='\nO‘zgartirdi → '+got;}
+        Bt='B qabul qildi:\n'+got+(h==='replay'?'\n(ikki marta)':'');
+        if(h==='ozgart'){ok=false;why='Summa 900 000 ga o‘zgardi va B buni sezmadi: yaxlitlik himoyasi yo‘q.';}
+        else if(h==='replay'){ok=false;why='To‘lov ikki marta bajarildi: takrorni aniqlash mexanizmi yo‘q.';}
+        else {ok=false;why='Xabar o‘zgarmadi, lekin hujumchi karta raqami va summani o‘qidi: maxfiylik buzildi.';}
+      } else if(r==='xor'){
+        var p=enc(msg), k=ks(p.length), c=xor(p,k);
+        A='Ochiq matn:\n'+msg+'\nShifrmatn (hex):\n'+hex(c);
+        M='Hujumchi ko‘radi:\n'+hex(c)+'\n\nMaxfiylik: BOR';
+        if(h==='ozgart'){var d=('1'.charCodeAt(0))^('9'.charCodeAt(0)); c=c.slice(); c[pos]^=d; M+='\nBir baytni XOR qildi: c['+pos+'] ^= 0x'+d.toString(16)+'\n(«1» ⊕ «9» farqi; kalitni bilish shart emas!)';}
+        var got=dec(xor(c,k));
+        Bt='B shifrni ochdi:\n'+got+(h==='replay'?'\n(ikki marta)':'');
+        if(h==='ozgart'){ok=false;why='Bit almashtirish (bit-flipping) hujumi: shifrlash MACsiz yaxlitlikni kafolatlamaydi. B «sum=900000» ni haqiqiy deb qabul qildi.';}
+        else if(h==='replay'){ok=false;why='Shifrlangan xabarni ham qayta yuborish mumkin: B uni ikkinchi marta bajardi.';}
+        else why='Hujumchi faqat tasodifiy ko‘rinadigan baytlarni ko‘rdi — maxfiylik saqlandi.';
+      } else if(r==='hmac'){
+        var mac=hmac(KEY,msg), got=msg;
+        A='Xabar:\n'+msg+'\nHMAC:\n'+mac;
+        M='Hujumchi ko‘radi:\n'+msg+'\nMAC: '+mac.slice(0,24)+'…\n\nMaxfiylik: YO‘Q';
+        if(h==='ozgart'){got=msg.replace('sum=100000','sum=900000');M+='\nO‘zgartirdi → sum=900000\n(MAC ni qayta hisoblay olmaydi — kalit yo‘q)';}
+        var chk=hmac(KEY,got);
+        Bt='B hisobladi:\n'+chk+'\nKelgan MAC bilan mos: '+(chk===mac?'HA':'YO‘Q');
+        if(h==='ozgart'){ok=true;why='B o‘zgartirishni aniqladi va xabarni rad etdi: yaxlitlik himoyalangan. Lekin xabarni hujumchi o‘qidi.';}
+        else if(h==='replay'){ok=false;why='Qayta yuborilgan xabarning MAC i to‘g‘ri — B uni yana bajardi! HMAC o‘zi takrordan himoya qilmaydi: nonce, vaqt belgisi yoki ketma-ketlik raqamini tekshirish kerak.';}
+        else {ok=false;why='Xabar o‘zgarmadi va autentifikatsiya qilindi, lekin ochiq matn — maxfiylik yo‘q.';}
+      } else {
+        var p2=enc(msg), k2=ks(p2.length), c2=xor(p2,k2), tag=hmac(KEY,'17|'+hex(c2));
+        A='Shifrmatn:\n'+hex(c2).slice(0,48)+'…\nTeg (MAC): '+tag.slice(0,24)+'…\nseq = 17';
+        M='Hujumchi ko‘radi:\nshifrmatn + teg\n\nMaxfiylik: BOR';
+        if(h==='ozgart'){c2=c2.slice();c2[pos]^=('1'.charCodeAt(0))^('9'.charCodeAt(0));M+='\nBaytni o‘zgartirdi';}
+        var tag2=hmac(KEY,'17|'+hex(c2));
+        Bt='B tegni tekshirdi: '+(tag2===tag?'mos':'MOS EMAS');
+        if(h==='ozgart'){Bt+='\nXabar rad etildi, ulanish uziladi';ok=true;why='Teg (MAC) mos kelmadi — shifrni ochishga ham urinilmadi. AEAD aynan shunday ishlaydi.';}
+        else if(h==='replay'){Bt+='\nseq=17 allaqachon qabul qilingan → RAD';ok=true;why='Teg to‘g‘ri, lekin ketma-ketlik raqami takrorlandi — replay aniqlandi.';}
+        else {Bt+='\nOchildi: '+msg;ok=true;why='Maxfiylik, yaxlitlik va takrordan himoya — uchalasi bor.';}
+      }
+      w.querySelector('.m07-a').innerHTML='<b>Tugun A</b>'; w.querySelector('.m07-a').appendChild(document.createTextNode(A));
+      w.querySelector('.m07-m').innerHTML='<b>Hujumchi M</b>'; w.querySelector('.m07-m').appendChild(document.createTextNode(M));
+      w.querySelector('.m07-b').innerHTML='<b>Tugun B</b>'; w.querySelector('.m07-b').appendChild(document.createTextNode(Bt));
+      var v=w.querySelector('.m07-v'); v.className='m07-v '+(ok?'ok':'bad'); v.textContent=(ok?'✓ Himoya ishladi. ':'✗ Hujum muvaffaqiyatli. ')+why;
+    });
+  })();
+  </script>
+  <div class="w-trials" data-title="Laboratoriyada bashorat qiling"><script type="application/json">
+  [{"t":"Shifr bor, MAC yo‘q","task":"<p>«Shifrlash, MACsiz» + «Summani o‘zgartirish» ni tanlang.</p>","predict":{"q":"B o‘zgarishni sezadimi?","o":["Yo‘q, 900000 ni qabul qiladi","Ha, shifr ochilmaydi","Ha, xabar buziladi va o‘qib bo‘lmaydi","Hujumchi kalitsiz hech narsa qilolmaydi"],"a":0},"result":"B «sum=900000» ni oladi.","why":"Oqimli shifrda shifrmatn biti o‘zgarsa, ochiq matnning aynan o‘sha biti o‘zgaradi. Ochiq matn tuzilmasini bilgan hujumchi kalitsiz ham «nishonga» tegadi."},
+   {"t":"HMAC va replay","task":"<p>«HMAC» + «Qayta yuborish» ni tanlang.</p>","predict":{"q":"Natija?","o":["B to‘lovni ikkinchi marta bajaradi","B rad etadi, chunki MAC xato","Hujumchi MAC ni o‘zgartirishi kerak","Xabar shifrlanadi"],"a":0},"result":"MAC to‘g‘ri — xabar qabul qilinadi.","why":"MAC xabar mazmunini tasdiqlaydi, uning «yangiligini» emas. Takrordan himoya uchun nonce, vaqt oynasi yoki ketma-ketlik raqami kerak."},
+   {"t":"TLS uslubi","task":"<p>«TLS uslubi» + istalgan hujum.</p>","predict":{"q":"Qaysi hujum o‘tadi?","o":["Hech biri","Faqat tinglash","Faqat replay","Faqat o‘zgartirish"],"a":0},"result":"Uchala hujum ham to‘xtatildi.","why":"AEAD maxfiylik va yaxlitlikni, ketma-ketlik raqami esa takrorni to‘sadi. TLS 1.3 aynan shu kombinatsiyani beradi."}]
+  </script></div>
+
+  <h3>TLS 1.3 va mTLS</h3>
+  <ol class="steps">
+    <li><div class="st-title">ClientHello / ServerHello</div><p>Tomonlar shifr to‘plamini kelishadi va efemer Diffie–Hellman (ECDHE) kalit almashinuvini boshlaydi. Natijada har sessiya uchun yangi kalit — oldinga maxfiylik (forward secrecy): server kaliti keyinroq o‘g‘irlansa ham eski yozib olingan trafik ochilmaydi.</p></li>
+    <li><div class="st-title">Sertifikat va imzo</div><p>Server o‘z sertifikatini ko‘rsatadi va qo‘l siqish (handshake) yozuvini imzolaydi. mTLS da mijoz (masalan, boshqa mikroservis) ham sertifikat ko‘rsatadi — ikki tomonlama autentifikatsiya.</p></li>
+    <li><div class="st-title">Shifrlangan yozuvlar</div><p>Ma’lumot AEAD (AES-GCM yoki ChaCha20-Poly1305) bilan uzatiladi; har yozuvning implitsit ketma-ketlik raqami bor — o‘zgartirish va takror aniqlanadi.</p></li>
+  </ol>
+  <div class="callout tip"><span class="ct">Xizmat to‘ri (service mesh)</span><p>Yuzlab mikroservislarda har biriga TLS ni qo‘lda sozlash imkonsiz. Service mesh (masalan, Istio, Linkerd) har servis yoniga proksi qo‘yadi va mTLS, sertifikatlarni avtomatik almashtirish hamda servislararo ruxsat siyosatini markazdan boshqaradi. Bu Zero Trust’ning amaliy ko‘rinishi.</p></div>
+
+  <div class="w-py" data-title="1-topshiriq. HMAC tekshiruvchi" data-stdin="maxfiy-kalit\nseq=17;sum=100000\n80d8e7e0b8e8a920227512a10103c05f62c177b530dea920bf1d4b693e295019" data-rows="12" data-desc="Kiritish: kalit, xabar va kelgan MAC (hex). HMAC-SHA256 ni hisoblab, hmac.compare_digest bilan solishtiring. Mos bo‘lsa «QABUL», aks holda «RAD: yaxlitlik buzilgan».">
+  <script type="text/plain" class="kod">
+import hmac, hashlib
+kalit = input()
+xabar = input()
+mac = input().strip().lower()
+# hisoblang va solishtiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"maxfiy-kalit\nseq=17;sum=100000\n80d8e7e0b8e8a920227512a10103c05f62c177b530dea920bf1d4b693e295019","out":"QABUL","nom":"haqiqiy xabar"},{"in":"maxfiy-kalit\nseq=17;sum=900000\n80d8e7e0b8e8a920227512a10103c05f62c177b530dea920bf1d4b693e295019","out":"RAD: yaxlitlik buzilgan","nom":"summa o‘zgartirilgan"},{"in":"boshqa\nseq=17;sum=100000\n80d8e7e0b8e8a920227512a10103c05f62c177b530dea920bf1d4b693e295019","out":"RAD: yaxlitlik buzilgan","nom":"boshqa kalit"}]</script>
+  <script type="text/plain" class="yechim">
+import hmac, hashlib
+kalit = input()
+xabar = input()
+mac = input().strip().lower()
+togri = hmac.new(kalit.encode(), xabar.encode(), hashlib.sha256).hexdigest()
+if hmac.compare_digest(togri, mac):
+    print("QABUL")
+else:
+    print("RAD: yaxlitlik buzilgan")
+  </script></div>
+  <div class="callout note"><span class="ct">Nega compare_digest?</span><p>Oddiy <code>==</code> birinchi farq qiluvchi belgida to‘xtaydi. Javob vaqtini juda ko‘p marta o‘lchab, hujumchi to‘g‘ri MAC ni belgima-belgi «taxmin» qilishi mumkin (vaqt bo‘yicha yon kanal hujumi). <code>hmac.compare_digest</code> doimiy vaqtda solishtiradi.</p></div>
+
+  <div class="w-py" data-title="2-topshiriq. Takrorlanishdan himoya" data-stdin="30\n5\n100 95 n1\n110 108 n2\n120 118 n1\n200 150 n3\n210 205 n3" data-rows="16" data-desc="Kiritish: vaqt oynasi W (soniya), xabarlar soni n, keyin n qator «kelgan_vaqt vaqt_belgisi nonce». |kelgan − belgi| &gt; W bo‘lsa «i RAD eskirgan»; aks holda nonce avval QABUL qilingan bo‘lsa «i RAD takror»; aks holda «i QABUL» (faqat qabul qilingan nonce’lar eslab qolinadi).">
+  <script type="text/plain" class="kod">
+W = int(input())
+n = int(input())
+korilgan = set()
+for i in range(1, n + 1):
+    a, ts, nonce = input().split()
+    # davom ettiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"30\n5\n100 95 n1\n110 108 n2\n120 118 n1\n200 150 n3\n210 205 n3","out":"1 QABUL\n2 QABUL\n3 RAD takror\n4 RAD eskirgan\n5 QABUL","nom":"aralash"},{"in":"5\n3\n10 10 x\n11 10 x\n30 10 y","out":"1 QABUL\n2 RAD takror\n3 RAD eskirgan","nom":"tor oyna"}]</script>
+  <script type="text/plain" class="yechim">
+W = int(input())
+n = int(input())
+korilgan = set()
+for i in range(1, n + 1):
+    a, ts, nonce = input().split()
+    a, ts = int(a), int(ts)
+    if abs(a - ts) > W:
+        print(i, "RAD eskirgan")
+    elif nonce in korilgan:
+        print(i, "RAD takror")
+    else:
+        korilgan.add(nonce)
+        print(i, "QABUL")
+  </script></div>
+  <p><b>Taqsimlangan nuance:</b> agar xizmatning 10 ta replikasi bo‘lsa, «ko‘rilgan nonce’lar» to‘plami ham <b>umumiy</b> bo‘lishi kerak (masalan, Redis kabi taqsimlangan kesh), aks holda hujumchi takroriy xabarni boshqa replikaga yuboradi. Vaqt oynasi esa soatlar sinxron bo‘lishini (NTP) talab qiladi — mana taqsimlanganlikning xavfsizlikka bevosita ta’siri.</p>
+</section>
+
+<section class="sec" data-toc="SLA" data-sub="7.3-mavzu">
+  <h2>Xizmat ko‘rsatish darajasi to‘g‘risidagi kelishuvlar (SLA), ularning turlari, tarkibiy qismlari va xavfsizlikdagi o‘rni</h2>
+  <p class="lead-p">Universitet masofaviy ta’lim platformasini bulut provayderida joylashtirdi. Imtihon kuni platforma 3 soat ishlamadi. Kim aybdor, provayder nima to‘laydi va bu yana takrorlanmasligi uchun nima qiladi? Bularning barchasiga javob SLA da yozilgan bo‘lishi kerak.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>SLA</strong> (Service Level Agreement, ruscha <i>соглашение об уровне обслуживания</i>) — xizmat ko‘rsatuvchi va mijoz o‘rtasidagi xizmat tavsifi, o‘lchanadigan sifat ko‘rsatkichlari (SLO), ularni o‘lchash usuli, tomonlar majburiyatlari hamda ko‘rsatkichlar bajarilmaganda qo‘llanadigan choralar belgilangan rasmiy kelishuv.</p></div>
+  <p>Uchta tez-tez chalkashtiriladigan atama: <b>SLI</b> (indicator) — o‘lchanadigan ko‘rsatkich (masalan, muvaffaqiyatli so‘rovlar ulushi); <b>SLO</b> (objective) — unga qo‘yilgan maqsad (≥ 99,9 % oy davomida); <b>SLA</b> — SLO lar, javobgarlik va kompensatsiya yozilgan shartnoma.</p>
+
+  <h3>SLA turlari</h3>
+  <div class="table-wrap"><div class="cap">7.3-jadval. SLA turlari (ITIL amaliyotiga ko‘ra) va bog‘liq kelishuvlar</div>
+  <table><thead><tr><th>Turi</th><th>Mazmuni</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Xizmatga asoslangan</td><td>Bitta xizmat uchun barcha mijozlarga bir xil shartlar</td><td>Bulut obyekt xotirasi uchun umumiy SLA</td></tr>
+    <tr><td>Mijozga asoslangan</td><td>Bitta mijoz uchun u foydalanadigan barcha xizmatlar</td><td>Bank uchun hosting + zaxira + SOC monitoringi</td></tr>
+    <tr><td>Ko‘p darajali</td><td>Korporativ daraja, mijoz darajasi va xizmat darajasi qatlamlari</td><td>Katta holding va uning filiallari</td></tr>
+    <tr><td>OLA (ichki)</td><td>Bir tashkilot ichidagi bo‘limlar o‘rtasidagi kelishuv</td><td>Tarmoq bo‘limi → ilova jamoasi</td></tr>
+    <tr><td>UC (pudrat shartnomasi)</td><td>Tashqi yetkazib beruvchi bilan shartnoma — SLA ni ta’minlovchi «orqa» kelishuv</td><td>Provayder ↔ ma’lumotlar markazi elektr ta’minoti</td></tr>
+  </tbody></table></div>
+
+  <h3>Tarkibiy qismlar</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-hujjat: Asosiy qism</h4><ul><li>Xizmat tavsifi va chegaralari (nima kiradi, nima kirmaydi)</li><li>Mavjudlik, unumdorlik (kechikish, o‘tkazuvchanlik) ko‘rsatkichlari</li><li>Qo‘llab-quvvatlash: muhimlik darajalari bo‘yicha javob va hal qilish vaqtlari</li><li>O‘lchash, monitoring va hisobot tartibi</li><li>Istisnolar: rejalashtirilgan texnik ishlar, fors-major</li><li>Kompensatsiya (service credit), jarimalar, bekor qilish shartlari</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qalqon: Xavfsizlik qismi</h4><ul><li>Shifrlash talablari (yo‘lda va saqlanganda), kalitlar kimda</li><li>Kirishni boshqarish, MFA, imtiyozli kirish jurnali</li><li>Insident haqida xabar berish muddati va kanali</li><li>RTO/RPO, zaxira nusxa chastotasi va tiklash sinovlari</li><li>Ma’lumot joylashuvi (qaysi davlatda), shartnoma tugaganda o‘chirish</li><li>Audit huquqi, sertifikatlar (masalan, ISO/IEC 27001), zaifliklarni yamash muddati</li></ul></div>
+  </div>
+
+  <h3>Mavjudlik matematikasi</h3>
+  <div class="table-wrap"><div class="cap">7.4-jadval. «To‘qqizlar» va ruxsat etilgan to‘xtash vaqti (365 kunlik yil)</div>
+  <table><thead><tr><th>Mavjudlik</th><th>Yiliga</th><th>Oyiga (30 kun)</th><th>Haftasiga</th></tr></thead><tbody>
+    <tr><td>99 %</td><td>3,65 kun (87,6 soat)</td><td>7,2 soat</td><td>1,68 soat</td></tr>
+    <tr><td>99,5 %</td><td>43,8 soat</td><td>3,6 soat</td><td>50,4 daqiqa</td></tr>
+    <tr><td>99,9 %</td><td>8,76 soat</td><td>43,2 daqiqa</td><td>10,1 daqiqa</td></tr>
+    <tr><td>99,95 %</td><td>4,38 soat</td><td>21,6 daqiqa</td><td>5,04 daqiqa</td></tr>
+    <tr><td>99,99 %</td><td>52,6 daqiqa</td><td>4,32 daqiqa</td><td>1,01 daqiqa</td></tr>
+    <tr><td>99,999 %</td><td>5,26 daqiqa</td><td>25,9 soniya</td><td>6,05 soniya</td></tr>
+  </tbody></table></div>
+  <p>Mavjudlikni nosozlik statistikasidan ham hisoblash mumkin: <code>A = MTBF / (MTBF + MTTR)</code>. Masalan, server o‘rtacha 1000 soatda bir marta ishdan chiqsa va 2 soatda tiklansa, A = 1000 / 1002 ≈ 99,8 %. Mavjudlikni oshirishning ikki yo‘li: kamroq buzilish (MTBF ↑) yoki tezroq tiklash (MTTR ↓) — ikkinchisi ko‘pincha arzonroq.</p>
+  <p><b>Taqsimlangan arxitektura kaliti:</b> ketma-ket ulangan komponentlar mavjudligi ko‘paytiriladi (<code>A = A₁·A₂·A₃</code> — har bir qo‘shimcha bo‘g‘in tizimni kuchsizlantiradi), parallel replikalar esa <code>A = 1 − (1 − a)ⁿ</code> — har bir qo‘shimcha nusxa to‘xtash ehtimolini (1 − a) ga ko‘paytiradi, ya’ni 1/(1 − a) marta kamaytiradi. Bu formulalar nosozliklar <b>mustaqil</b> deb faraz qiladi; bitta ma’lumotlar markazidagi uchta replika bitta elektr uzilishida birga o‘chadi.</p>
+
+  <div class="card" id="m07-sla">
+    <style>
+      #m07-sla .m07-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+      #m07-sla .m07-t{border:1px solid var(--line-2);border-radius:10px;padding:8px 10px}
+      #m07-sla .m07-t b{font:700 .9rem var(--f-mono);color:var(--accent)}
+      #m07-sla .m07-t label{display:flex;justify-content:space-between;gap:6px;font-size:.82rem;margin-top:6px}
+      #m07-sla select,#m07-sla input{padding:3px 6px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .82rem var(--f-mono)}
+      #m07-sla .m07-o{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font:500 .86rem var(--f-mono);white-space:pre-wrap}
+      #m07-sla .m07-big{font:700 1.3rem var(--f-mono);color:var(--accent)}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: SLA arxitektura kalkulyatori</h4>
+    <p style="font-size:.88rem;margin-top:0">Uch qatlamli xizmat: veb → ilova → baza (ketma-ket). Har qatlamda nechta mustaqil replika bo‘lishini va bitta replikaning mavjudligini tanlang. Maqsad — provayder va’da qilgan SLO.</p>
+    <div class="m07-g"></div>
+    <label style="display:block;margin-top:10px;font-size:.86rem">Maqsadli SLO: <select class="m07-slo"><option value="99.5">99,5 %</option><option value="99.9" selected>99,9 %</option><option value="99.95">99,95 %</option><option value="99.99">99,99 %</option></select></label>
+    <div class="m07-o"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-sla'); if(!w) return;
+    var T=[['Veb (frontend)',1,'99.5'],['Ilova (API)',1,'99.5'],['Baza (DB)',1,'99.9']];
+    w.querySelector('.m07-g').innerHTML=T.map(function(t,i){return '<div class="m07-t"><b>'+t[0]+'</b><label>Replikalar <select data-i="'+i+'" data-k="n"><option>1</option><option>2</option><option>3</option></select></label><label>Bitta replika <select data-i="'+i+'" data-k="a"><option value="99">99 %</option><option value="99.5">99,5 %</option><option value="99.9">99,9 %</option></select></label></div>'}).join('');
+    w.querySelectorAll('select[data-i]').forEach(function(s){var t=T[+s.getAttribute('data-i')];s.value=s.getAttribute('data-k')==='n'?String(t[1]):t[2];});
+    function fmt(h){if(h>=24)return (h/24).toFixed(2)+' kun';if(h>=1)return h.toFixed(2)+' soat';if(h*60>=1)return (h*60).toFixed(1)+' daqiqa';return (h*3600).toFixed(0)+' soniya'}
+    function calc(){
+      var A=1, lines=[];
+      T.forEach(function(t,i){var n=+w.querySelector('select[data-i="'+i+'"][data-k="n"]').value,a=+w.querySelector('select[data-i="'+i+'"][data-k="a"]').value/100,ai=1-Math.pow(1-a,n);A*=ai;lines.push(t[0]+': '+n+' × '+(a*100)+' % → '+(ai*100).toFixed(4)+' %');});
+      var slo=+w.querySelector('.m07-slo').value, down=(1-A)*8760;
+      var o=w.querySelector('.m07-o');
+      o.innerHTML='<span class="m07-big"></span>\n';
+      o.querySelector('.m07-big').textContent='Tizim: '+(A*100).toFixed(4)+' %';
+      o.appendChild(document.createTextNode(lines.join('\n')+'\nYillik kutilgan to‘xtash: '+fmt(down)+'\nSLO '+slo+' % ruxsat beradi: '+fmt((1-slo/100)*8760)+'\n'+(A*100>=slo?'✓ Arxitektura SLO ni qondiradi (nosozliklar mustaqil bo‘lsa).':'✗ SLO bajarilmaydi: eng zaif qatlamga replika qo‘shing.')));
+    }
+    w.addEventListener('change',calc); calc();
+  })();
+  </script>
+  <div class="w-py" data-title="3-topshiriq. To‘qqizlarni daqiqaga aylantirish" data-stdin="99.9" data-rows="8" data-desc="Mavjudlik A (%) kiritiladi. Yillik (365 kun) va oylik (30 kun) ruxsat etilgan to‘xtashni daqiqada, bir xona aniqlikda chiqaring: «Yil: X daqiqa» va «Oy: Y daqiqa».">
+  <script type="text/plain" class="kod">
+A = float(input())
+# davom ettiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"99.9","out":"Yil: 525.6 daqiqa\nOy: 43.2 daqiqa","nom":"99,9 %"},{"in":"99.99","out":"Yil: 52.6 daqiqa\nOy: 4.3 daqiqa","nom":"99,99 %"},{"in":"99.5","out":"Yil: 2628.0 daqiqa\nOy: 216.0 daqiqa","nom":"99,5 %"}]</script>
+  <script type="text/plain" class="yechim">
+A = float(input())
+yil = (1 - A / 100) * 365 * 24 * 60
+oy = (1 - A / 100) * 30 * 24 * 60
+print(f"Yil: {yil:.1f} daqiqa")
+print(f"Oy: {oy:.1f} daqiqa")
+  </script></div>
+
+  <div class="w-py" data-title="4-topshiriq. Replikalangan tizim mavjudligi" data-stdin="3\n2 99.5\n3 99\n2 99.9" data-rows="12" data-desc="Kiritish: qatlamlar soni k, keyin k qator «n a» (replikalar soni, bitta replika mavjudligi %). Qatlam mavjudligi 1 − (1 − a)ⁿ, tizim — qatlamlar ko‘paytmasi. «Tizim: X %» (4 xona) va «Yillik to‘xtash: Y soat» (2 xona, 8760 soat) chiqaring.">
+  <script type="text/plain" class="kod">
+k = int(input())
+A = 1.0
+# davom ettiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\n1 99.9\n1 99.9\n1 99.9","out":"Tizim: 99.7003 %\nYillik to‘xtash: 26.25 soat","nom":"replikasiz"},{"in":"3\n2 99.5\n3 99\n2 99.9","out":"Tizim: 99.9973 %\nYillik to‘xtash: 0.24 soat","nom":"replikalar bilan"},{"in":"1\n2 99","out":"Tizim: 99.9900 %\nYillik to‘xtash: 0.88 soat","nom":"bitta qatlam"}]</script>
+  <script type="text/plain" class="yechim">
+k = int(input())
+A = 1.0
+for _ in range(k):
+    n, a = input().split()
+    n, a = int(n), float(a) / 100
+    A *= 1 - (1 - a) ** n
+print(f"Tizim: {A * 100:.4f} %")
+print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
+  </script></div>
+
+  <h3>SLA ning xavfsizlikdagi o‘rni</h3>
+  <p>Xavfsizlik va mavjudlik bir-biriga bog‘liq: DDoS va ransomware aynan mavjudlikka zarba beradi, shuning uchun SLA dagi mavjudlik va RTO/RPO raqamlari bevosita xavfsizlik talablari hamdir. Yaxshi SLA quyidagilarni aniq yozadi:</p>
+  <div class="table-wrap"><div class="cap">7.5-jadval. Noaniq va o‘lchanadigan xavfsizlik bandlari</div>
+  <table><thead><tr><th>Noaniq (yomon)</th><th>O‘lchanadigan (yaxshi)</th></tr></thead><tbody>
+    <tr><td>«Provayder ma’lumotlarni xavfsiz saqlaydi»</td><td>«Ma’lumotlar saqlanganda AES-256 bilan shifrlanadi; kalitlar mijoz boshqaradigan KMS da»</td></tr>
+    <tr><td>«Insidentlar haqida tezda xabar beriladi»</td><td>«Shaxsiy ma’lumotlar sizishi aniqlangach 24 soat ichida mijozning xavfsizlik bo‘limiga yoziladi»</td></tr>
+    <tr><td>«Zaxira nusxalar olinadi»</td><td>«RPO ≤ 15 daqiqa, RTO ≤ 4 soat; tiklash har chorakda sinovdan o‘tkaziladi va hisoboti beriladi»</td></tr>
+    <tr><td>«Zaifliklar tuzatiladi»</td><td>«CVSS ≥ 9,0 bo‘lgan zaifliklar 72 soat, 7,0–8,9 — 14 kun ichida yamaladi»</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Me’yoriy hujjatlar" data-sub="7.4-mavzu">
+  <h2>Kiberxavfsizlikni tartibga soluvchi me’yorlar, huquqiy talablar va boshqa kiberxavfsizlik hujjatlari</h2>
+  <p class="lead-p">Texnik himoya «qanday», SLA «qancha», qonun va standartlar esa «nima majburiy» degan savolga javob beradi. Magistr-mutaxassis uchala darajada ham gapira olishi kerak.</p>
+
+  <h3>O‘zbekiston qonunchiligi</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">«Kiberxavfsizlik to‘g‘risida»gi Qonun (2022)</h4><p>Kiberxavfsizlik sohasidagi asosiy tushunchalar, davlat siyosati, vakolatli davlat organi, kiberxavfsizlik subyektlarining huquq va majburiyatlari, muhim axborot infratuzilmasi obyektlarini himoyalash, kiberhujum va kiberinsidentlarga javob berish tartibini belgilaydi.</p></div>
+    <div class="card"><h4 style="margin-top:0">«Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonun (2019)</h4><p>Shaxsga doir ma’lumotlarni yig‘ish, qayta ishlash va himoyalash qoidalari, subyekt roziligi. Keyinchalik kiritilgan o‘zgartishlar bilan fuqarolarning shaxsga doir ma’lumotlarini respublika hududidagi texnik vositalarda saqlash talabi belgilangan — bulut SLA sida ma’lumot joylashuvi bandi shu sababli muhim.</p></div>
+  </div>
+  <p>Bundan tashqari, axborotlashtirish va elektron hujjat aylanishiga oid qonunlar hamda soha regulyatorlarining (masalan, Markaziy bankning to‘lov tizimlari bo‘yicha) talablari amal qiladi. Aniq modda va raqamlarni har doim rasmiy manbadan — lex.uz milliy qonunchilik bazasidan tekshiring.</p>
+
+  <h3>Xalqaro standartlar va freymvorklar</h3>
+  <div class="table-wrap"><div class="cap">7.6-jadval. Taqsimlangan va bulutli tizimlar uchun muhim hujjatlar</div>
+  <table><thead><tr><th>Hujjat</th><th>Mazmuni</th><th>Taqsimlangan tizimga aloqasi</th></tr></thead><tbody>
+    <tr><td>ISO/IEC 27001:2022</td><td>ISMS talablari; A ilovasida 4 mavzuga (tashkiliy, odamlar, fizik, texnologik) bo‘lingan 93 ta nazorat chorasi</td><td>Sertifikatlash orqali provayderga ishonch asosi</td></tr>
+    <tr><td>ISO/IEC 27002</td><td>Nazorat choralarini amalga oshirish bo‘yicha qo‘llanma</td><td>Har chora uchun amaliy tavsiyalar</td></tr>
+    <tr><td>ISO/IEC 27017 / 27018</td><td>Bulut xizmatlari uchun nazorat choralari / bulutda shaxsga doir ma’lumotlarni himoyalash</td><td>Provayder va mijoz o‘rtasida mas’uliyat taqsimoti</td></tr>
+    <tr><td>ISO/IEC 20000-1</td><td>IT xizmatlarini boshqarish tizimi (SLA boshqaruvi shu yerda)</td><td>SLA, OLA, UC jarayonlari</td></tr>
+    <tr><td>NIST CSF 2.0 (2024)</td><td>6 funksiya: Govern, Identify, Protect, Detect, Respond, Recover</td><td>Xavfsizlik dasturini tuzish va yetuklikni baholash</td></tr>
+    <tr><td>NIST SP 800-207</td><td>Zero Trust arxitekturasi</td><td>Mikroservis va gibrid bulut uchun ishonch modeli</td></tr>
+    <tr><td>PCI DSS v4.0</td><td>To‘lov kartalari ma’lumotlarini himoyalash</td><td>Karta ma’lumoti o‘tadigan barcha tugunlar qamrovga kiradi</td></tr>
+    <tr><td>GDPR (YeI, 2016/679)</td><td>Shaxsiy ma’lumotlarni himoyalash; nazorat organiga sizish haqida 72 soat ichida xabar berish</td><td>Yevropa fuqarolari ma’lumotini qayta ishlaydigan har qanday tizim</td></tr>
+  </tbody></table></div>
+
+  <h3>Tashkilot ichki hujjatlari ierarxiyasi</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 620 230" role="img" aria-label="Xavfsizlik hujjatlari piramidasi">
+      <g font-family="IBM Plex Sans, sans-serif" font-size="14" text-anchor="middle">
+        <polygon points="310,10 380,60 240,60" fill="#FB718533" stroke="#FB7185"/><text x="310" y="50" fill="#FB7185" font-weight="700">Siyosat</text>
+        <polygon points="240,64 380,64 440,108 180,108" fill="#FBBF2433" stroke="#FBBF24"/><text x="310" y="92" fill="#FBBF24" font-weight="700">Standartlar</text>
+        <polygon points="180,112 440,112 500,156 120,156" fill="#38BDF833" stroke="#38BDF8"/><text x="310" y="140" fill="#38BDF8" font-weight="700">Protseduralar (tartiblar)</text>
+        <polygon points="120,160 500,160 560,210 60,210" fill="#22E3A033" stroke="#22E3A0"/><text x="310" y="190" fill="#22E3A0" font-weight="700">Yo‘riqnomalar va qo‘llanmalar</text>
+      </g>
+      <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#A7B4BC"><text x="400" y="30">«nima va nima uchun» — rahbariyat tasdiqlaydi</text><text x="455" y="80">majburiy texnik talablar</text><text x="510" y="128">kim, qachon, qanday</text></g>
+    </svg>
+    <figcaption><b>7.1-rasm.</b> Xavfsizlik hujjatlari ierarxiyasi: yuqoridan pastga aniqlik oshadi, o‘zgarish chastotasi ham oshadi</figcaption>
+  </figure>
+  <p>Taqsimlangan tizim uchun eng ko‘p kerak bo‘ladigan hujjatlar: axborot xavfsizligi siyosati, kirishni boshqarish siyosati, kriptografiya va kalitlar standarti, insidentlarga javob berish rejasi (IRP), biznes uzluksizligi va tiklash rejalari (BCP/DRP), maqbul foydalanish qoidalari (AUP), yetkazib beruvchilar bilan NDA va ma’lumotlarni qayta ishlash kelishuvi (DPA) hamda SLA.</p>
+  <div class="w-match" data-title="Hujjat va uning vazifasi"><script type="application/json">
+  [["Insidentga javob berish rejasi (IRP)","Hujum aniqlanganda kim, nima va qaysi tartibda qiladi"],["BCP / DRP","Katta nosozlikdan keyin xizmatni RTO/RPO doirasida tiklash"],["ISO/IEC 27001","ISMS ga sertifikatlanadigan talablar"],["NIST CSF 2.0","Govern–Identify–Protect–Detect–Respond–Recover freymvorki"],["DPA","Provayder shaxsga doir ma’lumotni qanday qayta ishlashi bo‘yicha kelishuv"],["«Kiberxavfsizlik to‘g‘risida»gi Qonun","Milliy darajada kiberxavfsizlik subyektlari va muhim infratuzilma himoyasi"]]
+  </script></div>
+  <div class="w-order" data-title="Hujjatlarni umumiydan aniqqa tartiblang"><script type="application/json">
+  ["Axborot xavfsizligi siyosati","Parollar va MFA standarti","Foydalanuvchi hisobini bloklash protsedurasi","Admin uchun «MFA ni yoqish» qadam-baqadam yo‘riqnomasi"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Nima uchun xavfli</th><th>To‘g‘ri yondashuv</th></tr></thead><tbody>
+    <tr><td>Shifrlangan bo‘lsa — o‘zgartirib bo‘lmaydi, deb hisoblash</td><td>Bit almashtirish hujumi (simulyatorda ko‘rdingiz)</td><td>AEAD yoki «shifrlash + MAC»</td></tr>
+    <tr><td>Ichki tarmoqdagi servislar orasida TLS ishlatmaslik</td><td>Lateral harakat va trafikni tinglash</td><td>mTLS, Zero Trust</td></tr>
+    <tr><td>MAC ni <code>==</code> bilan solishtirish</td><td>Vaqt bo‘yicha yon kanal</td><td>Doimiy vaqtli solishtirish</td></tr>
+    <tr><td>Nonce keshini har replikada alohida saqlash</td><td>Takroriy xabar boshqa replikada qabul qilinadi</td><td>Umumiy taqsimlangan kesh</td></tr>
+    <tr><td>SLA da faqat mavjudlik foizini yozish</td><td>Xavfsizlik insidenti, sizish va tiklash qamrovdan tashqarida qoladi</td><td>Xavfsizlik bandlari: xabar berish, RTO/RPO, shifrlash, audit</td></tr>
+    <tr><td>Uch replikani bitta ma’lumotlar markazida saqlab, 99,999 % ni va’da qilish</td><td>Nosozliklar mustaqil emas</td><td>Turli zonalar/hududlar, sinovdan o‘tgan avariya almashinuvi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Taqsimlangan tizim muammolari: ishonchsiz tarmoq, qisman nosozlik, Vizantiya tugunlari (n ≥ 3f + 1), lateral harakat, vaqt, ta’minot zanjiri.</li>
+    <li>Xesh — tasodifiy o‘zgarish; HMAC — yaxlitlik + kalit egasi; imzo — + inkor etmaslik; AEAD — maxfiylik + yaxlitlik.</li>
+    <li>Takrordan himoya: nonce, vaqt oynasi, ketma-ketlik raqami (replikalar uchun umumiy holat!).</li>
+    <li>SLI → SLO → SLA. Turlar: xizmatga, mijozga asoslangan, ko‘p darajali; OLA, UC.</li>
+    <li>99,9 % = yiliga 8,76 soat. Ketma-ket: A₁·A₂; parallel: 1 − (1 − a)ⁿ.</li>
+    <li>Qonun (2022, 2019) → standartlar (ISO/IEC 27001, NIST CSF 2.0) → ichki hujjatlar (siyosat → standart → protsedura → yo‘riqnoma).</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-telefon:</span><b>Mobil bank</b>Har so‘rov TLS orqali, tranzaksiya esa imzo va bir martalik kod bilan — maxfiylik, yaxlitlik va takrordan himoya.</div>
+    <div><span class="e">:ik-bulut:</span><b>Bulutdagi platforma</b>Universitetning LMS tizimi provayder bilan SLA tuzadi: imtihon kunlari uchun mavjudlik va RTO alohida yoziladi.</div>
+    <div><span class="e">:ik-server:</span><b>Mikroservislar</b>Service mesh barcha servislararo trafikni mTLS bilan o‘raydi va ruxsat siyosatlarini markazdan boshqaradi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"HMAC inkor etmaslikni (non-repudiation) ta’minlaydi.","a":false,"e":"Kalit ikkala tomonda — kim yaratganini uchinchi tomonga isbotlab bo‘lmaydi. Buning uchun raqamli imzo kerak."},
+   {"s":"Ikkita 99 % li mustaqil replika birgalikda 99,99 % mavjudlik beradi.","a":true,"e":"1 − 0,01² = 0,9999."},
+   {"s":"SLO — bu shartnomaning o‘zi.","a":false,"e":"SLO — maqsadli qiymat; SLA — SLO lar va javobgarlik yozilgan shartnoma."},
+   {"s":"NIST CSF 2.0 da «Govern» funksiyasi qo‘shilgan.","a":true,"e":"2024-yilgi 2.0 versiyada boshqaruv (Govern) oltinchi funksiya sifatida qo‘shildi."},
+   {"s":"TLS 1.3 da ECDHE oldinga maxfiylikni ta’minlaydi.","a":true,"e":"Har sessiya uchun efemer kalit: server kaliti keyin o‘g‘irlansa ham eski trafik ochilmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="7-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Vizantiya nosozligining oddiy to‘xtash nosozligidan farqi?","o":["Tugun turli tugunlarga turlicha noto‘g‘ri ma’lumot berishi mumkin","Tugun shunchaki javob bermaydi","Faqat disk buziladi","Faqat tarmoq sekinlashadi"],"a":0,"e":"Vizantiya tuguni o‘zini noto‘g‘ri va izchilsiz tutadi."},
+   {"q":"Oqimli shifrlashda MAC bo‘lmasa, qaysi hujum mumkin?","o":["Bit almashtirish orqali ochiq matnni maqsadli o‘zgartirish","Kalitni darhol tiklash","Shifrni tezroq ochish","Hech qaysi"],"a":0,"e":"Shifrmatn biti o‘zgarsa, ochiq matnning o‘sha biti o‘zgaradi."},
+   {"q":"Qaysi mexanizm inkor etmaslikni ta’minlaydi?","o":["Raqamli imzo","HMAC","SHA-256 xesh","CRC32"],"a":0,"e":"Faqat imzo egasining shaxsiy kaliti bilan yaratiladi."},
+   {"q":"99,95 % mavjudlik yiliga qancha to‘xtashga ruxsat beradi?","o":["Taxminan 4,38 soat","8,76 soat","52,6 daqiqa","43,8 soat"],"a":0,"e":"0,0005 × 8760 = 4,38 soat."},
+   {"q":"MTBF = 500 soat, MTTR = 5 soat. Mavjudlik taxminan?","o":["99,0 %","99,9 %","95 %","99,5 %"],"a":0,"e":"500 / 505 ≈ 0,990."},
+   {"q":"RPO nimani bildiradi?","o":["Yo‘qotilishi mumkin bo‘lgan ma’lumotning maksimal vaqt oralig‘i","Tiklashning maksimal vaqti","Nosozliklar orasidagi o‘rtacha vaqt","Javob berish vaqti"],"a":0,"e":"RPO — «qancha ma’lumotni yo‘qotishga rozimiz», RTO — «qancha vaqt to‘xtashga rozimiz»."},
+   {"q":"OLA bu…","o":["Tashkilot ichidagi bo‘limlar o‘rtasidagi kelishuv","Tashqi yetkazib beruvchi bilan shartnoma","Mijoz bilan SLA","ISO standarti"],"a":0,"e":"Operational Level Agreement — ichki kelishuv; tashqi — UC."},
+   {"q":"Takroriy xabar 10 replikali xizmatda nima uchun o‘tib ketishi mumkin?","o":["Ko‘rilgan nonce’lar har replikada alohida saqlansa","TLS ishlatilsa","Soatlar sinxron bo‘lsa","HMAC ishlatilsa"],"a":0,"e":"Takrorni aniqlash holati umumiy bo‘lishi kerak."},
+   {"q":"ISO/IEC 27001:2022 A ilovasida nechta nazorat chorasi bor?","o":["93","114","14","200"],"a":0,"e":"2022 versiyada 93 ta chora 4 mavzuga guruhlangan (2013 versiyada 114 ta edi)."},
+   {"q":"Zero Trust tamoyiliga mos keladigan amal?","o":["Har bir servislararo so‘rovni mTLS va token bilan tekshirish","Ichki tarmoqni to‘liq ishonchli deb hisoblash","Faqat perimetr xavfsizlik devori","Barcha servislarga bitta umumiy parol"],"a":0,"e":"Joylashuvdan qat’i nazar har so‘rov tekshiriladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Taqsimlangan tizimda kiberxavfsizlik nima uchun markazlashgan tizimga qaraganda murakkab?</summary><p>Tarmoq ishonchsiz, tugunlar ko‘p va qisman nosozliklar doimiy, hujum sirti katta, Vizantiya tugunlari bo‘lishi mumkin, vaqt va holatni sinxronlash qiyin.</p></details>
+    <details class="qa"><summary>Taqsimlangan tizimga qo‘yiladigan asosiy xavfsizlik talablarini sanang.</summary><p>Maxfiylik, yaxlitlik, mavjudlik, autentifikatsiya, avtorizatsiya, hisobdorlik va inkor etmaslik.</p></details>
+    <details class="qa"><summary>Xesh, HMAC va raqamli imzoning farqini tushuntiring.</summary><p>Xesh kalitsiz — faqat tasodifiy o‘zgarish; HMAC umumiy kalit bilan — yaxlitlik va manba; imzo shaxsiy kalit bilan — qo‘shimcha ravishda inkor etmaslik.</p></details>
+    <details class="qa"><summary>Nega shifrlash o‘zi yaxlitlikni kafolatlamaydi?</summary><p>Ba’zi rejimlarda (oqimli shifr, CTR) shifrmatnni o‘zgartirish ochiq matnni bashorat qilinadigan tarzda o‘zgartiradi; yaxlitlik uchun MAC yoki AEAD kerak.</p></details>
+    <details class="qa"><summary>Replay hujumidan qanday himoyalaniladi va taqsimlangan tizimda qanday qiyinchilik bor?</summary><p>Nonce, vaqt belgisi oynasi, ketma-ketlik raqami. Replikalarda ko‘rilgan nonce’lar umumiy saqlanishi va soatlar sinxron bo‘lishi kerak.</p></details>
+    <details class="qa"><summary>SLI, SLO va SLA farqi nimada?</summary><p>SLI — o‘lchov, SLO — maqsad qiymat, SLA — SLO lar, o‘lchash usuli, javobgarlik va kompensatsiyalarni o‘z ichiga olgan shartnoma.</p></details>
+    <details class="qa"><summary>SLA ning asosiy tarkibiy qismlari va xavfsizlik bandlarini ayting.</summary><p>Xizmat tavsifi, ko‘rsatkichlar, qo‘llab-quvvatlash, o‘lchash, istisnolar, kompensatsiya; xavfsizlik: shifrlash, kirish, insident xabari muddati, RTO/RPO, ma’lumot joylashuvi, audit huquqi, yamash muddatlari.</p></details>
+    <details class="qa"><summary>Replikatsiya mavjudlikni qanday oshiradi va qanday shartda formula noto‘g‘ri bo‘ladi?</summary><p>n ta parallel replika: 1 − (1 − a)ⁿ. Nosozliklar mustaqil bo‘lmasa (bitta markaz, umumiy elektr, bir xil dasturiy xato) haqiqiy mavjudlik ancha past.</p></details>
+    <details class="qa"><summary>«Kiberxavfsizlik to‘g‘risida»gi Qonun nimalarni tartibga soladi?</summary><p>Kiberxavfsizlik sohasidagi davlat siyosati, vakolatli organ, subyektlar huquq va majburiyatlari, muhim axborot infratuzilmasini himoyalash, kiberinsidentlarga javob berish.</p></details>
+    <details class="qa"><summary>Xavfsizlik hujjatlari ierarxiyasini misol bilan tushuntiring.</summary><p>Siyosat («tizimlarga kirish MFA bilan»), standart («TOTP yoki FIDO2»), protsedura («hisob yaratishda MFA ni ulash tartibi»), yo‘riqnoma (ekran rasmlari bilan qadamlar).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (10 soat): <b>«GPU va yuqori unumdor hisoblash texnologiyalaridan axborot xavfsizligida foydalanish. Taqsimlangan tizimlarda xavfsizlik, xatolarga chidamlilik va zamonaviy kiberxavfsizlik masalalari»</b>.</p>
+  <p>Ushbu ma’ruza bilan bog‘lab bajaring: variantingizdagi taqsimlangan xizmat uchun (1) arxitektura sxemasi va ishonch chegaralari; (2) har bir aloqa kanali uchun maxfiylik/yaxlitlik/takrordan himoya mexanizmi (jadval); (3) xatolarga chidamlilik: replikalar soni, zonalar va 4-topshiriq dasturi bilan hisoblangan mavjudlik; (4) xizmat SLA sining xavfsizlik bandlari (kamida 6 ta o‘lchanadigan band); (5) GPU bilan parol tanlash tezligi nima uchun parollarni bcrypt/Argon2 bilan saqlashni talab qilishini qisqa asoslang.</p>
+  <div class="w-variant" data-title="Individual topshiriq: taqsimlangan xizmat"><script type="application/json">
+  ["Universitet masofaviy ta’lim platformasi (LMS)","Shahar avtobuslari onlayn chipta va kuzatuv tizimi","Klinikalar tarmog‘ining elektron tibbiy karta xizmati","Onlayn to‘lov shlyuzi (savdo nuqtalari uchun API)","Bank mobil ilovasining mikroservisli backend’i","Davlat xizmatlari portaliga ulangan ariza qabul qilish tizimi","Logistika kompaniyasining yuk kuzatuv platformasi","Taksi chaqirish xizmati (haydovchi va yo‘lovchi ilovalari)","Elektron kutubxona va ilmiy maqolalar repozitoriysi","Aqlli uy qurilmalari (IoT) boshqaruv buluti","Videokuzatuv kameralari arxivini saqlash xizmati","Onlayn imtihon va proktoring tizimi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Arxitektura va kanallar bo‘yicha himoya jadvali</td><td>1,5</td></tr>
+    <tr><td>Mavjudlik hisobi va xatolarga chidamlilik asoslanishi</td><td>1</td></tr>
+    <tr><td>SLA xavfsizlik bandlari o‘lchanadigan va to‘liq</td><td>1,5</td></tr>
+    <tr><td>GPU va parol xeshlash bo‘yicha asoslangan xulosa, me’yoriy hujjatlarga havola</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>O‘ziga xoslik</b>Ishonchsiz tarmoq, qisman va Vizantiya nosozliklari, katta hujum sirti — Zero Trust zarur.</div>
+    <div><b>Yaxlitlik</b>Xesh → HMAC → imzo; AEAD maxfiylik va yaxlitlikni birga beradi.</div>
+    <div><b>Shifr ≠ yaxlitlik</b>MACsiz shifrmatnni maqsadli o‘zgartirish mumkin.</div>
+    <div><b>Takror</b>Nonce, vaqt oynasi, ketma-ketlik raqami — replikalarda umumiy holat bilan.</div>
+    <div><b>SLA</b>SLI → SLO → SLA; xavfsizlik bandlari o‘lchanadigan bo‘lsin.</div>
+    <div><b>To‘qqizlar</b>99,9 % = 8,76 soat/yil; replikalar: 1 − (1 − a)ⁿ, faqat mustaqil nosozliklarda.</div>
+    <div><b>Me’yorlar</b>Qonun (2022, 2019), ISO/IEC 27001/27017/27018/20000-1, NIST CSF 2.0, PCI DSS, GDPR.</div>
+    <div><b>Hujjatlar</b>Siyosat → standart → protsedura → yo‘riqnoma; IRP, BCP/DRP, DPA, SLA.</div>
+  </div>
+</section>

@@ -1,0 +1,455 @@
+<!--meta
+{
+  "lead": "Bugun siz shartli «TozaSuv» viloyat suv ta’minoti korxonasining kiberxavfsizlik bo‘yicha maslahatchisisiz. Nasos stansiyalaridagi kontrollerlardan tortib hisob-kitob tizimigacha bo‘lgan aktivlarni Purdue modeli bo‘yicha joylashtirasiz, Modbus loglarida begona buyruqlarni ushlaysiz, ransomware suv ta’minotini necha soat to‘xtatishini hisoblaysiz va himoya choralari to‘plamini hujum ssenariylari simulyatorida sinaysiz. Boss levelda esa o‘nlab stansiya sensorlarini parallel tahlil qilib, hujum belgisini topasiz.",
+  "goals": [
+    "muhim infratuzilma obyektlari va ularning IT/OT axborot tizimlarini aniqlab, Purdue modeli darajalariga joylashtira olasiz",
+    "OT tarmog‘idagi Internetdan ko‘rinadigan qurilmalarni va xavfli Modbus buyruqlarini aniqlovchi dasturlar yoza olasiz",
+    "muhim infratuzilmaga hujum ssenariylarini Kill Chain bo‘yicha tahlil qila olasiz",
+    "ransomware va boshqa hujumlarning xizmat ko‘rsatishga ta’sirini zaxira va qo‘lda boshqarish imkoniyatlarini hisobga olib baholay olasiz",
+    "segmentatsiya, MFA, oflayn zaxira, USB nazorati, OT monitoringi va qo‘lda boshqarish rejasidan iborat himoya to‘plamini ishlab chiqib, uning samarasini baholay olasiz",
+    "taqsimlangan sensorlar ma’lumotlarini map-reduce usulida parallel tahlil qila olasiz"
+  ],
+  "z": "Suv oqsin, hujum oqmasin",
+  "pyto": "Muhim infratuzilmada birinchi savol «ma’lumot sizdimi?» emas, <b>«nasoslar ishlayaptimi va odamlar xavfsizmi?»</b>. Har bir himoya chorasini shu savol bilan tekshiring: u jarayonni to‘xtatib qo‘ymaydimi?"
+}
+-->
+<div class="hook"><b class="q">Agar shahar suv nasoslarini boshqarayotgan kompyuter ekranida to‘lov talabnomasi chiqsa-chi?</b><p>Hisob-kitob bo‘limida kimdir «hisob-faktura» ilovasini ochdi. Ertasi kuni IT tarmog‘i shifrlangan, operatorlar esa SCADA ham zararlanganmi yoki yo‘qligini bilmaydi. Jarayonni to‘xtatish kerakmi? Qancha vaqt qo‘lda ishlash mumkin? Rezervuardagi suv qancha soatga yetadi? 2021-yilda AQShdagi yoqilg‘i quvuri operatori xuddi shunday dilemma oldida ehtiyot chorasi sifatida quvurni bir necha kunga to‘xtatgan edi. Bugun shu savollarga raqamlar bilan javob beramiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"SCADA","d":"Supervisory Control and Data Acquisition — taqsimlangan obyektlardan (nasos stansiyalari, podstansiyalar) ma’lumot yig‘ib, ularni markazdan nazorat qiluvchi tizim."},
+   {"t":"PLC / RTU","d":"Dasturlanuvchi mantiqiy kontroller va masofaviy terminal qurilmasi — datchiklarni o‘qib, nasos, klapan, uzgichlarni bevosita boshqaradi."},
+   {"t":"HMI","d":"Human-Machine Interface — operator jarayonni ko‘radigan va buyruq beradigan ekran (panel yoki dastur)."},
+   {"t":"Historian","d":"Jarayon ko‘rsatkichlarini vaqt bo‘yicha saqlovchi baza; ko‘pincha IT tizimlari OT ma’lumotini aynan undan oladi."},
+   {"t":"Purdue modeli","d":"Sanoat tarmog‘ini darajalarga ajratuvchi ma’lumotnoma model: 0 — datchiklar, 1 — kontrollerlar, 2 — nazorat (HMI/SCADA), 3 — obyekt operatsiyalari, DMZ, 4–5 — korporativ IT."},
+   {"t":"Modbus","d":"Sanoatda keng tarqalgan eski protokol: registrlarni o‘qish (funksiya 3) va yozish (6, 16). Asl ko‘rinishida autentifikatsiya va shifrlash yo‘q."},
+   {"t":"IT/OT DMZ","d":"Korporativ tarmoq va texnologik tarmoq orasidagi bufer zona: ular to‘g‘ridan-to‘g‘ri emas, faqat DMZ’dagi oraliq serverlar orqali almashadi."},
+   {"t":"Zonalar va o‘tkazgichlar","d":"IEC 62443 standartlar seriyasidagi yondashuv: tarmoq xavfsizlik talablari bir xil zonalarga bo‘linadi, ular orasidagi aloqa faqat nazorat qilinadigan o‘tkazgichlar (conduits) orqali."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="9.1-mavzu">
+  <h2>Kiberurush xavfi va muhim infratuzilma xavfsizligi</h2>
+  <p class="lead-p">4-ma’ruzada kiberurush tushunchasi, Kill Chain, Stuxnet, Ukraina 2015, WannaCry, NotPetya va Colonial Pipeline holatlari hamda NIST CSF o‘rganildi. Amaliyot uchun asosiy qoidalarni eslaymiz.</p>
+  <div class="table-wrap"><div class="cap">9.1-jadval. Muhim infratuzilma himoyasining asosiy tamoyillari</div>
+  <table><thead><tr><th>Tamoyil</th><th>Mazmuni</th><th>Qaysi holatdan saboq</th></tr></thead><tbody>
+    <tr><td>Xavfsizlik = jarayon uzluksizligi</td><td>OT’da mavjudlik va jismoniy xavfsizlik birinchi</td><td>Ukraina 2015 — podstansiyalar o‘chirildi</td></tr>
+    <tr><td>IT va OT ajratilgan</td><td>Zonalar, DMZ, faqat kerakli oqimlar</td><td>NotPetya — tekis tarmoq bir soatda zararlangan</td></tr>
+    <tr><td>Masofaviy kirishda MFA</td><td>VPN/RDP — eng ko‘p ishlatiladigan kirish yo‘li</td><td>Colonial Pipeline — MFA’siz VPN hisobi</td></tr>
+    <tr><td>Olinadigan tashuvchilar nazorati</td><td>«Havo bo‘shlig‘i» ham USB orqali buziladi</td><td>Stuxnet</td></tr>
+    <tr><td>Yamoq va eskirgan protokollar</td><td>Yamoq qilib bo‘lmasa — kompensatsion choralar</td><td>WannaCry — SMBv1</td></tr>
+    <tr><td>Qo‘lda boshqarish rejasi</td><td>Raqamli tizim to‘xtasa ham xizmat davom etadi</td><td>Ukraina 2015 — qo‘lda tiklash</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Huquqiy asos</span><p>O‘zbekistonning 2022-yilgi «Kiberxavfsizlik to‘g‘risida»gi Qonunida <b>muhim axborot infratuzilmasi obyektlari</b> tushunchasi va ularni himoyalash bo‘yicha talablar belgilangan. Amaliyotdagi «TozaSuv» — shartli, o‘quv obyekti; real obyektlar uchun vakolatli organ talablari va tarmoq me’yorlari qo‘llanadi.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"OT tarmog‘ida antivirus skanerini istalgan vaqtda ishga tushirish muammo tug‘dirmaydi.","a":false,"e":"Og‘ir skanerlash eski HMI yoki SCADA serverini sekinlashtirib, jarayonga ta’sir qilishi mumkin; OT’da o‘zgarishlar rejali va sinovdan o‘tgan holda kiritiladi."},
+   {"s":"Historian ko‘pincha IT va OT o‘rtasidagi ma’lumot ko‘prigi bo‘ladi.","a":true,"e":"Shuning uchun u odatda DMZ’da replika sifatida joylashtiriladi."},
+   {"s":"Modbus asl ko‘rinishida buyruq kimdan kelganini autentifikatsiya qilmaydi.","a":true,"e":"Tarmoqqa kirgan har qanday tugun registrga yozishi mumkin — shuning uchun segmentatsiya va monitoring zarur."},
+   {"s":"IT tarmog‘i ransomware bilan zararlansa, OT har doim avtomatik ravishda zararlanadi.","a":false,"e":"Yaxshi segmentatsiyada OT ishlashda davom etadi; lekin ishonch yo‘qligi sababli operator uni ehtiyotan to‘xtatishi mumkin (Colonial Pipeline)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Obyektlar va tizimlar" data-sub="9.2-mavzu">
+  <h2>Muhim infratuzilma obyektlari va ularning axborot tizimlarini aniqlash</h2>
+  <p class="lead-p">Himoyalash uchun avval nima borligini bilish kerak. Sanoat obyektlarida esa ko‘pincha hech kim to‘liq ro‘yxatni bilmaydi: kontrollerlar o‘n yillar oldin o‘rnatilgan, pudratchilar o‘z modemlarini qo‘yib ketgan.</p>
+
+  <h3>Namunaviy topshiriq. TozaSuv aktivlari Purdue modeli bo‘yicha</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 720 300" role="img" aria-label="Suv ta’minoti korxonasi tarmog‘ining Purdue modeli darajalari">
+      <g font-family="JetBrains Mono, monospace" font-size="12">
+        <rect x="10" y="8" width="700" height="40" rx="8" fill="rgba(56,189,248,.10)" stroke="#38BDF8"/><text x="22" y="33" fill="#38BDF8">4–5 Korporativ IT</text><text x="250" y="33" fill="#E6F4EF">pochta · billing (abonentlar) · ERP · Internet</text>
+        <rect x="10" y="56" width="700" height="40" rx="8" fill="rgba(251,191,36,.10)" stroke="#FBBF24"/><text x="22" y="81" fill="#FBBF24">3.5 IT/OT DMZ</text><text x="250" y="81" fill="#E6F4EF">historian replikasi · yamoq serveri · jump-server</text>
+        <rect x="10" y="104" width="700" height="40" rx="8" fill="rgba(34,227,160,.10)" stroke="#22E3A0"/><text x="22" y="129" fill="#22E3A0">3 Obyekt operatsiyalari</text><text x="250" y="129" fill="#E6F4EF">historian · muhandis stansiyasi (EWS) · domen</text>
+        <rect x="10" y="152" width="700" height="40" rx="8" fill="rgba(34,227,160,.10)" stroke="#22E3A0"/><text x="22" y="177" fill="#22E3A0">2 Nazorat</text><text x="250" y="177" fill="#E6F4EF">SCADA serveri · operator HMI ekranlari</text>
+        <rect x="10" y="200" width="700" height="40" rx="8" fill="rgba(251,113,133,.10)" stroke="#FB7185"/><text x="22" y="225" fill="#FB7185">1 Boshqaruv</text><text x="250" y="225" fill="#E6F4EF">nasos stansiyalari PLC · masofaviy RTU</text>
+        <rect x="10" y="248" width="700" height="40" rx="8" fill="rgba(251,113,133,.10)" stroke="#FB7185"/><text x="22" y="273" fill="#FB7185">0 Fizik jarayon</text><text x="250" y="273" fill="#E6F4EF">bosim/sath datchiklari · nasoslar · klapanlar · xlorlash</text>
+      </g>
+    </svg>
+    <figcaption><b>9.1-rasm.</b> TozaSuv tarmog‘i Purdue modeli darajalarida (soddalashtirilgan): IT va OT orasida DMZ</figcaption>
+  </figure>
+  <ol class="steps">
+    <li><div class="st-title">Obyektlarni sanang</div><p>Suv olish inshooti, tozalash stansiyasi, 12 ta nasos stansiyasi, rezervuarlar, dispetcherlik markazi, abonentlar bo‘limi.</p></li>
+    <li><div class="st-title">Har obyektdagi tizimlar</div><p>Datchik/aktuatorlar (0), PLC/RTU (1), HMI/SCADA (2), historian, EWS (3), billing va pochta (4–5).</p></li>
+    <li><div class="st-title">Aloqa kanallari</div><p>Stansiyalar dispetcherlik bilan qanday bog‘langan: optik tola, radio, mobil modem? Har biri — hujum kanali.</p></li>
+    <li><div class="st-title">Tashqi kirishlar</div><p>Pudratchi VPN’i, ishlab chiqaruvchining masofaviy qo‘llab-quvvatlash modemi, Internetga ochiq HMI — eng xavfli nuqtalar.</p></li>
+  </ol>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-match" data-title="1. Qurilma va uning vazifasi"><script type="application/json">
+  [["PLC","Nasosni bosim datchigiga qarab yoqib-o‘chiruvchi kontroller"],["RTU","Uzoqdagi stansiyadan ma’lumotni radio/modem orqali uzatuvchi qurilma"],["HMI","Operator jarayonni ko‘radigan va buyruq beradigan ekran"],["SCADA serveri","Barcha stansiyalardan ma’lumot yig‘ib, markaziy nazoratni ta’minlaydi"],["Historian","Bosim, sath, sarf ko‘rsatkichlarini yillar davomida saqlaydi"],["Muhandis stansiyasi (EWS)","PLC dasturini o‘zgartirish va yuklash uchun kompyuter"]]
+  </script></div>
+
+  <div class="w-order" data-title="2. Purdue darajalari (pastdan yuqoriga)" data-desc="Darajalarni fizik jarayondan Internetgacha tartiblang."><script type="application/json">
+  ["0 — datchiklar va aktuatorlar (nasos, klapan)","1 — PLC va RTU","2 — SCADA va HMI","3 — historian, muhandis stansiyasi","3.5 — IT/OT DMZ","4–5 — korporativ IT va Internet"]
+  </script></div>
+
+  <div class="w-py" data-title="3. OT inventari: Internetdan ko‘rinadigan qurilmalar" data-stdin="5\nPLC-1 1 yoq\nHMI-1 2 ha\nHistorian 3 yoq\nBilling 4 ha\nEWS 3 ha" data-rows="16" data-desc="n va n qator «nom daraja internet» (daraja 0–5, internet: ha/yoq). Darajasi 3 yoki undan past (OT) bo‘lib, Internetdan ko‘rinadigan har bir qurilma uchun kiritish tartibida «XAVF: nom (daraja d) Internetdan ko‘rinadi». Oxirida «OT qurilmalar: x, IT qurilmalar: y».">
+  <script type="text/plain" class="kod">
+n = int(input())
+ot = it = 0
+for _ in range(n):
+    nom, daraja, internet = input().split()
+    daraja = int(daraja)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5\nPLC-1 1 yoq\nHMI-1 2 ha\nHistorian 3 yoq\nBilling 4 ha\nEWS 3 ha","out":"XAVF: HMI-1 (daraja 2) Internetdan ko‘rinadi\nXAVF: EWS (daraja 3) Internetdan ko‘rinadi\nOT qurilmalar: 4, IT qurilmalar: 1"},{"in":"2\nMail 4 ha\nERP 5 ha","out":"OT qurilmalar: 0, IT qurilmalar: 2","nom":"faqat IT"},{"in":"1\nRTU-7 1 ha","out":"XAVF: RTU-7 (daraja 1) Internetdan ko‘rinadi\nOT qurilmalar: 1, IT qurilmalar: 0","nom":"modemli RTU"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+ot = it = 0
+for _ in range(n):
+    nom, daraja, internet = input().split()
+    daraja = int(daraja)
+    if daraja <= 3:
+        ot += 1
+        if internet == "ha":
+            print(f"XAVF: {nom} (daraja {daraja}) Internetdan ko‘rinadi")
+    else:
+        it += 1
+print(f"OT qurilmalar: {ot}, IT qurilmalar: {it}")
+  </script></div>
+  <div class="callout tip"><span class="ct">Parallel skanerlash</span><p>Internetga ochiq sanoat qurilmalarini qidiruvchi xizmatlar butun IPv4 maydonini muntazam parallel skanerlab, Modbus (502-port) kabi xizmatlarni indekslaydi. Hujumchi ham shunday ro‘yxatdan foydalanadi. Shuning uchun inventarizatsiyani <b>tashqi ko‘rinish</b> bilan boshlash — o‘zingizni hujumchidan oldin «topish» degani.</p></div>
+</section>
+
+<section class="sec" data-toc="Hujumlarni tahlil qilish" data-sub="9.3-mavzu">
+  <h2>Muhim infratuzilmaga nisbatan yuzaga kelishi mumkin bo‘lgan kiberhujumlarni tahlil qilish</h2>
+  <p class="lead-p">Hujum ssenariysini tahlil qilish — uni Kill Chain bosqichlariga yoyish va har bosqichda «qayerda ko‘rgan, qayerda to‘xtatgan bo‘lardik?» deb so‘rash.</p>
+
+  <h3>Namunaviy topshiriq. «Pudratchi VPN’i orqali setpoint o‘zgartirish» ssenariysi</h3>
+  <div class="table-wrap"><div class="cap">9.2-jadval. Ssenariy bosqichlari va aniqlash imkoniyati</div>
+  <table><thead><tr><th>Bosqich</th><th>Hujumchi harakati</th><th>Qaysi log/sensor ko‘radi</th><th>To‘xtatuvchi chora</th></tr></thead><tbody>
+    <tr><td>Razvedka</td><td>Pudratchi xodimlari ijtimoiy tarmoqlarda; ochiq VPN shlyuzi topiladi</td><td>—</td><td>Tashqi ko‘rinishni kamaytirish</td></tr>
+    <tr><td>Kirish</td><td>Sizib chiqqan parol bilan VPN’ga kirish</td><td>VPN loglari (g‘ayrioddiy vaqt/joy)</td><td>MFA, pudratchi kirishini vaqt bilan cheklash</td></tr>
+    <tr><td>Yon tomonga harakat</td><td>VPN’dan SCADA tarmog‘iga o‘tish</td><td>Xavfsizlik devori, NetFlow</td><td>VPN faqat DMZ’dagi jump-serverga; segmentatsiya</td></tr>
+    <tr><td>Ta’sir</td><td>Modbus orqali bosim setpointini xavfli qiymatga yozish</td><td>OT IDS, historian anomaliyasi</td><td>Ruxsat etilgan manbalar ro‘yxati, qiymat chegaralari, PLC’dagi qattiq chegaralar</td></tr>
+  </tbody></table></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-quiz" data-title="4. Ssenariy va asosiy kirish yo‘li"><script type="application/json">
+  [{"q":"Muhandis uyidan olib kelgan fleshkada PLC dasturining «yangilangan» versiyasi bor edi; EWS’ga ulangach, kontroller mantiqi o‘zgardi.","o":["Olinadigan tashuvchi orqali yetkazish (Stuxnet uslubi)","Credential stuffing","DDoS","Veb-skimming"],"a":0,"e":"USB nazorati, faqat imzolangan/tekshirilgan dasturlarni yuklash zarur."},
+   {"q":"Billing bo‘limidagi kompyuterlar shifrlandi, OT izolyatsiyalangan, lekin rahbariyat nasoslarni to‘xtatishga qaror qildi.","o":["IT’dagi ransomware sababli ehtiyotiy OT to‘xtatish","OT’ga bevosita hujum","Insayder sabotaji","Tabiiy ofat"],"a":0,"e":"Colonial Pipeline ssenariysi: zarar ishonch yo‘qligi va hisob-kitob tizimi ishlamasligidan."},
+   {"q":"Bir vaqtda 12 ta stansiyaning RTU’lari javob bermay qoldi, radio kanalda kuchli shovqin aniqlandi.","o":["Aloqa kanaliga ta’sir (jamming)","Phishing","SQL in’ektsiya","Spyware"],"a":0,"e":"Taqsimlangan obyektlar aloqa kanaliga bog‘liq — zaxira kanal va qo‘lda boshqarish kerak."},
+   {"q":"Ishdan bo‘shatilgan operatorning hisobi o‘chirilmagan va u masofadan HMI’ga kirdi.","o":["Insayder tahdidi va hisoblarni boshqarishdagi kamchilik","Worm","DDoS","Ta’minot zanjiri"],"a":0,"e":"Hisoblar hayot sikli (ishga kirish/chiqish) jarayoni majburiy."}]
+  </script></div>
+
+  <div class="w-py" data-title="5. Modbus loglarida xavfli buyruqlar" data-stdin="10.0.2.10 10.0.2.11\n20 80\n5\n08:00 10.0.2.10 3 0\n08:01 10.0.2.10 6 55\n08:02 10.0.9.99 6 60\n08:03 10.0.2.11 16 95\n08:04 10.0.9.99 3 0" data-rows="20" data-desc="1-qator — yozishga ruxsat etilgan manbalar, 2-qator — xavfsiz qiymat oralig‘i «min max», 3-qator — n, keyin n qator «vaqt manba funksiya qiymat». Faqat yozish buyruqlari (funksiya 6 yoki 16) tekshiriladi: manba ruxsat etilmagan bo‘lsa «BEGONA YOZISH: vaqt manba», aks holda qiymat oraliqdan tashqarida bo‘lsa «XAVFLI QIYMAT: vaqt manba qiymat». Oxirida «Ogohlantirishlar: k».">
+  <script type="text/plain" class="kod">
+ruxsat = set(input().split())
+mn, mx = map(int, input().split())
+n = int(input())
+k = 0
+for _ in range(n):
+    vaqt, manba, funksiya, qiymat = input().split()
+  </script>
+  <script type="application/json" class="testlar">[{"in":"10.0.2.10 10.0.2.11\n20 80\n5\n08:00 10.0.2.10 3 0\n08:01 10.0.2.10 6 55\n08:02 10.0.9.99 6 60\n08:03 10.0.2.11 16 95\n08:04 10.0.9.99 3 0","out":"BEGONA YOZISH: 08:02 10.0.9.99\nXAVFLI QIYMAT: 08:03 10.0.2.11 95\nOgohlantirishlar: 2"},{"in":"A\n20 80\n3\nt1 A 6 20\nt2 A 6 80\nt3 A 6 19","out":"XAVFLI QIYMAT: t3 A 19\nOgohlantirishlar: 1","nom":"chegaralar 20 va 80 ruxsat"},{"in":"A B\n0 100\n2\nt A 3 0\nt B 6 50","out":"Ogohlantirishlar: 0","nom":"normal ish"},{"in":"A\n0 10\n1\nt Z 16 999","out":"BEGONA YOZISH: t Z\nOgohlantirishlar: 1","nom":"begona manba birinchi"}]</script>
+  <script type="text/plain" class="yechim">
+ruxsat = set(input().split())
+mn, mx = map(int, input().split())
+n = int(input())
+k = 0
+for _ in range(n):
+    vaqt, manba, funksiya, qiymat = input().split()
+    if funksiya not in ("6", "16"):
+        continue
+    if manba not in ruxsat:
+        print("BEGONA YOZISH:", vaqt, manba)
+        k += 1
+    elif not mn <= int(qiymat) <= mx:
+        print("XAVFLI QIYMAT:", vaqt, manba, qiymat)
+        k += 1
+print("Ogohlantirishlar:", k)
+  </script></div>
+  <div class="callout note"><span class="ct">Muhokama</span><p>10.0.9.99 manbasining <b>o‘qish</b> so‘rovi (08:04) ogohlantirish bermadi. Bu to‘g‘rimi? Hujumchi odatda avval o‘qiydi (razvedka), keyin yozadi. Real OT IDS’lar «yangi manba — yangi aloqa»ni ham qayd etadi. Dasturingizni shunday kengaytirish uchun nima qo‘shardingiz?</p></div>
+</section>
+
+<section class="sec" data-toc="Ransomware ta’siri" data-sub="9.4-mavzu">
+  <h2>Ransomware va boshqa zararli hujumlarning infratuzilma faoliyatiga ta’sirini baholash</h2>
+  <p class="lead-p">Infratuzilmada ta’sir so‘mda emas, ko‘proq <b>xizmat ko‘rsatilmagan soatlar va aholi</b> bilan o‘lchanadi. Bunda ikki «amortizator» hal qiluvchi: zaxira (rezervuar, generator) va qo‘lda boshqarish imkoniyati.</p>
+
+  <h3>Namunaviy topshiriq. SCADA ishlamasa, suv qancha vaqt yetadi?</h3>
+  <p><b>Vaziyat (shartli):</b> shahar soatiga D = 1000 m³ suv iste’mol qiladi. SCADA ishdan chiqdi; operatorlar stansiyalarga borib, nasoslarni qo‘lda boshqara oladi, lekin bu normal unumdorlikning m = 40% ini beradi. Rezervuarlarda B = 6000 m³ zaxira bor. Tiklash T = 24 soat oladi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Qo‘lda ta’minot</div><p>1000 × 40% = 400 m³/soat.</p></li>
+    <li><div class="st-title">Taqchillik</div><p>1000 − 400 = 600 m³/soat — rezervuardan olinadi.</p></li>
+    <li><div class="st-title">Zaxira qancha yetadi?</div><p>6000 / 600 = 10 soat.</p></li>
+    <li><div class="st-title">Uzilish</div><p>24 − 10 = <b>14 soat</b> aholi suvsiz qoladi (yoki bosim pasayadi). Agar qo‘lda boshqarish 60% bersa: taqchillik 400, zaxira 15 soatga yetadi, uzilish 9 soat.</p></li>
+  </ol>
+  <div class="w-py" data-title="6. Zaxira va uzilish kalkulyatori" data-stdin="1000\n40\n6000\n24" data-rows="16" data-desc="Kiritish (butun sonlar): iste’mol D (m³/soat), qo‘lda boshqarish unumdorligi m (%), rezervuar zaxirasi B (m³), tiklash vaqti T (soat). Taqchillik ≤ 0 bo‘lsa: «Zaxira: cheksiz». Aks holda «Zaxira: X soatga yetadi» (X = B / taqchillik, 1 xona aniqlik). Ikkinchi qator: zaxira T ga yetsa «Natija: uzilish yo‘q», aks holda «Natija: uzilish Y soat» (Y = T − X, 1 xona).">
+  <script type="text/plain" class="kod">
+D = int(input())
+m = int(input())
+B = int(input())
+T = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1000\n40\n6000\n24","out":"Zaxira: 10.0 soatga yetadi\nNatija: uzilish 14.0 soat","nom":"namunaviy holat"},{"in":"1000\n100\n0\n48","out":"Zaxira: cheksiz\nNatija: uzilish yo‘q","nom":"qo‘lda boshqarish to‘liq"},{"in":"500\n60\n5000\n20","out":"Zaxira: 25.0 soatga yetadi\nNatija: uzilish yo‘q","nom":"zaxira yetadi"},{"in":"1200\n0\n3000\n8","out":"Zaxira: 2.5 soatga yetadi\nNatija: uzilish 5.5 soat","nom":"qo‘lda boshqarish yo‘q"}]</script>
+  <script type="text/plain" class="yechim">
+D = int(input())
+m = int(input())
+B = int(input())
+T = int(input())
+taqchil = D - D * m / 100
+if taqchil <= 0:
+    print("Zaxira: cheksiz")
+    print("Natija: uzilish yo‘q")
+else:
+    X = B / taqchil
+    print(f"Zaxira: {X:.1f} soatga yetadi")
+    if X >= T:
+        print("Natija: uzilish yo‘q")
+    else:
+        print(f"Natija: uzilish {T - X:.1f} soat")
+  </script></div>
+  <div class="w-trials" data-title="Bashorat qiling"><script type="application/json">
+  [{"t":"Tiklashni tezlashtirish","task":"<p>Namunaviy holatda T ni 24 dan 12 soatga qisqartirdik (oflayn zaxiradan parallel tiklash).</p>","predict":{"q":"Uzilish qancha bo‘ladi?","o":["2 soat","12 soat","0","14 soat"],"a":0},"result":"12 − 10 = 2 soat","why":"Tiklash vaqti (RTO) va zaxira (rezervuar) birga ishlaydi: tiklashni ikki baravar tezlashtirish uzilishni 7 barobar kamaytirdi."},
+   {"t":"Qo‘lda boshqarish mashqi","task":"<p>Muntazam mashqlar tufayli qo‘lda boshqarish unumdorligi 40% dan 70% ga oshdi (T = 24).</p>","predict":{"q":"Natija?","o":["Zaxira 20 soatga yetadi, uzilish 4 soat","Uzilish yo‘q","Uzilish 14 soat","Zaxira cheksiz"],"a":0},"result":"Taqchillik 300, zaxira 20 soat, uzilish 4 soat.","why":"Texnik bo‘lmagan chora (odamlar va jarayon) raqamli hujum oqibatini keskin kamaytiradi. Ukraina 2015 holatida ham elektr ta’minoti qo‘lda boshqarish orqali tiklangan."}]
+  </script></div>
+
+  <div class="table-wrap"><div class="cap">9.3-jadval. Hujum turlari va infratuzilmaga ta’sir</div>
+  <table><thead><tr><th>Hujum</th><th>IT ta’siri</th><th>OT/xizmat ta’siri</th><th>Asosiy amortizator</th></tr></thead><tbody>
+    <tr><td>Ransomware (IT)</td><td>Billing, pochta, ERP to‘xtaydi</td><td>Bevosita bo‘lmasligi mumkin, lekin ehtiyotiy to‘xtatish</td><td>Segmentatsiya + oflayn zaxira + qo‘lda hisob</td></tr>
+    <tr><td>Ransomware (OT gacha yetgan)</td><td>—</td><td>HMI/SCADA ko‘r bo‘ladi, nazoratsiz jarayon</td><td>Qo‘lda boshqarish, PLC mustaqil ishlashi</td></tr>
+    <tr><td>Setpoint manipulyatsiyasi</td><td>—</td><td>Bosim/kimyoviy dozalash xavfli darajada</td><td>PLC’dagi qattiq chegaralar, OT IDS</td></tr>
+    <tr><td>Wiper</td><td>Ma’lumotlar yo‘qoladi</td><td>Konfiguratsiyalar yo‘qolsa, uzoq tiklash</td><td>PLC dasturlari va konfiguratsiyalarining oflayn nusxasi</td></tr>
+    <tr><td>DDoS (abonent portali)</td><td>To‘lov va murojaatlar to‘xtaydi</td><td>Odatda yo‘q</td><td>CDN, provayder filtrlari</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Himoya choralari" data-sub="9.5-mavzu">
+  <h2>Muhim infratuzilmani kiberhujumlardan himoyalash bo‘yicha xavfsizlik choralarini ishlab chiqish</h2>
+  <p class="lead-p">Himoya to‘plami hujum yo‘lining har bosqichini yopishi kerak: kirish, yon tomonga harakat, ta’sir va tiklash. Simulyatorda choralarni tanlab, uchta hujum ssenariysiga qarshi sinab ko‘ring.</p>
+
+  <div class="card" id="a09-cii">
+    <style>
+      #a09-cii .a09-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}
+      @media (max-width:760px){#a09-cii .a09-g{grid-template-columns:1fr}}
+      #a09-cii .a09-d label{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;padding:6px 8px;border-radius:8px;cursor:pointer}
+      #a09-cii .a09-d label:hover{background:var(--surface-2)}
+      #a09-cii .a09-d small{display:block;color:var(--muted);font-size:.76rem}
+      #a09-cii select{width:100%;padding:7px 9px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .88rem var(--f-mono);margin-bottom:8px}
+      #a09-cii .a09-path{display:flex;flex-direction:column;gap:6px}
+      #a09-cii .a09-st{padding:8px 10px;border-radius:10px;font-size:.86rem;border:1px solid var(--line);background:var(--surface);opacity:.35;transition:opacity .3s}
+      #a09-cii .a09-st.on{opacity:1}
+      #a09-cii .a09-st.pass{border-left:4px solid var(--bad)}
+      #a09-cii .a09-st.stop{border-left:4px solid var(--ok)}
+      #a09-cii .a09-st b{font-family:var(--f-mono)}
+      #a09-cii .a09-m{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}
+      #a09-cii .a09-m div{padding:8px 10px;border-radius:10px;background:var(--surface-2);font-size:.8rem;color:var(--text-2)}
+      #a09-cii .a09-m b{display:block;font:700 1.1rem var(--f-mono);color:var(--text)}
+      #a09-cii .a09-cost{font:600 .85rem var(--f-mono);color:var(--muted);margin-top:6px}
+    </style>
+    <h4 style="margin-top:0">:ik-qalqon: Muhim infratuzilma: hujum ssenariylari simulyatori (shartli)</h4>
+    <div class="a09-g">
+      <div>
+        <select class="a09-sc" aria-label="Ssenariy">
+          <option value="0">1) Phishing → IT’da ransomware</option>
+          <option value="1">2) Pudratchi VPN paroli sizdi</option>
+          <option value="2">3) Zararlangan USB muhandis stansiyasida</option>
+        </select>
+        <div class="a09-d">
+          <label><input type="checkbox" data-d="ph"><span>Phishing mashqlari + EDR<small>xarajat: 2 birlik</small></span></label>
+          <label><input type="checkbox" data-d="mfa"><span>Masofaviy kirishda MFA<small>xarajat: 1 birlik</small></span></label>
+          <label><input type="checkbox" data-d="seg"><span>IT/OT segmentatsiya + DMZ<small>xarajat: 3 birlik</small></span></label>
+          <label><input type="checkbox" data-d="usb"><span>USB va olinadigan tashuvchilar nazorati<small>xarajat: 1 birlik</small></span></label>
+          <label><input type="checkbox" data-d="ids"><span>OT IDS monitoringi (SOC 24/7)<small>xarajat: 3 birlik</small></span></label>
+          <label><input type="checkbox" data-d="bak"><span>Oflayn zaxira (IT va PLC konfiguratsiyalari)<small>xarajat: 2 birlik</small></span></label>
+          <label><input type="checkbox" data-d="man"><span>Qo‘lda boshqarish rejasi va mashqlar<small>xarajat: 1 birlik</small></span></label>
+        </div>
+        <div class="a09-cost"></div>
+        <div class="row" style="margin-top:8px"><button class="btn sm primary a09-run" type="button">:ik-ijro: Hujumni boshlash</button></div>
+      </div>
+      <div>
+        <div class="a09-path"></div>
+        <div class="a09-m">
+          <div>IT to‘xtashi<b class="a09-m1">—</b></div>
+          <div>Suv ta’minotida uzilish<b class="a09-m2">—</b></div>
+          <div>Ta’sirlangan aholi<b class="a09-m3">—</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a09-cii'); if(!w) return;
+    function $(c){return w.querySelector(c);}
+    var COST={ph:2,mfa:1,seg:3,usb:1,ids:3,bak:2,man:1}, tm=[];
+    function D(){ var o={}; [].forEach.call(w.querySelectorAll('[data-d]'),function(x){o[x.getAttribute('data-d')]=x.checked;}); return o; }
+    function cost(){ var d=D(),s=0; for(var k in d) if(d[k]) s+=COST[k]; $('.a09-cost').textContent='Tanlangan choralar narxi: '+s+' / 13 birlik'; }
+    function plan(sc,d){
+      var P=[], it=0, ot=0, otReached=false;
+      function st(t,stop,why){ P.push([t,stop,why]); return stop; }
+      if(sc===0){
+        if(st('Yetkazish: billing xodimiga «hisob-faktura» ilovali xat',d.ph,d.ph?'Xodim xatni xavfsizlik bo‘limiga yubordi, EDR ilovani blokladi.':'Ilova ochildi, zararli dastur ishga tushdi.')) return [P,0,0];
+        st('Yon tomonga harakat: IT tarmog‘i bo‘ylab tarqalish',false,'Administrator hisob ma’lumotlari o‘g‘irlandi.');
+        it=d.bak?12:72; st('Ta’sir (IT): billing va pochta shifrlandi',false,d.bak?'Oflayn zaxiradan '+it+' soatda tiklash mumkin.':'Zaxiralar ham shifrlangan — tiklash '+it+' soat+.');
+        if(st('IT → OT ga o‘tish urinishi',d.seg,d.seg?'DMZ va xavfsizlik devori OT’ga yo‘l bermadi; OT ishlashda davom etmoqda.':'Tekis tarmoq: SCADA serverlari ham shifrlandi.')){ ot=0; }
+        else { otReached=true; }
+      } else if(sc===1){
+        if(st('Kirish: sizgan parol bilan pudratchi VPN’i',d.mfa,d.mfa?'MFA so‘raldi — hujumchi kira olmadi.':'MFA yo‘q — VPN sessiyasi ochildi.')) return [P,0,0];
+        if(st('Yon tomonga harakat: VPN → SCADA tarmog‘i',d.seg,d.seg?'VPN faqat DMZ’dagi jump-serverga ulanadi; SCADA’ga yo‘l yo‘q.':'VPN to‘g‘ridan-to‘g‘ri OT tarmog‘iga chiqaradi.')) return [P,0,0];
+        otReached=true;
+      } else {
+        if(st('Yetkazish: fleshka muhandis stansiyasiga ulandi',d.usb,d.usb?'Ruxsatsiz USB bloklandi, fayl tekshiruvga yuborildi.':'Fayl EWS’ga ko‘chirildi.')) return [P,0,0];
+        otReached=true;
+      }
+      if(otReached){
+        var det=d.ids;
+        st('Ta’sir (OT): '+(sc===0?'SCADA/HMI shifrlandi — operatorlar «ko‘r»':'PLC setpoint/mantiq o‘zgartirildi'),det, det?'OT IDS g‘ayrioddiy buyruqlarni aniqladi, SOC sessiyani uzdi, PLC qiymatlari tiklandi.':'Anomaliya sezilmadi — jarayon nazoratsiz.');
+        if(det) ot=d.man?0:2; else ot=d.man?(d.bak?6:10):(d.bak?24:48);
+        st('Tiklash',!!(d.man||d.bak), (d.man?'Operatorlar qo‘lda boshqarishga o‘tdi. ':'Qo‘lda boshqarish rejasi yo‘q. ')+(d.bak?'PLC/SCADA konfiguratsiyalari oflayn nusxadan tiklandi.':'Konfiguratsiyalar qo‘lda qayta yaratilmoqda.'));
+      }
+      if(sc===0 && d.seg && !otReached){ ot=d.man?0:8; st('Qaror: OT’ni ehtiyotan to‘xtatishmi?',d.man,d.man?'OT izolyatsiyada ishlayapti, hisob-kitob qo‘lda yuritiladi — to‘xtatish shart emas.':'Ishonch yo‘q, qo‘lda hisob rejasi yo‘q — rahbariyat '+ot+' soatga nasoslarni ehtiyotan to‘xtatdi (Colonial Pipeline ssenariysi).'); }
+      return [P,it,ot];
+    }
+    function run(){
+      tm.forEach(clearTimeout); tm=[];
+      var r=plan(+$('.a09-sc').value,D()), P=r[0], box=$('.a09-path');
+      box.innerHTML=P.map(function(p,i){ return '<div class="a09-st '+(p[1]?'stop':'pass')+'"><b>'+(i+1)+'. '+p[0]+'</b><br>'+(p[1]?':ik-ok: ':':ik-ogoh: ')+p[2]+'</div>'; }).join('');
+      var S=box.querySelectorAll('.a09-st'); ['.a09-m1','.a09-m2','.a09-m3'].forEach(function(c){ $(c).textContent='…'; });
+      [].forEach.call(S,function(s,i){ tm.push(setTimeout(function(){ s.classList.add('on'); },400*i+100)); });
+      tm.push(setTimeout(function(){ $('.a09-m1').textContent=r[1]?r[1]+' soat':'yo‘q'; $('.a09-m2').textContent=r[2]?r[2]+' soat':'yo‘q'; $('.a09-m3').textContent=r[2]?'≈120 ming kishi':'yo‘q'; },400*S.length+150));
+    }
+    [].forEach.call(w.querySelectorAll('[data-d]'),function(x){ x.addEventListener('change',cost); });
+    $('.a09-run').addEventListener('click',run); $('.a09-sc').addEventListener('change',run);
+    cost(); run();
+  })();
+  </script>
+  <div class="w-trials" data-title="Simulyatorda tajriba"><script type="application/json">
+  [{"t":"Minimal byudjet","task":"<p>Faqat 4 birlik bor. Uchala ssenariyni ham OT’ga yetkazmaydigan to‘plamni topishga harakat qiling.</p>","predict":{"q":"Qaysi to‘plam yaxshiroq?","o":["MFA + USB nazorati + phishing mashqlari","Faqat OT IDS","Faqat oflayn zaxira","Faqat segmentatsiya + MFA"],"a":0},"result":"MFA (1) + USB (1) + phishing/EDR (2) = 4 birlik: uchala ssenariy ham birinchi bosqichda to‘xtaydi.","why":"Erta bosqichdagi arzon choralar Kill Chain’ni boshidayoq uzadi. Lekin ular «bir qatlam»: biror xodim baribir bossa, keyingi qatlamlar (segmentatsiya, monitoring, zaxira) kerak bo‘ladi."},
+   {"t":"Segmentatsiyasiz ransomware","task":"<p>1-ssenariy: faqat oflayn zaxira va qo‘lda boshqarish yoqilgan.</p>","predict":{"q":"Suv ta’minotida uzilish bo‘ladimi?","o":["Ha, lekin qisqa (bir necha soat)","Yo‘q","48 soat","IT ham zararlanmaydi"],"a":0},"result":"OT ham zararlanadi, lekin qo‘lda boshqarish va zaxira bilan uzilish bir necha soatga qisqaradi.","why":"Tiklovchi choralar zararni kamaytiradi, lekin hujumni to‘xtatmaydi. Eng yaxshi natija — oldini oluvchi, aniqlovchi va tiklovchi choralar birga."}]
+  </script></div>
+
+  <h3>Kompleks choralar rejasi</h3>
+  <div class="table-wrap"><div class="cap">9.4-jadval. TozaSuv uchun himoya choralari (namuna)</div>
+  <table><thead><tr><th>Yo‘nalish</th><th>Chora</th><th>NIST CSF funksiyasi</th></tr></thead><tbody>
+    <tr><td>Boshqaruv</td><td>OT xavfsizligi siyosati, mas’ul shaxs, pudratchilar bilan shartnomalarda xavfsizlik talablari</td><td>Govern</td></tr>
+    <tr><td>Inventar</td><td>Barcha OT qurilmalari, aloqa kanallari va tashqi kirishlar ro‘yxati, muntazam yangilash</td><td>Identify</td></tr>
+    <tr><td>Arxitektura</td><td>Zonalar va o‘tkazgichlar (IEC 62443), IT/OT DMZ, jump-server, Internetdan OT’ga to‘g‘ridan-to‘g‘ri kirish yo‘q</td><td>Protect</td></tr>
+    <tr><td>Kirish</td><td>MFA, vaqtinchalik pudratchi kirishi, hisoblar hayot sikli, eng kam huquq</td><td>Protect</td></tr>
+    <tr><td>Monitoring</td><td>OT IDS (Modbus/DNP3 tahlili), historian anomaliyalari, SIEM korrelyatsiyasi</td><td>Detect</td></tr>
+    <tr><td>Javob</td><td>OT uchun alohida hodisaga javob rejasi: kim jarayonni to‘xtatishga qaror qiladi</td><td>Respond</td></tr>
+    <tr><td>Tiklash</td><td>Oflayn zaxiralar (shu jumladan PLC dasturlari), qo‘lda boshqarish mashqlari</td><td>Recover</td></tr>
+  </tbody></table></div>
+  <div class="w-match" data-title="7. Chora → u uzadigan Kill Chain bosqichi"><script type="application/json">
+  [["Phishing mashqlari va pochta filtri","Yetkazish"],["Masofaviy kirishda MFA","Kirish (dastlabki egallash)"],["IT/OT segmentatsiya va DMZ","Yon tomonga harakat"],["OT IDS va SOC monitoringi","Ta’sirni erta aniqlash"],["Oflayn zaxira va qo‘lda boshqarish","Tiklash"],["USB nazorati","Olinadigan tashuvchi orqali yetkazish"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>OT’ga IT xavfsizlik qoidalarini aynan ko‘chirish (masalan, avtomatik qayta yuklash bilan yamoqlar)</td><td>Jarayon kutilmaganda to‘xtaydi</td><td>Rejali texnik oynalar, sinov stendi, kompensatsion choralar</td></tr>
+    <tr><td>«Bizda air gap bor» deb ishonish</td><td>Pudratchi modemi, USB, noutbuklar e’tibordan chetda</td><td>Haqiqiy aloqalar inventari va nazorati</td></tr>
+    <tr><td>Faqat IT loglarini kuzatish</td><td>OT’dagi begona Modbus buyruqlari sezilmaydi</td><td>OT protokollarini tushunadigan IDS</td></tr>
+    <tr><td>Zaxirada PLC dasturlari va konfiguratsiyalari yo‘q</td><td>Wiper yoki sabotajdan keyin haftalab qo‘lda tiklash</td><td>Konfiguratsiyalarning oflayn, versiyalangan nusxasi</td></tr>
+    <tr><td>Kim jarayonni to‘xtatishga qaror qilishi belgilanmagan</td><td>Vahima yoki kechikkan qaror</td><td>Javob rejasida rollar va mezonlar</td></tr>
+    <tr><td>Sensor ma’lumotlarini o‘rtacha qiymat bilan tahlil qilish</td><td>Bitta katta «sakrash» o‘rtachani buzadi</td><td>Median kabi barqaror (robust) statistikalar</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: taqsimlangan sensorlarda hujumni parallel aniqlash</h3>
+    <p>TozaSuv’ning har bir nasos stansiyasi bosim ko‘rsatkichlarini yuboradi. Har bir stansiya ma’lumoti <b>mustaqil</b> — demak ular parallel ishchilarda (map) tahlil qilinadi, so‘ng natijalar birlashtiriladi (reduce). Kiritish: ruxsat etilgan og‘ish d, stansiyalar soni K, keyin K qator <code>nom v1 v2 … vm</code> (m — toq son). <span class="xp">+60 XP</span></p>
+    <ul>
+      <li><b>Map</b> (har stansiya uchun): median M (saralangan qiymatlarning o‘rtadagisi) va |v − M| &gt; d bo‘lgan o‘lchovlar soni a. Chiqish: <code>nom: median=M, anomaliya=a</code> (kiritish tartibida).</li>
+      <li><b>Reduce</b>: a ≥ 2 bo‘lgan stansiyalar — <code>HUJUM SHUBHASI: nom1, nom2</code> (kiritish tartibida); bunday stansiya yo‘q bo‘lsa — <code>Barcha stansiyalar normal</code>.</li>
+    </ul>
+    <div class="w-py" data-title="Parallel sensor tahlili" data-stdin="5\n3\nN1 50 51 49 50 52\nN2 50 80 85 49 51\nN3 30 31 29 45 30" data-rows="20">
+    <script type="text/plain" class="kod">
+d = int(input())
+K = int(input())
+stansiyalar = []
+for _ in range(K):
+    q = input().split()
+    stansiyalar.append((q[0], list(map(int, q[1:]))))
+
+def map_bosqich(nom, qiymatlar):
+    # median va anomaliyalar sonini qaytaring
+    pass
+    </script>
+    <script type="application/json" class="testlar">[{"in":"5\n3\nN1 50 51 49 50 52\nN2 50 80 85 49 51\nN3 30 31 29 45 30","out":"N1: median=50, anomaliya=0\nN2: median=51, anomaliya=2\nN3: median=30, anomaliya=1\nHUJUM SHUBHASI: N2","nom":"N2 da ikki sakrash"},{"in":"10\n2\nA 1 2 3\nB 100 100 100","out":"A: median=2, anomaliya=0\nB: median=100, anomaliya=0\nBarcha stansiyalar normal"},{"in":"0\n2\nS1 5 6 7\nS2 1 1 9","out":"S1: median=6, anomaliya=2\nS2: median=1, anomaliya=1\nHUJUM SHUBHASI: S1","nom":"qat’iy chegara d=0"},{"in":"1\n2\nX 1 10 20\nY 0 0 5 5 5","out":"X: median=10, anomaliya=2\nY: median=5, anomaliya=2\nHUJUM SHUBHASI: X, Y","nom":"ikki stansiya"}]</script>
+    <script type="text/plain" class="yechim">
+d = int(input())
+K = int(input())
+stansiyalar = []
+for _ in range(K):
+    q = input().split()
+    stansiyalar.append((q[0], list(map(int, q[1:]))))
+
+def map_bosqich(nom, qiymatlar):
+    s = sorted(qiymatlar)
+    M = s[len(s) // 2]
+    a = sum(1 for v in qiymatlar if abs(v - M) > d)
+    return nom, M, a
+
+natijalar = [map_bosqich(nom, q) for nom, q in stansiyalar]   # real tizimda — parallel
+shubhali = []
+for nom, M, a in natijalar:                                    # reduce
+    print(f"{nom}: median={M}, anomaliya={a}")
+    if a >= 2:
+        shubhali.append(nom)
+if shubhali:
+    print("HUJUM SHUBHASI:", ", ".join(shubhali))
+else:
+    print("Barcha stansiyalar normal")
+    </script></div>
+    <p><b>Muhokama:</b> nega o‘rtacha emas, median? N2 stansiyasi uchun o‘rtacha qiymat 63 bo‘lardi — bu bilan normal o‘lchovlar ham «anomaliya» bo‘lib qolardi. Agar stansiyalar soni 1000 ta va har biri soniyada o‘lchov yuborsa, map bosqichini nechta ishchiga bo‘lish kerak va reduce bosqichi «tor bo‘g‘iz»ga aylanmasligi uchun nima qilish kerak?</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Purdue modelida SCADA serveri va operator HMI qaysi darajada joylashadi?","o":["2-daraja","0-daraja","4-daraja","3.5 (DMZ)"],"a":0,"e":"Nazorat darajasi."},
+   {"q":"Modbus’da qaysi funksiya kodlari registrga yozishni bildiradi?","o":["6 va 16","3 va 4","1 va 2","22 va 80"],"a":0,"e":"6 — bitta registr, 16 — bir nechta registrga yozish; 3 — o‘qish."},
+   {"q":"D = 800 m³/soat, qo‘lda boshqarish 50%, zaxira 2000 m³. Zaxira necha soatga yetadi?","o":["5 soat","2,5 soat","10 soat","4 soat"],"a":0,"e":"Taqchillik 400; 2000 / 400 = 5."},
+   {"q":"Pudratchi VPN’i orqali kirishni eng yaxshi cheklaydigan juftlik qaysi?","o":["MFA va faqat DMZ’dagi jump-serverga ulanish","Uzunroq parol va antivirus","VPN’ni tezroq kanalga ko‘chirish","Loglarni o‘chirish"],"a":0,"e":"Kirish ham, yon tomonga harakat ham cheklanadi."},
+   {"q":"Sensorlar ma’lumotini stansiyalar bo‘yicha parallel tahlil qilish mumkinligining sababi nima?","o":["Har stansiya ma’lumoti boshqalaridan mustaqil qayta ishlanadi","Stansiyalar bir xil qiymat yuboradi","Median parallel hisoblanmaydi","Reduce bosqichi shart emas"],"a":0,"e":"Mustaqil bo‘laklar — map bosqichi; umumiy xulosa — reduce."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Muhim infratuzilma obyektlariga misollar keltiring va ularning axborot tizimlarini sanang.</summary><p>Suv ta’minoti, energetika, transport, aloqa, sog‘liqni saqlash, moliya. Tizimlar: datchik va aktuatorlar, PLC/RTU, SCADA/HMI, historian, muhandis stansiyalari, korporativ IT (billing, ERP, pochta).</p></details>
+    <details class="qa"><summary>Purdue modeli darajalarini tushuntiring.</summary><p>0 — fizik jarayon, 1 — kontrollerlar, 2 — nazorat (SCADA/HMI), 3 — obyekt operatsiyalari, 3.5 — IT/OT DMZ, 4–5 — korporativ tarmoq va Internet.</p></details>
+    <details class="qa"><summary>Nima uchun OT qurilmalari Internetdan ko‘rinmasligi kerak?</summary><p>Ular ko‘pincha autentifikatsiyasiz protokollar bilan ishlaydi va yamoqlanishi qiyin; Internetni parallel skanerlovchi hujumchilar ularni tez topadi.</p></details>
+    <details class="qa"><summary>Modbus loglarida qanday belgilar hujumdan dalolat berishi mumkin?</summary><p>Ruxsat etilmagan manbadan yozish (funksiya 6/16), xavfsiz oraliqdan tashqari setpoint, yangi manbaning o‘qish so‘rovlari, g‘ayrioddiy vaqtdagi buyruqlar.</p></details>
+    <details class="qa"><summary>IT’dagi ransomware OT ishlashiga qanday ta’sir qilishi mumkin?</summary><p>Bevosita (segmentatsiya bo‘lmasa, SCADA ham shifrlanadi) yoki bilvosita (ishonch yo‘qligi va hisob-kitob tizimi ishlamasligi sababli jarayonni ehtiyotan to‘xtatish).</p></details>
+    <details class="qa"><summary>Zaxira va qo‘lda boshqarish uzilish davomiyligiga qanday ta’sir qiladi?</summary><p>Qo‘lda boshqarish taqchillikni kamaytiradi, rezervuar zaxirasi esa qolgan taqchillikni vaqtincha qoplaydi; tiklash vaqti bilan birga uzilish soatlarini belgilaydi.</p></details>
+    <details class="qa"><summary>Muhim infratuzilma uchun kompleks himoya choralarini NIST CSF funksiyalari bo‘yicha sanang.</summary><p>Govern — siyosat va pudratchi talablari; Identify — inventar; Protect — segmentatsiya, MFA, USB nazorati; Detect — OT IDS, SIEM; Respond — OT javob rejasi; Recover — oflayn zaxira, qo‘lda boshqarish.</p></details>
+    <details class="qa"><summary>Taqsimlangan sensorlar ma’lumotini parallel qayta ishlash qanday tashkil etiladi?</summary><p>Har bir stansiya (yoki stansiyalar guruhi) ma’lumoti alohida ishchida tahlil qilinadi (map), natijalar markazda birlashtirilib, umumiy hujum manzarasi chiqariladi (reduce); median kabi barqaror statistikalar ishlatiladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (8 soat): <b>«Taqsimlangan tizimlarda ma’lumotlar almashinuvi va resurslarni taqsimlash»</b>.</p>
+  <p>Ushbu amaliyot bilan bog‘lab bajaring: variantingizdagi muhim infratuzilma obyekti uchun (1) aktivlarni Purdue modeli bo‘yicha joylashtiring va taqsimlangan obyektlar (stansiyalar, podstansiyalar) markaz bilan qanday ma’lumot almashishini (protokollar, kanallar, so‘rov davriyligi) tavsiflang; (2) uchta hujum ssenariysini Kill Chain bo‘yicha tahlil qiling; (3) ransomware ta’sirini zaxira va qo‘lda boshqarish bilan hisoblang; (4) sensorlar oqimini parallel tahlil qilish uchun hisoblash resurslarini qanday taqsimlashni taklif qiling (stansiyalarni ishchilarga bo‘lish, yuk muvozanati, ishchi ishdan chiqsa nima bo‘ladi); (5) NIST CSF bo‘yicha choralar rejasini tuzing.</p>
+  <div class="w-variant" data-title="Individual topshiriq: muhim infratuzilma obyekti"><script type="application/json">
+  ["Viloyat elektr taqsimlash korxonasi (podstansiyalar va dispetcherlik)","Shahar issiqlik ta’minoti (qozonxonalar va issiqlik tarmoqlari)","Magistral gaz quvuri kompressor stansiyalari","Metropoliten (signal va poyezdlarni boshqarish tizimi)","Temir yo‘l bekati va strelkalarni markaziy boshqarish","Aeroport (yo‘lovchi tizimlari va bagaj liniyasi)","Viloyat ko‘p tarmoqli kasalxonasi (tibbiy qurilmalar va axborot tizimi)","Mobil aloqa operatori (bazaviy stansiyalar va yadro tarmog‘i)","Oqova suvlarni tozalash inshooti","Gidroelektr stansiyasi","Don elevatori va un kombinati (avtomatlashtirilgan liniyalar)","Bank protsessing markazi va bankomatlar tarmog‘i"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Purdue bo‘yicha aktivlar va ma’lumot almashinuvi tavsifi</td><td>1</td></tr>
+    <tr><td>Uch ssenariy Kill Chain bo‘yicha tahlil qilingan</td><td>1</td></tr>
+    <tr><td>Ransomware ta’siri raqamlar bilan baholangan</td><td>1</td></tr>
+    <tr><td>Parallel tahlil uchun resurslarni taqsimlash taklifi va xatolarga chidamlilik</td><td>1</td></tr>
+    <tr><td>NIST CSF bo‘yicha choralar rejasi asoslangan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Infratuzilma</b>Xavfsizlik o‘lchovi — jarayon uzluksizligi va odamlar xavfsizligi.</div>
+    <div><b>Purdue</b>0–5 darajalar va IT/OT DMZ — aktivlarni joylashtirish va oqimlarni cheklash asosi.</div>
+    <div><b>Inventar</b>Internetdan ko‘rinadigan OT qurilmasi — birinchi yopiladigan teshik.</div>
+    <div><b>Modbus</b>Autentifikatsiyasiz protokol: manbalar ro‘yxati va qiymat chegaralari bilan monitoring.</div>
+    <div><b>Ta’sir</b>Uzilish = tiklash vaqti − (zaxira / taqchillik); qo‘lda boshqarish taqchillikni kamaytiradi.</div>
+    <div><b>Choralar</b>Phishing/EDR, MFA, segmentatsiya, USB nazorati, OT IDS, oflayn zaxira, qo‘lda boshqarish — har biri Kill Chain’ning bir bo‘g‘inini uzadi.</div>
+    <div><b>Parallel tahlil</b>Stansiyalar mustaqil — map-reduce bilan minglab sensor real vaqtda kuzatiladi.</div>
+  </div>
+</section>

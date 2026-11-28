@@ -1,0 +1,558 @@
+<!--meta
+{
+  "lead": "Bugun siz tahdidlarni modellashtiruvchi (threat modeler) rolidasiz. Universitetning taqsimlangan log tahlili platformasi «UniLog» uchun ma’lumotlar oqimi diagrammasini o‘qiysiz, STRIDE bo‘yicha tahdidlarni tasniflaysiz, CVSS kalkulyatorida zaifliklarni baholaysiz, xavf matritsasini tuzasiz va bir nechta tugundan kelgan log’larni birlashtirib taqsimlangan parol hujumini aniqlaysiz. Oxirida — qoldiq xavfni hisoblaydigan himoya rejasi.",
+  "goals": [
+    "tahdid, zaiflik, hujum vektori va xavf tushunchalarini farqlab, tahdidlarni modellashtirish jarayonini qo‘llay olasiz",
+    "ma’lumotlar oqimi diagrammasi (DFD) elementlari uchun STRIDE bo‘yicha tahdidlarni aniqlab tasniflay olasiz",
+    "ochiq portlar va CVSS v3.1 vektori asosida komponent zaifliklarini baholay olasiz",
+    "tahdidlarning maxfiylik, yaxlitlik va mavjudlikka ta’sirini xavf matritsasi bilan tahlil qila olasiz",
+    "bir nechta tugun log’larini birlashtirib (map-reduce) taqsimlangan hujumlarni aniqlay olasiz",
+    "tahdidlar uchun himoya choralarini tanlab, qoldiq xavfni hisoblay olasiz"
+  ],
+  "z": "Avval buzib ko‘r — keyin himoya qil",
+  "pyto": "Tahdid modelini tuzishda to‘rtta savol yetarli (A. Shostack): <b>1)</b> Nima quryapmiz? <b>2)</b> Nima noto‘g‘ri ketishi mumkin? <b>3)</b> Bunga qarshi nima qilamiz? <b>4)</b> Yaxshi ishladikmi? Bugun har bir bo‘limda shu savollardan biriga javob beramiz."
+}
+-->
+<div class="hook"><b class="q">Hujumchi sizning tizimingizni sizdan yaxshiroq biladimi?</b><p>Ko‘pincha — ha. Dasturchilar tizimni «qanday ishlashi kerak» nuqtayi nazaridan ko‘radi, hujumchi esa «qanday buzilishi mumkin» nuqtayi nazaridan. Taqsimlangan tizimda bu farq yanada katta: o‘nlab tugun, navbatlar, API’lar, ombor — har biri eshik. Tahdidlarni modellashtirish — hujumchidan oldin uning ko‘zi bilan qarash san’ati.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Tahdid (threat)","d":"Aktivga zarar yetkazishi mumkin bo‘lgan potensial hodisa yoki harakat: ma’lumot o‘g‘irlash, xizmatni to‘xtatish."},
+   {"t":"Zaiflik (vulnerability)","d":"Tahdid amalga oshishiga imkon beradigan kamchilik: yamalmagan dastur, zaif parol, ochiq port, noto‘g‘ri sozlama."},
+   {"t":"Hujum vektori","d":"Hujumchi zaiflikka yetib borish yo‘li: tarmoq, phishing xati, USB, ta’minot zanjiri, API."},
+   {"t":"Xavf (risk)","d":"Tahdid amalga oshish ehtimolligi va uning ta’siri kombinatsiyasi: <code>Xavf = Ehtimollik × Ta’sir</code>."},
+   {"t":"STRIDE","d":"Tahdidlar tasnifi: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege."},
+   {"t":"DFD","d":"Ma’lumotlar oqimi diagrammasi: tashqi obyektlar, jarayonlar, omborlar, oqimlar va ishonch chegaralari."},
+   {"t":"Ishonch chegarasi (trust boundary)","d":"Ishonch darajasi o‘zgaradigan chiziq: Internet ↔ DMZ, foydalanuvchi ↔ server, ijarachi ↔ ijarachi. Tahdidlar ko‘pincha shu yerda."},
+   {"t":"CVSS","d":"Common Vulnerability Scoring System: zaiflik og‘irligini 0–10 shkalada baholovchi ochiq standart (FIRST tashkiloti)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Kirish va nazariya" data-sub="2.1-mavzu">
+  <h2>Parallel va taqsimlangan tizimlarda xavfsizlik tahdidlarini tahlil qilish</h2>
+  <p class="lead-p">Tahdidlarni tahlil qilish tasodifiy «miyaga hujum» emas, balki takrorlanadigan jarayon. Uni loyiha boshida bajarish arzon, ishga tushirilgandan keyin — juda qimmat.</p>
+
+  <div class="table-wrap"><div class="cap">2.1-jadval. Tahdidlarni modellashtirish jarayoni</div>
+  <table><thead><tr><th>Qadam</th><th>Savol</th><th>Natija</th></tr></thead><tbody>
+    <tr><td>1. Tizimni tavsiflash</td><td>Nima quryapmiz?</td><td>aktivlar ro‘yxati, DFD, ishonch chegaralari</td></tr>
+    <tr><td>2. Tahdidlarni aniqlash</td><td>Nima noto‘g‘ri ketishi mumkin?</td><td>STRIDE bo‘yicha tahdidlar ro‘yxati</td></tr>
+    <tr><td>3. Baholash</td><td>Qaysi biri eng xavfli?</td><td>CVSS, ehtimollik × ta’sir matritsasi</td></tr>
+    <tr><td>4. Choralar</td><td>Nima qilamiz?</td><td>yumshatish, o‘tkazish (sug‘urta), qabul qilish, yo‘q qilish</td></tr>
+    <tr><td>5. Tekshirish</td><td>Yaxshi ishladikmi?</td><td>pentest, qoldiq xavf, qayta ko‘rib chiqish</td></tr>
+  </tbody></table></div>
+
+  <h3>STRIDE va CIA bog‘liqligi</h3>
+  <div class="table-wrap"><div class="cap">2.2-jadval. STRIDE: tahdid turi → buziladigan xususiyat → asosiy chora</div>
+  <table><thead><tr><th>Harf</th><th>Tahdid</th><th>Buziladigan xususiyat</th><th>Asosiy chora</th></tr></thead><tbody>
+    <tr><td><b>S</b></td><td>Spoofing — o‘zini boshqa deb ko‘rsatish</td><td>Autentiklik</td><td>kuchli autentifikatsiya, MFA, mTLS</td></tr>
+    <tr><td><b>T</b></td><td>Tampering — ma’lumotni o‘zgartirish</td><td>Yaxlitlik</td><td>HMAC, raqamli imzo, kirish nazorati</td></tr>
+    <tr><td><b>R</b></td><td>Repudiation — amalni inkor etish</td><td>Rad etib bo‘lmaslik</td><td>himoyalangan audit jurnali, imzo</td></tr>
+    <tr><td><b>I</b></td><td>Information disclosure — sizib chiqish</td><td>Maxfiylik</td><td>shifrlash, eng kam imtiyoz</td></tr>
+    <tr><td><b>D</b></td><td>Denial of service — xizmatni to‘xtatish</td><td>Mavjudlik</td><td>limitlar, masshtablash, filtrlash, zaxira</td></tr>
+    <tr><td><b>E</b></td><td>Elevation of privilege — imtiyozni oshirish</td><td>Avtorizatsiya</td><td>eng kam imtiyoz, izolyatsiya, yamoqlar</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Taqsimlangan tizimga xos</span><p>Parallel va taqsimlangan muhitda klassik STRIDE ro‘yxatiga qo‘shimcha savollar qo‘shiladi: <b>Vizantiya tugunlari</b> (zararlangan tugun yolg‘on natija beradi — T), <b>poyga holatlari</b> (parallel oqimlar ruxsat tekshiruvini aylanib o‘tadi — E), <b>ijarachilar orasidagi sizish</b> (umumiy apparat, kesh — I), <b>kaskadli nosozlik</b> (bitta tugun boshqalarini ortidan tortadi — D), <b>taqsimlangan hujumlar</b> (botnet, ko‘p IP’dan parol purkash — S, D).</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Yamalmagan Windows serveri — bu tahdid.","a":false,"e":"Bu zaiflik. Tahdid — undan foydalanadigan hodisa (masalan, ransomware qurti)."},
+   {"s":"STRIDE’dagi «R» rad etib bo‘lmaslik xususiyatining buzilishiga mos keladi.","a":true,"e":"Repudiation — amalni bajargan subyekt uni inkor eta oladi, chunki ishonchli iz yo‘q."},
+   {"s":"Ishonch chegarasi — ma’lumot bir ishonch zonasidan boshqasiga o‘tadigan joy.","a":true,"e":"Masalan, Internetdan DMZ’ga yoki konteynerdan xostga."},
+   {"s":"Xavf faqat zaiflik og‘irligiga bog‘liq, ehtimollik muhim emas.","a":false,"e":"Xavf = ehtimollik × ta’sir. Kritik, lekin faqat fizik kirish bilan ishlatiladigan zaiflik izolyatsiyalangan xonada past xavfli bo‘lishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tahdidlarni tasniflash" data-sub="2.2-mavzu">
+  <h2>aqsimlangan tizim uchun xavfsizlik tahdidlarini aniqlash va tasniflash</h2>
+  <p class="lead-p">Tahlil obyekti — <b>UniLog</b>: universitet bo‘linmalaridagi serverlar log’larini yig‘ib, parallel ishchilarda tahlil qiluvchi platforma. Diagrammadagi har bir elementni bosing va undagi tahdidlarni STRIDE harfi bo‘yicha tasniflang.</p>
+
+  <div class="card" id="a02-str">
+    <style>
+      #a02-str .a02-g{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+      @media (max-width:780px){#a02-str .a02-g{grid-template-columns:1fr}}
+      #a02-str svg.a02-dfd{width:100%;height:auto;display:block;background:#05080F;border-radius:12px;border:1px solid var(--line)}
+      #a02-str svg.a02-dfd .a02-el{cursor:pointer}
+      #a02-str svg.a02-dfd .a02-el:hover rect,#a02-str svg.a02-dfd .a02-el:hover ellipse{stroke-width:3}
+      #a02-str svg.a02-dfd .a02-el.on rect,#a02-str svg.a02-dfd .a02-el.on ellipse{fill:rgba(34,227,160,.25)}
+      #a02-str .a02-th{padding:9px 11px;border-radius:10px;background:var(--surface-2);margin-bottom:8px;font-size:.9rem}
+      #a02-str .a02-bs{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+      #a02-str .a02-bs button{width:34px;height:30px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:700 .85rem var(--f-mono);cursor:pointer}
+      #a02-str .a02-bs button.ok{background:#34D399;color:#04140d;border-color:#34D399}
+      #a02-str .a02-bs button.no{background:rgba(251,113,133,.25);border-color:#FB7185}
+      #a02-str .a02-ex{font-size:.82rem;color:var(--text-2);margin-top:5px;min-height:1em}
+      #a02-str .a02-sc{font:700 .9rem var(--f-mono);color:var(--accent);margin:8px 0}
+    </style>
+    <h4 style="margin-top:0">:ik-qidiruv: STRIDE tasniflagichi: UniLog DFD</h4>
+    <div class="a02-g">
+      <svg class="a02-dfd" viewBox="0 0 460 330" role="img" aria-label="UniLog ma’lumotlar oqimi diagrammasi">
+        <g font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
+          <rect x="150" y="8" width="302" height="314" rx="12" fill="none" stroke="#FB7185" stroke-dasharray="6 4"/><text x="300" y="316" fill="#FB7185" font-size="10">ishonch chegarasi: UniLog klasteri</text>
+          <g stroke="#6B8880" stroke-width="1.6" fill="none"><path d="M118 60 L170 60"/><path d="M290 60 L330 60"/><path d="M380 82 L380 128"/><path d="M380 170 L380 214"/><path d="M330 236 L262 236"/><path d="M226 60 L226 214"/></g>
+          <g fill="#A6C3BA" font-size="9"><text x="144" y="52">HTTPS</text><text x="310" y="52">log</text><text x="398" y="108">vazifa</text><text x="398" y="195">natija</text><text x="296" y="228">amal</text><text x="242" y="140">so‘rov</text></g>
+          <g class="a02-el" data-i="0"><rect x="10" y="38" width="108" height="44" fill="rgba(56,189,248,.1)" stroke="#38BDF8"/><text x="64" y="58" fill="#38BDF8">Foydalanuvchi</text><text x="64" y="72" fill="#A6C3BA" font-size="9">tashqi obyekt</text></g>
+          <g class="a02-el" data-i="1"><ellipse cx="230" cy="60" rx="60" ry="24" fill="rgba(34,227,160,.1)" stroke="#22E3A0"/><text x="230" y="58" fill="#22E3A0">API shlyuz</text><text x="230" y="72" fill="#A6C3BA" font-size="9">jarayon</text></g>
+          <g class="a02-el" data-i="2"><rect x="330" y="38" width="110" height="44" rx="4" fill="rgba(251,191,36,.1)" stroke="#FBBF24"/><text x="385" y="58" fill="#FBBF24">Xabar navbati</text><text x="385" y="72" fill="#A6C3BA" font-size="9">ma’lumot oqimi</text></g>
+          <g class="a02-el" data-i="3"><ellipse cx="380" cy="150" rx="66" ry="22" fill="rgba(34,227,160,.1)" stroke="#22E3A0"/><text x="380" y="148" fill="#22E3A0">Ishchi tugunlar</text><text x="380" y="161" fill="#A6C3BA" font-size="9">jarayon ×N</text></g>
+          <g class="a02-el" data-i="4"><rect x="330" y="214" width="110" height="44" fill="rgba(167,139,250,.1)" stroke="#A78BFA"/><text x="385" y="234" fill="#A78BFA">Hodisalar bazasi</text><text x="385" y="248" fill="#A6C3BA" font-size="9">ombor</text></g>
+          <g class="a02-el" data-i="5"><rect x="160" y="214" width="102" height="44" fill="rgba(167,139,250,.1)" stroke="#A78BFA"/><text x="211" y="234" fill="#A78BFA">Audit jurnali</text><text x="211" y="248" fill="#A6C3BA" font-size="9">ombor</text></g>
+        </g>
+      </svg>
+      <div>
+        <div class="a02-sc">Ball: 0 / 0</div>
+        <div class="a02-list"><p style="color:var(--text-2)">Diagrammadagi elementni bosing.</p></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a02-str'); if(!w) return;
+    var D=[
+      {n:'Foydalanuvchi (tashqi obyekt)',t:[
+        ['Hujumchi xodimning sessiya cookie’sini o‘g‘irlab, uning nomidan tizimga kiradi','S','O‘zini boshqa shaxs deb ko‘rsatish — Spoofing. Chora: MFA, qisqa sessiya, cookie’ni HttpOnly/Secure qilish.'],
+        ['Admin ogohlantirish qoidasini o‘chirib, keyin «men qilmaganman» deydi','R','Amalni inkor etish — Repudiation. Chora: kim, qachon, nima qilganini imzolangan jurnalga yozish.']]},
+      {n:'API shlyuz (jarayon)',t:[
+        ['Imzosi tekshirilmaydigan soxta JWT token bilan so‘rov yuboriladi','S','Soxta identifikator — Spoofing. Chora: token imzosini va muddatini majburiy tekshirish.'],
+        ['Botnet API’ga soniyasiga yuz minglab so‘rov yuboradi','D','Xizmatni ishlamaydigan qilish — DoS (taqsimlangan: DDoS). Chora: rate limit, WAF, masshtablash.'],
+        ['Oddiy foydalanuvchi /admin endpoint’iga kirib qoidalarni o‘zgartiradi','E','Ruxsatsiz yuqori imtiyoz — Elevation of privilege. Chora: har bir endpoint’da avtorizatsiya (RBAC).']]},
+      {n:'Xabar navbati (ma’lumot oqimi)',t:[
+        ['Shifrlanmagan kanal tinglanib, log yozuvlari o‘qiladi','I','Maxfiy ma’lumot sizib chiqishi — Information disclosure. Chora: TLS.'],
+        ['Navbatdagi yozuvlar o‘zgartirilib, hujum izlari o‘chiriladi','T','Ma’lumotni o‘zgartirish — Tampering. Chora: xabarlarga HMAC/imzo, navbatga yozish huquqini cheklash.']]},
+      {n:'Ishchi tugunlar (jarayon)',t:[
+        ['Zararlangan ishchi tahlil natijasini «toza» deb soxtalaydi','T','Natijani buzish — Tampering (Vizantiya tuguni). Chora: takroriy hisoblash, attestatsiya.'],
+        ['Konteynerdagi zaiflik orqali xost operatsion tizimiga chiqiladi','E','Izolyatsiyadan chiqish — Elevation of privilege. Chora: yamoqlar, root’siz konteyner, seccomp.'],
+        ['Bir fizik serverdagi boshqa ijarachi ma’lumoti kesh yon kanali orqali o‘qiladi','I','Sizib chiqish — Information disclosure. Chora: ijarachilarni alohida xostlarga ajratish, mikrokod yamoqlari.']]},
+      {n:'Hodisalar bazasi (ombor)',t:[
+        ['Bazaning zaxira nusxasi ommaga ochiq bulut saqlagichida qolgan','I','Information disclosure. Chora: saqlagich siyosatini tekshirish, zaxirani shifrlash.'],
+        ['SQL in’eksiya orqali hodisalar jadvalidagi yozuvlar o‘zgartiriladi','T','Tampering. Chora: parametrlangan so‘rovlar, eng kam imtiyozli DB foydalanuvchisi.'],
+        ['Ransomware baza fayllarini shifrlaydi','D','Ma’lumot bor, lekin ishlatib bo‘lmaydi — Denial of service. Chora: izolyatsiyalangan zaxira, segmentatsiya.']]},
+      {n:'Audit jurnali (ombor)',t:[
+        ['Jurnal umuman yozilmaydi — kim qoidani o‘zgartirgani noma’lum','R','Repudiation: isbot yo‘q. Chora: majburiy audit, markaziy SIEM.'],
+        ['Hujumchi jurnal faylidagi o‘z yozuvlarini tahrirlaydi','T','Tampering: jurnalni o‘zgartirish. Chora: faqat qo‘shiladigan (append-only) jurnal, xesh zanjiri.'],
+        ['Jurnal diski ataylab to‘ldirilib, yangi yozuvlar yozilmay qoladi','D','Denial of service jurnalga qarshi. Chora: kvotalar, jurnalni tashqi tizimga uzatish.']]}
+    ];
+    var list=w.querySelector('.a02-list'), sc=w.querySelector('.a02-sc'), done={}, ok=0, tot=0;
+    D.forEach(function(e){ tot+=e.t.length; });
+    function score(){ sc.textContent='Ball: '+ok+' / '+tot+'  (javob berilgan: '+Object.keys(done).length+')'; if(Object.keys(done).length===tot) sc.textContent+=' — tahdid modeli tayyor!'; }
+    function show(i){
+      [].forEach.call(w.querySelectorAll('.a02-el'),function(g){ g.classList.toggle('on',+g.getAttribute('data-i')===i); });
+      var e=D[i], h='<b>'+e.n+'</b>';
+      e.t.forEach(function(t,j){ var key=i+'-'+j;
+        h+='<div class="a02-th">'+t[0]+'<div class="a02-bs" data-k="'+key+'">'+'STRIDE'.split('').map(function(c){ var cls=''; if(done[key]){ if(c===t[1]) cls='ok'; else if(done[key].pick===c) cls='no'; } return '<button type="button" class="'+cls+'" data-c="'+c+'">'+c+'</button>'; }).join('')+'</div><div class="a02-ex">'+(done[key]?t[2]:'')+'</div></div>'; });
+      list.innerHTML=h;
+      [].forEach.call(list.querySelectorAll('.a02-bs button'),function(b){ b.addEventListener('click',function(){
+        var key=b.parentNode.getAttribute('data-k'); if(done[key]) return; var p=key.split('-'), t=D[+p[0]].t[+p[1]], c=b.getAttribute('data-c');
+        done[key]={pick:c}; if(c===t[1]) ok++; score(); show(i); }); });
+    }
+    [].forEach.call(w.querySelectorAll('.a02-el'),function(g){ g.addEventListener('click',function(){ show(+g.getAttribute('data-i')); }); });
+    score();
+  })();
+  </script>
+
+  <h3>STRIDE-per-element qoidasi</h3>
+  <p>Har bir DFD element turiga odatda faqat ma’lum STRIDE toifalari tegishli (Microsoft yondashuvi). Bu qoida tahdidlarni tizimli sanashga yordam beradi:</p>
+  <div class="table-wrap"><div class="cap">2.3-jadval. Element turi → tegishli tahdid toifalari</div>
+  <table><thead><tr><th>Element</th><th>S</th><th>T</th><th>R</th><th>I</th><th>D</th><th>E</th></tr></thead><tbody>
+    <tr><td>Tashqi obyekt</td><td>✓</td><td></td><td>✓</td><td></td><td></td><td></td></tr>
+    <tr><td>Jarayon</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Ma’lumot ombori</td><td></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
+    <tr><td>Ma’lumot oqimi</td><td></td><td>✓</td><td></td><td>✓</td><td>✓</td><td></td></tr>
+  </tbody></table></div>
+
+  <h3>Mustaqil topshiriqlar (2.2)</h3>
+  <div class="w-py" data-title="1. STRIDE statistikasi" data-desc="Birinchi qatorda n, keyin n ta «tahdid;HARF» qatori (HARF — S, T, R, I, D yoki E). Har bir toifa sonini S T R I D E tartibida «S: k» ko‘rinishida chiqaring, oxirida «Eng ko‘p: HARF» (teng bo‘lsa — STRIDE tartibida birinchisi)." data-stdin="5\nSoxta token;S\nDDoS;D\nLog o‘zgartirish;T\nBotnet;D\nCookie o‘g‘irlash;S">
+  <script type="text/plain" class="kod">
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5\nSoxta token;S\nDDoS;D\nLog o‘zgartirish;T\nBotnet;D\nCookie o‘g‘irlash;S","out":"S: 2\nT: 1\nR: 0\nI: 0\nD: 2\nE: 0\nEng ko‘p: S"},{"in":"3\nA;E\nB;E\nC;I","out":"S: 0\nT: 0\nR: 0\nI: 1\nD: 0\nE: 2\nEng ko‘p: E"},{"in":"1\nJurnal yo‘q;R","out":"S: 0\nT: 0\nR: 1\nI: 0\nD: 0\nE: 0\nEng ko‘p: R"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+sana = {h: 0 for h in "STRIDE"}
+for _ in range(n):
+    nom, h = input().rsplit(";", 1)
+    sana[h.strip()] += 1
+for h in "STRIDE":
+    print(f"{h}: {sana[h]}")
+eng = max("STRIDE", key=lambda h: sana[h])
+print("Eng ko‘p:", eng)
+  </script></div>
+
+  <div class="w-py" data-title="2. STRIDE-per-element" data-desc="Birinchi qatorda n, keyin n ta «nom tur» qatori (tur: tashqi, jarayon, ombor, oqim). 2.3-jadval bo‘yicha har bir element uchun «nom: harflar» (harflar STRIDE tartibida, vergulsiz, masalan SR) chiqaring. Oxirida «Jami tekshiriladigan tahdidlar: k» (harflar umumiy soni)." data-stdin="4\nbrauzer tashqi\napi jarayon\nbaza ombor\nkafka oqim">
+  <script type="text/plain" class="kod">
+n = int(input())
+qoida = {"tashqi": "SR", "jarayon": "STRIDE", "ombor": "TRID", "oqim": "TID"}
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nbrauzer tashqi\napi jarayon\nbaza ombor\nkafka oqim","out":"brauzer: SR\napi: STRIDE\nbaza: TRID\nkafka: TID\nJami tekshiriladigan tahdidlar: 15"},{"in":"2\nishchi1 jarayon\nishchi2 jarayon","out":"ishchi1: STRIDE\nishchi2: STRIDE\nJami tekshiriladigan tahdidlar: 12"},{"in":"1\njurnal ombor","out":"jurnal: TRID\nJami tekshiriladigan tahdidlar: 4"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+qoida = {"tashqi": "SR", "jarayon": "STRIDE", "ombor": "TRID", "oqim": "TID"}
+jami = 0
+for _ in range(n):
+    nom, tur = input().split()
+    print(f"{nom}: {qoida[tur]}")
+    jami += len(qoida[tur])
+print("Jami tekshiriladigan tahdidlar:", jami)
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Zaifliklar va hujum vektorlari" data-sub="2.3-mavzu">
+  <h2>Tizim komponentlaridagi zaifliklarni aniqlash va potensial hujum vektorlarini baholash</h2>
+  <p class="lead-p">Tahdid — «nima bo‘lishi mumkin», zaiflik — «nega bo‘lishi mumkin». Taqsimlangan tizimda zaifliklarni qidirish ham parallel: skanerlar yuzlab tugunni bir vaqtda tekshiradi, natijalar markazda birlashtiriladi.</p>
+
+  <h3>Hujum sirti: ochiq portlar</h3>
+  <div class="table-wrap"><div class="cap">2.4-jadval. Tarmoqqa ochiq bo‘lishi xavfli bo‘lgan xizmatlar (namunalar)</div>
+  <table><thead><tr><th>Port</th><th>Xizmat</th><th>Nega xavfli?</th></tr></thead><tbody>
+    <tr><td>21, 23</td><td>FTP, Telnet</td><td>parol va ma’lumot ochiq matnda uzatiladi</td></tr>
+    <tr><td>445</td><td>SMB</td><td>WannaCry kabi qurtlar aynan SMB orqali tarqalgan</td></tr>
+    <tr><td>3389</td><td>RDP</td><td>parol tanlash hujumlarining sevimli nishoni</td></tr>
+    <tr><td>6379, 9200, 27017</td><td>Redis, Elasticsearch, MongoDB</td><td>noto‘g‘ri sozlansa autentifikatsiyasiz ochiq qoladi — ko‘plab ma’lumot sizishlari sababi</td></tr>
+  </tbody></table></div>
+  <div class="w-py" data-title="3. Hujum sirti auditi" data-desc="Birinchi qatorda n (tugunlar), keyin n ta «tugun port1,port2,…» qatori. Xavfli portlar: 21, 23, 445, 3389, 6379, 9200, 27017. Har bir tugun uchun xavfli portlari bo‘lsa «tugun: XAVF 23,445» (o‘sish tartibida), bo‘lmasa «tugun: ok». Oxirida «Xavfli portlar jami: k»." data-stdin="3\nweb01 80,443,22\ndb01 5432,6379\nold01 23,21,445">
+  <script type="text/plain" class="kod">
+XAVFLI = {21, 23, 445, 3389, 6379, 9200, 27017}
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\nweb01 80,443,22\ndb01 5432,6379\nold01 23,21,445","out":"web01: ok\ndb01: XAVF 6379\nold01: XAVF 21,23,445\nXavfli portlar jami: 4"},{"in":"2\na 3389\nb 9200,27017,9200","out":"a: XAVF 3389\nb: XAVF 9200,27017\nXavfli portlar jami: 3","nom":"takror port bir marta"},{"in":"1\nsafe 443","out":"safe: ok\nXavfli portlar jami: 0"}]</script>
+  <script type="text/plain" class="yechim">
+XAVFLI = {21, 23, 445, 3389, 6379, 9200, 27017}
+n = int(input())
+jami = 0
+for _ in range(n):
+    nom, portlar = input().split()
+    p = sorted(set(int(x) for x in portlar.split(",")) & XAVFLI)
+    if p:
+        print(f"{nom}: XAVF " + ",".join(map(str, p)))
+        jami += len(p)
+    else:
+        print(f"{nom}: ok")
+print("Xavfli portlar jami:", jami)
+  </script></div>
+
+  <h3>Zaiflikni baholash: CVSS v3.1</h3>
+  <p>CVSS asosiy (base) ko‘rsatkichi sakkizta metrikadan hisoblanadi: <b>hujum vektori</b> (AV — tarmoq, qo‘shni tarmoq, mahalliy, fizik), <b>hujum murakkabligi</b> (AC), <b>talab qilinadigan imtiyoz</b> (PR), <b>foydalanuvchi ishtiroki</b> (UI), <b>ko‘lam</b> (S — zaiflik boshqa komponentga ta’sir qiladimi) va <b>C, I, A ga ta’sir</b>. Natija sifat shkalasiga o‘tkaziladi: 0 — yo‘q, 0,1–3,9 — past, 4,0–6,9 — o‘rta, 7,0–8,9 — yuqori, 9,0–10,0 — kritik. (2023-yilda CVSS v4.0 e’lon qilingan, lekin v3.1 hali keng ishlatiladi.)</p>
+
+  <div class="card" id="a02-cvss">
+    <style>
+      #a02-cvss .a02-cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+      #a02-cvss label{font:600 .78rem var(--f-mono);color:var(--text-2)}
+      #a02-cvss select{width:100%;margin-top:3px;padding:6px 8px;border-radius:9px;background:var(--bg);color:var(--text);border:1px solid var(--line-2);font:600 .8rem var(--f-mono)}
+      #a02-cvss .a02-out{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:12px;background:#05080F;border:1px solid var(--line)}
+      #a02-cvss .a02-n{font:800 2.2rem var(--f-mono)}
+      #a02-cvss .a02-v{font:12px var(--f-mono);color:#CFFFE3;word-break:break-all}
+      #a02-cvss .a02-bar{flex:1 1 160px;height:10px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+      #a02-cvss .a02-bar i{display:block;height:100%;transition:width .3s}
+      #a02-cvss .a02-pr{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+      #a02-cvss .a02-pr button{padding:5px 9px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text-2);font:600 .74rem var(--f-mono);cursor:pointer}
+    </style>
+    <h4 style="margin-top:0">:ik-kalkulyator: CVSS v3.1 asosiy ball kalkulyatori</h4>
+    <div class="a02-pr">
+      <button type="button" data-v="AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">Autentifikatsiyasiz masofaviy kod bajarish</button>
+      <button type="button" data-v="AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N">Aks ettirilgan XSS</button>
+      <button type="button" data-v="AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H">Mahalliy imtiyoz oshirish</button>
+      <button type="button" data-v="AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H">Masofaviy DoS</button>
+    </div>
+    <div class="a02-cg"></div>
+    <div class="a02-out"><span class="a02-n">—</span><div style="flex:1 1 220px"><div class="a02-s" style="font:700 1rem var(--f-mono)"></div><div class="a02-v"></div></div><div class="a02-bar"><i></i></div></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a02-cvss'); if(!w) return;
+    var MET=[['AV','Hujum vektori',[['N','Tarmoq'],['A','Qo‘shni tarmoq'],['L','Mahalliy'],['P','Fizik']]],['AC','Murakkablik',[['L','Past'],['H','Yuqori']]],
+      ['PR','Imtiyoz kerak',[['N','Yo‘q'],['L','Past'],['H','Yuqori']]],['UI','Foydalanuvchi ishtiroki',[['N','Yo‘q'],['R','Kerak']]],['S','Ko‘lam',[['U','O‘zgarmaydi'],['C','O‘zgaradi']]],
+      ['C','Maxfiylik',[['H','Yuqori'],['L','Past'],['N','Yo‘q']]],['I','Yaxlitlik',[['H','Yuqori'],['L','Past'],['N','Yo‘q']]],['A','Mavjudlik',[['H','Yuqori'],['L','Past'],['N','Yo‘q']]]];
+    var g=w.querySelector('.a02-cg'), sel={};
+    MET.forEach(function(m){ var l=document.createElement('label'); l.textContent=m[1]+' ('+m[0]+')'; var s=document.createElement('select');
+      m[2].forEach(function(o){ var op=document.createElement('option'); op.value=o[0]; op.textContent=o[0]+' — '+o[1]; s.appendChild(op); });
+      s.addEventListener('change',calc); l.appendChild(s); g.appendChild(l); sel[m[0]]=s; });
+    function roundup(x){ var i=Math.round(x*100000); return i%10000===0? i/100000 : (Math.floor(i/10000)+1)/10; }
+    function calc(){
+      var v={}; for(var k in sel) v[k]=sel[k].value; var ch=v.S==='C';
+      var AV={N:.85,A:.62,L:.55,P:.2}[v.AV], AC={L:.77,H:.44}[v.AC], PR={N:.85,L:ch?.68:.62,H:ch?.5:.27}[v.PR], UI={N:.85,R:.62}[v.UI], W={H:.56,L:.22,N:0};
+      var iss=1-(1-W[v.C])*(1-W[v.I])*(1-W[v.A]), imp=ch? 7.52*(iss-.029)-3.25*Math.pow(iss-.02,15) : 6.42*iss, ex=8.22*AV*AC*PR*UI;
+      var s= imp<=0?0:(ch? roundup(Math.min(1.08*(imp+ex),10)) : roundup(Math.min(imp+ex,10)));
+      var lab=s===0?'Yo‘q':s<4?'Past':s<7?'O‘rta':s<9?'Yuqori':'Kritik', col=s===0?'#6B8880':s<4?'#60A5FA':s<7?'#FBBF24':s<9?'#FB923C':'#FB7185';
+      var n=w.querySelector('.a02-n'); n.textContent=s.toFixed(1); n.style.color=col;
+      w.querySelector('.a02-s').textContent='Og‘irlik: '+lab+'   (Impact = '+Math.max(0,imp).toFixed(2)+', Exploitability = '+ex.toFixed(2)+')';
+      w.querySelector('.a02-v').textContent='CVSS:3.1/'+MET.map(function(m){return m[0]+':'+v[m[0]];}).join('/');
+      var b=w.querySelector('.a02-bar i'); b.style.width=(s*10)+'%'; b.style.background=col;
+    }
+    [].forEach.call(w.querySelectorAll('.a02-pr button'),function(b){ b.addEventListener('click',function(){ b.getAttribute('data-v').split('/').forEach(function(p){ var kv=p.split(':'); sel[kv[0]].value=kv[1]; }); calc(); }); });
+    calc();
+  })();
+  </script>
+
+  <div class="w-trials" data-title="Kalkulyatorda sinang: avval bashorat"><script type="application/json">
+  [{"t":"Tarmoqdan fizikka","task":"<p>«Autentifikatsiyasiz masofaviy kod bajarish» presetini tanlang, keyin AV ni N dan P (fizik) ga o‘zgartiring.</p>","predict":{"q":"Ball qanday o‘zgaradi?","o":["9,8 dan 6,8 ga tushadi","O‘zgarmaydi","10 ga chiqadi","0 ga tushadi"],"a":0},"result":"6,8 (O‘rta)","why":"Fizik kirish talab qilinsa, ekspluatatsiya qilish ehtimoli keskin kamayadi: AV koeffitsiyenti 0,85 dan 0,2 ga tushadi."},
+   {"t":"Ko‘lam o‘zgarishi","task":"<p>Yana RCE presetini oling va S ni U dan C ga o‘zgartiring.</p>","predict":{"q":"Natija?","o":["10,0","9,8","8,1","7,5"],"a":0},"result":"10,0 (Kritik)","why":"Zaiflik o‘z komponentidan tashqariga (masalan, konteynerdan xostga) ta’sir qilsa, ko‘lam o‘zgaradi va ball oshadi."},
+   {"t":"Faqat mavjudlik","task":"<p>«Masofaviy DoS» presetini tanlang.</p>","predict":{"q":"Og‘irlik toifasi?","o":["Yuqori (7,5)","Kritik","Past","O‘rta"],"a":0},"result":"7,5 (Yuqori)","why":"C va I ga ta’sir yo‘q, lekin tarmoqdan autentifikatsiyasiz xizmatni to‘xtatish mumkin — mavjudlik uchun jiddiy."}]
+  </script></div>
+
+  <div class="w-py" data-title="4. CVSS vektoridan ball" data-desc="Bitta qatorda CVSS v3.1 vektori (masalan, AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H). Ballni hisoblab «X.X Toifa» chiqaring (Toifa: Yo‘q, Past, O‘rta, Yuqori, Kritik). Formula: ISS = 1−(1−C)(1−I)(1−A); S:U da Impact = 6.42·ISS, S:C da 7.52·(ISS−0.029) − 3.25·(ISS−0.02)^15; Expl = 8.22·AV·AC·PR·UI; Impact ≤ 0 bo‘lsa 0; aks holda roundup(min(Impact+Expl, 10)) (S:C da yig‘indi 1.08 ga ko‘paytiriladi). Koeffitsiyentlar va roundup kodda berilgan." data-stdin="AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">
+  <script type="text/plain" class="kod">
+import math
+
+def roundup(x):
+    i = round(x * 100000)
+    return i / 100000.0 if i % 10000 == 0 else (math.floor(i / 10000) + 1) / 10.0
+
+AV = {"N": 0.85, "A": 0.62, "L": 0.55, "P": 0.2}
+AC = {"L": 0.77, "H": 0.44}
+PR_U = {"N": 0.85, "L": 0.62, "H": 0.27}
+PR_C = {"N": 0.85, "L": 0.68, "H": 0.5}
+UI = {"N": 0.85, "R": 0.62}
+CIA = {"H": 0.56, "L": 0.22, "N": 0.0}
+
+m = dict(q.split(":") for q in input().split("/"))
+# ballni hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H","out":"9.8 Kritik"},{"in":"AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N","out":"6.1 O‘rta","nom":"XSS, ko‘lam o‘zgaradi"},{"in":"AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H","out":"7.8 Yuqori"},{"in":"AV:P/AC:H/PR:H/UI:R/S:U/C:L/I:N/A:N","out":"1.6 Past"},{"in":"AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:N","out":"0.0 Yo‘q","nom":"ta’sir yo‘q"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+
+def roundup(x):
+    i = round(x * 100000)
+    return i / 100000.0 if i % 10000 == 0 else (math.floor(i / 10000) + 1) / 10.0
+
+AV = {"N": 0.85, "A": 0.62, "L": 0.55, "P": 0.2}
+AC = {"L": 0.77, "H": 0.44}
+PR_U = {"N": 0.85, "L": 0.62, "H": 0.27}
+PR_C = {"N": 0.85, "L": 0.68, "H": 0.5}
+UI = {"N": 0.85, "R": 0.62}
+CIA = {"H": 0.56, "L": 0.22, "N": 0.0}
+
+m = dict(q.split(":") for q in input().split("/"))
+ch = m["S"] == "C"
+iss = 1 - (1 - CIA[m["C"]]) * (1 - CIA[m["I"]]) * (1 - CIA[m["A"]])
+if ch:
+    imp = 7.52 * (iss - 0.029) - 3.25 * (iss - 0.02) ** 15
+else:
+    imp = 6.42 * iss
+pr = (PR_C if ch else PR_U)[m["PR"]]
+ex = 8.22 * AV[m["AV"]] * AC[m["AC"]] * pr * UI[m["UI"]]
+if imp <= 0:
+    s = 0.0
+elif ch:
+    s = roundup(min(1.08 * (imp + ex), 10))
+else:
+    s = roundup(min(imp + ex, 10))
+if s == 0:
+    t = "Yo‘q"
+elif s < 4:
+    t = "Past"
+elif s < 7:
+    t = "O‘rta"
+elif s < 9:
+    t = "Yuqori"
+else:
+    t = "Kritik"
+print(f"{s:.1f} {t}")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="CIA ga ta’sir" data-sub="2.4-mavzu">
+  <h2>Maxfiylik, yaxlitlik va mavjudlikka ta’sir qiluvchi tahdidlarni tahlil qilish</h2>
+  <p class="lead-p">Har bir tahdid CIA’ning qaysidir xususiyatiga zarba beradi, lekin zarar darajasi aktivga bog‘liq. Talabalar baholari bazasi uchun yaxlitlik eng muhim, imtihon kunidagi test tizimi uchun — mavjudlik, tibbiy kartalar uchun — maxfiylik.</p>
+
+  <h3>Xavf matritsasi</h3>
+  <div class="table-wrap"><div class="cap">2.5-jadval. Ehtimollik × ta’sir (1–5) matritsasi va xavf darajalari</div>
+  <table><thead><tr><th>Ball (L×I)</th><th>Daraja</th><th>Harakat</th></tr></thead><tbody>
+    <tr><td>1–4</td><td>Past</td><td>qabul qilish mumkin, kuzatish</td></tr>
+    <tr><td>5–9</td><td>O‘rta</td><td>rejali choralar</td></tr>
+    <tr><td>10–14</td><td>Yuqori</td><td>tez orada choralar, rahbariyatga xabar</td></tr>
+    <tr><td>15–25</td><td>Kritik</td><td>darhol choralar</td></tr>
+  </tbody></table></div>
+  <div class="w-py" data-title="5. Xavf reyestri" data-desc="Birinchi qatorda n, keyin n ta «tahdid;L;I» qatori (L, I — 1..5). Xavf = L×I va darajani (2.5-jadval) hisoblab, xavf kamayishi bo‘yicha (teng bo‘lsa — kiritilish tartibida) «tahdid: xavf (Daraja)» chiqaring." data-stdin="4\nDDoS;4;4\nLog o‘zgartirish;2;5\nCookie o‘g‘irlash;3;3\nFizik o‘g‘irlik;1;3">
+  <script type="text/plain" class="kod">
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nDDoS;4;4\nLog o‘zgartirish;2;5\nCookie o‘g‘irlash;3;3\nFizik o‘g‘irlik;1;3","out":"DDoS: 16 (Kritik)\nLog o‘zgartirish: 10 (Yuqori)\nCookie o‘g‘irlash: 9 (O‘rta)\nFizik o‘g‘irlik: 3 (Past)"},{"in":"3\nA;2;2\nB;5;3\nC;3;5","out":"B: 15 (Kritik)\nC: 15 (Kritik)\nA: 4 (Past)","nom":"teng xavf — kiritilish tartibi"},{"in":"2\nX;1;5\nY;5;1","out":"X: 5 (O‘rta)\nY: 5 (O‘rta)"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+reestr = []
+for _ in range(n):
+    nom, l, i = input().split(";")
+    reestr.append((nom, int(l) * int(i)))
+def daraja(x):
+    if x <= 4:
+        return "Past"
+    if x <= 9:
+        return "O‘rta"
+    if x <= 14:
+        return "Yuqori"
+    return "Kritik"
+for nom, x in sorted(reestr, key=lambda t: -t[1]):
+    print(f"{nom}: {x} ({daraja(x)})")
+  </script></div>
+
+  <h3>Taqsimlangan hujumni aniqlash: parol purkash (password spraying)</h3>
+  <p>Hujumchi bitta hisobga ko‘p parol emas, <b>ko‘p hisobga bitta-ikkita parol</b> bilan va <b>ko‘p IP manzildan</b> urinadi. Har bir server o‘z log’ida bir-ikkita xatoni ko‘radi va hech narsa sezmaydi. Faqat barcha tugunlar log’larini birlashtirib (reduce), har bir hisobga nechta <b>turli IP</b>dan urinish bo‘lganini sanagandagina hujum ko‘rinadi — bu maxfiylikka (hisobni egallash) va mavjudlikka (hisob bloklanishi) tahdid.</p>
+  <div class="w-py" data-title="6. Taqsimlangan log korrelyatsiyasi" data-desc="Birinchi qatorda n, keyin n ta «tugun ip login natija» qatori (natija: OK/FAIL), oxirgi qatorda k. Barcha tugunlar bo‘yicha har bir login uchun FAIL bo‘lgan TURLI IP’lar sonini hisoblang. Soni k dan kam bo‘lmagan loginlarni alifbo tartibida «login: m ta IP» ko‘rinishida chiqaring; bo‘lmasa — «Hujum aniqlanmadi»." data-stdin="7\nsrv1 10.1.1.1 aziz FAIL\nsrv2 10.1.1.2 aziz FAIL\nsrv3 10.1.1.3 aziz FAIL\nsrv1 10.1.1.4 malika FAIL\nsrv2 10.1.1.1 aziz FAIL\nsrv3 10.2.2.2 malika OK\nsrv1 10.1.1.5 aziz FAIL\n3">
+  <script type="text/plain" class="kod">
+n = int(input())
+yozuvlar = [input().split() for _ in range(n)]
+k = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"7\nsrv1 10.1.1.1 aziz FAIL\nsrv2 10.1.1.2 aziz FAIL\nsrv3 10.1.1.3 aziz FAIL\nsrv1 10.1.1.4 malika FAIL\nsrv2 10.1.1.1 aziz FAIL\nsrv3 10.2.2.2 malika OK\nsrv1 10.1.1.5 aziz FAIL\n3","out":"aziz: 4 ta IP"},{"in":"4\na 1.1.1.1 u1 FAIL\nb 2.2.2.2 u1 FAIL\nc 1.1.1.1 u2 FAIL\nd 3.3.3.3 u2 FAIL\n2","out":"u1: 2 ta IP\nu2: 2 ta IP"},{"in":"3\na 1.1.1.1 x FAIL\nb 1.1.1.1 x FAIL\nc 1.1.1.1 x FAIL\n2","out":"Hujum aniqlanmadi","nom":"bitta IP — purkash emas"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+yozuvlar = [input().split() for _ in range(n)]
+k = int(input())
+iplar = {}
+for tugun, ip, login, natija in yozuvlar:
+    if natija == "FAIL":
+        iplar.setdefault(login, set()).add(ip)
+topildi = sorted(l for l in iplar if len(iplar[l]) >= k)
+if topildi:
+    for l in topildi:
+        print(f"{l}: {len(iplar[l])} ta IP")
+else:
+    print("Hujum aniqlanmadi")
+  </script></div>
+
+  <div class="w-match" data-title="Tahdid → asosiy zarar ko‘radigan xususiyat"><script type="application/json">
+  [["Hodisalar bazasining zaxirasi ochiq qolgan","Maxfiylik"],["Zararlangan ishchi soxta natija beradi","Yaxlitlik"],["Botnet API shlyuzni to‘ldiradi","Mavjudlik"],["Admin amallari jurnalga yozilmaydi","Rad etib bo‘lmaslik"],["Konteynerdan xostga chiqish","Avtorizatsiya (imtiyoz)"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Himoya choralari" data-sub="2.5-mavzu">
+  <h2>Aniqlangan tahdidlar uchun tegishli himoya choralarini ishlab chiqish</h2>
+  <p class="lead-p">Xavfga to‘rt xil munosabat bor: <b>yumshatish</b> (chora qo‘llash), <b>o‘tkazish</b> (sug‘urta, autsorsing), <b>qabul qilish</b> (xavf past, chora qimmat) va <b>yo‘q qilish</b> (xavfli funksiyadan voz kechish). Chora tanlangandan keyin <b>qoldiq xavf</b> hisoblanadi.</p>
+
+  <div class="table-wrap"><div class="cap">2.6-jadval. UniLog uchun himoya rejasi (namuna)</div>
+  <table><thead><tr><th>Tahdid</th><th>STRIDE</th><th>Chora</th><th>Turi</th></tr></thead><tbody>
+    <tr><td>Soxta JWT</td><td>S</td><td>imzo va muddatni majburiy tekshirish, kalit aylanishi</td><td>oldini olish</td></tr>
+    <tr><td>DDoS</td><td>D</td><td>rate limit, CDN/WAF, avtomasshtablash</td><td>oldini olish + javob</td></tr>
+    <tr><td>Zararlangan ishchi</td><td>T</td><td>tasodifiy takroriy hisoblash, natijalar imzosi</td><td>aniqlash</td></tr>
+    <tr><td>Kanalni tinglash</td><td>I</td><td>TLS 1.3, mTLS</td><td>oldini olish</td></tr>
+    <tr><td>Konteynerdan chiqish</td><td>E</td><td>root’siz konteyner, seccomp/AppArmor, yamoqlar</td><td>oldini olish</td></tr>
+    <tr><td>Jurnalni tahrirlash</td><td>T, R</td><td>append-only jurnal, xesh zanjiri, SIEM’ga real vaqtda uzatish</td><td>aniqlash</td></tr>
+  </tbody></table></div>
+
+  <div class="w-py" data-title="7. DDoS bardoshliligi" data-desc="Kirish (har biri alohida qatorda): botlar soni B, bitta botning so‘rov/s tezligi r, bitta server replikasi sig‘imi c (so‘rov/s), replikalar soni n, filtr (WAF) samaradorligi f (%; shuncha foiz hujum trafigi tashlab yuboriladi). Serverga yetadigan trafik = B·r·(100−f)/100. Agar u n·c dan oshmasa — «Bardosh beradi», aks holda «Yetarli emas: kamida X replika kerak» (X = yuqoriga yaxlitlangan). Birinchi qatorda «Trafik: T so‘rov/s» (butun son)." data-stdin="20000\n50\n100000\n4\n70">
+  <script type="text/plain" class="kod">
+import math
+B = int(input())
+r = int(input())
+c = int(input())
+n = int(input())
+f = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"20000\n50\n100000\n4\n70","out":"Trafik: 300000 so‘rov/s\nBardosh beradi"},{"in":"20000\n50\n100000\n2\n70","out":"Trafik: 300000 so‘rov/s\nYetarli emas: kamida 3 replika kerak"},{"in":"100000\n20\n150000\n5\n90","out":"Trafik: 200000 so‘rov/s\nBardosh beradi"},{"in":"50000\n30\n40000\n3\n0","out":"Trafik: 1500000 so‘rov/s\nYetarli emas: kamida 38 replika kerak","nom":"filtrsiz"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+B = int(input())
+r = int(input())
+c = int(input())
+n = int(input())
+f = int(input())
+trafik = B * r * (100 - f) // 100
+print(f"Trafik: {trafik} so‘rov/s")
+if trafik <= n * c:
+    print("Bardosh beradi")
+else:
+    print(f"Yetarli emas: kamida {math.ceil(trafik / c)} replika kerak")
+  </script></div>
+
+  <div class="w-order" data-title="Tahdid modelini tuzish tartibi"><script type="application/json">
+  ["Aktivlar va ularning qiymatini aniqlash","DFD chizish va ishonch chegaralarini belgilash","Har bir element uchun STRIDE tahdidlarini sanash","Zaifliklarni topish va CVSS/xavf matritsasi bilan baholash","Choralarni tanlash va qoldiq xavfni hisoblash","Pentest bilan tekshirish va modelni yangilab borish"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Tahdid, zaiflik va xavfni aralashtirish</td><td>noto‘g‘ri ustuvorlik: «ochiq port» tahdid deb yoziladi</td><td>zaiflik → tahdid undan foydalanadi → xavf = L × I</td></tr>
+    <tr><td>Faqat tashqi hujumchini hisobga olish</td><td>ichki xodim, zararlangan tugun, ta’minot zanjiri unutiladi</td><td>ishonch chegaralarini ichkarida ham chizish</td></tr>
+    <tr><td>CVSS ballini xavf deb olish</td><td>muhit va aktiv qiymati hisobga olinmaydi</td><td>CVSS + aktiv muhimligi + ekspluatatsiya ehtimoli</td></tr>
+    <tr><td>Har bir tugun log’ini alohida tahlil qilish</td><td>taqsimlangan hujumlar (purkash, past va sekin skan) ko‘rinmaydi</td><td>markaziy SIEM korrelyatsiyasi</td></tr>
+    <tr><td>Chora qo‘llagach xavfni 0 deb hisoblash</td><td>soxta xotirjamlik</td><td>qoldiq xavfni hisoblash va kuzatish</td></tr>
+    <tr><td>Tahdid modelini bir marta tuzish</td><td>yangi komponent va API qo‘shilgach model eskiradi</td><td>har o‘zgarishda qayta ko‘rib chiqish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: qoldiq xavf va himoya rejasi</h3>
+    <p>Har bir tahdid uchun ehtimollik L, ta’sir I (1–5) va rejalashtirilgan chora samaradorligi e (%) berilgan. Boshlang‘ich xavf R = L×I, qoldiq xavf R′ = R·(100−e)/100 (1 xona aniqlikda). Tahdidlarni R′ kamayishi bo‘yicha (teng bo‘lsa — kiritilish tartibida) «nom: R -> R′» ko‘rinishida chiqaring. Keyin «Qabul qilinadigan: k/n» (R′ ≤ 4 bo‘lganlar) va eng xavfli qoldiq tahdid uchun «Ustuvor: nom». <span class="xp">+50 XP</span></p>
+    <div class="w-py" data-title="Qoldiq xavf" data-stdin="4\nDDoS;4;4;75\nSoxta JWT;3;5;90\nZararlangan ishchi;2;5;40\nKanalni tinglash;3;4;95" data-rows="14">
+    <script type="text/plain" class="kod">
+n = int(input())
+# davom ettiring
+    </script>
+    <script type="application/json" class="testlar">[{"in":"4\nDDoS;4;4;75\nSoxta JWT;3;5;90\nZararlangan ishchi;2;5;40\nKanalni tinglash;3;4;95","out":"Zararlangan ishchi: 10 -> 6.0\nDDoS: 16 -> 4.0\nSoxta JWT: 15 -> 1.5\nKanalni tinglash: 12 -> 0.6\nQabul qilinadigan: 3/4\nUstuvor: Zararlangan ishchi"},{"in":"2\nA;5;5;0\nB;1;1;0","out":"A: 25 -> 25.0\nB: 1 -> 1.0\nQabul qilinadigan: 1/2\nUstuvor: A","nom":"chorasiz"},{"in":"2\nX;2;2;50\nY;4;1;50","out":"X: 4 -> 2.0\nY: 4 -> 2.0\nQabul qilinadigan: 2/2\nUstuvor: X","nom":"teng qoldiq"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+t = []
+for _ in range(n):
+    nom, l, i, e = input().split(";")
+    r = int(l) * int(i)
+    rq = r * (100 - int(e)) / 100
+    t.append((nom, r, rq))
+t.sort(key=lambda x: -x[2])
+for nom, r, rq in t:
+    print(f"{nom}: {r} -> {rq:.1f}")
+print(f"Qabul qilinadigan: {sum(1 for x in t if x[2] <= 4)}/{n}")
+print("Ustuvor:", t[0][0])
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"«Hujumchi audit jurnalidagi o‘z yozuvlarini o‘chirdi» — STRIDE bo‘yicha asosan:","o":["Tampering (va natijada Repudiation)","Spoofing","Information disclosure","Elevation of privilege"],"a":0,"e":"Jurnalni o‘zgartirish — T; oqibatda amalni isbotlab bo‘lmaydi — R."},
+   {"q":"STRIDE-per-element qoidasiga ko‘ra ma’lumot oqimiga qaysi toifalar tegishli?","o":["T, I, D","S, R","S, T, R, I, D, E","T, R, I, D"],"a":0,"e":"Oqimda ma’lumot o‘zgartirilishi, o‘qilishi yoki to‘xtatilishi mumkin."},
+   {"q":"AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H vektorining CVSS v3.1 balli:","o":["9,8","10,0","7,5","8,8"],"a":0,"e":"Klassik autentifikatsiyasiz masofaviy kod bajarish."},
+   {"q":"L = 3, I = 4 bo‘lsa xavf darajasi (2.5-jadval):","o":["Yuqori (12)","O‘rta","Kritik","Past"],"a":0,"e":"12 — 10–14 oralig‘ida."},
+   {"q":"Password spraying hujumini qachon aniqlash mumkin?","o":["Barcha tugunlar log’larini birlashtirib, har login uchun turli IP’larni sanaganda","Bitta server log’ini ko‘rib","Faqat firewall’da","Antivirus bilan"],"a":0,"e":"Har bir tugunda iz kichik — faqat korrelyatsiyada ko‘rinadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Tahdid, zaiflik, hujum vektori va xavf tushunchalarini misol bilan farqlang.</summary><p>Zaiflik — ochiq Redis porti; tahdid — ma’lumotlarni o‘g‘irlash; hujum vektori — Internetdan to‘g‘ridan-to‘g‘ri ulanish; xavf — buning ehtimolligi × zarari.</p></details>
+    <details class="qa"><summary>Tahdidlarni modellashtirish jarayonining bosqichlari qanday?</summary><p>Tizimni tavsiflash (aktivlar, DFD), tahdidlarni aniqlash (STRIDE), baholash (CVSS, matritsa), choralar, tekshirish va yangilash.</p></details>
+    <details class="qa"><summary>STRIDE’ning har bir harfi qaysi xususiyatga mos keladi?</summary><p>S — autentiklik, T — yaxlitlik, R — rad etib bo‘lmaslik, I — maxfiylik, D — mavjudlik, E — avtorizatsiya.</p></details>
+    <details class="qa"><summary>Ishonch chegarasi nima va nega u muhim?</summary><p>Ishonch darajasi o‘zgaradigan chiziq; ma’lumot shu chiziqni kesib o‘tganda tekshirilishi kerak — tahdidlarning ko‘pi shu yerda.</p></details>
+    <details class="qa"><summary>CVSS asosiy ballini qaysi metrikalar belgilaydi?</summary><p>AV, AC, PR, UI, S va C, I, A ga ta’sir. Natija 0–10, sifat toifalari: yo‘q, past, o‘rta, yuqori, kritik.</p></details>
+    <details class="qa"><summary>Taqsimlangan tizimga xos qanday qo‘shimcha tahdidlar bor?</summary><p>Vizantiya tugunlari, poyga holatlari, ijarachilararo yon kanallar, kaskadli nosozlik, ko‘p manbali (botnet, purkash) hujumlar.</p></details>
+    <details class="qa"><summary>Xavfga munosabatning to‘rt turini ayting.</summary><p>Yumshatish, o‘tkazish, qabul qilish, yo‘q qilish (xavfli faoliyatdan voz kechish).</p></details>
+    <details class="qa"><summary>Qoldiq xavf nima va u qanday hisoblanadi?</summary><p>Choralar qo‘llangandan keyin qolgan xavf; soddalashtirilgan modelda R′ = R·(1 − samaradorlik).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Axborot xavfsizligida parallel hisoblash: IDS/IPS, SIEM va tarmoq monitoringi»</b> (8 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi tizim uchun DFD chizing, ishonch chegaralarini belgilang va STRIDE-per-element bo‘yicha kamida 10 ta tahdid yozing.</li>
+    <li>Eng xavfli 5 ta tahdid uchun xavf matritsasi va (zaiflik bo‘lsa) CVSS vektorini bering, choralar va qoldiq xavfni hisoblang.</li>
+    <li>Tizimdagi IDS/IPS va SIEM qanday <b>parallel</b> ishlashini tavsiflang: sensorlar, oqimlarni bo‘lish, korrelyatsiya tugunlari; 6-topshiriqdagi kabi qaysi taqsimlangan hujumni faqat korrelyatsiya ushlashini ko‘rsating.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Universitet HEMIS portali va uning taqsimlangan bazasi","Mobil bank ilovasi va mikroxizmatlar","Shahar «aqlli svetofor» tarmog‘i (IoT tugunlari)","Onlayn imtihon platformasi (proktoring bilan)","Tibbiyot markazining bulutli elektron kartalar tizimi","Taksi buyurtma xizmati (haydovchi va yo‘lovchi ilovalari)","Provayderning DNS serverlari klasteri","Kriptovalyuta birjasi","Davlat xizmatlari portali (ID orqali kirish)","Korporativ pochta va hujjat almashinuvi","Videokuzatuv kameralari va markaziy saqlash","Ilmiy GPU klasteri (talabalar vazifalari)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>DFD to‘g‘ri, ishonch chegaralari belgilangan, ≥10 STRIDE tahdid</td><td>2</td></tr>
+    <tr><td>Xavf matritsasi va CVSS to‘g‘ri, qoldiq xavf hisoblangan</td><td>1</td></tr>
+    <tr><td>IDS/SIEM parallel arxitekturasi va korrelyatsiya misoli</td><td>1</td></tr>
+    <tr><td>Hisobot tartibli, choralar asoslangan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Jarayon</b>Tavsiflash → tahdidlar → baholash → choralar → tekshirish.</div>
+    <div><b>STRIDE</b>S-autentiklik, T-yaxlitlik, R-isbot, I-maxfiylik, D-mavjudlik, E-imtiyoz.</div>
+    <div><b>Per-element</b>Tashqi: SR, jarayon: STRIDE, ombor: TRID, oqim: TID.</div>
+    <div><b>Hujum sirti</b>Ochiq portlar, API, ishonch chegaralari — parallel skanerlash bilan audit.</div>
+    <div><b>CVSS</b>AV, AC, PR, UI, S, C/I/A → 0–10; 9,0+ kritik.</div>
+    <div><b>Xavf</b>L × I matritsasi; aktiv qiymati muhim.</div>
+    <div><b>Korrelyatsiya</b>Taqsimlangan hujumlar faqat barcha tugunlar log’i birlashtirilganda ko‘rinadi.</div>
+    <div><b>Choralar</b>Yumshatish, o‘tkazish, qabul qilish, yo‘q qilish; qoldiq xavfni kuzating.</div>
+  </div>
+</section>

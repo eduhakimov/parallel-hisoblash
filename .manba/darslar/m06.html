@@ -1,0 +1,428 @@
+<!--meta
+{
+  "lead": "«Sotib olish» tugmasini bosgandan keyin bir soniya ichida o‘nlab narsa sodir bo‘ladi: savatcha tekshiriladi, karta ma’lumoti tokenga aylanadi, bank SMS-kod so‘raydi, do‘konga imzolangan xabar keladi. Shu zanjirning istalgan joyida firibgar «pusib» turishi mumkin. Bu ma’ruzada <b>elektron tijorat arxitekturasi</b>, unga xos tahdidlar (karding, hisobni egallash, veb-skimming, botlar), <b>to‘lov va parollarni himoyalash</b> hamda xavfsiz dasturiy ta’minotning <b>hayotiy sikli</b>ni o‘rganasiz. Simulyatorda esa minglab GPU bir vaqtda parolni qancha vaqtda topishini hisoblab, nega bcrypt va Argon2 kerakligini o‘z ko‘zingiz bilan ko‘rasiz.",
+  "goals": [
+    "elektron tijorat tizimining xususiyatlari va ko‘p qatlamli arxitekturasini (front, API, to‘lov, ma’lumotlar) tushuntira olasiz",
+    "e-tijoratga xos tahdidlarni (karding, ATO, credential stuffing, veb-skimming, bot va promo suiiste’mol) tasniflay olasiz",
+    "karta to‘lovi ishtirokchilari, tokenizatsiya, 3-D Secure va PCI DSS rolini tushuntira olasiz",
+    "Luhn algoritmi va HMAC imzosi bilan to‘lov ma’lumotlari yaxlitligini tekshiruvchi dasturlar yoza olasiz",
+    "GPU’dagi parallel parol tanlash tezligini hisoblab, parollarni saqlash uchun to‘g‘ri algoritm tanlay olasiz",
+    "xavfsizlikning hayotiy sikl modelini (Secure SDLC) bosqichma-bosqich qo‘llay olasiz"
+  ],
+  "z": "Har to‘lov — imzolangan va’da",
+  "pyto": "Parol bazasi qachondir sizib chiqadi deb loyihalang. Shunda savol «sizdimi?» emas, <b>«hujumchi minglab GPU bilan ham parolni topa oladimi?»</b> bo‘ladi. Javob algoritmingizga bog‘liq."
+}
+-->
+<div class="hook"><b class="q">Nega do‘kon sizning parolingizni bilmasligi kerak?</b><p>Agar onlayn do‘kon parollarni ochiq holda yoki tez xesh (MD5, oddiy SHA-256) bilan saqlasa, baza sizib chiqqan kuni hujumchi bitta zamonaviy video kartada soniyasiga milliardlab variantni sinaydi. Videokartaning minglab yadrosi — parallel hisoblashning eng kuchli quroli — bu yerda hujumchi tomonida o‘ynaydi. To‘g‘ri tanlangan «sekin» xesh esa bu ustunlikni deyarli yo‘qqa chiqaradi. Bugun buni raqamlar bilan isbotlaymiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Elektron tijorat (e-commerce)","d":"Tovar va xizmatlarni elektron tarmoqlar orqali sotish va sotib olish, jumladan katalog, buyurtma, to‘lov va yetkazishni boshqarish."},
+   {"t":"To‘lov shlyuzi (payment gateway)","d":"Do‘kon va bank/to‘lov tizimi o‘rtasida karta yoki hamyon to‘lovini xavfsiz uzatuvchi xizmat."},
+   {"t":"Ekvayer va emitent","d":"Ekvayer — do‘konga to‘lov qabul qilish xizmatini ko‘rsatuvchi bank; emitent — xaridorga karta chiqargan bank."},
+   {"t":"Tokenizatsiya","d":"Haqiqiy karta raqamini (PAN) ma’nosiz o‘rinbosar — token bilan almashtirish. Token sizib chiqsa ham, boshqa joyda ishlatib bo‘lmaydi."},
+   {"t":"3-D Secure","d":"Karta egasini emitent bank tomonidan qo‘shimcha tasdiqlash protokoli (SMS-kod, bank ilovasida tasdiq)."},
+   {"t":"PCI DSS","d":"Karta ma’lumotlari bilan ishlaydigan tashkilotlar uchun xalqaro xavfsizlik standarti (Payment Card Industry Data Security Standard)."},
+   {"t":"Karding (carding)","d":"O‘g‘irlangan karta ma’lumotlarini kichik summalar bilan sinash va ulardan xarid uchun foydalanish."},
+   {"t":"Hisobni egallash (ATO)","d":"Account Takeover — hujumchi xaridor hisobiga kirib, bonuslar, saqlangan kartalar va shaxsiy ma’lumotlardan foydalanishi."},
+   {"t":"HMAC","d":"Maxfiy kalit va xesh funksiyasi asosidagi xabar autentifikatsiya kodi. Xabar o‘zgarmaganini va uni kalit egasi yuborganini tasdiqlaydi."},
+   {"t":"Kalit hosil qiluvchi «sekin» xesh","d":"bcrypt, scrypt, Argon2, PBKDF2 — parol xeshini ataylab sekin va (ba’zilari) xotira talab qiladigan qilib hisoblovchi algoritmlar."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="E-tijorat arxitekturasi" data-sub="6.1-mavzu">
+  <h2>Elektron tijorat tushunchasi, uning asosiy xususiyatlari va arxitekturasi</h2>
+  <p class="lead-p">3-ma’ruzada elektron biznesni keng ko‘rgan edik. Endi uning eng «pulga yaqin» qismi — <b>elektron tijorat</b>ga yaqinroqdan qaraymiz: katalogdan to‘lovgacha bo‘lgan yo‘l va har bir qadamdagi xavfsizlik vazifasi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Elektron tijorat</strong> — tovar va xizmatlarni Internet va boshqa elektron tarmoqlar orqali sotish-sotib olish faoliyati: mahsulotni ko‘rsatish, buyurtma qabul qilish, to‘lovni o‘tkazish, yetkazib berishni boshqarish va xizmat ko‘rsatish.</p></div>
+
+  <h3>Asosiy xususiyatlari</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">24/7</div><h4>Uzluksizlik</h4><p>Do‘kon tunu kun ochiq — to‘xtash har daqiqada yo‘qotilgan savdo.</p></div>
+    <div class="feature"><div class="ic">∞</div><h4>Masshtab</h4><p>Bitta sayt butun mamlakat (va dunyo)ga xizmat qiladi, aksiyalarda yuk keskin oshadi.</p></div>
+    <div class="feature"><div class="ic">UZS</div><h4>Pul oqimi</h4><p>Har bir operatsiya — moliyaviy tranzaksiya, demak firibgarlar uchun nishon.</p></div>
+    <div class="feature"><div class="ic">ID</div><h4>Shaxsiy ma’lumot</h4><p>Ism, telefon, manzil, xaridlar tarixi — himoyalanishi qonun bilan talab qilinadi.</p></div>
+    <div class="feature"><div class="ic">API</div><h4>Integratsiyalar</h4><p>To‘lov, yetkazish, SMS, analitika — har biri tashqi xizmat va ishonch chegarasi.</p></div>
+    <div class="feature"><div class="ic">∥</div><h4>Taqsimlanganlik</h4><p>Mikroservislar va ko‘p server: bir vaqtda minglab buyurtma parallel bajariladi.</p></div>
+  </div>
+
+  <h3>Qatlamli arxitektura va to‘lov ishtirokchilari</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 720 250" role="img" aria-label="Karta to‘lovi ishtirokchilari va ma’lumot oqimi">
+      <defs><marker id="m06-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
+      <g font-family="JetBrains Mono, monospace" font-size="11.5" text-anchor="middle">
+        <rect x="8" y="95" width="92" height="56" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="54" y="119" fill="#E6F4EF">Xaridor</text><text x="54" y="137" fill="#A6C3BA" font-size="10">brauzer/ilova</text>
+        <rect x="130" y="95" width="100" height="56" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="180" y="119" fill="#E6F4EF">Do‘kon</text><text x="180" y="137" fill="#A6C3BA" font-size="10">front + API</text>
+        <rect x="262" y="95" width="104" height="56" rx="10" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="314" y="119" fill="#E6F4EF">To‘lov shlyuzi</text><text x="314" y="137" fill="#A6C3BA" font-size="10">token, 3DS</text>
+        <rect x="398" y="95" width="92" height="56" rx="10" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="444" y="119" fill="#E6F4EF">Ekvayer</text><text x="444" y="137" fill="#A6C3BA" font-size="10">do‘kon banki</text>
+        <rect x="522" y="95" width="92" height="56" rx="10" fill="rgba(251,191,36,.14)" stroke="#FBBF24"/><text x="568" y="119" fill="#E6F4EF">Karta tizimi</text><text x="568" y="137" fill="#A6C3BA" font-size="10">protsessing</text>
+        <rect x="630" y="95" width="84" height="56" rx="10" fill="rgba(251,191,36,.14)" stroke="#FBBF24"/><text x="672" y="119" fill="#E6F4EF">Emitent</text><text x="672" y="137" fill="#A6C3BA" font-size="10">xaridor banki</text>
+        <text x="115" y="88" fill="#A6C3BA" font-size="10">TLS</text><text x="246" y="88" fill="#A6C3BA" font-size="10">token</text><text x="382" y="88" fill="#A6C3BA" font-size="10">avtorizatsiya so‘rovi</text>
+        <text x="360" y="225" fill="#FB7185" font-size="11">3-D Secure: emitent xaridordan bevosita tasdiq so‘raydi (SMS-kod / ilova)</text>
+        <text x="250" y="40" fill="#22E3A0" font-size="11">Natija: HMAC bilan imzolangan webhook → do‘kon</text>
+      </g>
+      <g stroke="#7FA89C" stroke-width="1.6" fill="none" marker-end="url(#m06-ar)">
+        <path d="M100 123H128"/><path d="M230 123H260"/><path d="M366 123H396"/><path d="M490 123H520"/><path d="M614 123H628"/>
+        <path d="M672 151C672 210 60 210 54 153" stroke="#FB7185" stroke-dasharray="5 4"/>
+        <path d="M314 95C314 50 190 50 182 93" stroke="#22E3A0"/>
+      </g>
+    </svg>
+    <figcaption><b>6.1-rasm.</b> Karta to‘lovi zanjiri (umumlashtirilgan): do‘kon karta raqamini o‘zi saqlamaydi, natijani esa imzolangan xabar sifatida oladi</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">6.1-jadval. Arxitektura qatlamlari va xavfsizlik vazifalari</div>
+  <table><thead><tr><th>Qatlam</th><th>Komponentlar</th><th>Asosiy xavfsizlik vazifasi</th></tr></thead><tbody>
+    <tr><td>Taqdimot (front)</td><td>Veb-sayt, mobil ilova, CDN</td><td>TLS, kontent xavfsizlik siyosati (CSP), skriptlar yaxlitligi, bot filtri</td></tr>
+    <tr><td>Biznes-mantiq (API)</td><td>Katalog, savatcha, buyurtma, promo, foydalanuvchi xizmatlari</td><td>Autentifikatsiya, avtorizatsiya, kiritishni tekshirish, so‘rovlar chastotasini cheklash</td></tr>
+    <tr><td>To‘lov</td><td>Shlyuz, 3DS, webhook qabul qiluvchi</td><td>Tokenizatsiya, imzo tekshiruvi, idempotentlik, PCI DSS talablari</td></tr>
+    <tr><td>Ma’lumotlar</td><td>Baza, kesh, fayl ombori, zaxira</td><td>Shifrlash, parol xeshlari, kirish huquqlari, zaxiralash</td></tr>
+    <tr><td>Monitoring</td><td>Loglar, SIEM, firibgarlikka qarshi tizim</td><td>Anomaliyalarni real vaqtda parallel aniqlash</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Tez tekshiruv: 6.1-mavzu"><script type="application/json">
+  [{"s":"Xaridorga karta chiqargan bank emitent deyiladi.","a":true,"e":"Do‘kon bilan ishlaydigan bank — ekvayer."},
+   {"s":"Tokenizatsiyadan keyin do‘kon haqiqiy karta raqamini o‘z bazasida saqlaydi.","a":false,"e":"Aksincha, do‘kon faqat tokenni saqlaydi — bu PCI DSS doirasini ham toraytiradi."},
+   {"s":"Bot filtri va so‘rovlar chastotasini cheklash API qatlamining vazifasi bo‘lishi mumkin.","a":true,"e":"Rate limiting odatda shlyuz yoki API darajasida qo‘llanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tahdidlar va muammolar" data-sub="6.2-mavzu">
+  <h2>Elektron tijorat tizimlarida yuzaga keladigan xavfsizlik tahdidlari va muammolar</h2>
+  <p class="lead-p">3-ma’ruzadagi umumiy hujumlar (phishing, malware, ransomware) e-tijoratga ham tahdid soladi. Lekin onlayn savdoning o‘ziga xos «bizneslashgan» firibgarlik turlari bor — ular ko‘pincha qonuniy funksiyalardan noqonuniy foydalanadi.</p>
+
+  <div class="table-wrap"><div class="cap">6.2-jadval. E-tijoratga xos tahdidlar</div>
+  <table><thead><tr><th>Tahdid</th><th>Qanday ishlaydi</th><th>Parallellik roli</th><th>Asosiy himoya</th></tr></thead><tbody>
+    <tr><td><b>Credential stuffing</b></td><td>Boshqa saytlardan sizgan login-parollar bilan ommaviy kirish</td><td>Botnet minglab IP’dan parallel urinadi</td><td>MFA, sizgan parollarni tekshirish, bot aniqlash, urinishlarni cheklash</td></tr>
+    <tr><td><b>Hisobni egallash (ATO)</b></td><td>Kirilgan hisobdagi bonus, saqlangan karta, manzildan foydalanish</td><td>—</td><td>Yangi qurilmadan kirishda qo‘shimcha tasdiq, sessiya monitoringi</td></tr>
+    <tr><td><b>Karding</b></td><td>O‘g‘irlangan kartalarni kichik to‘lovlar bilan sinash</td><td>Ko‘p karta parallel sinaladi</td><td>3-D Secure, tezlik chegaralari, firibgarlik skoringi</td></tr>
+    <tr><td><b>Veb-skimming</b> (Magecart uslubi)</td><td>To‘lov sahifasiga zararli JavaScript qo‘shilib, karta ma’lumotlari o‘g‘irlanadi</td><td>—</td><td>CSP, skriptlar yaxlitligi (SRI), tashqi skriptlarni nazorat, to‘lov sahifasini shlyuzga chiqarish</td></tr>
+    <tr><td><b>Bot va «skalping»</b></td><td>Cheklangan tovarni botlar soniyalarda sotib oladi</td><td>Minglab parallel so‘rov</td><td>Bot boshqaruvi, navbat tizimlari, bir hisobga cheklov</td></tr>
+    <tr><td><b>Promo va bonus suiiste’moli</b></td><td>Ko‘p soxta hisob bilan «yangi foydalanuvchi» bonusini olish</td><td>Avtomatlashtirilgan ro‘yxatdan o‘tish</td><td>Qurilma «barmoq izi», telefon tasdig‘i, biznes qoidalari</td></tr>
+    <tr><td><b>Narx/miqdor manipulyatsiyasi</b></td><td>So‘rovdagi narx yoki miqdorni o‘zgartirish (−1 dona!)</td><td>—</td><td>Narxni faqat serverda hisoblash, kiritishni tekshirish</td></tr>
+    <tr><td><b>Poyga holati (race condition)</b></td><td>Bitta promo yoki balansni bir vaqtdagi parallel so‘rovlar bilan ikki marta ishlatish</td><td>Parallel so‘rovlar — hujumning o‘zi</td><td>Tranzaksiyalar, qulflar, idempotentlik kaliti</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Parallellik — ikki tomonlama qilich</span><p>Poyga holati (race condition) — parallel dasturlashning klassik xatosi. Agar server «balans yetarlimi?» tekshiruvi va «balansdan yechish» amalini atomar bajarmasa, bir vaqtda yuborilgan 10 ta so‘rov hammasi tekshiruvdan o‘tib ketishi mumkin. Bu mavzu mustaqil ta’limdagi «Jarayonlar, oqimlar (thread) va ularni boshqarish. Sinxronlashtirish usullari» mavzusi bilan bevosita bog‘liq va 6-amaliy mashg‘ulotda simulyatorda ko‘riladi.</p></div>
+
+  <div class="w-quiz" data-title="Vaziyatga mos tahdidni toping"><script type="application/json">
+  [{"q":"Bir soat ichida 3000 ta turli kartadan 1000 so‘mlik to‘lov urinishlari keldi, ko‘pi rad etildi. Bu nima?","o":["Karding","Veb-skimming","Promo suiiste’moli","Ransomware"],"a":0,"e":"Kichik summalar bilan karta «tirik»ligini sinash — karding belgisi."},
+   {"q":"Do‘konning to‘lov sahifasida analitika skripti o‘zgargan va karta maydonlari qiymatini noma’lum domenga yuborayotgani aniqlandi.","o":["Veb-skimming","Credential stuffing","DDoS","Narx manipulyatsiyasi"],"a":0,"e":"Front qatlamga kiritilgan zararli JS — Magecart uslubidagi hujum."},
+   {"q":"Turli IP’lardan minglab kirish urinishlari, har biri boshqa login bilan, muvaffaqiyat ulushi kichik, lekin nolga teng emas.","o":["Credential stuffing","Karding","Skalping","SQL in’ektsiya"],"a":0,"e":"Sizgan login-parollar boshqa saytda qayta ishlatilgan — parollarni qayta ishlatishning oqibati."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="To‘lov va ma’lumotlar xavfsizligi" data-sub="6.3-mavzu">
+  <h2>Elektron to‘lovlar, foydalanuvchi ma’lumotlari va tranzaksiyalar xavfsizligini ta’minlash</h2>
+  <p class="lead-p">Uchta obyektni himoyalaymiz: <b>to‘lov ma’lumoti</b> (karta, hamyon), <b>foydalanuvchi ma’lumoti</b> (parol, shaxsiy ma’lumot) va <b>tranzaksiya</b> (summa, holat, takrorlanmaslik).</p>
+
+  <h3>1. To‘lov ma’lumotlari</h3>
+  <ul>
+    <li><b>TLS</b> — barcha sahifa va API’larda; HSTS bilan majburiy.</li>
+    <li><b>Tokenizatsiya</b> — karta raqami to‘lov provayderida qoladi, do‘kon token bilan ishlaydi.</li>
+    <li><b>3-D Secure</b> — emitent xaridorni bevosita tasdiqlaydi; karding samaradorligini keskin pasaytiradi.</li>
+    <li><b>PCI DSS</b> — karta ma’lumotlari bilan ishlovchilar uchun talablar: tarmoq segmentatsiyasi, shifrlash, kirish nazorati, loglash, muntazam tekshiruv. Karta ma’lumotini o‘zi qabul qilmaydigan do‘kon uchun talablar doirasi ancha tor.</li>
+  </ul>
+  <p>Kiritilgan karta raqamidagi tasodifiy xatolarni (bitta raqam xato yozilgan yoki ikki qo‘shni raqam almashgan) tezda ushlash uchun karta raqamlarida <b>Luhn algoritmi</b> nazorat raqami ishlatiladi. Bu xavfsizlik vositasi emas, balki to‘g‘ri kiritishni tekshirish — lekin har bir to‘lov formasida bor.</p>
+  <div class="callout def"><span class="ct">Luhn algoritmi</span><p>O‘ngdan chapga: har ikkinchi raqam ikkilantiriladi; natija 9 dan katta bo‘lsa, 9 ayiriladi. Barcha raqamlar yig‘indisi 10 ga bo‘linsa — raqam to‘g‘ri. Masalan, sinov raqami <code>4111 1111 1111 1111</code> tekshiruvdan o‘tadi.</p></div>
+  <div class="w-py" data-title="Topshiriq: Luhn tekshiruvi" data-stdin="4111 1111 1111 1111" data-rows="16" data-desc="Karta raqami kiritiladi (bo‘sh joylar bo‘lishi mumkin). Bo‘sh joylar olib tashlangach, satr faqat raqamlardan iborat, uzunligi 13–19 va Luhn tekshiruvidan o‘tsa — «To‘g‘ri», aks holda — «Noto‘g‘ri».">
+  <script type="text/plain" class="kod">
+s = input().replace(" ", "")
+# 1) faqat raqammi va uzunligi 13..19 mi?
+# 2) Luhn: o'ngdan har ikkinchi raqamni ikkilantiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4111 1111 1111 1111","out":"To‘g‘ri","nom":"sinov Visa raqami"},{"in":"4111 1111 1111 1112","out":"Noto‘g‘ri","nom":"oxirgi raqam xato"},{"in":"5555 5555 5555 4444","out":"To‘g‘ri","nom":"sinov Mastercard raqami"},{"in":"4111 1111 1111 1121","out":"Noto‘g‘ri","nom":"ikki raqam almashgan"},{"in":"4111 11a1 1111 1111","out":"Noto‘g‘ri","nom":"harf aralashgan"},{"in":"411111111111","out":"Noto‘g‘ri","nom":"12 raqam — juda qisqa"}]</script>
+  <script type="text/plain" class="yechim">
+s = input().replace(" ", "")
+if not s.isdigit() or not 13 <= len(s) <= 19:
+    print("Noto‘g‘ri")
+else:
+    jami = 0
+    for i, ch in enumerate(reversed(s)):
+        d = int(ch)
+        if i % 2 == 1:
+            d *= 2
+            if d > 9:
+                d -= 9
+        jami += d
+    print("To‘g‘ri" if jami % 10 == 0 else "Noto‘g‘ri")
+  </script></div>
+
+  <h3>2. Tranzaksiya yaxlitligi: imzolangan webhook</h3>
+  <p>To‘lov tugagach, provayder do‘konga «buyurtma 1001 to‘landi» degan xabar (webhook) yuboradi. Agar do‘kon bu xabarni tekshirmasa, hujumchi o‘zi shunday so‘rov yuborib, tovarni tekinga «to‘langan» qilib qo‘yadi. Himoya — <b>HMAC-SHA256</b> imzosi: provayder va do‘kon umumiy maxfiy kalitga ega; provayder xabar tanasidan imzo hisoblaydi, do‘kon esa xuddi shunday hisoblab solishtiradi.</p>
+  <div class="w-py" data-title="Topshiriq: webhook imzosini tekshirish" data-stdin="k2\nok\n2ce93aed042803591f155c9e98b8933f29e03787b09933b9d9814dcfc0ca31c5" data-rows="14" data-desc="Uch qator: maxfiy kalit, xabar tanasi, kelgan imzo (hex, katta yoki kichik harflarda bo‘lishi mumkin). HMAC-SHA256 ni hisoblab, mos kelsa «Imzo to‘g‘ri», aks holda «Imzo soxta» chiqaring. Solishtirish uchun hmac.compare_digest dan foydalaning.">
+  <script type="text/plain" class="kod">
+import hmac, hashlib
+kalit = input()
+tana = input()
+imzo = input().strip()
+# hmac.new(kalit.encode(), tana.encode(), hashlib.sha256).hexdigest()
+  </script>
+  <script type="application/json" class="testlar">[{"in":"maxfiy-kalit\n{\"order\":1001,\"amount\":450000,\"status\":\"paid\"}\n9df7e38f164816e4d4c8352b3501a10d0c0a7396d13965f26674107568b7eda4","out":"Imzo to‘g‘ri","nom":"haqiqiy xabar"},{"in":"maxfiy-kalit\n{\"order\":1001,\"amount\":450,\"status\":\"paid\"}\n9df7e38f164816e4d4c8352b3501a10d0c0a7396d13965f26674107568b7eda4","out":"Imzo soxta","nom":"summa o‘zgartirilgan"},{"in":"k2\nok\n2ce93aed042803591f155c9e98b8933f29e03787b09933b9d9814dcfc0ca31c5","out":"Imzo to‘g‘ri"},{"in":"k2\nok\n2CE93AED042803591F155C9E98B8933F29E03787B09933B9D9814DCFC0CA31C5","out":"Imzo to‘g‘ri","nom":"katta harfli imzo"},{"in":"boshqa\nok\n2ce93aed042803591f155c9e98b8933f29e03787b09933b9d9814dcfc0ca31c5","out":"Imzo soxta","nom":"noto‘g‘ri kalit"}]</script>
+  <script type="text/plain" class="yechim">
+import hmac, hashlib
+kalit = input()
+tana = input()
+imzo = input().strip().lower()
+hisob = hmac.new(kalit.encode(), tana.encode(), hashlib.sha256).hexdigest()
+print("Imzo to‘g‘ri" if hmac.compare_digest(hisob, imzo) else "Imzo soxta")
+  </script></div>
+  <div class="callout tip"><span class="ct">Nega compare_digest?</span><p>Oddiy <code>==</code> birinchi farq qilgan belgida to‘xtaydi; javob vaqtini ko‘p marta o‘lchab, hujumchi imzoni belgi-belgi taxmin qilishi mumkin (timing hujumi). <code>compare_digest</code> doimiy vaqtda solishtiradi. Bundan tashqari, xabarda <b>vaqt belgisi</b> va <b>idempotentlik kaliti</b> bo‘lishi kerak — eski imzolangan xabarni qayta yuborish (replay) ishlamasligi uchun.</p></div>
+
+  <h3>3. Foydalanuvchi parollari: GPU va parallel tanlash</h3>
+  <p>Parolni saqlashning yagona to‘g‘ri yo‘li — <b>tuz (salt) qo‘shilgan, ataylab sekin xesh</b>. Nega «sekin»? Chunki baza sizib chiqsa, hujumchi har bir variantni xeshlab solishtiradi. GPU minglab yadroda bir vaqtda xeshlaydi — bu vazifa ideal parallellashadi (har bir nomzod parol mustaqil). Himoyachining yagona javobi — bitta xeshni hisoblashni qimmatlashtirish.</p>
+  <div class="card" id="m06-gpu">
+    <style>
+      #m06-gpu .m06-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 16px}
+      #m06-gpu label{display:block;font-size:.88rem;color:var(--text-2);margin-bottom:3px}
+      #m06-gpu select,#m06-gpu input[type=range]{width:100%}
+      #m06-gpu select{padding:7px 9px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .88rem var(--f-mono)}
+      #m06-gpu input[type=range]{accent-color:var(--accent)}
+      #m06-gpu .m06-v{font:700 .95rem var(--f-mono);color:var(--accent)}
+      #m06-gpu .m06-res{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+      #m06-gpu .m06-res div{padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:.85rem;color:var(--text-2)}
+      #m06-gpu .m06-res b{display:block;font:700 1.1rem var(--f-mono);color:var(--text);margin-top:2px}
+      #m06-gpu .m06-bars{margin-top:12px;display:grid;gap:6px}
+      #m06-gpu .m06-row{display:grid;grid-template-columns:150px 1fr 150px;gap:8px;align-items:center;font:600 .78rem var(--f-mono)}
+      #m06-gpu .m06-tr{height:14px;border-radius:7px;background:var(--surface-2);overflow:hidden}
+      #m06-gpu .m06-tr i{display:block;height:100%;border-radius:7px}
+      #m06-gpu .m06-row.on{color:var(--accent)}
+      #m06-gpu .m06-note{margin-top:10px;font-size:.85rem;color:var(--muted)}
+      @media (max-width:560px){#m06-gpu .m06-row{grid-template-columns:100px 1fr 90px}}
+    </style>
+    <h4 style="margin-top:0">:ik-kalit: Parallel parol tanlash kalkulyatori</h4>
+    <div class="m06-g">
+      <div><label>Belgilar to‘plami</label><select class="m06-cs">
+        <option value="10">faqat raqamlar (10)</option>
+        <option value="26">kichik lotin harflari (26)</option>
+        <option value="36">kichik harf + raqam (36)</option>
+        <option value="62" selected>katta/kichik harf + raqam (62)</option>
+        <option value="95">+ maxsus belgilar (95)</option>
+      </select></div>
+      <div><label>Parol uzunligi: <span class="m06-v m06-lv">8</span></label><input type="range" class="m06-l" min="4" max="16" value="8" aria-label="Parol uzunligi"></div>
+      <div><label>Xesh algoritmi</label><select class="m06-al">
+        <option value="0">MD5 (tez xesh)</option>
+        <option value="1">SHA-256, tuzsiz (tez xesh)</option>
+        <option value="2" selected>PBKDF2-SHA256, 600 000 iteratsiya</option>
+        <option value="3">bcrypt, cost 12</option>
+        <option value="4">Argon2id (xotira talab qiluvchi)</option>
+      </select></div>
+      <div><label>GPU soni (parallel): <span class="m06-v m06-gv">1</span></label><input type="range" class="m06-g2" min="0" max="12" value="0" aria-label="GPU soni"></div>
+    </div>
+    <div class="m06-res">
+      <div>Variantlar soni<b class="m06-r1">—</b></div>
+      <div>Umumiy tezlik<b class="m06-r2">—</b></div>
+      <div>Eng yomon holatda vaqt<b class="m06-r3">—</b></div>
+      <div>O‘rtacha (yarmi)<b class="m06-r4">—</b></div>
+    </div>
+    <div class="m06-bars"></div>
+    <p class="m06-note">Tezliklar <b>shartli tartib</b> (bitta zamonaviy GPU uchun yaxlitlangan, o‘quv maqsadida): real qiymat uskuna, dastur va algoritm parametrlariga bog‘liq. Hisob faqat to‘liq tanlash (brute force) uchun: agar parol sizgan parollar lug‘atida bo‘lsa, u bir zumda topiladi.</p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m06-gpu'); if(!w) return;
+    function $(c){return w.querySelector(c);}
+    var AL=[['MD5',1e11,'#FB7185'],['SHA-256',1e10,'#FB7185'],['PBKDF2 600k',1.5e4,'#FBBF24'],['bcrypt-12',1.5e3,'#22E3A0'],['Argon2id',1e3,'#22E3A0']];
+    var GP=[1,2,4,8,16,32,64,128,256,512,1000,5000,10000];
+    function hum(s){
+      if(!isFinite(s)) return 'cheksiz';
+      var Y=365.25*86400; if(s<1) return '< 1 soniya'; if(s<60) return s.toFixed(0)+' soniya'; if(s<3600) return (s/60).toFixed(1)+' daqiqa'; if(s<86400) return (s/3600).toFixed(1)+' soat'; if(s<Y) return (s/86400).toFixed(1)+' kun';
+      var y=s/Y; if(y<1e3) return y.toFixed(1)+' yil'; if(y<1e6) return (y/1e3).toFixed(1)+' ming yil'; if(y<1e9) return (y/1e6).toFixed(1)+' mln yil'; if(y<1.38e10) return (y/1e9).toFixed(1)+' mlrd yil'; return 'koinot yoshidan (≈13,8 mlrd yil) uzoq';
+    }
+    function sci(x){ if(x<1e6) return Math.round(x).toLocaleString('ru-RU'); var e=Math.floor(Math.log10(x)); return (x/Math.pow(10,e)).toFixed(2)+' × 10^'+e; }
+    function upd(){
+      var cs=+$('.m06-cs').value, L=+$('.m06-l').value, a=+$('.m06-al').value, g=GP[+$('.m06-g2').value];
+      $('.m06-lv').textContent=L; $('.m06-gv').textContent=g;
+      var K=Math.pow(cs,L), R=AL[a][1]*g, t=K/R;
+      $('.m06-r1').textContent=sci(K); $('.m06-r2').textContent=sci(R)+' /s'; $('.m06-r3').textContent=hum(t); $('.m06-r4').textContent=hum(t/2);
+      var mx=Math.log10(K/(AL[4][1]*g))+1, html='';
+      AL.forEach(function(x,i){ var tt=K/(x[1]*g), f=Math.max(2,Math.min(100,(Math.log10(Math.max(tt,1))+1)/Math.max(mx,1)*100));
+        html+='<div class="m06-row'+(i===a?' on':'')+'"><span>'+x[0]+'</span><div class="m06-tr"><i style="width:'+f+'%;background:'+x[2]+'"></i></div><span>'+hum(tt)+'</span></div>'; });
+      $('.m06-bars').innerHTML=html;
+    }
+    ['.m06-cs','.m06-l','.m06-al','.m06-g2'].forEach(function(s){ $(s).addEventListener('input',upd); $(s).addEventListener('change',upd); });
+    upd();
+  })();
+  </script>
+  <div class="w-trials" data-title="Kalkulyatorda tajriba"><script type="application/json">
+  [{"t":"Uzunlik yoki murakkablik?","task":"<p>MD5, 1 GPU. Avval «95 belgi, 8 uzunlik», keyin «26 belgi (kichik harflar), 12 uzunlik»ni solishtiring.</p>","predict":{"q":"Qaysi biri uzoqroq chidaydi?","o":["12 ta kichik harf","8 ta murakkab belgi","Bir xil","Ikkalasi ham bir soniyada"],"a":0},"result":"26^12 ≈ 9,5 × 10^16 > 95^8 ≈ 6,6 × 10^15","why":"Variantlar soni uzunlik bo‘yicha eksponensial o‘sadi. Uzun parol-ibora («passphrase») qisqa «murakkab» paroldan kuchliroq bo‘lishi mumkin."},
+   {"t":"GPU’larni ko‘paytirish","task":"<p>62 belgi, 8 uzunlik, MD5. GPU sonini 1 dan 1000 ga oshiring.</p>","predict":{"q":"Vaqt qanday o‘zgaradi?","o":["Taxminan 1000 marta kamayadi","O‘zgarmaydi","2 marta kamayadi","Oshadi"],"a":0},"result":"Vaqt deyarli 1000 marta qisqaradi.","why":"Parol tanlash — «embarrassingly parallel» vazifa: ketma-ket qism deyarli yo‘q, shuning uchun Amdal qonunidagi p ≈ 1 va tezlanish chiziqli."},
+   {"t":"Algoritmni almashtirish","task":"<p>62 belgi, 8 uzunlik, 1000 GPU. MD5 dan bcrypt-12 ga o‘ting.</p>","predict":{"q":"Nima bo‘ladi?","o":["Vaqt o‘n milliondan ortiq marta oshadi","Hech narsa o‘zgarmaydi","Vaqt kamayadi","bcrypt’ni GPU umuman hisoblay olmaydi"],"a":0},"result":"Bir necha soniya o‘rniga bir necha yil (1000 GPU bilan ham!).","why":"Himoyachi bitta xeshni bir marta (login paytida) hisoblaydi — 0,1–0,3 soniya bilinmaydi. Hujumchi esa milliardlab marta hisoblashi kerak. «Sekin xesh» — himoyachi foydasiga assimetriya."}]
+  </script></div>
+  <div class="w-py" data-tez data-title="Tez va sekin xesh: o‘lchab ko‘ramiz" data-desc="Brauzerdagi Python sekinroq, lekin nisbat ko‘rinadi. ITER ni 5000 va 50000 qilib ko‘ring. Brauzer Python’ida hashlib.pbkdf2_hmac yo‘q, shuning uchun PBKDF2 ni HMAC orqali o‘zimiz yozdik (lokal kompyuterda hashlib.pbkdf2_hmac xuddi shu natijani beradi).">
+  <script type="text/plain" class="kod">
+import hashlib, hmac, time, os
+
+def pbkdf2_sha256(parol, tuz, n):
+    # PBKDF2-HMAC-SHA256, bitta 32 baytli blok: HMAC n marta takrorlanadi
+    u = hmac.new(parol, tuz + (1).to_bytes(4, "big"), hashlib.sha256).digest()
+    r = int.from_bytes(u, "big")
+    for _ in range(n - 1):
+        u = hmac.new(parol, u, hashlib.sha256).digest()
+        r ^= int.from_bytes(u, "big")
+    return r.to_bytes(32, "big")
+
+parol = b"Toshkent2026"
+tuz = os.urandom(16)
+ITER = 20_000
+
+t = time.perf_counter()
+for _ in range(ITER):
+    hashlib.sha256(tuz + parol).digest()
+tez = (time.perf_counter() - t) / ITER
+
+t = time.perf_counter()
+xesh = pbkdf2_sha256(parol, tuz, ITER)
+sekin = time.perf_counter() - t
+
+print(f"SHA-256 (1 marta):        {tez*1e6:.2f} mikrosoniya")
+print(f"PBKDF2 ({ITER} iteratsiya): {sekin*1000:.1f} millisoniya")
+print(f"Bitta parolni sinash {sekin/tez:,.0f} marta qimmatlashdi")
+print("Saqlanadigan yozuv: pbkdf2_sha256$" + str(ITER) + "$" + tuz.hex() + "$" + xesh.hex()[:32] + "...")
+  </script></div>
+  <div class="callout info"><span class="ct">Shaxsiy ma’lumotlar</span><p>O‘zbekistonda «Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonun (2019) shaxsiy ma’lumotlarni yig‘ish, saqlash va himoyalash tartibini belgilaydi; keyingi o‘zgartirishlar bilan O‘zbekiston fuqarolarining shaxsga doir ma’lumotlarini mamlakat hududidagi serverlarda saqlash talabi kiritilgan. Shu sababli e-tijorat loyihasida ma’lumotlar qayerda saqlanishi va zaxiralanishi ham huquqiy talab hisoblanadi.</p></div>
+</section>
+
+<section class="sec" data-toc="Usullar va hayotiy sikl" data-sub="6.4-mavzu">
+  <h2>Elektron tijorat xavfsizligini ta’minlash usullari va xavfsizlikning hayotiy sikl modeli</h2>
+  <p class="lead-p">Xavfsizlikni loyiha oxirida «qo‘shib» bo‘lmaydi. U g‘oya paydo bo‘lgan kundan tizim o‘chiriladigan kungacha har bosqichda quriladi — buni <b>xavfsiz dasturiy ta’minot ishlab chiqish hayotiy sikli</b> (Secure SDLC) deyiladi.</p>
+
+  <h3>Usullar guruhlari</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0">:ik-sozlama: Texnik</h4><ul><li>TLS, HSTS, CSP, SRI</li><li>WAF, bot boshqaruvi, rate limiting</li><li>Tokenizatsiya, shifrlash, sekin xeshlar</li><li>MFA, sessiya himoyasi</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-hujjat: Tashkiliy</h4><ul><li>Xavfsizlik siyosati, rollar</li><li>Hodisaga javob rejasi</li><li>Yetkazib beruvchilar nazorati</li><li>Xodimlarni o‘qitish</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-tarozi: Huquqiy va me’yoriy</h4><ul><li>PCI DSS (karta ma’lumotlari)</li><li>Shaxsga doir ma’lumotlar qonunchiligi</li><li>ISO/IEC 27001 (axborot xavfsizligini boshqarish tizimi)</li><li>Iste’molchilar huquqlari</li></ul></div>
+  </div>
+
+  <h3>Xavfsizlikning hayotiy sikl modeli</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 700 250" role="img" aria-label="Xavfsiz dasturiy ta’minot ishlab chiqish hayotiy sikli">
+      <defs><marker id="m06-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22E3A0"/></marker></defs>
+      <circle cx="350" cy="125" r="92" fill="none" stroke="rgba(34,227,160,.35)" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="350" y="120" text-anchor="middle" font-family="Rajdhani, sans-serif" font-size="20" fill="#22E3A0">Secure SDLC</text>
+      <text x="350" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#A6C3BA">uzluksiz takrorlanadi</text>
+      <g font-family="JetBrains Mono, monospace" font-size="11.5" text-anchor="middle" fill="#E6F4EF">
+        <rect x="285" y="8" width="130" height="34" rx="9" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="350" y="30">1. Talablar</text>
+        <rect x="470" y="48" width="140" height="34" rx="9" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="540" y="70">2. Loyiha + STRIDE</text>
+        <rect x="490" y="150" width="140" height="34" rx="9" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="560" y="172">3. Xavfsiz kod</text>
+        <rect x="285" y="208" width="130" height="34" rx="9" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="350" y="230">4. Testlash</text>
+        <rect x="70" y="150" width="140" height="34" rx="9" fill="rgba(251,191,36,.14)" stroke="#FBBF24"/><text x="140" y="172">5. Joriy etish</text>
+        <rect x="90" y="48" width="140" height="34" rx="9" fill="rgba(251,113,133,.14)" stroke="#FB7185"/><text x="160" y="70">6. Ekspluatatsiya</text>
+      </g>
+      <g stroke="#22E3A0" stroke-width="1.6" fill="none" marker-end="url(#m06-ar2)">
+        <path d="M415 28Q470 30 495 46"/><path d="M560 82Q575 115 565 148"/><path d="M490 175Q440 215 417 222"/><path d="M285 225Q220 215 185 186"/><path d="M135 150Q120 115 150 84"/><path d="M230 60Q260 30 283 27"/>
+      </g>
+    </svg>
+    <figcaption><b>6.2-rasm.</b> Xavfsizlikning hayotiy sikli: ekspluatatsiyadagi hodisalar va yangi tahdidlar yana talablarga qaytadi</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">6.3-jadval. Har bir bosqichdagi xavfsizlik faoliyati</div>
+  <table><thead><tr><th>Bosqich</th><th>Faoliyat</th><th>E-tijorat misoli</th></tr></thead><tbody>
+    <tr><td>Talablar</td><td>Xavfsizlik va me’yoriy talablarni belgilash</td><td>«Karta ma’lumoti do‘kon serveriga tushmasin», «parollar Argon2id bilan»</td></tr>
+    <tr><td>Loyihalash</td><td>Tahdidlarni modellashtirish (STRIDE), ishonch chegaralari</td><td>Webhook — tashqi ishonchsiz kirish: imzo + idempotentlik</td></tr>
+    <tr><td>Kodlash</td><td>Xavfsiz kodlash qoidalari, kod tahlili (code review), SAST</td><td>Parametrlangan SQL, narxni serverda hisoblash</td></tr>
+    <tr><td>Testlash</td><td>DAST, penetratsion test, bog‘liqliklar skaneri</td><td>Promo kodga parallel so‘rovlar bilan poyga testi</td></tr>
+    <tr><td>Joriy etish</td><td>Xavfsiz konfiguratsiya, sirlarni boshqarish</td><td>API kalitlar kodda emas, sirlar omborida</td></tr>
+    <tr><td>Ekspluatatsiya</td><td>Monitoring, yamoqlar, hodisaga javob, zaxira</td><td>Firibgarlik skoringi va SIEM real vaqtda</td></tr>
+    <tr><td>Chiqarish (decommission)</td><td>Ma’lumotlarni xavfsiz yo‘q qilish, kirishlarni bekor qilish</td><td>Eski test serverida qolgan mijozlar bazasini o‘chirish</td></tr>
+  </tbody></table></div>
+  <div class="w-order" data-title="Hayotiy sikl bosqichlari" data-desc="Bosqichlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Xavfsizlik talablarini aniqlash","Tahdidlarni modellashtirish va xavfsiz loyihalash","Xavfsiz kodlash va kod tahlili","Xavfsizlik testlari (SAST, DAST, pentest)","Xavfsiz joriy etish va konfiguratsiya","Monitoring, yamoqlash va hodisaga javob berish","Tizimni xavfsiz chiqarish va ma’lumotlarni yo‘q qilish"]
+  </script></div>
+  <div class="callout info"><span class="ct">Ekspluatatsiyada parallel tahlil</span><p>Yirik do‘konning firibgarlikka qarshi tizimi har bir to‘lovni bir necha o‘n millisoniya ichida baholashi kerak: qurilma, IP, xarid tarixi, tezlik qoidalari. Minglab to‘lov bir vaqtda keladi — skoring xizmati ko‘p nusxada parallel ishlaydi, belgilar esa taqsimlangan keshda saqlanadi. Bu yerda kechikish (latency) va o‘tkazuvchanlik (throughput) xavfsizlik bilan bir xil darajada muhim.</p></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Parollarni MD5/SHA-256 bilan, tuzsiz saqlash</td><td>Sizib chiqsa, GPU’da tez topiladi; bir xil parollar bir xil xesh beradi</td><td>Argon2id, bcrypt yoki yetarli iteratsiyali PBKDF2 + noyob tuz</td></tr>
+    <tr><td>Narxni brauzerdan kelgan qiymatdan olish</td><td>Summani o‘zgartirib arzon sotib olish</td><td>Narx va chegirmani faqat serverda hisoblash</td></tr>
+    <tr><td>Webhook’ni imzosiz qabul qilish</td><td>Soxta «to‘landi» xabari</td><td>HMAC tekshiruvi, vaqt belgisi, idempotentlik</td></tr>
+    <tr><td>Balansni «tekshir, keyin yech» ikki alohida so‘rov bilan</td><td>Parallel so‘rovlar bilan ikki marta yechish (race condition)</td><td>Atomar tranzaksiya yoki qulf</td></tr>
+    <tr><td>To‘lov sahifasida ko‘plab tashqi skriptlar</td><td>Veb-skimming xavfi</td><td>CSP, SRI, to‘lov formasini provayder sahifasiga chiqarish</td></tr>
+    <tr><td>«Luhn tekshiruvi kartani himoya qiladi»</td><td>Luhn faqat yozish xatolarini ushlaydi, firibgarlikni emas</td><td>3-D Secure va firibgarlik skoringi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>E-tijorat qatlamlari: front → API → to‘lov → ma’lumotlar → monitoring; har birining o‘z himoyasi bor.</li>
+    <li>O‘ziga xos tahdidlar: credential stuffing, ATO, karding, veb-skimming, botlar, promo suiiste’moli, race condition.</li>
+    <li>To‘lov: TLS + tokenizatsiya + 3-D Secure + PCI DSS; natija — HMAC bilan imzolangan webhook.</li>
+    <li>Parol tanlash ideal parallellashadi — GPU hujumchi quroli; javob — tuzli sekin xesh (Argon2id, bcrypt, PBKDF2).</li>
+    <li>Secure SDLC: talablar → loyiha (STRIDE) → kod → test → joriy etish → ekspluatatsiya → chiqarish.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-karta:</span><b>To‘lovda</b>Bank ilovasida «to‘lovni tasdiqlang» so‘rovi — bu 3-D Secure. Agar o‘zingiz xarid qilmayotgan bo‘lsangiz, hech qachon tasdiqlamang.</div>
+    <div><span class="e">:ik-kalit:</span><b>Parolda</b>Har bir sayt uchun alohida, uzun parol yoki parol menejeri — credential stuffing’dan eng oddiy himoya.</div>
+    <div><span class="e">:ik-kod:</span><b>Dasturchi sifatida</b>Narx serverda, imzo tekshiruvi, compare_digest, sekin xesh — to‘rt odat yuzlab hujumni yopadi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Tokenizatsiya sizib chiqqan token bilan boshqa do‘konda xarid qilishni qiyinlashtiradi.","a":true,"e":"Token faqat muayyan do‘kon/kontekst uchun ma’noga ega."},
+   {"s":"bcrypt’ning cost parametri 1 ga oshsa, hisoblash vaqti taxminan 2 baravar oshadi.","a":true,"e":"cost — iteratsiyalar sonining 2 asosli logarifmi."},
+   {"s":"HMAC imzosini tekshirish uchun maxfiy kalit kerak emas.","a":false,"e":"Imzoni faqat kalit egasi hisoblay oladi va tekshira oladi."},
+   {"s":"Parol tanlashda GPU sonini 10 marta oshirish vaqtni taxminan 10 marta kamaytiradi.","a":true,"e":"Vazifa deyarli to‘liq parallel."},
+   {"s":"Xavfsizlik testlari faqat tizim ishga tushgandan keyin o‘tkaziladi.","a":false,"e":"Secure SDLC’da test — joriy etishdan oldingi majburiy bosqich, ekspluatatsiyada esa muntazam takrorlanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="6-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Do‘konga to‘lov qabul qilish xizmatini ko‘rsatuvchi bank qanday ataladi?","o":["Ekvayer","Emitent","Protsessing markazi","Klirington"],"a":0,"e":"Emitent — xaridorning kartasini chiqargan bank."},
+   {"q":"Tokenizatsiyaning asosiy foydasi nima?","o":["Do‘kon haqiqiy karta raqamini saqlamaydi","To‘lov tezlashadi","Komissiya kamayadi","Luhn tekshiruvi keraksiz bo‘ladi"],"a":0,"e":"Sizish oqibatlari va PCI DSS doirasi kamayadi."},
+   {"q":"3-D Secure qaysi tahdidga qarshi ayniqsa samarali?","o":["O‘g‘irlangan karta ma’lumotlari bilan onlayn xarid (karding)","SQL in’ektsiya","DDoS","Veb-saytni buzib xabar joylash"],"a":0,"e":"Emitent karta egasidan bevosita tasdiq so‘raydi."},
+   {"q":"Veb-skimming hujumida nima o‘g‘irlanadi va qanday?","o":["To‘lov sahifasiga kiritilgan JS orqali karta ma’lumotlari","Server diski orqali zaxiralar","Wi-Fi orqali parollar","SMS orqali bonuslar"],"a":0,"e":"Magecart uslubidagi hujumlar front qatlamga zararli skript qo‘shadi."},
+   {"q":"Webhook imzosini tekshirish uchun qaysi konstruktsiya to‘g‘ri?","o":["hmac.compare_digest(hisoblangan, kelgan)","hisoblangan == kelgan.upper()","kelgan in hisoblangan","len(hisoblangan) == len(kelgan)"],"a":0,"e":"Doimiy vaqtli solishtirish timing hujumini oldini oladi."},
+   {"q":"Nima uchun parol tanlash GPU’da juda samarali?","o":["Har bir nomzod parol mustaqil tekshiriladi — vazifa to‘liq parallel","GPU parolni deshifrlaydi","GPU’da xesh funksiyalari teskari ishlaydi","GPU Internetdan parollarni yuklaydi"],"a":0,"e":"Ketma-ket qism deyarli yo‘q, minglab yadro bir vaqtda ishlaydi."},
+   {"q":"Parollarni saqlash uchun eng to‘g‘ri tanlov qaysi?","o":["Argon2id, noyob tuz bilan","MD5","SHA-256 tuzsiz","Base64 kodlash"],"a":0,"e":"Xotira talab qiluvchi sekin xesh GPU ustunligini kamaytiradi."},
+   {"q":"62 belgili to‘plamdan 10 uzunlikdagi parollar soni qancha?","o":["62^10","10^62","62 × 10","2^62"],"a":0,"e":"Har bir pozitsiyada 62 variant: 62^10 ≈ 8,4 × 10^17."},
+   {"q":"Bir vaqtda yuborilgan parallel so‘rovlar bilan promo kodni bir necha marta ishlatish qanday zaiflik?","o":["Poyga holati (race condition)","XSS","CSRF","Clickjacking"],"a":0,"e":"Tekshirish va yangilash atomar bo‘lmagan."},
+   {"q":"Secure SDLC’da tahdidlarni modellashtirish (STRIDE) qaysi bosqichda asosan bajariladi?","o":["Loyihalash","Ekspluatatsiya","Chiqarish","Joriy etish"],"a":0,"e":"Arxitektura chizilayotganda ishonch chegaralari va tahdidlar aniqlanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Elektron tijoratning asosiy xususiyatlarini sanang.</summary><p>Uzluksizlik (24/7), masshtab, pul oqimi, shaxsiy ma’lumotlar bilan ishlash, ko‘plab tashqi integratsiyalar, taqsimlangan arxitektura.</p></details>
+    <details class="qa"><summary>E-tijorat arxitekturasining qatlamlari va ularning xavfsizlik vazifalari qanday?</summary><p>Front (TLS, CSP, bot filtri), API (autentifikatsiya, avtorizatsiya, kiritish tekshiruvi, rate limiting), to‘lov (tokenizatsiya, imzo, idempotentlik), ma’lumotlar (shifrlash, xeshlar, huquqlar), monitoring (SIEM, firibgarlik skoringi).</p></details>
+    <details class="qa"><summary>Karta to‘lovida qaysi ishtirokchilar bor?</summary><p>Xaridor, do‘kon, to‘lov shlyuzi/provayderi, ekvayer bank, karta to‘lov tizimi (protsessing), emitent bank.</p></details>
+    <details class="qa"><summary>Credential stuffing va karding farqi nimada?</summary><p>Credential stuffing — sizgan login-parollar bilan hisoblarga kirish; karding — o‘g‘irlangan karta ma’lumotlarini sinash va ishlatish. Ikkalasi ham botnetlar yordamida parallel bajariladi.</p></details>
+    <details class="qa"><summary>Veb-skimmingdan qanday himoyalanish mumkin?</summary><p>Kontent xavfsizlik siyosati (CSP), skriptlar yaxlitligi (SRI), tashqi skriptlarni minimallashtirish va nazorat qilish, karta formasini to‘lov provayderi sahifasida joylashtirish.</p></details>
+    <details class="qa"><summary>Luhn algoritmi qanday ishlaydi va u nimaga xizmat qiladi?</summary><p>O‘ngdan har ikkinchi raqam ikkilantiriladi (9 dan katta bo‘lsa 9 ayiriladi), yig‘indi 10 ga bo‘linishi kerak. U tasodifiy yozish xatolarini ushlaydi, firibgarlikdan himoya qilmaydi.</p></details>
+    <details class="qa"><summary>Webhook xavfsizligi uchun qanday choralar zarur?</summary><p>HMAC imzosi va uni doimiy vaqtda solishtirish, vaqt belgisi va qisqa amal muddati, idempotentlik kaliti (qayta yuborishga qarshi), faqat HTTPS.</p></details>
+    <details class="qa"><summary>Nega parollar uchun tez xeshlar yaroqsiz?</summary><p>Ular GPU’da soniyasiga milliardlab hisoblanadi; parol tanlash to‘liq parallel bo‘lgani uchun ko‘p GPU vaqtni chiziqli qisqartiradi. Sekin va xotira talab qiluvchi xeshlar har bir urinishni qimmatlashtiradi.</p></details>
+    <details class="qa"><summary>Xavfsizlikning hayotiy sikl modeli bosqichlarini ayting.</summary><p>Talablar, loyihalash (tahdidlarni modellashtirish), xavfsiz kodlash, testlash, joriy etish, ekspluatatsiya (monitoring, yamoq, hodisaga javob), tizimni xavfsiz chiqarish.</p></details>
+    <details class="qa"><summary>E-tijoratda race condition qanday paydo bo‘ladi va qanday bartaraf etiladi?</summary><p>Tekshirish va o‘zgartirish alohida, atomar bo‘lmagan amallar bo‘lsa, parallel so‘rovlar ikkalasining orasiga «suqilib» kiradi. Yechim — bazadagi tranzaksiya, qulf yoki shartli yangilash va idempotentlik kalitlari.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (10 soat): <b>«GPU va yuqori unumdor hisoblash texnologiyalaridan axborot xavfsizligida foydalanish. Taqsimlangan tizimlarda xavfsizlik, xatolarga chidamlilik va zamonaviy kiberxavfsizlik masalalari»</b>.</p>
+  <p>Ushbu ma’ruza bilan bog‘lab bajaring: variantingizdagi e-tijorat tizimi uchun (1) parol siyosati va saqlash algoritmini tanlang hamda darsdagi kalkulyator bilan 1, 100 va 10 000 GPU’li hujumchi uchun chidamlilikni jadvalda ko‘rsating; (2) GPU nima uchun parol tanlash, xeshlash va shifrlash vazifalarida samarali ekanini (SIMD, minglab yadro, mustaqil vazifalar) tushuntiring; (3) to‘lov zanjiri sxemasini chizib, har bir bo‘g‘inda xatolarga chidamlilik (zaxira tugun, takroriy so‘rov, idempotentlik) qanday ta’minlanishini yozing; (4) Secure SDLC bo‘yicha qisqa reja tuzing.</p>
+  <div class="w-variant" data-title="Individual topshiriq: e-tijorat tizimi"><script type="application/json">
+  ["Maishiy texnika onlayn do‘koni (kartalar va muddatli to‘lov)","Kiyim-kechak marketplace’i (ko‘p sotuvchi, qaytarish xizmati)","Oziq-ovqat yetkazish ilovasi (hamyon va bonuslar)","Raqamli kontent do‘koni (o‘yin kalitlari, obunalar)","Aviachiptalar sotuvi (yuqori summali tranzaksiyalar)","Dorixona onlayn buyurtmasi (retsept ma’lumotlari)","Kitob va o‘quv kurslari platformasi","Konsert chiptalari (cheklangan tovar, botlar xavfi)","Avtomobil ehtiyot qismlari B2B do‘koni","Gul va sovg‘alar yetkazish xizmati","Elektronika bo‘yicha flash-sale saytlari","Qishloq xo‘jaligi mahsulotlari ulgurji platformasi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Parol siyosati va algoritm tanlovi hisob-kitob bilan asoslangan</td><td>1,5</td></tr>
+    <tr><td>GPU va parallel hisoblashning xavfsizlikdagi o‘rni to‘g‘ri tushuntirilgan</td><td>1</td></tr>
+    <tr><td>To‘lov zanjiri sxemasi va xatolarga chidamlilik choralari</td><td>1,5</td></tr>
+    <tr><td>Secure SDLC rejasi aniq va variantga mos</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>E-tijorat</b>Front, API, to‘lov, ma’lumotlar va monitoring qatlamlaridan iborat taqsimlangan tizim.</div>
+    <div><b>O‘ziga xos tahdidlar</b>Credential stuffing, ATO, karding, veb-skimming, botlar, promo suiiste’moli, race condition.</div>
+    <div><b>To‘lov himoyasi</b>TLS, tokenizatsiya, 3-D Secure, PCI DSS va HMAC bilan imzolangan webhook.</div>
+    <div><b>Luhn ≠ xavfsizlik</b>Nazorat raqami yozish xatolarini ushlaydi, firibgarlikni emas.</div>
+    <div><b>GPU assimetriyasi</b>Parol tanlash ideal parallel; tuzli sekin xesh hujumchini ming yillarga «uloqtiradi».</div>
+    <div><b>Secure SDLC</b>Xavfsizlik talablardan chiqarishgacha har bosqichda quriladi.</div>
+    <div><b>Qonun</b>Karta ma’lumotlari — PCI DSS, shaxsiy ma’lumotlar — milliy qonunchilik talablari.</div>
+  </div>
+</section>

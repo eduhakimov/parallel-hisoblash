@@ -1,0 +1,518 @@
+<!--meta
+{
+  "lead": "Bir xil daftar mingta kompyuterda bir vaqtda yuritilsa va undagi bitta raqamni o‘zgartirish uchun dunyodagi hisoblash quvvatining yarmidan ko‘pi kerak bo‘lsa — bu blokcheyn. Bu ma’ruzada blokcheyn qanday paydo bo‘lganini, qanday turlari va qatlamlari borligini, blok va tranzaksiyalar xesh zanjiriga qanday bog‘lanishini hamda bu texnologiya qaysi hujumlarga chidamli-yu, qaysilariga zaif ekanini o‘rganasiz. Har qadamda parallel va taqsimlangan hisoblash qanday ishlashini simulyatorlarda ko‘rasiz.",
+  "goals": [
+    "blokcheyn tushunchasini ta’riflab, uning 1991-yildagi vaqt belgilari g‘oyasidan Bitcoin va Ethereum’gacha bo‘lgan rivojlanish bosqichlarini tushuntira olasiz",
+    "ochiq, xususiy, konsorsium va gibrid blokcheynlarni xususiyatlari va qo‘llanish joyi bo‘yicha taqqoslay olasiz",
+    "blok sarlavhasi maydonlari, Merkle ildizi va tranzaksiyaning hayotiy siklini tushuntirib, xesh zanjirini Python’da qura olasiz",
+    "Proof of Work qazish jarayoni nonce oralig‘ini ishchilarga bo‘lish orqali qanday parallellashishini va Amdal qonuni chegarasini hisoblay olasiz",
+    "51 % hujum, ikki marta sarflash, Sybil va aqlli shartnoma zaifliklari kabi tahdidlarni baholab, Nakamoto formulasi bilan hujum ehtimolini hisoblay olasiz",
+    "blokcheynning real qo‘llanish sohalari va istiqbollarini (masshtablash, kvant tahdidi, energiya) tanqidiy baholay olasiz"
+  ],
+  "z": "Ishonchni hisoblash yaratadi",
+  "pyto": "Blokcheynda «o‘zgartirib bo‘lmaydi» degani — «o‘zgartirish darhol sezilib qoladi va uni yashirish juda qimmatga tushadi» degani. Har bir simulyatorda aynan shu narxni o‘lchang: nechta xesh, nechta tugun, necha soniya."
+}
+-->
+<div class="hook"><b class="q">Kim ishonchli: bitta bank serveri yoki o‘n ming begona kompyuter?</b><p>Siz Click orqali do‘stingizga pul o‘tkazdingiz. Bu yozuvni bitta tashkilotning ma’lumotlar bazasi saqlaydi va unga ishonasiz. Endi tasavvur qiling: hech qanday markaz yo‘q, «daftar» esa dunyo bo‘ylab tarqalgan minglab kompyuterlarda bir vaqtda yuritiladi, har biri boshqasini tekshiradi. 2009-yildan beri ishlab kelayotgan Bitcoin tarmog‘i aynan shunday tuzilgan. Bugun bu ishonchni nima yaratishini — kriptografik xesh, taqsimlangan nusxalar va parallel hisoblash poygasini qismlarga ajratamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Blokcheyn (blockchain)","d":"Bloklar kriptografik xesh orqali ketma-ket bog‘langan, ko‘plab tugunlarda nusxalangan va konsensus bilan yangilanadigan taqsimlangan reyestr."},
+   {"t":"Taqsimlangan reyestr (DLT)","d":"Bir nechta mustaqil tugunlarda sinxron saqlanadigan yozuvlar bazasi. Blokcheyn — DLT ning bir turi."},
+   {"t":"Kriptografik xesh","d":"Ixtiyoriy uzunlikdagi ma’lumotdan qat’iy uzunlikdagi «barmoq izi» hosil qiluvchi bir tomonlama funksiya (masalan, SHA-256 — 256 bit)."},
+   {"t":"Blok sarlavhasi (header)","d":"Versiya, oldingi blok xeshi, Merkle ildizi, vaqt belgisi, murakkablik va nonce maydonlaridan iborat qism. Aynan shu qism xeshlanadi."},
+   {"t":"Merkle daraxti","d":"Tranzaksiyalar xeshlarini juftlab xeshlab, bitta ildiz xeshga yig‘uvchi ikkilik daraxt. Bitta tranzaksiya o‘zgarsa, ildiz o‘zgaradi."},
+   {"t":"Nonce","d":"«Bir marta ishlatiladigan son». PoW da qazuvchi sarlavha xeshi talabga javob bermaguncha nonce’ni o‘zgartirib turadi."},
+   {"t":"Konsensus","d":"Bir-biriga ishonmaydigan tugunlarning reyestrning yagona holati bo‘yicha kelishish qoidasi: PoW, PoS, PBFT va boshqalar."},
+   {"t":"Proof of Work (PoW)","d":"Ishni isbotlash: blok qo‘shish huquqi katta hisoblash ishini bajargan (mos xeshni topgan) tugunga beriladi."},
+   {"t":"Mempool","d":"Tasdiqlanishini kutayotgan tranzaksiyalar «navbati». Har bir tugunda o‘z mempool’i bo‘ladi."},
+   {"t":"Aqlli shartnoma (smart contract)","d":"Blokcheynda saqlanib, shart bajarilganda avtomatik ishlaydigan dastur. Ethereum bu g‘oyani ommalashtirgan."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tushuncha va tarix" data-sub="5.1-mavzu">
+  <h2>Blokcheyn texnologiyasi tushunchasi, uning paydo bo‘lishi va rivojlanish tarixi</h2>
+  <p class="lead-p">Blokcheyn — bu yangi ma’lumotlar bazasi emas, balki eski uchta g‘oyaning birikmasi: <b>xesh zanjiri</b> (1991), <b>ishni isbotlash</b> (1997) va <b>taqsimlangan konsensus</b>. 2008-yilda ular birinchi marta bitta tizimda ishlatildi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Blokcheyn</strong> (inglizcha <i>blockchain</i>, ruscha <i>блокчейн</i>) — yozuvlar bloklarga guruhlanib, har bir blok oldingi blokning kriptografik xeshini o‘z ichiga oladigan, ko‘plab mustaqil tugunlarda nusxalanadigan va yangi bloklar faqat konsensus qoidasi bo‘yicha qo‘shiladigan <b>faqat qo‘shiladigan</b> (append-only) taqsimlangan reyestr.</p></div>
+
+  <p>Ta’rifdagi har bir so‘z xavfsizlik vazifasini bajaradi:</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Xesh zanjiri</h4><p>Yaxlitlik (integrity): eski yozuv o‘zgarsa, keyingi barcha bog‘lanishlar buziladi — o‘zgarish <b>sezilib qoladi</b> (tamper-evident).</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Ko‘p nusxa</h4><p>Mavjudlik (availability): bitta tugun o‘chsa yoki buzilsa, qolganlari ishlayveradi — yagona nosozlik nuqtasi yo‘q.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Konsensus</h4><p>Ishonchsiz muhitda kelishuv: hech kim yolg‘iz o‘zi tarixni yozolmaydi, buning uchun tarmoq ko‘pchiligi kerak.</p></div>
+  </div>
+
+  <h3>Rivojlanish tarixi</h3>
+  <div class="table-wrap"><div class="cap">5.1-jadval. Blokcheynga olib kelgan asosiy bosqichlar</div>
+  <table><thead><tr><th>Yil</th><th>Voqea</th><th>Xavfsizlikka hissasi</th></tr></thead><tbody>
+    <tr><td>1979</td><td>Ralph Merkle xesh daraxti g‘oyasini taklif qiladi</td><td>Katta to‘plam yaxlitligini bitta ildiz xesh bilan tekshirish</td></tr>
+    <tr><td>1991</td><td>Stuart Haber va W. Scott Stornetta hujjatlarga raqamli vaqt belgisi qo‘yishni xeshlar zanjiri bilan taklif qiladi</td><td>Hujjat sanasini «orqaga» o‘zgartirib bo‘lmaydigan qilish</td></tr>
+    <tr><td>1992</td><td>Ular sxemaga Merkle daraxtlarini qo‘shadi</td><td>Bitta blokka ko‘p hujjatni samarali joylash</td></tr>
+    <tr><td>1997</td><td>Adam Back — Hashcash (spamga qarshi ishni isbotlash)</td><td>Harakatni «qimmat» qilish orqali suiiste’molni cheklash — PoW ning ajdodi</td></tr>
+    <tr><td>2008</td><td>Satoshi Nakamoto taxallusli muallif «Bitcoin: A Peer-to-Peer Electronic Cash System» maqolasini e’lon qiladi</td><td>Ikki marta sarflash muammosini markazsiz hal qilish</td></tr>
+    <tr><td>2009 (3-yanvar)</td><td>Bitcoin’ning birinchi — genezis bloki qazildi</td><td>Ochiq blokcheynning amaliy ishga tushishi</td></tr>
+    <tr><td>2013–2015</td><td>Vitalik Buterin Ethereum’ni taklif qiladi; tarmoq 2015-yilda ishga tushadi</td><td>Aqlli shartnomalar — dasturlanadigan blokcheyn (yangi hujum sirti ham)</td></tr>
+    <tr><td>2015–2016</td><td>Linux Foundation qoshida Hyperledger loyihasi; korporativ ruxsatli blokcheynlar</td><td>Identifikatsiyali tugunlar, PBFT oilasidagi konsensuslar</td></tr>
+    <tr><td>2022 (sentabr)</td><td>Ethereum «The Merge» bilan PoW dan Proof of Stake’ga o‘tdi</td><td>Energiya sarfi keskin kamaydi; xavfsizlik iqtisodiy garovga tayanadi</td></tr>
+  </tbody></table></div>
+
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Bitcoin’ning genezis blokiga o‘sha kungi The Times gazetasining banklarga yordam haqidagi sarlavhasi yozib qo‘yilgan. Bu bir vaqtning o‘zida «blok shu sanadan oldin qazilmagan» degan vaqt isboti va markazlashgan moliya tizimiga ishora edi.</p></div>
+
+  <h3>Ikki marta sarflash muammosi</h3>
+  <p>Raqamli fayl nusxalanadi. Agar «tanga» shunchaki fayl bo‘lsa, uni ikki do‘konga bir vaqtda yuborish mumkin. An’anaviy tizimda buni bank bazasi hal qiladi. Nakamoto yechimi: barcha tranzaksiyalar <b>ommaviy tartiblangan tarixga</b> yoziladi va tarixni qayta yozish hisoblash jihatidan juda qimmat bo‘ladi. Kim birinchi bo‘lganini tarmoq ko‘pchiligi hal qiladi.</p>
+
+  <h3>Parallel hisoblash bilan bog‘liqligi</h3>
+  <p>Blokcheyn — fanimizning «tirik» misoli. Unda parallel va taqsimlangan hisoblashning deyarli barcha tushunchalari uchraydi:</p>
+  <div class="table-wrap"><div class="cap">5.2-jadval. Blokcheyn va parallel/taqsimlangan hisoblash</div>
+  <table><thead><tr><th>Tushuncha (mustaqil ta’lim mavzularidan)</th><th>Blokcheyndagi ko‘rinishi</th></tr></thead><tbody>
+    <tr><td>Ma’lumot bo‘yicha parallellik (data parallelism)</td><td>Qazishda nonce oralig‘i minglab yadro va ASIC chiplarga bo‘linadi — «embarrassingly parallel» masala</td></tr>
+    <tr><td>Xabar almashishga asoslangan model</td><td>Tugunlar P2P tarmoqda tranzaksiya va bloklarni «g‘iybat» (gossip) usulida tarqatadi</td></tr>
+    <tr><td>Replikatsiya va xatolarga chidamlilik</td><td>Har bir to‘liq tugun reyestrning to‘liq nusxasini saqlaydi</td></tr>
+    <tr><td>Sinxronlashtirish va kelishuv</td><td>Konsensus — taqsimlangan tizimdagi kelishuv masalasining amaliy yechimi</td></tr>
+    <tr><td>Amdal qonuni</td><td>Imzolarni tekshirish parallel, lekin bloklarni tartiblash ketma-ket qism bo‘lib qoladi</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 5.1-mavzu"><script type="application/json">
+  [{"s":"Xesh zanjiri g‘oyasi Bitcoin’dan ancha oldin, hujjatlarga vaqt belgisi qo‘yish uchun taklif qilingan.","a":true,"e":"Haber va Stornetta, 1991-yil. Bitcoin maqolasi ularning ishlariga havola qiladi."},
+   {"s":"Blokcheyn ma’lumotni o‘zgartirishni fizik jihatdan imkonsiz qiladi.","a":false,"e":"O‘zgartirish mumkin, lekin u sezilib qoladi va tarmoq qabul qilishi uchun juda katta hisoblash yoki garov kerak bo‘ladi."},
+   {"s":"Ikki marta sarflash muammosi raqamli ma’lumotni nusxalash osonligidan kelib chiqadi.","a":true,"e":"Shuning uchun tranzaksiyalar tartibi hamma uchun yagona bo‘lishi kerak."},
+   {"s":"Ethereum 2022-yilda Proof of Stake’dan Proof of Work’ga o‘tdi.","a":false,"e":"Aksincha: «The Merge» bilan PoW dan PoS ga o‘tildi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Xususiyat, tur, arxitektura" data-sub="5.2-mavzu">
+  <h2>Blokcheynning asosiy xususiyatlari, turlari va arxitekturasi</h2>
+  <p class="lead-p">Universitet diplomlari reyestri, banklar o‘rtasidagi hisob-kitob va ommaviy kriptovalyuta — uchalasi ham blokcheyn bo‘lishi mumkin, lekin ularning «kim yozadi va kim o‘qiydi» degan savolga javobi butunlay boshqa.</p>
+
+  <h3>Asosiy xususiyatlar</h3>
+  <div class="table-wrap"><div class="cap">5.3-jadval. Blokcheyn xususiyatlari va ularning narxi</div>
+  <table><thead><tr><th>Xususiyat</th><th>Nimani beradi</th><th>Nimaga tushadi</th></tr></thead><tbody>
+    <tr><td>Markazsizlik (decentralization)</td><td>Yagona boshqaruvchi va yagona nosozlik nuqtasi yo‘q</td><td>Kelishuv sekin, tarmoq trafigi katta</td></tr>
+    <tr><td>O‘zgarmaslik (immutability, aniqrog‘i — tamper-evidence)</td><td>Tarixni yashirincha o‘zgartirib bo‘lmaydi</td><td>Xato yozuvni o‘chirib bo‘lmaydi — faqat yangi tuzatuvchi yozuv</td></tr>
+    <tr><td>Shaffoflik</td><td>Har kim reyestrni tekshira oladi (ochiq tarmoqda)</td><td>Maxfiylik muammosi: summalar va manzillar hammaga ko‘rinadi</td></tr>
+    <tr><td>Psevdonimlik</td><td>Manzil — shaxs emas, kalitdan olingan identifikator</td><td>Tranzaksiya grafini tahlil qilib shaxsni aniqlash mumkin — anonimlik emas!</td></tr>
+    <tr><td>Kriptografik tasdiq</td><td>Har tranzaksiya egasining raqamli imzosi bilan</td><td>Shaxsiy kalit yo‘qolsa — mablag‘ ham abadiy yo‘qoladi</td></tr>
+  </tbody></table></div>
+
+  <h3>Blokcheyn turlari</h3>
+  <div class="tabs">
+    <div class="tab" data-label="Ochiq (public)"><p><b>Ruxsatsiz</b> (permissionless): istalgan kishi tugun ochadi, o‘qiydi, yozadi va konsensusda qatnashadi. Misollar: Bitcoin, Ethereum. Sybil hujumiga qarshi himoya — PoW yoki PoS: ovoz «bosh soni» bilan emas, hisoblash quvvati yoki garov bilan o‘lchanadi.</p></div>
+    <div class="tab" data-label="Xususiy (private)"><p>Bitta tashkilot boshqaradi: kim tugun bo‘lishini, kim o‘qishini u hal qiladi. Tezkor, lekin markazsizlik deyarli yo‘q — afzalligi asosan auditga qulay o‘zgarmas jurnal. Misol: korxona ichki audit jurnali.</p></div>
+    <div class="tab" data-label="Konsorsium"><p>Bir nechta tashkilot (masalan, banklar yoki universitetlar) birgalikda boshqaradi. Tugunlar ma’lum va identifikatsiyalangan, konsensus ko‘pincha PBFT oilasidan. Misollar: Hyperledger Fabric asosidagi ta’minot zanjiri tarmoqlari.</p></div>
+    <div class="tab" data-label="Gibrid"><p>Ma’lumotlarning bir qismi xususiy tarmoqda, ularning xeshi esa ochiq blokcheynga «langar» (anchor) qilinadi. Maxfiylik va ommaviy tekshiruvchanlik birlashtiriladi.</p></div>
+  </div>
+  <div class="table-wrap"><div class="cap">5.4-jadval. Turlarni taqqoslash</div>
+  <table><thead><tr><th>Mezon</th><th>Ochiq</th><th>Konsorsium</th><th>Xususiy</th></tr></thead><tbody>
+    <tr><td>Kim qatnashadi</td><td>Istalgan kishi</td><td>Tanlangan tashkilotlar</td><td>Bitta tashkilot</td></tr>
+    <tr><td>Odatdagi konsensus</td><td>PoW, PoS</td><td>PBFT, Raft (+ imzo)</td><td>Raft, Paxos</td></tr>
+    <tr><td>Tezlik</td><td>Past–o‘rta</td><td>Yuqori</td><td>Eng yuqori</td></tr>
+    <tr><td>Asosiy tahdid</td><td>51 % hujum, Sybil, aqlli shartnoma xatolari</td><td>Ishtirokchilar kelishib olishi (kollyuziya), kalitlar o‘g‘irlanishi</td><td>Insayder, markaziy administrator</td></tr>
+  </tbody></table></div>
+
+  <h3>Qatlamli arxitektura</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Blokcheyn arxitekturasi qatlamlari">
+      <g font-family="IBM Plex Sans, sans-serif" font-size="14">
+        <rect x="20" y="10" width="600" height="38" rx="8" fill="#22E3A022" stroke="#22E3A0"/><text x="40" y="34" fill="#22E3A0" font-weight="700">Ilova qatlami</text><text x="250" y="34" fill="#A7B4BC">hamyonlar, DApp, ta’minot zanjiri, reyestrlar</text>
+        <rect x="20" y="56" width="600" height="38" rx="8" fill="#38BDF822" stroke="#38BDF8"/><text x="40" y="80" fill="#38BDF8" font-weight="700">Shartnoma qatlami</text><text x="250" y="80" fill="#A7B4BC">aqlli shartnomalar, skriptlar, virtual mashina</text>
+        <rect x="20" y="102" width="600" height="38" rx="8" fill="#FBBF2422" stroke="#FBBF24"/><text x="40" y="126" fill="#FBBF24" font-weight="700">Rag‘bat qatlami</text><text x="250" y="126" fill="#A7B4BC">blok mukofoti, komissiya, garov (stake)</text>
+        <rect x="20" y="148" width="600" height="38" rx="8" fill="#FB718522" stroke="#FB7185"/><text x="40" y="172" fill="#FB7185" font-weight="700">Konsensus qatlami</text><text x="250" y="172" fill="#A7B4BC">PoW, PoS, PBFT, Raft</text>
+        <rect x="20" y="194" width="600" height="38" rx="8" fill="#A78BFA22" stroke="#A78BFA"/><text x="40" y="218" fill="#A78BFA" font-weight="700">Tarmoq qatlami</text><text x="250" y="218" fill="#A7B4BC">P2P, gossip, bloklarni tarqatish va tekshirish</text>
+        <rect x="20" y="240" width="600" height="50" rx="8" fill="#5EEAD422" stroke="#5EEAD4"/><text x="40" y="270" fill="#5EEAD4" font-weight="700">Ma’lumotlar qatlami</text><text x="250" y="262" fill="#A7B4BC">bloklar, xesh zanjiri, Merkle daraxti,</text><text x="250" y="281" fill="#A7B4BC">raqamli imzo, vaqt belgisi</text>
+      </g>
+    </svg>
+    <figcaption><b>5.1-rasm.</b> Blokcheynning olti qatlamli modeli: har qatlam o‘z xavfsizlik mexanizmiga va o‘z hujum sirtiga ega</figcaption>
+  </figure>
+  <p>Tarmoq qatlamida parallellik eng yaqqol ko‘rinadi: yangi blok kelganda har bir tugun undagi minglab tranzaksiya imzolarini <b>bir-biridan mustaqil</b> tekshiradi — bu vazifa yadrolar soniga deyarli chiziqli tezlashadi. Bitcoin Core kabi mijozlar ham skript va imzo tekshiruvini bir nechta oqimda (thread) bajaradi.</p>
+
+  <div class="w-match" data-title="Vaziyat va blokcheyn turi"><script type="application/json">
+  [["Istalgan kishi qazuvchi bo‘lishi mumkin bo‘lgan kriptovalyuta","Ochiq (public)"],["10 ta bank o‘zaro hisob-kitob reyestri","Konsorsium"],["Bitta zavodning ichki audit jurnali","Xususiy (private)"],["Shifokor yozuvlari yopiq, ularning xeshi ochiq tarmoqda","Gibrid"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Blok va tranzaksiya" data-sub="5.3-mavzu">
+  <h2>Bloklar, tranzaksiyalar va taqsimlangan reyestrning ishlash mexanizmi</h2>
+  <p class="lead-p">Endi «qopqoq ostiga» qaraymiz: blok ichida nima bor, tranzaksiya tarmoq bo‘ylab qanday yuradi va nega bitta harfni o‘zgartirish butun zanjirni «qizartirib» yuboradi.</p>
+
+  <h3>Blok tuzilishi</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 660 230" role="img" aria-label="Uchta bog‘langan blok">
+      <defs><marker id="m05ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#22E3A0"/></marker></defs>
+      <g font-family="JetBrains Mono, monospace" font-size="12">
+        <rect x="10" y="20" width="190" height="190" rx="10" fill="#0B1418" stroke="#22E3A0"/><text x="105" y="42" text-anchor="middle" fill="#22E3A0" font-weight="700">Blok N-1</text>
+        <text x="22" y="70" fill="#A7B4BC">oldingi xesh: 7a1c…</text><text x="22" y="92" fill="#A7B4BC">Merkle ildizi: 3f9e…</text><text x="22" y="114" fill="#A7B4BC">vaqt: 1714…</text><text x="22" y="136" fill="#A7B4BC">murakkablik</text><text x="22" y="158" fill="#A7B4BC">nonce: 48 213</text><text x="22" y="192" fill="#FBBF24">xesh: 0000b4e2…</text>
+        <rect x="235" y="20" width="190" height="190" rx="10" fill="#0B1418" stroke="#22E3A0"/><text x="330" y="42" text-anchor="middle" fill="#22E3A0" font-weight="700">Blok N</text>
+        <text x="247" y="70" fill="#FBBF24">oldingi xesh: 0000b4e2…</text><text x="247" y="92" fill="#A7B4BC">Merkle ildizi: c051…</text><text x="247" y="114" fill="#A7B4BC">vaqt: 1714…</text><text x="247" y="136" fill="#A7B4BC">murakkablik</text><text x="247" y="158" fill="#A7B4BC">nonce: 9 917</text><text x="247" y="192" fill="#38BDF8">xesh: 00059fc9…</text>
+        <rect x="460" y="20" width="190" height="190" rx="10" fill="#0B1418" stroke="#22E3A0"/><text x="555" y="42" text-anchor="middle" fill="#22E3A0" font-weight="700">Blok N+1</text>
+        <text x="472" y="70" fill="#38BDF8">oldingi xesh: 00059fc9…</text><text x="472" y="92" fill="#A7B4BC">Merkle ildizi: 8d27…</text><text x="472" y="114" fill="#A7B4BC">vaqt: 1714…</text><text x="472" y="136" fill="#A7B4BC">murakkablik</text><text x="472" y="158" fill="#A7B4BC">nonce: 218</text><text x="472" y="192" fill="#A7B4BC">xesh: 00042eaa…</text>
+        <line x1="200" y1="188" x2="233" y2="70" stroke="#22E3A0" stroke-width="2" marker-end="url(#m05ar)"/>
+        <line x1="425" y1="188" x2="458" y2="70" stroke="#22E3A0" stroke-width="2" marker-end="url(#m05ar)"/>
+      </g>
+    </svg>
+    <figcaption><b>5.2-rasm.</b> Har bir blok sarlavhasida oldingi blokning xeshi turadi — shu sababli bloklar «zanjir» hosil qiladi</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">5.5-jadval. Bitcoin blok sarlavhasi maydonlari (jami 80 bayt)</div>
+  <table><thead><tr><th>Maydon</th><th>Hajmi</th><th>Vazifasi</th></tr></thead><tbody>
+    <tr><td>Versiya</td><td>4 bayt</td><td>Qaysi qoidalar to‘plami ishlatilgani</td></tr>
+    <tr><td>Oldingi blok xeshi</td><td>32 bayt</td><td>Zanjir bog‘lovchisi — tarixning yaxlitligi</td></tr>
+    <tr><td>Merkle ildizi</td><td>32 bayt</td><td>Blokdagi barcha tranzaksiyalarning yagona «barmoq izi»</td></tr>
+    <tr><td>Vaqt belgisi</td><td>4 bayt</td><td>Blok yaratilgan taxminiy vaqt</td></tr>
+    <tr><td>Murakkablik maqsadi (bits)</td><td>4 bayt</td><td>Xesh qanchalik «kichik» bo‘lishi kerakligi</td></tr>
+    <tr><td>Nonce</td><td>4 bayt</td><td>Qazuvchi tanlaydigan son</td></tr>
+  </tbody></table></div>
+  <p>Bitcoin sarlavhani <b>ikki marta SHA-256</b> bilan xeshlaydi va natija maqsad qiymatdan kichik bo‘lishini talab qiladi. Murakkablik har 2016 blokda qayta sozlanadi, shunda o‘rtacha blok vaqti taxminan 10 daqiqa bo‘lib qoladi — tarmoqqa qancha qazuvchi qo‘shilsa ham.</p>
+
+  <h3>Xesh zanjirini o‘zingiz quring</h3>
+  <p>Python’ning <code>hashlib</code> moduli brauzerda ham ishlaydi. Pastdagi kod uchta «blok»ni zanjirga bog‘laydi. Ishga tushiring, keyin 2-blokdagi summani 5 dan 50 ga o‘zgartirib, qaysi xeshlar o‘zgarganini kuzating.</p>
+  <div class="w-py" data-title="Xesh zanjiri: bitta raqam hammasini o‘zgartiradi" data-desc="Birinchi ishga tushirishda Python yuklanishi 5–15 soniya oladi.">
+  <script type="text/plain" class="kod">
+import hashlib
+
+def xesh(matn):
+    return hashlib.sha256(matn.encode()).hexdigest()
+
+bloklar = ["Ali Vali 5", "Vali Gul 2", "Gul Ali 1"]
+oldingi = "0" * 64          # genezis blokdan oldingi "xesh"
+for i, data in enumerate(bloklar, 1):
+    h = xesh(oldingi + data)
+    print(f"Blok {i}: prev={oldingi[:10]}...  data={data!r:14}  hash={h[:16]}...")
+    oldingi = h
+  </script></div>
+
+  <h3>Interaktiv blok tadqiqotchisi</h3>
+  <p>Quyidagi zanjirda har bir blokning xeshi <code>SHA-256(raqam + oldingi xesh + ma’lumot + nonce)</code> ko‘rinishida hisoblanadi. Blok <b>yaroqli</b>, agar xesh <code>000</code> bilan boshlansa va oldingi xesh maydoni haqiqatan oldingi blok xeshiga teng bo‘lsa. 2-blokdagi matnni o‘zgartiring — nima bo‘ladi? Keyin «Qazish» tugmalari bilan zanjirni «tuzatishga» harakat qiling va urinishlar sonini hisoblang.</p>
+  <div class="card" id="m05-bx">
+    <style>
+      #m05-bx .m05-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+      #m05-bx .m05-b{border:2px solid var(--ok);border-radius:12px;padding:10px;background:var(--surface-2);transition:border-color .2s}
+      #m05-bx .m05-b.bad{border-color:var(--bad)}
+      #m05-bx .m05-b h5{margin:0 0 6px;font:700 .95rem var(--f-mono)}
+      #m05-bx .m05-b.bad h5{color:var(--bad)}
+      #m05-bx .m05-b:not(.bad) h5{color:var(--ok)}
+      #m05-bx label{display:block;font-size:.72rem;color:var(--muted);margin-top:6px}
+      #m05-bx textarea{width:100%;box-sizing:border-box;min-height:46px;resize:vertical;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .82rem var(--f-mono);padding:5px}
+      #m05-bx .m05-v{font:500 .74rem var(--f-mono);word-break:break-all;color:var(--text-2)}
+      #m05-bx .m05-h.bad{color:var(--bad)}
+      #m05-bx .m05-log{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface);font:500 .84rem var(--f-mono);white-space:pre-wrap}
+      #m05-bx .m05-bar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+    </style>
+    <h4 style="margin-top:0">:ik-kubik: Blok tadqiqotchisi (murakkablik: «000»)</h4>
+    <div class="m05-bar"><button type="button" class="btn sm primary m05-all">Hammasini qayta qazish</button><button type="button" class="btn sm m05-reset">Asl holat</button></div>
+    <div class="m05-row"></div>
+    <div class="m05-log"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-bx'); if(!w) return;
+    var KK=[],HH=[];(function(){var c=0,p=2;function ip(x){for(var d=2;d*d<=x;d++)if(x%d===0)return false;return true}function fr(x){return ((x-Math.floor(x))*4294967296)|0}while(c<64){if(ip(p)){if(c<8)HH[c]=fr(Math.pow(p,0.5));KK[c]=fr(Math.pow(p,1/3));c++}p++}})();
+    function R(x,n){return (x>>>n)|(x<<(32-n))}
+    function sha(s){var m=new TextEncoder().encode(s),l=m.length,n=((l+72)>>6)<<6,B=new Uint8Array(n);B.set(m);B[l]=128;var dv=new DataView(B.buffer);dv.setUint32(n-4,(l*8)>>>0);dv.setUint32(n-8,Math.floor(l/536870912));var H=HH.slice(),W=new Array(64);for(var o=0;o<n;o+=64){for(var t=0;t<16;t++)W[t]=dv.getUint32(o+t*4);for(t=16;t<64;t++){var x=W[t-15],y=W[t-2];W[t]=(W[t-16]+(R(x,7)^R(x,18)^(x>>>3))+W[t-7]+(R(y,17)^R(y,19)^(y>>>10)))|0}var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];for(t=0;t<64;t++){var T1=(h+(R(e,6)^R(e,11)^R(e,25))+((e&f)^(~e&g))+KK[t]+W[t])|0,T2=((R(a,2)^R(a,13)^R(a,22))+((a&b)^(a&c)^(b&c)))|0;h=g;g=f;f=e;e=(d+T1)|0;d=c;c=b;b=a;a=(T1+T2)|0}H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}return H.map(function(v){return ('00000000'+(v>>>0).toString(16)).slice(-8)}).join('')}
+    window.m05sha=sha;
+    var ASL=['Genezis: Andijon blokcheyn klubi ochildi','Ali -> Vali: 5 tanga','Vali -> Gul: 2 tanga','Gul -> Ali: 1 tanga'];
+    var B=[], urinish=0, D='000', ORIG='';
+    function hb(i){var p=i?B[i-1].hash:'0'.repeat(64);B[i].prev=p;B[i].hash=sha(i+p+B[i].data+B[i].nonce);}
+    function mine(i){var n=0;hb(i);var p=B[i].prev;while(true){var h=sha(i+p+B[i].data+n);urinish++;if(h.indexOf(D)===0){B[i].nonce=n;B[i].hash=h;return n+1}n++}}
+    function init(){B=ASL.map(function(d){return {data:d,nonce:0,prev:'',hash:''}});for(var i=0;i<B.length;i++)mine(i);urinish=0;ORIG=B[B.length-1].hash;render();}
+    function recalc(){for(var i=0;i<B.length;i++)hb(i)}
+    function ok(i){return B[i].hash.indexOf(D)===0}
+    function render(){
+      var row=w.querySelector('.m05-row');
+      row.innerHTML=B.map(function(b,i){return '<div class="m05-b" data-i="'+i+'"><h5>Blok #'+i+'</h5><label>Ma’lumot</label><textarea data-i="'+i+'"></textarea><label>Oldingi xesh</label><div class="m05-v m05-p"></div><label>Nonce</label><div class="m05-v m05-n"></div><label>Xesh</label><div class="m05-v m05-h"></div><button type="button" class="btn sm m05-mine" data-i="'+i+'" style="margin-top:8px">Qazish</button></div>'}).join('');
+      row.querySelectorAll('textarea').forEach(function(t){t.value=B[+t.getAttribute('data-i')].data});
+      upd();
+    }
+    function upd(){
+      recalc(); var buz=-1;
+      w.querySelectorAll('.m05-b').forEach(function(el){var i=+el.getAttribute('data-i'),b=B[i],good=ok(i)&&(buz<0);if(!ok(i)&&buz<0)buz=i;el.classList.toggle('bad',!good);
+        el.querySelector('.m05-p').textContent=b.prev.slice(0,20)+'…';el.querySelector('.m05-n').textContent=b.nonce;var h=el.querySelector('.m05-h');h.textContent=b.hash.slice(0,24)+'…';h.classList.toggle('bad',!ok(i));});
+      var last=B[B.length-1].hash, log='';
+      if(buz<0&&last===ORIG) log='Zanjir yaroqli. Oxirgi xesh: '+last.slice(0,16)+'…\nTugun B va tugun C nusxalari bilan mos: ha (3 tugundan 3 tasi kelishgan).';
+      else if(buz<0) log='Zanjiringiz o‘z-o‘zidan yaroqli (oxirgi xesh: '+last.slice(0,16)+'…), lekin tugun B va tugun C dagi nusxa boshqa.\nKo‘pchilik (2 tugun) asl tarixni saqlaydi — sizning versiyangiz rad etiladi. Yolg‘iz o‘zgartirish yetarli emas: tarmoq ko‘pchiligini «yengish» kerak.';
+      else log='Zanjir #'+buz+'-blokdan boshlab BUZILGAN: shu blok va undan keyingi barcha bloklar rad etiladi.\nTugun B va tugun C nusxasidagi oxirgi xesh boshqa — tarmoq sizning versiyangizni qabul qilmaydi.';
+      log+='\nSiz bajargan qazish urinishlari (SHA-256 hisoblari): '+urinish.toLocaleString('ru-RU');
+      w.querySelector('.m05-log').textContent=log;
+    }
+    w.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA'){B[+e.target.getAttribute('data-i')].data=e.target.value;upd();}});
+    w.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
+      if(t.classList.contains('m05-mine')){mine(+t.getAttribute('data-i'));upd();}
+      else if(t.classList.contains('m05-all')){for(var i=0;i<B.length;i++)mine(i);upd();}
+      else if(t.classList.contains('m05-reset')){init();}});
+    init();
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Siz zanjiringizni o‘z kompyuteringizda bir zumda «tuzatdingiz», chunki murakkablik atigi 3 ta nol (o‘rtacha 4096 urinish). Haqiqiy Bitcoin tarmog‘ida bitta blok uchun butun dunyo qazuvchilari birgalikda juda ulkan miqdordagi xeshlarni hisoblaydi va siz ulardan tezroq yangi bloklar qo‘shib ham ulgurishingiz kerak. Tarixni o‘zgartirish narxi aynan shu yerda.</p></div>
+
+  <h3>Tranzaksiyaning hayotiy sikli</h3>
+  <ol class="steps">
+    <li><div class="st-title">Yaratish va imzolash</div><p>Foydalanuvchi hamyoni tranzaksiyani tuzadi va <b>shaxsiy kalit</b> bilan imzolaydi (Bitcoin va Ethereum’da secp256k1 egri chizig‘idagi ECDSA; Bitcoin’da Schnorr imzolari ham bor). Imzo «bu pulni aynan egasi yubordi» degan isbot.</p></li>
+    <li><div class="st-title">Tarqatish (gossip)</div><p>Tranzaksiya qo‘shni tugunlarga, ular o‘z qo‘shnilariga yuboradi. Bir necha soniyada u tarmoqning katta qismiga yetadi — xabar almashishga asoslangan taqsimlangan model.</p></li>
+    <li><div class="st-title">Tekshirish va mempool</div><p>Har bir tugun mustaqil tekshiradi: imzo to‘g‘rimi, mablag‘ yetarlimi, ilgari sarflanmaganmi. To‘g‘ri tranzaksiya mempool’ga tushadi.</p></li>
+    <li><div class="st-title">Blokka kiritish</div><p>Qazuvchi (yoki validator) mempool’dan tranzaksiyalarni tanlaydi (odatda komissiyasi yuqorilarini), Merkle ildizini hisoblaydi va blok nomzodini tuzadi.</p></li>
+    <li><div class="st-title">Konsensus</div><p>PoW da qazuvchilar mos nonce izlaydi; birinchi topgan blokni tarmoqqa tarqatadi.</p></li>
+    <li><div class="st-title">Qabul va tasdiqlar</div><p>Tugunlar blokni tekshirib, zanjir oxiriga qo‘shadi. Har bir keyingi blok — yana bitta «tasdiq» (confirmation). Katta summalar uchun odatda bir necha tasdiq kutiladi.</p></li>
+  </ol>
+  <div class="w-order" data-title="Tranzaksiya yo‘lini tartiblang"><script type="application/json">
+  ["Hamyon tranzaksiyani shaxsiy kalit bilan imzolaydi","Tranzaksiya P2P tarmoqda tarqaladi","Tugunlar imzo va balansni tekshirib, mempool’ga qo‘shadi","Qazuvchi tranzaksiyalarni tanlab, Merkle ildizini hisoblaydi","Qazuvchi mos nonce topadi va blokni tarqatadi","Tugunlar blokni tekshirib, zanjirga qo‘shadi"]
+  </script></div>
+
+  <h3>Merkle daraxti</h3>
+  <p>Blokda minglab tranzaksiya bo‘lishi mumkin, lekin sarlavhada ularning bittagina 32 baytlik <b>ildiz xeshi</b> turadi. Ildiz quyidagicha olinadi: har tranzaksiya xeshlanadi, so‘ng xeshlar juftlab birlashtirilib yana xeshlanadi, toq son bo‘lsa oxirgisi takrorlanadi (Bitcoin qoidasi). Bir sathdagi juftlar <b>bir-biridan mustaqil</b> — demak, har sath parallel hisoblanadi.</p>
+  <div class="w-py" data-title="1-topshiriq. Merkle ildizi" data-stdin="4\ntx1\ntx2\ntx3\ntx4" data-rows="14" data-desc="Birinchi qatorda n, keyin n ta tranzaksiya matni. Har bir barg — SHA-256(matn) ning hex ko‘rinishi; juftlik xeshi — SHA-256(chap_hex + o‘ng_hex). Sathda toq son bo‘lsa, oxirgi element takrorlanadi. Ildiz xeshning dastlabki 16 belgisini chiqaring.">
+  <script type="text/plain" class="kod">
+import hashlib
+
+def H(s):
+    return hashlib.sha256(s.encode()).hexdigest()
+
+n = int(input())
+tx = [input() for _ in range(n)]
+sath = [H(t) for t in tx]
+# Sath bitta element qolguncha juftlab xeshlang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\ntx1\ntx2\ntx3\ntx4","out":"773bc304a3b0a626","nom":"4 ta tranzaksiya"},{"in":"3\ntx1\ntx2\ntx3","out":"fbf8b59f1ad5a172","nom":"toq son — oxirgisi takrorlanadi"},{"in":"1\na","out":"ca978112ca1bbdca","nom":"bitta tranzaksiya"}]</script>
+  <script type="text/plain" class="yechim">
+import hashlib
+
+def H(s):
+    return hashlib.sha256(s.encode()).hexdigest()
+
+n = int(input())
+tx = [input() for _ in range(n)]
+sath = [H(t) for t in tx]
+while len(sath) > 1:
+    if len(sath) % 2:
+        sath.append(sath[-1])
+    sath = [H(sath[i] + sath[i + 1]) for i in range(0, len(sath), 2)]
+print(sath[0][:16])
+  </script></div>
+
+  <div class="w-py" data-title="2-topshiriq. Zanjir xeshlari" data-stdin="3\nAli Vali 5\nVali Gul 2\nGul Ali 1" data-rows="12" data-desc="n va n ta blok ma’lumoti beriladi. Boshlang‘ich «oldingi xesh» — 64 ta «0». Har blok xeshi: SHA-256(oldingi_xesh + ma’lumot). Har blok uchun «i xesh12» ko‘rinishida chiqaring (xeshning dastlabki 12 belgisi).">
+  <script type="text/plain" class="kod">
+import hashlib
+n = int(input())
+oldingi = "0" * 64
+# davom ettiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\nAli Vali 5\nVali Gul 2\nGul Ali 1","out":"1 394540e7b2b4\n2 25ade272218f\n3 1896cecbbf69","nom":"3 blok"},{"in":"1\ngenesis","out":"1 b23cd7184018","nom":"genezis"},{"in":"2\nA\nB","out":"1 fd713b03b890\n2 9993519bc5c8","nom":"2 blok"}]</script>
+  <script type="text/plain" class="yechim">
+import hashlib
+n = int(input())
+oldingi = "0" * 64
+for i in range(1, n + 1):
+    data = input()
+    h = hashlib.sha256((oldingi + data).encode()).hexdigest()
+    print(i, h[:12])
+    oldingi = h
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Xavfsizlik va istiqbollar" data-sub="5.4-mavzu">
+  <h2>Blokcheyn texnologiyasining xavfsizlik xususiyatlari, qo‘llanilish sohalari va rivojlanish istiqbollari</h2>
+  <p class="lead-p">Blokcheyn xavfsizligi uchta ustunga tayanadi: <b>kriptografiya</b> (xesh va imzo), <b>taqsimlanganlik</b> (ko‘p nusxa) va <b>iqtisodiy rag‘bat</b> (hujum foydasizroq bo‘lishi). Har bir ustunning o‘z zaif nuqtasi bor.</p>
+
+  <h3>Qazish — parallel hisoblash poygasi</h3>
+  <p>PoW qazish — mos nonce’ni «ko‘r-ko‘rona» izlash. Har bir urinish boshqalardan mustaqil, shuning uchun vazifa ideal parallellanadi: <code>W</code> ta ishchi nonce’larni navbatma-navbat bo‘lib oladi (1-ishchi: 0, W, 2W, …; 2-ishchi: 1, W+1, …). Lekin blok shablonini tuzish, Merkle ildizini qayta hisoblash va topilgan blokni tarqatish — ketma-ket qism. Amdal qonuni: <code>S(W) = 1 / (s + (1 − s)/W)</code>, bu yerda <code>s</code> — ketma-ket qism ulushi.</p>
+  <div class="card" id="m05-pm">
+    <style>
+      #m05-pm .m05-ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:10px;font-size:.88rem}
+      #m05-pm .m05-ctl input[type=text]{width:130px;padding:4px 6px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .85rem var(--f-mono)}
+      #m05-pm select{padding:3px 6px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .85rem var(--f-mono)}
+      #m05-pm .m05-w{display:grid;grid-template-columns:70px 1fr 90px;gap:6px;align-items:center;font:500 .78rem var(--f-mono);margin:3px 0}
+      #m05-pm .m05-tr{height:14px;border-radius:7px;background:var(--surface-2);overflow:hidden}
+      #m05-pm .m05-fl{height:100%;width:0;background:var(--accent);border-radius:7px}
+      #m05-pm .m05-w.win .m05-fl{background:var(--warn)}
+      #m05-pm .m05-out{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font:500 .85rem var(--f-mono);white-space:pre-wrap}
+    </style>
+    <h4 style="margin-top:0">:ik-tez: Parallel qazish poygasi</h4>
+    <div class="m05-ctl">
+      <label>Blok ma’lumoti <input type="text" class="m05-d" value="blok-7"></label>
+      <label>Ishchilar W <select class="m05-W"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>
+      <label>Nollar <select class="m05-z"><option>2</option><option selected>3</option><option>4</option></select></label>
+      <label>Ketma-ket qism s <select class="m05-s"><option value="0">0 %</option><option value="0.05" selected>5 %</option><option value="0.1">10 %</option><option value="0.25">25 %</option></select></label>
+      <button type="button" class="btn sm primary m05-go">Qazishni boshlash</button>
+    </div>
+    <div class="m05-ws"></div>
+    <div class="m05-out">Parametrlarni tanlab, «Qazishni boshlash» tugmasini bosing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-pm'); if(!w) return;
+    function q(c){return w.querySelector(c)}
+    q('.m05-go').addEventListener('click',function(){
+      var sha=window.m05sha; if(!sha) return;
+      var d=q('.m05-d').value, W=+q('.m05-W').value, z=+q('.m05-z').value, s=+q('.m05-s').value, pre='0'.repeat(z), n=0, h;
+      while(true){h=sha(d+n); if(h.indexOf(pre)===0) break; n++; if(n>3000000) break;}
+      var win=n%W, rounds=Math.floor(n/W)+1, html='';
+      for(var i=0;i<W;i++){var done=Math.floor(n/W)+(i<=win?1:0);html+='<div class="m05-w'+(i===win?' win':'')+'"><span>ishchi '+(i+1)+'</span><div class="m05-tr"><div class="m05-fl" data-p="'+(done/rounds*100)+'"></div></div><span>'+done+' xesh</span></div>';}
+      q('.m05-ws').innerHTML=html;
+      requestAnimationFrame(function(){setTimeout(function(){w.querySelectorAll('.m05-fl').forEach(function(f){f.style.transition='width 1.2s linear';f.style.width=f.getAttribute('data-p')+'%';});},30);});
+      var amd=1/(s+(1-s)/W);
+      q('.m05-out').textContent='Topilgan nonce: '+n+'   xesh: '+h.slice(0,20)+'…\nG‘olib: ishchi '+(win+1)+' (nonce mod W = '+win+')\nKetma-ket izlash: '+(n+1)+' qadam   |   Parallel: '+rounds+' qadam (har qadamda W ta xesh bir vaqtda)\nIdeal tezlanish ≈ '+((n+1)/rounds).toFixed(2)+' marta   |   Amdal bo‘yicha (s = '+(s*100)+' %): '+amd.toFixed(2)+' marta\nJami bajarilgan ish o‘zgarmadi — ish taqsimlandi, vaqt qisqardi.';
+    });
+  })();
+  </script>
+  <div class="w-trials" data-title="Poygada tajriba"><script type="application/json">
+  [{"t":"Ishchilarni ikki baravar oshirish","task":"<p>«blok-7», 3 ta nol, s = 0 %. W = 4 va W = 8 bilan ishga tushiring.</p>","predict":{"q":"Parallel qadamlar soni qanday o‘zgaradi?","o":["Taxminan ikki baravar kamayadi","O‘zgarmaydi","Ikki baravar ko‘payadi","Nolga tushadi"],"a":0},"result":"2480 qadamdan 1240 ga yaqin qadamga tushadi.","why":"Nonce izlash — mustaqil urinishlar, shuning uchun ish ishchilar soniga mutanosib bo‘linadi."},
+   {"t":"Ketma-ket qism ta’siri","task":"<p>W = 16, s = 25 % ni tanlang.</p>","predict":{"q":"Amdal bo‘yicha tezlanish qanday bo‘ladi?","o":["3,4 marta atrofida","16 marta","25 marta","1 marta"],"a":0},"result":"1 / (0,25 + 0,75/16) ≈ 3,37 marta.","why":"Ketma-ket qism (blok shabloni, tarqatish) parallellashmaydi va tezlanishni 1/s = 4 marta bilan cheklaydi."},
+   {"t":"Murakkablikni oshirish","task":"<p>Nollar sonini 3 dan 4 ga oshiring.</p>","predict":{"q":"O‘rtacha urinishlar soni qancha o‘zgaradi?","o":["Taxminan 16 baravar oshadi","2 baravar oshadi","O‘zgarmaydi","4 baravar kamayadi"],"a":0},"result":"Har bir qo‘shimcha hex nol ehtimollikni 16 baravar kamaytiradi.","why":"Bitta hex belgisi 16 ta qiymat oladi; «0» chiqish ehtimoli 1/16."}]
+  </script></div>
+  <div class="callout tip"><span class="ct">GPU va ASIC</span><p>Bitcoin qazish tarixi — parallel hisoblash evolyutsiyasining o‘zi: avval oddiy CPU, keyin minglab yadroli GPU, so‘ng FPGA va nihoyat faqat SHA-256 ni hisoblaydigan ixtisoslashgan ASIC chiplar. Xuddi shu GPU parallelligi parollarni tanlashda ham ishlatiladi — shuning uchun parollarni saqlashda ataylab «sekin» bcrypt yoki Argon2 xesh funksiyalari qo‘llanadi (ular bitta urinishni qimmat qiladi va xotira talab qilib, GPU afzalligini kamaytiradi).</p></div>
+
+  <h3>Xavfsizlik xususiyatlari va hujumlar</h3>
+  <div class="table-wrap"><div class="cap">5.6-jadval. Asosiy hujumlar va himoya mexanizmlari</div>
+  <table><thead><tr><th>Hujum</th><th>Mohiyati</th><th>Himoya / cheklov</th></tr></thead><tbody>
+    <tr><td>51 % hujum</td><td>Hisoblash quvvatining (yoki garovning) ko‘pchiligini egallab, muqobil zanjir qurish va tranzaksiyalarni bekor qilish</td><td>Katta va taqsimlangan qazuvchilar havzasi, ko‘proq tasdiq kutish; kichik tarmoqlar ko‘proq zaif</td></tr>
+    <tr><td>Ikki marta sarflash (double spend)</td><td>Bir xil mablag‘ni ikki joyga yuborib, bittasini keyin bekor qildirish</td><td>Tasdiqlar sonini oshirish (Nakamoto hisobi pastda)</td></tr>
+    <tr><td>Sybil hujumi</td><td>Ko‘plab soxta tugun ochib, ovozlarni egallash</td><td>Ovoz tugunlar soni bilan emas, ish yoki garov bilan o‘lchanadi</td></tr>
+    <tr><td>Eclipse hujumi</td><td>Qurbon tugunni faqat hujumchi tugunlariga ulab, uni «ko‘r» qilish</td><td>Turli manbalardan ulanishlar, ulanishlar sonini cheklash</td></tr>
+    <tr><td>Aqlli shartnoma zaifligi</td><td>Kod xatosi (masalan, qayta kirish — reentrancy) orqali mablag‘ni o‘g‘irlash</td><td>Kod auditi, formal verifikatsiya, sinovdan o‘tgan kutubxonalar</td></tr>
+    <tr><td>Shaxsiy kalit o‘g‘irlanishi</td><td>Phishing, zararli dastur, birja buzilishi</td><td>Apparat hamyon, multi-imzo, kalitlarni ajratib saqlash</td></tr>
+  </tbody></table></div>
+  <div class="callout bad"><span class="ct">Real holat: The DAO, 2016</span><p>Ethereum’dagi The DAO investitsiya shartnomasidagi qayta kirish (reentrancy) zaifligidan foydalanib, hujumchi taxminan 3,6 million ETH ni ajratib oldi. Hamjamiyat ko‘pchiligi tarixni «orqaga qaytaruvchi» qattiq ajralish (hard fork) ni qo‘llab-quvvatladi, rozi bo‘lmaganlar eski zanjirni Ethereum Classic nomi bilan davom ettirdi. Saboq: blokcheyn reyestri buzilmagan edi — xato <b>shartnoma kodida</b> edi.</p></div>
+
+  <h3>Hujum ehtimoli: Nakamoto formulasi</h3>
+  <p>Bitcoin maqolasida hujumchi quvvati ulushi <code>q</code> va halol tugunlar ulushi <code>p = 1 − q</code> bo‘lganda, savdogar <code>z</code> ta tasdiq kutgach hujumchining baribir yetib olish ehtimoli hisoblangan. Hujumchi bu vaqtda qazishi mumkin bo‘lgan bloklar soni Puasson taqsimotiga bo‘ysunadi (λ = z·q/p):</p>
+  <pre class="code"><span class="code-cap">Nakamoto formulasi</span>P = 1 − Σ<sub>k=0..z</sub> (λ<sup>k</sup> e<sup>−λ</sup> / k!) · (1 − (q/p)<sup>z−k</sup>),   q ≥ p bo‘lsa P = 1</pre>
+  <div class="w-py" data-title="3-topshiriq. Hujumchi yetib olish ehtimoli" data-stdin="0.1\n6" data-rows="14" data-desc="Kiritish: q (kasr) va z (butun). Nakamoto formulasi bo‘yicha P ni 4 xona aniqlikda chiqaring: print(f&quot;{P:.4f}&quot;). q ≥ 0.5 bo‘lsa 1.0000.">
+  <script type="text/plain" class="kod">
+import math
+q = float(input())
+z = int(input())
+p = 1 - q
+# formulani yozing
+  </script>
+  <script type="application/json" class="testlar">[{"in":"0.1\n6","out":"0.0002","nom":"q=0.1, z=6"},{"in":"0.3\n5","out":"0.1774","nom":"q=0.3, z=5"},{"in":"0.25\n6","out":"0.0499","nom":"q=0.25, z=6"},{"in":"0.45\n10","out":"0.6854","nom":"q=0.45, z=10"},{"in":"0.6\n6","out":"1.0000","nom":"ko‘pchilik hujumchida"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+q = float(input())
+z = int(input())
+p = 1 - q
+if q >= p:
+    P = 1.0
+else:
+    lam = z * q / p
+    P = 1.0
+    for k in range(z + 1):
+        puasson = math.exp(-lam) * lam ** k / math.factorial(k)
+        P -= puasson * (1 - (q / p) ** (z - k))
+print(f"{P:.4f}")
+  </script></div>
+  <p>Natijalar ma’nosi: hujumchi quvvatning 10 % iga ega bo‘lsa, 6 tasdiqdan keyin yetib olish ehtimoli ming nisbatda ham emas. Lekin 45 % quvvatda 10 tasdiq ham yetarli emas. Xavfsizlik tasdiqlar soniga ham, tarmoq qanchalik <b>taqsimlanganiga</b> ham bog‘liq.</p>
+
+  <h3>Qo‘llanilish sohalari</h3>
+  <div class="hayot">
+    <div><span class="e">:ik-hujjat:</span><b>Diplom va sertifikatlar</b>Diplom faylining xeshi reyestrga yoziladi — ish beruvchi soxtalikni bir zumda tekshiradi, fayl esa maxfiy qoladi.</div>
+    <div><span class="e">:ik-quti:</span><b>Ta’minot zanjiri</b>Paxta yoki dori partiyasi dalasidan do‘kongacha: har bosqich imzolangan yozuv bilan kuzatiladi.</div>
+    <div><span class="e">:ik-bino:</span><b>Mulk reyestrlari</b>Yer va ko‘chmas mulk egaligi o‘zgarishlari tarixini «orqaga» o‘zgartirib bo‘lmaydi.</div>
+    <div><span class="e">:ik-tanga:</span><b>Moliya</b>Kriptovalyutalar, transchegaraviy to‘lovlar, tokenlashtirilgan aktivlar.</div>
+    <div><span class="e">:ik-qalqon:</span><b>Kiberxavfsizlik</b>Loglar yaxlitligini kafolatlash: SIEM yozuvlarining xeshlari zanjirga yoziladi, hujumchi izlarini o‘chira olmaydi.</div>
+    <div><span class="e">:ik-kalit:</span><b>Raqamli identifikatsiya</b>Markazsiz identifikatorlar (DID) va tasdiqlanadigan guvohnomalar.</div>
+  </div>
+  <p>O‘zbekistonda ham 2018-yildan boshlab kripto-aktivlar aylanmasi va blokcheyn texnologiyalarini huquqiy tartibga solish bo‘yicha hujjatlar qabul qilingan. Lekin muhandis sifatida har doim savol bering: <b>bu masalaga blokcheyn haqiqatan kerakmi?</b> Agar barcha ishtirokchilar bitta tashkilotga ishonsa, oddiy imzolangan va zaxiralangan ma’lumotlar bazasi arzonroq va tezroq.</p>
+
+  <h3>Rivojlanish istiqbollari va muammolar</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-osish: Masshtablash</h4><p>Ochiq blokcheynlar soniyasiga cheklangan tranzaksiya bajaradi. Yechimlar: ikkinchi qatlam (Layer 2 — Lightning, rollup’lar), sharding (reyestrni parallel qismlarga bo‘lish — taqsimlangan hisoblashning klassik g‘oyasi).</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-ogoh: Kvant tahdidi</h4><p>Shor algoritmi yetarlicha katta kvant kompyuterda ECDSA imzolarini buzishi mumkin; Grover algoritmi xesh izlashni kvadratik tezlashtiradi. Javob — postkvant imzo algoritmlariga o‘tish rejalari.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-quyosh: Energiya</h4><p>PoW katta elektr energiyasi sarflaydi. Ethereum PoS ga o‘tgach, uning energiya sarfi bir necha tartibga kamaygani e’lon qilindi.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qulf: Maxfiylik</h4><p>Nol bilimli isbotlar (zero-knowledge proofs): ma’lumotni ochmasdan uning to‘g‘riligini isbotlash. Ularni hisoblash og‘ir, shuning uchun GPU va parallel hisoblash bilan tezlashtiriladi.</p></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri tasavvur</th><th>Aslida</th></tr></thead><tbody>
+    <tr><td>«Blokcheyn = Bitcoin»</td><td>Bitcoin — blokcheyndagi birinchi ilova. Blokcheyn — umumiy texnologiya, xususiy va konsorsium turlari ham bor.</td></tr>
+    <tr><td>«Blokcheynga yozilgan ma’lumot to‘g‘ri»</td><td>Blokcheyn faqat yozuv <b>keyin o‘zgarmaganini</b> kafolatlaydi. Kirishda yolg‘on yozilsa, u ham o‘zgarmas yolg‘on bo‘lib qoladi («oracle muammosi»).</td></tr>
+    <tr><td>«Bitcoin anonim»</td><td>Psevdonim: barcha tranzaksiyalar ochiq, manzillarni tahlil qilib shaxsni aniqlash mumkin.</td></tr>
+    <tr><td>«Xeshni shifrlash bilan bir xil»</td><td>Xesh bir tomonlama, kalitsiz va qaytarib bo‘lmaydi. Shifrlash qaytariladi (kalit bilan).</td></tr>
+    <tr><td>«Qazuvchi qancha ko‘p bo‘lsa, bloklar shuncha tez»</td><td>Murakkablik avtomatik oshadi — o‘rtacha blok vaqti saqlanadi, faqat xavfsizlik oshadi.</td></tr>
+    <tr><td>«Ko‘proq yadro — cheksiz tezlik»</td><td>Ketma-ket qism (tartiblash, tarqatish) Amdal qonuni bo‘yicha tezlanishni cheklaydi.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Blokcheyn = xesh zanjiri + ko‘p nusxa + konsensus. Yozuvlar faqat qo‘shiladi.</li>
+    <li>Tarix: Merkle (1979), Haber–Stornetta (1991), Hashcash (1997), Bitcoin (2008/2009), Ethereum (2015), The Merge (2022).</li>
+    <li>Turlar: ochiq, xususiy, konsorsium, gibrid. Qatlamlar: ma’lumot, tarmoq, konsensus, rag‘bat, shartnoma, ilova.</li>
+    <li>Sarlavha: versiya, oldingi xesh, Merkle ildizi, vaqt, murakkablik, nonce. Bir harf o‘zgarsa — keyingi barcha bloklar yaroqsiz.</li>
+    <li>Qazish ideal parallellanadi, lekin ketma-ket qism Amdal chegarasini beradi.</li>
+    <li>Asosiy tahdidlar: 51 %, ikki marta sarflash, Sybil, eclipse, aqlli shartnoma xatolari, kalit o‘g‘irlanishi.</li>
+  </ol></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Merkle ildizi blokdagi barcha tranzaksiyalarga bog‘liq.","a":true,"e":"Bitta tranzaksiya o‘zgarsa, uning bargidan ildizgacha bo‘lgan barcha xeshlar o‘zgaradi."},
+   {"s":"Xususiy blokcheynda 51 % hujumi asosiy tahdid hisoblanadi.","a":false,"e":"Xususiy tarmoqda asosiy xavf — insayder va markaziy administrator; tugunlar bitta tashkilotniki."},
+   {"s":"Bitcoin’da murakkablik har 2016 blokda qayta sozlanadi.","a":true,"e":"Maqsad — o‘rtacha 10 daqiqalik blok vaqtini saqlash."},
+   {"s":"Psevdonimlik anonimlik bilan bir xil.","a":false,"e":"Manzillar ochiq tranzaksiya grafida kuzatiladi; shaxsni aniqlash mumkin."},
+   {"s":"Nonce izlashni W ta ishchiga bo‘lish jami bajariladigan xeshlar sonini kamaytiradi.","a":false,"e":"Jami ish o‘zgarmaydi, faqat u parallel bajariladi va vaqt qisqaradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="5-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Blokcheyn bloklarini zanjirga bog‘laydigan maydon qaysi?","o":["Oldingi blok xeshi","Nonce","Vaqt belgisi","Versiya"],"a":0,"e":"Har bir sarlavha oldingi blok xeshini saqlaydi."},
+   {"q":"Bitcoin maqolasi qaysi yilda e’lon qilingan?","o":["2008","2009","1991","2015"],"a":0,"e":"Maqola 2008-yilda, genezis blok 2009-yil 3-yanvarda."},
+   {"q":"Konsorsium blokcheyni uchun eng xos konsensus oilasi?","o":["PBFT kabi BFT protokollari","Faqat PoW","Konsensus yo‘q","Faqat ovoz berish bosh soni bo‘yicha ochiq tarmoqda"],"a":0,"e":"Tugunlar ma’lum va identifikatsiyalangan, shuning uchun BFT protokollari samarali."},
+   {"q":"Merkle daraxtida 5 ta tranzaksiya bo‘lsa, birinchi sathda (Bitcoin qoidasi bo‘yicha) nechta juft xeshlanadi?","o":["3 ta","2 ta","5 ta","4 ta"],"a":0,"e":"5 toq — oxirgisi takrorlanadi: 6 element, 3 juft."},
+   {"q":"Sybil hujumiga qarshi ochiq blokcheynlarda nima ishlatiladi?","o":["Ovozni hisoblash quvvati yoki garov bilan o‘lchash","Tugunlar sonini sanash","IP manzil bo‘yicha ovoz berish","Parol"],"a":0,"e":"Soxta tugunlar ochish arzon, lekin hisoblash quvvati yoki garov qimmat."},
+   {"q":"Qazishda ketma-ket qism 10 % bo‘lsa, 1000 ta ishchida Amdal bo‘yicha maksimal tezlanish taxminan qancha?","o":["10 martadan oshmaydi","1000 marta","100 marta","Cheksiz"],"a":0,"e":"S = 1/(0,1 + 0,9/1000) ≈ 9,9."},
+   {"q":"The DAO hodisasi (2016) asosan nimaning zaifligi edi?","o":["Aqlli shartnoma kodi (reentrancy)","SHA-256 algoritmi","Bitcoin tarmog‘i","51 % hujum"],"a":0,"e":"Reyestr emas, shartnoma mantiqi buzilgan edi."},
+   {"q":"«Oracle muammosi» nima?","o":["Blokcheyn tashqi dunyodan kirgan ma’lumot to‘g‘riligini kafolatlay olmasligi","Kvant kompyuter tahdidi","Bloklarning sekin qazilishi","Kalitlar yo‘qolishi"],"a":0,"e":"Kirishdagi yolg‘on o‘zgarmas yolg‘on bo‘lib qoladi."},
+   {"q":"Hujumchi quvvati q = 0,1 bo‘lsa, tasdiqlar soni oshishi bilan uning yetib olish ehtimoli…","o":["eksponensial kamayadi","o‘zgarmaydi","chiziqli oshadi","1 ga intiladi"],"a":0,"e":"Nakamoto hisobiga ko‘ra q &lt; p bo‘lsa ehtimol z ga nisbatan eksponensial kamayadi."},
+   {"q":"Imzolarni tekshirish nima uchun yaxshi parallellanadi?","o":["Har bir tranzaksiya imzosi boshqalaridan mustaqil tekshiriladi","Imzolar bir-biriga bog‘liq","Imzo tekshirish ketma-ket qism","Faqat GPU’da ishlaydi"],"a":0,"e":"Mustaqil vazifalar — ma’lumot bo‘yicha parallellik."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Blokcheynni ta’riflang va uni oddiy ma’lumotlar bazasidan farqlang.</summary><p>Xesh bilan bog‘langan bloklardan iborat, ko‘p tugunda nusxalanadigan, konsensus bilan yangilanadigan faqat qo‘shiladigan reyestr. Oddiy bazada yagona administrator yozuvni o‘zgartira oladi va bu sezilmasligi mumkin.</p></details>
+    <details class="qa"><summary>Blokcheynga olib kelgan asosiy tarixiy g‘oyalarni ayting.</summary><p>Merkle daraxti (1979), Haber–Stornetta vaqt belgisi zanjiri (1991), Hashcash ishni isbotlash (1997), Nakamoto’ning Bitcoin maqolasi (2008).</p></details>
+    <details class="qa"><summary>Ikki marta sarflash muammosi nima va u qanday hal qilinadi?</summary><p>Raqamli «tanga»ni ikki joyga sarflash. Barcha tranzaksiyalarning yagona ommaviy tartibi va tarixni qayta yozishning qimmatligi (PoW/PoS) bilan hal qilinadi.</p></details>
+    <details class="qa"><summary>Ochiq, xususiy va konsorsium blokcheynlarining farqi nimada?</summary><p>Kim qatnasha olishi, konsensus turi, tezlik va asosiy tahdidlarda: ochiq — hamma, PoW/PoS; konsorsium — tanlangan tashkilotlar, BFT; xususiy — bitta tashkilot.</p></details>
+    <details class="qa"><summary>Blok sarlavhasida qaysi maydonlar bor va ularning vazifasi?</summary><p>Versiya, oldingi blok xeshi (zanjir), Merkle ildizi (tranzaksiyalar yaxlitligi), vaqt belgisi, murakkablik maqsadi, nonce (PoW).</p></details>
+    <details class="qa"><summary>Merkle daraxti nima uchun kerak va u qanday parallellashadi?</summary><p>Ko‘p tranzaksiyani bitta ildiz xeshga yig‘adi va bitta tranzaksiyaning blokda borligini qisqa isbot bilan tekshirishga imkon beradi. Bir sathdagi juftlar mustaqil, shuning uchun har sath parallel xeshlanadi.</p></details>
+    <details class="qa"><summary>PoW qazishni parallellashtirishda Amdal qonuni qanday cheklov qo‘yadi?</summary><p>Nonce izlash ideal parallel, lekin blok shablonini tuzish, tarqatish kabi ketma-ket qism s tezlanishni 1/s bilan cheklaydi.</p></details>
+    <details class="qa"><summary>51 % hujumi nimaga imkon beradi va nimaga imkon bermaydi?</summary><p>O‘z tranzaksiyalarini bekor qilish (ikki marta sarflash), boshqalarning tranzaksiyalarini bloklashga imkon beradi; lekin boshqalarning imzosini soxtalashtirib ularning pulini o‘g‘irlashga imkon bermaydi.</p></details>
+    <details class="qa"><summary>Blokcheyn qo‘llanadigan uchta sohani va har birida xavfsizlik foydasini ayting.</summary><p>Diplomlar reyestri (soxtalikni aniqlash), ta’minot zanjiri (kelib chiqishni kuzatish), log yaxlitligi (hujumchi izlarini o‘chira olmasligi).</p></details>
+    <details class="qa"><summary>Blokcheynning rivojlanishidagi asosiy muammolar qaysilar?</summary><p>Masshtablash, energiya sarfi (PoW), kvant kompyuter tahdidi, maxfiylik va aqlli shartnoma xavfsizligi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (6 soat): <b>«Taqsimlangan hisoblash tizimlari, ularning arxitekturasi va ishlash prinsiplari»</b>.</p>
+  <p>Ushbu ma’ruza bilan bog‘lab bajaring: variantingizdagi sohada blokcheyn yechimini taqsimlangan tizim sifatida tahlil qiling: (1) blokcheyn turi va uni tanlash asosi; (2) tugunlar, ularning roli va soni, tarmoq topologiyasi (sxema); (3) konsensus mexanizmi va u qaysi nosozlik/hujumlarga chidamli; (4) qaysi hisoblashlar parallellashadi (imzo tekshiruvi, Merkle, qazish/validatsiya) va Amdal bahosi; (5) «blokcheyn kerakmi?» savoliga asoslangan javob. Darsdagi xesh zanjiri va Merkle dasturlarini variantingiz ma’lumotlari bilan ishga tushiring.</p>
+  <div class="w-variant" data-title="Individual topshiriq: blokcheyn qo‘llanish sohasi"><script type="application/json">
+  ["Universitet diplomlari va sertifikatlarini tekshirish reyestri","Paxta yetishtirishdan eksportgacha ta’minot zanjiri","Dorixonalar tarmog‘ida dori partiyalarini kuzatish","Ko‘chmas mulk egaligi o‘zgarishlari reyestri","Banklararo transchegaraviy to‘lovlar konsorsiumi","SIEM loglari yaxlitligini kafolatlash tizimi","Elektron ovoz berish (talabalar kengashi saylovi)","Avtomobil yurgan masofasi (probeg) tarixini saqlash","Shifoxonalar o‘rtasida tibbiy yozuvlarga kirish jurnali","Davlat xaridlari tenderlari shaffofligi","Intellektual mulk (musiqa, dizayn) mualliflik vaqt belgisi","Energiya tizimida quyosh panellari ortiqcha energiyasini savdo qilish"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Tur tanlovi va arxitektura sxemasi (tugunlar, rollar, topologiya)</td><td>1,5</td></tr>
+    <tr><td>Konsensus va tahdidlar tahlili (kamida 4 ta tahdid)</td><td>1,5</td></tr>
+    <tr><td>Parallellashtirish tahlili va Amdal bahosi</td><td>1</td></tr>
+    <tr><td>Dasturlar natijasi va «blokcheyn kerakmi?» xulosasi</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Uch ustun</b>Xesh zanjiri (yaxlitlik), ko‘p nusxa (mavjudlik), konsensus (kelishuv).</div>
+    <div><b>Tarix</b>1979–1997 dagi g‘oyalar 2008-yilda Bitcoin’da birlashdi; 2015 — Ethereum, 2022 — PoS ga o‘tish.</div>
+    <div><b>Turlar</b>Ochiq, xususiy, konsorsium, gibrid — har birining o‘z tahdid modeli bor.</div>
+    <div><b>Blok</b>Sarlavha: oldingi xesh, Merkle ildizi, vaqt, murakkablik, nonce. Bitta o‘zgarish — butun dum qayta qazilishi kerak.</div>
+    <div><b>Parallel qazish</b>Nonce izlash ideal parallellanadi; ketma-ket qism Amdal chegarasini beradi.</div>
+    <div><b>Hujumlar</b>51 %, ikki marta sarflash, Sybil, eclipse, shartnoma xatolari, kalit o‘g‘irlanishi.</div>
+    <div><b>Tasdiqlar</b>Nakamoto formulasi: q &lt; p bo‘lsa xavf tasdiqlar bilan eksponensial kamayadi.</div>
+    <div><b>Muhandis savoli</b>Blokcheyn har masalaga kerak emas: ishonchsiz ishtirokchilar bo‘lmasa, oddiy baza yetarli.</div>
+  </div>
+</section>

@@ -1,0 +1,507 @@
+<!--meta
+{
+  "lead": "Bugun siz blokcheyn auditorisiz. Blokdagi tranzaksiyalarni tahlil qilasiz, balanslarni qayta hisoblab ikki marta sarflashni ushlaysiz, tranzaksiya identifikatorlari va Merkle isbotlari orqali yaxlitlikni tekshirasiz, bitta harf o‘zgarganda xesh bitlarining qariyb yarmi qanday «ag‘darilishini» o‘z ko‘zingiz bilan ko‘rasiz va o‘zgartirilgan tranzaksiyani millionlab yozuv ichidan bir necha solishtirishda topasiz. Boss levelda Merkle ildizini bir nechta ishchi bilan parallel hisoblaysiz.",
+  "goals": [
+    "blok tarkibidagi tranzaksiyalarni hajm, komissiya va balanslar bo‘yicha tahlil qilib, ikki marta sarflash va takroriy tranzaksiyalarni aniqlay olasiz",
+    "tranzaksiya identifikatorini (txid) xesh orqali qayta hisoblab, buzilgan yozuvlarni topa olasiz",
+    "Merkle isbotini tekshirib, tranzaksiya blokda borligini butun blokni yuklamasdan isbotlay olasiz",
+    "ko‘chki effektini bitlar darajasida o‘lchab, xeshning o‘zgarishga sezgirligini tushuntira olasiz",
+    "ikki Merkle daraxtini solishtirib, o‘zgargan tranzaksiyani log₂n qadamda topa olasiz",
+    "zanjirni buzish narxini xeshlar va vaqtda baholab, Merkle ildizini parallel hisoblay olasiz"
+  ],
+  "z": "Har bit — guvoh",
+  "pyto": "Auditorning qoidasi: <b>hech narsaga so‘zsiz ishonmang, hamma narsani qayta hisoblang</b>. txid’ni, balansni, Merkle ildizini — o‘zingiz hisoblagan qiymat saqlangan qiymatga mos kelmaguncha yozuv «shubhali»."
+}
+-->
+<div class="hook"><b class="q">Bir milliondan bitta soxta yozuvni qanday tez topish mumkin?</b><p>Auditorga ikki nusxa reyestr berildi: biri bankniki, biri filialniki. Ularning Merkle ildizlari farq qiladi — demak, qayerdadir bitta tranzaksiya o‘zgargan. Million yozuvni birma-bir solishtirish o‘rniga Merkle daraxti bo‘ylab tepadan pastga tushsangiz, taxminan <b>20 ta</b> solishtirish yetadi (2²⁰ ≈ 1 million). Bugun shu va boshqa yaxlitlik usullarini qo‘lda yozamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Tranzaksiya identifikatori (txid)","d":"Tranzaksiya mazmunining xeshi. Mazmun o‘zgarsa, txid ham o‘zgaradi — shuning uchun u bir vaqtda nom va yaxlitlik tekshiruvi vazifasini bajaradi."},
+   {"t":"Ko‘chki effekti (avalanche)","d":"Kirishdagi bitta bit o‘zgarishi chiqishdagi bitlarning taxminan yarmini o‘zgartirishi. Yaxshi xesh funksiyasining belgisi."},
+   {"t":"To‘qnashuvga chidamlilik","d":"Bir xil xeshga ega ikki xil kirishni topish amalda imkonsizligi. SHA-256 uchun umumiy hujum taxminan 2¹²⁸ amal talab qiladi."},
+   {"t":"Ikkinchi proobrazga chidamlilik","d":"Berilgan xabar bilan bir xil xeshli boshqa xabarni topish imkonsizligi — soxta tranzaksiyani «moslab» yasashga qarshi."},
+   {"t":"Merkle isboti (proof)","d":"Bargdan ildizgacha bo‘lgan yo‘ldagi qo‘shni xeshlar ro‘yxati. n ta tranzaksiyada atigi ⌈log₂n⌉ ta xesh."},
+   {"t":"SPV mijoz","d":"Faqat blok sarlavhalarini saqlaydigan «yengil» hamyon. Tranzaksiya borligini Merkle isboti orqali tekshiradi."},
+   {"t":"Ikki marta sarflash","d":"Bitta mablag‘ni ikki tranzaksiyada sarflashga urinish. Balans yoki sarflangan chiqishlar ro‘yxati orqali aniqlanadi."},
+   {"t":"Hamming masofasi","d":"Ikki bir xil uzunlikdagi bit qatorlari farq qiladigan pozitsiyalar soni. Ko‘chki effektini o‘lchash uchun ishlatamiz."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="8.1-mavzu">
+  <h2>Blokcheynda ma’lumotlar yaxlitligini ta’minlash va tranzaksiyalarni tahlil qilish</h2>
+  <p class="lead-p">7-amaliyotda bloklar zanjirini qurdik va bloklar darajasida tekshirdik. Bugun bir qavat pastga — blok <b>ichidagi</b> tranzaksiyalarga tushamiz.</p>
+  <div class="table-wrap"><div class="cap">8.1-jadval. Yaxlitlik qatlamlari</div>
+  <table><thead><tr><th>Qatlam</th><th>Nima bilan himoyalanadi</th><th>Nimani aniqlaydi</th></tr></thead><tbody>
+    <tr><td>Tranzaksiya</td><td>txid = H(mazmun), raqamli imzo</td><td>Summa, oluvchi yoki yuboruvchi o‘zgargani; soxta yuboruvchi</td></tr>
+    <tr><td>Blok tarkibi</td><td>Merkle ildizi sarlavhada</td><td>Tranzaksiya qo‘shilgani, o‘chirilgani, o‘rni almashgani</td></tr>
+    <tr><td>Blok</td><td>Sarlavha xeshi + PoW</td><td>Sarlavha maydonlari o‘zgargani</td></tr>
+    <tr><td>Zanjir</td><td>Oldingi blok xeshi</td><td>Tarixdagi istalgan o‘zgarish</td></tr>
+    <tr><td>Tarmoq</td><td>Konsensus, ko‘p nusxa</td><td>Bitta tugundagi «muqobil tarix»</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">8.2-jadval. Darsdagi formatlar</div>
+  <table><thead><tr><th>Obyekt</th><th>Format</th></tr></thead><tbody>
+    <tr><td>Tranzaksiya qatori</td><td><code>txid kim kimga summa [komissiya|nonce]</code></td></tr>
+    <tr><td>txid</td><td>SHA-256(«kim|kimga|summa|nonce») ning dastlabki 16 belgisi</td></tr>
+    <tr><td>Merkle barg</td><td>H(tx matni), juft: H(chap_hex + o‘ng_hex)</td></tr>
+    <tr><td>Merkle isbot qadami</td><td><code>L qo‘shni</code> — qo‘shni chapda: H(qo‘shni + joriy); <code>R qo‘shni</code> — o‘ngda: H(joriy + qo‘shni)</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"1024 ta tranzaksiyali blok uchun Merkle isboti 10 ta xeshdan iborat.","a":true,"e":"log₂1024 = 10."},
+   {"s":"Ikki tranzaksiyaning o‘rni almashsa, Merkle ildizi o‘zgarmaydi.","a":false,"e":"H(a+b) ≠ H(b+a): tartib ham himoyalangan."},
+   {"s":"txid tranzaksiya mazmunining xeshi bo‘lgani uchun mazmun o‘zgarsa, eski txid bilan mos kelmaydi.","a":true,"e":"Shuning uchun txid’ni qayta hisoblash — eng oddiy yaxlitlik tekshiruvi."},
+   {"s":"Xesh o‘zgarishiga qarab ma’lumotning qaysi qismi o‘zgarganini aytish mumkin.","a":false,"e":"Ko‘chki effekti tufayli xesh o‘zgarishi «joy» haqida hech narsa demaydi. Joyni topish uchun Merkle daraxti kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Bloklar va tranzaksiyalar" data-sub="8.2-mavzu">
+  <h2>Blokcheyn tarkibidagi bloklar va tranzaksiyalarni tahlil qilish</h2>
+  <p class="lead-p">Blok tadqiqotchisi (block explorer) saytlari bloklarni aynan shunday tahlil qiladi: tranzaksiyalar soni, umumiy hajm, komissiyalar, eng katta o‘tkazmalar va balanslar.</p>
+  <h3>Namunaviy topshiriq. Blok tarkibi</h3>
+  <pre class="code"><span class="code-cap">Blok #1042 (shartli)</span>t1 Ali  Vali 500 2
+t2 Vali Gul  120 1
+t3 Gul  Sami 900 3
+t4 Sami Ali   50 1      <span class="tc"># txid kim kimga summa komissiya</span></pre>
+  <ol class="steps">
+    <li><div class="st-title">Qatorlarni ajratish</div><p><code>input().split()</code> — 5 ta maydon; summa va komissiya <code>int</code> ga.</p></li>
+    <li><div class="st-title">Agregatlar</div><p>Hajm = summalar yig‘indisi (1570), komissiya = 7 — u qazuvchiga (validatorga) tegadi.</p></li>
+    <li><div class="st-title">Anomaliyalar</div><p>Eng katta o‘tkazma (t3, 900), bir xil txid, manfiy summa, balansdan ko‘p sarflash — auditorning birinchi savollari.</p></li>
+  </ol>
+  <div class="w-py" data-title="1. Blok statistikasi" data-stdin="4\nt1 Ali Vali 500 2\nt2 Vali Gul 120 1\nt3 Gul Sami 900 3\nt4 Sami Ali 50 1" data-rows="12" data-desc="Kiritish: n va n qator «txid kim kimga summa komissiya». «Tranzaksiyalar: n», «Hajm: S», «Komissiya: F», «Eng katta: txid summa» (teng bo‘lsa birinchi uchragani) chiqaring.">
+  <script type="text/plain" class="kod">
+n = int(input())
+hajm = 0
+komissiya = 0
+eng = None
+for _ in range(n):
+    txid, kim, kimga, summa, fee = input().split()
+    # davom ettiring
+  </script>
+  <script type="application/json" class="testlar">[{"in": "4\nt1 Ali Vali 500 2\nt2 Vali Gul 120 1\nt3 Gul Sami 900 3\nt4 Sami Ali 50 1", "out": "Tranzaksiyalar: 4\nHajm: 1570\nKomissiya: 7\nEng katta: t3 900"}, {"in": "1\nx Ali Vali 7 0", "out": "Tranzaksiyalar: 1\nHajm: 7\nKomissiya: 0\nEng katta: x 7"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+hajm = 0
+komissiya = 0
+eng = None
+for _ in range(n):
+    txid, kim, kimga, summa, fee = input().split()
+    summa, fee = int(summa), int(fee)
+    hajm += summa
+    komissiya += fee
+    if eng is None or summa > eng[0]:
+        eng = (summa, txid)
+print("Tranzaksiyalar:", n)
+print("Hajm:", hajm)
+print("Komissiya:", komissiya)
+print("Eng katta:", eng[1], eng[0])
+  </script></div>
+
+  <div class="w-trials" data-title="Sinov ishlari: balans tahlili"><script type="application/json">
+  [{"t":"Tartib muhim","task":"<p>Boshlang‘ich balans: Vali 200. Ketma-ket: t1 Ali→Vali 300, t2 Vali→Gul 600.</p>","predict":{"q":"t2 qabul qilinadimi?","o":["Yo‘q, Valida 500 bor","Ha","Faqat qisman — 500","t1 bekor qilinadi"],"a":0},"result":"t2 rad etiladi: 200 + 300 = 500 &lt; 600.","why":"Balans tranzaksiyalar tartibida hisoblanadi. Agar tartib boshqa bo‘lsa (t2 avval), natija ham boshqa — shuning uchun konsensus tartibni kelishadi."},
+   {"t":"Takroriy txid","task":"<p>Bir xil «t1» ikkinchi marta keldi.</p>","predict":{"q":"Nima qilish kerak?","o":["Rad etish — bu replay yoki ikki marta sarflash","Qabul qilish, mablag‘ yetsa","Birinchisini bekor qilish","Summani ikkilantirish"],"a":0},"result":"«RAD: takroriy txid».","why":"Bir tranzaksiya faqat bir marta bajariladi. Ethereum’da buni hisob nonce’i, Bitcoin’da sarflangan chiqishlar (UTXO) ta’minlaydi."}]
+  </script></div>
+
+  <div class="w-py" data-title="2. Balans validatori (ikki marta sarflash)" data-stdin="3\nAli 1000\nVali 200\nGul 0\n5\nt1 Ali Vali 300\nt2 Vali Gul 600\nt3 Ali Gul 700\nt1 Ali Vali 300\nt4 Vali Gul 500" data-rows="18" data-desc="Kiritish: m va m qator «nom balans»; n va n qator «txid kim kimga summa». Tartib bilan: txid avval qabul qilingan bo‘lsa «txid RAD: takroriy txid»; kimning balansi summadan kam bo‘lsa «txid RAD: mablag‘ yetarli emas»; aks holda balanslarni yangilab «txid OK». Oxirida barcha balanslarni nom bo‘yicha alifbo tartibida «nom balans».">
+  <script type="text/plain" class="kod">
+m = int(input())
+balans = {}
+for _ in range(m):
+    nom, b = input().split()
+    balans[nom] = int(b)
+n = int(input())
+korilgan = set()
+# tranzaksiyalarni qayta ishlang
+  </script>
+  <script type="application/json" class="testlar">[{"in": "3\nAli 1000\nVali 200\nGul 0\n5\nt1 Ali Vali 300\nt2 Vali Gul 600\nt3 Ali Gul 700\nt1 Ali Vali 300\nt4 Vali Gul 500", "out": "t1 OK\nt2 RAD: mablag‘ yetarli emas\nt3 OK\nt1 RAD: takroriy txid\nt4 OK\nAli 0\nGul 1200\nVali 0"}, {"in": "2\nA 10\nB 0\n2\nx A B 10\ny A B 1", "out": "x OK\ny RAD: mablag‘ yetarli emas\nA 0\nB 10"}]</script>
+  <script type="text/plain" class="yechim">
+m = int(input())
+balans = {}
+for _ in range(m):
+    nom, b = input().split()
+    balans[nom] = int(b)
+n = int(input())
+korilgan = set()
+for _ in range(n):
+    txid, kim, kimga, summa = input().split()
+    summa = int(summa)
+    if txid in korilgan:
+        print(txid, "RAD: takroriy txid")
+    elif balans.get(kim, 0) < summa:
+        print(txid, "RAD: mablag‘ yetarli emas")
+    else:
+        korilgan.add(txid)
+        balans[kim] -= summa
+        balans[kimga] = balans.get(kimga, 0) + summa
+        print(txid, "OK")
+for nom in sorted(balans):
+    print(nom, balans[nom])
+  </script></div>
+  <div class="callout info"><span class="ct">Parallel tahlil chegarasi</span><p>Statistika (1-topshiriq) ideal parallellanadi: tranzaksiyalarni K bo‘lakka bo‘lib, har bo‘lakda yig‘indini hisoblab, oxirida qo‘shamiz (reduce). Balans tekshiruvi (2-topshiriq) esa <b>tartibga bog‘liq</b>: bir hisobga tegishli tranzaksiyalarni turli ishchilarga bersak, «yetarli emas» xulosasi noto‘g‘ri chiqadi. Real tizimlar bunda hisoblar bo‘yicha bo‘laklaydi (bir hisob — bir ishchi) yoki faqat bir-biriga tegmaydigan tranzaksiyalarni parallel bajaradi — bu taqsimlangan ma’lumotlar bazalaridagi sinxronlashtirish muammosining o‘zi.</p></div>
+</section>
+
+<section class="sec" data-toc="Xesh bilan tekshirish" data-sub="8.3-mavzu">
+  <h2>Kriptografik xesh yordamida ma’lumotlar yaxlitligini tekshirish</h2>
+  <p class="lead-p">Xesh ikki savolga javob beradi: «yozuv o‘zgarganmi?» (txid) va «yozuv shu blokdami?» (Merkle isboti). Ikkalasini ham bir necha qator kod bilan tekshiramiz.</p>
+  <div class="w-py" data-title="3. txid’larni qayta hisoblash" data-stdin="3\n1382e47f3670d17e Ali Vali 500 1\n986d3403fcd6018e Vali Gul 120 2\nf5b6dcfe584bab7c Gul Sami 900 3" data-rows="14" data-desc="Kiritish: n va n qator «txid kim kimga summa nonce». Har biri uchun SHA-256(«kim|kimga|summa|nonce») ning dastlabki 16 belgisini hisoblang; saqlangan txid bilan mos kelmasa «BUZILGAN: txid». Oxirida «Jami buzilgan: k».">
+  <script type="text/plain" class="kod">
+import hashlib
+n = int(input())
+buzilgan = 0
+for _ in range(n):
+    txid, kim, kimga, summa, nonce = input().split()
+    # tekshiring
+  </script>
+  <script type="application/json" class="testlar">[{"in": "3\n1382e47f3670d17e Ali Vali 500 1\n986d3403fcd6018e Vali Gul 120 2\nf5b6dcfe584bab7c Gul Sami 900 3", "out": "Jami buzilgan: 0"}, {"in": "3\n1382e47f3670d17e Ali Vali 500 1\n986d3403fcd6018e Vali Gul 1200 2\nf5b6dcfe584bab7c Gul Sami 900 4", "out": "BUZILGAN: 986d3403fcd6018e\nBUZILGAN: f5b6dcfe584bab7c\nJami buzilgan: 2"}]</script>
+  <script type="text/plain" class="yechim">
+import hashlib
+n = int(input())
+buzilgan = 0
+for _ in range(n):
+    txid, kim, kimga, summa, nonce = input().split()
+    h = hashlib.sha256(f"{kim}|{kimga}|{summa}|{nonce}".encode()).hexdigest()[:16]
+    if h != txid:
+        print("BUZILGAN:", txid)
+        buzilgan += 1
+print("Jami buzilgan:", buzilgan)
+  </script></div>
+
+  <h3>Merkle isboti: SPV mijoz qanday ishlaydi</h3>
+  <p>Telefoningizdagi yengil hamyon butun blokcheynni (yuzlab gigabayt) yuklamaydi. U faqat blok sarlavhalarini saqlaydi va to‘liq tugundan so‘raydi: «mening tranzaksiyam shu blokdami?» Tugun javobga <b>Merkle isbotini</b> qo‘shadi — tranzaksiyadan ildizgacha yo‘ldagi qo‘shni xeshlar. Hamyon ildizni qayta hisoblab, sarlavhadagi ildiz bilan solishtiradi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 640 210" role="img" aria-label="Merkle isboti yo‘li">
+      <g font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">
+        <rect x="270" y="10" width="100" height="30" rx="7" fill="#FBBF2433" stroke="#FBBF24"/><text x="320" y="30" fill="#FBBF24">ildiz</text>
+        <rect x="120" y="70" width="100" height="30" rx="7" fill="#38BDF833" stroke="#38BDF8"/><text x="170" y="90" fill="#38BDF8">H01</text>
+        <rect x="420" y="70" width="100" height="30" rx="7" fill="#0B1418" stroke="#22E3A0"/><text x="470" y="90" fill="#22E3A0">H23</text>
+        <rect x="370" y="125" width="80" height="30" rx="7" fill="#38BDF833" stroke="#38BDF8"/><text x="410" y="145" fill="#38BDF8">H2</text>
+        <rect x="490" y="125" width="80" height="30" rx="7" fill="#0B1418" stroke="#22E3A0"/><text x="530" y="145" fill="#22E3A0">H3</text>
+        <rect x="490" y="172" width="80" height="28" rx="7" fill="#22E3A033" stroke="#22E3A0"/><text x="530" y="191" fill="#22E3A0">tx3</text>
+        <g stroke="#A7B4BC" stroke-width="1.5"><line x1="170" y1="70" x2="300" y2="40"/><line x1="470" y1="70" x2="340" y2="40"/><line x1="410" y1="125" x2="455" y2="100"/><line x1="530" y1="125" x2="485" y2="100"/><line x1="530" y1="172" x2="530" y2="155"/></g>
+      </g>
+      <g font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#A7B4BC"><text x="20" y="150">Isbot: [L H2, L H01]</text><text x="20" y="170">Hamyon hisoblaydi: H3 = H(tx3),</text><text x="20" y="188">H23 = H(H2 + H3), ildiz = H(H01 + H23)</text></g>
+    </svg>
+    <figcaption><b>8.1-rasm.</b> tx3 uchun isbot: ko‘k xeshlar tugundan keladi, yashillarini hamyon o‘zi hisoblaydi</figcaption>
+  </figure>
+  <div class="w-py" data-title="4. Merkle isbotini tekshirish" data-stdin="t5\n3\nL a2f1a68a3cf7bab14245ba34e6a348b6822aceb4a9ec7ad04a86c2c93ca1a28a\nR 62e73375386730a44475e34f6ec6b491a0c74470b0ce2c5841c98e95f2ca57d7\nL a79134c800968a0a3abc8ea21812dc7eb31114e472b50d3627b0abb58b07b4c7\n92875584ae6e1202326b6739b0dcfa7cce9f2207fb348918bdd322079408ab80" data-rows="16" data-desc="Kiritish: tranzaksiya matni, isbot qadamlari soni k, k qator «L|R qo‘shni_xesh», kutilgan ildiz (64 belgi). h = H(tx); «L» da h = H(qo‘shni + h), «R» da h = H(h + qo‘shni). «ildiz: dastlabki 16 belgi» va mos bo‘lsa «ISBOT TO‘G‘RI», aks holda «ISBOT XATO».">
+  <script type="text/plain" class="kod">
+import hashlib
+def H(s):
+    return hashlib.sha256(s.encode()).hexdigest()
+tx = input()
+k = int(input())
+h = H(tx)
+# isbot qadamlarini qo'llang
+  </script>
+  <script type="application/json" class="testlar">[{"in": "t5\n3\nL a2f1a68a3cf7bab14245ba34e6a348b6822aceb4a9ec7ad04a86c2c93ca1a28a\nR 62e73375386730a44475e34f6ec6b491a0c74470b0ce2c5841c98e95f2ca57d7\nL a79134c800968a0a3abc8ea21812dc7eb31114e472b50d3627b0abb58b07b4c7\n92875584ae6e1202326b6739b0dcfa7cce9f2207fb348918bdd322079408ab80", "out": "ildiz: 92875584ae6e1202\nISBOT TO‘G‘RI"}, {"in": "t5x\n3\nL a2f1a68a3cf7bab14245ba34e6a348b6822aceb4a9ec7ad04a86c2c93ca1a28a\nR 62e73375386730a44475e34f6ec6b491a0c74470b0ce2c5841c98e95f2ca57d7\nL a79134c800968a0a3abc8ea21812dc7eb31114e472b50d3627b0abb58b07b4c7\n92875584ae6e1202326b6739b0dcfa7cce9f2207fb348918bdd322079408ab80", "out": "ildiz: 46fb7d3b017e954c\nISBOT XATO"}, {"in": "A\n2\nR df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c\nR 26b5aabe804fe5d533c663dea833e8078188376ce5ca2b5c3371d09ef6b0657b\n50a504831bd50fee3581d287168a85a8dcdd6aa777ffd0fe35e37290268a0153", "out": "ildiz: 50a504831bd50fee\nISBOT TO‘G‘RI"}]</script>
+  <script type="text/plain" class="yechim">
+import hashlib
+def H(s):
+    return hashlib.sha256(s.encode()).hexdigest()
+tx = input()
+k = int(input())
+h = H(tx)
+for _ in range(k):
+    tomon, qoshni = input().split()
+    if tomon == "L":
+        h = H(qoshni + h)
+    else:
+        h = H(h + qoshni)
+ildiz = input()
+print("ildiz:", h[:16])
+print("ISBOT TO‘G‘RI" if h == ildiz else "ISBOT XATO")
+  </script></div>
+  <div class="callout warn"><span class="ct">Xavfsizlik nozikligi</span><p>Bitcoin’ning Merkle daraxtida toq sathda oxirgi elementni takrorlash qoidasi bir xil ildizli ikki xil tranzaksiyalar ro‘yxatini yasashga imkon bergan (CVE-2012-2459) — tugunlar buni qo‘shimcha tekshiruv bilan yopgan. Zamonaviy sxemalar (masalan, RFC 6962 Certificate Transparency) barglar va ichki tugunlarni turli prefiks bilan xeshlaydi: <code>H(0x00 ‖ barg)</code>, <code>H(0x01 ‖ chap ‖ o‘ng)</code>. Saboq: hatto to‘g‘ri xesh funksiyasi ham noto‘g‘ri <b>qurilmada</b> zaif bo‘lishi mumkin.</p></div>
+</section>
+
+<section class="sec" data-toc="O‘zgarishni aniqlash" data-sub="8.4-mavzu">
+  <h2>Tranzaksiyaga o‘zgartirish kiritilganda xesh qiymatining o‘zgarishini aniqlash</h2>
+  <p class="lead-p">«100» ni «900» ga almashtirdik — bitta belgi, bor-yo‘g‘i bir necha bit. Xeshda nechta bit o‘zgaradi? Va Merkle daraxtida qaysi tugunlar «qizaradi»?</p>
+  <h3>Yaxlitlik laboratoriyasi</h3>
+  <div class="card" id="a08-lab">
+    <style>
+      #a08-lab .a08-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+      #a08-lab input[type=text]{width:100%;box-sizing:border-box;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .86rem var(--f-mono)}
+      #a08-lab .a08-grid{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;margin:10px 0;max-width:560px}
+      #a08-lab .a08-grid span{aspect-ratio:1/1;border-radius:2px;background:var(--surface-2)}
+      #a08-lab .a08-grid span.d{background:var(--bad)}
+      #a08-lab .a08-o{padding:10px 12px;border-radius:10px;background:var(--surface-2);font:500 .84rem var(--f-mono);white-space:pre-wrap;word-break:break-all}
+      #a08-lab .a08-tx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+      @media (max-width:600px){#a08-lab .a08-tx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      #a08-lab svg.a08-sv{width:100%;max-width:640px;display:block}
+      #a08-lab h5{margin:16px 0 4px;font:700 .95rem var(--f-mono);color:var(--accent)}
+    </style>
+    <h4 style="margin-top:0">:ik-qidiruv: Ko‘chki effekti va Merkle daraxti</h4>
+    <h5>1. Ikki matn xeshi bitlar darajasida</h5>
+    <div class="a08-in"><input type="text" class="a08-a" value="Ali -> Vali: 100" aria-label="Asl matn"><input type="text" class="a08-b" value="Ali -> Vali: 900" aria-label="O‘zgartirilgan matn"></div>
+    <div class="a08-grid"></div>
+    <div class="a08-o a08-o1"></div>
+    <h5>2. Merkle daraxti: istalgan tranzaksiyani o‘zgartiring</h5>
+    <div class="a08-tx"></div>
+    <svg class="a08-sv" viewBox="0 0 640 230" role="img" aria-label="Merkle daraxti"></svg>
+    <div class="a08-o a08-o2"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a08-lab'); if(!w) return;
+    var KK=[],HH=[];(function(){var c=0,p=2;function ip(x){for(var d=2;d*d<=x;d++)if(x%d===0)return false;return true}function fr(x){return ((x-Math.floor(x))*4294967296)|0}while(c<64){if(ip(p)){if(c<8)HH[c]=fr(Math.pow(p,0.5));KK[c]=fr(Math.pow(p,1/3));c++}p++}})();
+    function R(x,n){return (x>>>n)|(x<<(32-n))}
+    function sha(s){var m=new TextEncoder().encode(s),l=m.length,n=((l+72)>>6)<<6,B=new Uint8Array(n);B.set(m);B[l]=128;var dv=new DataView(B.buffer);dv.setUint32(n-4,(l*8)>>>0);dv.setUint32(n-8,Math.floor(l/536870912));var H=HH.slice(),W=new Array(64);for(var o=0;o<n;o+=64){for(var t=0;t<16;t++)W[t]=dv.getUint32(o+t*4);for(t=16;t<64;t++){var x=W[t-15],y=W[t-2];W[t]=(W[t-16]+(R(x,7)^R(x,18)^(x>>>3))+W[t-7]+(R(y,17)^R(y,19)^(y>>>10)))|0}var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];for(t=0;t<64;t++){var T1=(h+(R(e,6)^R(e,11)^R(e,25))+((e&f)^(~e&g))+KK[t]+W[t])|0,T2=((R(a,2)^R(a,13)^R(a,22))+((a&b)^(a&c)^(b&c)))|0;h=g;g=f;f=e;e=(d+T1)|0;d=c;c=b;b=a;a=(T1+T2)|0}H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}return H.map(function(v){return ('00000000'+(v>>>0).toString(16)).slice(-8)}).join('')}
+    window.a08sha=sha;
+    function bits(hx){var s='';for(var i=0;i<hx.length;i++)s+=('000'+parseInt(hx[i],16).toString(2)).slice(-4);return s}
+    function av(){
+      var a=w.querySelector('.a08-a').value,b=w.querySelector('.a08-b').value,ha=sha(a),hb=sha(b),ba=bits(ha),bb=bits(hb),d=0,h='';
+      for(var i=0;i<256;i++){var x=ba[i]!==bb[i];if(x)d++;h+='<span'+(x?' class="d"':'')+'></span>';}
+      w.querySelector('.a08-grid').innerHTML=h;
+      w.querySelector('.a08-o1').textContent='H(1) = '+ha+'\nH(2) = '+hb+'\nFarqli bitlar: '+d+' / 256 ('+(d/256*100).toFixed(1)+' %) — qizil kataklar. Ideal xesh uchun kutilgan qiymat ≈ 128 (50 %).';
+    }
+    w.querySelector('.a08-a').addEventListener('input',av); w.querySelector('.a08-b').addEventListener('input',av); av();
+    var ASL=['Ali>Vali 100','Vali>Gul 20','Gul>Sami 75','Sami>Ali 10','Ali>Gul 5','Vali>Sami 40','Gul>Ali 60','Sami>Vali 15'];
+    w.querySelector('.a08-tx').innerHTML=ASL.map(function(t,i){return '<input type="text" data-i="'+i+'" aria-label="tx'+i+'">'}).join('');
+    w.querySelectorAll('.a08-tx input').forEach(function(el){el.value=ASL[+el.getAttribute('data-i')]});
+    function tree(tx){var L=[tx.map(sha)];while(L[L.length-1].length>1){var s=L[L.length-1],n=[];for(var i=0;i<s.length;i+=2)n.push(sha(s[i]+s[i+1]));L.push(n)}return L}
+    var T0=tree(ASL);
+    function mk(){
+      var tx=[].map.call(w.querySelectorAll('.a08-tx input'),function(e){return e.value}),T=tree(tx),h='',lv=T.length,ch=0;
+      var Y=[190,130,70,15];
+      for(var l=0;l<lv;l++){var n=T[l].length;for(var i=0;i<n;i++){var cx=640*(i+0.5)/n,cy=Y[l],bad=T[l][i]!==T0[l][i];if(bad)ch++;
+        if(l>0){[2*i,2*i+1].forEach(function(c){var px=640*(c+0.5)/(n*2);h+='<line x1="'+cx+'" y1="'+(cy+28)+'" x2="'+px+'" y2="'+Y[l-1]+'" stroke="'+(T[l-1][c]!==T0[l-1][c]?'#FB7185':'#A7B4BC')+'" stroke-opacity=".6"/>'});}
+        var wd=l===lv-1?110:70;
+        h+='<rect x="'+(cx-wd/2)+'" y="'+cy+'" width="'+wd+'" height="28" rx="6" fill="'+(bad?'#FB718533':'#22E3A022')+'" stroke="'+(bad?'#FB7185':'#22E3A0')+'"/><text x="'+cx+'" y="'+(cy+18)+'" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="'+(bad?'#FB7185':'#22E3A0')+'">'+(l===lv-1?'ildiz ':'')+T[l][i].slice(0,6)+'</text>';}}
+      w.querySelector('.a08-sv').innerHTML=h;
+      var changed=[];tx.forEach(function(t,i){if(t!==ASL[i])changed.push(i)});
+      w.querySelector('.a08-o2').textContent=(changed.length?'O‘zgargan tranzaksiyalar: '+changed.map(function(i){return 'tx'+i}).join(', ')+'\nQizargan tugunlar: '+ch+' ta (15 tadan). Har bir o‘zgargan barg uchun yo‘l: barg → … → ildiz = '+lv+' ta tugun.\nAuditor tepadan pastga tushib, faqat qizil tarmoq bo‘ylab yursa, o‘zgarishni '+(lv)+' qadamda topadi.':'Daraxt asl holatda. Ildiz: '+T[lv-1][0].slice(0,16)+'…\nIstalgan tranzaksiya maydonida bitta belgini o‘zgartiring.');
+    }
+    w.querySelector('.a08-tx').addEventListener('input',mk); mk();
+  })();
+  </script>
+  <div class="w-trials" data-title="Laboratoriyada bashorat qiling"><script type="application/json">
+  [{"t":"Bitta belgi","task":"<p>1-qismda «100» ni «900» ga o‘zgartirilgan holatni ko‘ring, keyin ikkinchi matnni birinchisiga to‘liq tenglashtiring.</p>","predict":{"q":"Farqli bitlar qancha bo‘ladi?","o":["≈ 128 va matnlar tenglashganda 0","Faqat 1–2 bit","Har doim 256","Har doim aniq 128"],"a":0},"result":"Taxminan 120–140 bit; teng matnlarda 0.","why":"Xesh deterministik (bir xil kirish → bir xil chiqish), lekin kichik o‘zgarishga tasodifiy ko‘rinadigan katta o‘zgarish bilan javob beradi."},
+   {"t":"Daraxtda nechta tugun qizaradi?","task":"<p>2-qismda faqat tx5 ni o‘zgartiring.</p>","predict":{"q":"Nechta tugun qizil bo‘ladi?","o":["4 ta (barg + 2 ichki + ildiz)","15 ta","1 ta","8 ta"],"a":0},"result":"4 ta tugun.","why":"Faqat bargdan ildizgacha bo‘lgan yo‘l o‘zgaradi: log₂8 + 1 = 4. Qolgan 11 tugun o‘zgarmaydi — shuning uchun daraxtni qisman qayta hisoblash ham mumkin."}]
+  </script></div>
+
+  <div class="w-py" data-title="5. Ko‘chki effektini o‘lchash" data-stdin="Ali Vali 100\nAli Vali 900" data-rows="10" data-desc="Ikki qator matn kiritiladi. Ikkala SHA-256 xeshni butun songa aylantirib (int(hex, 16)), XOR qiling va 1 bitlarni sanang. «Farqli bitlar: k» va «Ulush: p %» (1 xona) chiqaring.">
+  <script type="text/plain" class="kod">
+import hashlib
+a = input()
+b = input()
+# hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in": "Ali Vali 100\nAli Vali 900", "out": "Farqli bitlar: 138\nUlush: 53.9 %"}, {"in": "salom\nSalom", "out": "Farqli bitlar: 125\nUlush: 48.8 %"}, {"in": "abc\nabc", "out": "Farqli bitlar: 0\nUlush: 0.0 %"}]</script>
+  <script type="text/plain" class="yechim">
+import hashlib
+a = input()
+b = input()
+x = int(hashlib.sha256(a.encode()).hexdigest(), 16)
+y = int(hashlib.sha256(b.encode()).hexdigest(), 16)
+farq = bin(x ^ y).count("1")
+print("Farqli bitlar:", farq)
+print(f"Ulush: {farq / 256 * 100:.1f} %")
+  </script></div>
+
+  <div class="w-py" data-title="6. O‘zgargan tranzaksiyani Merkle bo‘yicha qidirish" data-stdin="8\nt0\nt1\nt2\nt3\nt4\nt5\nt6\nt7\nt0\nt1\nt2\nt3\nt4\nt5*\nt6\nt7" data-rows="22" data-desc="Kiritish: n (2 ning darajasi), n ta asl tranzaksiya, n ta tekshiriladigan tranzaksiya. Ikkala daraxtni barcha sathlari bilan quring. Ildizlar teng bo‘lsa «O‘zgarish yo‘q». Aks holda ildizdan pastga tushing: j-tugunning chap bolasi (2j) farq qilsa unga, aks holda o‘ng bolasiga (2j+1) o‘ting va «sath s: tugun j» chiqaring (s — sath raqami, barglar 0). Oxirida «O‘zgargan tranzaksiya: j» va «Solishtirishlar: c» (ildiz + har sathda bittadan).">
+  <script type="text/plain" class="kod">
+import hashlib
+def H(s):
+    return hashlib.sha256(s.encode()).hexdigest()
+def daraxt(tx):
+    sathlar = [[H(t) for t in tx]]
+    # yuqoriga qarab sathlarni qo'shing
+    return sathlar
+n = int(input())
+asl = [input() for _ in range(n)]
+yangi = [input() for _ in range(n)]
+  </script>
+  <script type="application/json" class="testlar">[{"in": "8\nt0\nt1\nt2\nt3\nt4\nt5\nt6\nt7\nt0\nt1\nt2\nt3\nt4\nt5*\nt6\nt7", "out": "sath 2: tugun 1\nsath 1: tugun 2\nsath 0: tugun 5\nO‘zgargan tranzaksiya: 5\nSolishtirishlar: 4"}, {"in": "4\nA\nB\nC\nD\nA\nB\nC\nD", "out": "O‘zgarish yo‘q"}, {"in": "4\nA\nB\nC\nD\nX\nB\nC\nD", "out": "sath 1: tugun 0\nsath 0: tugun 0\nO‘zgargan tranzaksiya: 0\nSolishtirishlar: 3"}]</script>
+  <script type="text/plain" class="yechim">
+import hashlib
+def H(s):
+    return hashlib.sha256(s.encode()).hexdigest()
+def daraxt(tx):
+    sathlar = [[H(t) for t in tx]]
+    while len(sathlar[-1]) > 1:
+        s = sathlar[-1]
+        sathlar.append([H(s[i] + s[i + 1]) for i in range(0, len(s), 2)])
+    return sathlar
+n = int(input())
+asl = [input() for _ in range(n)]
+yangi = [input() for _ in range(n)]
+A, B = daraxt(asl), daraxt(yangi)
+if A[-1][0] == B[-1][0]:
+    print("O‘zgarish yo‘q")
+else:
+    j = 0
+    solishtirish = 1
+    for sath in range(len(A) - 2, -1, -1):
+        chap = 2 * j
+        solishtirish += 1
+        if A[sath][chap] != B[sath][chap]:
+            j = chap
+        else:
+            j = chap + 1
+        print(f"sath {sath}: tugun {j}")
+    print("O‘zgargan tranzaksiya:", j)
+    print("Solishtirishlar:", solishtirish)
+  </script></div>
+  <p><b>Tahlil:</b> 8 ta yozuvda 4 ta solishtirish, million yozuvda ≈ 21 ta. Taqsimlangan ma’lumotlar bazalari (masalan, Cassandra va DynamoDB uslubidagi tizimlar) replikalar orasidagi farqni aynan shu g‘oya — <b>Merkle daraxtlari bilan «anti-entropiya»</b> orqali topadi: butun jadvalni tarmoq bo‘ylab yubormasdan, faqat farq qilgan shoxlar almashinadi.</p>
+</section>
+
+<section class="sec" data-toc="O‘zgarmaslikni baholash" data-sub="8.5-mavzu">
+  <h2>Blokcheynda ma’lumotlarning o‘zgarmasligi va tranzaksiyalar yaxlitligini amaliy jihatdan baholash</h2>
+  <p class="lead-p">«O‘zgarmas» — mutlaq so‘z. Muhandis esa narxda o‘ylaydi: k-blokdagi tranzaksiyani o‘zgartirish uchun hujumchi qancha xesh hisoblashi va qancha vaqt sarflashi kerak?</p>
+  <div class="table-wrap"><div class="cap">8.3-jadval. Buzish narxi modeli</div>
+  <table><thead><tr><th>Kattalik</th><th>Formula</th></tr></thead><tbody>
+    <tr><td>Qayta qaziladigan bloklar (bloklar 1..L, buzilgan blok k)</td><td>B = L − k + 1</td></tr>
+    <tr><td>Kerakli xeshlar (o‘rtacha)</td><td>N = B · 16<sup>d</sup></td></tr>
+    <tr><td>Vaqt (K ta parallel qurilma, har biri H xesh/s)</td><td>t = N / (H · K)</td></tr>
+  </tbody></table></div>
+  <div class="w-py" data-title="7. Zanjirni buzish narxi" data-stdin="100\n95\n4\n1000000\n1" data-rows="12" data-desc="Kiritish: L, k, d, H (bitta qurilma tezligi, xesh/s), K (qurilmalar soni). «Qayta qaziladigan bloklar: B», «Kerakli xeshlar: N», «Vaqt: t s» (1 xona) chiqaring.">
+  <script type="text/plain" class="kod">
+L = int(input())
+k = int(input())
+d = int(input())
+H = int(input())
+K = int(input())
+# hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in": "100\n95\n4\n1000000\n1", "out": "Qayta qaziladigan bloklar: 6\nKerakli xeshlar: 393216\nVaqt: 0.4 s"}, {"in": "100\n1\n5\n1000000\n8", "out": "Qayta qaziladigan bloklar: 100\nKerakli xeshlar: 104857600\nVaqt: 13.1 s"}, {"in": "10\n10\n2\n256\n1", "out": "Qayta qaziladigan bloklar: 1\nKerakli xeshlar: 256\nVaqt: 1.0 s"}]</script>
+  <script type="text/plain" class="yechim">
+L = int(input())
+k = int(input())
+d = int(input())
+H = int(input())
+K = int(input())
+bloklar = L - k + 1
+xesh = bloklar * 16 ** d
+vaqt = xesh / (H * K)
+print("Qayta qaziladigan bloklar:", bloklar)
+print("Kerakli xeshlar:", xesh)
+print(f"Vaqt: {vaqt:.1f} s")
+  </script></div>
+  <div class="callout warn"><span class="ct">Modelning cheklovi</span><p>Bizning o‘quv zanjirimizda (d = 4–5) bir necha GPU zanjirni soniyalarda qayta yozadi — demak, <b>past murakkablikdagi blokcheyn o‘zgarmas emas</b>. Real tarmoqda esa ikkita qo‘shimcha omil bor: (1) murakkablik shunchalik yuqoriki, butun tarmoq bitta blok uchun o‘rtacha 10 daqiqa ishlaydi; (2) hujumchi bu vaqtda <b>halol tarmoqdan oldinga o‘tishi</b> kerak — u qayta qazigan paytda zanjir uzayib boradi. Shuning uchun xulosa: o‘zgarmaslik = hujumchi quvvati / tarmoq quvvati nisbati, xesh funksiyasining o‘zi emas.</p></div>
+  <h3>Namunaviy baholash</h3>
+  <ul class="checklist">
+    <li data-pts="1">Barcha txid’lar qayta hisoblangan va mos (3-topshiriq).</li>
+    <li data-pts="1">Balanslar qayta o‘ynalgan, ikki marta sarflash va takror yo‘q (2-topshiriq).</li>
+    <li data-pts="1">Merkle ildizi sarlavhadagi bilan mos; tanlangan tranzaksiyalar uchun isbot tekshirilgan (4-topshiriq).</li>
+    <li data-pts="1">Bloklar zanjiri yaroqli (7-amaliyot validatori).</li>
+    <li data-pts="1">Buzish narxi hujumchining real resurslari bilan solishtirilgan (7-topshiriq).</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Merkle juftini <code>H(a) + H(b)</code> deb olish (qayta xeshlamaslik)</td><td>Ildiz o‘rniga uzun qator, isbot ishlamaydi</td><td><code>H(a_hex + b_hex)</code></td></tr>
+    <tr><td>Isbotda L/R tomonni chalkashtirish</td><td>To‘g‘ri isbot «XATO» chiqadi</td><td>L — qo‘shni chapda: <code>H(qo‘shni + h)</code></td></tr>
+    <tr><td>Balansni tranzaksiyalar tartibisiz hisoblash</td><td>Ikki marta sarflash o‘tib ketadi</td><td>Kelishilgan tartibda ketma-ket qo‘llash</td></tr>
+    <tr><td>Rad etilgan txid’ni «ko‘rilgan»larga qo‘shish</td><td>Keyinroq kelgan haqiqiy tranzaksiya rad etiladi</td><td>Faqat qabul qilinganlarni eslab qolish</td></tr>
+    <tr><td>Bitlarni hex belgilar bo‘yicha sanash</td><td>Farq 64 dan oshmaydi, effekt noto‘g‘ri o‘lchanadi</td><td>256 bit bo‘yicha XOR va <code>count("1")</code></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: Merkle ildizini parallel hisoblash</h3>
+    <p>Blokda n ta tranzaksiya (n — 2 ning darajasi). K ta ishchi (K ham 2 ning darajasi, K ≤ n) tranzaksiyalarni teng uzluksiz bo‘laklarga bo‘ladi, har biri o‘z bo‘lagining <b>qism-ildizini</b> hisoblaydi (map), so‘ng qism-ildizlardan umumiy ildiz yig‘iladi (reduce). Kiritish: n, K, n ta tranzaksiya. <span class="xp">+60 XP</span></p>
+    <ul>
+      <li>Har ishchi uchun: <code>ishchi i: qism_ildizning dastlabki 12 belgisi</code>.</li>
+      <li><code>ildiz: umumiy ildizning dastlabki 16 belgisi</code>.</li>
+      <li>Ketma-ket hisoblangan ildiz bilan solishtirib: <code>MOS</code> yoki <code>MOS EMAS</code>.</li>
+    </ul>
+    <div class="w-py" data-title="Parallel Merkle" data-stdin="8\n4\nt0\nt1\nt2\nt3\nt4\nt5\nt6\nt7" data-rows="22">
+    <script type="text/plain" class="kod">
+import hashlib
+def H(s):
+    return hashlib.sha256(s.encode()).hexdigest()
+def ildiz(sath):
+    # xesh ro'yxatidan ildizni hisoblang
+    pass
+n = int(input())
+K = int(input())
+tx = [input() for _ in range(n)]
+    </script>
+    <script type="application/json" class="testlar">[{"in": "8\n4\nt0\nt1\nt2\nt3\nt4\nt5\nt6\nt7", "out": "ishchi 1: cc8c9ffdcd41\nishchi 2: 8d7d50e88904\nishchi 3: 2aca4beb7457\nishchi 4: 62e733753867\nildiz: 92875584ae6e1202\nMOS"}, {"in": "8\n1\nt0\nt1\nt2\nt3\nt4\nt5\nt6\nt7", "out": "ishchi 1: 92875584ae6e\nildiz: 92875584ae6e1202\nMOS"}, {"in": "4\n2\nA\nB\nC\nD", "out": "ishchi 1: b30ab174f745\nishchi 2: 26b5aabe804f\nildiz: 50a504831bd50fee\nMOS"}]</script>
+    <script type="text/plain" class="yechim">
+import hashlib
+def H(s):
+    return hashlib.sha256(s.encode()).hexdigest()
+def ildiz(sath):
+    while len(sath) > 1:
+        sath = [H(sath[i] + sath[i + 1]) for i in range(0, len(sath), 2)]
+    return sath[0]
+n = int(input())
+K = int(input())
+tx = [input() for _ in range(n)]
+olcham = n // K
+qism = []
+for i in range(K):
+    bolak = tx[i * olcham:(i + 1) * olcham]
+    r = ildiz([H(t) for t in bolak])
+    qism.append(r)
+    print(f"ishchi {i + 1}: {r[:12]}")
+parallel = ildiz(qism)
+ketma = ildiz([H(t) for t in tx])
+print("ildiz:", parallel[:16])
+print("MOS" if parallel == ketma else "MOS EMAS")
+    </script></div>
+    <p><b>Muhokama:</b> n = 2²⁰ va K = 16 bo‘lsa, har ishchi taxminan 2·2¹⁶ xesh hisoblaydi, reduce bosqichi esa atigi 15 ta — ketma-ket qism juda kichik, tezlanish K ga yaqin. Nima uchun K va bo‘lak o‘lchami 2 ning darajasi bo‘lishi kerak? Agar bo‘laklar daraxt tugunlariga to‘g‘ri kelmasa (masalan, n = 8, K = 3), qism-ildizlarni birlashtirish natijasi ketma-ket ildizdan farq qiladi — tekshirib ko‘ring.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"4096 ta tranzaksiyali blokda Merkle isboti nechta xeshdan iborat?","o":["12","4096","64","2048"],"a":0,"e":"log₂4096 = 12."},
+   {"q":"Bitta belgi o‘zgarganda SHA-256 da o‘rtacha nechta bit o‘zgaradi?","o":["≈ 128","1","8","256"],"a":0,"e":"Ko‘chki effekti — taxminan yarmi."},
+   {"q":"Balans tekshiruvini tranzaksiyalar bo‘yicha parallellashtirishda asosiy muammo?","o":["Natija tranzaksiyalar tartibiga bog‘liq","Xesh juda sekin","Merkle daraxti kerak emas","Hech qanday muammo yo‘q"],"a":0,"e":"Bir hisobga tegishli tranzaksiyalar bitta ishchida ketma-ket bajarilishi kerak."},
+   {"q":"8 ta bargli daraxtda bitta barg o‘zgarsa, nechta tugun o‘zgaradi?","o":["4","8","15","1"],"a":0,"e":"Barg, ikki ichki tugun va ildiz."},
+   {"q":"Past murakkablikdagi xususiy blokcheyn nima uchun «o‘zgarmas» emas?","o":["Qayta qazish arzon — bir necha qurilma zanjirni tez qayta yozadi","SHA-256 buzilgan","Merkle daraxti yo‘q","Tranzaksiyalar imzolangan"],"a":0,"e":"O‘zgarmaslik hujum narxiga tayanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Blokcheyn yaxlitligi qaysi qatlamlarda va qanday mexanizmlar bilan ta’minlanadi?</summary><p>Tranzaksiya (txid, imzo), blok tarkibi (Merkle ildizi), blok (sarlavha xeshi, PoW), zanjir (oldingi xesh), tarmoq (konsensus, ko‘p nusxa).</p></details>
+    <details class="qa"><summary>txid’ni qayta hisoblash qanday o‘zgarishlarni aniqlaydi?</summary><p>Tranzaksiya mazmunining istalgan o‘zgarishini: summa, oluvchi, yuboruvchi, nonce.</p></details>
+    <details class="qa"><summary>Ikki marta sarflash qanday aniqlanadi?</summary><p>Tranzaksiyalarni kelishilgan tartibda qo‘llab, balans yetarliligini va txid takrorlanmasligini tekshirish orqali (UTXO modelida — chiqish avval sarflanmaganini).</p></details>
+    <details class="qa"><summary>Merkle isboti nima va u nima uchun samarali?</summary><p>Bargdan ildizgacha yo‘ldagi qo‘shni xeshlar; hajmi log₂n, shuning uchun yengil mijoz butun blokni yuklamasdan tekshiradi.</p></details>
+    <details class="qa"><summary>Ko‘chki effekti nima va uni qanday o‘lchash mumkin?</summary><p>Kichik kirish o‘zgarishi chiqish bitlarining ≈ 50 % ini o‘zgartirishi; ikki xeshning XOR’idagi 1 bitlar soni (Hamming masofasi) bilan o‘lchanadi.</p></details>
+    <details class="qa"><summary>Ikki reyestrdagi o‘zgargan yozuvni Merkle daraxti yordamida qanday topish mumkin?</summary><p>Ildizdan boshlab farq qilgan bolaga tushish: log₂n + 1 solishtirish.</p></details>
+    <details class="qa"><summary>Zanjirni buzish narxi qanday baholanadi va undan qanday xulosa chiqadi?</summary><p>(L − k + 1)·16^d xesh va t = N/(H·K) vaqt; o‘zgarmaslik hujumchi quvvatining tarmoq quvvatiga nisbatiga bog‘liq.</p></details>
+    <details class="qa"><summary>Merkle ildizini parallel hisoblashda qanday shart bajarilishi kerak?</summary><p>Bo‘laklar daraxt tugunlariga mos bo‘lishi (o‘lchami 2 ning darajasi); shunda map — qism-ildizlar, reduce — ulardan umumiy ildiz.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (8 soat): <b>«Katta hajmdagi xavfsizlik ma’lumotlarini parallel va taqsimlangan qayta ishlash»</b>.</p>
+  <p>Ushbu amaliyot bilan bog‘lab bajaring: variantingizdagi ma’lumotlar to‘plami uchun (1) kamida 16 ta yozuvdan iborat «blok» tuzing va txid’larini hisoblang; (2) 2 ta yozuvni o‘zgartirib, 3- va 6-topshiriq dasturlari bilan aniqlang (6-topshiriqni bir nechta o‘zgarishni topadigan qilib kengaytiring); (3) Boss level dasturi bilan Merkle ildizini K = 1, 2, 4, 8 da hisoblang va vaqtni o‘lchang (<code>time.perf_counter</code>); (4) million yozuvli jurnal uchun parallel yaxlitlik auditi sxemasini tuzing: bo‘laklash, ishchilar, reduce, kutilgan tezlanish.</p>
+  <div class="w-variant" data-title="Individual topshiriq: ma’lumotlar to‘plami"><script type="application/json">
+  ["Bank kartalari o‘rtasidagi o‘tkazmalar","Universitet baholar jurnali (fan, talaba, ball)","Ombor kirim-chiqim yozuvlari","Firewall loglari (manba IP, port, harakat)","Elektron hujjat aylanishi (hujjat, imzolovchi, sana)","Dorixona retsept yozuvlari","Avtobus chiptasi to‘lovlari","Kommunal to‘lovlar (hisob raqami, summa, oy)","Server login jurnali (foydalanuvchi, vaqt, natija)","Yetkazib berish buyurtmalari","Kriptohamyon tranzaksiyalari","Sport musobaqasi natijalari protokoli"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Blok va txid’lar to‘g‘ri tuzilgan</td><td>1</td></tr>
+    <tr><td>O‘zgarishlar aniqlangan, 6-topshiriq kengaytirilgan</td><td>1,5</td></tr>
+    <tr><td>Parallel Merkle o‘lchovlari va tahlili</td><td>1,5</td></tr>
+    <tr><td>Million yozuvli audit sxemasi asoslangan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Qatlamlar</b>txid → Merkle ildizi → blok xeshi → zanjir → konsensus.</div>
+    <div><b>Tahlil</b>Hajm va komissiya parallel; balans tekshiruvi tartibga bog‘liq.</div>
+    <div><b>txid</b>Qayta hisoblash — eng oddiy va eng ishonchli tekshiruv.</div>
+    <div><b>Merkle isboti</b>log₂n xesh bilan «tranzaksiya shu blokda» degan isbot.</div>
+    <div><b>Ko‘chki</b>Bitta belgi → ≈ 128 bit o‘zgaradi; xesh «qayer»ni aytmaydi.</div>
+    <div><b>Qidiruv</b>Merkle bo‘ylab o‘zgarishni log₂n + 1 solishtirishda topish (anti-entropiya).</div>
+    <div><b>O‘zgarmaslik</b>Hujum narxi: (L − k + 1)·16^d xesh; xavfsizlik — quvvatlar nisbati.</div>
+  </div>
+</section>

@@ -1,0 +1,561 @@
+<!--meta
+{
+  "lead": "Bitta serverni himoyalash — bitta eshikni qulflash. Taqsimlangan tizim esa yuzlab eshigi, derazasi va bir-biri bilan doim «gaplashadigan» xonalari bor bino: tugunlar tarmoq orqali xabar almashadi, ma’lumot nusxalari turli joylarda yashaydi, umumiy soat yo‘q, istalgan tugun istalgan paytda o‘chib qolishi yoki yolg‘on gapirishi mumkin. Bu darsda taqsimlangan hisoblash tizimlarining o‘ziga xos xavfsizlik muammolarini — CIA triadasi, kvorum va Vizantiya xatolari, autentifikatsiya, sessiyalar, kirish nazorati va xavfsiz aloqa masalalarini simulyatorlar va brauzerdagi Python bilan tahlil qilasiz.",
+  "goals": [
+    "taqsimlangan hisoblash tizimini ta’riflab, uning xususiyatlari (shaffoflik, masshtablanuvchanlik, qisman nosozlik, umumiy soatning yo‘qligi) xavfsizlikka qanday ta’sir qilishini tushuntira olasiz",
+    "maxfiylik, yaxlitlik va mavjudlik muammolarini replikatsiya, kvorum (R + W > N) va Vizantiya chegarasi (n ≥ 3f + 1) orqali tahlil qila olasiz",
+    "k-of-n replikatsiyalangan tizim mavjudligini hisoblab, yillik to‘xtash vaqtini baholay olasiz",
+    "replikalarni xesh daraxti (Merkle) g‘oyasi bilan parallel solishtirib, farqli bloklarni topa olasiz",
+    "autentifikatsiya, sessiya, kirish nazorati va xavfsiz aloqa muammolarini (token o‘g‘irlash, replay, lateral movement, taqsimlangan rate limit) aniqlab, choralarini tanlay olasiz",
+    "Zero Trust, konfidensial hisoblash, gomomorf shifrlash, postkvant kriptografiya kabi istiqbolli yo‘nalishlarning mohiyatini izohlay olasiz"
+  ],
+  "z": "Ko‘p tugun — ko‘p eshik",
+  "pyto": "Bu darsning bosh qoidasi: <b>tarmoqqa ishonmang</b>. Har bir xabar o‘g‘irlanishi, o‘zgartirilishi, kechikishi yoki umuman yetib bormasligi mumkin deb loyihalang — shunda tizimingiz haqiqiy hayotda omon qoladi."
+}
+-->
+<div class="hook"><b class="q">500 ta serverdan bittasi «yolg‘on gapira» boshlasa, kim sezadi?</b><p>Payme yoki Click’da to‘lov tugmasini bosganingizda so‘rovingiz bitta kompyuterda emas, o‘nlab xizmatlar zanjirida ishlanadi: API shlyuzi, autentifikatsiya xizmati, firibgarlikka qarshi tekshiruv, hisob balansi, bildirishnomalar… Ularning har biri bir nechta nusxada (replika) turli serverlarda yashaydi. Endi tasavvur qiling: shu nusxalardan biri buzib kirilgan va balans haqida soxta javob qaytarmoqda. Yoki tarmoq ikkiga bo‘linib, ikki yarmi bir-biridan bexabar pul yechmoqda. Bugungi dars — aynan shunday, faqat taqsimlangan tizimlarga xos muammolar haqida.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atama ma’nosini o‘zingiz eslang, so‘ng kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Taqsimlangan tizim (distributed system)","d":"Foydalanuvchiga yagona izchil tizim bo‘lib ko‘rinadigan, tarmoq orqali faqat xabar almashib ishlaydigan mustaqil kompyuterlar (tugunlar) to‘plami (Tanenbaum ta’rifi)."},
+   {"t":"Tugun (node)","d":"Taqsimlangan tizimning alohida hisoblash elementi: server, konteyner, virtual mashina yoki qurilma."},
+   {"t":"Replika (replica)","d":"Ma’lumot yoki xizmatning boshqa tugundagi nusxasi. Mavjudlik va tezlikni oshiradi, lekin hujum yuzasini ham kengaytiradi."},
+   {"t":"Kvorum (quorum)","d":"Amal muvaffaqiyatli hisoblanishi uchun javob berishi shart bo‘lgan replikalar soni. R + W > N bo‘lsa, o‘qish albatta eng so‘nggi yozuvni ko‘radi."},
+   {"t":"Vizantiya xatosi (Byzantine fault)","d":"Tugun shunchaki o‘chmaydi, balki noto‘g‘ri, qarama-qarshi yoki zararli javob beradi (buzilgan yoki hujumchi boshqaradigan tugun). Bardosh berish uchun n ≥ 3f + 1 tugun kerak."},
+   {"t":"CAP teoremasi","d":"Tarmoq bo‘linganda (Partition) tizim izchillik (Consistency) va mavjudlikdan (Availability) faqat bittasini to‘liq saqlay oladi (Brewer, 2000; Gilbert va Lynch isboti, 2002)."},
+   {"t":"Sessiya (session)","d":"Autentifikatsiyadan keyin foydalanuvchi holatini bir nechta so‘rov davomida saqlovchi mexanizm: cookie, sessiya identifikatori yoki token."},
+   {"t":"Token (JWT)","d":"Imzolangan da’volar to‘plami (kim, qanday rol, kimga mo‘ljallangan, qachongacha). Har bir xizmat uni markaziy bazaga murojaat qilmasdan tekshira oladi (RFC 7519)."},
+   {"t":"mTLS (mutual TLS)","d":"Ikki tomonlama TLS: nafaqat server, balki mijoz ham sertifikat bilan o‘zini isbotlaydi. Mikroxizmatlar orasidagi aloqaning asosiy himoyasi."},
+   {"t":"Zero Trust (nol ishonch)","d":"«Hech kimga avtomatik ishonma, har doim tekshir» tamoyili: tarmoq ichida bo‘lish ishonch sababi emas (NIST SP 800-207, 2020)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tushuncha va talablar" data-sub="8.1-mavzu">
+  <h2>taqsimlangan hisoblash tizimlarining tushunchasi, xususiyatlari va asosiy xavfsizlik talablari</h2>
+  <p class="lead-p">Instagram lentasini ochganingizda rasmlar sizga eng yaqin CDN tugunidan, izohlar bir ma’lumotlar markazidan, reklama esa boshqa xizmatdan keladi. Siz buni bitta ilova deb bilasiz — bu esa taqsimlangan tizimning asosiy maqsadi: <b>murakkablikni yashirish</b>.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Taqsimlangan hisoblash tizimi</strong> — tarmoq orqali faqat xabar almashish yo‘li bilan o‘zaro hamkorlik qiladigan, umumiy xotirasi va umumiy soati bo‘lmagan mustaqil kompyuterlar to‘plami bo‘lib, foydalanuvchiga yagona izchil tizim sifatida ko‘rinadi. <b>Parallel</b> tizimdan farqi: parallel tizimda protsessorlar odatda umumiy xotira va bitta soatni bo‘lishadi, taqsimlangan tizimda esa har bir tugun mustaqil va faqat xabarlar orqali bog‘lanadi.</p></div>
+
+  <h3>Asosiy xususiyatlar va ularning «xavfsizlik narxi»</h3>
+  <div class="table-wrap"><div class="cap">8.1-jadval. Taqsimlangan tizim xususiyatlari va ular keltirib chiqaradigan xavfsizlik savollari</div>
+  <table><thead><tr><th>Xususiyat</th><th>Mazmuni</th><th>Xavfsizlik uchun oqibati</th></tr></thead><tbody>
+    <tr><td>Resurslarni bo‘lishish</td><td>Fayllar, hisoblash quvvati, xizmatlar ko‘p foydalanuvchiga ochiq</td><td>Kim nimaga kira olishini aniq nazorat qilish kerak (avtorizatsiya)</td></tr>
+    <tr><td>Shaffoflik (transparency)</td><td>Joylashuv, replikatsiya, nosozlik foydalanuvchidan yashiriladi</td><td>Yashirilgan narsa nazoratdan ham yashirinadi: ma’lumot qayerda turgani noma’lum bo‘lib qoladi</td></tr>
+    <tr><td>Parallellik (concurrency)</td><td>Bir vaqtda minglab so‘rov turli tugunlarda bajariladi</td><td>Poyga holatlari (race condition): ikki marta yechilgan pul, ikki marta ishlatilgan promo-kod</td></tr>
+    <tr><td>Masshtablanuvchanlik</td><td>Yangi tugun qo‘shib, quvvat oshiriladi</td><td>Har yangi tugun — yangi hujum nuqtasi; sozlamalar bir xilligini saqlash qiyin</td></tr>
+    <tr><td>Qisman nosozlik</td><td>Bir qism ishdan chiqadi, qolgani ishlaydi</td><td>«O‘chgan» va «yolg‘on gapirayotgan» tugunni farqlash kerak</td></tr>
+    <tr><td>Umumiy soatning yo‘qligi</td><td>Har tugun soati o‘zicha, biroz farq qiladi</td><td>Token muddati, loglar ketma-ketligi, replay himoyasi soat sinxronizatsiyasiga bog‘liq</td></tr>
+    <tr><td>Geterogenlik</td><td>Turli OT, tillar, provayderlar</td><td>Yamoqlar, kutubxonalar va zaifliklar ham turli — yagona siyosat qiyin</td></tr>
+  </tbody></table></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 300" role="img" aria-label="Taqsimlangan tizim arxitekturasi: mijozlar, API shlyuzi, mikroxizmatlar, replikalar va ishonch chegaralari">
+      <defs><marker id="m08-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
+      <g font-family="JetBrains Mono, monospace" font-size="11">
+        <rect x="8" y="24" width="120" height="252" rx="12" fill="rgba(251,113,133,.06)" stroke="#FB7185" stroke-dasharray="6 4"/><text x="68" y="42" text-anchor="middle" fill="#FB7185">Internet</text>
+        <rect x="150" y="24" width="130" height="252" rx="12" fill="rgba(251,191,36,.06)" stroke="#FBBF24" stroke-dasharray="6 4"/><text x="215" y="42" text-anchor="middle" fill="#FBBF24">Chegara</text>
+        <rect x="302" y="24" width="250" height="252" rx="12" fill="rgba(34,227,160,.06)" stroke="#22E3A0" stroke-dasharray="6 4"/><text x="427" y="42" text-anchor="middle" fill="#22E3A0">Xizmatlar klasteri</text>
+        <rect x="574" y="24" width="138" height="252" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8" stroke-dasharray="6 4"/><text x="643" y="42" text-anchor="middle" fill="#38BDF8">Ma’lumotlar (replika)</text>
+        <g fill="#E6F4EF" text-anchor="middle">
+          <rect x="22" y="80" width="92" height="34" rx="8" fill="#0D171C" stroke="#FB7185"/><text x="68" y="101">telefon</text>
+          <rect x="22" y="180" width="92" height="34" rx="8" fill="#0D171C" stroke="#FB7185"/><text x="68" y="201">brauzer</text>
+          <rect x="162" y="130" width="106" height="40" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="215" y="148">API</text><text x="215" y="162" font-size="10">shlyuz</text>
+          <rect x="320" y="66" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="368" y="86">auth</text>
+          <rect x="440" y="66" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="488" y="86">to‘lov</text>
+          <rect x="320" y="200" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="368" y="220">balans</text>
+          <rect x="440" y="200" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="488" y="220">xabar</text>
+          <rect x="596" y="70" width="94" height="30" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="643" y="90">DB-1</text>
+          <rect x="596" y="135" width="94" height="30" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="643" y="155">DB-2</text>
+          <rect x="596" y="200" width="94" height="30" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="643" y="220">DB-3</text>
+        </g>
+        <g stroke="#7FA89C" stroke-width="1.4" fill="none" marker-end="url(#m08-ar)">
+          <path d="M114 97L160 140"/><path d="M114 197L160 160"/><path d="M268 140L318 86"/><path d="M268 156L318 214"/><path d="M416 82L438 82"/><path d="M416 216L438 216"/><path d="M536 82L594 85"/><path d="M416 210C480 180 540 160 594 152"/>
+        </g>
+        <g stroke="#38BDF8" stroke-dasharray="3 3" fill="none"><path d="M643 100L643 133"/><path d="M643 165L643 198"/></g>
+        <g fill="#A6C3BA" font-size="10"><text x="120" y="122">TLS</text><text x="275" y="104">mTLS</text><text x="275" y="196">token</text><text x="650" y="122">sinx.</text><text x="650" y="187">sinx.</text></g>
+        <text x="360" y="268" text-anchor="middle" fill="#A6C3BA" font-size="10">har strelka — tarmoq xabari: tinglanishi, o‘zgartirilishi, kechikishi mumkin</text>
+      </g>
+    </svg>
+    <figcaption><b>8.1-rasm.</b> Taqsimlangan to‘lov tizimi: har bir zona chegarasi va har bir strelka — alohida xavfsizlik nazorati nuqtasi</figcaption>
+  </figure>
+
+  <h3>Taqsimlangan hisoblashning sakkiz «xato faraz»i</h3>
+  <p>1990-yillarda Sun Microsystems muhandislari (L. Piter Doych va hamkasblari) dasturchilar taqsimlangan tizim yozganda ongsiz ravishda qiladigan sakkiz faraz ro‘yxatini tuzgan. Ularning har biri — xavfsizlik teshigining manbai:</p>
+  <div class="grid c2">
+    <div class="card"><ol style="margin:0">
+      <li>Tarmoq ishonchli.</li><li>Kechikish nolga teng.</li><li>O‘tkazish qobiliyati cheksiz.</li><li><b>Tarmoq xavfsiz.</b></li>
+    </ol></div>
+    <div class="card"><ol start="5" style="margin:0">
+      <li>Topologiya o‘zgarmaydi.</li><li>Bitta administrator bor.</li><li>Ma’lumot uzatish bepul.</li><li>Tarmoq bir jinsli.</li>
+    </ol></div>
+  </div>
+  <p>Masalan, 4-faraz (tarmoq xavfsiz) ichki xizmatlar orasidagi trafikni shifrlamaslikka olib keladi; 6-faraz (bitta administrator) — turli jamoalar turli sozlamalar qo‘yib, bir-birining himoyasini bilmasdan buzishiga; 5-faraz — yangi qo‘shilgan tugun eski xavfsizlik qoidalaridan tashqarida qolishiga.</p>
+
+  <h3>Asosiy xavfsizlik talablari</h3>
+  <div class="table-wrap"><div class="cap">8.2-jadval. Taqsimlangan tizimga qo‘yiladigan xavfsizlik talablari</div>
+  <table><thead><tr><th>Talab</th><th>Savol</th><th>Taqsimlangan tizimdagi mexanizm</th></tr></thead><tbody>
+    <tr><td>Maxfiylik (Confidentiality)</td><td>Ma’lumotni faqat ruxsat etilganlar ko‘radimi?</td><td>TLS/mTLS, saqlashda shifrlash, kalitlarni boshqarish (KMS)</td></tr>
+    <tr><td>Yaxlitlik (Integrity)</td><td>Ma’lumot yo‘lda va replikalarda o‘zgarmaganmi?</td><td>MAC/HMAC, raqamli imzo, xesh daraxtlari, konsensus</td></tr>
+    <tr><td>Mavjudlik (Availability)</td><td>Xizmat kerak paytda ishlaydimi?</td><td>Replikatsiya, kvorum, yuk balansi, DDoS himoyasi</td></tr>
+    <tr><td>Autentiklik</td><td>Xabar haqiqatan da’vo qilingan tugundanmi?</td><td>Sertifikatlar (PKI), Kerberos, imzolangan tokenlar</td></tr>
+    <tr><td>Avtorizatsiya</td><td>Bu sub’ekt bu amalni bajarishga haqlimi?</td><td>RBAC/ABAC, markaziy siyosat, eng kam huquq tamoyili</td></tr>
+    <tr><td>Hisobdorlik (Accountability)</td><td>Kim, qachon, nima qilgani isbotlanadimi?</td><td>Markazlashgan, o‘zgartirib bo‘lmaydigan loglar, vaqt sinxronizatsiyasi (NTP)</td></tr>
+  </tbody></table></div>
+
+  <div class="callout info"><span class="ct">Parallel hisoblash bilan bog‘liqlik</span><p>Taqsimlanganlik nafaqat muammo, balki himoya quroli ham. Bir kunda terabaytlab log yig‘adigan SIEM ularni bitta serverda tahlil qila olmaydi — loglar bo‘laklarga bo‘linib, o‘nlab tugunda <b>parallel</b> qayta ishlanadi (map-reduce). Shu bilan birga hujumchi ham parallellikdan foydalanadi: botnet minglab tugundan parollarni bir vaqtda tanlaydi. Shuning uchun himoya ham «xuddi shunday masshtabda» bo‘lishi kerak.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 8.1-mavzu"><script type="application/json">
+  [{"s":"Taqsimlangan tizim tugunlari odatda umumiy xotira va umumiy soatga ega.","a":false,"e":"Aksincha: tugunlar mustaqil, faqat xabar almashadi, soatlari esa biroz farq qiladi. Umumiy xotira — parallel (SMP) tizimlarga xos."},
+   {"s":"Shaffoflik foydalanuvchi uchun qulay, lekin xavfsizlik nazoratini murakkablashtirishi mumkin.","a":true,"e":"Ma’lumot qaysi replikada, qaysi mamlakatda turgani yashirilsa, unga kim kira olishini nazorat qilish ham qiyinlashadi."},
+   {"s":"«Tarmoq xavfsiz» — taqsimlangan hisoblashning xato farazlaridan biri.","a":true,"e":"Sakkiz xato farazning to‘rtinchisi. Undan kelib chiqadigan xato — ichki trafikni shifrlamaslik."},
+   {"s":"Hisobdorlik talabi uchun turli tugunlar soatlari sinxronlashtirilishi muhim emas.","a":false,"e":"Soatlar farq qilsa, loglarda voqealar ketma-ketligini tiklab bo‘lmaydi va tergov chalkashadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="CIA muammolari" data-sub="8.2-mavzu">
+  <h2>Taqsimlangan hisoblash tizimlarida maxfiylik, yaxlitlik va mavjudlikni ta’minlash muammolari</h2>
+  <p class="lead-p">Bitta serverda CIA triadasi uchta alohida vazifa. Taqsimlangan tizimda esa ular bir-biri bilan «tortishadi»: mavjudlikni oshirish uchun nusxa ko‘paytirasiz — maxfiylik xavfi oshadi; izchillikni kuchaytirasiz — mavjudlik kamayadi.</p>
+
+  <div class="grid c3">
+    <div class="feature"><div class="ic">C</div><h4>Maxfiylik muammolari</h4><p>Ma’lumot tugunlar orasida doim harakatda; har replika, zaxira va kesh — sizish nuqtasi; shifrlash kalitlarini yuzlab tugunga xavfsiz tarqatish kerak; loglarda maxfiy ma’lumot qolib ketadi.</p></div>
+    <div class="feature"><div class="ic">I</div><h4>Yaxlitlik muammolari</h4><p>Xabar yo‘lda o‘zgartirilishi (MITM); replikalar bir-biridan farqlanib qolishi; buzilgan tugun soxta javob berishi (Vizantiya xatosi); bir vaqtdagi yozuvlar to‘qnashuvi.</p></div>
+    <div class="feature"><div class="ic">A</div><h4>Mavjudlik muammolari</h4><p>DDoS; tarmoq bo‘linishi; bitta zaif bog‘lam (SPOF) butun zanjirni to‘xtatishi; kaskadli nosozlik — bitta sekin xizmat boshqalarning resursini band qiladi.</p></div>
+  </div>
+
+  <h3>Replikatsiya va kvorum: R + W &gt; N</h3>
+  <p>Ma’lumot N ta replikada saqlansin. Yozish W ta replika tasdiqlaganda, o‘qish esa R ta replikadan javob olganda muvaffaqiyatli hisoblansin. Agar <b>R + W &gt; N</b> bo‘lsa, o‘qilgan replikalar to‘plami yozilganlar bilan albatta kesishadi — demak, o‘qish eng so‘nggi yozuvni ko‘radi. Bu Amazon Dynamo (2007) va Apache Cassandra kabi tizimlarda ishlatiladigan sozlanuvchi kvorum g‘oyasi.</p>
+  <div class="table-wrap"><div class="cap">8.3-jadval. N = 3 uchun kvorum sozlamalari</div>
+  <table><thead><tr><th>W</th><th>R</th><th>R + W &gt; N?</th><th>Natija</th></tr></thead><tbody>
+    <tr><td>1</td><td>1</td><td>yo‘q</td><td>Eng tez, lekin eskirgan ma’lumot o‘qilishi mumkin</td></tr>
+    <tr><td>2</td><td>2</td><td>ha</td><td>Muvozanat: bitta tugun o‘chsa ham yozish va o‘qish ishlaydi</td></tr>
+    <tr><td>3</td><td>1</td><td>ha</td><td>O‘qish tez, lekin bitta tugun o‘chsa yozish to‘xtaydi (mavjudlik pasayadi)</td></tr>
+  </tbody></table></div>
+
+  <h3>Vizantiya xatolari: n ≥ 3f + 1</h3>
+  <p>1982-yilda L. Lamport, R. Shostak va M. Piz «Vizantiya generallari muammosi»ni ta’rifladi: ba’zi generallar xoin bo‘lib, turli generallarga turli xabar yuborsa, sodiqlar qanday kelishadi? Isbotlangan natija: imzolanmagan xabarlar bilan <b>f</b> ta xoinga bardosh berish uchun kamida <b>3f + 1</b> ta ishtirokchi kerak. Shuning uchun PBFT kabi protokollar 4 tugun bilan 1 ta, 7 tugun bilan 2 ta buzilgan tugunga chidaydi. Oddiy «o‘chib qolish» xatolariga (crash) esa ko‘pchilik ovozi — 2f + 1 tugun kifoya (Raft, Paxos).</p>
+
+  <h3>Interaktiv: kvorum va Vizantiya simulyatori</h3>
+  <p>Quyida N ta replika bor. Tugunni bosib holatini almashtiring: <b>sog‘</b> → <b>o‘chgan</b> → <b>Vizantiya</b> (yolg‘on javob beradi). Keyin bir necha marta «Yozish» va «O‘qish»ni bosing. Yozish tarmoq kechikishi sababli faqat W ta tasodifiy tugunga yetib boradi, o‘qish esa R ta tasodifiy tugundan javob oladi. «Imzo tekshiruvi» yoqilsa, har bir yozuv HMAC bilan imzolanadi va soxta javob tashlab yuboriladi.</p>
+  <div class="card" id="m08-kv">
+    <style>
+      #m08-kv .m08-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:6px 0}
+      #m08-kv label{font:600 .84rem var(--f-mono);color:var(--text-2)}
+      #m08-kv label b{color:var(--accent)}
+      #m08-kv input[type=range]{vertical-align:middle;width:120px}
+      #m08-kv .m08-nodes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+      #m08-kv .m08-n{width:74px;padding:8px 4px;border-radius:12px;border:2px solid var(--line-2);background:var(--surface-2);cursor:pointer;text-align:center;font:600 .78rem var(--f-mono);color:var(--text)}
+      #m08-kv .m08-n small{display:block;font-weight:400;color:var(--muted);margin-top:3px}
+      #m08-kv .m08-n.ok{border-color:var(--ok)}
+      #m08-kv .m08-n.down{opacity:.45;border-style:dashed}
+      #m08-kv .m08-n.byz{border-color:var(--bad);box-shadow:0 0 10px rgba(251,113,133,.35)}
+      #m08-kv .m08-n.hit{outline:3px solid var(--accent);outline-offset:2px}
+      #m08-kv .m08-btn{padding:7px 14px;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:600 .85rem var(--f-mono);cursor:pointer}
+      #m08-kv .m08-btn:hover{background:rgba(var(--accent-rgb),.12)}
+      #m08-kv .m08-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+      #m08-kv .m08-st div{padding:8px 10px;border-radius:10px;background:var(--surface-2);font:500 .82rem var(--f-mono)}
+      #m08-kv .m08-log{margin-top:10px;max-height:170px;overflow:auto;padding:8px 10px;border-radius:10px;background:var(--code-bg);font:500 .8rem var(--f-mono);white-space:pre-wrap}
+    </style>
+    <h4 style="margin-top:0">:ik-server: Replikalar, kvorum va yolg‘onchi tugun</h4>
+    <div class="m08-row">
+      <label>N = <b class="m08-vn">5</b> <input type="range" min="3" max="9" value="5" class="m08-sn" aria-label="Replikalar soni"></label>
+      <label>W = <b class="m08-vw">3</b> <input type="range" min="1" max="5" value="3" class="m08-sw" aria-label="Yozish kvorumi"></label>
+      <label>R = <b class="m08-vr">3</b> <input type="range" min="1" max="5" value="3" class="m08-sr" aria-label="O‘qish kvorumi"></label>
+      <label><input type="checkbox" class="m08-sig"> Imzo tekshiruvi (HMAC)</label>
+    </div>
+    <div class="m08-nodes"></div>
+    <div class="m08-row">
+      <button type="button" class="m08-btn m08-w">:ik-qalam: Yozish</button>
+      <button type="button" class="m08-btn m08-r">:ik-koz: O‘qish</button>
+      <button type="button" class="m08-btn m08-r10">:ik-takror: 20 marta o‘qish</button>
+      <button type="button" class="m08-btn m08-z">:ik-takror: Qayta boshlash</button>
+    </div>
+    <div class="m08-st"></div>
+    <div class="m08-log" aria-live="polite"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-kv'); if(!w) return;
+    var N=5, W=3, R=3, nodes=[], ver=0, log=[];
+    function q(s){return w.querySelector(s);}
+    function reset(){ nodes=[]; for(var i=0;i<N;i++) nodes.push({s:'ok',v:0,val:'x=0',sig:true}); ver=0; log=['Boshlang‘ich holat: barcha replikalarda x=0 (versiya 0).']; draw(); }
+    function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+    function up(){ var r=[]; nodes.forEach(function(n,i){ if(n.s!=='down') r.push(i); }); return r; }
+    function byzN(){ return nodes.filter(function(n){return n.s==='byz';}).length; }
+    function draw(){
+      q('.m08-vn').textContent=N; q('.m08-vw').textContent=W; q('.m08-vr').textContent=R;
+      q('.m08-sw').max=N; q('.m08-sr').max=N;
+      var h=''; nodes.forEach(function(n,i){ var lab=n.s==='ok'?'sog‘':n.s==='down'?'o‘chgan':'Vizantiya';
+        h+='<button type="button" class="m08-n '+n.s+'" data-i="'+i+'">R'+(i+1)+'<small>'+lab+'</small><small>v'+n.v+': '+n.val+'</small></button>'; });
+      q('.m08-nodes').innerHTML=h;
+      var u=up().length, f=byzN(), st='';
+      st+='<div>'+(R+W>N?'<span style="color:var(--ok)">R+W='+(R+W)+' &gt; N='+N+'</span><br>o‘qish so‘nggi yozuvni ko‘radi':'<span style="color:var(--warn)">R+W='+(R+W)+' ≤ N='+N+'</span><br>eskirgan o‘qish mumkin')+'</div>';
+      st+='<div>Ishlayotgan: '+u+'/'+N+'<br>'+(u>=W?'<span style="color:var(--ok)">yozish mumkin</span>':'<span style="color:var(--bad)">yozish to‘xtaydi (mavjudlik yo‘q)</span>')+'</div>';
+      st+='<div>Vizantiya tugunlari f='+f+'<br>'+(N>=3*f+1?'<span style="color:var(--ok)">N ≥ 3f+1 — BFT konsensus mumkin</span>':'<span style="color:var(--bad)">N &lt; 3f+1 — BFT kafolati yo‘q</span>')+'</div>';
+      q('.m08-st').innerHTML=st;
+      q('.m08-log').textContent=log.slice(-12).join('\n');
+    }
+    function write(){
+      var u=up(); if(u.length<W){ log.push('YOZISH RAD ETILDI: '+u.length+' tugun ishlayapti, W='+W+' kerak.'); draw(); return; }
+      ver++; var tg=shuffle(u).slice(0,W), nm=[];
+      tg.forEach(function(i){ var n=nodes[i]; if(n.s==='byz'){ n.v=ver; n.val='x=???'; n.sig=false; } else { n.v=ver; n.val='x='+ver*10; n.sig=true; } nm.push('R'+(i+1)); });
+      log.push('YOZISH v'+ver+' (x='+ver*10+') tasdiqladi: '+nm.join(', '));
+      draw(); flash(tg);
+    }
+    function readOnce(silent){
+      var u=up(); if(u.length<R){ if(!silent) log.push('O‘QISH RAD ETILDI: R='+R+' ta javob kerak.'); return 'rad'; }
+      var tg=shuffle(u).slice(0,R), sig=q('.m08-sig').checked, best=null, nm=[];
+      tg.forEach(function(i){ var n=nodes[i], resp;
+        if(n.s==='byz') resp={v:ver+50,val:'x=SOXTA',sig:false}; else resp={v:n.v,val:n.val,sig:n.sig};
+        nm.push('R'+(i+1));
+        if(sig && !resp.sig) return;
+        if(!best || resp.v>best.v) best=resp; });
+      var nat;
+      if(!best) nat='soxta';
+      else if(best.val==='x=SOXTA') nat='soxta';
+      else if(best.v<ver) nat='eski';
+      else nat='togri';
+      if(!silent){ log.push('O‘QISH '+nm.join(', ')+' → '+(best?best.val+' (v'+best.v+')':'hech narsa')+'  ['+(nat==='togri'?'TO‘G‘RI':nat==='eski'?'ESKIRGAN':'SOXTA!')+']'); flash(tg); }
+      return nat;
+    }
+    function flash(tg){ draw(); tg.forEach(function(i){ var b=w.querySelector('[data-i="'+i+'"]'); if(b) b.classList.add('hit'); }); }
+    q('.m08-nodes').addEventListener('click',function(e){ var b=e.target.closest('.m08-n'); if(!b) return; var n=nodes[+b.getAttribute('data-i')];
+      n.s=n.s==='ok'?'down':n.s==='down'?'byz':'ok'; if(n.s==='ok'){ n.val=n.sig?n.val:'x=???'; } log.push('R'+(+b.getAttribute('data-i')+1)+' holati: '+n.s); draw(); });
+    q('.m08-w').onclick=write;
+    q('.m08-r').onclick=function(){ readOnce(false); draw(); };
+    q('.m08-r10').onclick=function(){ var c={togri:0,eski:0,soxta:0,rad:0}; for(var k=0;k<20;k++) c[readOnce(true)]++; log.push('20 ta o‘qish: to‘g‘ri '+c.togri+', eskirgan '+c.eski+', soxta '+c.soxta+', rad '+c.rad); draw(); };
+    q('.m08-z').onclick=reset;
+    q('.m08-sn').oninput=function(){ N=+this.value; if(W>N) W=N; if(R>N) R=N; q('.m08-sw').value=W; q('.m08-sr').value=R; reset(); };
+    q('.m08-sw').oninput=function(){ W=+this.value; draw(); };
+    q('.m08-sr').oninput=function(){ R=+this.value; draw(); };
+    reset();
+  })();
+  </script>
+
+  <div class="w-trials" data-title="Simulyatorda tajriba"><script type="application/json">
+  [{"t":"Kvorum yetmasa","task":"<p>N = 5, W = 1, R = 1. Uch marta «Yozish», so‘ng «20 marta o‘qish»ni bosing.</p>","predict":{"q":"Nima kuzatiladi?","o":["Ko‘p o‘qishlar eskirgan qiymat qaytaradi","Hamma o‘qish to‘g‘ri","Yozish rad etiladi","Hamma o‘qish soxta"],"a":0},"result":"Odatda 20 tadan ko‘pi ESKIRGAN.","why":"R + W = 2 ≤ 5: o‘qilgan tugun so‘nggi yozuvni olmagan bo‘lishi ehtimoli katta. Ma’lumot «yo‘qolmagan», lekin izchillik buzilgan — bank balansida bu ikki marta pul yechishga olib kelishi mumkin."},
+   {"t":"Kvorum sharti bajarilsa","task":"<p>Endi W = 3, R = 3 qiling, «Yozish» va «20 marta o‘qish».</p>","predict":{"q":"Eskirgan o‘qishlar soni?","o":["0","Taxminan yarmi","Hammasi","Faqat 1–2 ta"],"a":0},"result":"Barcha o‘qish TO‘G‘RI.","why":"3 + 3 = 6 &gt; 5: har qanday 3 ta o‘qilgan tugun 3 ta yozilgan tugun bilan kamida bittada kesishadi, eng katta versiya esa so‘nggisi."},
+   {"t":"Yolg‘onchi tugun","task":"<p>R2 ni ikki marta bosib Vizantiya holatiga o‘tkazing. Imzo tekshiruvi o‘chiq. «Yozish», keyin «20 marta o‘qish».</p>","predict":{"q":"Nima bo‘ladi?","o":["R2 o‘qishga tushgan har safar SOXTA qiymat yutadi","Hech narsa o‘zgarmaydi","Yozish rad etiladi","Faqat eskirgan qiymatlar"],"a":0},"result":"Ko‘plab SOXTA natijalar.","why":"Vizantiya tugun juda katta versiya raqamini «da’vo qiladi» va «eng yangi versiya yutadi» qoidasi uni tanlaydi. Kvorum faqat crash xatolariga mo‘ljallangan."},
+   {"t":"Imzo yordamga keladi","task":"<p>Xuddi shu holatda «Imzo tekshiruvi (HMAC)»ni yoqing va yana «20 marta o‘qish».</p>","predict":{"q":"Soxta o‘qishlar?","o":["0 ga tushadi","O‘zgarmaydi","Ko‘payadi","Hammasi rad etiladi"],"a":0},"result":"SOXTA natijalar yo‘qoladi.","why":"Yozuvni faqat kalitga ega yozuvchi imzolaydi; buzilgan replika to‘g‘ri imzo yasay olmaydi, shuning uchun uning javobi tashlanadi. Kriptografik yaxlitlik + kvorum birgalikda ishlaydi. Ba’zan bitta-ikkita ESKIRGAN natija chiqishi mumkin: tashlangan javob kvorumni amalda kichraytiradi — shuning uchun BFT tizimlarda kvorumlar kattaroq olinadi (masalan, 3f + 1 tugundan 2f + 1 ta javob). (Bu yerda yozuvchi ishonchli deb faraz qilingan; to‘liq BFT protokollar yozuvchini ham tekshiradi.)"}]
+  </script></div>
+
+  <h3>Mavjudlikni hisoblash: k-of-n tizim</h3>
+  <p>Har bir tugun mustaqil ravishda p ehtimollik bilan ishlasin. Tizim kamida k ta tugun ishlasa ishlaydi. U holda mavjudlik binomial taqsimot bilan hisoblanadi:</p>
+  <div class="callout note"><span class="ct">Formula</span><p>A = Σ<sub>i=k..n</sub> C(n, i) · p<sup>i</sup> · (1 − p)<sup>n − i</sup>; &nbsp; yillik to‘xtash ≈ (1 − A) × 8760 soat. Mustaqillik farazi muhim: barcha replikalar bitta ma’lumotlar markazida yoki bitta zaif kutubxonada bo‘lsa, ular birga «yiqiladi» va haqiqiy mavjudlik formula ko‘rsatganidan ancha past bo‘ladi.</p></div>
+  <div class="w-py" data-title="k-of-n mavjudlik kalkulyatori" data-stdin="3\n2\n0.99" data-rows="12" data-desc="Kiritish: n (replikalar soni), k (ishlashi shart bo‘lgan minimal soni), p (bitta tugun mavjudligi, masalan 0.99). Chiqish: «Mavjudlik: X%» (4 xona) va «Yillik to‘xtash: Y soat» (2 xona).">
+  <script type="text/plain" class="kod">
+from math import comb
+n = int(input())
+k = int(input())
+p = float(input())
+# A ni hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1\n1\n0.99","out":"Mavjudlik: 99.0000%\nYillik to‘xtash: 87.60 soat","nom":"bitta server"},{"in":"3\n2\n0.99","out":"Mavjudlik: 99.9702%\nYillik to‘xtash: 2.61 soat","nom":"3 tadan 2 tasi (kvorum)"},{"in":"5\n3\n0.95","out":"Mavjudlik: 99.8842%\nYillik to‘xtash: 10.15 soat","nom":"5 tadan 3 tasi"},{"in":"4\n4\n0.99","out":"Mavjudlik: 96.0596%\nYillik to‘xtash: 345.18 soat","nom":"hammasi shart — yomonroq!"}]</script>
+  <script type="text/plain" class="yechim">
+from math import comb
+n = int(input())
+k = int(input())
+p = float(input())
+A = sum(comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k, n + 1))
+print(f"Mavjudlik: {A * 100:.4f}%")
+print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
+  </script></div>
+  <div class="callout warn"><span class="ct">E’tibor bering</span><p>4-test: 4 ta tugundan <b>hammasi</b> ishlashi shart bo‘lsa (masalan, ma’lumot 4 ta bo‘lakka bo‘lingan va nusxasi yo‘q), tizim bitta serverdan ham yomonroq! Taqsimlash o‘z-o‘zidan mavjudlikni oshirmaydi — <b>ortiqchalik</b> (redundancy) oshiradi.</p></div>
+
+  <h3>Replikalar yaxlitligini parallel tekshirish</h3>
+  <p>Ikki ma’lumotlar markazidagi replika bir xilmi? Terabaytlab ma’lumotni to‘liq yuborib solishtirish qimmat. Dynamo va Cassandra kabi tizimlar <b>xesh daraxti (Merkle tree)</b> g‘oyasidan foydalanadi: ma’lumot bloklarga bo‘linadi, har blok xeshi <b>parallel</b> hisoblanadi (bloklar bir-biriga bog‘liq emas — ideal parallel masala), so‘ng xeshlardan ildiz xesh yasaladi. Ildizlar mos bo‘lsa — hech narsa yuborilmaydi; mos bo‘lmasa — faqat farqli bloklar sinxronlanadi.</p>
+  <div class="w-py" data-title="Anti-entropiya: farqli bloklarni topish" data-stdin="4\nalfa\nbeta\ngamma\ndelta\nalfa\nbeta\nGAMMA\ndelta" data-rows="18" data-desc="Kiritish: n, keyin A replikaning n ta bloki, so‘ng B replikaning n ta bloki. Har blok SHA-256 xeshini map() bilan hisoblang (parallel bajarilishi mumkin bo‘lgan qadam). Ildiz = SHA-256(barcha blok xeshlari ketma-ket ulangan). Ildizlar teng bo‘lsa «Ildiz xeshlari mos: replikalar bir xil», aks holda «Ildiz xeshlari farq qiladi», «Farqli bloklar: i j …» (1 dan) va «Yuboriladi: m/n blok».">
+  <script type="text/plain" class="kod">
+import hashlib
+n = int(input())
+A = [input() for _ in range(n)]
+B = [input() for _ in range(n)]
+
+def h(s):
+    return hashlib.sha256(s.encode()).hexdigest()
+
+# hA = list(map(h, A)) ...
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nalfa\nbeta\ngamma\ndelta\nalfa\nbeta\nGAMMA\ndelta","out":"Ildiz xeshlari farq qiladi\nFarqli bloklar: 3\nYuboriladi: 1/4 blok","nom":"bitta blok farqli"},{"in":"2\nx\ny\nx\ny","out":"Ildiz xeshlari mos: replikalar bir xil","nom":"bir xil"},{"in":"3\na\nb\nc\nA\nb\nC","out":"Ildiz xeshlari farq qiladi\nFarqli bloklar: 1 3\nYuboriladi: 2/3 blok","nom":"ikki blok"}]</script>
+  <script type="text/plain" class="yechim">
+import hashlib
+n = int(input())
+A = [input() for _ in range(n)]
+B = [input() for _ in range(n)]
+
+def h(s):
+    return hashlib.sha256(s.encode()).hexdigest()
+
+hA = list(map(h, A))   # har blok mustaqil: parallel map
+hB = list(map(h, B))
+if h("".join(hA)) == h("".join(hB)):
+    print("Ildiz xeshlari mos: replikalar bir xil")
+else:
+    farq = [i + 1 for i in range(n) if hA[i] != hB[i]]
+    print("Ildiz xeshlari farq qiladi")
+    print("Farqli bloklar:", *farq)
+    print(f"Yuboriladi: {len(farq)}/{n} blok")
+  </script></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Brauzerdagi Python (Pyodide) haqiqiy oqim va jarayonlarni ishga tushira olmaydi, shuning uchun bu yerda <code>map()</code> ketma-ket bajariladi. Kompyuteringizda xuddi shu kodni <code>from multiprocessing import Pool</code> va <code>Pool().map(h, A)</code> bilan yozsangiz, bloklar barcha yadrolarda parallel xeshlanadi — mantiq o‘zgarmaydi, chunki bloklar bir-biriga bog‘liq emas.</p></div>
+</section>
+
+<section class="sec" data-toc="Autentifikatsiya va sessiyalar" data-sub="8.3-mavzu">
+  <h2>Autentifikatsiya, sessiyalarni boshqarish, kirishni nazorat qilish va xavfsiz aloqa bilan bog‘liq muammolar</h2>
+  <p class="lead-p">Bitta saytda login qilasiz — u sizni eslab qoladi. Taqsimlangan tizimda esa sizning «eslab qolingan» holatingizni o‘nlab xizmat bir-biriga uzatadi. Har bir uzatish — o‘g‘irlash, soxtalashtirish yoki qayta ishlatish imkoniyati.</p>
+
+  <div class="table-wrap"><div class="cap">8.4-jadval. To‘rt soha: odatiy muammolar va yechimlar</div>
+  <table><thead><tr><th>Soha</th><th>Taqsimlangan tizimga xos muammo</th><th>Asosiy chora</th></tr></thead><tbody>
+    <tr><td>Autentifikatsiya</td><td>Har xizmatda alohida login — parollar ko‘payadi; xizmatlar o‘zaro bir-birini tanimaydi; xizmat hisoblari parollari konfiguratsiya fayllarida qoladi</td><td>Markaziy identifikatsiya provayderi (SSO: OIDC/SAML), Kerberos, xizmatlar uchun mTLS va qisqa muddatli sertifikatlar, MFA</td></tr>
+    <tr><td>Sessiyalar</td><td>Sessiya qaysi tugunda saqlanadi? Token o‘g‘irlansa, uni bekor qilish (revocation) qiyin; soatlar farqi sabab muddat noto‘g‘ri tekshiriladi</td><td>Qisqa muddatli access token + aylanadigan refresh token, markaziy sessiya ombori yoki bekor qilish ro‘yxati, tokenni kalitga bog‘lash (DPoP, mTLS-bound)</td></tr>
+    <tr><td>Kirish nazorati</td><td>Siyosat har xizmatda turlicha; «chalkash vakil» (confused deputy): xizmat o‘z keng huquqi bilan foydalanuvchi so‘rovini bajaradi</td><td>Markaziy siyosat (policy engine), RBAC/ABAC, tokendagi <code>aud</code> va <code>scope</code> ni tekshirish, eng kam huquq</td></tr>
+    <tr><td>Xavfsiz aloqa</td><td>Ichki trafik shifrlanmagan; sertifikatlar muddati o‘tib ketadi; MITM</td><td>TLS 1.3 / mTLS hamma joyda (service mesh), sertifikatlarni avtomatik aylantirish, xabar darajasida imzo</td></tr>
+  </tbody></table></div>
+
+  <h3>Kerberos va token: markaziy ishonch</h3>
+  <p>1980-yillarda MIT’da yaratilgan <b>Kerberos</b> taqsimlangan tarmoqda parolni tarmoq orqali yubormasdan autentifikatsiya qiladi: foydalanuvchi kalit tarqatish markazidan (KDC) vaqtinchalik «chipta» (ticket) oladi va xizmatlarga shu chiptani ko‘rsatadi. Windows Active Directory domenlari hozir ham Kerberos’dan foydalanadi. Kerberos qat’iy vaqt sinxronizatsiyasini talab qiladi (odatda 5 daqiqagacha farqqa ruxsat beriladi) — bu «umumiy soat yo‘q» muammosining amaliy ko‘rinishi.</p>
+  <p>Zamonaviy veb va mikroxizmatlarda xuddi shu g‘oya <b>imzolangan token</b> bilan amalga oshiriladi: autentifikatsiya xizmati tokenni imzolaydi, boshqa xizmatlar esa faqat imzoni, muddatni va kimga mo‘ljallanganini (<code>aud</code>) tekshiradi. Afzallik — markaziy bazaga murojaat shart emas (masshtablanadi). Kamchilik — token muddati tugamaguncha uni «qaytarib olish» qiyin.</p>
+
+  <div class="w-py" data-title="Imzolangan tokenni tekshirish" data-stdin="k1\n1600\n4\naziz.admin.1700.238c68bf2146bbcd\naziz.admin.1700.efae1f61b4096681\nmalika.user.1500.b205b6bbfa75d777\nbuzuq-token" data-rows="20" data-desc="Token: «foydalanuvchi.rol.muddat.imzo», imzo = HMAC-SHA256(kalit, «foydalanuvchi.rol.muddat») hex ko‘rinishining birinchi 16 belgisi. Kiritish: kalit, hozirgi vaqt (butun son), m, keyin m ta token. Har biri uchun: bo‘laklar soni 4 emas → «RAD: format»; imzo mos emas → «RAD: imzo»; muddat ≤ hozirgi vaqt → «RAD: muddat»; aks holda «OK foydalanuvchi rol». Imzoni hmac.compare_digest bilan solishtiring.">
+  <script type="text/plain" class="kod">
+import hmac, hashlib
+kalit = input()
+hozir = int(input())
+m = int(input())
+for _ in range(m):
+    token = input()
+    # tekshiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"k1\n1600\n4\naziz.admin.1700.238c68bf2146bbcd\naziz.admin.1700.efae1f61b4096681\nmalika.user.1500.b205b6bbfa75d777\nbuzuq-token","out":"OK aziz admin\nRAD: imzo\nRAD: muddat\nRAD: format","nom":"to‘rt holat"},{"in":"sir\n1000\n2\nbek.operator.2000.be99250cdb0ed50c\nbek.operator.900.1baa14c72fb0909f","out":"OK bek operator\nRAD: muddat","nom":"boshqa kalit"},{"in":"k1\n100\n1\naziz.admin.1700.238c68bf2146bbcd","out":"OK aziz admin"},{"in":"boshqa\n100\n1\naziz.admin.1700.238c68bf2146bbcd","out":"RAD: imzo","nom":"noto‘g‘ri kalit"}]</script>
+  <script type="text/plain" class="yechim">
+import hmac, hashlib
+kalit = input()
+hozir = int(input())
+m = int(input())
+for _ in range(m):
+    token = input()
+    q = token.split(".")
+    if len(q) != 4:
+        print("RAD: format")
+        continue
+    user, rol, muddat, imzo = q
+    kutilgan = hmac.new(kalit.encode(), f"{user}.{rol}.{muddat}".encode(), hashlib.sha256).hexdigest()[:16]
+    if not hmac.compare_digest(imzo, kutilgan):
+        print("RAD: imzo")
+    elif int(muddat) <= hozir:
+        print("RAD: muddat")
+    else:
+        print("OK", user, rol)
+  </script></div>
+  <div class="callout tip"><span class="ct">Nega compare_digest?</span><p>Oddiy <code>==</code> birinchi farqli belgida to‘xtaydi; javob vaqtini millionlab marta o‘lchab (taqsimlangan botnet buni parallel qila oladi), hujumchi imzoni belgima-belgi topishi mumkin — bu <b>vaqt bo‘yicha yon kanal hujumi</b> (timing attack). <code>hmac.compare_digest</code> har doim bir xil vaqt sarflaydi. 2-qatorda esa hujumchi oddiy foydalanuvchi imzosini admin roliga «ko‘chirib» ko‘rdi — imzo rolni ham qamraydi, shuning uchun soxtalashtirish ushlandi.</p></div>
+
+  <h3>Taqsimlangan rate limit: parallel hujumning ayyorligi</h3>
+  <p>Parol tanlashga qarshi oddiy himoya — «5 ta xato urinishdan keyin bloklash». Lekin login xizmati 4 ta tugunda ishlasa va har tugun o‘z <b>lokal</b> hisoblagichini yuritsa-chi? Yuk balanslagich so‘rovlarni tugunlarga tarqatadi va hujumchi 4 baravar ko‘p urinish oladi. Hisoblagich <b>umumiy</b> (masalan, markaziy kesh xizmatida, atomar oshirish bilan) bo‘lishi kerak — bu esa sinxronizatsiya va poyga holati muammosiga olib keladi (mustaqil ish mavzusi).</p>
+  <div class="w-py" data-title="Lokal va global hisoblagich" data-stdin="4\n5\n1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4" data-rows="14" data-desc="Kiritish: K (tugunlar soni), L (limit), so‘ng bir qatorda urinishlar qaysi tugunga tushgani (1..K). Lokal rejimda har tugun o‘z hisoblagichi bilan L tagacha o‘tkazadi; global rejimda umumiy hisoblagich L tagacha o‘tkazadi. «Lokal: X urinish o‘tdi», «Global: Y urinish o‘tdi», «Hujumchi foydasi: X - Y».">
+  <script type="text/plain" class="kod">
+K = int(input())
+L = int(input())
+urinish = list(map(int, input().split()))
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\n5\n1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4","out":"Lokal: 20 urinish o‘tdi\nGlobal: 5 urinish o‘tdi\nHujumchi foydasi: 15","nom":"round-robin"},{"in":"3\n2\n1 1 1 1","out":"Lokal: 2 urinish o‘tdi\nGlobal: 2 urinish o‘tdi\nHujumchi foydasi: 0","nom":"hammasi bitta tugunga"},{"in":"2\n3\n1 2 2 1","out":"Lokal: 4 urinish o‘tdi\nGlobal: 3 urinish o‘tdi\nHujumchi foydasi: 1"}]</script>
+  <script type="text/plain" class="yechim">
+K = int(input())
+L = int(input())
+urinish = list(map(int, input().split()))
+lokal = [0] * (K + 1)
+otdi_l = 0
+for t in urinish:
+    if lokal[t] < L:
+        lokal[t] += 1
+        otdi_l += 1
+otdi_g = min(len(urinish), L)
+print(f"Lokal: {otdi_l} urinish o‘tdi")
+print(f"Global: {otdi_g} urinish o‘tdi")
+print("Hujumchi foydasi:", otdi_l - otdi_g)
+  </script></div>
+
+  <h3>Interaktiv: hujum va himoya matritsasi</h3>
+  <p>Taqsimlangan ilovaga oltita tipik hujum qilinmoqda. Himoya choralarini yoqib-o‘chirib, qaysi hujum <b>to‘liq bloklanishi</b>, qaysi biri faqat <b>yumshatilishi</b> va qaysi biri <b>ochiq</b> qolishini kuzating. Har bir chora kichik bo‘lsa-da, xarajat va murakkablik qo‘shadi — eng kam choralar bilan eng ko‘p qamrovga erishishga harakat qiling.</p>
+  <div class="card" id="m08-ss">
+    <style>
+      #m08-ss .m08-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}
+      @media (max-width:760px){#m08-ss .m08-g{grid-template-columns:1fr}}
+      #m08-ss label{display:flex;gap:7px;align-items:flex-start;font-size:.86rem;margin:5px 0;cursor:pointer}
+      #m08-ss table{width:100%;border-collapse:collapse;font-size:.84rem}
+      #m08-ss td,#m08-ss th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+      #m08-ss .m08-b{font:700 .78rem var(--f-mono);padding:2px 8px;border-radius:999px;white-space:nowrap}
+      #m08-ss .m08-sum{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font:600 .88rem var(--f-mono)}
+    </style>
+    <h4 style="margin-top:0">:ik-qalqon: Sessiya va aloqa himoyasi</h4>
+    <div class="m08-g">
+      <div class="m08-c"></div>
+      <div><div class="table-wrap"><table><thead><tr><th>Hujum</th><th>Holat</th></tr></thead><tbody class="m08-t"></tbody></table></div><div class="m08-sum"></div></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-ss'); if(!w) return;
+    var C=[['mfa','MFA (ikki bosqichli tasdiq)'],['qisqa','Qisqa muddatli token (15 daq) + refresh aylantirish'],['mtls','Xizmatlar orasida mTLS'],['bog','Tokenni mijoz kalitiga bog‘lash (DPoP)'],['aud','Har xizmatda aud/scope tekshiruvi'],['jti','Bir martalik identifikator (jti/nonce) keshi'],['http','HttpOnly + Secure cookie, CSP'],['rev','Markaziy bekor qilish (revocation) ro‘yxati']];
+    var A=[
+      ['XSS orqali tokenni o‘g‘irlash',['http','bog'],['qisqa','rev']],
+      ['Sizgan parol bilan kirish (credential stuffing)',['mfa'],[]],
+      ['Tutib olingan so‘rovni qayta yuborish (replay)',['jti','bog'],['qisqa']],
+      ['Ichki tarmoqda MITM (xizmatlar orasida)',['mtls'],[]],
+      ['Bir xizmat tokenini boshqa xizmatda ishlatish',['aud'],['bog']],
+      ['Ishdan bo‘shagan xodim tokeni hali amal qiladi',['rev'],['qisqa']]
+    ];
+    var on={};
+    w.querySelector('.m08-c').innerHTML=C.map(function(c){return '<label><input type="checkbox" data-k="'+c[0]+'">'+c[1]+'</label>';}).join('');
+    w.querySelector('.m08-c').addEventListener('change',function(e){ on[e.target.getAttribute('data-k')]=e.target.checked; draw(); });
+    function draw(){
+      var b=0,q=0,o=0,n=0; C.forEach(function(c){ if(on[c[0]]) n++; });
+      w.querySelector('.m08-t').innerHTML=A.map(function(a){
+        var bl=a[1].some(function(k){return on[k];}), ym=a[2].some(function(k){return on[k];});
+        var s=bl?['BLOKLANDI','var(--ok)']:ym?['YUMSHATILDI','var(--warn)']:['OCHIQ','var(--bad)'];
+        if(bl) b++; else if(ym) q++; else o++;
+        return '<tr><td>'+a[0]+'</td><td><span class="m08-b" style="color:'+s[1]+';border:1px solid '+s[1]+'">'+s[0]+'</span></td></tr>'; }).join('');
+      w.querySelector('.m08-sum').textContent='Bloklandi: '+b+'  ·  yumshatildi: '+q+'  ·  ochiq: '+o+'  ·  yoqilgan choralar: '+n+'/8'+(o===0&&q===0?'  — barcha hujumlar yopildi!':'');
+    }
+    draw();
+  })();
+  </script>
+  <div class="w-quiz" data-title="Vaziyatni tahlil qiling"><script type="application/json">
+  [{"q":"«Buyurtma» xizmati foydalanuvchi tokenini olib, o‘zining keng huquqli xizmat hisobi bilan «Ombor» xizmatidan boshqa foydalanuvchi ma’lumotlarini ham so‘radi. Bu qanday muammo?","o":["Chalkash vakil (confused deputy) — kirish nazorati muammosi","Replay hujumi","DDoS","Steganografiya"],"a":0,"e":"Xizmat o‘z huquqini foydalanuvchi nomidan noto‘g‘ri ishlatdi. Yechim — foydalanuvchi kontekstini (token almashinuvi, scope) oxirigacha uzatish va har bosqichda tekshirish."},
+   {"q":"Ikki serverda soat 7 daqiqa farq qiladi, Kerberos chiptalari rad etilmoqda. Sabab?","o":["Vaqt sinxronizatsiyasi buzilgan — ruxsat etilgan farqdan oshgan","Parol noto‘g‘ri","Sertifikat muddati o‘tgan","DNS xatosi"],"a":0,"e":"Kerberos replay himoyasi uchun vaqt belgilaridan foydalanadi; odatiy ruxsat etilgan farq — 5 daqiqa. Yechim — NTP orqali sinxronlash."},
+   {"q":"Mikroxizmatlar orasidagi trafik ichki tarmoqda shifrlanmagan. Qaysi xato faraz amalda?","o":["«Tarmoq xavfsiz»","«Kechikish nolga teng»","«Topologiya o‘zgarmaydi»","«O‘tkazish qobiliyati cheksiz»"],"a":0,"e":"Hujumchi perimetrdan o‘tib olsa, shifrlanmagan ichki trafikni bemalol tinglaydi. Yechim — mTLS."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Istiqbolli yo‘nalishlar" data-sub="8.4-mavzu">
+  <h2>Taqsimlangan, bulutli va boshqa zamonaviy hisoblash muhitlarida axborot xavfsizligini ta’minlashning istiqbolli yo‘nalishlari</h2>
+  <p class="lead-p">Perimetr («qal’a devori») modeli bulut, masofaviy ish va mikroxizmatlar davrida yemirildi: «ichkari» degan joyning o‘zi yo‘q. Shuning uchun xavfsizlik ma’lumotning o‘ziga, har bir so‘rovga va hatto hisoblash jarayoniga «ko‘chmoqda».</p>
+  <div class="table-wrap"><div class="cap">8.5-jadval. Istiqbolli yo‘nalishlar</div>
+  <table><thead><tr><th>Yo‘nalish</th><th>G‘oya</th><th>Parallel / taqsimlangan hisoblash bilan bog‘liqligi</th></tr></thead><tbody>
+    <tr><td><b>Zero Trust</b> (NIST SP 800-207)</td><td>Har so‘rov alohida autentifikatsiya va avtorizatsiya qilinadi; tarmoqdagi joylashuv ishonch bermaydi; mikro-segmentatsiya</td><td>Siyosat qarori har so‘rovda — siyosat mexanizmlari tarqatilgan va masshtablanuvchan bo‘lishi shart</td></tr>
+    <tr><td><b>Konfidensial hisoblash</b></td><td>Ma’lumot hatto ishlov berish paytida ham apparat himoyalangan anklavda (TEE: Intel SGX, AMD SEV, ARM CCA) shifrlangan holda turadi</td><td>Bulut provayderi administratori ham xotirani o‘qiy olmaydi — begona tugunlarda xavfsiz parallel hisoblash</td></tr>
+    <tr><td><b>Gomomorf shifrlash</b></td><td>Shifrlangan ma’lumot ustida uni ochmasdan hisoblash (to‘liq gomomorf sxema — K. Gentri, 2009)</td><td>Juda og‘ir hisoblash: amaliy tezlik uchun GPU va parallel tezlatkichlar faol tadqiq qilinmoqda</td></tr>
+    <tr><td><b>Xavfsiz ko‘p tomonlama hisoblash (MPC)</b></td><td>Bir nechta tashkilot o‘z ma’lumotini oshkor qilmasdan umumiy natija hisoblaydi</td><td>Tabiatan taqsimlangan protokol: tugunlar faqat shifrlangan ulushlar almashadi</td></tr>
+    <tr><td><b>Federativ o‘qitish</b></td><td>Model ma’lumot turgan joyda o‘qitiladi, markazga faqat parametrlar yuboriladi</td><td>Minglab qurilmada parallel o‘qitish; yangi xavf — «zaharlangan» yangilanishlar</td></tr>
+    <tr><td><b>Postkvant kriptografiya</b></td><td>Kvant kompyuterga chidamli algoritmlar; NIST 2024-yil avgustda FIPS 203, 204, 205 standartlarini (ML-KEM, ML-DSA, SLH-DSA) e’lon qildi</td><td>Kalitlar va imzolar kattaroq — yuzlab tugundagi TLS/mTLS’ni almashtirish ulkan migratsiya vazifasi</td></tr>
+    <tr><td><b>SI asosidagi SOC</b></td><td>Anomaliyalarni mashinali o‘qitish bilan aniqlash, avtomatik javob (SOAR)</td><td>Loglar oqimini taqsimlangan tizimlarda (Kafka, Spark kabi) real vaqtda parallel tahlil qilish</td></tr>
+    <tr><td><b>Ta’minot zanjiri xavfsizligi</b></td><td>SBOM, imzolangan build’lar, bog‘liqliklarni tekshirish</td><td>Bitta kutubxonadagi zaiflik minglab tizimga tarqaladi (2021-yil dekabridagi Log4Shell, CVE-2021-44228, bunga yaqqol misol)</td></tr>
+  </tbody></table></div>
+
+  <div class="callout info"><span class="ct">O‘zbekiston konteksti</span><p>«Kiberxavfsizlik to‘g‘risida»gi Qonun (2022) kiberxavfsizlik sub’ektlari, muhim axborot infratuzilmasi obyektlarini himoyalash, kiberhodisalarga javob berish kabi umumiy talablarni belgilaydi. Bulutli va taqsimlangan xizmatlarni loyihalashda bunday huquqiy talablar (shuningdek, shaxsga doir ma’lumotlar to‘g‘risidagi qonunchilik) texnik talablar bilan bir qatorda hisobga olinadi — bu mavzu 7-ma’ruzada batafsil ko‘rilgan va 9-ma’ruzada federatsiyalangan bulutda davom etadi.</p></div>
+
+  <div class="w-match" data-title="Muammo → istiqbolli yechim"><script type="application/json">
+  [["Hujumchi VPN orqali ichkariga kirib, hamma serverga erkin yetib bordi","Zero Trust va mikro-segmentatsiya"],["Bulut administratori mijozning xotiradagi ma’lumotini ko‘rishi mumkin","Konfidensial hisoblash (TEE anklav)"],["Ikki bank mijozlarini oshkor qilmasdan umumiy firibgarlarni topmoqchi","Xavfsiz ko‘p tomonlama hisoblash (MPC)"],["Shifrlangan tibbiy ma’lumot ustida statistika hisoblash kerak","Gomomorf shifrlash"],["Kelajakdagi kvant kompyuter bugungi yozib olingan trafikni ochishi mumkin","Postkvant kriptografiya (ML-KEM)"],["Kutubxonadagi zaiflik qaysi tizimlarimizda borligini bilmaymiz","SBOM va ta’minot zanjiri nazorati"]]
+  </script></div>
+
+  <div class="w-order" data-title="Zero Trust bo‘yicha so‘rov qanday tekshiriladi?" data-desc="Qadamlarni so‘rov kelgandan to ruxsat berilgunga qadar tartiblang."><script type="application/json">
+  ["So‘rov keladi (foydalanuvchi + qurilma + resurs)","Identifikatsiya tasdiqlanadi (SSO + MFA)","Qurilma holati tekshiriladi (yamoqlar, EDR)","Siyosat mexanizmi kontekst bo‘yicha qaror chiqaradi (rol, vaqt, joy, xavf darajasi)","Faqat kerakli resursga, qisqa muddatga ruxsat beriladi","Sessiya davomida xatti-harakat kuzatiladi va loglanadi"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Ichki tarmoq — xavfsiz, shifrlash shart emas»</td><td>Perimetrdan o‘tgan hujumchi barcha trafikni o‘qiydi va o‘zgartiradi</td><td>mTLS hamma joyda, Zero Trust</td></tr>
+    <tr><td>Replikalar sonini oshirib, mavjudlik avtomatik oshadi deb o‘ylash</td><td>Barcha replika bitta zonada — bitta elektr uzilishi hammasini o‘chiradi</td><td>Mustaqil nosozlik zonalari (turli ma’lumotlar markazlari, turli provayderlar)</td></tr>
+    <tr><td>Kvorumni faqat crash xatosiga moslab, buzilgan tugunni hisobga olmaslik</td><td>Bitta yolg‘onchi replika soxta ma’lumotni tarqatadi</td><td>Kriptografik imzo/MAC, BFT protokollar (n ≥ 3f + 1)</td></tr>
+    <tr><td>Uzoq muddatli (bir oy, bir yil) tokenlar</td><td>O‘g‘irlangan token uzoq vaqt ishlaydi, bekor qilib bo‘lmaydi</td><td>Qisqa access token + refresh aylantirish + bekor qilish ro‘yxati</td></tr>
+    <tr><td>Har tugunda lokal rate limit</td><td>Hujumchi K baravar ko‘p urinish oladi</td><td>Umumiy atomar hisoblagich yoki «yopishqoq» (sticky) marshrutlash</td></tr>
+    <tr><td>Tokendagi <code>aud</code> ni tekshirmaslik</td><td>Bir xizmat uchun berilgan token boshqasida ishlaydi</td><td>Har xizmat faqat o‘ziga mo‘ljallangan tokenni qabul qiladi</td></tr>
+    <tr><td>Soatlarni sinxronlamaslik</td><td>Tokenlar noto‘g‘ri rad etiladi yoki muddati o‘tgani qabul qilinadi, loglar tartibsiz</td><td>NTP, loglarda UTC vaqt belgilari</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Taqsimlangan tizim: mustaqil tugunlar + faqat xabar almashish + umumiy soat yo‘q; tashqaridan yagona tizim.</li>
+    <li>Xususiyatlar (shaffoflik, parallellik, masshtab, qisman nosozlik) har biri o‘z xavfsizlik savolini tug‘diradi.</li>
+    <li>Kvorum: R + W &gt; N — o‘qish so‘nggi yozuvni ko‘radi; Vizantiya xatolariga — n ≥ 3f + 1 va imzolar.</li>
+    <li>Mavjudlikni ortiqchalik oshiradi, taqsimlashning o‘zi emas; mustaqil nosozlik zonalari shart.</li>
+    <li>Sessiya/token: qisqa muddat, imzo, aud, kalitga bog‘lash, bekor qilish; rate limit — global.</li>
+    <li>Kelajak: Zero Trust, TEE, gomomorf shifrlash, MPC, postkvant kriptografiya, SI asosidagi SOC.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-karta:</span><b>To‘lov ilovasi</b>Balans bir nechta replikada; ikki marta yechilmasligi uchun yozish kvorum va tranzaksiya bilan himoyalanadi.</div>
+    <div><span class="e">:ik-telefon:</span><b>Telegram «Qurilmalar» bo‘limi</b>Faol sessiyalar ro‘yxati va «boshqa sessiyalarni tugatish» tugmasi — markaziy sessiya boshqaruvi va bekor qilishning jonli namunasi.</div>
+    <div><span class="e">:ik-bulut:</span><b>Bulut xizmatlari</b>Ma’lumot uch xil zonada nusxalanadi — bitta ma’lumotlar markazi yonsa ham xizmat ishlayveradi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"N = 5, W = 2, R = 3 bo‘lsa, o‘qish albatta so‘nggi yozuvni ko‘radi.","a":false,"e":"R + W = 5 = N, shart R + W &gt; N bajarilmaydi — kesishmaslik mumkin."},
+   {"s":"7 ta tugunli BFT tizim 2 ta Vizantiya tuguniga bardosh beradi.","a":true,"e":"3 × 2 + 1 = 7."},
+   {"s":"Imzolangan token har xizmatda markaziy bazaga murojaatsiz tekshirilishi mumkin.","a":true,"e":"Imzo va muddatni ochiq kalit yoki umumiy kalit bilan tekshirish yetarli — shuning uchun tokenlar yaxshi masshtablanadi."},
+   {"s":"Bir xil ma’lumotlar markazidagi 3 ta replika mustaqil nosozliklar farazini to‘liq qanoatlantiradi.","a":false,"e":"Umumiy elektr, tarmoq yoki yong‘in ularni birga o‘chiradi — nosozliklar korrelyatsiyalangan."},
+   {"s":"Postkvant algoritmlar bo‘yicha NIST standartlari 2024-yilda e’lon qilingan.","a":true,"e":"FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA) — 2024-yil avgust."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="8-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Taqsimlangan tizimni parallel (umumiy xotirali) tizimdan farqlaydigan asosiy belgi qaysi?","o":["Tugunlar faqat xabar almashadi, umumiy xotira va umumiy soat yo‘q","Protsessorlar soni ko‘pligi","Faqat Linux’da ishlashi","Grafik interfeysi yo‘qligi"],"a":0,"e":"Taqsimlangan tizim — xabar almashish modeli, mustaqil tugunlar."},
+   {"q":"N = 3 replikada qaysi kvorum sozlamasi bitta tugun o‘chganda ham yozish va izchil o‘qishni saqlaydi?","o":["W = 2, R = 2","W = 3, R = 1","W = 1, R = 1","W = 1, R = 2"],"a":0,"e":"2 + 2 &gt; 3 va bitta tugun o‘chsa ham 2 ta qoladi."},
+   {"q":"f = 1 Vizantiya tuguniga bardosh berish uchun kamida nechta tugun kerak?","o":["4","3","2","5"],"a":0,"e":"n ≥ 3f + 1 = 4."},
+   {"q":"Har bir tugun p = 0,99 mavjudlikka ega. 3 tadan kamida 2 tasi kerak bo‘lsa, tizim mavjudligi taxminan qancha?","o":["99,97%","99%","98,01%","97,03%"],"a":0,"e":"3 · 0,99² · 0,01 + 0,99³ ≈ 0,9997."},
+   {"q":"CAP teoremasiga ko‘ra tarmoq bo‘linganda tizim nimani tanlashga majbur?","o":["Izchillik yoki mavjudlikdan birini","Shifrlash yoki imzoni","TCP yoki UDP ni","Maxfiylik yoki yaxlitlikni"],"a":0,"e":"Partition paytida C va A ni birga to‘liq saqlab bo‘lmaydi."},
+   {"q":"Login xizmati 4 tugunda lokal hisoblagich bilan «5 urinish» limitini qo‘llaydi. Hujumchi eng ko‘pi bilan nechta urinish oladi?","o":["20","5","4","9"],"a":0,"e":"Har tugunda 5 tadan: 4 × 5 = 20."},
+   {"q":"Kerberos’da vaqt sinxronizatsiyasi nima uchun muhim?","o":["Chiptalarning vaqt belgilari replay hujumiga qarshi tekshiriladi","Parollar vaqtga qarab shifrlanadi","Tarmoq tezligini oshirish uchun","DNS ishlashi uchun"],"a":0,"e":"Soatlar farqi ruxsat etilgandan oshsa, chiptalar rad etiladi."},
+   {"q":"Bir xizmatga berilgan tokenni boshqa xizmatda ishlatishning oldini oluvchi tekshiruv?","o":["aud (audience) maydonini tekshirish","Token uzunligini tekshirish","IP manzilni loglash","Sahifani yangilash"],"a":0,"e":"Har xizmat faqat o‘ziga mo‘ljallangan tokenni qabul qiladi."},
+   {"q":"Replikalarni solishtirishda xesh daraxti (Merkle) nima beradi?","o":["Faqat farqli bloklarni topib yuborish imkonini","Ma’lumotni shifrlashni","Tugunlar sonini kamaytirishni","Parolni tiklashni"],"a":0,"e":"Ildizlar mos bo‘lsa — hech narsa yuborilmaydi; farq bo‘lsa — faqat farqli bloklar."},
+   {"q":"Ma’lumotni ishlov berish paytida ham apparat anklavida himoyalovchi yo‘nalish?","o":["Konfidensial hisoblash (TEE)","Gomomorf shifrlash","SBOM","Rate limiting"],"a":0,"e":"Intel SGX, AMD SEV kabi TEE’lar xotirani provayderdan ham himoyalaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Taqsimlangan hisoblash tizimiga ta’rif bering va uni parallel tizimdan farqlang.</summary><p>Faqat xabar almashib hamkorlik qiladigan, umumiy xotira va soati yo‘q mustaqil kompyuterlar to‘plami; foydalanuvchiga yagona tizim bo‘lib ko‘rinadi. Parallel (SMP) tizimda protsessorlar odatda umumiy xotira va soatni bo‘lishadi.</p></details>
+    <details class="qa"><summary>Shaffoflik va qisman nosozlik xususiyatlari qanday xavfsizlik muammolarini tug‘diradi?</summary><p>Shaffoflik ma’lumot joylashuvini yashiradi — nazorat va qonuniy talablarni bajarish qiyinlashadi. Qisman nosozlikda o‘chgan va yolg‘on gapirayotgan tugunni farqlash kerak bo‘ladi.</p></details>
+    <details class="qa"><summary>Taqsimlangan tizimga qo‘yiladigan asosiy xavfsizlik talablarini sanang.</summary><p>Maxfiylik, yaxlitlik, mavjudlik, autentiklik, avtorizatsiya, hisobdorlik (audit, rad etib bo‘lmaslik).</p></details>
+    <details class="qa"><summary>R + W &gt; N sharti nimani kafolatlaydi va qanday narxga?</summary><p>O‘qish to‘plami yozish to‘plami bilan kesishadi — so‘nggi yozuv ko‘rinadi. Narxi: W yoki R oshgani sari kechikish oshadi va tugunlar o‘chganda mavjudlik kamayadi.</p></details>
+    <details class="qa"><summary>Vizantiya xatosi oddiy o‘chishdan nimasi bilan farq qiladi? n ≥ 3f + 1 nimani anglatadi?</summary><p>Vizantiya tugun noto‘g‘ri yoki zararli javob beradi. f ta shunday tugunga bardosh berish uchun kamida 3f + 1 tugun kerak (imzosiz xabarlar modeli).</p></details>
+    <details class="qa"><summary>Nega 4 tadan 4 tasi ishlashi shart bo‘lgan tizim bitta serverdan kam mavjud?</summary><p>Mavjudlik p⁴ ga teng — har bir qo‘shimcha shart ehtimolni kamaytiradi. Mavjudlikni ortiqchalik (k &lt; n) oshiradi.</p></details>
+    <details class="qa"><summary>Imzolangan tokenlarning afzalligi va asosiy muammosi nimada?</summary><p>Afzallik — har xizmatda markaziy bazasiz tekshiriladi, yaxshi masshtablanadi. Muammo — muddati tugamaguncha bekor qilish qiyin; o‘g‘irlansa, ishlatilaveradi.</p></details>
+    <details class="qa"><summary>Taqsimlangan rate limit muammosini tushuntiring va yechim taklif qiling.</summary><p>Har tugun lokal hisoblagich yuritsa, hujumchi K × L urinish oladi. Yechim — umumiy atomar hisoblagich (markaziy kesh), yoki foydalanuvchi bo‘yicha bir tugunga marshrutlash.</p></details>
+    <details class="qa"><summary>«Chalkash vakil» muammosi nima?</summary><p>Keng huquqli xizmat foydalanuvchi nomidan uning huquqidan ortiq amalni bajaradi. Yechim — foydalanuvchi kontekstini uzatish, scope va aud tekshiruvi, eng kam huquq.</p></details>
+    <details class="qa"><summary>Zero Trust va konfidensial hisoblash taqsimlangan tizim xavfsizligini qanday o‘zgartiradi?</summary><p>Zero Trust tarmoqdagi joylashuvga ishonchni bekor qilib, har so‘rovni tekshiradi; konfidensial hisoblash esa ma’lumotni ishlov paytida ham anklavda himoyalaydi — begona infratuzilmaga ishonch zarurati kamayadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (10 soat): <b>«GPU va yuqori unumdor hisoblash texnologiyalaridan axborot xavfsizligida foydalanish. Taqsimlangan tizimlarda xavfsizlik, xatolarga chidamlilik va zamonaviy kiberxavfsizlik masalalari»</b>.</p>
+  <p>Ushbu ma’ruza bilan bog‘lab bajaring:</p>
+  <ol class="num-list">
+    <li>Variantingizdagi tizim uchun arxitektura sxemasini (tugunlar, replikalar, ishonch chegaralari) chizing va 8.2-jadval bo‘yicha talablarni yozing.</li>
+    <li>Replikatsiya sozlamasini tanlang (N, W, R) va k-of-n formulasi bilan mavjudlikni hamda yillik to‘xtash vaqtini hisoblang; nosozlik zonalarini asoslang.</li>
+    <li>Autentifikatsiya, sessiya, kirish nazorati va aloqa bo‘yicha kamida 6 ta muammo va chorani jadvalda keltiring.</li>
+    <li><b>Xatolarga chidamlilik:</b> nechta Vizantiya yoki o‘chgan tugunga tizim bardosh beradi? Hisob bilan ko‘rsating.</li>
+    <li><b>GPU/HPC qismi:</b> tizimingizdagi parollar qanday xeshlanadi? GPU’li hujumchi uchun tezkor xesh (SHA-256) va sekin xesh (bcrypt/Argon2) farqini o‘z so‘zlaringiz bilan tushuntiring (aniq tezlik raqamlarini manbasiz keltirmang).</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: taqsimlangan tizim"><script type="application/json">
+  ["Universitet elektron jurnali (3 ta filialda serverlar)","Shahar avtobuslarining onlayn kuzatuv tizimi","Bankning mobil ilovasi va mikroxizmatlari","Onlayn marketplace (sotuvchilar va xaridorlar)","Telemeditsina platformasi (shifokor–bemor video aloqasi)","Kommunal to‘lovlar portali","Logistika kompaniyasining ombor boshqaruv tizimi","Onlayn o‘yin serverlari tarmog‘i","Taksi chaqirish xizmati","Elektron kutubxona va repozitoriy","Aqlli uy qurilmalari bulut platformasi","Davlat xizmatlari portali uchun autentifikatsiya xizmati"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Arxitektura sxemasi va xavfsizlik talablari to‘liq</td><td>1</td></tr>
+    <tr><td>Kvorum va mavjudlik hisoblari to‘g‘ri, nosozlik zonalari asoslangan</td><td>1,5</td></tr>
+    <tr><td>Autentifikatsiya, sessiya, kirish nazorati, aloqa muammolari va choralari</td><td>1,5</td></tr>
+    <tr><td>Xatolarga chidamlilik va GPU/sekin xesh tahlili, manbalar ko‘rsatilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Ta’rif</b>Mustaqil tugunlar, faqat xabar almashish, umumiy soat yo‘q — tashqaridan yagona tizim.</div>
+    <div><b>Xususiyat = savol</b>Shaffoflik, parallellik, masshtab va qisman nosozlik — har biri yangi xavfsizlik muammosi.</div>
+    <div><b>CIA ziddiyati</b>Ko‘proq nusxa — yuqori mavjudlik, lekin katta sizish yuzasi; kuchli izchillik — past mavjudlik.</div>
+    <div><b>Kvorum va BFT</b>R + W &gt; N izchillik beradi; yolg‘onchi tugunlarga n ≥ 3f + 1 va kriptografik imzo kerak.</div>
+    <div><b>Mavjudlik matematikasi</b>k-of-n formula: ortiqchalik va mustaqil nosozlik zonalari hal qiladi.</div>
+    <div><b>Kimlik va sessiya</b>SSO, mTLS, qisqa imzolangan tokenlar, aud, bekor qilish, global rate limit.</div>
+    <div><b>Kelajak</b>Zero Trust, TEE, gomomorf shifrlash, MPC, postkvant kriptografiya, SI asosidagi SOC.</div>
+    <div><b>Parallellik — ikki tomonlama qurol</b>Hujumchi botnet bilan parallel hujum qiladi; himoyachi loglar va xeshlarni parallel qayta ishlaydi.</div>
+  </div>
+</section>

@@ -1,0 +1,512 @@
+<!--meta
+{
+  "lead": "Bank, klinika va onlayn do‘kon o‘z tizimlarini bir nechta bulut provayderiga joylashtirmoqchi: biri arzon, biri ishonchli, biri foydalanuvchiga yaqin. «Eng yaxshi» variant yo‘q — xavfsizlikni oshirsangiz, narx oshadi; narxni tushirsangiz, xavf oshadi. Bu darsda federatsiyalangan bulutli muhit arxitekturasini, tashkilot va resurslarni taqsimlashdagi xavfsizlik muammolarini o‘rganasiz, so‘ng ko‘p maqsadli optimallashtirish — Pareto fronti, skalyarizatsiya va evolyutsion algoritmlar yordamida tashkilotlarni xavfsiz va maqbul taqsimlashni simulyator hamda Python’da bajarasiz.",
+  "goals": [
+    "federatsiyalangan bulutli muhitni ta’riflab, uning ishtirokchilari (provayder, broker, foydalanuvchi tashkilot, identifikatsiya federatsiyasi) va arxitekturasini tushuntira olasiz",
+    "tashkilotlarni provayderlarga taqsimlashdagi xavfsizlik muammolarini (ko‘p ijarachilik, birga joylashish, yurisdiksiya, manfaatlar to‘qnashuvi, ishonch darajasi) aniqlay olasiz",
+    "taqsimlash masalasini mezonlar va cheklovlar bilan ko‘p maqsadli optimallashtirish masalasi sifatida ifodalay olasiz",
+    "Pareto dominatsiyasi va frontini hisoblab, vaznli yig‘indi usulining cheklovini izohlay olasiz",
+    "Brewer–Nash («Xitoy devori») va ma’lumot rezidentligi cheklovlarini taqsimotda tekshira olasiz",
+    "qidiruv maydonini ishchilarga bo‘lib, lokal Pareto frontlarini birlashtirish orqali parallel optimallashtirishni amalga oshira olasiz"
+  ],
+  "z": "Arzon, xavfsiz, tez — ikkitasini tanla?",
+  "pyto": "Optimallashtirishda eng ko‘p uchraydigan xato — «eng yaxshi» yechimni bitta raqam bilan qidirish. Avval <b>Pareto frontini</b> toping (yomonligi isbotlangan variantlarni tashlang), so‘ng qolganlardan tanlashni rahbariyat ustuvorliklari bilan asoslang."
+}
+-->
+<div class="hook"><b class="q">Bitta bulut — bitta savatdagi barcha tuxum. Bir nechta bulut — bir nechta savat. Lekin qaysi tuxumni qaysi savatga?</b><p>Tasavvur qiling, siz Andijondagi IT-park rezidenti bo‘lgan kompaniyaning xavfsizlik arxitektorisiz. Mijozlaringiz — bank, xususiy klinika, onlayn do‘kon va sug‘urta kompaniyasi. Sizda uchta provayder bor: mahalliy ma’lumotlar markazi (arzon, yaqin), xorijiy global bulut (kuchli himoya, lekin ma’lumot chet elda) va xususiy bulut (ishonchli, ammo qimmat). Bank va sug‘urta raqobatchi — ularni bitta serverga qo‘yish xavfli. Klinika ma’lumoti mamlakatdan chiqmasligi kerak. Qanday taqsimlaysiz? Bugun buni intuitsiya bilan emas, matematika bilan hal qilamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atama ma’nosini o‘zingiz eslang, so‘ng kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Federatsiyalangan bulut (cloud federation)","d":"Bir nechta mustaqil bulut provayderining kelishuvlar va umumiy interfeyslar asosida resurs, xizmat va identifikatsiyani o‘zaro bo‘lishadigan birlashmasi."},
+   {"t":"Bulut brokeri (cloud broker)","d":"Foydalanuvchi va provayderlar orasidagi vositachi: xizmatlarni tanlaydi, birlashtiradi, taqsimlaydi va boshqaradi (NIST SP 500-292 dagi rol)."},
+   {"t":"Ko‘p ijarachilik (multi-tenancy)","d":"Bitta jismoniy infratuzilmada turli tashkilotlar (ijarachilar) ning resurslari izolyatsiya qilingan holda birga ishlashi."},
+   {"t":"Ma’lumot rezidentligi (data residency)","d":"Ma’lumot qaysi mamlakat hududida jismonan saqlanishi kerakligi haqidagi talab; yurisdiksiya — qaysi davlat qonunlari amal qilishi."},
+   {"t":"Federativ identifikatsiya","d":"Bir tashkilot identifikatsiya provayderi (IdP) bergan tasdiqni boshqa provayderlar qabul qilishi (SAML 2.0, OpenID Connect)."},
+   {"t":"Ko‘p maqsadli optimallashtirish (MOO)","d":"Bir vaqtda bir nechta, ko‘pincha bir-biriga zid maqsad funksiyalarini (xavf, narx, kechikish) optimallashtirish masalasi."},
+   {"t":"Pareto dominatsiyasi","d":"A yechim B ni dominatsiya qiladi, agar A barcha mezonlar bo‘yicha B dan yomon bo‘lmasa va kamida bittasida yaxshiroq bo‘lsa."},
+   {"t":"Pareto fronti","d":"Hech bir boshqa yechim dominatsiya qilmaydigan yechimlar to‘plami: birorta mezonni yaxshilash uchun boshqasini yomonlashtirish shart."},
+   {"t":"Skalyarizatsiya (vaznli yig‘indi)","d":"Bir nechta mezonni normallashtirib, vaznlar bilan bitta raqamga keltirish: F = Σ wᵢ·fᵢ. Sodda, lekin frontning botiq qismini topa olmaydi."},
+   {"t":"Brewer–Nash modeli («Xitoy devori»)","d":"Manfaatlari to‘qnashadigan (raqobatchi) tashkilotlar ma’lumotlari orasida devor qo‘yuvchi kirish nazorati modeli (1989)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Federatsiya arxitekturasi" data-sub="9.1-mavzu">
+  <h2>Federatsiyalangan bulutli muhit tushunchasi, uning arxitekturasi va asosiy xususiyatlari</h2>
+  <p class="lead-p">Mobil aloqada «rouming» bor: siz chet elda boshqa operator tarmog‘idan foydalanasiz, hisob esa o‘z operatoringizda yuritiladi. Federatsiyalangan bulut — xuddi shunday g‘oya hisoblash resurslari uchun: provayderlar bir-birining resursidan kelishuv asosida foydalanadi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Federatsiyalangan bulutli muhit</strong> — bir nechta mustaqil bulut provayderlari (ommaviy, xususiy, mahalliy) umumiy standartlar, xizmat ko‘rsatish kelishuvlari (SLA) va federativ identifikatsiya asosida birlashgan, foydalanuvchi tashkilotga resurslarni yagona tizim kabi taqdim etadigan taqsimlangan muhit. Har bir provayder o‘z infratuzilmasini mustaqil boshqaradi, ammo resurslar, yuk va ma’lumotlar provayderlar o‘rtasida harakatlanishi mumkin.</p></div>
+
+  <div class="table-wrap"><div class="cap">9.1-jadval. Ko‘p bulutli yondashuvlar farqi</div>
+  <table><thead><tr><th>Model</th><th>Mazmuni</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Gibrid bulut</td><td>Xususiy bulut + ommaviy bulut, yagona boshqaruv</td><td>Bank: mijozlar bazasi o‘z serverida, mobil ilova fronti ommaviy bulutda</td></tr>
+    <tr><td>Multi-cloud</td><td>Tashkilot bir nechta provayderdan mustaqil foydalanadi; provayderlar bir-biri bilan bog‘lanmaydi</td><td>Pochta bir provayderda, CRM boshqasida</td></tr>
+    <tr><td>Federatsiyalangan bulut</td><td>Provayderlar o‘zaro kelishuv bilan resurs va identifikatsiyani bo‘lishadi; broker yukni taqsimlaydi</td><td>Ilmiy va davlat bulut tashabbuslari (masalan, Yevropadagi Gaia-X g‘oyasi), provayderlar alyanslari</td></tr>
+  </tbody></table></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 300" role="img" aria-label="Federatsiyalangan bulut arxitekturasi: tashkilotlar, broker, identifikatsiya federatsiyasi va uchta provayder">
+      <defs><marker id="m09-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
+      <g font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
+        <g fill="#E6F4EF">
+          <rect x="14" y="40" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="61">Bank</text>
+          <rect x="14" y="100" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="121">Klinika</text>
+          <rect x="14" y="160" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="181">Do‘kon</text>
+          <rect x="14" y="220" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="241">Sug‘urta</text>
+          <rect x="196" y="90" width="150" height="110" rx="12" fill="rgba(34,227,160,.08)" stroke="#22E3A0"/>
+          <text x="271" y="114" fill="#22E3A0">Federatsiya</text><text x="271" y="130" fill="#22E3A0">brokeri</text>
+          <text x="271" y="152" font-size="10" fill="#A6C3BA">taqsimlash</text><text x="271" y="166" font-size="10" fill="#A6C3BA">SLA monitoring</text><text x="271" y="180" font-size="10" fill="#A6C3BA">siyosatlar</text>
+          <rect x="196" y="236" width="150" height="40" rx="10" fill="#0D171C" stroke="#A78BFA"/><text x="271" y="253" fill="#A78BFA">Federativ IdP</text><text x="271" y="267" font-size="10" fill="#A6C3BA">SAML / OIDC</text>
+          <rect x="420" y="24" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="48" fill="#38BDF8">P1 — mahalliy ma’lumotlar markazi</text><text x="560" y="70" font-size="10" fill="#A6C3BA">arzon · yaqin (kechikish kam) · O‘zbekiston</text>
+          <rect x="420" y="114" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="138" fill="#38BDF8">P2 — global ommaviy bulut</text><text x="560" y="160" font-size="10" fill="#A6C3BA">kuchli himoya · uzoq · xorijiy yurisdiksiya</text>
+          <rect x="420" y="204" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="228" fill="#38BDF8">P3 — xususiy bulut</text><text x="560" y="250" font-size="10" fill="#A6C3BA">ishonchli · qimmat · O‘zbekiston</text>
+        </g>
+        <g stroke="#7FA89C" stroke-width="1.4" fill="none" marker-end="url(#m09-ar)">
+          <path d="M134 57L194 112"/><path d="M134 117L194 132"/><path d="M134 177L194 160"/><path d="M134 237L194 184"/>
+          <path d="M346 120L418 64"/><path d="M346 145L418 150"/><path d="M346 172L418 236"/>
+        </g>
+        <g stroke="#A78BFA" stroke-dasharray="4 3" fill="none"><path d="M346 256C390 256 400 270 418 262"/><path d="M346 250C380 200 400 180 418 172"/><path d="M346 246C390 160 400 90 418 80"/></g>
+        <text x="380" y="292" font-size="10" fill="#A6C3BA">uzluksiz — yuk va ma’lumot oqimi; punktir — ishonch (identifikatsiya) aloqasi</text>
+      </g>
+    </svg>
+    <figcaption><b>9.1-rasm.</b> Federatsiyalangan bulut: broker tashkilotlar yukini provayderlarga taqsimlaydi, federativ IdP esa barcha provayderlarga yagona kimlikni taqdim etadi</figcaption>
+  </figure>
+
+  <h3>Asosiy ishtirokchilar va xususiyatlar</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">:ik-odamlar: Ishtirokchilar (NIST rollariga yaqin)</h4><ul>
+      <li><b>Foydalanuvchi tashkilot</b> (ijarachi) — ish yuki va ma’lumot egasi.</li>
+      <li><b>Provayderlar</b> — hisoblash, saqlash, tarmoq resurslari.</li>
+      <li><b>Broker</b> — tanlash, taqsimlash, yuk ko‘chirish, SLA nazorati.</li>
+      <li><b>Identifikatsiya federatsiyasi</b> — IdP va unga ishonuvchi provayderlar.</li>
+      <li><b>Auditor</b> — xavfsizlik va muvofiqlikni mustaqil baholaydi.</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-sozlama: Xususiyatlar</h4><ul>
+      <li><b>O‘zaro moslik</b> (interoperability) — umumiy API va formatlar.</li>
+      <li><b>Elastiklik</b> — bir provayder to‘lsa, yuk boshqasiga «oqadi».</li>
+      <li><b>Geografik taqsimlanganlik</b> — foydalanuvchiga yaqin joylashish.</li>
+      <li><b>Bitta provayderga qaram bo‘lmaslik</b> (vendor lock-in kamayadi).</li>
+      <li><b>Geterogenlik</b> — turli narx, ishonch, yurisdiksiya, SLA.</li>
+    </ul></div>
+  </div>
+
+  <h3>Mas’uliyat taqsimoti</h3>
+  <p>Har qanday bulutda xavfsizlik <b>umumiy mas’uliyat</b> modeli bo‘yicha bo‘linadi. Federatsiyada bu manzara murakkablashadi: bitta tashkilot uchun 2–3 provayderning chegaralari bir vaqtda amal qiladi.</p>
+  <div class="table-wrap"><div class="cap">9.2-jadval. Kim nimaga javob beradi (soddalashtirilgan)</div>
+  <table><thead><tr><th>Qatlam</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr></thead><tbody>
+    <tr><td>Ma’lumotlar va kirish huquqlari</td><td>Mijoz</td><td>Mijoz</td><td>Mijoz</td></tr>
+    <tr><td>Ilova</td><td>Mijoz</td><td>Mijoz</td><td>Provayder</td></tr>
+    <tr><td>OT, runtime, middleware</td><td>Mijoz</td><td>Provayder</td><td>Provayder</td></tr>
+    <tr><td>Virtualizatsiya, server, tarmoq, bino</td><td>Provayder</td><td>Provayder</td><td>Provayder</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Qaysi model bo‘lishidan qat’i nazar, <b>ma’lumotlar va kirish huquqlari</b> uchun javobgarlik doim mijozda qoladi. Ommaviy bulutdagi yirik sizishlarning ko‘pchiligi provayder buzilishidan emas, mijoz tomonidagi noto‘g‘ri sozlamadan (masalan, hamma uchun ochiq qoldirilgan saqlash bo‘limi) kelib chiqadi.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 9.1-mavzu"><script type="application/json">
+  [{"s":"Multi-cloud va federatsiyalangan bulut — bir xil narsa.","a":false,"e":"Multi-cloud’da provayderlar mustaqil, federatsiyada esa ular kelishuv asosida resurs va identifikatsiyani bo‘lishadi."},
+   {"s":"Broker tashkilot yukini provayderlarga taqsimlash va SLA bajarilishini kuzatish bilan shug‘ullanadi.","a":true,"e":"NIST bulut arxitekturasidagi broker roli aynan shu."},
+   {"s":"SaaS modelida ma’lumotlarga kirish huquqlarini sozlash ham provayder mas’uliyatida.","a":false,"e":"Kim nimani ko‘ra olishini sozlash — har doim mijoz vazifasi."},
+   {"s":"Federatsiya bitta provayderga qaramlikni kamaytiradi.","a":true,"e":"Yukni boshqa provayderga ko‘chirish imkoniyati vendor lock-in xavfini pasaytiradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Taqsimlash muammolari" data-sub="9.2-mavzu">
+  <h2>Federatsiyalangan bulutlarda tashkilotlar va resurslarni taqsimlash bilan bog‘liq xavfsizlik muammolari</h2>
+  <p class="lead-p">Broker har bir tashkilotni qaysi provayderga (va qaysi serverga) joylashtirishini hal qiladi. Bu qaror faqat narx va tezlik haqida emas: noto‘g‘ri joylashuv sizishga, qonun buzilishiga yoki raqobatchiga ma’lumot «oqishi»ga olib keladi.</p>
+
+  <div class="table-wrap"><div class="cap">9.3-jadval. Taqsimlash bilan bog‘liq xavfsizlik muammolari</div>
+  <table><thead><tr><th>Muammo</th><th>Mazmuni</th><th>Taqsimlashdagi cheklov / mezon</th></tr></thead><tbody>
+    <tr><td>Ko‘p ijarachilik va birga joylashish</td><td>Bitta jismoniy serverdagi virtual mashinalar orasida yon kanal (kesh, xotira) orqali ma’lumot sizishi mumkin. 2009-yilda T. Ristenpart va hamkasblari ommaviy bulutda hujumchi VM’ni nishon VM yoniga joylashtirish va yon kanal orqali kuzatish mumkinligini ko‘rsatgan</td><td>Yuqori maxfiylikdagi tashkilotlar uchun ajratilgan (dedicated) xostlar yoki alohida provayder</td></tr>
+    <tr><td>Manfaatlar to‘qnashuvi</td><td>Raqobatchi tashkilotlar (ikki bank) bitta muhitda — insayder yoki yon kanal orqali biznes sirlari oqishi</td><td>Brewer–Nash cheklovi: bir manfaat sinfidagi tashkilotlar bitta provayder/xostda bo‘lmasin</td></tr>
+    <tr><td>Yurisdiksiya va rezidentlik</td><td>Ma’lumot xorijda saqlansa, boshqa davlat qonunlari amal qiladi. O‘zbekiston qonunchiligi fuqarolarning shaxsga doir ma’lumotlarini mamlakat hududidagi serverlarda saqlashni talab qiladi</td><td>Qat’iy cheklov: «faqat UZ» belgili tashkilot faqat mahalliy provayderga</td></tr>
+    <tr><td>Provayderlar ishonch darajasi turlicha</td><td>Sertifikatlar (masalan, ISO/IEC 27001), audit natijalari, hodisalar tarixi farq qiladi</td><td>Provayder ishonch darajasi ≥ tashkilot talab qilgan daraja</td></tr>
+    <tr><td>Federativ identifikatsiya xavfi</td><td>IdP buzilsa yoki noto‘g‘ri sozlansa, barcha provayderlarga yo‘l ochiladi; atributlar xaritalashidagi xato ortiqcha huquq beradi</td><td>IdP’ni eng yuqori himoyada saqlash, minimal atributlar, qisqa muddatli tokenlar</td></tr>
+    <tr><td>Provayderlararo uzatish</td><td>Yuk ko‘chirilganda ma’lumot ochiq tarmoqdan o‘tadi, kalitlar boshqa provayderga «sizadi»</td><td>Uzatishda shifrlash, kalitni mijoz boshqaradi (BYOK/HYOK), ko‘chirishlar soni ham xavf mezoni</td></tr>
+    <tr><td>Korrelyatsiyalangan nosozlik</td><td>Hamma narsa bitta provayderda — uning uzilishi barcha tashkilotni to‘xtatadi</td><td>Kritik xizmat replikalari turli provayderlarda (diversifikatsiya)</td></tr>
+    <tr><td>Siyosatlar nomuvofiqligi</td><td>Provayderlarda turli log saqlash muddati, turli shifrlash standartlari</td><td>Federatsiya darajasida minimal xavfsizlik bazasi (baseline) va SLA</td></tr>
+  </tbody></table></div>
+
+  <h3>Brewer–Nash cheklovini tekshirish</h3>
+  <p>1989-yilda D. Brewer va M. Nash moliyaviy konsalting uchun «Xitoy devori» modelini taklif qilgan: maslahatchi bitta bank ma’lumotini ko‘rgach, raqobatchi bank ma’lumotiga kira olmaydi. Bulutda bu g‘oya <b>joylashtirish cheklovi</b>ga aylanadi: bir manfaat sinfidagi tashkilotlar bitta xostda (yoki qat’iyroq — bitta provayderda) birga bo‘lmasligi kerak.</p>
+  <div class="w-py" data-title="Taqsimot auditi" data-stdin="4\nBank moliya 4 ha P3\nKlinika tibbiyot 3 ha P1\nDokon savdo 2 yoq P2\nSugurta moliya 3 yoq P3" data-rows="20" data-desc="Provayderlar lug‘atda berilgan: ishonch darajasi va mamlakati. Kiritish: n, keyin n qator «nom sinf talab uz provayder» (uz: ha/yoq — ma’lumot faqat O‘zbekistonda turishi shartmi). Har bir buzilish uchun tartib bilan chiqaring: avval har tashkilot uchun «ISHONCH: nom» (provayder ishonchi &lt; talab) va «REZIDENTLIK: nom» (uz=ha, lekin provayder UZ emas), so‘ng kiritish tartibida har juftlik uchun «DEVOR: nom1 va nom2» (bir sinf, bir provayder). Buzilish bo‘lmasa — «Taqsimot xavfsiz». Oxirida «Buzilishlar: k».">
+  <script type="text/plain" class="kod">
+P = {"P1": (3, "UZ"), "P2": (5, "XO"), "P3": (4, "UZ")}
+n = int(input())
+T = []
+for _ in range(n):
+    nom, sinf, talab, uz, prov = input().split()
+    T.append((nom, sinf, int(talab), uz == "ha", prov))
+# tekshiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nBank moliya 4 ha P3\nKlinika tibbiyot 3 ha P1\nDokon savdo 2 yoq P2\nSugurta moliya 3 yoq P3","out":"DEVOR: Bank va Sugurta\nBuzilishlar: 1","nom":"raqobatchilar bir provayderda"},{"in":"3\nBank moliya 4 ha P2\nKlinika tibbiyot 4 ha P1\nDokon savdo 2 yoq P1","out":"REZIDENTLIK: Bank\nISHONCH: Klinika\nBuzilishlar: 2","nom":"ishonch va rezidentlik"},{"in":"2\nA moliya 3 yoq P2\nB moliya 3 yoq P1","out":"Taqsimot xavfsiz\nBuzilishlar: 0","nom":"hammasi joyida"},{"in":"3\nX savdo 5 ha P1\nY savdo 1 yoq P1\nZ savdo 1 yoq P1","out":"ISHONCH: X\nDEVOR: X va Y\nDEVOR: X va Z\nDEVOR: Y va Z\nBuzilishlar: 4","nom":"uch raqobatchi"}]</script>
+  <script type="text/plain" class="yechim">
+P = {"P1": (3, "UZ"), "P2": (5, "XO"), "P3": (4, "UZ")}
+n = int(input())
+T = []
+for _ in range(n):
+    nom, sinf, talab, uz, prov = input().split()
+    T.append((nom, sinf, int(talab), uz == "ha", prov))
+buz = []
+for nom, sinf, talab, uz, prov in T:
+    ishonch, davlat = P[prov]
+    if ishonch < talab:
+        buz.append("ISHONCH: " + nom)
+    if uz and davlat != "UZ":
+        buz.append("REZIDENTLIK: " + nom)
+for i in range(n):
+    for j in range(i + 1, n):
+        if T[i][1] == T[j][1] and T[i][4] == T[j][4]:
+            buz.append(f"DEVOR: {T[i][0]} va {T[j][0]}")
+if not buz:
+    print("Taqsimot xavfsiz")
+for b in buz:
+    print(b)
+print("Buzilishlar:", len(buz))
+  </script></div>
+
+  <div class="w-quiz" data-title="Qaysi muammo?"><script type="application/json">
+  [{"q":"Ikki raqobatchi to‘lov tashkiloti bir xil fizik serverdagi VM’larda ishlamoqda. Asosiy xavf?","o":["Yon kanal orqali sizish va manfaatlar to‘qnashuvi","Faqat narx oshishi","Kechikish ortishi","Ma’lumot rezidentligi buzilishi"],"a":0,"e":"Birga joylashish (co-residency) yon kanal hujumlari uchun shart-sharoit yaratadi; Brewer–Nash cheklovi buni taqiqlaydi."},
+   {"q":"Davlat klinikasi bemorlar bazasi arzonligi uchun xorijiy provayderga ko‘chirildi. Asosiy muammo?","o":["Yurisdiksiya va rezidentlik talabining buzilishi","Yon kanal hujumi","DDoS","Vendor lock-in"],"a":0,"e":"Shaxsga doir ma’lumotlar uchun mahalliylashtirish talabi bor — bu qat’iy cheklov, optimallashtirish mezoni emas."},
+   {"q":"Federatsiyadagi barcha provayderlar bitta IdP’ga ishonadi. IdP administratori hisobi buzildi. Oqibat?","o":["Hujumchi barcha provayderlardagi resurslarga kira oladi","Faqat bitta provayder zarar ko‘radi","Hech narsa — har provayderda alohida parol bor","Faqat pochta ishlamaydi"],"a":0,"e":"Federativ identifikatsiya — «hammasi bitta kalitda»: IdP eng qimmatli nishon, uni maksimal himoya qilish kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p maqsadli optimallashtirish" data-sub="9.3-mavzu">
+  <h2>Xavfsizlik, xarajat, unumdorlik va boshqa mezonlarni hisobga olgan holda ko‘p maqsadli optimallashtirish yondashuvi</h2>
+  <p class="lead-p">Telefon tanlaganingizni eslang: narx, kamera, batareya, xotira. Hamma jihatdan eng zo‘ri — eng qimmati, eng arzoni — eng zaifi. Siz bitta «eng yaxshi»ni emas, <b>murosalar</b> orasidan o‘zingizga mosini tanlaysiz. Bulutda tashkilotlarni taqsimlash ham xuddi shunday masala.</p>
+
+  <h3>Masalaning matematik qo‘yilishi</h3>
+  <div class="callout def"><span class="ct">Umumiy ko‘rinish</span><p>x — qaror vektori (masalan, xⱼ = j-tashkilot joylashadigan provayder raqami). Minimallashtiriladi: <b>F(x) = (f₁(x), f₂(x), …, f<sub>k</sub>(x))</b>, bunda f₁ — xavf (risk), f₂ — xarajat, f₃ — kechikish, f₄ — (−unumdorlik) va h.k. Cheklovlar: g<sub>i</sub>(x) ≤ 0 — sig‘im, ishonch darajasi, rezidentlik, Brewer–Nash. Maksimallashtiriladigan mezon (unumdorlik, mavjudlik) minus ishora bilan minimallashtirishga keltiriladi.</p></div>
+
+  <div class="table-wrap"><div class="cap">9.4-jadval. Tipik mezonlar va ularning o‘lchovi</div>
+  <table><thead><tr><th>Mezon</th><th>Yo‘nalish</th><th>Qanday o‘lchanadi (misol)</th></tr></thead><tbody>
+    <tr><td>Xavfsizlik xavfi</td><td>min</td><td>Σ yuk × (6 − provayder ishonchi); yoki CVSS, hodisalar tarixi asosidagi ball</td></tr>
+    <tr><td>Xarajat</td><td>min</td><td>Oylik to‘lov: resurs × tarif + uzatish (egress) xarajati</td></tr>
+    <tr><td>Kechikish (latency)</td><td>min</td><td>Foydalanuvchidan provayder ma’lumotlar markazigacha o‘rtacha ms</td></tr>
+    <tr><td>Unumdorlik</td><td>max</td><td>So‘rov/soniya, protsessor quvvati</td></tr>
+    <tr><td>Mavjudlik</td><td>max</td><td>SLA dagi foiz (99,9%, 99,99%)</td></tr>
+    <tr><td>Energiya / uglerod izi</td><td>min</td><td>kVt·soat</td></tr>
+  </tbody></table></div>
+
+  <h3>Pareto dominatsiyasi va fronti</h3>
+  <p>A yechim B ni <b>dominatsiya qiladi</b> (A ≺ B), agar A barcha mezonlar bo‘yicha B dan yomon bo‘lmasa va kamida bittasida qat’iy yaxshiroq bo‘lsa. Dominatsiya qilingan yechimni tanlash hech qachon to‘g‘ri emas — undan «hamma jihatdan yaxshiroq yoki teng» variant mavjud. Qolgan yechimlar <b>Pareto fronti</b>ni tashkil qiladi (italyan iqtisodchisi V. Pareto nomi bilan).</p>
+
+  <h3>Interaktiv: Pareto fronti va vaznli yig‘indi</h3>
+  <p>Quyidagi grafikda broker tuzgan 24 ta taqsimlash rejasi bor: har birining oylik narxi (mln so‘m), xavf balli va o‘rtacha kechikishi (ms). Barcha mezonlar minimallashtiriladi. O‘qlarni tanlang — Pareto fronti (yashil) avtomatik hisoblanadi. Vazn slayderini surib, vaznli yig‘indi qaysi rejani «eng yaxshi» deb topishini kuzating. Nuqtani bosib, uni qaysi rejalar dominatsiya qilishini ko‘ring.</p>
+  <div class="card" id="m09-pf">
+    <style>
+      #m09-pf .m09-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+      @media (max-width:760px){#m09-pf .m09-g{grid-template-columns:1fr}}
+      #m09-pf .m09-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:8px}
+      #m09-pf label{font:600 .84rem var(--f-mono);color:var(--text-2)}
+      #m09-pf select{padding:4px 6px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .82rem var(--f-mono)}
+      #m09-pf .m09-plot{width:100%;height:auto;display:block;background:var(--surface-2);border-radius:12px}
+      #m09-pf .m09-plot circle{cursor:pointer}
+      #m09-pf .m09-info{padding:10px 12px;border-radius:10px;background:var(--surface-2);font:500 .84rem var(--f-mono);white-space:pre-wrap;min-height:120px}
+      #m09-pf input[type=range]{width:160px;vertical-align:middle}
+    </style>
+    <h4 style="margin-top:0">:ik-grafik: Reja tanlash laboratoriyasi</h4>
+    <div class="m09-row">
+      <label>X o‘qi: <select class="m09-x"><option value="0" selected>narx</option><option value="1">xavf</option><option value="2">kechikish</option></select></label>
+      <label>Y o‘qi: <select class="m09-y"><option value="0">narx</option><option value="1" selected>xavf</option><option value="2">kechikish</option></select></label>
+      <label>Vazn: X <b class="m09-wv">0.50</b> · Y <b class="m09-wy">0.50</b> <input type="range" min="0" max="100" value="50" class="m09-w" aria-label="X mezoni vazni"></label>
+    </div>
+    <div class="m09-g">
+      <svg class="m09-plot" viewBox="0 0 460 340" role="img" aria-label="Rejalar sochilish grafigi va Pareto fronti"></svg>
+      <div class="m09-info" aria-live="polite"></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m09-pf'); if(!w) return;
+    var D=[[20,85,40],[28,60,55],[40,50,30],[50,30,70],[70,18,45],[95,10,25],[30,75,20],[35,70,35],[45,62,25],[52,55,15],[60,40,50],[65,48,22],[75,35,30],[80,25,60],[85,30,18],[90,22,40],[100,15,35],[55,65,28],[42,80,12],[25,92,30],[68,58,20],[98,28,15],[33,64,45],[78,20,55]];
+    var NM=['narx (mln so‘m)','xavf (ball)','kechikish (ms)'], sel=-1;
+    function q(s){return w.querySelector(s);}
+    function dom(a,b,ix){ var le=true, lt=false; ix.forEach(function(k){ if(a[k]>b[k]) le=false; if(a[k]<b[k]) lt=true; }); return le&&lt; }
+    function front(ix){ return D.map(function(p,i){ return !D.some(function(o){return dom(o,p,ix);}); }); }
+    function draw(){
+      var X=+q('.m09-x').value, Y=+q('.m09-y').value, wx=+q('.m09-w').value/100, wy=1-wx;
+      q('.m09-wv').textContent=wx.toFixed(2); q('.m09-wy').textContent=wy.toFixed(2);
+      var ix=X===Y?[X]:[X,Y], f=front(ix), f3=front([0,1,2]);
+      var mnx=Math.min.apply(null,D.map(function(p){return p[X];})), mxx=Math.max.apply(null,D.map(function(p){return p[X];}));
+      var mny=Math.min.apply(null,D.map(function(p){return p[Y];})), mxy=Math.max.apply(null,D.map(function(p){return p[Y];}));
+      function nx(v){return (v-mnx)/((mxx-mnx)||1);} function ny(v){return (v-mny)/((mxy-mny)||1);}
+      var best=-1, bv=1e9; D.forEach(function(p,i){ var s=wx*nx(p[X])+wy*ny(p[Y]); if(s<bv-1e-12){bv=s;best=i;} });
+      function sx(v){return 50+nx(v)*390;} function sy(v){return 300-ny(v)*270;}
+      var h='<g font-family="JetBrains Mono, monospace" font-size="10" fill="#A6C3BA">';
+      h+='<line x1="50" y1="300" x2="445" y2="300" stroke="#3B5560"/><line x1="50" y1="300" x2="50" y2="22" stroke="#3B5560"/>';
+      h+='<text x="245" y="330" text-anchor="middle">'+NM[X]+' →</text><text x="14" y="160" transform="rotate(-90 14 160)" text-anchor="middle">'+NM[Y]+' →</text>';
+      h+='<text x="50" y="314" text-anchor="middle">'+mnx+'</text><text x="440" y="314" text-anchor="middle">'+mxx+'</text><text x="44" y="303" text-anchor="end">'+mny+'</text><text x="44" y="34" text-anchor="end">'+mxy+'</text></g>';
+      var fp=[]; D.forEach(function(p,i){ if(f[i]) fp.push(p); }); fp.sort(function(a,b){return a[X]-b[X];});
+      if(fp.length>1){ var d='M'+sx(fp[0][X])+' '+sy(fp[0][Y]); for(var k=1;k<fp.length;k++){ d+=' L'+sx(fp[k][X])+' '+sy(fp[k-1][Y])+' L'+sx(fp[k][X])+' '+sy(fp[k][Y]); } h+='<path d="'+d+'" fill="none" stroke="#22E3A0" stroke-width="1.5" stroke-dasharray="5 3"/>'; }
+      D.forEach(function(p,i){ var c=f[i]?'#22E3A0':'#5B7380', r=f[i]?7:5;
+        if(sel>=0 && i!==sel && dom(p,D[sel],ix)) c='#FB7185';
+        h+='<circle cx="'+sx(p[X])+'" cy="'+sy(p[Y])+'" r="'+r+'" fill="'+c+'" fill-opacity=".85" stroke="'+(i===sel?'#FDE68A':'none')+'" stroke-width="2" data-i="'+i+'"><title>Reja '+(i+1)+'</title></circle>';
+        h+='<text x="'+(sx(p[X])+8)+'" y="'+(sy(p[Y])-6)+'" font-family="JetBrains Mono, monospace" font-size="9" fill="#7FA89C">'+(i+1)+'</text>'; });
+      if(best>=0){ var bp=D[best]; h+='<circle cx="'+sx(bp[X])+'" cy="'+sy(bp[Y])+'" r="13" fill="none" stroke="#FBBF24" stroke-width="2.5"/>'; }
+      q('.m09-plot').innerHTML=h;
+      var fl=[]; f.forEach(function(v,i){ if(v) fl.push(i+1); });
+      var c3=f3.filter(Boolean).length;
+      var t='Pareto fronti ('+NM[X].split(' ')[0]+(X!==Y?' – '+NM[Y].split(' ')[0]:'')+'): '+fl.length+' ta reja\n  '+fl.join(', ')+'\nVaznli yig‘indi tanlovi: Reja '+(best+1)+' ('+D[best].join(' / ')+')\n3 mezon bo‘yicha Pareto: '+c3+' ta reja';
+      if(sel>=0){ var dl=[]; D.forEach(function(o,i){ if(dom(o,D[sel],ix)) dl.push(i+1); });
+        t+='\n\nReja '+(sel+1)+': narx '+D[sel][0]+', xavf '+D[sel][1]+', kechikish '+D[sel][2]+'\n'+(dl.length?'Dominatsiya qiluvchilar (qizil): '+dl.join(', '):'Hech kim dominatsiya qilmaydi — Pareto-optimal'); }
+      q('.m09-info').textContent=t;
+    }
+    q('.m09-plot').addEventListener('click',function(e){ var c=e.target.closest('circle[data-i]'); sel=c?+c.getAttribute('data-i'):-1; draw(); });
+    ['.m09-x','.m09-y','.m09-w'].forEach(function(s){ q(s).addEventListener('input',draw); q(s).addEventListener('change',draw); });
+    draw();
+  })();
+  </script>
+
+  <div class="w-trials" data-title="Laboratoriyada tajriba"><script type="application/json">
+  [{"t":"Frontda nechta reja?","task":"<p>O‘qlar: narx – xavf. Yashil nuqtalarni sanang.</p>","predict":{"q":"24 ta rejadan nechtasi Pareto-optimal?","o":["6 ta","24 ta","1 ta","12 ta"],"a":0},"result":"6 ta: 1, 2, 3, 4, 5, 6.","why":"Qolgan 18 ta rejaning har biri uchun narxi ham, xavfi ham yomon bo‘lmagan boshqa reja bor. Qaror qabul qiluvchi faqat 6 ta variant orasidan tanlaydi — tahlil 4 baravar soddalashdi."},
+   {"t":"Botiq nuqta","task":"<p>Vazn slayderini 0 dan 100 gacha sekin suring va to‘q sariq halqa qaysi rejalarga tushishini yozib boring.</p>","predict":{"q":"Reja 3 (narx 40, xavf 50) hech tanlanadimi?","o":["Yo‘q — u frontda bo‘lsa ham, vaznli yig‘indi uni hech qachon tanlamaydi","Ha, vazn 0.5 da","Ha, vazn 1.0 da","Har doim tanlanadi"],"a":0},"result":"Reja 3 hech qachon tanlanmaydi.","why":"Reja 3 2- va 4-rejalarni tutashtiruvchi to‘g‘ri chiziqdan yuqorida — frontning <b>botiq</b> (qo‘llab-quvvatlanmaydigan) qismida. Vaznli yig‘indi faqat frontning qavariq qobig‘idagi nuqtalarni topadi. Bunday yechimlar uchun ε-cheklov usuli yoki evolyutsion algoritmlar kerak."},
+   {"t":"Uchinchi mezon","task":"<p>Y o‘qini «kechikish»ga o‘zgartiring. Ma’lumotda 3 mezon bo‘yicha Pareto soni ko‘rsatilgan.</p>","predict":{"q":"Mezonlar soni ortsa, Pareto-optimal rejalar soni odatda…","o":["ko‘payadi","kamayadi","o‘zgarmaydi","nolga tushadi"],"a":0},"result":"3 mezonda Pareto rejalar soni 2 mezondagidan ko‘p.","why":"Mezon qancha ko‘p bo‘lsa, biror jihatdan «yutadigan» reja shuncha ko‘p — dominatsiya qilish qiyinlashadi. Ko‘p mezonli masalalarda front juda katta bo‘lib ketadi va tanlash uchun qo‘shimcha usullar (TOPSIS, ustuvorliklar) kerak."}]
+  </script></div>
+
+  <h3>Usullar xaritasi</h3>
+  <div class="table-wrap"><div class="cap">9.5-jadval. Ko‘p maqsadli optimallashtirish usullari</div>
+  <table><thead><tr><th>Usul</th><th>G‘oya</th><th>Afzallik / kamchilik</th></tr></thead><tbody>
+    <tr><td>Vaznli yig‘indi</td><td>F = Σ wᵢ·f̂ᵢ (f̂ — normallashtirilgan mezon)</td><td>Sodda, tez / botiq front qismlarini topmaydi, vaznlarni asoslash qiyin</td></tr>
+    <tr><td>ε-cheklov</td><td>Bitta mezon minimallashtiriladi, qolganlari chegaralanadi: «xavf ≤ 30 bo‘lsin, narxni minimallashtir»</td><td>Butun frontni (botiq qismi ham) topadi / ε qiymatlarini tanlash kerak</td></tr>
+    <tr><td>Leksikografik</td><td>Avval eng muhim mezon, teng bo‘lsa keyingisi</td><td>Ustuvorlik aniq bo‘lsa qulay / kichik farq uchun katta yo‘qotish</td></tr>
+    <tr><td>Evolyutsion (NSGA-II va boshq.)</td><td>Yechimlar populyatsiyasi dominatsiya darajasi va xilma-xillik bo‘yicha saralanib, avloddan avlodga yaxshilanadi (K. Deb va hamkasblari, 2002)</td><td>Bir ishga tushirishda butun frontga yaqinlashadi, tabiatan parallel / aniq optimal kafolatlanmaydi</td></tr>
+    <tr><td>Tanlash usullari (TOPSIS)</td><td>Frontdan ideal nuqtaga eng yaqin va eng yomon nuqtadan eng uzoq yechim</td><td>Frontdan bitta yechimni asoslab tanlash uchun</td></tr>
+  </tbody></table></div>
+
+  <div class="w-py" data-title="Pareto frontini topish" data-stdin="5\nR1 30 40 20\nR2 20 50 25\nR3 35 45 30\nR4 20 50 20\nR5 50 10 40" data-rows="16" data-desc="Kiritish: n, so‘ng n qator «nom xavf narx kechikish» (butun sonlar, hammasi minimallashtiriladi). Pareto-optimal rejalar nomlarini kiritish tartibida bitta qatorda probel bilan chiqaring, keyin «Pareto: k/n».">
+  <script type="text/plain" class="kod">
+n = int(input())
+R = []
+for _ in range(n):
+    q = input().split()
+    R.append((q[0], tuple(map(int, q[1:]))))
+
+def dominatsiya(a, b):
+    # a b ni dominatsiya qiladimi?
+    pass
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5\nR1 30 40 20\nR2 20 50 25\nR3 35 45 30\nR4 20 50 20\nR5 50 10 40","out":"R1 R4 R5\nPareto: 3/5","nom":"namuna"},{"in":"3\nA 1 1 1\nB 1 1 1\nC 2 2 2","out":"A B\nPareto: 2/3","nom":"teng nuqtalar bir-birini dominatsiya qilmaydi"},{"in":"4\nX 1 9 5\nY 9 1 5\nZ 5 5 1\nW 6 6 6","out":"X Y Z\nPareto: 3/4","nom":"uch xil murosa"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+R = []
+for _ in range(n):
+    q = input().split()
+    R.append((q[0], tuple(map(int, q[1:]))))
+
+def dominatsiya(a, b):
+    return all(x <= y for x, y in zip(a, b)) and any(x < y for x, y in zip(a, b))
+
+front = [nom for nom, v in R if not any(dominatsiya(u, v) for _, u in R)]
+print(*front)
+print(f"Pareto: {len(front)}/{n}")
+  </script></div>
+  <div class="callout info"><span class="ct">Parallel hisoblash bilan bog‘liqlik</span><p>Har bir rejani baholash (xavf, narx, kechikishni hisoblash, ba’zan simulyatsiya bilan) boshqalariga bog‘liq emas — bu «juda oson parallellanadigan» (embarrassingly parallel) masala. NSGA-II kabi algoritmlarda har avlod populyatsiyasi ishchi tugunlar orasida bo‘linib parallel baholanadi; <b>orol modeli</b>da esa bir nechta populyatsiya alohida tugunlarda rivojlanib, vaqti-vaqti bilan eng yaxshi yechimlarni almashadi.</p></div>
+</section>
+
+<section class="sec" data-toc="Optimal va xavfsiz taqsimlash" data-sub="9.4-mavzu">
+  <h2>Federatsiyalangan bulut muhitida tashkilotlarni optimal va xavfsiz taqsimlash usullari</h2>
+  <p class="lead-p">Endi hammasini bitta modelga yig‘amiz: tashkilotlar, provayderlar, qat’iy xavfsizlik cheklovlari va zid maqsadlar. Natija — xavfsizlik bo‘yicha ruxsat etilgan, Pareto-optimal taqsimotlar to‘plami.</p>
+
+  <h3>Taqsimlash modeli</h3>
+  <ol class="steps">
+    <li><div class="st-title">Ma’lumotlarni yig‘ish</div><p>Tashkilotlar: yuk hajmi, talab qilingan ishonch darajasi, rezidentlik talabi, manfaat sinfi, kechikish talabi. Provayderlar: ishonch darajasi (audit, sertifikatlar), tarif, yurisdiksiya, sig‘im, kechikish.</p></li>
+    <li><div class="st-title">Qat’iy cheklovlar (xavfsizlik)</div><p>Ishonch ≥ talab; rezidentlik; Brewer–Nash (bir sinf — turli provayder); sig‘im. Ular <b>buzilmaydi</b> — mezonga emas, filtrga aylanadi.</p></li>
+    <li><div class="st-title">Maqsad funksiyalari</div><p>Xavf = Σ yuk × (6 − ishonch), xarajat = Σ yuk × tarif, kechikish, ko‘chirishlar soni va h.k.</p></li>
+    <li><div class="st-title">Qidiruv</div><p>Kichik masalada — barcha variantlarni sanab chiqish (pᵐ ta); kattasida — ochko‘z evristika, butun sonli chiziqli dasturlash yoki NSGA-II.</p></li>
+    <li><div class="st-title">Tanlash va asoslash</div><p>Frontdan rahbariyat ustuvorligi (vaznlar, ε-chegara, TOPSIS) bilan bitta reja tanlanadi; qoldiq xavf va SLA hujjatlashtiriladi.</p></li>
+  </ol>
+
+  <div class="table-wrap"><div class="cap">9.6-jadval. Taqsimlash usullari taqqoslanishi</div>
+  <table><thead><tr><th>Usul</th><th>Qachon</th><th>Murakkablik</th></tr></thead><tbody>
+    <tr><td>To‘liq saralash (brute force)</td><td>m ≤ 10–12 tashkilot, 3–4 provayder</td><td>pᵐ: 3¹⁰ = 59 049 — oson; 3³⁰ — imkonsiz</td></tr>
+    <tr><td>Ochko‘z evristika</td><td>Tez taxminiy yechim kerak bo‘lsa</td><td>Juda tez, optimal emas</td></tr>
+    <tr><td>Butun sonli dasturlash (ILP)</td><td>Chiziqli model, bitta mezon yoki ε-cheklov</td><td>Yechuvchi dasturlar bilan o‘rta o‘lchamda aniq</td></tr>
+    <tr><td>NSGA-II, MOPSO</td><td>Katta, nochiziqli, ko‘p mezonli</td><td>Taxminiy front, yaxshi parallellanadi</td></tr>
+  </tbody></table></div>
+
+  <h3>Parallel to‘liq saralash: lokal frontlarni birlashtirish</h3>
+  <p>3 provayder va 4 tashkilot: 3⁴ = 81 ta variant. Haqiqiy masalada bu millionlab bo‘ladi, shuning uchun qidiruv maydoni K ta ishchiga teng bo‘laklarga bo‘linadi. Har bir ishchi o‘z bo‘lagida ruxsat etilgan variantlarni topib, <b>lokal Pareto frontini</b> qaytaradi. Muhim xossa: <b>barcha lokal frontlar birlashmasining fronti = global front</b>. Chunki global frontdagi yechimni hech kim dominatsiya qilmaydi — demak, u o‘z ishchisining lokal frontida ham bo‘ladi. Shu sabab ishchilar orasida faqat kichik frontlar uzatiladi, millionlab variant emas.</p>
+  <div class="w-py" data-title="Parallel saralash bilan xavfsiz taqsimot" data-stdin="2" data-rows="30" data-desc="Kiritish: ishchilar soni K. Har bir variant indeks (0..80) sifatida kodlangan. Bo‘lak o‘lchami ⌈81/K⌉. Har ishchi uchun «ishchi i: v variant, r ruxsat, lokal front f» chiqaring, so‘ng «Global Pareto fronti:» va har bir front yechimi uchun «  narx=… xavf=… -&gt; provayderlar». K qanday bo‘lmasin, global front bir xil chiqishini tekshiring.">
+  <script type="text/plain" class="kod">
+K = int(input())
+P = [("Mahalliy", 3, 10, "UZ"), ("Global", 5, 16, "XO"), ("Xususiy", 4, 22, "UZ")]
+T = [("Bank", 3, 4, True, "moliya"), ("Klinika", 2, 3, True, "tibbiyot"),
+     ("Dokon", 4, 2, False, "savdo"), ("Sugurta", 2, 3, False, "moliya")]
+m = len(T)
+JAMI = len(P) ** m
+
+def dekod(idx):
+    x = []
+    for _ in range(m):
+        x.append(idx % len(P))
+        idx //= len(P)
+    return x
+
+# ruxsat(x), baho(x), front(nuqtalar) funksiyalarini yozing,
+# so'ng oraliqlarni ishchilarga bo'ling va lokal frontlarni birlashtiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1","out":"ishchi 1: 81 variant, 12 ruxsat, lokal front 5\nGlobal Pareto fronti:\n  narx=146 xavf=30 -> Xususiy Mahalliy Mahalliy Mahalliy\n  narx=158 xavf=26 -> Xususiy Mahalliy Mahalliy Global\n  narx=170 xavf=22 -> Xususiy Mahalliy Global Mahalliy\n  narx=182 xavf=18 -> Xususiy Mahalliy Global Global\n  narx=206 xavf=16 -> Xususiy Xususiy Global Global","nom":"bitta ishchi"},{"in":"2","out":"ishchi 1: 41 variant, 9 ruxsat, lokal front 4\nishchi 2: 40 variant, 3 ruxsat, lokal front 1\nGlobal Pareto fronti:\n  narx=146 xavf=30 -> Xususiy Mahalliy Mahalliy Mahalliy\n  narx=158 xavf=26 -> Xususiy Mahalliy Mahalliy Global\n  narx=170 xavf=22 -> Xususiy Mahalliy Global Mahalliy\n  narx=182 xavf=18 -> Xususiy Mahalliy Global Global\n  narx=206 xavf=16 -> Xususiy Xususiy Global Global","nom":"ikki ishchi"},{"in":"4","out":"ishchi 1: 21 variant, 5 ruxsat, lokal front 3\nishchi 2: 21 variant, 4 ruxsat, lokal front 2\nishchi 3: 21 variant, 3 ruxsat, lokal front 1\nishchi 4: 18 variant, 0 ruxsat, lokal front 0\nGlobal Pareto fronti:\n  narx=146 xavf=30 -> Xususiy Mahalliy Mahalliy Mahalliy\n  narx=158 xavf=26 -> Xususiy Mahalliy Mahalliy Global\n  narx=170 xavf=22 -> Xususiy Mahalliy Global Mahalliy\n  narx=182 xavf=18 -> Xususiy Mahalliy Global Global\n  narx=206 xavf=16 -> Xususiy Xususiy Global Global","nom":"to‘rt ishchi — front o‘zgarmaydi"}]</script>
+  <script type="text/plain" class="yechim">
+K = int(input())
+P = [("Mahalliy", 3, 10, "UZ"), ("Global", 5, 16, "XO"), ("Xususiy", 4, 22, "UZ")]
+T = [("Bank", 3, 4, True, "moliya"), ("Klinika", 2, 3, True, "tibbiyot"),
+     ("Dokon", 4, 2, False, "savdo"), ("Sugurta", 2, 3, False, "moliya")]
+m = len(T)
+JAMI = len(P) ** m
+
+def dekod(idx):
+    x = []
+    for _ in range(m):
+        x.append(idx % len(P))
+        idx //= len(P)
+    return x
+
+def ruxsat(x):
+    for j, (nom, yuk, talab, uz, sinf) in enumerate(T):
+        pr = P[x[j]]
+        if pr[1] < talab or (uz and pr[3] != "UZ"):
+            return False
+    for a in range(m):
+        for b in range(a + 1, m):
+            if T[a][4] == T[b][4] and x[a] == x[b]:
+                return False
+    return True
+
+def baho(x):
+    narx = sum(T[j][1] * P[x[j]][2] for j in range(m))
+    xavf = sum(T[j][1] * (6 - P[x[j]][1]) for j in range(m))
+    return narx, xavf
+
+def front(nuqtalar):
+    f = []
+    for a in nuqtalar:
+        if not any(b[0] <= a[0] and b[1] <= a[1] and b[:2] != a[:2] for b in nuqtalar):
+            f.append(a)
+    return sorted(set(f))
+
+olcham = -(-JAMI // K)
+lokal = []
+for i in range(K):
+    oraliq = range(i * olcham, min((i + 1) * olcham, JAMI))
+    yaxshi = [baho(dekod(t)) + (t,) for t in oraliq if ruxsat(dekod(t))]
+    f = front(yaxshi)
+    print(f"ishchi {i + 1}: {len(oraliq)} variant, {len(yaxshi)} ruxsat, lokal front {len(f)}")
+    lokal.extend(f)
+umumiy = front(lokal)
+print("Global Pareto fronti:")
+for narx, xavf, t in umumiy:
+    print(f"  narx={narx} xavf={xavf} ->", " ".join(P[k][0] for k in dekod(t)))
+  </script></div>
+  <div class="callout note"><span class="ct">Natijani o‘qiymiz</span><p>Barcha 5 ta front yechimida bank «Xususiy» bulutda: unga ishonch 4 kerak va ma’lumot O‘zbekistonda qolishi shart — buni faqat xususiy bulut qondiradi. Sug‘urta (bank bilan bir manfaat sinfida) hech qachon bank bilan bir provayderda emas. Frontning dastlabki to‘rt qadamida har 12 mln so‘m qo‘shimcha xarajat xavfni 4 ballga kamaytiradi, oxirgi qadamda esa 24 mln so‘m atigi 2 ball beradi (kamayuvchi samara) — rahbariyatga aynan shu «murosa narxi»ni ko‘rsatish kerak. Shuningdek, 4-ishchi bo‘lagida birorta ruxsat etilgan variant yo‘q: bo‘laklar teng o‘lchamda, lekin foydali ish teng emas — bu <b>yuk muvozanati</b> muammosi (dinamik taqsimlash yoki ish o‘g‘irlash — work stealing bilan hal qilinadi).</p></div>
+
+  <div class="w-order" data-title="Taqsimlash jarayoni tartibi" data-desc="Broker tashkilotlarni joylashtirish jarayonini tartiblang."><script type="application/json">
+  ["Tashkilot va provayder ma’lumotlarini yig‘ish (yuk, talablar, ishonch, tarif, yurisdiksiya)","Qat’iy xavfsizlik cheklovlarini belgilash (ishonch, rezidentlik, Brewer–Nash, sig‘im)","Maqsad funksiyalarini aniqlash va normallashtirish (xavf, narx, kechikish)","Qidiruvni bajarish (parallel saralash yoki NSGA-II) va Pareto frontini olish","Front ichidan rahbariyat ustuvorligi bilan yechim tanlash (vaznlar, ε-chegara, TOPSIS)","Joylashtirish, SLA va monitoring; o‘zgarishlarda qayta optimallashtirish"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Xavfsizlik talablarini vaznli mezon qilish («rezidentlik vazni 0,2»)</td><td>Arzonlik evaziga qonun buzilishi «optimal» deb chiqadi</td><td>Qonuniy va qat’iy talablar — cheklov, mezon emas</td></tr>
+    <tr><td>Mezonlarni normallashtirmasdan qo‘shish</td><td>Mln so‘mdagi narx millisekundlardagi kechikishni «bosib ketadi»</td><td>Min-max yoki ideal nuqtaga nisbatan normallashtirish</td></tr>
+    <tr><td>Faqat vaznli yig‘indiga tayanish</td><td>Frontning botiq qismidagi yaxshi murosalar ko‘rinmaydi</td><td>Avval front, keyin ε-cheklov yoki TOPSIS bilan tanlash</td></tr>
+    <tr><td>Dominatsiyada «≤» va «&lt;» ni chalkashtirish</td><td>Teng yechimlar bir-birini yo‘q qiladi yoki dominatsiyalangan qoladi</td><td>Hammasida ≤ va kamida bittasida &lt;</td></tr>
+    <tr><td>Hammasini eng arzon provayderga joylash</td><td>Korrelyatsiyalangan nosozlik va manfaatlar to‘qnashuvi</td><td>Diversifikatsiya va Brewer–Nash cheklovi</td></tr>
+    <tr><td>Parallel saralashda lokal frontlarni birlashtirmay, «eng yaxshi»sini olish</td><td>Murosa variantlari yo‘qoladi</td><td>Lokal frontlar birlashmasidan yana front hisoblash</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Federatsiya: mustaqil provayderlar + kelishuv + broker + federativ identifikatsiya.</li>
+    <li>Taqsimlash xavflari: birga joylashish, manfaatlar to‘qnashuvi, rezidentlik, ishonch farqi, IdP, uzatish, korrelyatsiyalangan nosozlik.</li>
+    <li>Qat’iy talablar — cheklov; xavf, narx, kechikish — mezonlar.</li>
+    <li>A ≺ B: hammasida ≤, kamida bittasida &lt;. Front — dominatsiyalanmaganlar.</li>
+    <li>Vaznli yig‘indi botiq qismni topmaydi; ε-cheklov va NSGA-II topadi.</li>
+    <li>Parallel qidiruv: lokal frontlar birlashmasining fronti = global front.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-telefon:</span><b>Telefon tanlash</b>Narx, kamera, batareya — «hamma jihatdan yomonroq» modellarni tashlab, qolganlardan tanlaysiz. Bu Pareto fronti.</div>
+    <div><span class="e">:ik-mashina:</span><b>Navigator</b>«Eng tez», «eng qisqa», «pulli yo‘lsiz» marshrutlar — bitta xaritadagi ko‘p maqsadli murosalar.</div>
+    <div><span class="e">:ik-bino:</span><b>Bank IT bo‘limi</b>Mijozlar bazasi mahalliy xususiy bulutda, marketing sayti global CDN’da — taqsimotni cheklovlar belgilaydi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"(narx 10, xavf 5) yechimi (narx 10, xavf 7) ni dominatsiya qiladi.","a":true,"e":"Narx teng, xavf qat’iy kichik."},
+   {"s":"(narx 10, xavf 5) va (narx 8, xavf 9) — biri ikkinchisini dominatsiya qiladi.","a":false,"e":"Har biri bitta mezonda yutadi — ikkalasi ham frontda bo‘lishi mumkin."},
+   {"s":"Vaznlarni to‘g‘ri tanlasa, vaznli yig‘indi Pareto frontning istalgan nuqtasini topadi.","a":false,"e":"Faqat qavariq qobiqdagi nuqtalarni; botiq qismdagilar hech qanday vaznda tanlanmaydi."},
+   {"s":"Ma’lumot rezidentligi talabini optimallashtirishda qat’iy cheklov sifatida ifodalash to‘g‘ri.","a":true,"e":"Qonuniy talab narx evaziga «sotilmaydi»."},
+   {"s":"Qidiruv maydonini 4 ishchiga bo‘lsak, global front o‘zgarishi mumkin.","a":false,"e":"Lokal frontlar birlashmasidan olingan front har doim global front bilan bir xil."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="9-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Federatsiyalangan bulutni multi-cloud’dan farqlaydigan asosiy belgi?","o":["Provayderlar kelishuv asosida resurs va identifikatsiyani o‘zaro bo‘lishadi","Faqat bitta provayder ishlatiladi","Faqat xususiy serverlar bo‘ladi","Internetga ulanmaydi"],"a":0,"e":"Multi-cloud’da provayderlar mustaqil, federatsiyada o‘zaro bog‘langan."},
+   {"q":"NIST bulut arxitekturasida xizmatlarni tanlash, birlashtirish va taqsimlash bilan shug‘ullanuvchi rol?","o":["Broker","Auditor","Tashuvchi (carrier)","Iste’molchi"],"a":0,"e":"Bulut brokeri — vositachi."},
+   {"q":"Ikki raqobatchi bankni bitta xostga joylashtirmaslik qaysi modelga asoslanadi?","o":["Brewer–Nash («Xitoy devori»)","Bell–LaPadula","Biba","RBAC"],"a":0,"e":"Manfaatlar to‘qnashuvi sinflari orasidagi devor."},
+   {"q":"A = (xavf 3, narx 7), B = (xavf 3, narx 9). Qaysi gap to‘g‘ri?","o":["A B ni dominatsiya qiladi","B A ni dominatsiya qiladi","Ular taqqoslanmaydi","Ikkalasi ham dominatsiyalangan"],"a":0,"e":"Xavf teng, narx bo‘yicha A yaxshi."},
+   {"q":"Vaznli yig‘indi usulining asosiy kamchiligi?","o":["Pareto frontning botiq qismidagi yechimlarni topa olmaydi","Juda sekin","Faqat bitta mezon bilan ishlaydi","Cheklovlarni qo‘llab bo‘lmaydi"],"a":0,"e":"U faqat qavariq qobiqdagi nuqtalarni beradi."},
+   {"q":"Mezonlar turli birliklarda (mln so‘m, ms, ball). Ularni qo‘shishdan oldin nima qilish kerak?","o":["Normallashtirish","Yaxlitlash","Saralash","Shifrlash"],"a":0,"e":"Aks holda katta sonli mezon boshqalarini bosib ketadi."},
+   {"q":"Shaxsga doir ma’lumotni mamlakatda saqlash talabi optimallashtirish modelida qanday ifodalanadi?","o":["Qat’iy cheklov sifatida","Kichik vaznli mezon sifatida","Umuman hisobga olinmaydi","Faqat narxga qo‘shiladi"],"a":0,"e":"Qonun talabi buzilishi mumkin bo‘lgan mezon emas."},
+   {"q":"Qidiruv maydoni 8 ishchiga bo‘lindi. Global Pareto frontini qanday olish to‘g‘ri?","o":["Lokal frontlarni birlashtirib, ularning frontini hisoblash","Har ishchidan bitta eng arzon yechimni olish","Faqat 1-ishchi natijasini olish","Lokal frontlarning o‘rtachasini olish"],"a":0,"e":"Birlashmaning fronti global frontga teng."},
+   {"q":"NSGA-II qanday algoritmlar turiga kiradi?","o":["Ko‘p maqsadli evolyutsion (genetik) algoritm","Simmetrik shifrlash","Konsensus protokoli","Xeshlash funksiyasi"],"a":0,"e":"Deb va hamkasblari (2002) taklif qilgan, dominatsiya darajasi va xilma-xillik bo‘yicha saralaydi."},
+   {"q":"Federatsiyadagi yagona IdP buzilsa, asosiy xavf?","o":["Barcha provayderlardagi resurslarga kirish ochiladi","Faqat narx oshadi","Faqat kechikish oshadi","Hech narsa — provayderlar mustaqil"],"a":0,"e":"Federativ ishonch hammasini bitta kalitga bog‘laydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Federatsiyalangan bulutli muhitga ta’rif bering va uning ishtirokchilarini sanang.</summary><p>Mustaqil provayderlarning kelishuvlar, SLA va federativ identifikatsiya asosidagi birlashmasi. Ishtirokchilar: foydalanuvchi tashkilot, provayderlar, broker, IdP, auditor.</p></details>
+    <details class="qa"><summary>Gibrid, multi-cloud va federatsiyalangan bulutning farqi nimada?</summary><p>Gibrid — xususiy + ommaviy yagona boshqaruvda; multi-cloud — bir nechta mustaqil provayder; federatsiya — provayderlar o‘zaro resurs va identifikatsiyani bo‘lishadi.</p></details>
+    <details class="qa"><summary>Ko‘p ijarachilik va birga joylashish qanday xavf tug‘diradi?</summary><p>Bitta fizik xostdagi VM’lar orasida yon kanal orqali sizish, manfaatlar to‘qnashuvi; yechim — ajratilgan xostlar, Brewer–Nash cheklovi.</p></details>
+    <details class="qa"><summary>Ma’lumot rezidentligi va yurisdiksiya taqsimlashga qanday ta’sir qiladi?</summary><p>Rezidentlik talabi bo‘lgan tashkilot faqat mos mamlakatdagi provayderga joylashishi mumkin — bu qat’iy cheklov.</p></details>
+    <details class="qa"><summary>Pareto dominatsiyasi va Pareto frontini ta’riflang.</summary><p>A ≺ B, agar A barcha mezonlarda yomon emas va kamida bittasida yaxshi. Front — hech kim dominatsiya qilmaydigan yechimlar.</p></details>
+    <details class="qa"><summary>Nega xavfsizlik talablari mezon emas, cheklov sifatida beriladi?</summary><p>Ularni boshqa mezon bilan «almashtirib» bo‘lmaydi: qonun yoki minimal ishonch darajasi buzilsa, yechim narxidan qat’i nazar yaroqsiz.</p></details>
+    <details class="qa"><summary>Vaznli yig‘indi, ε-cheklov va NSGA-II usullarini taqqoslang.</summary><p>Vaznli yig‘indi — sodda, botiq qismni topmaydi; ε-cheklov — butun frontni topadi, chegaralarni tanlash kerak; NSGA-II — populyatsiya bilan frontga yaqinlashadi, katta masalalar uchun, yaxshi parallellanadi.</p></details>
+    <details class="qa"><summary>Parallel saralashda lokal frontlarni birlashtirish nima uchun to‘g‘ri natija beradi?</summary><p>Global front yechimini hech kim dominatsiya qilmaydi, jumladan o‘z bo‘lagidagilar ham — demak, u lokal frontda bor; birlashmadan front olish dominatsiyalanganlarni yo‘qotadi.</p></details>
+    <details class="qa"><summary>Optimallashtirishdan keyin frontdan bitta yechim qanday tanlanadi?</summary><p>Rahbariyat ustuvorliklari: vaznlar, ε-chegara («xavf ≤ X»), TOPSIS (idealga yaqinlik), yoki budjet cheklovi; tanlov hujjatlashtiriladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (8 soat): <b>«Klasterli, grid va bulutli hisoblash texnologiyalarining axborot xavfsizligidagi qo‘llanilishi»</b>.</p>
+  <p>Ushbu ma’ruza bilan bog‘lab bajaring:</p>
+  <ol class="num-list">
+    <li>Klaster, grid va bulutli hisoblashni xavfsizlik nuqtai nazaridan taqqoslovchi jadval tuzing (resurs egasi, ishonch chegarasi, ko‘p ijarachilik, tipik tahdidlar).</li>
+    <li>Variantingizdagi vaziyat uchun 3 ta provayder va kamida 4 ta tashkilot/ish yukini tavsiflang (yuk, ishonch talabi, rezidentlik, manfaat sinfi).</li>
+    <li>Qat’iy cheklovlar va kamida 2 ta mezonni yozing; 9.4-dagi dasturni moslab, Pareto frontini toping.</li>
+    <li>Frontdan bitta yechimni asoslab tanlang (vazn yoki ε-chegara) va qoldiq xavfni yozing.</li>
+    <li>Qidiruvni K = 1, 2, 4 ishchi bilan bajaring: global front o‘zgarmasligini va ishchilar yuki notekisligini izohlang.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: federatsiya stsenariysi"><script type="application/json">
+  ["Viloyat shifoxonalari tarmog‘i (bemorlar bazasi, telemeditsina, laboratoriya)","Uchta tijorat banki va mikromoliya tashkiloti","Universitetlar konsorsiumi (LMS, ilmiy hisoblash klasteri, kutubxona)","Logistika kompaniyalari va bojxona portali","Onlayn o‘yin studiyalari (o‘yin serverlari, to‘lov, tahlil)","Shahar «aqlli transport» tizimi (kameralar, to‘lov, dispetcherlik)","Sug‘urta kompaniyalari va avtosalonlar","Davlat xizmatlari va notarial idoralar","Onlayn ta’lim platformalari va test markazi","Energetika kompaniyasi (SCADA hisobotlari, billing, mijozlar portali)","Elektron tijorat marketpleysi va sotuvchilar","Ilmiy-tadqiqot institutlari (genomika ma’lumotlari, GPU hisoblash)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Klaster/grid/bulut xavfsizlik taqqoslash jadvali</td><td>1</td></tr>
+    <tr><td>Stsenariy, cheklovlar va mezonlar aniq ifodalangan</td><td>1</td></tr>
+    <tr><td>Dastur moslangan, Pareto fronti to‘g‘ri topilgan</td><td>1,5</td></tr>
+    <tr><td>Yechim tanlovi asoslangan; parallel bo‘lish va yuk muvozanati tahlil qilingan</td><td>1,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Federatsiya</b>Mustaqil provayderlar kelishuv, broker va federativ identifikatsiya bilan yagona muhitga birlashadi.</div>
+    <div><b>Mas’uliyat</b>Ma’lumot va kirish huquqlari har doim mijoz zimmasida; federatsiyada chegaralar ko‘payadi.</div>
+    <div><b>Taqsimlash xavflari</b>Birga joylashish, manfaatlar to‘qnashuvi, rezidentlik, ishonch farqi, IdP, uzatish, korrelyatsiyalangan nosozlik.</div>
+    <div><b>Cheklov va mezon</b>Qonun va minimal ishonch — cheklov; xavf, narx, kechikish — optimallashtiriladigan mezonlar.</div>
+    <div><b>Pareto</b>Dominatsiyalanganlarni tashlang; qaror faqat front ichida qabul qilinadi.</div>
+    <div><b>Usullar</b>Vaznli yig‘indi sodda, ε-cheklov to‘liq, NSGA-II katta masalalar uchun; tanlovda TOPSIS.</div>
+    <div><b>Parallellik</b>Variantlarni baholash mustaqil — qidiruv bo‘linadi, lokal frontlar birlashtiriladi.</div>
+    <div><b>Yuk muvozanati</b>Teng bo‘laklar teng ish degani emas — dinamik taqsimlash kerak.</div>
+  </div>
+</section>

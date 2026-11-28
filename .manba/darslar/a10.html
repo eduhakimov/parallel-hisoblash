@@ -1,0 +1,525 @@
+<!--meta
+{
+  "lead": "Bugun siz shartli «UniPay» — universitet to‘lov va baholar platformasining xavfsizlik muhandisisiz. Tizim mikroservislardan iborat: API shlyuz, autentifikatsiya, buyurtmalar, to‘lovlar, baza va SIEM. Avval mavjud mexanizmlarni audit qilasiz va loglarni parallel tahlil qilasiz, so‘ng parollarni GPU hujumiga bardoshlilikka baholaysiz, JWT tokenlarni tekshirasiz, RBAC/ABAC qoidalarini yozasiz, sertifikatlar zanjirini tekshirasiz va Zero Trust simulyatorida hujumlarni to‘xtatasiz. Boss levelda parollar auditini bir nechta ishchiga bo‘lib parallel bajarasiz.",
+  "goals": [
+    "taqsimlangan tizim komponentlari bo‘yicha mavjud xavfsizlik mexanizmlarini audit qilib, kamchiliklarni aniqlay olasiz",
+    "loglarni bo‘laklarga ajratib, hujum belgilarini map-reduce usulida parallel qidira olasiz",
+    "parol fazosi va GPU tezligidan kelib chiqib, tez va sekin (PBKDF2, bcrypt, Argon2) xeshlarning ahamiyatini hisoblay olasiz",
+    "JWT (HS256) tokenning imzosi va muddatini tekshirib, RBAC va ABAC asosidagi avtorizatsiya qoidalarini dasturlay olasiz",
+    "mTLS sertifikatlar zanjirini tekshirib, Zero Trust choralarining qaysi hujumni to‘xtatishini simulyatorda asoslay olasiz",
+    "xavfsizlik darajasini vaznli ko‘rsatkich bilan baholab, takomillashtirish choralarini ustuvorlik bo‘yicha tartiblay olasiz"
+  ],
+  "z": "Har so‘rov — tekshiruvdan",
+  "pyto": "Bugungi tamoyil: <b>«kimsan?», «nima qila olasan?», «yo‘lda kim eshitadi?»</b> — uch savol uch mexanizmga mos: autentifikatsiya, avtorizatsiya, xavfsiz aloqa. Har bir servis va har bir kanal uchun uchala javob ham bo‘lishi shart."
+}
+-->
+<div class="hook"><b class="q">Firewall bor — demak, xavfsizmizmi?</b><p>UniPay’ning tashqi devori mustahkam. Lekin buyurtmalar servisidagi eski kutubxona orqali hujumchi ichkariga kirdi. Ichkarida esa servislar bir-biriga so‘zsiz ishonadi: shifrlash yo‘q, token tekshirilmaydi, baza istalgan servisdan ochiq. Bir soatda hujumchi to‘lovlar bazasigacha yetib bordi. Bugungi amaliyot — «qal’a va xandaq» modelidan har bir so‘rov tekshiriladigan Zero Trust modeliga o‘tish.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Autentifikatsiya (AuthN)","d":"Subyekt kimligini tasdiqlash: parol, MFA, sertifikat, Kerberos chiptasi, token."},
+   {"t":"Avtorizatsiya (AuthZ)","d":"Tasdiqlangan subyekt aynan shu amalni bajarishga haqlimi — shuni hal qilish (RBAC, ABAC)."},
+   {"t":"JWT","d":"JSON Web Token: «sarlavha.yuk.imzo» ko‘rinishidagi imzolangan token. Ichida foydalanuvchi, rol va amal qilish muddati (exp) bo‘ladi."},
+   {"t":"RBAC / ABAC","d":"Rolga asoslangan (rol → ruxsatlar) va atributga asoslangan (vaqt, joy, qurilma kabi shartlar) kirishni boshqarish."},
+   {"t":"KDF (PBKDF2, bcrypt, Argon2)","d":"Parolni ataylab sekin va (Argon2 da) xotira talab qiladigan xeshga aylantiruvchi funksiyalar — GPU bilan tanlashni qimmatlashtiradi."},
+   {"t":"Tuz (salt)","d":"Har foydalanuvchi uchun tasodifiy qo‘shimcha qiymat: bir xil parollar turli xesh beradi, oldindan hisoblangan jadvallar ishlamaydi."},
+   {"t":"Sertifikatlar zanjiri","d":"Servis sertifikati → oraliq CA → ishonchli ildiz CA. Har bo‘g‘in keyingisi tomonidan imzolangan bo‘lishi kerak."},
+   {"t":"Mikrosegmentatsiya","d":"Tarmoqni mayda zonalarga bo‘lib, faqat zarur servislar juftligi o‘rtasida aloqaga ruxsat berish — lateral harakatni to‘xtatadi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="10.1-mavzu">
+  <h2>Taqsimlangan tizimlarda kiberxavfsizlikni ta’minlash usullari</h2>
+  <p class="lead-p">7-ma’ruzada taqsimlangan tizim xavfsizligi talablari, xavfsiz aloqa va SLA bilan tanishgansiz. Bu yerda amaliyot uchun mexanizmlar xaritasini tuzamiz: har bir mexanizm qaysi savolga javob beradi va qayerda turadi.</p>
+  <div class="table-wrap"><div class="cap">10.1-jadval. Mexanizmlar xaritasi (chuqurlashtirilgan himoya)</div>
+  <table><thead><tr><th>Qatlam</th><th>Mexanizmlar</th><th>Qaysi tahdidga qarshi</th></tr></thead><tbody>
+    <tr><td>Foydalanuvchi kirishi</td><td>Parol + MFA, sekin KDF bilan saqlash, urinishlarni cheklash</td><td>Parol tanlash, credential stuffing, phishing</td></tr>
+    <tr><td>Sessiya va API</td><td>OAuth 2.0 / OIDC, qisqa muddatli JWT, yangilash tokenlari</td><td>Token o‘g‘irlash, sessiyani egallash</td></tr>
+    <tr><td>Servislararo</td><td>mTLS, servis identifikatori, har so‘rovda token tekshiruvi</td><td>Tinglash, soxta servis, lateral harakat</td></tr>
+    <tr><td>Avtorizatsiya</td><td>RBAC/ABAC, eng kam huquq, «sukut bo‘yicha taqiq»</td><td>Huquqlarni oshirish, IDOR</td></tr>
+    <tr><td>Tarmoq</td><td>Mikrosegmentatsiya, xavfsizlik devorlari, rate limiting</td><td>Lateral harakat, DDoS</td></tr>
+    <tr><td>Monitoring</td><td>Markaziy loglar, taqsimlangan IDS, SIEM korrelyatsiyasi</td><td>Aniqlanmay qolgan hujumlar</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Kerberos va OAuth haqida eslatma</span><p>Korporativ tarmoqda (Active Directory) klassik taqsimlangan autentifikatsiya — <b>Kerberos</b>: foydalanuvchi bir marta KDC dan chipta oladi (TGT), so‘ng servislarga kirish uchun xizmat chiptalarini oladi — parol tarmoq bo‘ylab yurmaydi. Veb va mobil dunyoda <b>OAuth 2.0</b> (ruxsat berish) va uning ustidagi <b>OpenID Connect</b> (kimlik) ishlatiladi: avtorizatsiya serveri qisqa muddatli kirish tokenini beradi, servislar uni tekshiradi.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Kerberos’da foydalanuvchi paroli har bir servisga yuboriladi.","a":false,"e":"Aksincha: servislar chipta ko‘radi, parol tarmoq bo‘ylab yuborilmaydi."},
+   {"s":"mTLS servisni autentifikatsiya qiladi, lekin u nima qilishga haqli ekanini hal qilmaydi.","a":true,"e":"Bu avtorizatsiya vazifasi — RBAC/ABAC siyosati kerak."},
+   {"s":"Parollarni SHA-256 bilan bir marta xeshlash yetarli.","a":false,"e":"SHA-256 juda tez — GPU soniyasiga milliardlab urinish qiladi. Sekin KDF va tuz kerak."},
+   {"s":"Sukut bo‘yicha taqiq (default deny) — ruxsat aniq berilmagan hamma narsa taqiqlangan degani.","a":true,"e":"Eng kam huquq tamoyilining amaliy ko‘rinishi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mexanizmlarni tahlil qilish" data-sub="10.2-mavzu">
+  <h2>Taqsimlangan tizimda mavjud xavfsizlik mexanizmlarini aniqlash va tahlil qilish</h2>
+  <p class="lead-p">Audit har doim inventarizatsiyadan boshlanadi: qanday servislar bor, ular qanday gaplashadi va har birida qaysi himoya yoqilgan.</p>
+  <h3>Namunaviy topshiriq. UniPay inventarizatsiyasi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Servislar ro‘yxati</div><p>gateway (tashqi kirish), auth (tokenlar), orders, payments, reports, baza, SIEM.</p></li>
+    <li><div class="st-title">Har servis uchun uch savol</div><p>Trafik shifrlanganmi (TLS)? So‘rovchi autentifikatsiya qilinadimi? Harakatlar audit logiga yoziladimi?</p></li>
+    <li><div class="st-title">Konfiguratsiyani avtomatik yig‘ish</div><p>Real tizimda bu ma’lumot Kubernetes manifestlari, service mesh siyosatlari va bulut konfiguratsiyasidan skript bilan yig‘iladi — qo‘lda emas.</p></li>
+    <li><div class="st-title">Kamchiliklar va ustuvorlik</div><p>Kamchiliklar ro‘yxati 10.5-bo‘limda vaznli baholashga kiradi.</p></li>
+  </ol>
+  <div class="w-py" data-title="1. Konfiguratsiya auditi" data-stdin="4\ngateway tls=ha auth=ha log=ha\norders tls=yoq auth=ha log=yoq\npayments tls=ha auth=yoq log=ha\nreports tls=yoq auth=yoq log=yoq" data-rows="14" data-desc="Kiritish: n va n qator «servis tls=ha|yoq auth=ha|yoq log=ha|yoq». Har servis uchun «servis: kamchiliklar» (tartib: «TLS yo‘q», «autentifikatsiya yo‘q», «audit logi yo‘q», vergul va bo‘sh joy bilan) yoki «servis: OK». Oxirida «Kamchiliklar: k».">
+  <script type="text/plain" class="kod">
+n = int(input())
+jami_kam = 0
+for _ in range(n):
+    qism = input().split()
+    servis = qism[0]
+    s = dict(x.split("=") for x in qism[1:])
+    # davom ettiring
+  </script>
+  <script type="application/json" class="testlar">[{"in": "4\ngateway tls=ha auth=ha log=ha\norders tls=yoq auth=ha log=yoq\npayments tls=ha auth=yoq log=ha\nreports tls=yoq auth=yoq log=yoq", "out": "gateway: OK\norders: TLS yo‘q, audit logi yo‘q\npayments: autentifikatsiya yo‘q\nreports: TLS yo‘q, autentifikatsiya yo‘q, audit logi yo‘q\nKamchiliklar: 6"}, {"in": "1\napi tls=ha auth=ha log=ha", "out": "api: OK\nKamchiliklar: 0"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+jami_kam = 0
+for _ in range(n):
+    qism = input().split()
+    servis = qism[0]
+    s = dict(x.split("=") for x in qism[1:])
+    kam = []
+    if s["tls"] == "yoq":
+        kam.append("TLS yo‘q")
+    if s["auth"] == "yoq":
+        kam.append("autentifikatsiya yo‘q")
+    if s["log"] == "yoq":
+        kam.append("audit logi yo‘q")
+    jami_kam += len(kam)
+    print(f"{servis}: " + (", ".join(kam) if kam else "OK"))
+print("Kamchiliklar:", jami_kam)
+  </script></div>
+
+  <h3>Taqsimlangan IDS: loglarni parallel skanerlash</h3>
+  <p>UniPay kuniga millionlab so‘rov qayd etadi. SIEM ularni bitta oqimda skanerlashga ulgurmaydi, shuning uchun loglar K ta ishchiga bo‘linadi (map), har ishchi o‘z bo‘lagida hujum belgilarini sanaydi, natijalar yig‘iladi (reduce). Bu mustaqil ta’limdagi «IDS/IPS, SIEM va tarmoq monitoringi» mavzusining amaliy ko‘rinishi.</p>
+  <div class="w-py" data-title="2. Parallel log skaneri" data-stdin="3\n7\n10.0.0.5 /login 401\n10.0.0.5 /login 401\n10.0.0.7 /kurs?id=1&#x27;OR1=1 200\n10.0.0.9 /../../etc/passwd 404\n10.0.0.5 /login 200\n10.0.0.8 /baho 200\n10.0.0.7 /api?q=&#x27; 500" data-rows="18" data-desc="Kiritish: K, n, keyin n qator «ip yo‘l status». Bo‘lak o‘lchami ⌈n/K⌉. Belgilar: yo‘lda «'» bo‘lsa yoki katta harfga o‘tkazilganda «OR1=1» bo‘lsa — SQLi; «../» bo‘lsa — traversal; status 401 — «401». Har ishchi uchun «ishchi i: m qator, ogohlantirish a» (a — uchala belgining yig‘indisi), so‘ng «SQLi x», «traversal y», «401 z».">
+  <script type="text/plain" class="kod">
+K = int(input())
+n = int(input())
+loglar = [input() for _ in range(n)]
+olcham = (n + K - 1) // K
+jami = {"SQLi": 0, "traversal": 0, "401": 0}
+# map: har bo'lakni alohida tahlil qiling; reduce: jamini yig'ing
+  </script>
+  <script type="application/json" class="testlar">[{"in": "3\n7\n10.0.0.5 /login 401\n10.0.0.5 /login 401\n10.0.0.7 /kurs?id=1'OR1=1 200\n10.0.0.9 /../../etc/passwd 404\n10.0.0.5 /login 200\n10.0.0.8 /baho 200\n10.0.0.7 /api?q=' 500", "out": "ishchi 1: 3 qator, ogohlantirish 3\nishchi 2: 3 qator, ogohlantirish 1\nishchi 3: 1 qator, ogohlantirish 1\nSQLi 2\ntraversal 1\n401 2"}, {"in": "2\n2\n1.1.1.1 / 200\n2.2.2.2 /a 401", "out": "ishchi 1: 1 qator, ogohlantirish 0\nishchi 2: 1 qator, ogohlantirish 1\nSQLi 0\ntraversal 0\n401 1"}]</script>
+  <script type="text/plain" class="yechim">
+K = int(input())
+n = int(input())
+loglar = [input() for _ in range(n)]
+olcham = (n + K - 1) // K
+jami = {"SQLi": 0, "traversal": 0, "401": 0}
+for i in range(K):
+    bolak = loglar[i * olcham:(i + 1) * olcham]
+    sana = {"SQLi": 0, "traversal": 0, "401": 0}
+    for q in bolak:
+        ip, yol, status = q.split()
+        if "'" in yol or "OR1=1" in yol.upper():
+            sana["SQLi"] += 1
+        if "../" in yol:
+            sana["traversal"] += 1
+        if status == "401":
+            sana["401"] += 1
+    print(f"ishchi {i + 1}: {len(bolak)} qator, ogohlantirish {sum(sana.values())}")
+    for k in jami:
+        jami[k] += sana[k]
+for k in jami:
+    print(k, jami[k])
+  </script></div>
+  <div class="callout warn"><span class="ct">Imzoga asoslangan aniqlashning chegarasi</span><p>Oddiy qatorlarni qidirish kodlangan hujumni (<code>%27</code> — bu «'» ning URL kodi) o‘tkazib yuboradi va zararsiz so‘rovlarda soxta ogohlantirish beradi. Real IDS’lar (Snort, Suricata, Zeek) normallashtirish, protokol tahlili va qoida dvigatellaridan foydalanadi; Suricata kabi tizimlar trafikni bir nechta oqimda parallel qayta ishlaydi.</p></div>
+</section>
+
+<section class="sec" data-toc="AuthN va AuthZ" data-sub="10.3-mavzu">
+  <h2>Autentifikatsiya va avtorizatsiya mexanizmlarini tashkil etish</h2>
+  <p class="lead-p">Parollar qanday saqlanadi, token qanday tekshiriladi va kim nima qila olishini qaysi qoida hal qiladi — uchta topshiriqda.</p>
+  <h3>Parollar va GPU: nega «sekin» xesh kerak</h3>
+  <p>Baza sizib chiqsa, hujumchi parollar xeshini oladi va oflayn tanlay boshlaydi. Bu masala ideal parallellanadi: har GPU yadrosi o‘z nomzodlarini tekshiradi. MD5 yoki NTLM kabi tez xeshlar uchun bitta zamonaviy GPU soniyasiga milliardlab urinish qila oladi; bcrypt, scrypt va Argon2 esa ataylab sekin — urinishlar soni bir necha tartibga kamayadi, Argon2 qo‘shimcha ravishda ko‘p xotira talab qilib, GPU parallelligini cheklaydi.</p>
+  <div class="w-py" data-title="3. Parol fazosi va GPU fermasi" data-stdin="62\n8\n10000000000\n8" data-rows="12" data-desc="Kiritish: alifbo hajmi N, parol uzunligi L, bitta GPU tezligi (urinish/s, kasr bo‘lishi mumkin), GPU soni G. Butun fazoni ko‘rib chiqish vaqti: «Kombinatsiyalar: N^L», «Vaqt: … s» va «Yil: …» (ikkalasi ham :.3g formatida), so‘ng yil ≥ 100 bo‘lsa «Bardoshli», aks holda «Zaif».">
+  <script type="text/plain" class="kod">
+N = int(input())
+L = int(input())
+tezlik = float(input())
+G = int(input())
+# hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in": "62\n8\n10000000000\n8", "out": "Kombinatsiyalar: 218340105584896\nVaqt: 2.73e+03 s\nYil: 8.65e-05\nZaif"}, {"in": "95\n12\n10000000000\n8", "out": "Kombinatsiyalar: 540360087662636962890625\nVaqt: 6.75e+12 s\nYil: 2.14e+05\nBardoshli"}, {"in": "62\n8\n10000\n8", "out": "Kombinatsiyalar: 218340105584896\nVaqt: 2.73e+09 s\nYil: 86.5\nZaif"}]</script>
+  <script type="text/plain" class="yechim">
+N = int(input())
+L = int(input())
+tezlik = float(input())
+G = int(input())
+fazo = N ** L
+soniya = fazo / (tezlik * G)
+yil = soniya / (365 * 24 * 3600)
+print("Kombinatsiyalar:", fazo)
+print(f"Vaqt: {soniya:.3g} s")
+print(f"Yil: {yil:.3g}")
+print("Bardoshli" if yil >= 100 else "Zaif")
+  </script></div>
+  <div class="w-trials" data-title="Natijalarni talqin qiling"><script type="application/json">
+  [{"t":"8 belgi, tez xesh","task":"<p>1-test: 62 belgili alifbo, 8 belgi, 8 ta GPU, har biri 10<sup>10</sup> urinish/s.</p>","predict":{"q":"Barcha variantlarni ko‘rib chiqish qancha vaqt oladi?","o":["Bir soatdan kam","Bir necha yil","Asrlar","Bir necha kun"],"a":0},"result":"≈ 2730 soniya — 45 daqiqa atrofida.","why":"62⁸ ≈ 2,2·10¹⁴; 8·10¹⁰ urinish/s bilan bu bir soatga ham yetmaydi. Tez xesh + qisqa parol = zaif."},
+   {"t":"Xuddi shu parol, sekin xesh","task":"<p>3-test: tezlik 10<sup>4</sup> urinish/s (sekin KDF).</p>","predict":{"q":"Natija qanday o‘zgaradi?","o":["86 yildan oshadi — million barobar sekinroq","Ikki barobar sekinroq","O‘zgarmaydi","Tezroq bo‘ladi"],"a":0},"result":"≈ 86,5 yil (lekin chegaramiz 100 yil — baribir «Zaif»).","why":"Har urinish qimmatlashsa, parallellik foydasi ham shuncha kamayadi. Lekin uzunroq parol (L = 12) fazoni yanada ko‘proq oshiradi — eng yaxshisi ikkalasi birga."}]
+  </script></div>
+
+  <h3>JWT: imzo va muddat</h3>
+  <pre class="code"><span class="code-cap">JWT tuzilishi</span>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9 . eyJzdWIiOiJheml6Iiwicm9sZSI6InRhbGFiYSIsImV4cCI6MTgwMDAwMDAwMH0 . &lt;imzo&gt;
+<span class="tc"># sarlavha (alg, typ)            yuk: {"sub":"aziz","role":"talaba","exp":1800000000}     HMAC-SHA256(sir, sarlavha.yuk)</span></pre>
+  <p>Yuk faqat base64url bilan kodlangan — <b>shifrlanmagan</b>: uni har kim o‘qiydi. Xavfsizlik imzoda: hujumchi rolni «admin» ga o‘zgartirsa, imzo mos kelmay qoladi. Tekshiruv tartibi: avval imzo, keyin muddat (exp), keyin rol.</p>
+  <div class="w-py" data-title="4. JWT (HS256) tekshiruvchi" data-stdin="ADU-sir\neyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJheml6Iiwicm9sZSI6InRhbGFiYSIsImV4cCI6MTgwMDAwMDAwMH0.8TvAQylpe2os1n3kzYrn4JOoRUvvOQkA2RIjjeB_ndo\n1750000000" data-rows="16" data-desc="Kiritish: sir, token, joriy vaqt (Unix soniya). Imzo = base64url(HMAC-SHA256(sir, «sarlavha.yuk»)) «=» siz. Mos kelmasa «RAD: imzo xato»; joriy vaqt ≥ exp bo‘lsa «RAD: muddati o‘tgan»; aks holda «YAROQLI sub role».">
+  <script type="text/plain" class="kod">
+import base64, hmac, hashlib, json
+def b64d(s):
+    return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
+sir = input()
+token = input()
+hozir = int(input())
+h, p, imzo = token.split(".")
+# imzoni qayta hisoblang, so'ng muddatni tekshiring
+  </script>
+  <script type="application/json" class="testlar">[{"in": "ADU-sir\neyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJheml6Iiwicm9sZSI6InRhbGFiYSIsImV4cCI6MTgwMDAwMDAwMH0.8TvAQylpe2os1n3kzYrn4JOoRUvvOQkA2RIjjeB_ndo\n1750000000", "out": "YAROQLI aziz talaba"}, {"in": "ADU-sir\neyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTcwMDAwMDAwMH0.uSpyRP5knudZm01tO3qsfRc7yK1CBieVNphUWgpDDF0\n1750000000", "out": "RAD: muddati o‘tgan"}, {"in": "ADU-sir\neyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJheml6Iiwicm9sZSI6ImFkbWluIiwiZXhwIjoxODAwMDAwMDAwfQ.8TvAQylpe2os1n3kzYrn4JOoRUvvOQkA2RIjjeB_ndo\n1750000000", "out": "RAD: imzo xato"}, {"in": "boshqa\neyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJheml6Iiwicm9sZSI6InRhbGFiYSIsImV4cCI6MTgwMDAwMDAwMH0.8TvAQylpe2os1n3kzYrn4JOoRUvvOQkA2RIjjeB_ndo\n1750000000", "out": "RAD: imzo xato"}]</script>
+  <script type="text/plain" class="yechim">
+import base64, hmac, hashlib, json
+def b64d(s):
+    return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
+sir = input()
+token = input()
+hozir = int(input())
+h, p, imzo = token.split(".")
+kutilgan = base64.urlsafe_b64encode(hmac.new(sir.encode(), f"{h}.{p}".encode(), hashlib.sha256).digest()).rstrip(b"=").decode()
+if not hmac.compare_digest(kutilgan, imzo):
+    print("RAD: imzo xato")
+else:
+    yuk = json.loads(b64d(p))
+    if hozir >= yuk["exp"]:
+        print("RAD: muddati o‘tgan")
+    else:
+        print("YAROQLI", yuk["sub"], yuk["role"])
+  </script></div>
+  <div class="callout bad"><span class="ct">Klassik JWT xatolari</span><p><b>alg: none</b> — ba’zi eski kutubxonalar imzosiz tokenni qabul qilgan; <b>algoritm almashtirish</b> — RS256 o‘rniga HS256 ko‘rsatib, ochiq kalitni HMAC siri sifatida ishlatish; <b>zaif sir</b> — qisqa HS256 sirini GPU bilan oflayn tanlash mumkin. Himoya: kutilgan algoritmni server tomonda qat’iy belgilash, uzun tasodifiy sir yoki asimmetrik imzo, qisqa exp.</p></div>
+
+  <h3>RBAC + ABAC</h3>
+  <div class="w-py" data-title="5. Avtorizatsiya dvigateli" data-stdin="3\ntalaba baho_korish\noqituvchi baho_korish baho_qoyish\nbuxgalter tolov_korish tolov_tasdiq\n3\naziz talaba\nmalika oqituvchi\nsardor buxgalter\n5\naziz baho_qoyish 10\nmalika baho_qoyish 22\nsardor tolov_tasdiq 11\nsardor tolov_tasdiq 20\nhacker baho_korish 12" data-rows="20" data-desc="Kiritish: r va r qator «rol ruxsat1 ruxsat2 …»; u va u qator «foydalanuvchi rol»; q va q qator «foydalanuvchi amal soat». Tartib bilan: noma’lum foydalanuvchi — «nom amal TAQIQ: noma’lum foydalanuvchi»; rolda ruxsat yo‘q — «… TAQIQ: rolda ruxsat yo‘q»; amal «tolov» bilan boshlanib, soat 9 ≤ soat &lt; 18 bo‘lmasa — «… TAQIQ: ish vaqtidan tashqari»; aks holda «nom amal RUXSAT».">
+  <script type="text/plain" class="kod">
+r = int(input())
+rollar = {}
+for _ in range(r):
+    qism = input().split()
+    rollar[qism[0]] = set(qism[1:])
+u = int(input())
+foyd = {}
+for _ in range(u):
+    nom, rol = input().split()
+    foyd[nom] = rol
+q = int(input())
+# so'rovlarni tekshiring
+  </script>
+  <script type="application/json" class="testlar">[{"in": "3\ntalaba baho_korish\noqituvchi baho_korish baho_qoyish\nbuxgalter tolov_korish tolov_tasdiq\n3\naziz talaba\nmalika oqituvchi\nsardor buxgalter\n5\naziz baho_qoyish 10\nmalika baho_qoyish 22\nsardor tolov_tasdiq 11\nsardor tolov_tasdiq 20\nhacker baho_korish 12", "out": "aziz baho_qoyish TAQIQ: rolda ruxsat yo‘q\nmalika baho_qoyish RUXSAT\nsardor tolov_tasdiq RUXSAT\nsardor tolov_tasdiq TAQIQ: ish vaqtidan tashqari\nhacker baho_korish TAQIQ: noma’lum foydalanuvchi"}]</script>
+  <script type="text/plain" class="yechim">
+r = int(input())
+rollar = {}
+for _ in range(r):
+    qism = input().split()
+    rollar[qism[0]] = set(qism[1:])
+u = int(input())
+foyd = {}
+for _ in range(u):
+    nom, rol = input().split()
+    foyd[nom] = rol
+q = int(input())
+for _ in range(q):
+    nom, amal, soat = input().split()
+    soat = int(soat)
+    rol = foyd.get(nom)
+    if rol is None:
+        print(nom, amal, "TAQIQ: noma’lum foydalanuvchi")
+    elif amal not in rollar.get(rol, set()):
+        print(nom, amal, "TAQIQ: rolda ruxsat yo‘q")
+    elif amal.startswith("tolov") and not (9 <= soat < 18):
+        print(nom, amal, "TAQIQ: ish vaqtidan tashqari")
+    else:
+        print(nom, amal, "RUXSAT")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Xavfsiz aloqa" data-sub="10.4-mavzu">
+  <h2>Tizim tugunlari o‘rtasidagi ma’lumotlarni himoyalash va xavfsiz aloqa usullarini qo‘llash</h2>
+  <p class="lead-p">Servislar orasidagi har bir chiziq — potensial hujum yo‘li. Endi UniPay’ni Zero Trust bo‘yicha qayta quramiz va qaysi chora qaysi hujumni to‘xtatishini tajribada tekshiramiz.</p>
+  <h3>Zero Trust simulyatori</h3>
+  <p>Choralarni yoqing yoki o‘chiring, hujum ssenariysini tanlab «Hujum» tugmasini bosing yoki barcha ssenariylarni birdan sinang. E’tibor bering: ba’zi choralar faqat <b>aniqlaydi</b>, to‘xtatmaydi; ba’zilari esa kutilganidan boshqa hujumga qarshi ishlaydi.</p>
+  <div class="card" id="a10-zt">
+    <style>
+      #a10-zt .a10-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
+      @media (max-width:760px){#a10-zt .a10-g{grid-template-columns:1fr}}
+      #a10-zt .a10-c label{display:block;font-size:.86rem;margin:4px 0;cursor:pointer}
+      #a10-zt select{width:100%;padding:5px 6px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .84rem var(--f-mono);margin:6px 0}
+      #a10-zt svg.a10-sv{width:100%;display:block}
+      #a10-zt .a10-o{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font:500 .84rem var(--f-mono);white-space:pre-wrap}
+      #a10-zt .a10-bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+    </style>
+    <h4 style="margin-top:0">:ik-qalqon: UniPay: Zero Trust laboratoriyasi</h4>
+    <div class="a10-g">
+      <div class="a10-c">
+        <b style="font:700 .85rem var(--f-mono);color:var(--accent)">Choralar</b>
+        <label><input type="checkbox" value="mfa"> MFA (foydalanuvchi kirishi)</label>
+        <label><input type="checkbox" value="rate"> Urinishlar / so‘rovlar cheklovi</label>
+        <label><input type="checkbox" value="mtls"> mTLS servislararo</label>
+        <label><input type="checkbox" value="jwt"> Har servisda token tekshiruvi</label>
+        <label><input type="checkbox" value="short"> Qisqa muddatli token + bir martalik nonce</label>
+        <label><input type="checkbox" value="seg"> Mikrosegmentatsiya (faqat ruxsat etilgan juftliklar)</label>
+        <label><input type="checkbox" value="siem"> Markaziy SIEM korrelyatsiyasi</label>
+        <select class="a10-s" aria-label="Hujum ssenariysi"></select>
+        <div class="a10-bt"><button type="button" class="btn sm primary a10-go">Hujum</button><button type="button" class="btn sm a10-all">Barcha ssenariylar</button></div>
+      </div>
+      <svg class="a10-sv" viewBox="0 0 420 300" role="img" aria-label="UniPay servislari"></svg>
+    </div>
+    <div class="a10-o">Choralarni tanlab, hujumni boshlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a10-zt'); if(!w) return;
+    var N={net:[40,40,'Internet'],gw:[150,40,'Gateway'],auth:[290,40,'Auth'],ord:[90,150,'Orders'],pay:[250,150,'Payments'],db:[170,250,'Baza'],siem:[360,250,'SIEM']};
+    var E=[['net','gw'],['gw','auth'],['gw','ord'],['gw','pay'],['ord','pay'],['pay','db'],['ord','db'],['ord','siem'],['pay','siem'],['gw','siem']];
+    var S=[
+      {n:'Credential stuffing: sizib chiqqan parollar bilan kirish',p:['net','gw','auth'],stop:['mfa'],slow:['rate'],w:'MFA ikkinchi omil talab qiladi — parolning o‘zi yetmaydi. Cheklov faqat sekinlashtiradi.'},
+      {n:'Ichki trafikni tinglash (Orders → Payments)',p:['ord','pay'],stop:['mtls'],slow:[],w:'mTLS kanalni shifrlaydi. Segmentatsiya bu juftlik ruxsat etilgani uchun yordam bermaydi.'},
+      {n:'Soxta servis: hujumchi o‘zini Payments deb ko‘rsatadi',p:['gw','pay'],stop:['mtls'],slow:[],w:'mTLS da Payments sertifikati bo‘lmagan servis ulanolmaydi.'},
+      {n:'Buzilgan Orders’dan bazaga lateral harakat',p:['ord','db'],stop:['seg'],slow:[],w:'Orders → Baza to‘g‘ridan-to‘g‘ri ruxsat etilmagan juftlik. mTLS yordam bermaydi: Orders’ning haqiqiy sertifikati bor!'},
+      {n:'O‘g‘irlangan tokenni qayta ishlatish',p:['net','gw','pay'],stop:['short'],slow:[],w:'Token haqiqiy, shuning uchun oddiy token tekshiruvi uni qabul qiladi. Qisqa muddat va nonce takrorni to‘xtatadi.'},
+      {n:'Tokensiz to‘g‘ridan-to‘g‘ri Payments API’ga so‘rov',p:['ord','pay'],stop:['jwt'],slow:[],w:'Har servis tokenni o‘zi tekshirsa, «ichkaridan kelgan» so‘rov ham avtomatik ishonchli emas.'},
+      {n:'Gateway’ga DDoS',p:['net','gw'],stop:[],slow:['rate'],w:'Cheklov yukni kamaytiradi, lekin katta hujumda CDN va provayder darajasidagi filtrlash ham kerak.'}
+    ];
+    var sel=w.querySelector('.a10-s'); sel.innerHTML=S.map(function(s,i){return '<option value="'+i+'">'+(i+1)+'. '+s.n+'</option>'}).join('');
+    function on(){var o={};w.querySelectorAll('.a10-c input:checked').forEach(function(c){o[c.value]=1});return o}
+    function res(s,o){var st=s.stop.some(function(c){return o[c]}),sl=s.slow.some(function(c){return o[c]});return st?'TO‘XTATILDI':(sl?'SEKINLASHTIRILDI':'MUVAFFAQIYATLI')}
+    function draw(path,col){
+      var h='';E.forEach(function(e){var a=N[e[0]],b=N[e[1]],act=false;for(var i=0;i+1<(path||[]).length;i++){if((path[i]===e[0]&&path[i+1]===e[1])||(path[i]===e[1]&&path[i+1]===e[0]))act=true}
+        h+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+(act?col:'#A7B4BC')+'" stroke-width="'+(act?4:1.5)+'" stroke-opacity="'+(act?1:.4)+'"/>'});
+      Object.keys(N).forEach(function(k){var v=N[k],act=path&&path.indexOf(k)>=0;h+='<rect x="'+(v[0]-38)+'" y="'+(v[1]-15)+'" width="76" height="30" rx="8" fill="#0B1418" stroke="'+(act?col:'#22E3A0')+'" stroke-width="2"/><text x="'+v[0]+'" y="'+(v[1]+5)+'" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="'+(act?col:'#22E3A0')+'">'+v[2]+'</text>'});
+      w.querySelector('.a10-sv').innerHTML=h;
+    }
+    function col(r){return r==='TO‘XTATILDI'?'#22E3A0':(r==='SEKINLASHTIRILDI'?'#FBBF24':'#FB7185')}
+    w.querySelector('.a10-go').addEventListener('click',function(){
+      var s=S[+sel.value],o=on(),r=res(s,o);draw(s.p,col(r));
+      var t='Ssenariy: '+s.n+'\nNatija: '+r+'\n'+s.w;
+      if(r!=='TO‘XTATILDI') t+='\n'+(o.siem?'SIEM: hujum belgilari korrelyatsiya qilindi — SOC ogohlantirildi (aniqlash, to‘xtatish emas).':'SIEM yo‘q: hujum hatto aniqlanmadi.');
+      w.querySelector('.a10-o').textContent=t;
+    });
+    w.querySelector('.a10-all').addEventListener('click',function(){
+      var o=on(),ball=0,t='';S.forEach(function(s,i){var r=res(s,o);if(r==='TO‘XTATILDI')ball+=2;else if(r==='SEKINLASHTIRILDI')ball+=1;t+=(i+1)+'. '+r+' — '+s.n+'\n'});
+      draw(null,'#22E3A0');
+      w.querySelector('.a10-o').textContent=t+'Himoya bahosi: '+ball+' / '+(S.length*2)+(o.siem?' (+ SIEM: muvaffaqiyatli hujumlar aniqlanadi)':' (SIEM yo‘q: o‘tgan hujumlar ko‘rinmaydi)');
+    });
+    draw(null,'#22E3A0');
+  })();
+  </script>
+  <div class="w-trials" data-title="Simulyatorda bashorat qiling"><script type="application/json">
+  [{"t":"mTLS va lateral harakat","task":"<p>Faqat «mTLS» ni yoqing va 4-ssenariyni sinang.</p>","predict":{"q":"Natija?","o":["Hujum muvaffaqiyatli","To‘xtatildi","Sekinlashtirildi","Simulyator xato beradi"],"a":0},"result":"Muvaffaqiyatli.","why":"Buzilgan Orders’ning sertifikati haqiqiy. mTLS «kim gapiryapti»ni tasdiqlaydi, «unga bu yerga kirish mumkinmi»ni emas — bu segmentatsiya va avtorizatsiya vazifasi."},
+   {"t":"Token tekshiruvi va o‘g‘irlangan token","task":"<p>«Har servisda token tekshiruvi» ni yoqing va 5-ssenariyni sinang.</p>","predict":{"q":"Natija?","o":["Muvaffaqiyatli — token haqiqiy","To‘xtatildi","Sekinlashtirildi","Token avtomatik bekor bo‘ladi"],"a":0},"result":"Muvaffaqiyatli.","why":"Imzo va muddat to‘g‘ri bo‘lsa, token qabul qilinadi. Qisqa muddat, nonce yoki tokenni qurilmaga bog‘lash (masalan, mTLS bilan) kerak."},
+   {"t":"Barcha choralar","task":"<p>Barcha choralarni yoqib, «Barcha ssenariylar»ni bosing.</p>","predict":{"q":"Maksimal ball olinadimi?","o":["Yo‘q — DDoS faqat sekinlashtiriladi","Ha, 14/14","Yo‘q, hammasi muvaffaqiyatli","Ha, SIEM tufayli"],"a":0},"result":"13 / 14.","why":"Mavjudlikka qarshi hujumlarni ilova darajasidagi choralar to‘liq to‘xtata olmaydi — bu SLA va provayder bilan kelishuv masalasi (7-ma’ruza, 11-amaliyot)."}]
+  </script></div>
+
+  <h3>mTLS sertifikatlar zanjirini tekshirish</h3>
+  <p>mTLS da har servis ulanishda sertifikatlar zanjirini ko‘rsatadi: <b>servis → oraliq CA → ildiz CA</b>. Qabul qiluvchi har bo‘g‘inni tekshiradi. Haqiqiy tekshiruvda har bir imzo kriptografik tekshiriladi; bu yerda uning mantiqiy qismini — muddat, «kim kimni chiqargan» bog‘lanishi va ishonchli ildizni — dasturlaymiz.</p>
+  <div class="w-py" data-title="6. Sertifikatlar zanjiri" data-stdin="RootUZ\n100\n3\napi.adu.uz OraliqCA 50 200\nOraliqCA RootUZ 10 400\nRootUZ RootUZ 1 1000" data-rows="14" data-desc="Kiritish: ishonchli ildiz nomi, bugungi kun (butun son), n, keyin n qator «nom beruvchi boshlanish tugash» (servisdan ildizgacha). Tartib bilan: kun oraliqda bo‘lmasa «RAD: nom muddati yaroqsiz»; beruvchi keyingi qatordagi nomga teng bo‘lmasa «RAD: nom zanjiri uzilgan»; oxirgi sertifikat o‘z-o‘zini chiqargan ishonchli ildiz bo‘lmasa «RAD: ishonchli ildiz emas». Hammasi to‘g‘ri bo‘lsa «ISHONCHLI».">
+  <script type="text/plain" class="kod">
+ildiz = input()
+bugun = int(input())
+n = int(input())
+zanjir = [input().split() for _ in range(n)]
+xulosa = "ISHONCHLI"
+# har bo'g'inni tekshiring
+print(xulosa)
+  </script>
+  <script type="application/json" class="testlar">[{"in": "RootUZ\n100\n3\napi.adu.uz OraliqCA 50 200\nOraliqCA RootUZ 10 400\nRootUZ RootUZ 1 1000", "out": "ISHONCHLI"}, {"in": "RootUZ\n300\n3\napi.adu.uz OraliqCA 50 200\nOraliqCA RootUZ 10 400\nRootUZ RootUZ 1 1000", "out": "RAD: api.adu.uz muddati yaroqsiz"}, {"in": "RootUZ\n100\n2\napi.adu.uz SoxtaCA 50 200\nSoxtaCA SoxtaCA 1 1000", "out": "RAD: ishonchli ildiz emas"}, {"in": "RootUZ\n100\n3\napi.adu.uz BoshqaCA 50 200\nOraliqCA RootUZ 10 400\nRootUZ RootUZ 1 1000", "out": "RAD: api.adu.uz zanjiri uzilgan"}]</script>
+  <script type="text/plain" class="yechim">
+ildiz = input()
+bugun = int(input())
+n = int(input())
+zanjir = [input().split() for _ in range(n)]
+xulosa = "ISHONCHLI"
+for i, (nom, beruvchi, bosh, oxir) in enumerate(zanjir):
+    if not (int(bosh) <= bugun <= int(oxir)):
+        xulosa = f"RAD: {nom} muddati yaroqsiz"
+        break
+    if i + 1 < n and beruvchi != zanjir[i + 1][0]:
+        xulosa = f"RAD: {nom} zanjiri uzilgan"
+        break
+    if i + 1 == n and (nom != ildiz or beruvchi != ildiz):
+        xulosa = "RAD: ishonchli ildiz emas"
+        break
+print(xulosa)
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Baholash va takomillashtirish" data-sub="10.5-mavzu">
+  <h2>Taqsimlangan tizimning xavfsizlik darajasini baholash va takomillashtirish choralarini ishlab chiqish</h2>
+  <p class="lead-p">Audit natijasi — «hammasi yomon» degan xulosa emas, balki <b>raqam</b> va <b>tartiblangan reja</b>: qaysi chorani birinchi joriy qilsak, xavf eng ko‘p kamayadi.</p>
+  <div class="table-wrap"><div class="cap">10.2-jadval. UniPay uchun namunaviy vaznli ko‘rsatkich</div>
+  <table><thead><tr><th>Chora</th><th>Vazn (1–5)</th><th>Asos</th></tr></thead><tbody>
+    <tr><td>MFA</td><td>5</td><td>Credential stuffing va phishing — eng ko‘p uchraydigan kirish yo‘li</td></tr>
+    <tr><td>Oflayn zaxira</td><td>5</td><td>Ransomware’dan keyin tiklanishning yagona kafolati</td></tr>
+    <tr><td>mTLS</td><td>4</td><td>Ichki tinglash va soxta servislar</td></tr>
+    <tr><td>SIEM</td><td>4</td><td>Hujumni aniqlash vaqtini qisqartiradi</td></tr>
+    <tr><td>Yamoqlarni boshqarish</td><td>4</td><td>Ma’lum zaifliklar orqali kirish</td></tr>
+    <tr><td>Mikrosegmentatsiya</td><td>3</td><td>Lateral harakat ko‘lamini cheklaydi</td></tr>
+  </tbody></table></div>
+  <div class="w-py" data-title="7. Xavfsizlik darajasi va ustuvor choralar" data-stdin="6\nMFA 5 ha\nmTLS 4 yoq\nSIEM 4 ha\nZaxira 5 yoq\nSegmentatsiya 3 yoq\nYamoqlar 4 ha" data-rows="14" data-desc="Kiritish: n va n qator «chora vazn ha|yoq». Daraja = joriy choralar vazni / jami vazn × 100: «Daraja: x %» (1 xona). Baho: ≥ 85 — «Baho: YUQORI», ≥ 60 — «Baho: O‘RTA», aks holda «Baho: PAST». So‘ng joriy qilinmagan choralardan vazni eng kattasi (teng bo‘lsa nom alifbosi) bo‘yicha ko‘pi bilan 3 tasini «Ustuvor: nom vazn».">
+  <script type="text/plain" class="kod">
+n = int(input())
+jami = 0
+bor = 0
+yoqlar = []
+# davom ettiring
+  </script>
+  <script type="application/json" class="testlar">[{"in": "6\nMFA 5 ha\nmTLS 4 yoq\nSIEM 4 ha\nZaxira 5 yoq\nSegmentatsiya 3 yoq\nYamoqlar 4 ha", "out": "Daraja: 52.0 %\nBaho: PAST\nUstuvor: Zaxira 5\nUstuvor: mTLS 4\nUstuvor: Segmentatsiya 3"}, {"in": "3\nA 1 ha\nB 1 ha\nC 1 ha", "out": "Daraja: 100.0 %\nBaho: YUQORI"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+jami = 0
+bor = 0
+yoqlar = []
+for _ in range(n):
+    nom, vazn, holat = input().split()
+    vazn = int(vazn)
+    jami += vazn
+    if holat == "ha":
+        bor += vazn
+    else:
+        yoqlar.append((-vazn, nom))
+foiz = bor / jami * 100
+print(f"Daraja: {foiz:.1f} %")
+if foiz >= 85:
+    print("Baho: YUQORI")
+elif foiz >= 60:
+    print("Baho: O‘RTA")
+else:
+    print("Baho: PAST")
+for v, nom in sorted(yoqlar)[:3]:
+    print("Ustuvor:", nom, -v)
+  </script></div>
+  <div class="w-order" data-title="Takomillashtirish rejasini tartiblang" data-desc="UniPay uchun mantiqiy joriy qilish ketma-ketligi (tezkor va arzon choralardan murakkablariga).">
+  <script type="application/json">
+  ["Barcha administratorlar va foydalanuvchilar uchun MFA","Oflayn zaxira va tiklash sinovi","Markaziy loglar va SIEM korrelyatsiya qoidalari","Servislararo mTLS (service mesh orqali)","Mikrosegmentatsiya va har servisda token tekshiruvi","Muntazam penetratsion test va qayta baholash"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Avtorizatsiyani faqat gateway’da tekshirish</td><td>Ichkaridan kelgan so‘rov hamma narsaga kiradi</td><td>Har servis o‘zi tekshiradi</td></tr>
+    <tr><td>JWT yukini maxfiy deb hisoblash</td><td>Shaxsiy ma’lumot token ichida ochiq yuradi</td><td>Yukda faqat zarur da’volar; maxfiy ma’lumot — serverda</td></tr>
+    <tr><td>Avval muddatni, keyin imzoni tekshirish</td><td>Soxta tokendagi ma’lumotga tayanib qaror qabul qilinadi</td><td>Avval imzo, keyin mazmun</td></tr>
+    <tr><td>Parollarni tuzsiz yoki tez xesh bilan saqlash</td><td>GPU fermasi soatlar ichida tanlaydi</td><td>Argon2id / bcrypt / PBKDF2 + har foydalanuvchiga tuz</td></tr>
+    <tr><td>«Ruxsat berilmaganini tekshirish» (default allow)</td><td>Yangi amal avtomatik ochiq qoladi</td><td>Default deny</td></tr>
+    <tr><td>Log skanerida bo‘lak chegarasini e’tiborsiz qoldirish</td><td>Ikki bo‘lakka bo‘lingan ketma-ket hujum ko‘rinmaydi</td><td>Kalit (IP) bo‘yicha bo‘laklash yoki reduce’da korrelyatsiya</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: parollar auditini parallel bajarish</h3>
+    <p>UniPay xavfsizlik jamoasi o‘z foydalanuvchilarining zaif parollarini topmoqchi (ruxsat bilan o‘tkaziladigan ichki audit). Parollar <code>PBKDF2-HMAC-SHA256(parol, tuz, it)</code> ko‘rinishida saqlangan. Lug‘at K ta ishchiga teng bo‘laklarda (⌈m/K⌉) bo‘linadi; har ishchi o‘z bo‘lagini <b>barcha</b> hisoblarga qo‘llaydi (hisob uchun moslik topilsa, o‘sha hisob bo‘yicha qolgan so‘zlarni sinamaydi). Kiritish: K, it, u, u qator «nom tuz xesh_hex», m, m ta so‘z. <span class="xp">+60 XP</span></p>
+    <ul>
+      <li>Har ishchi uchun: <code>ishchi i: s urinish</code> (bajarilgan PBKDF2 hisoblari soni).</li>
+      <li>Reduce: hisoblar kirish tartibida, topilganlar uchun <code>ZAIF: nom -&gt; parol (ishchi i)</code> (bir nechta ishchi topsa — eng kichik raqamlisi).</li>
+      <li>Oxirida <code>Topildi: k / u</code>.</li>
+    </ul>
+    <div class="w-py" data-title="Parallel parol auditi" data-stdin="3\n1000\n4\naziz s1 76a8b3cb167f3ca61b6ef66c33596041e3e5ba4beba0facec1a03f82d63a6535\nmalika s2 566f6dea37a9333d3c9a751f5bbf4be25592b283b3511e037d61d520598e8b53\nsardor s3 603b4283ca263592f1af24385d0902f2a7d3a874b2044e9c94aa0d9fa71622b4\nnodira s4 359949c127594d43a1c05127be789faecbdca54956be20e98a2c13092d1042fc\n10\n123456\npassword\nqwerty\nadmin\n111111\nandijon\nandijon2007\ntoshkent\nsalom123\nparol" data-rows="24">
+    <script type="text/plain" class="kod">
+import hashlib
+K = int(input())
+it = int(input())
+u = int(input())
+hisoblar = [input().split() for _ in range(u)]
+m = int(input())
+lugat = [input() for _ in range(m)]
+# map: har ishchi o'z bo'lagini tekshiradi; reduce: natijalarni birlashtiring
+    </script>
+    <script type="application/json" class="testlar">[{"in": "3\n1000\n4\naziz s1 76a8b3cb167f3ca61b6ef66c33596041e3e5ba4beba0facec1a03f82d63a6535\nmalika s2 566f6dea37a9333d3c9a751f5bbf4be25592b283b3511e037d61d520598e8b53\nsardor s3 603b4283ca263592f1af24385d0902f2a7d3a874b2044e9c94aa0d9fa71622b4\nnodira s4 359949c127594d43a1c05127be789faecbdca54956be20e98a2c13092d1042fc\n10\n123456\npassword\nqwerty\nadmin\n111111\nandijon\nandijon2007\ntoshkent\nsalom123\nparol", "out": "ishchi 1: 12 urinish\nishchi 2: 15 urinish\nishchi 3: 8 urinish\nZAIF: aziz -> qwerty (ishchi 1)\nZAIF: sardor -> andijon2007 (ishchi 2)\nZAIF: nodira -> 123456 (ishchi 1)\nTopildi: 3 / 4"}, {"in": "1\n1000\n4\naziz s1 76a8b3cb167f3ca61b6ef66c33596041e3e5ba4beba0facec1a03f82d63a6535\nmalika s2 566f6dea37a9333d3c9a751f5bbf4be25592b283b3511e037d61d520598e8b53\nsardor s3 603b4283ca263592f1af24385d0902f2a7d3a874b2044e9c94aa0d9fa71622b4\nnodira s4 359949c127594d43a1c05127be789faecbdca54956be20e98a2c13092d1042fc\n10\n123456\npassword\nqwerty\nadmin\n111111\nandijon\nandijon2007\ntoshkent\nsalom123\nparol", "out": "ishchi 1: 21 urinish\nZAIF: aziz -> qwerty (ishchi 1)\nZAIF: sardor -> andijon2007 (ishchi 1)\nZAIF: nodira -> 123456 (ishchi 1)\nTopildi: 3 / 4"}]</script>
+    <script type="text/plain" class="yechim">
+import hashlib
+K = int(input())
+it = int(input())
+u = int(input())
+hisoblar = []
+for _ in range(u):
+    nom, tuz, xesh = input().split()
+    hisoblar.append((nom, tuz, xesh))
+m = int(input())
+lugat = [input() for _ in range(m)]
+olcham = (m + K - 1) // K
+topildi = {}
+for i in range(K):
+    bolak = lugat[i * olcham:(i + 1) * olcham]
+    urinish = 0
+    for nom, tuz, xesh in hisoblar:
+        for soz in bolak:
+            urinish += 1
+            h = hashlib.pbkdf2_hmac("sha256", soz.encode(), tuz.encode(), it).hex()
+            if h == xesh:
+                topildi.setdefault(nom, (soz, i + 1))
+                break
+    print(f"ishchi {i + 1}: {urinish} urinish")
+for nom, tuz, xesh in hisoblar:
+    if nom in topildi:
+        print(f"ZAIF: {nom} -> {topildi[nom][0]} (ishchi {topildi[nom][1]})")
+print("Topildi:", len(topildi), "/", u)
+    </script></div>
+    <p><b>Muhokama:</b> K = 3 da ishchilar 12, 15 va 8 urinish qildi — yuk teng emas, chunki topilgan hisob bo‘yicha qolgan so‘zlar tashlab ketiladi. Eng sekin ishchi butun auditning vaqtini belgilaydi (yuk muvozanati muammosi). it ni 1000 dan 600 000 ga oshirsangiz (zamonaviy tavsiyalar PBKDF2-SHA256 uchun yuz minglab iteratsiyani nazarda tutadi), har urinish shuncha marta qimmatlashadi — hujumchi uchun ham, auditor uchun ham. Malika’ning uzun parolini lug‘at topmadi: sekin xesh + uzun parol — eng yaxshi himoya. Muhim: bunday auditni faqat tashkilot rahbariyatining yozma ruxsati bilan va faqat o‘z tizimingizda o‘tkazing.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Buzilgan servisning haqiqiy sertifikati bilan bazaga lateral harakatni qaysi chora to‘xtatadi?","o":["Mikrosegmentatsiya","mTLS","MFA","Rate limiting"],"a":0,"e":"mTLS servisni tasdiqlaydi; ruxsat etilmagan juftlikni segmentatsiya to‘sadi."},
+   {"q":"JWT tekshiruvining to‘g‘ri tartibi?","o":["Imzo → muddat → rol","Rol → muddat → imzo","Faqat muddat","Faqat yukni o‘qish"],"a":0,"e":"Imzosiz mazmunga ishonib bo‘lmaydi."},
+   {"q":"Parol xeshida tuz (salt) nimaga qarshi?","o":["Oldindan hisoblangan jadvallar va bir xil parollarni aniqlashga","GPU tezligiga to‘liq","Phishingga","DDoS ga"],"a":0,"e":"Tuz har foydalanuvchi xeshini noyob qiladi; sekinlikni esa KDF beradi."},
+   {"q":"ABAC ning RBAC dan farqi?","o":["Qaror atributlarga (vaqt, joy, qurilma) ham bog‘liq","Rollar umuman yo‘q bo‘lishi shart","Faqat parol tekshiriladi","Sukut bo‘yicha ruxsat"],"a":0,"e":"Masalan, to‘lovni faqat ish vaqtida tasdiqlash."},
+   {"q":"Parallel log skanerida bo‘laklarni qanday ajratish ketma-ket hujumni yo‘qotmaydi?","o":["Kalit (IP yoki foydalanuvchi) bo‘yicha","Tasodifiy","Faqat vaqt bo‘yicha, reduce’siz","Har qatorni alohida serverga"],"a":0,"e":"Bir manba yozuvlari bitta ishchida qoladi yoki reduce’da korrelyatsiya qilinadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Taqsimlangan tizimda xavfsizlik mexanizmlari inventarizatsiyasi qanday o‘tkaziladi?</summary><p>Servislar va kanallar ro‘yxati tuziladi, har biri uchun TLS, autentifikatsiya, avtorizatsiya, audit logi holati avtomatik yig‘iladi, kamchiliklar vaznli baholanadi.</p></details>
+    <details class="qa"><summary>Log tahlilini parallellashtirishda map va reduce bosqichlari nimani bajaradi?</summary><p>Map — har ishchi o‘z bo‘lagida belgilarni sanaydi; reduce — natijalarni birlashtiradi va bo‘laklararo korrelyatsiya qiladi.</p></details>
+    <details class="qa"><summary>Nega parollar uchun sekin KDF kerak va u parallel hujumga qanday ta’sir qiladi?</summary><p>Har urinishni qimmatlashtiradi, GPU parallelligi beradigan afzallikni proporsional kamaytiradi; Argon2 xotira talabi bilan GPU’da parallel urinishlar sonini ham cheklaydi.</p></details>
+    <details class="qa"><summary>JWT qanday tuzilgan va qaysi xatolar xavfli?</summary><p>Sarlavha.yuk.imzo; yuk shifrlanmagan. Xavfli: alg none, algoritm almashtirish, zaif sir, uzoq muddat, imzoni tekshirmaslik.</p></details>
+    <details class="qa"><summary>RBAC va ABAC ni misol bilan solishtiring.</summary><p>RBAC: «o‘qituvchi baho qo‘yadi». ABAC: «buxgalter to‘lovni faqat 9:00–18:00 da va ichki tarmoqdan tasdiqlaydi».</p></details>
+    <details class="qa"><summary>mTLS nima beradi va nimani bermaydi?</summary><p>Ikki tomonlama autentifikatsiya va shifrlangan kanal; lekin avtorizatsiya va buzilgan, lekin haqiqiy sertifikatli servisdan himoya bermaydi.</p></details>
+    <details class="qa"><summary>Sertifikatlar zanjiri qanday tekshiriladi?</summary><p>Har sertifikatning muddati, imzosi va beruvchisi keyingi bo‘g‘inga mosligi, oxiri ishonchli ildiz bilan tugashi, shuningdek nomi va bekor qilinmaganligi.</p></details>
+    <details class="qa"><summary>Xavfsizlik darajasini baholash natijasidan qanday reja tuziladi?</summary><p>Joriy qilinmagan choralar vazni (xavf kamayishi) va narxi bo‘yicha tartiblanadi, tezkor va arzon yuqori vaznli choralar birinchi bajariladi, so‘ng qayta baholanadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (8 soat): <b>«Axborot xavfsizligida parallel hisoblash: IDS/IPS, SIEM va tarmoq monitoringi»</b>.</p>
+  <p>Ushbu amaliyot bilan bog‘lab bajaring: variantingizdagi taqsimlangan tizim uchun (1) servislar va kanallar sxemasi, har biri uchun AuthN/AuthZ/aloqa mexanizmlari jadvali; (2) 2-topshiriqdagi log skanerini kamida 2 ta yangi belgi (masalan, XSS, ketma-ket 401 lar) bilan kengaytirib, IP bo‘yicha bo‘laklashga o‘tkazing va natijalarni solishtiring; (3) IDS/IPS va SIEM ni tizimga joylash sxemasi: sensorlar, navbat, parallel ishchilar, korrelyatsiya, SOC; (4) 7-topshiriq dasturi bilan joriy va maqsadli xavfsizlik darajasini hisoblang va 5 qadamli takomillashtirish rejasini yozing.</p>
+  <div class="w-variant" data-title="Individual topshiriq: taqsimlangan tizim"><script type="application/json">
+  ["Universitet LMS va baholar tizimi","Bank mobil ilovasi mikroservislari","Shahar videokuzatuv tarmog‘i","Onlayn do‘kon va omborlar tizimi","Klinikalar tarmog‘ining tibbiy kartalar servisi","Taksi chaqirish platformasi","Davlat xizmatlari ariza qabul qilish tizimi","Logistika va yuk kuzatuv platformasi","Aqlli uy (IoT) bulut platformasi","Onlayn imtihon va proktoring tizimi","Kommunal to‘lovlar portali","Korporativ elektron hujjat aylanishi tizimi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Mexanizmlar jadvali va sxema to‘liq</td><td>1</td></tr>
+    <tr><td>Kengaytirilgan parallel log skaneri ishlaydi va tahlil qilingan</td><td>1,5</td></tr>
+    <tr><td>IDS/IPS va SIEM joylash sxemasi asoslangan</td><td>1,5</td></tr>
+    <tr><td>Xavfsizlik darajasi hisobi va takomillashtirish rejasi</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Inventar</b>Har servis va kanal: TLS, AuthN, AuthZ, audit logi — avtomatik yig‘iladi.</div>
+    <div><b>Parallel IDS</b>Loglar bo‘laklanadi (map), belgilar yig‘iladi (reduce); bo‘laklash kaliti muhim.</div>
+    <div><b>Parollar</b>Tez xesh + GPU = zaif; sekin KDF + tuz + uzun parol = bardoshli.</div>
+    <div><b>JWT</b>Avval imzo, keyin muddat va rol; yuk shifrlanmagan.</div>
+    <div><b>RBAC + ABAC</b>Default deny, eng kam huquq, kontekst shartlari.</div>
+    <div><b>Zero Trust</b>mTLS kimligini, segmentatsiya yo‘lini, token tekshiruvi huquqni, SIEM aniqlashni ta’minlaydi.</div>
+    <div><b>Baholash</b>Vaznli daraja va ustuvor choralar — raqamli takomillashtirish rejasi.</div>
+  </div>
+</section>

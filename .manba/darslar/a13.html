@@ -1,0 +1,523 @@
+<!--meta
+{
+  "lead": "Bugun siz shartli «EduFed» — uchta bulut provayderini (mahalliy ma’lumotlar markazi, global bulut va universitet xususiy buluti) yagona identifikatsiya bilan birlashtirgan ta’lim federatsiyasining xavfsizlik muhandisisiz. Federatsiya komponentlari va ishonch aloqalarini xaritalaysiz, provayderlararo ma’lumot uzatishni tekshirasiz, federativ tokenlarni tekshiruvchi simulyatorda «soxta» tokenlarni ushlaysiz va bulutlararo hamkorlikdagi yashirin ishonch yo‘llarini topasiz. Boss levelda katta uzatmani bir nechta ishchi bilan parallel tekshirasiz.",
+  "goals": [
+    "federatsiyalangan bulutning tarkibiy qismlari (IdP, xizmat provayderlari, broker, kalit boshqaruvi, aloqa kanallari) va ular orasidagi ishonch aloqalarini xaritalay olasiz",
+    "provayderlararo ma’lumot uzatishni xesh manifesti va tasnif siyosati bo‘yicha tekshira olasiz",
+    "SAML/OIDC tokenlarining imzo, iss, aud, exp, nonce tekshiruvlarini dasturda amalga oshira olasiz",
+    "IdP guruhlarini mahalliy rollarga xavfsiz xaritalab, imtiyozlar oshishini oldini ola olasiz",
+    "bulutlararo ishonchning tranzitiv yopilmasini hisoblab, yashirin ishonch yo‘llarini aniqlay olasiz",
+    "katta uzatmani bloklarga bo‘lib, yaxlitligini parallel tekshira olasiz"
+  ],
+  "z": "Ishon, lekin tekshir — har tokenni",
+  "pyto": "Federatsiyada eng xavfli so‘z — «avtomatik». Avtomatik ishonch, avtomatik rol, avtomatik ko‘chirish… Har bir avtomatik qadamda kim kafolat beradi, nima tekshiriladi va qaysi log qoladi — shuni yozib boring."
+}
+-->
+<div class="hook"><b class="q">Bir marta login qildingiz — uchta bulutga kirdingiz. Qulay! Hujumchi uchun ham.</b><p>OneID orqali bir nechta davlat xizmatiga kirish yoki Google hisobingiz bilan o‘nlab saytga kirish — federativ identifikatsiyaning kundalik ko‘rinishi. Universitetlar federatsiyasida ham xuddi shunday: talaba bitta login bilan mahalliy LMS’ga, global bulutdagi video darslarga va xususiy bulutdagi ilmiy hisoblash klasteriga kiradi. Endi tasavvur qiling: provayderlardan biri tokendagi «kimga mo‘ljallangan» maydonini tekshirmaydi. Yoki «admin» guruhini avtomatik mahalliy administratorga aylantiradi. Bugun shunday teshiklarni topamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"IdP (Identity Provider)","d":"Foydalanuvchini autentifikatsiya qilib, uning kimligi haqida imzolangan tasdiq (assertion yoki token) beruvchi xizmat."},
+   {"t":"SP / RP (xizmat provayderi / ishonuvchi tomon)","d":"IdP tasdig‘iga ishonib, foydalanuvchiga xizmat ko‘rsatuvchi tizim: LMS, video platforma, hisoblash klasteri."},
+   {"t":"SAML 2.0","d":"XML asosidagi federativ autentifikatsiya standarti (OASIS, 2005): IdP imzolangan «assertion» yuboradi."},
+   {"t":"OpenID Connect (OIDC)","d":"OAuth 2.0 ustiga qurilgan identifikatsiya qatlami: IdP imzolangan ID token (JWT) beradi. Mobil va veb ilovalarda keng tarqalgan."},
+   {"t":"Da’volar (claims): iss, aud, exp, nonce","d":"iss — kim berdi; aud — kimga mo‘ljallangan; exp — qachongacha amal qiladi; nonce — bir martalik qiymat (qayta yuborishga qarshi)."},
+   {"t":"Atributlarni xaritalash (attribute mapping)","d":"IdP yuborgan atribut va guruhlarni xizmatdagi mahalliy rollarga aylantirish qoidalari. Xato xaritalash — imtiyozlar oshishiga yo‘l."},
+   {"t":"BYOK / HYOK","d":"Bring / Hold Your Own Key: shifrlash kalitini mijoz o‘zi yaratadi (BYOK) yoki umuman o‘zida saqlaydi (HYOK) — provayder ma’lumotni mustaqil ocholmaydi."},
+   {"t":"Tranzitiv ishonch","d":"A B ga, B C ga ishonsa, amalda A C ga ham ishonib qolishi. Federatsiyada ko‘pincha rejalashtirilmagan yashirin yo‘l."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="13.1-mavzu">
+  <h2>Federatsiyalangan bulutli muhitlarda xavfsizlik</h2>
+  <p class="lead-p">9-ma’ruzada federatsiya arxitekturasi va taqsimlash muammolarini ko‘rdik. Amaliyot uchun kerakli tekshiruv qoidalarini yig‘amiz.</p>
+  <div class="table-wrap"><div class="cap">13.1-jadval. Federativ token tekshiruvi: minimal ro‘yxat</div>
+  <table><thead><tr><th>Tekshiruv</th><th>Savol</th><th>O‘tkazib yuborilsa</th></tr></thead><tbody>
+    <tr><td>Imzo</td><td>Token ishonchli IdP kaliti bilan imzolanganmi? Algoritm kutilganmi (masalan, RS256), «none» emasmi?</td><td>Istalgan da’voni (rol, foydalanuvchi) soxtalashtirish mumkin</td></tr>
+    <tr><td>iss</td><td>Beruvchi ishonchli IdP’lar ro‘yxatidami? Kalit aynan shu IdP metama’lumotidan olinganmi?</td><td>Hujumchining o‘z IdP’si bergan token qabul qilinadi</td></tr>
+    <tr><td>aud</td><td>Token aynan shu xizmat uchun berilganmi?</td><td>Boshqa xizmat uchun olingan token bu yerda ishlaydi</td></tr>
+    <tr><td>exp / nbf</td><td>Muddati o‘tmaganmi (soatlar farqini hisobga olib)?</td><td>Eski, o‘g‘irlangan tokenlar ishlaydi</td></tr>
+    <tr><td>nonce / jti</td><td>Bu token avval ishlatilmaganmi?</td><td>Tutib olingan token qayta yuboriladi (replay)</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">13.2-jadval. SAML va OIDC qisqacha</div>
+  <table><thead><tr><th>Jihat</th><th>SAML 2.0</th><th>OpenID Connect</th></tr></thead><tbody>
+    <tr><td>Format</td><td>XML assertion, XML imzo</td><td>JSON (JWT) ID token</td></tr>
+    <tr><td>Odatiy qo‘llanilish</td><td>Korporativ va universitet SSO, eski tizimlar</td><td>Veb, mobil ilovalar, API’lar</td></tr>
+    <tr><td>Tipik xatolar</td><td>XML imzoni noto‘g‘ri tekshirish (imzo bir qismga, ma’lumot boshqasiga)</td><td>alg / aud / nonce tekshirilmasligi, tokenni URL’da uzatish</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Real holat</span><p>«Golden SAML» deb nomlangan hujum usulida hujumchi IdP’ning token imzolash kalitini o‘g‘irlab, istalgan foydalanuvchi nomidan soxta tasdiq yasaydi — va federatsiyadagi barcha xizmatlar uni haqiqiy deb qabul qiladi. 2020-yildagi SolarWinds ta’minot zanjiri hujumi tergovida bu usul qo‘llanilgani qayd etilgan. Xulosa: IdP imzo kaliti federatsiyaning eng qimmatli aktivi, uni HSM’da saqlash kerak.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Token imzosi to‘g‘ri bo‘lsa, iss va aud ni tekshirish shart emas.","a":false,"e":"Imzo «kim imzolagan»ni tasdiqlaydi, «kimga mo‘ljallangan» va «biz unga ishonamizmi»ni emas."},
+   {"s":"nonce qayta yuborish (replay) hujumiga qarshi ishlatiladi.","a":true,"e":"Bir marta ishlatilgan nonce ikkinchi marta qabul qilinmaydi."},
+   {"s":"HYOK modelida provayder mijoz ma’lumotini mustaqil ravishda ocholmaydi.","a":true,"e":"Kalit mijozda qoladi — provayder faqat shifrlangan ma’lumotni saqlaydi."},
+   {"s":"A IdP B ga, B esa C ga ishonsa, bu A ning C ga ishonishiga hech qachon olib kelmaydi.","a":false,"e":"Tranzitiv ishonch — federatsiyalarda tez-tez uchraydigan yashirin yo‘l."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tarkibiy qismlar va aloqalar" data-sub="13.2-mavzu">
+  <h2>Federatsiyalangan bulut muhitining tarkibiy qismlari va o‘zaro aloqalarini o‘rganish</h2>
+  <p class="lead-p">Federatsiyani xavfsiz qilishdan oldin uni to‘liq ko‘rish kerak: kim kimga ishonadi, ma’lumot qayerdan qayerga oqadi, kalitlar qayerda turadi.</p>
+
+  <h3>Namunaviy topshiriq. EduFed xaritasi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Ishtirokchilar</div><p>EduFed IdP (universitetlar SSO’si); P1 — mahalliy ma’lumotlar markazi (LMS, talabalar bazasi); P2 — global bulut (video darslar, CDN); P3 — universitet xususiy buluti (GPU klaster, ilmiy ma’lumotlar); federatsiya brokeri; KMS (har provayderda va mijozning HSM’i).</p></li>
+    <li><div class="st-title">Ishonch aloqalari</div><p>P1, P2, P3 — EduFed IdP’ga ishonadi (SAML/OIDC metama’lumotlari almashilgan). P3 qo‘shimcha ravishda hamkor ilmiy markaz IdP’siga ham ishonadi. Broker barcha provayderlar API’siga xizmat hisobi bilan kiradi.</p></li>
+    <li><div class="st-title">Ma’lumot oqimlari</div><p>P1 → P2: dars videolari (ochiq); P1 → P3: anonimlashtirilgan baholar statistikasi (ichki); P3 → P2: ilmiy natijalar arxivi; zaxira nusxalar — P1 dan P3 ga (shaxsiy ma’lumot!).</p></li>
+    <li><div class="st-title">Xavfli nuqtalarni belgilash</div><p>IdP (yagona nuqta), broker xizmat hisobi (keng huquq), provayderlararo kanallar, shaxsiy ma’lumotli zaxira, hamkor IdP orqali tranzitiv ishonch.</p></li>
+  </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 720 260" role="img" aria-label="EduFed federatsiyasi: IdP, uch provayder, broker va ma’lumot oqimlari">
+      <defs><marker id="a13-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
+      <g font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
+        <rect x="290" y="14" width="140" height="44" rx="10" fill="#0D171C" stroke="#A78BFA"/><text x="360" y="34" fill="#A78BFA">EduFed IdP</text><text x="360" y="50" font-size="10" fill="#A6C3BA">SSO + MFA</text>
+        <rect x="30" y="120" width="170" height="64" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="115" y="144" fill="#38BDF8">P1 mahalliy DC</text><text x="115" y="164" font-size="10" fill="#A6C3BA">LMS · talabalar DB</text>
+        <rect x="275" y="120" width="170" height="64" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="360" y="144" fill="#38BDF8">P2 global bulut</text><text x="360" y="164" font-size="10" fill="#A6C3BA">video · CDN</text>
+        <rect x="520" y="120" width="170" height="64" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="605" y="144" fill="#38BDF8">P3 xususiy bulut</text><text x="605" y="164" font-size="10" fill="#A6C3BA">GPU klaster · ilmiy DB</text>
+        <rect x="560" y="14" width="140" height="44" rx="10" fill="#0D171C" stroke="#FB7185"/><text x="630" y="34" fill="#FB7185">Hamkor IdP</text><text x="630" y="50" font-size="10" fill="#A6C3BA">ilmiy markaz</text>
+        <rect x="275" y="210" width="170" height="36" rx="10" fill="#0D171C" stroke="#22E3A0"/><text x="360" y="232" fill="#22E3A0">Federatsiya brokeri</text>
+        <g stroke="#A78BFA" stroke-dasharray="4 3" fill="none"><path d="M330 58L130 118"/><path d="M360 58L360 118"/><path d="M390 58L590 118"/></g>
+        <path d="M630 58L620 118" stroke="#FB7185" stroke-dasharray="4 3" fill="none"/>
+        <g stroke="#7FA89C" stroke-width="1.4" fill="none" marker-end="url(#a13-ar)"><path d="M200 140L273 140"/><path d="M200 172C330 196 420 196 518 172"/><path d="M520 140L447 140"/></g>
+        <g stroke="#22E3A0" stroke-width="1.2" fill="none"><path d="M300 210L160 186"/><path d="M360 210L360 186"/><path d="M420 210L560 186"/></g>
+        <g font-size="9" fill="#A6C3BA"><text x="237" y="134">video</text><text x="360" y="202">zaxira (shaxsiy!)</text><text x="483" y="134">arxiv</text></g>
+      </g>
+    </svg>
+    <figcaption><b>13.1-rasm.</b> EduFed: punktir — ishonch (identifikatsiya), strelka — ma’lumot oqimi, yashil — broker boshqaruv kanali; qizil — tashqi hamkor IdP</figcaption>
+  </figure>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-match" data-title="1. Komponent va xavfsizlik vazifasi"><script type="application/json">
+  [["EduFed IdP","Foydalanuvchini autentifikatsiya qiladi (MFA) va imzolangan token beradi"],["Federatsiya metama’lumotlari","IdP va SP’larning ochiq kalitlari va manzillarini ishonchli tarzda almashadi"],["Broker","Yukni provayderlarga taqsimlaydi; uning xizmat hisobi eng kam huquq bilan cheklanishi kerak"],["HSM / mijoz KMS","Shifrlash va imzo kalitlarini apparat himoyasida saqlaydi (BYOK/HYOK)"],["Provayderlararo kanal","Ma’lumot uzatish — TLS/IPsec bilan shifrlanadi, xesh manifesti bilan tekshiriladi"],["Federatsiya SIEM’i","Barcha provayder va IdP loglarini yagona vaqt shkalasida korrelyatsiya qiladi"]]
+  </script></div>
+  <div class="w-order" data-title="2. OIDC avtorizatsiya kodi oqimi" data-desc="Talaba P2 dagi video platformaga EduFed hisobi bilan kiradi. Qadamlarni tartiblang."><script type="application/json">
+  ["Talaba P2 video platformasini ochadi — u IdP’ga yo‘naltiradi (client_id, redirect_uri, state, nonce bilan)","Talaba EduFed IdP’da login + MFA’dan o‘tadi","IdP brauzer orqali P2 ga bir martalik avtorizatsiya kodini qaytaradi","P2 serveri kodni IdP’ning token manziliga to‘g‘ridan-to‘g‘ri yuborib, ID token oladi","P2 ID tokenni tekshiradi: imzo, iss, aud, exp, nonce","P2 atributlarni mahalliy rolga xaritalaydi va sessiya ochadi"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Provayderlararo almashinuv" data-sub="13.3-mavzu">
+  <h2>Bir nechta bulut provayderlari o‘rtasida resurs va ma’lumot almashinuvi xavfsizligini tahlil qilish</h2>
+  <p class="lead-p">Ma’lumot bir buluttan ikkinchisiga ko‘chganda uchta savol: yo‘lda kim ko‘radi (maxfiylik), yetib kelgani aynan yuborilganmi (yaxlitlik) va umuman u yerga borishi mumkinmi (siyosat va qonun)?</p>
+
+  <h3>Namunaviy topshiriq. P1 → P3 zaxira uzatmasi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Tasniflash</div><p>Zaxirada talabalar shaxsiy ma’lumotlari bor → sinf «shaxsiy»: faqat O‘zbekistondagi provayderga, faqat shifrlangan holda.</p></li>
+    <li><div class="st-title">Shifrlash va kalitlar</div><p>Ma’lumot P1 da universitet HSM’idagi kalit bilan shifrlanadi (HYOK), kanal — TLS. P3 faqat shifrlangan bloklarni saqlaydi.</p></li>
+    <li><div class="st-title">Yaxlitlik</div><p>Yuboruvchi har fayl uchun SHA-256 xeshlar ro‘yxatini (manifest) tuzib, uni imzolaydi. Qabul qiluvchi har faylni qayta xeshlab, manifest bilan solishtiradi.</p></li>
+    <li><div class="st-title">Hisobdorlik</div><p>Uzatma boshlanishi, tugashi, hajmi, manifest xeshi — ikkala provayder logida va federatsiya SIEM’ida.</p></li>
+  </ol>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-py" data-title="3. Uzatma manifestini tekshirish" data-stdin="4\ntalabalar aa7488da\nbaholar 3e5b8478\njadval 3034381d\nfayllar 7e7ed215\n4\ntalabalar talabalar\nbaholar BAHOLAR\njadval jadval\nloglar loglar" data-rows="20" data-desc="Kiritish: n, so‘ng manifestning n qatori «fayl xesh8» (xesh8 — SHA-256 hex ning birinchi 8 belgisi); m, so‘ng qabul qilingan m qator «fayl mazmun». Manifest tartibida har fayl uchun «OK fayl», «BUZILGAN fayl» yoki «YO‘Q fayl» (qabul qilinmagan); so‘ng qabul qilingan tartibda manifestda yo‘q fayllar uchun «ORTIQCHA fayl». Oxirida «Uzatma yaroqli» (hammasi OK, ortiqchasiz) yoki «Uzatma rad etildi».">
+  <script type="text/plain" class="kod">
+import hashlib
+n = int(input())
+manifest = [input().split() for _ in range(n)]
+m = int(input())
+qabul = {}
+tartib = []
+for _ in range(m):
+    fayl, mazmun = input().split()
+    qabul[fayl] = mazmun
+    tartib.append(fayl)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\ntalabalar aa7488da\nbaholar 3e5b8478\njadval 3034381d\nfayllar 7e7ed215\n4\ntalabalar talabalar\nbaholar BAHOLAR\njadval jadval\nloglar loglar","out":"OK talabalar\nBUZILGAN baholar\nOK jadval\nYO‘Q fayllar\nORTIQCHA loglar\nUzatma rad etildi","nom":"uch xil muammo"},{"in":"2\narxiv 93112796\nrasm 41cc2fe4\n2\nrasm rasm\narxiv arxiv","out":"OK arxiv\nOK rasm\nUzatma yaroqli","nom":"tartib boshqacha, lekin to‘g‘ri"},{"in":"1\ndiplom 06b78858\n1\ndiplom diplom2","out":"BUZILGAN diplom\nUzatma rad etildi"}]</script>
+  <script type="text/plain" class="yechim">
+import hashlib
+n = int(input())
+manifest = [input().split() for _ in range(n)]
+m = int(input())
+qabul = {}
+tartib = []
+for _ in range(m):
+    fayl, mazmun = input().split()
+    qabul[fayl] = mazmun
+    tartib.append(fayl)
+yaroqli = True
+nomlar = set()
+for fayl, x in manifest:
+    nomlar.add(fayl)
+    if fayl not in qabul:
+        print("YO‘Q", fayl)
+        yaroqli = False
+    elif hashlib.sha256(qabul[fayl].encode()).hexdigest()[:8] == x:
+        print("OK", fayl)
+    else:
+        print("BUZILGAN", fayl)
+        yaroqli = False
+for fayl in tartib:
+    if fayl not in nomlar:
+        print("ORTIQCHA", fayl)
+        yaroqli = False
+print("Uzatma yaroqli" if yaroqli else "Uzatma rad etildi")
+  </script></div>
+  <div class="callout tip"><span class="ct">Nega manifest imzolanadi?</span><p>Agar hujumchi uzatmani ham, manifestni ham almashtira olsa, xesh tekshiruvi foydasiz — u yangi xeshlarni yozib qo‘yadi. Manifest yuboruvchining kaliti bilan imzolanadi (yoki HMAC bilan), shunda faqat xeshlarni emas, manifestning o‘zini ham tekshirish mumkin.</p></div>
+
+  <div class="w-py" data-title="4. Uzatish siyosati" data-stdin="5\nvideo ochiq P1 P2 yoq\nzaxira shaxsiy P1 P3 ha\nstatistika ichki P1 P2 yoq\nmijozlar shaxsiy P1 P2 ha\nmodel maxfiy P3 P1 ha" data-rows="18" data-desc="Provayderlar: P1 (UZ, ishonch 3), P2 (XO, 5), P3 (UZ, 4). Kiritish: n, so‘ng n qator «nom sinf manba nishon shifr» (sinf: ochiq/ichki/shaxsiy/maxfiy; shifr: ha/yoq). Qoidalar shu tartibda: shifrlanmagan va sinf «ochiq» emas → «TAQIQ nom: shifrlanmagan»; «shaxsiy» va nishon UZ emas → «TAQIQ nom: rezidentlik»; «maxfiy» va nishon ishonchi 4 dan kichik → «TAQIQ nom: ishonch past»; aks holda «RUXSAT nom». Oxirida «Ruxsat: a, taqiq: b».">
+  <script type="text/plain" class="kod">
+P = {"P1": ("UZ", 3), "P2": ("XO", 5), "P3": ("UZ", 4)}
+n = int(input())
+for _ in range(n):
+    nom, sinf, manba, nishon, shifr = input().split()
+    # qoidalarni tartib bilan tekshiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5\nvideo ochiq P1 P2 yoq\nzaxira shaxsiy P1 P3 ha\nstatistika ichki P1 P2 yoq\nmijozlar shaxsiy P1 P2 ha\nmodel maxfiy P3 P1 ha","out":"RUXSAT video\nRUXSAT zaxira\nTAQIQ statistika: shifrlanmagan\nTAQIQ mijozlar: rezidentlik\nTAQIQ model: ishonch past\nRuxsat: 2, taqiq: 3","nom":"EduFed"},{"in":"2\na maxfiy P1 P2 ha\nb shaxsiy P2 P1 yoq","out":"RUXSAT a\nTAQIQ b: shifrlanmagan\nRuxsat: 1, taqiq: 1","nom":"qoida tartibi muhim"},{"in":"1\nc ichki P2 P3 ha","out":"RUXSAT c\nRuxsat: 1, taqiq: 0"}]</script>
+  <script type="text/plain" class="yechim">
+P = {"P1": ("UZ", 3), "P2": ("XO", 5), "P3": ("UZ", 4)}
+n = int(input())
+r = t = 0
+for _ in range(n):
+    nom, sinf, manba, nishon, shifr = input().split()
+    davlat, ishonch = P[nishon]
+    if shifr == "yoq" and sinf != "ochiq":
+        print(f"TAQIQ {nom}: shifrlanmagan")
+        t += 1
+    elif sinf == "shaxsiy" and davlat != "UZ":
+        print(f"TAQIQ {nom}: rezidentlik")
+        t += 1
+    elif sinf == "maxfiy" and ishonch < 4:
+        print(f"TAQIQ {nom}: ishonch past")
+        t += 1
+    else:
+        print("RUXSAT", nom)
+        r += 1
+print(f"Ruxsat: {r}, taqiq: {t}")
+  </script></div>
+  <div class="callout info"><span class="ct">Parallel hisoblash bilan bog‘liqlik</span><p>Terabaytli zaxira bitta oqimda xeshlansa, soatlab vaqt ketadi. Shuning uchun fayllar (yoki katta fayl bloklari) bir vaqtda ko‘p yadroda xeshlanadi va manifest bloklar xeshlaridan yig‘iladi. Xuddi shu g‘oya — Boss levelda.</p></div>
+</section>
+
+<section class="sec" data-toc="Autentifikatsiya va avtorizatsiya" data-sub="13.4-mavzu">
+  <h2>Federatsiyalangan muhitda autentifikatsiya, avtorizatsiya va ma’lumotlarni himoyalash mexanizmlarini o‘rganish</h2>
+  <p class="lead-p">Federatsiyada autentifikatsiyani IdP bajaradi, lekin tokenni tekshirish va avtorizatsiya — har bir xizmatning o‘z vazifasi. Bitta xizmatdagi bitta unutilgan tekshiruv butun federatsiyaga teshik ochadi.</p>
+
+  <h3>Interaktiv: federativ token tekshiruvchisi</h3>
+  <p>P2 video platformasiga yettita token keldi: bittasi haqiqiy, oltitasi turli hujumlar. Chap tomonda xizmat qaysi tekshiruvlarni bajarishini tanlang. Jadval har bir token qabul qilinadimi va bu qaror to‘g‘rimi — ko‘rsatadi. Tokenni bosib, uning da’volarini ko‘ring.</p>
+  <div class="card" id="a13-fed">
+    <style>
+      #a13-fed .a13-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:16px;align-items:start}
+      @media (max-width:760px){#a13-fed .a13-g{grid-template-columns:1fr}}
+      #a13-fed label{display:flex;gap:7px;align-items:center;font:600 .85rem var(--f-mono);margin:6px 0;cursor:pointer}
+      #a13-fed table{width:100%;border-collapse:collapse;font-size:.84rem}
+      #a13-fed td,#a13-fed th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+      #a13-fed tbody tr{cursor:pointer}
+      #a13-fed tbody tr.sel{background:rgba(var(--accent-rgb),.10)}
+      #a13-fed .a13-b{font:700 .76rem var(--f-mono);padding:2px 8px;border-radius:999px;white-space:nowrap}
+      #a13-fed .a13-jwt{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--code-bg);font:500 .8rem var(--f-mono);white-space:pre-wrap}
+      #a13-fed .a13-sum{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font:600 .88rem var(--f-mono)}
+    </style>
+    <h4 style="margin-top:0">:ik-kalit: P2 video platformasi: ID token tekshiruvi</h4>
+    <div class="a13-g">
+      <div class="a13-c"></div>
+      <div><div class="table-wrap"><table><thead><tr><th>Token</th><th>Qaror</th><th>Baho</th></tr></thead><tbody class="a13-t"></tbody></table></div></div>
+    </div>
+    <div class="a13-jwt" aria-live="polite"></div>
+    <div class="a13-sum"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a13-fed'); if(!w) return;
+    var CK=[['sig','imzo (alg = RS256, kalit IdP metama’lumotidan)'],['iss','iss — ishonchli IdP ro‘yxati'],['aud','aud = video-p2'],['exp','exp — muddat (±60 s)'],['nonce','nonce — bir martalik']];
+    var T=[
+      ['Haqiqiy token',null,{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'student',exp:'hozir + 10 daq',nonce:'n-7f3a'}],
+      ['Muddati o‘tgan','exp',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'student',exp:'hozir − 3 soat',nonce:'n-11b2'}],
+      ['Boshqa xizmat uchun','aud',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'lms-p1',sub:'talaba-1042',role:'student',exp:'hozir + 10 daq',nonce:'n-91c0'}],
+      ['Begona IdP','iss',{alg:'RS256',iss:'https://idp.hujumchi.example',aud:'video-p2',sub:'admin',role:'admin',exp:'hozir + 1 soat',nonce:'n-0001'}],
+      ['Rol o‘zgartirilgan','sig',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'admin (!)',exp:'hozir + 10 daq',nonce:'n-55de',izoh:'imzo eski rol uchun'}],
+      ['Imzosiz (alg: none)','sig',{alg:'none',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'oqituvchi-7',role:'teacher',exp:'hozir + 1 soat',nonce:'n-a0a0'}],
+      ['Qayta yuborilgan','nonce',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'student',exp:'hozir + 8 daq',nonce:'n-7f3a (ishlatilgan)'}]
+    ];
+    var on={}, sel=0;
+    w.querySelector('.a13-c').innerHTML='<p style="margin:0 0 4px;font-size:.85rem;color:var(--text-2)">Bajariladigan tekshiruvlar:</p>'+CK.map(function(c){return '<label><input type="checkbox" data-k="'+c[0]+'">'+c[1]+'</label>';}).join('');
+    w.querySelector('.a13-c').addEventListener('change',function(e){ on[e.target.getAttribute('data-k')]=e.target.checked; draw(); });
+    w.querySelector('.a13-t').addEventListener('click',function(e){ var tr=e.target.closest('tr'); if(!tr) return; sel=+tr.getAttribute('data-i'); draw(); });
+    function draw(){
+      var togri=0, xavf=0;
+      w.querySelector('.a13-t').innerHTML=T.map(function(t,i){
+        var qabul=!(t[1] && on[t[1]]), yaxshi=(t[1]===null)===qabul, b;
+        if(yaxshi){ togri++; b=['to‘g‘ri','var(--ok)']; } else if(qabul){ xavf++; b=['XAVF: soxta qabul','var(--bad)']; } else b=['ortiqcha rad','var(--warn)'];
+        return '<tr data-i="'+i+'" class="'+(i===sel?'sel':'')+'"><td>'+(i+1)+'. '+t[0]+'</td><td>'+(qabul?'QABUL':'RAD')+'</td><td><span class="a13-b" style="color:'+b[1]+';border:1px solid '+b[1]+'">'+b[0]+'</span></td></tr>'; }).join('');
+      var t=T[sel], c=t[2], s='// '+(sel+1)+'. '+t[0]+'\n{\n';
+      Object.keys(c).forEach(function(k,j,a){ s+='  "'+k+'": "'+c[k]+'"'+(j<a.length-1?',':'')+'\n'; }); s+='}';
+      s+='\n// '+(t[1]?'Bu hujumni «'+t[1]+'» tekshiruvi ushlaydi':'Barcha tekshiruvlardan o‘tishi kerak');
+      w.querySelector('.a13-jwt').textContent=s;
+      w.querySelector('.a13-sum').textContent='To‘g‘ri qarorlar: '+togri+'/7  ·  soxta token qabul qilindi: '+xavf+(togri===7?'  — xizmat federatsiyaga tayyor!':'');
+    }
+    draw();
+  })();
+  </script>
+  <div class="w-trials" data-title="Tekshiruvchida tajriba"><script type="application/json">
+  [{"t":"Faqat imzo","task":"<p>Faqat «imzo» tekshiruvini yoqing.</p>","predict":{"q":"Nechta soxta token baribir qabul qilinadi?","o":["4 ta","0 ta","6 ta","1 ta"],"a":0},"result":"4 ta: muddati o‘tgan, boshqa xizmat uchun, begona IdP, qayta yuborilgan.","why":"Ularning hammasi haqiqiy imzoga ega — imzo «token buzilmagan»ligini tasdiqlaydi, xolos. Begona IdP tokeni ham o‘z kaliti bilan to‘g‘ri imzolangan: agar xizmat kalitni tokendagi iss manzilidan ko‘r-ko‘rona olsa, iss tekshiruvisiz bu hujum ishlaydi."},
+   {"t":"Hammasi yoqilgan","task":"<p>Beshala tekshiruvni yoqing.</p>","predict":{"q":"Haqiqiy token qabul qilinadimi?","o":["Ha — 7/7 to‘g‘ri qaror","Yo‘q — ortiqcha qattiqlik","Faqat nonce o‘chirilsa","Faqat aud o‘chirilsa"],"a":0},"result":"7/7.","why":"To‘g‘ri sozlangan tekshiruvlar qonuniy foydalanuvchiga xalaqit bermaydi. Amalda tayyor, sinovdan o‘tgan kutubxonalardan foydalanish va ularni qat’iy sozlash (kutilgan alg, iss, aud ro‘yxati) muhim — tekshiruvni qo‘lda yozish xatoga moyil."}]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-py" data-title="5. ID token tekshiruvchisi" data-stdin="idp.edufed.uz idp.ilm.uz\nvideo-p2\n1000\n5\nidp.edufed.uz video-p2 1600 n1 ok\nidp.edufed.uz lms-p1 1600 n2 ok\nidp.hujum.example video-p2 1600 n3 ok\nidp.edufed.uz video-p2 1600 n1 ok\nidp.ilm.uz video-p2 900 n4 ok" data-rows="20" data-desc="Kiritish: ishonchli IdP’lar (bir qatorda), xizmat nomi (aud), hozirgi vaqt, n, so‘ng n qator «iss aud exp nonce imzo» (imzo: ok/bad). Tekshiruv tartibi: imzo → iss → aud → exp (exp ≤ hozir — muddati o‘tgan) → nonce (avval qabul qilingan tokenda ko‘rilgan bo‘lsa). Har token uchun «i: QABUL» yoki «i: RAD (sabab)», sabab: imzo / iss / aud / exp / replay. Qabul qilingan token nonce’i eslab qolinadi.">
+  <script type="text/plain" class="kod">
+ishonchli = set(input().split())
+men = input()
+hozir = int(input())
+n = int(input())
+korilgan = set()
+for i in range(1, n + 1):
+    iss, aud, exp, nonce, imzo = input().split()
+    # tekshiruvlar
+  </script>
+  <script type="application/json" class="testlar">[{"in":"idp.edufed.uz idp.ilm.uz\nvideo-p2\n1000\n5\nidp.edufed.uz video-p2 1600 n1 ok\nidp.edufed.uz lms-p1 1600 n2 ok\nidp.hujum.example video-p2 1600 n3 ok\nidp.edufed.uz video-p2 1600 n1 ok\nidp.ilm.uz video-p2 900 n4 ok","out":"1: QABUL\n2: RAD (aud)\n3: RAD (iss)\n4: RAD (replay)\n5: RAD (exp)","nom":"EduFed oqimi"},{"in":"a\nx\n10\n3\na x 20 k1 bad\nb x 20 k2 bad\na x 20 k1 ok","out":"1: RAD (imzo)\n2: RAD (imzo)\n3: QABUL","nom":"imzo birinchi; rad etilgan nonce eslanmaydi"},{"in":"a\nx\n10\n2\na x 10 k ok\na x 11 k ok","out":"1: RAD (exp)\n2: QABUL","nom":"chegara: exp = hozir"}]</script>
+  <script type="text/plain" class="yechim">
+ishonchli = set(input().split())
+men = input()
+hozir = int(input())
+n = int(input())
+korilgan = set()
+for i in range(1, n + 1):
+    iss, aud, exp, nonce, imzo = input().split()
+    if imzo != "ok":
+        sabab = "imzo"
+    elif iss not in ishonchli:
+        sabab = "iss"
+    elif aud != men:
+        sabab = "aud"
+    elif int(exp) <= hozir:
+        sabab = "exp"
+    elif nonce in korilgan:
+        sabab = "replay"
+    else:
+        sabab = None
+    if sabab:
+        print(f"{i}: RAD ({sabab})")
+    else:
+        korilgan.add(nonce)
+        print(f"{i}: QABUL")
+  </script></div>
+
+  <div class="w-py" data-title="6. Atributlarni rollarga xaritalash" data-stdin="4\nidp.edufed.uz students talaba\nidp.edufed.uz staff oqituvchi\nidp.edufed.uz it-admins admin\nidp.ilm.uz researchers tadqiqotchi\n4\nidp.edufed.uz aziz students\nidp.ilm.uz nodira researchers,it-admins\nidp.edufed.uz bek staff,it-admins\nidp.hujum.example x it-admins" data-rows="20" data-desc="Kiritish: r, so‘ng r ta qoida «idp guruh rol» (rol faqat shu IdP’dan kelgan shu guruhga beriladi); k, so‘ng k ta kirish «idp foydalanuvchi guruh1,guruh2,…». Har kirish uchun: IdP birorta qoidada uchramasa — «foydalanuvchi: ishonchsiz IdP»; aks holda mos rollar (alifbo tartibida, takrorsiz) «foydalanuvchi: rol1,rol2»; birorta rol mos kelmasa — «foydalanuvchi: rol yo‘q, kirish rad».">
+  <script type="text/plain" class="kod">
+r = int(input())
+qoida = {}
+for _ in range(r):
+    idp, guruh, rol = input().split()
+    qoida[(idp, guruh)] = rol
+idplar = {idp for idp, _ in qoida}
+k = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nidp.edufed.uz students talaba\nidp.edufed.uz staff oqituvchi\nidp.edufed.uz it-admins admin\nidp.ilm.uz researchers tadqiqotchi\n4\nidp.edufed.uz aziz students\nidp.ilm.uz nodira researchers,it-admins\nidp.edufed.uz bek staff,it-admins\nidp.hujum.example x it-admins","out":"aziz: talaba\nnodira: tadqiqotchi\nbek: admin,oqituvchi\nx: ishonchsiz IdP","nom":"hamkor IdP admin bo‘la olmaydi"},{"in":"1\ni g r\n2\ni u boshqa\ni v g,g","out":"u: rol yo‘q, kirish rad\nv: r","nom":"default deny va takror"}]</script>
+  <script type="text/plain" class="yechim">
+r = int(input())
+qoida = {}
+for _ in range(r):
+    idp, guruh, rol = input().split()
+    qoida[(idp, guruh)] = rol
+idplar = {idp for idp, _ in qoida}
+k = int(input())
+for _ in range(k):
+    idp, user, guruhlar = input().split()
+    if idp not in idplar:
+        print(f"{user}: ishonchsiz IdP")
+        continue
+    rollar = sorted({qoida[(idp, g)] for g in guruhlar.split(",") if (idp, g) in qoida})
+    if rollar:
+        print(f"{user}: {','.join(rollar)}")
+    else:
+        print(f"{user}: rol yo‘q, kirish rad")
+  </script></div>
+  <div class="callout warn"><span class="ct">Muhim nuqta</span><p>1-testda nodira hamkor IdP’dan «it-admins» guruhi bilan keldi, lekin admin bo‘lmadi: qoida IdP + guruh juftligiga bog‘langan. Agar xaritalash faqat guruh nomiga qarasa («it-admins» qayerdan kelsa ham — admin), hamkor tashkilotdagi har qanday administrator sizning tizimingizda ham administrator bo‘lib qoladi. Bu federatsiyalardagi klassik imtiyozlar oshishi xatosi.</p></div>
+</section>
+
+<section class="sec" data-toc="Bulutlararo muammolar" data-sub="13.5-mavzu">
+  <h2>Bulutlararo o‘zaro hamkorlikda yuzaga keladigan xavfsizlik muammolarini aniqlash va baholash</h2>
+  <p class="lead-p">Har bir provayder o‘zicha xavfsiz bo‘lishi mumkin. Muammolar ko‘pincha ularning <b>tutashgan joyida</b> paydo bo‘ladi: ishonch zanjirlari, turli siyosatlar, «hech kimniki bo‘lmagan» mas’uliyat.</p>
+
+  <h3>Namunaviy topshiriq. EduFed muammolar reyestri</h3>
+  <div class="table-wrap"><div class="cap">13.3-jadval. Bulutlararo muammolar va baholash (E — ehtimollik, T — ta’sir, 1–5)</div>
+  <table><thead><tr><th>Muammo</th><th>E</th><th>T</th><th>Risk</th><th>Chora</th></tr></thead><tbody>
+    <tr><td>IdP imzo kaliti o‘g‘irlanishi (Golden SAML turidagi hujum)</td><td>2</td><td>5</td><td>10</td><td>HSM, kalitni aylantirish, IdP’ni alohida himoyalangan segmentda</td></tr>
+    <tr><td>Hamkor IdP orqali tranzitiv ishonch</td><td>3</td><td>4</td><td>12</td><td>IdP + guruh bo‘yicha xaritalash, ishonch yo‘llari auditi</td></tr>
+    <tr><td>Broker xizmat hisobining keng huquqi</td><td>3</td><td>5</td><td>15</td><td>Eng kam huquq, qisqa muddatli kalitlar, harakatlar logi</td></tr>
+    <tr><td>Provayderlarda turli log saqlash muddati (P2 da 7 kun)</td><td>4</td><td>3</td><td>12</td><td>Federatsiya SLA’sida minimal muddat, markaziy SIEM</td></tr>
+    <tr><td>Shaxsiy ma’lumotli zaxira noto‘g‘ri provayderga</td><td>2</td><td>5</td><td>10</td><td>Avtomatik siyosat tekshiruvi (4-topshiriq), tasniflash belgilari</td></tr>
+    <tr><td>Hodisa paytida kim javobgarligi noaniq</td><td>3</td><td>4</td><td>12</td><td>RACI matritsasi, umumiy hodisalarga javob rejasi</td></tr>
+  </tbody></table></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-quiz" data-title="7. Muammo qayerda?"><script type="application/json">
+  [{"q":"P3 hamkor ilmiy markaz IdP’siga ishonadi, ilmiy markaz IdP’si esa xorijiy universitet IdP’siga. Xorijiy universitet talabasi P3 klasteriga kirdi. Bu nima?","o":["Rejalashtirilmagan tranzitiv ishonch","DDoS","Replikatsiya xatosi","Kvorum buzilishi"],"a":0,"e":"Ishonch zanjiri orqali hech kim ruxsat bermagan foydalanuvchi kirdi."},
+   {"q":"Hodisa tergovida P2 loglari allaqachon o‘chirilgan (7 kun saqlanadi), P1 da 90 kun. Bu qaysi muammo?","o":["Provayderlararo siyosatlar nomuvofiqligi","Yon kanal hujumi","Token replay","Rezidentlik buzilishi"],"a":0,"e":"Federatsiya darajasida minimal log saqlash talabi kerak."},
+   {"q":"Broker xizmat hisobining kaliti GitHub’dagi ochiq repozitoriyga tushib qoldi. Eng xavfli oqibat?","o":["Uchala provayder resurslarini boshqarish imkoniyati","Faqat bitta video o‘chadi","Hech qanday — kalit shifrlangan","Faqat narx oshadi"],"a":0,"e":"Broker hamma joyga kira oladi — eng kam huquq va kalitlarni maxfiy omborda saqlash shart."}]
+  </script></div>
+
+  <div class="w-py" data-title="8. Yashirin (tranzitiv) ishonch yo‘llari" data-stdin="4\nP1 EduFed\nP3 EduFed\nP3 Ilm\nIlm Xorij" data-rows="18" data-desc="Kiritish: m, so‘ng m qator «A B» — A B ga to‘g‘ridan-to‘g‘ri ishonadi. Tranzitiv yopilmani (Warshall algoritmi) hisoblang. To‘g‘ridan-to‘g‘ri bo‘lmagan, lekin yopilmada bor (A ≠ B) juftliklarni alifbo tartibida «BILVOSITA: A -&gt; B» ko‘rinishida chiqaring, oxirida «Yashirin yo‘llar: k».">
+  <script type="text/plain" class="kod">
+m = int(input())
+juft = [tuple(input().split()) for _ in range(m)]
+tugun = sorted({x for j in juft for x in j})
+# R[a][b] matritsasini tuzing va Warshall: k, i, j sikllari
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nP1 EduFed\nP3 EduFed\nP3 Ilm\nIlm Xorij","out":"BILVOSITA: P3 -> Xorij\nYashirin yo‘llar: 1","nom":"EduFed"},{"in":"3\nA B\nB C\nC D","out":"BILVOSITA: A -> C\nBILVOSITA: A -> D\nBILVOSITA: B -> D\nYashirin yo‘llar: 3","nom":"zanjir"},{"in":"2\nA B\nB A","out":"Yashirin yo‘llar: 0","nom":"o‘zaro ishonch — A -> A sanalmaydi"},{"in":"2\nX Y\nZ W","out":"Yashirin yo‘llar: 0"}]</script>
+  <script type="text/plain" class="yechim">
+m = int(input())
+juft = [tuple(input().split()) for _ in range(m)]
+tugun = sorted({x for j in juft for x in j})
+R = {a: {b: False for b in tugun} for a in tugun}
+for a, b in juft:
+    R[a][b] = True
+for k in tugun:
+    for i in tugun:
+        if R[i][k]:
+            for j in tugun:
+                if R[k][j]:
+                    R[i][j] = True
+toplam = set(juft)
+k = 0
+for a in tugun:
+    for b in tugun:
+        if a != b and R[a][b] and (a, b) not in toplam:
+            print(f"BILVOSITA: {a} -> {b}")
+            k += 1
+print("Yashirin yo‘llar:", k)
+  </script></div>
+  <div class="callout note"><span class="ct">Parallel hisoblash bilan bog‘liqlik</span><p>Warshall algoritmining tashqi sikli (k) ketma-ket, lekin har bir k qadamida barcha (i, j) juftliklar bir-biridan mustaqil yangilanadi — matritsa qatorlari protsessorlar orasida bo‘linib parallel hisoblanadi. Minglab IdP va xizmatli katta federatsiyalarda ishonch grafini shu tarzda tahlil qilish mumkin.</p></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Faqat token imzosini tekshirish</td><td>Muddati o‘tgan, boshqa xizmatga mo‘ljallangan, qayta yuborilgan tokenlar o‘tadi</td><td>imzo + iss + aud + exp + nonce</td></tr>
+    <tr><td>Imzo kalitini tokendagi manzildan olish</td><td>Hujumchi o‘z IdP’si bilan «to‘g‘ri imzolangan» token yasaydi</td><td>Kalitlar faqat oldindan kelishilgan metama’lumotdan</td></tr>
+    <tr><td>Guruh nomi bo‘yicha xaritalash (IdP’ga qaramasdan)</td><td>Hamkor tashkilot administratori sizda ham administrator</td><td>IdP + guruh juftligi, default deny</td></tr>
+    <tr><td>Xesh manifestini imzolamaslik</td><td>Hujumchi ma’lumot bilan birga manifestni ham almashtiradi</td><td>Manifestni imzolash yoki HMAC</td></tr>
+    <tr><td>Ishonchni faqat to‘g‘ridan-to‘g‘ri aloqalar bo‘yicha baholash</td><td>Tranzitiv yo‘llar orqali begonalar kiradi</td><td>Tranzitiv yopilmani muntazam audit qilish</td></tr>
+    <tr><td>Broker xizmat hisobiga «hamma narsa» huquqi</td><td>Bitta kalit sizishi — butun federatsiya qo‘lda</td><td>Eng kam huquq, qisqa muddatli kalitlar, maxfiy ombor</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: katta uzatmani parallel tekshirish</h3>
+    <p>P1 dan P3 ga yuborilgan zaxira bloklarga bo‘lingan. Qabul qiluvchi bloklarni <b>K</b> ta ishchiga taqsimlab, har birining SHA-256 xeshini manifest bilan solishtiradi. Kiritish: K, bloklar soni n, so‘ng n qator <code>id mazmun kutilgan8</code> (id — 1..n, kutilgan8 — kutilgan xeshning birinchi 8 belgisi). <span class="xp">+60 XP</span></p>
+    <ul>
+      <li>Bo‘lak o‘lchami ⌈n / K⌉; i-ishchi ketma-ket kelgan bloklarni oladi. Har ishchi uchun <code>ishchi i: m blok, x xato</code>.</li>
+      <li><b>Map:</b> har ishchi o‘z bloklarining haqiqiy xeshini hisoblaydi va xatolarni qaytaradi. <b>Reduce:</b> natijalarni birlashtiring.</li>
+      <li>Xato bloklar bo‘lsa — <code>Buzilgan bloklar: id1 id2 …</code> (o‘sish tartibida), aks holda <code>Buzilgan bloklar yo‘q</code>.</li>
+      <li><code>Ildiz: …</code> — barcha bloklar <b>haqiqiy</b> xeshlarini id tartibida ulab olingan satrning SHA-256 xeshi, birinchi 16 belgi (qabul qilinganning izi — keyingi auditda solishtirish uchun).</li>
+      <li>Oxirgi qator: <code>Uzatma qabul qilindi</code> yoki <code>Uzatma rad etildi: k blok qayta so‘ralsin</code>.</li>
+    </ul>
+    <div class="w-py" data-title="Parallel yaxlitlik tekshiruvi" data-stdin="3\n6\n1 talabalar aa7488da\n2 BAHOLAR 3e5b8478\n3 jadval 3034381d\n4 fayllar 00000000\n5 loglar 7a6d672b\n6 arxiv 93112796" data-rows="26">
+    <script type="text/plain" class="kod">
+import hashlib, math
+K = int(input())
+n = int(input())
+bloklar = []
+for _ in range(n):
+    i, mazmun, kutilgan = input().split()
+    bloklar.append((int(i), mazmun, kutilgan))
+olcham = math.ceil(n / K)
+
+def h(s):
+    return hashlib.sha256(s.encode()).hexdigest()
+# map -> reduce
+    </script>
+    <script type="application/json" class="testlar">[{"in":"3\n6\n1 talabalar aa7488da\n2 BAHOLAR 3e5b8478\n3 jadval 3034381d\n4 fayllar 00000000\n5 loglar 7a6d672b\n6 arxiv 93112796","out":"ishchi 1: 2 blok, 1 xato\nishchi 2: 2 blok, 1 xato\nishchi 3: 2 blok, 0 xato\nBuzilgan bloklar: 2 4\nIldiz: 58a0ca7d86f9eef7\nUzatma rad etildi: 2 blok qayta so‘ralsin","nom":"ikki buzilgan blok"},{"in":"2\n3\n1 diplom 06b78858\n2 rasm 41cc2fe4\n3 arxiv 93112796","out":"ishchi 1: 2 blok, 0 xato\nishchi 2: 1 blok, 0 xato\nBuzilgan bloklar yo‘q\nIldiz: 36aba136a0ee7f54\nUzatma qabul qilindi","nom":"toza uzatma"},{"in":"4\n2\n1 rasm 41cc2fe4\n2 diplom ffffffff","out":"ishchi 1: 1 blok, 0 xato\nishchi 2: 1 blok, 1 xato\nishchi 3: 0 blok, 0 xato\nishchi 4: 0 blok, 0 xato\nBuzilgan bloklar: 2\nIldiz: c7b4410aa6b3a61e\nUzatma rad etildi: 1 blok qayta so‘ralsin","nom":"bo‘sh ishchilar"}]</script>
+    <script type="text/plain" class="yechim">
+import hashlib, math
+K = int(input())
+n = int(input())
+bloklar = []
+for _ in range(n):
+    i, mazmun, kutilgan = input().split()
+    bloklar.append((int(i), mazmun, kutilgan))
+olcham = math.ceil(n / K)
+
+def h(s):
+    return hashlib.sha256(s.encode()).hexdigest()
+
+def ishchi(bolak):
+    xeshlar, xato = {}, []
+    for i, mazmun, kutilgan in bolak:
+        x = h(mazmun)
+        xeshlar[i] = x
+        if x[:8] != kutilgan:
+            xato.append(i)
+    return xeshlar, xato
+
+natijalar = []
+for w in range(K):
+    bolak = bloklar[w * olcham:(w + 1) * olcham]
+    xeshlar, xato = ishchi(bolak)
+    print(f"ishchi {w + 1}: {len(bolak)} blok, {len(xato)} xato")
+    natijalar.append((xeshlar, xato))
+
+hammasi, buzilgan = {}, []
+for xeshlar, xato in natijalar:
+    hammasi.update(xeshlar)
+    buzilgan.extend(xato)
+buzilgan.sort()
+if buzilgan:
+    print("Buzilgan bloklar:", *buzilgan)
+else:
+    print("Buzilgan bloklar yo‘q")
+print("Ildiz:", h("".join(hammasi[i] for i in sorted(hammasi)))[:16])
+if buzilgan:
+    print(f"Uzatma rad etildi: {len(buzilgan)} blok qayta so‘ralsin")
+else:
+    print("Uzatma qabul qilindi")
+    </script></div>
+    <p><b>Muhokama:</b> bloklar mustaqil xeshlanadi, shuning uchun K ta ishchi bilan xeshlash qismi taxminan K marta tezlashadi; ammo diskdan o‘qish va tarmoq tezligi ketma-ket «tor bo‘g‘iz» bo‘lib qolishi mumkin (Amdal qonuni). Ildizni hisoblash uchun nega barcha ishchilar tugashini kutish kerak? Merkle daraxtida (8-ma’ruza) ildizni ham daraxt bo‘ylab parallel yig‘ish mumkinmi?</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Token to‘g‘ri imzolangan, lekin aud = lms-p1, xizmat esa video-p2. To‘g‘ri qaror?","o":["Rad etish","Qabul qilish — imzo to‘g‘ri","Qabul qilib, rolni pasaytirish","Ogohlantirib qabul qilish"],"a":0,"e":"Token boshqa xizmat uchun berilgan."},
+   {"q":"HYOK modelining asosiy afzalligi?","o":["Provayder mijoz ma’lumotini mustaqil ocholmaydi","Kalit provayderda saqlanadi","Shifrlash kerak bo‘lmaydi","Narx kamayadi"],"a":0,"e":"Kalit mijoz nazoratida qoladi."},
+   {"q":"Xesh manifesti imzolanmasa, qanday hujum mumkin?","o":["Ma’lumot bilan birga manifestni ham almashtirish","DDoS","Token replay","Yon kanal"],"a":0,"e":"Hujumchi yangi xeshlarni yozib qo‘yadi."},
+   {"q":"A → B, B → C ishonch aloqalari bor. Warshall algoritmi qaysi yashirin yo‘lni topadi?","o":["A → C","C → A","B → A","Hech qanday"],"a":0,"e":"Tranzitiv yopilma A → C ni qo‘shadi."},
+   {"q":"Hamkor IdP’dan «it-admins» guruhi bilan kelgan foydalanuvchi qanday rol olishi kerak?","o":["Faqat shu IdP + guruh uchun yozilgan qoida bo‘yicha (bo‘lmasa — rad)","Har doim admin","Har doim talaba","Guruh nomiga qarab avtomatik"],"a":0,"e":"Xaritalash IdP + guruh juftligiga bog‘lanadi, default deny."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Federatsiyalangan bulutning asosiy tarkibiy qismlarini va ular orasidagi aloqalarni sanang.</summary><p>IdP, xizmat provayderlari (SP/RP), broker, metama’lumotlar, KMS/HSM, provayderlararo kanallar, SIEM; aloqalar — ishonch (identifikatsiya), ma’lumot oqimi, boshqaruv kanali.</p></details>
+    <details class="qa"><summary>SAML va OIDC farqi nimada?</summary><p>SAML — XML assertion va XML imzo, korporativ SSO; OIDC — OAuth 2.0 ustidagi JWT ID token, veb va mobil ilovalar.</p></details>
+    <details class="qa"><summary>Federativ tokenda qaysi da’volar majburiy tekshiriladi va nima uchun?</summary><p>Imzo (buzilmagan), iss (ishonchli beruvchi), aud (shu xizmat uchun), exp (muddat), nonce/jti (qayta ishlatilmagan).</p></details>
+    <details class="qa"><summary>Provayderlararo uzatmada yaxlitlik qanday ta’minlanadi?</summary><p>Har fayl/blok xeshlari manifesti, manifestni imzolash, qabulda qayta xeshlash va solishtirish; buzilgan bloklarni qayta so‘rash.</p></details>
+    <details class="qa"><summary>Ma’lumot uzatish siyosatida qaysi qoidalar bo‘ladi?</summary><p>Tasnif bo‘yicha: shifrlash talabi, rezidentlik (shaxsiy ma’lumot faqat mamlakatda), provayder ishonch darajasi, ruxsat etilgan yo‘nalishlar.</p></details>
+    <details class="qa"><summary>Atributlarni xaritalashdagi xato qanday imtiyozlar oshishiga olib keladi?</summary><p>Guruh nomi IdP’dan qat’i nazar rolga aylansa, hamkor yoki begona IdP’dagi «admin» guruhi sizda admin bo‘ladi.</p></details>
+    <details class="qa"><summary>Tranzitiv ishonch nima va uni qanday aniqlaysiz?</summary><p>Zanjir orqali rejalashtirilmagan ishonch; ishonch grafining tranzitiv yopilmasini (Warshall) hisoblab, to‘g‘ridan-to‘g‘ri bo‘lmagan juftliklarni topish.</p></details>
+    <details class="qa"><summary>Katta uzatmani parallel tekshirishda qaysi qismlar parallellanadi, qaysilari yo‘q?</summary><p>Bloklarni xeshlash — parallel; diskdan o‘qish/tarmoq, natijalarni birlashtirish va ildiz xeshini hisoblash — ketma-ket yoki qisman parallel.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (8 soat): <b>«Taqsimlangan tizimlarda ma’lumotlar almashinuvi va resurslarni taqsimlash»</b>.</p>
+  <p>Ushbu amaliyot bilan bog‘lab bajaring: (1) variantingizdagi federatsiya uchun komponentlar va ishonch/ma’lumot oqimlari sxemasini chizing; (2) kamida 6 ta ma’lumot oqimi uchun tasnif va uzatish siyosatini yozing hamda 4-topshiriq dasturi bilan tekshiring; (3) token tekshiruvi va atributlarni xaritalash qoidalarini ishlab chiqing; (4) ishonch grafining tranzitiv yopilmasini hisoblab, yashirin yo‘llarni baholang; (5) <b>ma’lumot almashinuvi qismi:</b> katta uzatmani K ta parallel oqimga bo‘lish sxemasini tuzing (blok o‘lchami, manifest, buzilgan bloklarni qayta yuborish, kanal tezligi cheklovi) va Boss level dasturini kompyuteringizda <code>concurrent.futures</code> bilan haqiqiy parallel ishga tushirib, K = 1, 2, 4 uchun vaqtni o‘lchang.</p>
+  <div class="w-variant" data-title="Individual topshiriq: federatsiya"><script type="application/json">
+  ["Viloyat tibbiyot muassasalari federatsiyasi (shifoxonalar, laboratoriyalar, sug‘urta)","Banklararo to‘lov va KYC ma’lumotlari almashinuvi","Universitetlar va ilmiy markazlar GPU-klaster federatsiyasi","Davlat xizmatlari portali va idoralar tizimlari","Logistika: yuk tashuvchilar, omborlar va bojxona","Shahar transporti: to‘lov operatori, kameralar, dispetcherlik","Elektron tijorat: marketpleys, to‘lov tizimi, yetkazib berish","Energetika: ishlab chiqaruvchi, tarmoq operatori, billing","Telekom operatorlari rouming va SMS-shlyuz almashinuvi","Ta’lim: maktablar, test markazi, vazirlik analitikasi","Sug‘urta kompaniyalari va avtomobil servislari","Turizm: mehmonxonalar, aviakompaniyalar, bron qilish xizmati"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Federatsiya sxemasi, ishonch va ma’lumot oqimlari</td><td>1</td></tr>
+    <tr><td>Uzatish siyosati, token tekshiruvi va xaritalash qoidalari (dastur bilan tekshirilgan)</td><td>1,5</td></tr>
+    <tr><td>Tranzitiv ishonch tahlili va muammolar reyestri</td><td>1</td></tr>
+    <tr><td>Parallel uzatma sxemasi va o‘lchov natijalari, Amdal bahosi</td><td>1,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Xarita</b>IdP, provayderlar, broker, kalitlar, kanallar, SIEM — va ular orasidagi ishonch va ma’lumot oqimlari.</div>
+    <div><b>Uzatma</b>Tasnif → siyosat → shifrlash (BYOK/HYOK) → imzolangan xesh manifesti → log.</div>
+    <div><b>Token</b>imzo + iss + aud + exp + nonce — bittasi tushib qolsa, federatsiyada teshik.</div>
+    <div><b>Xaritalash</b>Rol IdP + guruh juftligi bo‘yicha, default deny.</div>
+    <div><b>Tranzitiv ishonch</b>Ishonch grafining yopilmasi yashirin yo‘llarni ochadi.</div>
+    <div><b>Tutashuv nuqtalari</b>Muammolar provayderlar orasida: siyosat nomuvofiqligi, broker huquqi, mas’uliyat noaniqligi.</div>
+    <div><b>Parallel tekshiruv</b>Bloklar mustaqil xeshlanadi; birlashtirish va ildiz — reduce bosqichi.</div>
+  </div>
+</section>

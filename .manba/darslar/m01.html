@@ -1,0 +1,628 @@
+<!--meta
+{
+  "lead": "Bitta noutbuk zaif parolni bir necha oyda topsa, yuzlab GPU’dan iborat klaster uni bir necha soatda topadi. Xuddi shu kuch himoyachining qo‘lida bo‘lsa — millionlab log yozuvlari soniyalarda tahlil qilinadi va hujum vaqtida ushlanadi. Bu kirish darsida <b>kiberxavfsizlik</b> asoslari, <b>parallel va taqsimlangan hisoblash</b> arxitekturalari va ular nega bir-biriga chambarchas bog‘liqligini ko‘rasiz.",
+  "goals": [
+    "kiberxavfsizlik va axborot xavfsizligi tushunchalarini, CIA triadasini va asosiy tamoyillarni (eng kam imtiyoz, chuqur himoya, Zero Trust) izohlay olasiz",
+    "parallel va taqsimlangan tizimlarni farqlab, Flynn tasnifi, umumiy va taqsimlangan xotira arxitekturalarini tushuntira olasiz",
+    "Amdahl va Gustafson qonunlari bilan parallel tezlanishni hisoblay va uning chegarasini baholay olasiz",
+    "parallel hisoblash hujumchiga ham, himoyachiga ham kuch berishini parol bardoshliligi misolida asoslay olasiz",
+    "WannaCry, NotPetya, Colonial Pipeline, Stuxnet kabi hodisalar asosida zamonaviy tahdidlarni tasniflay olasiz",
+    "taqsimlangan tizimlarni himoyalashning asosiy yo‘nalishlarini (IAM, shifrlash, segmentatsiya, monitoring, zaxira) tanlay olasiz"
+  ],
+  "z": "Parallel kuch — ikki tomonlama qurol",
+  "pyto": "Men — Qalqon, SOC navbatchisiman. Bu fanda har bir xavfsizlik masalasiga ikki savol bilan qaraymiz: <b>1)</b> hujumchi parallel hisoblashdan qanday foydalanadi? <b>2)</b> himoyachi uni qanday tezroq va kengroq qo‘llaydi? Simulyatorlarni bemalol «buzing» — sahifa yangilansa, hammasi joyiga qaytadi."
+}
+-->
+<div class="hook"><b class="q">Parolingizni topish uchun hujumchiga qancha vaqt kerak — 3 yilmi yoki 3 soat?</b><p>Javob parolning o‘zigagina emas, hujumchida <b>nechta protsessor</b> borligiga ham bog‘liq. Parollar bazasi o‘g‘irlansa, uni bitta kompyuter emas, o‘nlab videokartalar <b>parallel</b> tekshiradi. Shu bilan birga bank SOC markazi ham har soniyada kelayotgan millionlab hodisalarni bitta serverda emas, <b>taqsimlangan</b> klasterda tahlil qiladi. Bugun ikkala tomonning «qurol-aslahasi» bilan tanishamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Kiberxavfsizlik (cybersecurity)","d":"Kompyuter tizimlari, tarmoqlar, dasturlar va ma’lumotlarni raqamli hujumlardan himoyalash amaliyoti: texnik, tashkiliy va huquqiy choralar majmui."},
+   {"t":"CIA triadasi","d":"Axborot xavfsizligining uch asosiy xususiyati: <b>C</b>onfidentiality — maxfiylik, <b>I</b>ntegrity — yaxlitlik, <b>A</b>vailability — mavjudlik (foydalanish imkoniyati)."},
+   {"t":"Parallel hisoblash","d":"Bitta masalani bir vaqtda bir nechta hisoblash qurilmasida (yadro, protsessor, GPU oqimi) bajarish orqali tezlashtirish."},
+   {"t":"Taqsimlangan tizim (distributed system)","d":"Tarmoq orqali bog‘langan, xabar almashib ishlaydigan, foydalanuvchiga yagona tizim bo‘lib ko‘rinadigan mustaqil kompyuterlar to‘plami."},
+   {"t":"Tugun (node)","d":"Taqsimlangan tizimdagi alohida kompyuter, server yoki konteyner. Har bir tugun alohida ishdan chiqishi mumkin."},
+   {"t":"Tezlanish (speedup)","d":"<code>S(N) = T(1) / T(N)</code> — bitta protsessordagi vaqtning N ta protsessordagi vaqtga nisbati."},
+   {"t":"Amdahl qonuni","d":"<code>S = 1 / ((1−p) + p/N)</code>: dasturning ketma-ket qismi (1−p) tezlanishning yuqori chegarasini belgilaydi: <code>S ≤ 1/(1−p)</code>."},
+   {"t":"Hujum sirti (attack surface)","d":"Hujumchi tizimga kirishga urinishi mumkin bo‘lgan barcha nuqtalar: portlar, API, foydalanuvchilar, tugunlar, aloqa kanallari."},
+   {"t":"Tahdid, zaiflik, xavf","d":"Tahdid — zarar yetkazishi mumkin bo‘lgan hodisa; zaiflik — undan foydalanish mumkin bo‘lgan kamchilik; xavf (risk) — ehtimollik × ta’sir."},
+   {"t":"SIEM / SOC","d":"SIEM — xavfsizlik hodisalarini yig‘ib, korrelyatsiya qiluvchi tizim; SOC — kiberxavfsizlik monitoringi markazi (jamoa + jarayon + vositalar)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Kiberxavfsizlik asoslari" data-sub="1.1-mavzu">
+  <h2>Kiberxavfsizlik tushunchasi, uning maqsadi, vazifalari va asosiy tamoyillari</h2>
+  <p class="lead-p">Ertalab Payme orqali kommunal to‘lov qildingiz, my.gov.uz’dan ma’lumotnoma oldingiz, Telegram’da guruhga xabar yozdingiz. Har bir amalda kimdir sizning pulingiz, shaxsiy ma’lumotingiz va yozishmalaringiz <b>o‘g‘irlanmasligi, o‘zgartirilmasligi va doim ishlab turishini</b> ta’minlayapti. Aynan shu ish — kiberxavfsizlik.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Kiberxavfsizlik</strong> — kibermakonda (kompyuter tarmoqlari, axborot tizimlari, ular orqali ishlovchi qurilmalar va ma’lumotlar) shaxs, jamiyat va davlat manfaatlarini tashqi va ichki tahdidlardan himoyalanganlik holati hamda shu holatni ta’minlovchi texnik, tashkiliy va huquqiy choralar majmui.</p></div>
+
+  <p><b>Axborot xavfsizligi</b> (information security) kengroq tushuncha: u axborotni har qanday ko‘rinishda — qog‘ozda ham, xotirada ham — himoyalaydi. <b>Kiberxavfsizlik</b> esa asosan raqamli muhitdagi, tarmoq orqali amalga oshadigan tahdidlarga qaratilgan. Amalda bu ikki atama ko‘pincha yonma-yon ishlatiladi.</p>
+
+  <h3>Maqsad: CIA triadasi</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 640 260" role="img" aria-label="CIA triadasi">
+      <defs><linearGradient id="m01-cia-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22E3A0" stop-opacity=".22"/><stop offset="1" stop-color="#38BDF8" stop-opacity=".05"/></linearGradient></defs>
+      <polygon points="320,22 560,232 80,232" fill="url(#m01-cia-g)" stroke="#22E3A0" stroke-width="2"/>
+      <g font-family="JetBrains Mono, monospace" text-anchor="middle">
+        <circle cx="320" cy="22" r="10" fill="#22E3A0"/><text x="320" y="62" fill="#22E3A0" font-size="16" font-weight="700">Maxfiylik (C)</text>
+        <text x="320" y="82" fill="#A6C3BA" font-size="12">faqat ruxsat etilganlar o‘qiydi</text>
+        <circle cx="80" cy="232" r="10" fill="#38BDF8"/><text x="150" y="212" fill="#38BDF8" font-size="16" font-weight="700">Yaxlitlik (I)</text>
+        <text x="150" y="250" fill="#A6C3BA" font-size="12">ruxsatsiz o‘zgartirilmaydi</text>
+        <circle cx="560" cy="232" r="10" fill="#FBBF24"/><text x="490" y="212" fill="#FBBF24" font-size="16" font-weight="700">Mavjudlik (A)</text>
+        <text x="490" y="250" fill="#A6C3BA" font-size="12">kerak paytda ishlaydi</text>
+        <text x="320" y="160" fill="#E6F4EF" font-size="14">+ autentiklik, rad etib bo‘lmaslik,</text>
+        <text x="320" y="180" fill="#E6F4EF" font-size="14">hisobdorlik (accountability)</text>
+      </g>
+    </svg>
+    <figcaption><b>1.1-rasm.</b> CIA triadasi — har qanday xavfsizlik talabi shu uch xususiyatdan biriga (yoki bir nechtasiga) borib taqaladi</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">1.1-jadval. CIA xususiyatlari: buzilish misollari va himoya vositalari</div>
+  <table><thead><tr><th>Xususiyat</th><th>Buzilsa nima bo‘ladi? (misol)</th><th>Asosiy himoya vositalari</th></tr></thead><tbody>
+    <tr><td><b>Maxfiylik</b></td><td>Talabalar bazasi (pasport, telefon) Internetga sizib chiqdi</td><td>shifrlash (AES, TLS), kirishni boshqarish, maskalash</td></tr>
+    <tr><td><b>Yaxlitlik</b></td><td>To‘lov summasi yo‘lda 50 000 dan 500 000 ga o‘zgartirildi</td><td>xesh (SHA-256), HMAC, raqamli imzo, versiyalash</td></tr>
+    <tr><td><b>Mavjudlik</b></td><td>Imtihon kuni HEMIS portali DDoS sababli ochilmadi</td><td>zaxiralash, klaster, yuk balansi, DDoS filtrlari</td></tr>
+    <tr><td>Autentiklik</td><td>Soxta «bank» SMS’i haqiqiydek ko‘rindi</td><td>sertifikatlar, MFA, raqamli imzo</td></tr>
+    <tr><td>Rad etib bo‘lmaslik</td><td>Mijoz «men bu o‘tkazmani qilmaganman» deydi</td><td>raqamli imzo, o‘zgarmas audit jurnali</td></tr>
+  </tbody></table></div>
+
+  <h3>Vazifalar: himoyaning hayotiy sikli</h3>
+  <p>Kiberxavfsizlik bir martalik «antivirus o‘rnatish» emas, uzluksiz jarayon. Xalqaro amaliyotda keng qo‘llanadigan <b>NIST Cybersecurity Framework</b> (2.0 versiyasi, 2024-yil) bu jarayonni oltita funksiyaga ajratadi:</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">0</div><h4>Boshqarish (Govern)</h4><p>Siyosat, rollar, mas’uliyat, xavflarni boshqarish strategiyasi.</p></div>
+    <div class="feature"><div class="ic">1</div><h4>Aniqlash (Identify)</h4><p>Aktivlar ro‘yxati: qaysi serverlar, ma’lumotlar, xizmatlar bor va ular qanchalik muhim?</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Himoyalash (Protect)</h4><p>Kirish nazorati, shifrlash, o‘qitish, yangilanishlar.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Payqash (Detect)</h4><p>Monitoring, IDS, SIEM — hujumni imkon qadar erta sezish.</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Javob berish (Respond)</h4><p>Hodisani cheklash, tahlil, xabar berish.</p></div>
+    <div class="feature"><div class="ic">5</div><h4>Tiklash (Recover)</h4><p>Zaxiradan tiklash, xizmatni qayta ishga tushirish, xulosa chiqarish.</p></div>
+  </div>
+
+  <h3>Asosiy tamoyillar</h3>
+  <div class="table-wrap"><div class="cap">1.2-jadval. Xavfsizlik arxitekturasining asosiy tamoyillari</div>
+  <table><thead><tr><th>Tamoyil</th><th>Mazmuni</th><th>Taqsimlangan tizimdagi misol</th></tr></thead><tbody>
+    <tr><td>Eng kam imtiyoz (least privilege)</td><td>Har kim/har jarayon faqat o‘z ishiga yetarli huquqqa ega</td><td>Log yig‘uvchi agent bazaga faqat yozadi, o‘qiy olmaydi</td></tr>
+    <tr><td>Chuqur himoya (defense in depth)</td><td>Bir necha mustaqil himoya qatlami</td><td>Firewall + TLS + autentifikatsiya + shifrlangan disk + monitoring</td></tr>
+    <tr><td>Zero Trust («hech kimga ishonma»)</td><td>Ichki tarmoqdagi so‘rov ham har safar tekshiriladi</td><td>Mikroxizmatlar o‘zaro mTLS va tokenlar bilan gaplashadi</td></tr>
+    <tr><td>Vazifalarni ajratish (separation of duties)</td><td>Muhim amal bir kishining qo‘lida emas</td><td>Kodni yozgan dasturchi uni o‘zi ishlab chiqarishga chiqarmaydi</td></tr>
+    <tr><td>Xavfsiz sukut (fail-safe defaults)</td><td>Sukut bo‘yicha — taqiqlangan, ruxsat aniq beriladi</td><td>Yangi tugun klasterga avtomatik qo‘shilmaydi</td></tr>
+    <tr><td>Kerkxofs tamoyili</td><td>Tizim xavfsizligi algoritm sirligiga emas, kalit sirligiga tayanadi</td><td>AES ochiq algoritm, ammo kalit HSM’da saqlanadi</td></tr>
+  </tbody></table></div>
+
+  <div class="callout info"><span class="ct">O‘zbekistonda</span><p>Mamlakatimizda bu sohadagi munosabatlar <b>«Kiberxavfsizlik to‘g‘risida»gi Qonun</b> (2022-yil) bilan tartibga solinadi. Qonun kiberxavfsizlik subyektlari, muhim axborot infratuzilmasi obyektlarini himoyalash, kiberhodisalarga javob berish va vakolatli davlat organlari vazifalarini belgilaydi. Bu masalaga 7-ma’ruzada batafsil qaytamiz.</p></div>
+
+  <div class="w-match" data-title="Vaziyat → qaysi xususiyat buzildi?"><script type="application/json">
+  [["Raqib kompaniya xodimlar maoshi jadvalini o‘qib oldi","Maxfiylik (C)"],["Botnet hujumi sabab onlayn do‘kon 6 soat ochilmadi","Mavjudlik (A)"],["Hujumchi imtihon bahosini 56 dan 86 ga o‘zgartirdi","Yaxlitlik (I)"],["Soxta domen bank saytiga o‘xshatib yaratildi","Autentiklik"],["Ransomware fayllarni shifrladi va zaxirani o‘chirdi","Mavjudlik (A) — fayllar bor, lekin ishlatib bo‘lmaydi"]]
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 1.1-mavzu"><script type="application/json">
+  [{"s":"Ma’lumot shifrlangan bo‘lsa, uning yaxlitligi ham avtomatik kafolatlangan bo‘ladi.","a":false,"e":"Shifrlash asosan maxfiylikni ta’minlaydi. Shifrlangan matnning baytlari o‘zgartirilsa ham, buni sezish uchun MAC/HMAC yoki autentifikatsiyalangan shifrlash (AES-GCM) kerak."},
+   {"s":"DDoS hujumi asosan mavjudlik (availability) xususiyatiga zarba beradi.","a":true,"e":"Maqsad — xizmatni so‘rovlar bilan to‘ldirib, haqiqiy foydalanuvchilarga ishlamaydigan qilish."},
+   {"s":"Kerkxofs tamoyiliga ko‘ra, shifrlash algoritmini sir tutish xavfsizlikning asosiy sharti.","a":false,"e":"Aksincha: algoritm ochiq bo‘lishi mumkin, xavfsizlik faqat kalitning sirligiga tayanishi kerak."},
+   {"s":"Zero Trust yondashuvida ichki tarmoqdan kelgan so‘rov ham tekshiriladi.","a":true,"e":"«Perimetr ichida — xavfsiz» degan taxmin rad etiladi; har bir so‘rov autentifikatsiya va avtorizatsiyadan o‘tadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Parallel va taqsimlangan tizimlar" data-sub="1.2-mavzu">
+  <h2>Parallel va taqsimlangan hisoblash tizimlarining tushunchasi, arxitekturasi va asosiy xususiyatlari</h2>
+  <p class="lead-p">Uzum Market’dagi katta chegirmalar kunini tasavvur qiling: bir daqiqada minglab buyurtmalar, to‘lovlar, firibgarlik tekshiruvlari. Bitta, hatto eng kuchli server ham bunga ulgurmaydi. Yechim — ishni <b>bo‘laklarga bo‘lib</b>, ko‘p yadroda (parallel) va ko‘p serverda (taqsimlangan) bajarish.</p>
+
+  <div class="grid c2">
+    <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Parallel hisoblash</strong> — bitta masalani bir vaqtning o‘zida ko‘p hisoblash elementlarida bajarish. Asosiy maqsad — <b>tezlik</b> (vaqtni qisqartirish) yoki kattaroq masalani yechish. Elementlar odatda bitta mashinada, umumiy xotira yoki tezkor shina orqali bog‘langan.</p></div>
+    <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Taqsimlangan tizim</strong> — tarmoq orqali bog‘langan, faqat <b>xabar almashish</b> bilan muvofiqlashadigan mustaqil kompyuterlar to‘plami; foydalanuvchiga u yagona, yaxlit tizim bo‘lib ko‘rinadi (Tanenbaum, van Steen ta’rifiga yaqin).</p></div>
+  </div>
+
+  <div class="table-wrap"><div class="cap">1.3-jadval. Parallel va taqsimlangan hisoblash: farqlar</div>
+  <table><thead><tr><th>Mezon</th><th>Parallel tizim</th><th>Taqsimlangan tizim</th></tr></thead><tbody>
+    <tr><td>Asosiy maqsad</td><td>Tezlik, unumdorlik</td><td>Resurslarni bo‘lishish, masshtablanish, ishonchlilik, geografik taqsimot</td></tr>
+    <tr><td>Xotira</td><td>Ko‘pincha umumiy (shared memory)</td><td>Har tugunda o‘z xotirasi (distributed memory)</td></tr>
+    <tr><td>Aloqa</td><td>Umumiy o‘zgaruvchilar, shina, NVLink</td><td>Tarmoq xabarlari (TCP, RPC, MPI, navbatlar)</td></tr>
+    <tr><td>Soat</td><td>Umumiy soat bor deb hisoblash mumkin</td><td><b>Global soat yo‘q</b> — vaqtni sinxronlash alohida masala</td></tr>
+    <tr><td>Nosozlik</td><td>Odatda butun mashina birga to‘xtaydi</td><td><b>Qisman nosozlik</b>: bitta tugun o‘chadi, qolgani ishlaydi</td></tr>
+    <tr><td>Misollar</td><td>Ko‘p yadroli CPU, GPU, OpenMP</td><td>Klaster, bulut, blokcheyn, CDN, Kafka/Hadoop/Spark</td></tr>
+  </tbody></table></div>
+
+  <h3>Arxitekturalar: Flynn tasnifi va xotira modeli</h3>
+  <p>1966-yilda M. Flynn hisoblash mashinalarini <b>buyruqlar oqimi</b> (instruction stream) va <b>ma’lumotlar oqimi</b> (data stream) soni bo‘yicha tasnifladi:</p>
+  <div class="table-wrap"><div class="cap">1.4-jadval. Flynn tasnifi</div>
+  <table><thead><tr><th>Sinf</th><th>Ma’nosi</th><th>Xavfsizlikdagi misol</th></tr></thead><tbody>
+    <tr><td><b>SISD</b></td><td>bitta buyruq — bitta ma’lumot</td><td>klassik ketma-ket dastur: parolni bittalab tekshirish</td></tr>
+    <tr><td><b>SIMD</b></td><td>bitta buyruq — ko‘p ma’lumot</td><td>AES-NI/AVX vektor buyruqlari; GPU’da minglab parolga bir xil xesh funksiyasi (GPU’da bu SIMT deyiladi)</td></tr>
+    <tr><td><b>MISD</b></td><td>ko‘p buyruq — bitta ma’lumot</td><td>kam uchraydi: bir signalni bir necha mustaqil algoritm bilan tekshirish (zaxiralangan avionika)</td></tr>
+    <tr><td><b>MIMD</b></td><td>ko‘p buyruq — ko‘p ma’lumot</td><td>ko‘p yadroli serverlar va klasterlar: har tugun o‘z log bo‘lagini tahlil qiladi</td></tr>
+  </tbody></table></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 680 230" role="img" aria-label="Umumiy va taqsimlangan xotira">
+      <g font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">
+        <text x="160" y="20" fill="#22E3A0" font-size="15" font-weight="700">Umumiy xotira (OpenMP, oqimlar)</text>
+        <rect x="40" y="150" width="240" height="44" rx="10" fill="rgba(34,227,160,.12)" stroke="#22E3A0"/><text x="160" y="177" fill="#E6F4EF">Umumiy RAM</text>
+        <g fill="rgba(56,189,248,.12)" stroke="#38BDF8">
+          <rect x="40" y="40" width="50" height="40" rx="8"/><rect x="103" y="40" width="50" height="40" rx="8"/><rect x="166" y="40" width="50" height="40" rx="8"/><rect x="229" y="40" width="50" height="40" rx="8"/>
+        </g>
+        <g fill="#38BDF8"><text x="65" y="65">CPU</text><text x="128" y="65">CPU</text><text x="191" y="65">CPU</text><text x="254" y="65">CPU</text></g>
+        <g stroke="#6B8880" stroke-width="2"><line x1="65" y1="80" x2="65" y2="150"/><line x1="128" y1="80" x2="128" y2="150"/><line x1="191" y1="80" x2="191" y2="150"/><line x1="254" y1="80" x2="254" y2="150"/></g>
+        <text x="160" y="218" fill="#A6C3BA" font-size="12">xavf: poyga holati, bir jarayon boshqasining xotirasini ko‘radi</text>
+        <text x="520" y="20" fill="#FBBF24" font-size="15" font-weight="700">Taqsimlangan xotira (MPI, tarmoq)</text>
+        <g fill="rgba(251,191,36,.1)" stroke="#FBBF24">
+          <rect x="390" y="40" width="80" height="60" rx="8"/><rect x="570" y="40" width="80" height="60" rx="8"/><rect x="390" y="130" width="80" height="60" rx="8"/><rect x="570" y="130" width="80" height="60" rx="8"/>
+        </g>
+        <g fill="#E6F4EF" font-size="12"><text x="430" y="66">CPU+RAM</text><text x="610" y="66">CPU+RAM</text><text x="430" y="156">CPU+RAM</text><text x="610" y="156">CPU+RAM</text></g>
+        <circle cx="520" cy="115" r="24" fill="rgba(34,227,160,.12)" stroke="#22E3A0"/><text x="520" y="119" fill="#22E3A0" font-size="11">tarmoq</text>
+        <g stroke="#22E3A0" stroke-dasharray="4 3"><line x1="470" y1="75" x2="500" y2="102"/><line x1="570" y1="75" x2="540" y2="102"/><line x1="470" y1="155" x2="500" y2="128"/><line x1="570" y1="155" x2="540" y2="128"/></g>
+        <text x="520" y="218" fill="#A6C3BA" font-size="12">xavf: xabarlarni tinglash, soxtalash</text>
+      </g>
+    </svg>
+    <figcaption><b>1.2-rasm.</b> Ikki asosiy xotira modeli va har biriga xos xavfsizlik muammosi</figcaption>
+  </figure>
+
+  <h3>Taqsimlangan tizimlarning asosiy xususiyatlari</h3>
+  <ul>
+    <li><b>Parallellik (concurrency)</b> — tugunlar bir vaqtda ishlaydi va umumiy resurslarga murojaat qiladi.</li>
+    <li><b>Global soatning yo‘qligi</b> — hodisalar tartibini aniqlash uchun mantiqiy soatlar (Lamport) yoki NTP/PTP sinxronlash kerak. Log’larni tahlil qilishda vaqt belgilari mos kelmasa, hujum zanjirini tiklash qiyinlashadi.</li>
+    <li><b>Mustaqil nosozliklar</b> — bitta tugun yoki tarmoq bo‘lagi ishdan chiqishi mumkin; tizim ishlashda davom etishi kerak (fault tolerance).</li>
+    <li><b>Shaffoflik (transparency)</b> — foydalanuvchi ma’lumot qaysi serverda turganini, nusxa nechta ekanini bilmaydi.</li>
+    <li><b>Masshtablanuvchanlik (scalability)</b> — yangi tugun qo‘shib, quvvatni oshirish mumkin (gorizontal masshtablash).</li>
+  </ul>
+  <div class="callout note"><span class="ct">CAP teoremasi</span><p>Tarmoq bo‘linishi (Partition) yuz berganda taqsimlangan ma’lumotlar ombori bir vaqtda ham to‘liq <b>muvofiqlik</b> (Consistency), ham to‘liq <b>mavjudlik</b> (Availability) kafolatlay olmaydi — biridan qisman voz kechishga to‘g‘ri keladi (E. Brewer, 2000). Xavfsizlik nuqtayi nazaridan: hujumchi tarmoqni ataylab bo‘lib qo‘yib (partition), tizimni muvofiqsiz holatga tushirishga urinishi mumkin.</p></div>
+
+  <h3>Tezlanish va uning chegarasi: Amdahl qonuni</h3>
+  <p>Faraz qiling, xeshlangan parollar ro‘yxatini tekshirish dasturining <b>p</b> qismi parallellashadi (har bir nomzod parol mustaqil), qolgan <b>1 − p</b> qismi esa ketma-ket (fayl o‘qish, natijalarni birlashtirish). N ta protsessorda vaqt:</p>
+  <pre class="code"><span class="code-cap">Amdahl va Gustafson</span>T(N) = T(1) · ((1 − p) + p / N)
+S(N) = T(1) / T(N) = 1 / ((1 − p) + p / N)        <span class="tc"># Amdahl: masala hajmi o‘zgarmas</span>
+S_max = 1 / (1 − p)                                <span class="tc"># N → ∞ bo‘lganda</span>
+E(N) = S(N) / N                                    <span class="tc"># samaradorlik (efficiency)</span>
+S_G(N) = (1 − p) + p · N                           <span class="tc"># Gustafson: N bilan masala ham kattalashadi</span></pre>
+  <p>Masalan, p = 0,95 bo‘lsa, protsessorlar soni cheksiz bo‘lganda ham tezlanish <b>20 martadan oshmaydi</b>. Hujumchi uchun xulosa: parol tekshirish deyarli 100% parallellashadi (p ≈ 1), shuning uchun GPU qo‘shgan sari vaqt deyarli chiziqli kamayadi. Himoyachi uchun xulosa: log tahlilida birlashtirish (reduce) bosqichi tor bo‘g‘iz bo‘lmasligi uchun uni ham daraxtsimon parallellashtirish kerak.</p>
+
+  <div class="card" id="m01-amd">
+    <style>
+      #m01-amd .m01-g{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}
+      @media (max-width:760px){#m01-amd .m01-g{grid-template-columns:1fr}}
+      #m01-amd .m01-l{display:block;font:600 .85rem var(--f-mono);color:var(--text-2);margin-top:10px}
+      #m01-amd .m01-l b{color:var(--accent)}
+      #m01-amd input[type=range]{width:100%;accent-color:#22E3A0}
+      #m01-amd .m01-st{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+      #m01-amd .m01-st div{padding:8px 10px;border-radius:10px;background:var(--surface-2);font:600 .82rem var(--f-mono);color:var(--text-2)}
+      #m01-amd .m01-st div b{display:block;font-size:1.15rem;color:var(--accent)}
+      #m01-amd canvas.m01-cv{width:100%;height:240px;display:block;background:#05080F;border-radius:12px;border:1px solid var(--line)}
+      #m01-amd .m01-lanes{display:grid;gap:4px;margin-top:12px}
+      #m01-amd .m01-lane{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:center;font:600 .72rem var(--f-mono);color:var(--muted)}
+      #m01-amd .m01-bar{height:12px;border-radius:6px;background:var(--surface-2);position:relative;overflow:hidden}
+      #m01-amd .m01-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:linear-gradient(90deg,#22E3A0,#38BDF8)}
+      #m01-amd .m01-bar.ser i{background:linear-gradient(90deg,#FBBF24,#FB7185)}
+      #m01-amd .m01-msg{margin-top:10px;font:600 .88rem var(--f-mono);color:var(--text-2);min-height:1.4em}
+    </style>
+    <h4 style="margin-top:0">:ik-tez: Amdahl laboratoriyasi: parol xeshlarini parallel tekshirish</h4>
+    <p style="margin:0 0 6px;color:var(--text-2);font-size:.92rem">Shartli masala: bitta yadroda 100 soniya ketadigan nomzod parollarni tekshirish. Parallel ulush va ishchilar sonini o‘zgartiring.</p>
+    <div class="m01-g">
+      <div>
+        <label class="m01-l">Parallel ulush p = <b class="m01-pv">95%</b><input type="range" class="m01-p" min="0" max="100" value="95" aria-label="parallel ulush"></label>
+        <label class="m01-l">Ishchilar (yadro/GPU) N = <b class="m01-nv">8</b><input type="range" class="m01-n" min="0" max="12" value="3" aria-label="ishchilar soni"></label>
+        <div class="m01-st">
+          <div>Vaqt T(N)<b class="m01-t">—</b></div>
+          <div>Tezlanish S(N)<b class="m01-s">—</b></div>
+          <div>Samaradorlik E<b class="m01-e">—</b></div>
+          <div>Amdahl chegarasi<b class="m01-mx">—</b></div>
+        </div>
+        <div class="row" style="margin-top:10px"><button type="button" class="btn sm primary m01-run">:ik-ijro: Ishni bajarish</button></div>
+      </div>
+      <div><canvas class="m01-cv" width="560" height="260"></canvas></div>
+    </div>
+    <div class="m01-lanes"></div>
+    <div class="m01-msg"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-amd'); if(!w) return;
+    var P=w.querySelector('.m01-p'), N=w.querySelector('.m01-n'), cv=w.querySelector('.m01-cv'), cx=cv.getContext('2d');
+    var lanes=w.querySelector('.m01-lanes'), msg=w.querySelector('.m01-msg'), busy=false;
+    function pv(){return parseInt(P.value,10)/100;} function nv(){return Math.pow(2,parseInt(N.value,10));}
+    function S(p,n){return 1/((1-p)+p/n);}
+    function f(x,d){return x.toFixed(d).replace('.',',');}
+    function draw(){
+      var p=pv(), n=nv(), W=cv.width, H=cv.height, L=46, B=30, T=14, R=12;
+      cx.clearRect(0,0,W,H);
+      var ymax=Math.max(8,Math.min(4096, Math.pow(2,Math.ceil(Math.log(Math.max(S(p,4096),(1-p)+p*4096>4096?4096:(1-p)+p*4096))/Math.LN2))));
+      ymax=Math.min(ymax,4096);
+      function X(k){return L+(W-L-R)*k/12;} function Y(s){return H-B-(H-B-T)*Math.log(Math.max(s,1))/Math.log(ymax);}
+      cx.strokeStyle='rgba(255,255,255,.08)'; cx.fillStyle='#6B8880'; cx.font='11px JetBrains Mono, monospace'; cx.lineWidth=1;
+      for(var k=0;k<=12;k+=2){cx.beginPath();cx.moveTo(X(k),T);cx.lineTo(X(k),H-B);cx.stroke();cx.fillText(String(Math.pow(2,k)),X(k)-8,H-12);}
+      for(var s=1;s<=ymax;s*=4){cx.beginPath();cx.moveTo(L,Y(s));cx.lineTo(W-R,Y(s));cx.stroke();cx.fillText(String(s),6,Y(s)+4);}
+      cx.fillText('N (log2)',W-70,H-B-6);
+      function curve(fn,col,dash){cx.strokeStyle=col;cx.lineWidth=2.2;cx.setLineDash(dash||[]);cx.beginPath();for(var i=0;i<=120;i++){var k=12*i/120,nn=Math.pow(2,k),y=Y(Math.min(fn(nn),ymax));if(i)cx.lineTo(X(k),y);else cx.moveTo(X(k),y);}cx.stroke();cx.setLineDash([]);}
+      curve(function(nn){return nn;},'rgba(255,255,255,.25)',[3,4]);
+      curve(function(nn){return (1-p)+p*nn;},'#FBBF24',[6,4]);
+      curve(function(nn){return S(p,nn);},'#22E3A0');
+      var k=parseInt(N.value,10); cx.fillStyle='#38BDF8'; cx.beginPath(); cx.arc(X(k),Y(S(p,n)),5,0,7); cx.fill();
+      cx.fillStyle='#22E3A0'; cx.fillText('Amdahl',L+8,T+12); cx.fillStyle='#FBBF24'; cx.fillText('Gustafson',L+70,T+12); cx.fillStyle='#A6C3BA'; cx.fillText('ideal S=N',L+160,T+12);
+    }
+    function upd(){
+      var p=pv(), n=nv(), s=S(p,n);
+      w.querySelector('.m01-pv').textContent=Math.round(p*100)+'%'; w.querySelector('.m01-nv').textContent=n;
+      w.querySelector('.m01-t').textContent=f(100/s,2)+' s'; w.querySelector('.m01-s').textContent=f(s,2)+'×';
+      var ef=100*s/n; w.querySelector('.m01-e').textContent=(ef<10?ef.toFixed(1).replace('.',','):Math.round(ef))+'%'; w.querySelector('.m01-mx').textContent=p>=1?'∞ (ideal)':f(1/(1-p),1)+'×';
+      var html='<div class="m01-lane"><span>ketma-ket</span><div class="m01-bar ser"><i></i></div></div>', show=Math.min(n,16);
+      for(var i=0;i<show;i++) html+='<div class="m01-lane"><span>ishchi '+(i+1)+'</span><div class="m01-bar"><i></i></div></div>';
+      lanes.innerHTML=html; msg.textContent=n>16?'Ekranda 16 ta ishchi ko‘rsatilgan, hisob '+n+' ta uchun.':'';
+      draw();
+    }
+    function run(){
+      if(busy) return; busy=true; upd();
+      var p=pv(), n=nv(), tot=(1-p)+p/n, dur=Math.max(600,3200*tot), t0=null;
+      var ser=lanes.querySelector('.m01-bar.ser i'), par=lanes.querySelectorAll('.m01-bar:not(.ser) i');
+      var fs=(1-p)/tot;
+      function step(ts){ if(t0===null) t0=ts; var x=Math.min(1,(ts-t0)/dur);
+        ser.style.width=(Math.min(1,fs>0?x/fs:1)*100)+'%';
+        var px=fs>=1?0:Math.max(0,(x-fs)/(1-fs)); for(var i=0;i<par.length;i++) par[i].style.width=(px*100)+'%';
+        if(x<1) requestAnimationFrame(step); else { busy=false; msg.textContent='Tayyor: '+f(100*tot,2)+' s (1 yadroda 100 s). Ketma-ket qism ulushi vaqtning '+Math.round(fs*100)+'% ini egalladi.'; }
+      }
+      requestAnimationFrame(step);
+    }
+    P.addEventListener('input',upd); N.addEventListener('input',upd); w.querySelector('.m01-run').addEventListener('click',run); upd();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Tajriba</span><p>p = 50% qilib, N ni 4096 gacha suring: tezlanish 2 martaga ham yetmaydi. Endi p = 99% qiling: 4096 yadroda ham samaradorlik juda past. Xulosa: <b>ketma-ket qismni qisqartirish ko‘pincha yangi protsessor sotib olishdan foydaliroq</b>.</p></div>
+
+  <p>Quyidagi kod Amdahl formulasini jadval ko‘rinishida hisoblaydi. N ni 1024 gacha oshiring va samaradorlik qanday tushishini kuzating.</p>
+  <div class="w-py" data-title="Amdahl jadvali">
+  <script type="text/plain" class="kod">
+def amdahl(p, n):
+    return 1 / ((1 - p) + p / n)
+
+p = 0.95
+print(" N   | S(N)   | E(N)")
+for n in [1, 2, 4, 8, 16, 64, 256, 1024]:
+    s = amdahl(p, n)
+    print(f"{n:<4} | {s:6.2f} | {s / n:5.1%}")
+print("Chegara 1/(1-p) =", round(1 / (1 - p), 2))
+  </script></div>
+
+  <div class="w-py" data-title="Topshiriq: tezlanish kalkulyatori" data-desc="Birinchi qatorda parallel ulush p (0 dan 1 gacha kasr), ikkinchisida ishchilar soni N. «S = X.XX, E = Y.Y%» ko‘rinishida chiqaring (S — 2 xona, E — 1 xona aniqlikda)." data-stdin="0.9\n8">
+  <script type="text/plain" class="kod">
+p = float(input())
+n = int(input())
+# S va E ni hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"0.9\n8","out":"S = 4.71, E = 58.8%"},{"in":"0.5\n2","out":"S = 1.33, E = 66.7%"},{"in":"1\n16","out":"S = 16.00, E = 100.0%","nom":"to‘liq parallel"},{"in":"0.99\n100","out":"S = 50.25, E = 50.3%"}]</script>
+  <script type="text/plain" class="yechim">
+p = float(input())
+n = int(input())
+s = 1 / ((1 - p) + p / n)
+e = s / n * 100
+print(f"S = {s:.2f}, E = {e:.1f}%")
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 1.2-mavzu"><script type="application/json">
+  [{"s":"GPU’da minglab parolga bir xil xesh funksiyasini qo‘llash SIMD (GPU’da SIMT) uslubiga mos keladi.","a":true,"e":"Bitta buyruqlar ketma-ketligi ko‘p ma’lumot elementiga bir vaqtda qo‘llanadi."},
+   {"s":"Taqsimlangan tizimda barcha tugunlar uchun aniq umumiy soat mavjud.","a":false,"e":"Global soat yo‘q — har tugunning soati biroz farq qiladi; NTP/PTP va mantiqiy soatlar ishlatiladi."},
+   {"s":"Amdahl qonuniga ko‘ra p = 0,9 bo‘lsa, maksimal tezlanish 10 marta.","a":true,"e":"S_max = 1/(1−0,9) = 10."},
+   {"s":"Gustafson qonuni masala hajmi o‘zgarmas deb faraz qiladi.","a":false,"e":"Bu — Amdahl farazi. Gustafson protsessorlar ko‘paygan sari masala hajmi ham kattalashadi deb hisoblaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Xavfsizlik zarurati" data-sub="1.3-mavzu">
+  <h2>Parallel va taqsimlangan hisoblash muhitlarida axborot xavfsizligini ta’minlash zarurati</h2>
+  <p class="lead-p">Parallel hisoblash — neytral kuch. U kimning qo‘lida bo‘lsa, o‘shaning tezligini oshiradi. Shuning uchun xavfsizlik mutaxassisi ikki savolga javob berishi kerak: <b>hujumchi bu kuchdan qanday foydalanadi</b> va <b>tizimimiz taqsimlangani uchun qanday yangi zaifliklar paydo bo‘ladi</b>?</p>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">:ik-bosh-suyak: Hujumchi tomonida</h4>
+      <ul>
+        <li>O‘g‘irlangan parol xeshlarini GPU fermasida <b>parallel tanlash</b> (brute-force, lug‘at hujumi).</li>
+        <li>Botnet — o‘n minglab zararlangan qurilmadan <b>taqsimlangan DDoS</b>.</li>
+        <li>Taqsimlangan skanerlash: butun IPv4 manzillar maydonini qisqa vaqtda ochiq portlarga tekshirish.</li>
+        <li>Bulutdagi arzon hisoblash quvvatini ijaraga olib, kriptotahlil yoki CAPTCHA chetlab o‘tish.</li>
+      </ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">:ik-qalqon: Himoyachi tomonida</h4>
+      <ul>
+        <li>SIEM: millionlab log yozuvini <b>map-reduce</b> uslubida ko‘p tugunda korrelyatsiya qilish.</li>
+        <li>Parallel IDS/IPS: trafikni oqimlarga bo‘lib, har bir yadroda alohida signatura tekshiruvi.</li>
+        <li>Zararli dasturlarni bulutdagi qum qutilarida (sandbox) parallel tahlil qilish.</li>
+        <li>Kriptografiyani tezlashtirish: AES-NI, TLS yuklamasini ko‘p yadroga taqsimlash.</li>
+      </ul></div>
+  </div>
+
+  <h3>Taqsimlanganlik qanday yangi zaifliklar tug‘diradi?</h3>
+  <div class="table-wrap"><div class="cap">1.5-jadval. Taqsimlangan va parallel muhitga xos xavfsizlik muammolari</div>
+  <table><thead><tr><th>Muammo</th><th>Mohiyati</th><th>Ta’sir qiladigan xususiyat</th></tr></thead><tbody>
+    <tr><td>Kengaygan hujum sirti</td><td>Har bir tugun, API va tarmoq kanali — potensial kirish nuqtasi</td><td>C, I, A</td></tr>
+    <tr><td>Tarmoq orqali aloqa</td><td>Xabarlarni tinglash, soxtalash, takrorlash (replay), MITM</td><td>C, I</td></tr>
+    <tr><td>Poyga holatlari (race condition)</td><td>Parallel oqimlar umumiy resursni noto‘g‘ri tartibda o‘zgartiradi; TOCTOU (tekshirish va ishlatish orasidagi oraliq)</td><td>I</td></tr>
+    <tr><td>Vizantiya nosozliklari</td><td>Ba’zi tugunlar nafaqat o‘chadi, balki ataylab yolg‘on ma’lumot yuboradi</td><td>I, A</td></tr>
+    <tr><td>Umumiy apparatdagi yon kanallar</td><td>Bulutda bir fizik serverdagi ijarachilar kesh orqali ma’lumot «sizdirishi» mumkin (2018-yilda ommaga e’lon qilingan Spectre/Meltdown oilasi)</td><td>C</td></tr>
+    <tr><td>Kalitlarni taqsimlash</td><td>Yuzlab tugunda sertifikat va kalitlarni xavfsiz yetkazish va almashtirish</td><td>C, I</td></tr>
+    <tr><td>Kaskadli nosozlik</td><td>Bitta xizmat qulashi boshqalarini ham ortidan tortadi</td><td>A</td></tr>
+  </tbody></table></div>
+
+  <h3>Amaliy hisob: parol bardoshliligi va parallel hujum</h3>
+  <p>Parol <b>alfavit</b> hajmi A va <b>uzunligi</b> L bo‘lsa, mumkin bo‘lgan variantlar soni (kalit maydoni) <code>A<sup>L</sup></code>. Hujumchi soniyasiga R ta xeshni tekshira oladigan G ta qurilmaga ega bo‘lsa, eng yomon holatda vaqt <code>A<sup>L</sup> / (R·G)</code>, o‘rtacha — buning yarmi. Shu yerda himoyachining qurollari ko‘rinadi: <b>uzunlik</b> (daraja ko‘rsatkichi!) va <b>sekin xesh</b> (bcrypt, scrypt, Argon2 — ataylab sekin va xotira talab qiluvchi algoritmlar).</p>
+
+  <div class="card" id="m01-pw">
+    <style>
+      #m01-pw .m01-pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+      #m01-pw label{display:block;font:600 .83rem var(--f-mono);color:var(--text-2)}
+      #m01-pw label b{color:var(--accent)}
+      #m01-pw select,#m01-pw input[type=range]{width:100%;margin-top:4px}
+      #m01-pw select{padding:7px 8px;border-radius:10px;background:var(--bg);color:var(--text);border:1px solid var(--line-2);font:600 .82rem var(--f-mono)}
+      #m01-pw input[type=range]{accent-color:#22E3A0}
+      #m01-pw .m01-out{margin-top:12px;padding:12px 14px;border-radius:12px;background:#05080F;border:1px solid var(--line);font:13px/1.65 var(--f-mono);color:#CFFFE3;white-space:pre-wrap}
+      #m01-pw .m01-meter{height:10px;border-radius:6px;background:var(--surface-2);overflow:hidden;margin-top:10px}
+      #m01-pw .m01-meter i{display:block;height:100%;width:0;transition:width .3s,background .3s}
+    </style>
+    <h4 style="margin-top:0">:ik-qulf: Parol bardoshliligi kalkulyatori (shartli tezliklar)</h4>
+    <div class="m01-pg">
+      <label>Alfavit<select class="m01-a">
+        <option value="10">faqat raqamlar (10)</option>
+        <option value="26">kichik lotin harflari (26)</option>
+        <option value="62" selected>harf + raqam (62)</option>
+        <option value="95">barcha bosma ASCII (95)</option>
+      </select></label>
+      <label>Uzunlik L = <b class="m01-lv">8</b><input type="range" class="m01-l" min="4" max="20" value="8" aria-label="uzunlik"></label>
+      <label>Xesh algoritmi (1 GPU tezligi, shartli tartib)<select class="m01-h">
+        <option value="1e11">tez xesh: MD5/NTLM kabi (~10^11 /s)</option>
+        <option value="1e10">SHA-256 (~10^10 /s)</option>
+        <option value="1e3" selected>bcrypt, cost=12 (~10^3 /s)</option>
+        <option value="1e2">Argon2id, katta xotira (~10^2 /s)</option>
+      </select></label>
+      <label>GPU soni G = <b class="m01-gv">1</b><input type="range" class="m01-g" min="0" max="12" value="0" aria-label="GPU soni"></label>
+    </div>
+    <div class="m01-meter"><i></i></div>
+    <div class="m01-out" aria-live="polite"></div>
+    <p style="margin:8px 0 0;font-size:.82rem;color:var(--muted)">Tezliklar faqat taqqoslash uchun berilgan taxminiy tartib (order of magnitude): aniq qiymat GPU modeli, algoritm parametrlari va dastur versiyasiga bog‘liq. Lug‘at hujumi va sizib chiqqan parollar ro‘yxati real vaqtni ancha qisqartiradi.</p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-pw'); if(!w) return;
+    var A=w.querySelector('.m01-a'), L=w.querySelector('.m01-l'), H=w.querySelector('.m01-h'), G=w.querySelector('.m01-g'), out=w.querySelector('.m01-out'), bar=w.querySelector('.m01-meter i');
+    function sci(x){ if(x<1e6) return Math.round(x).toLocaleString('ru-RU'); var e=Math.floor(Math.log10(x)); return (x/Math.pow(10,e)).toFixed(2).replace('.',',')+'·10^'+e; }
+    function vaqt(s){
+      var Y=365.25*86400;
+      if(s<1) return 'bir soniyadan kam';
+      if(s<60) return Math.round(s)+' soniya';
+      if(s<3600) return Math.round(s/60)+' daqiqa';
+      if(s<86400) return (s/3600).toFixed(1).replace('.',',')+' soat';
+      if(s<Y) return Math.round(s/86400)+' kun';
+      if(s<1e3*Y) return Math.round(s/Y)+' yil';
+      if(s<1.38e10*Y) return sci(s/Y)+' yil';
+      return sci(s/Y)+' yil (koinot yoshidan ham ko‘p)';
+    }
+    function upd(){
+      var a=+A.value, l=+L.value, r=+H.value, g=Math.pow(2,+G.value);
+      w.querySelector('.m01-lv').textContent=l; w.querySelector('.m01-gv').textContent=g;
+      var key=Math.pow(a,l), worst=key/(r*g), bits=l*Math.log2(a);
+      out.textContent='Kalit maydoni A^L = '+a+'^'+l+' ≈ '+sci(key)+'  ('+bits.toFixed(1).replace('.',',')+' bit entropiya)\n'+
+        'Umumiy tezlik R·G = '+sci(r*g)+' xesh/s\n'+
+        'Eng yomon holat: '+vaqt(worst)+'\nO‘rtacha (yarmi): '+vaqt(worst/2);
+      var Y=365.25*86400, lv=Math.max(0,Math.min(1,(Math.log10(worst+1)-0)/Math.log10(100*Y)));
+      bar.style.width=(lv*100)+'%'; bar.style.background=worst<86400?'#FB7185':(worst<Y?'#FBBF24':'#22E3A0');
+    }
+    [A,L,H,G].forEach(function(e){e.addEventListener('input',upd);e.addEventListener('change',upd);}); upd();
+  })();
+  </script>
+
+  <div class="w-trials" data-title="Bashorat qiling, keyin kalkulyatorda tekshiring"><script type="application/json">
+  [{"t":"GPU’ni 2 baravar ko‘paytirish","task":"<p>harf+raqam, L = 10, SHA-256. GPU sonini 1 dan 2 ga oshiring.</p>","predict":{"q":"O‘rtacha vaqt qanday o‘zgaradi?","o":["2 marta kamayadi","62 marta kamayadi","o‘zgarmaydi","4 marta kamayadi"],"a":0},"result":"Vaqt aynan 2 marta kamaydi.","why":"Parol tanlash deyarli to‘liq parallellashadi (p ≈ 1), shuning uchun tezlanish chiziqli: S(N) ≈ N."},
+   {"t":"Parolga 1 ta belgi qo‘shish","task":"<p>Endi GPU sonini o‘zgartirmay, uzunlikni 10 dan 11 ga oshiring.</p>","predict":{"q":"Vaqt necha marta ortadi?","o":["62 marta","2 marta","11 marta","10% ga"],"a":0},"result":"Vaqt 62 marta ortdi.","why":"Kalit maydoni A^L: bitta belgi qo‘shilsa, variantlar A marta ko‘payadi. Himoyachining bitta belgisi hujumchining 62 baravar ko‘p GPU’siga teng!"},
+   {"t":"Tez xeshdan sekin xeshga","task":"<p>L = 8, harf+raqam, 4096 GPU. Algoritmni «tez xesh»dan «bcrypt»ga almashtiring.</p>","predict":{"q":"Eng yomon holat vaqti qanday o‘zgaradi?","o":["Bir soniyadan kamdan bir yildan ortiqqa","Deyarli o‘zgarmaydi","Ikki baravar ortadi","Kamayadi"],"a":0},"result":"≈ 0,5 soniyadan ≈ 1,7 yilga (eng yomon holat) o‘tdi.","why":"bcrypt ataylab sekin (cost parametri) — har bir urinish 10^8 marta qimmatlashadi. Parallel apparat bu farqni qoplay olmaydi.","more":"Shu sabab parollarni hech qachon MD5/SHA-256 bilan «yalang‘och» xeshlamang: bcrypt, scrypt yoki Argon2id + noyob tuz (salt) ishlating."}]
+  </script></div>
+
+  <div class="w-py" data-title="Topshiriq: kalit maydoni va hujum vaqti" data-desc="Kiritish: alfavit hajmi A, uzunlik L, bitta GPU tezligi R (xesh/s), GPU soni G — har biri alohida qatorda. Chiqarish: 1-qatorda «Variantlar: X» (butun son), 2-qatorda «Eng yomon holat: Y kun» (Y — 2 xona aniqlikda)." data-stdin="26\n8\n1000000000\n4">
+  <script type="text/plain" class="kod">
+a = int(input())
+l = int(input())
+r = int(input())
+g = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"26\n8\n1000000000\n4","out":"Variantlar: 208827064576\nEng yomon holat: 0.00 kun"},{"in":"62\n10\n10000000000\n8","out":"Variantlar: 839299365868340224\nEng yomon holat: 121.43 kun"},{"in":"95\n8\n1000\n100","out":"Variantlar: 6634204312890625\nEng yomon holat: 767847.72 kun"}]</script>
+  <script type="text/plain" class="yechim">
+a = int(input())
+l = int(input())
+r = int(input())
+g = int(input())
+v = a ** l
+kun = v / (r * g) / 86400
+print("Variantlar:", v)
+print(f"Eng yomon holat: {kun:.2f} kun")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Zamonaviy tahdidlar" data-sub="1.4-mavzu">
+  <h2>Zamonaviy kiberxavfsizlik tahdidlari va taqsimlangan tizimlarni himoyalashning asosiy yo‘nalishlari</h2>
+  <p class="lead-p">Bugungi tahdidlar kamdan-kam hollarda «bitta xaker, bitta kompyuter» ko‘rinishida bo‘ladi. Ular avtomatlashgan, tarmoq bo‘ylab o‘z-o‘zidan tarqaladigan va ko‘pincha taqsimlangan infratuzilmadan (botnet, bulut, ta’minot zanjiri) foydalanadigan bo‘lib qoldi.</p>
+
+  <h3>Real hodisalar xronologiyasi</h3>
+  <div class="timeline">
+    <div class="tl"><div class="yr">2010 · Stuxnet</div><p>Eronning Natanz uran boyitish obyektidagi sentrifugalarni boshqaruvchi Siemens kontrollerlariga (PLC) mo‘ljallangan murakkab qurt. Fizik jarayonga kiber yo‘l bilan zarar yetkazish mumkinligini ko‘rsatgan ilk mashhur holat.</p></div>
+    <div class="tl"><div class="yr">2016 · Mirai botneti</div><p>Zavod parollari o‘zgartirilmagan yuz minglab IoT qurilmalari (kameralar, routerlar) botnetga birlashtirildi va DNS provayderi Dyn’ga yirik DDoS uyushtirildi — ko‘plab mashhur saytlar vaqtincha ochilmay qoldi. Taqsimlangan hujumning klassik namunasi.</p></div>
+    <div class="tl"><div class="yr">2017 (may) · WannaCry</div><p>Windows SMBv1 dagi zaiflikdan (EternalBlue eksployti) foydalanib, tarmoq bo‘ylab o‘zi tarqaladigan ransomware. 150 dan ortiq mamlakatda kompyuterlar shifrlandi, Buyuk Britaniya sog‘liqni saqlash tizimi (NHS) jiddiy zarar ko‘rdi. Yamoq hujumdan ancha oldin chiqqan edi.</p></div>
+    <div class="tl"><div class="yr">2017 (iyun) · NotPetya</div><p>Ukrainadagi buxgalteriya dasturi M.E.Doc yangilanishi orqali tarqalgan, ransomware’ga o‘xshatilgan, aslida ma’lumotlarni tiklab bo‘lmaydigan qilib buzuvchi (wiper) dastur. Maersk kabi xalqaro kompaniyalar ham zarar ko‘rdi — ta’minot zanjiri hujumining yorqin misoli.</p></div>
+    <div class="tl"><div class="yr">2021 (may) · Colonial Pipeline</div><p>AQShning yirik yoqilg‘i quvuri operatori DarkSide guruhining ransomware hujumidan so‘ng ehtiyot chorasi sifatida quvurni bir necha kunga to‘xtatdi; sharqiy shtatlarda yoqilg‘i tanqisligi kuzatildi. Kirish eski VPN hisobining parolidan boshlangani aytiladi — MFA yo‘q edi.</p></div>
+  </div>
+
+  <div class="table-wrap"><div class="cap">1.6-jadval. Zamonaviy tahdidlar tasnifi va taqsimlangan tizimdagi ko‘rinishi</div>
+  <table><thead><tr><th>Tahdid</th><th>Qisqa mazmuni</th><th>Taqsimlangan tizimdagi ko‘rinishi</th></tr></thead><tbody>
+    <tr><td>Ransomware</td><td>Fayllarni shifrlab, to‘lov talab qilish; ko‘pincha ma’lumotni o‘g‘irlab «ikki karra tovlamachilik»</td><td>Tarmoqdagi barcha tugunlar va zaxiralarga yoyiladi</td></tr>
+    <tr><td>Phishing / ijtimoiy muhandislik</td><td>Soxta xat yoki sayt orqali parol, kod olish</td><td>Bitta xodim hisobidan butun bulut konsoliga kirish</td></tr>
+    <tr><td>DDoS</td><td>Xizmatni so‘rovlar bilan to‘ldirish</td><td>Botnet (taqsimlangan hujumchi) taqsimlangan xizmatga qarshi</td></tr>
+    <tr><td>Ta’minot zanjiri (supply chain)</td><td>Ishonchli dastur/yangilanish orqali kirish</td><td>Bitta kutubxona yoki CI/CD orqali yuzlab tizimga tarqaladi</td></tr>
+    <tr><td>APT (uzoq muddatli maqsadli hujum)</td><td>Yashirin, oylab davom etuvchi josuslik</td><td>Tugundan tugunga gorizontal harakat (lateral movement)</td></tr>
+    <tr><td>Bulut sozlamasidagi xatolar</td><td>Ochiq qolgan saqlagich, ortiqcha huquqlar</td><td>Ommaviy ochiq ma’lumotlar ombori, sizib chiqish</td></tr>
+  </tbody></table></div>
+
+  <h3>Himoyalashning asosiy yo‘nalishlari</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">:ik-kalit:</div><h4>IAM va MFA</h4><p>Markazlashgan identifikatsiya, ko‘p faktorli autentifikatsiya, eng kam imtiyoz, xizmatlar uchun qisqa muddatli tokenlar.</p></div>
+    <div class="feature"><div class="ic">:ik-qulf:</div><h4>Shifrlash</h4><p>Yo‘lda (TLS 1.3, mTLS) va saqlashda (AES-256). Kalitlarni KMS/HSM’da boshqarish.</p></div>
+    <div class="feature"><div class="ic">:ik-tarmoq:</div><h4>Segmentatsiya</h4><p>Tarmoqni zonalarga bo‘lish, mikrosegmentatsiya, Zero Trust — hujumchi gorizontal yura olmasin.</p></div>
+    <div class="feature"><div class="ic">:ik-koz:</div><h4>Monitoring</h4><p>IDS/IPS, SIEM, EDR; log’larni markazlashtirish va parallel korrelyatsiya qilish.</p></div>
+    <div class="feature"><div class="ic">:ik-saqlash:</div><h4>Zaxira va tiklash</h4><p>3-2-1 qoidasi: 3 nusxa, 2 xil tashuvchi, 1 tasi oflayn/izolyatsiyalangan. Tiklashni muntazam sinash.</p></div>
+    <div class="feature"><div class="ic">:ik-sozlama:</div><h4>Yamoqlar va sozlama</h4><p>Zaifliklarni boshqarish, xavfsiz sozlama andozalari, «infratuzilma kod sifatida» tekshiruvi.</p></div>
+  </div>
+
+  <p>Hodisaga javob berish ham qat’iy tartibga ega. SANS modelidagi bosqichlarni to‘g‘ri tartibda joylashtiring:</p>
+  <div class="w-order" data-title="Hodisaga javob berish bosqichlari (SANS)" data-desc="Bosqichlarni sudrab yoki ↑ ↓ tugmalari bilan to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Tayyorgarlik (Preparation): reja, jamoa, vositalar","Aniqlash (Identification): hodisa haqiqiymi, ko‘lami qanday?","Cheklash (Containment): zararlangan tugunlarni izolyatsiya qilish","Yo‘q qilish (Eradication): zararli dastur va kirish yo‘lini olib tashlash","Tiklash (Recovery): zaxiradan tiklash, kuzatuv ostida ishga tushirish","Saboq chiqarish (Lessons learned): hisobot va jarayonni takomillashtirish"]
+  </script></div>
+
+  <h3>Himoyachining parallel quroli: log’larni map-reduce bilan tahlil qilish</h3>
+  <p>SOC’ga har daqiqada minglab kirish urinishlari haqida yozuv keladi. Bitta serverda ularni ketma-ket sanash sekin. Map-reduce g‘oyasi: yozuvlarni <b>bo‘laklarga bo‘l</b> → har bir ishchi o‘z bo‘lagida IP bo‘yicha muvaffaqiyatsiz urinishlarni <b>sanaydi (map)</b> → natijalar <b>birlashtiriladi (reduce)</b>. Brauzerdagi Python haqiqiy oqimlarni ishga tushirmaydi, shuning uchun bu yerda parallellikni <b>simulyatsiya</b> qilamiz: mantiq aynan klasterdagidek.</p>
+  <div class="w-py" data-title="Map-reduce simulyatsiyasi: brute-force izlari">
+  <script type="text/plain" class="kod">
+from collections import Counter
+
+loglar = [
+    "10.0.0.5 FAIL", "10.0.0.7 OK", "10.0.0.5 FAIL", "185.22.1.9 FAIL",
+    "185.22.1.9 FAIL", "10.0.0.5 FAIL", "185.22.1.9 FAIL", "10.0.0.8 OK",
+    "185.22.1.9 FAIL", "10.0.0.5 OK", "91.3.3.3 FAIL", "185.22.1.9 FAIL",
+]
+
+def map_ishchi(bolak):
+    c = Counter()
+    for yozuv in bolak:
+        ip, holat = yozuv.split()
+        if holat == "FAIL":
+            c[ip] += 1
+    return c
+
+ishchilar = 3
+bolaklar = [loglar[i::ishchilar] for i in range(ishchilar)]   # round-robin bo'lish
+qismiy = [map_ishchi(b) for b in bolaklar]                     # klasterda: parallel
+for i, q in enumerate(qismiy, 1):
+    print(f"ishchi {i}: {dict(q)}")
+
+jami = Counter()
+for q in qismiy:                                               # reduce
+    jami.update(q)
+print("Jami:", dict(jami))
+print("Shubhali (>= 3 FAIL):", sorted(ip for ip, n in jami.items() if n >= 3))
+  </script></div>
+
+  <div class="w-py" data-title="Topshiriq: shubhali IP’larni aniqlash" data-desc="Birinchi qatorda n, keyin n ta «IP HOLAT» qatori (HOLAT — OK yoki FAIL), oxirgi qatorda chegara k. FAIL soni k dan kam bo‘lmagan IP’larni o‘sish tartibida (satr sifatida saralab), har birini «IP: soni» ko‘rinishida chiqaring. Hech biri bo‘lmasa — «Toza»." data-stdin="6\n1.1.1.1 FAIL\n2.2.2.2 FAIL\n1.1.1.1 FAIL\n1.1.1.1 OK\n2.2.2.2 OK\n1.1.1.1 FAIL\n2">
+  <script type="text/plain" class="kod">
+n = int(input())
+satrlar = [input() for _ in range(n)]
+k = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"6\n1.1.1.1 FAIL\n2.2.2.2 FAIL\n1.1.1.1 FAIL\n1.1.1.1 OK\n2.2.2.2 OK\n1.1.1.1 FAIL\n2","out":"1.1.1.1: 3"},{"in":"5\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n7.7.7.7 OK\n2","out":"8.8.8.8: 2\n9.9.9.9: 2","nom":"ikki IP, tartib"},{"in":"3\n5.5.5.5 OK\n5.5.5.5 FAIL\n6.6.6.6 OK\n3","out":"Toza"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+satrlar = [input() for _ in range(n)]
+k = int(input())
+sana = {}
+for s in satrlar:
+    ip, holat = s.split()
+    if holat == "FAIL":
+        sana[ip] = sana.get(ip, 0) + 1
+topildi = sorted(ip for ip in sana if sana[ip] >= k)
+if topildi:
+    for ip in topildi:
+        print(f"{ip}: {sana[ip]}")
+else:
+    print("Toza")
+  </script></div>
+  <div class="callout info"><span class="ct">Keyingi darslarga ko‘prik</span><p>2-ma’ruzada yashirin ma’lumot (steganografiya) va uni minglab rasmlarda parallel qidirishni, 5-ma’ruzada esa taqsimlangan reyestr — blokcheynni ko‘rasiz. 1-amaliy mashg‘ulotda bugungi tushunchalardan foydalanib, oddiy taqsimlangan hisoblash muhitini simulyatsiya qilamiz.</p></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri fikr</th><th>Nega xato?</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Shifrlangan — demak xavfsiz»</td><td>Shifrlash yaxlitlik va mavjudlikni kafolatlamaydi; kalit yomon saqlansa, maxfiylik ham yo‘q</td><td>CIA’ning har bir xususiyati uchun alohida chora</td></tr>
+    <tr><td>«Ichki tarmoq — xavfsiz zona»</td><td>Hujumlarning katta qismi ichkariga o‘tib bo‘lgach gorizontal harakat bilan davom etadi</td><td>Zero Trust, segmentatsiya, ichki trafikni ham shifrlash</td></tr>
+    <tr><td>«Protsessorni 2 baravar ko‘paytirsam, tezlik 2 baravar oshadi»</td><td>Ketma-ket qism va aloqa xarajati (Amdahl) chegaralaydi</td><td>Avval p ni o‘lchang, keyin masshtablang</td></tr>
+    <tr><td>«Parolni SHA-256 bilan xeshladik — yetarli»</td><td>Tez xeshlar GPU’da juda tez tanlanadi</td><td>bcrypt / scrypt / Argon2id + noyob tuz</td></tr>
+    <tr><td>«Zaxira bor — ransomware qo‘rqinchli emas»</td><td>Tarmoqqa doim ulangan zaxira ham shifrlanadi</td><td>3-2-1, izolyatsiyalangan/o‘zgarmas zaxira, tiklashni sinash</td></tr>
+    <tr><td>«Taqsimlangan tizim — ishonchli, demak xavfsiz»</td><td>Ishonchlilik (nosozlikka chidamlilik) va xavfsizlik — turli xususiyatlar</td><td>Vizantiya xatolari, yolg‘on tugunlarni ham hisobga olish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Kiberxavfsizlik maqsadi — <b>CIA</b>: maxfiylik, yaxlitlik, mavjudlik (+ autentiklik, rad etib bo‘lmaslik).</li>
+    <li>Tamoyillar: eng kam imtiyoz, chuqur himoya, Zero Trust, xavfsiz sukut, Kerkxofs.</li>
+    <li>Parallel — tezlik uchun, ko‘pincha umumiy xotira; taqsimlangan — xabar almashuvchi mustaqil tugunlar, global soatsiz, qisman nosozliklar bilan.</li>
+    <li>Amdahl: <code>S = 1/((1−p)+p/N)</code>, chegara <code>1/(1−p)</code>.</li>
+    <li>Parallel kuch ikki tomonlama: GPU-brute-force va botnet ↔ parallel SIEM/IDS. Javob: uzun parol + sekin xesh + MFA.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">:ik-telefon:</span><b>Telegram akkaunti</b>SMS kod + bulutli parol (ikki bosqichli tekshiruv) — MFA; kodni hech kimga aytmaslik — ijtimoiy muhandislikdan himoya.</div>
+    <div><span class="e">:ik-karta:</span><b>Bank ilovasi</b>Ichkarida yuzlab mikroxizmat taqsimlangan holda ishlaydi va har biri o‘zaro TLS orqali gaplashadi.</div>
+    <div><span class="e">:ik-oyin:</span><b>Onlayn o‘yin serveri</b>Bayram kunlari DDoS — mavjudlikka hujum; himoya — trafikni ko‘p nuqtada filtrlash.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Mirai botneti taqsimlangan DDoS hujumiga misol bo‘ladi.","a":true,"e":"Ko‘plab zararlangan IoT qurilmalar bir vaqtda nishonga trafik yubordi."},
+   {"s":"NotPetya fayllarni to‘lovdan keyin to‘liq tiklab beradigan klassik ransomware edi.","a":false,"e":"U ransomware’ga o‘xshatilgan, ammo ma’lumotlarni tiklab bo‘lmaydigan qilib buzuvchi (wiper) edi."},
+   {"s":"Parol uzunligini 1 belgiga oshirish hujum vaqtini alfavit hajmi marta oshiradi.","a":true,"e":"A^(L+1) = A · A^L."},
+   {"s":"Amdahl qonuniga ko‘ra ketma-ket qism 0 ga teng bo‘lsa, tezlanish N ga teng bo‘ladi.","a":true,"e":"p = 1 da S = 1/(0 + 1/N) = N — ideal chiziqli tezlanish."},
+   {"s":"3-2-1 zaxira qoidasida 1 — bitta umumiy server degani.","a":false,"e":"«1» — kamida bitta nusxa boshqa joyda (oflayn yoki izolyatsiyalangan) saqlanadi degani."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="1-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"CIA triadasidagi «I» harfi nimani anglatadi?","o":["Yaxlitlik (Integrity)","Identifikatsiya","Infratuzilma","Izolyatsiya"],"a":0,"e":"C — Confidentiality, I — Integrity, A — Availability."},
+   {"q":"Imtihon bahosi ruxsatsiz o‘zgartirildi. Qaysi xususiyat buzildi?","o":["Yaxlitlik","Maxfiylik","Mavjudlik","Masshtablanuvchanlik"],"a":0,"e":"Ma’lumotning to‘g‘riligi va o‘zgartirilmaganligi — yaxlitlik."},
+   {"q":"Taqsimlangan tizimning parallel tizimdan asosiy farqi qaysi?","o":["Tugunlar mustaqil, faqat tarmoq xabarlari orqali muvofiqlashadi va alohida ishdan chiqishi mumkin","Unda faqat bitta protsessor bo‘ladi","U umumiy xotirasiz ishlay olmaydi","Unda global soat albatta bor"],"a":0,"e":"Xabar almashish, global soatning yo‘qligi va qisman nosozliklar — taqsimlangan tizim belgilari."},
+   {"q":"p = 0,8; N = 4. Amdahl bo‘yicha tezlanish taxminan qancha?","o":["2,5","4","3,2","1,25"],"a":0,"e":"S = 1/(0,2 + 0,8/4) = 1/0,4 = 2,5."},
+   {"q":"p = 0,98 bo‘lsa, cheksiz protsessorda maksimal tezlanish:","o":["50","98","100","Cheksiz"],"a":0,"e":"1/(1−0,98) = 50."},
+   {"q":"GPU’da minglab nomzod parolni bir xil xesh funksiyasi bilan tekshirish Flynn tasnifining qaysi sinfiga yaqin?","o":["SIMD","SISD","MISD","Hech biri"],"a":0,"e":"Bitta buyruqlar oqimi — ko‘p ma’lumot elementi (GPU’da SIMT)."},
+   {"q":"Parollarni saqlash uchun qaysi yondashuv to‘g‘ri?","o":["Argon2id yoki bcrypt + noyob tuz","MD5","SHA-256 tuzsiz","Ochiq matnda, lekin shifrlangan diskda"],"a":0,"e":"Sekin, xotira talab qiluvchi xesh parallel tanlashni keskin qimmatlashtiradi."},
+   {"q":"WannaCry 2017-yilda asosan qanday tarqaldi?","o":["Windows SMBv1 zaifligi (EternalBlue) orqali tarmoqda o‘z-o‘zidan","Faqat USB fleshkalar orqali","Faqat SMS orqali","Bank ilovasi yangilanishi orqali"],"a":0,"e":"Qurt kabi o‘zi tarqaluvchi ransomware; yamoq hujumdan oldin chiqarilgan edi."},
+   {"q":"Zero Trust tamoyilining mohiyati:","o":["Har bir so‘rov, hatto ichki tarmoqdan bo‘lsa ham, tekshiriladi","Ichki tarmoqqa to‘liq ishoniladi","Faqat tashqi firewall yetarli","Parol umuman ishlatilmaydi"],"a":0,"e":"«Never trust, always verify»."},
+   {"q":"SOC’da log’larni map-reduce bilan tahlil qilishda «reduce» bosqichi nima qiladi?","o":["Ishchilarning qismiy natijalarini birlashtiradi","Log’larni bo‘laklarga bo‘ladi","Har bir yozuvni shifrlaydi","Tarmoqni bloklaydi"],"a":0,"e":"Map — bo‘laklarda parallel hisob, reduce — natijalarni yig‘ish."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Kiberxavfsizlik va axborot xavfsizligi tushunchalari qanday farqlanadi?</summary><p>Axborot xavfsizligi axborotni har qanday ko‘rinishda (qog‘oz, xotira, raqamli) himoyalaydi; kiberxavfsizlik asosan kibermakondagi — tarmoq va raqamli tizimlar orqali keladigan tahdidlardan himoyaga qaratilgan.</p></details>
+    <details class="qa"><summary>CIA triadasining har bir xususiyatiga buzilish misoli va himoya vositasini ayting.</summary><p>Maxfiylik — bazaning sizib chiqishi / shifrlash, kirish nazorati; yaxlitlik — summani o‘zgartirish / xesh, HMAC, imzo; mavjudlik — DDoS / klaster, zaxira, filtrlar.</p></details>
+    <details class="qa"><summary>Eng kam imtiyoz va chuqur himoya tamoyillarini taqsimlangan tizim misolida tushuntiring.</summary><p>Har bir mikroxizmat faqat o‘ziga kerakli resursga ruxsatga ega; himoya bir necha mustaqil qatlamdan iborat: tarmoq filtri, mTLS, token tekshiruvi, shifrlangan saqlash, monitoring.</p></details>
+    <details class="qa"><summary>Parallel va taqsimlangan tizimlarning 4 ta asosiy farqini ayting.</summary><p>Maqsad (tezlik ↔ resurs bo‘lishish, masshtab, ishonchlilik), xotira (umumiy ↔ har tugunda o‘z), aloqa (umumiy o‘zgaruvchi ↔ tarmoq xabari), nosozlik (birga to‘xtaydi ↔ qisman nosozlik), global soat (bor ↔ yo‘q).</p></details>
+    <details class="qa"><summary>Flynn tasnifining to‘rt sinfini xavfsizlikdagi misollar bilan tushuntiring.</summary><p>SISD — ketma-ket parol tekshiruvi; SIMD — GPU/AVX’da bir xil xeshni ko‘p parolga qo‘llash; MISD — bir signalni bir necha mustaqil algoritm bilan tekshirish; MIMD — klasterda har tugun o‘z log bo‘lagini tahlil qiladi.</p></details>
+    <details class="qa"><summary>Amdahl qonunini yozing va undan xavfsizlik uchun qanday xulosa chiqadi?</summary><p><code>S = 1/((1−p)+p/N)</code>. Parol tanlash deyarli to‘liq parallellashadi — hujumchi GPU qo‘shgan sari chiziqli yutadi; himoyachi esa o‘z tahlil tizimlarida ketma-ket qismni (birlashtirish, I/O) kamaytirishi kerak.</p></details>
+    <details class="qa"><summary>Nega taqsimlangan tizimda hujum sirti kattaroq?</summary><p>Tugunlar, API’lar, tarmoq kanallari, kalitlar va sozlamalar soni ko‘p; har biri alohida zaiflik manbai bo‘lishi mumkin, ular orasidagi xabarlar ham hujumga ochiq.</p></details>
+    <details class="qa"><summary>Nega parollar bcrypt/Argon2 bilan xeshlanadi?</summary><p>Ular ataylab sekin (va Argon2/scrypt xotira talab qiluvchi) — bitta urinish narxi oshadi, GPU/ASIC parallelligi samarasi keskin kamayadi; tuz esa tayyor jadvallardan himoya qiladi.</p></details>
+    <details class="qa"><summary>WannaCry, NotPetya va Colonial Pipeline hodisalaridan qanday saboqlar chiqadi?</summary><p>Yamoqlarni o‘z vaqtida o‘rnatish, ta’minot zanjiri xavfini hisobga olish, segmentatsiya, MFA (ayniqsa VPN uchun), izolyatsiyalangan zaxira va hodisaga javob rejasi.</p></details>
+    <details class="qa"><summary>Map-reduce yondashuvi SIEM’da qanday ishlatiladi?</summary><p>Log oqimi bo‘laklarga bo‘linadi, har bir tugun o‘z bo‘lagida filtrlaydi/sanaydi (map), keyin natijalar birlashtirilib (reduce) korrelyatsiya qilinadi — masalan, IP bo‘yicha muvaffaqiyatsiz kirishlar soni.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Parallel hisoblash tushunchasi, asosiy tamoyillari va rivojlanish bosqichlari»</b> (6 soat).</p>
+  <ol class="num-list">
+    <li>Parallel hisoblashning rivojlanish bosqichlari bo‘yicha qisqa xronologiya tuzing: vektor superkompyuterlar → klasterlar → ko‘p yadroli CPU → GPU umumiy hisoblash (GPGPU) → bulut. Har bosqichga xavfsizlikka oid bittadan misol qo‘shing.</li>
+    <li>Variantingizdagi masala uchun parallellashadigan va ketma-ket qismlarni ajrating, p ni taxmin qiling va N = 1, 2, 4, 8, 16, 64 uchun Amdahl jadvalini (darsdagi kod asosida) hisoblang.</li>
+    <li>Natijani 1 sahifalik hisobotda bering: sxema, jadval, xulosa (qaysi N dan keyin protsessor qo‘shish foydasiz?).</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["1 mln parol xeshini lug‘at bo‘yicha tekshirish (natijalarni bitta faylga yozish ketma-ket)","10 GB veb-server log’idan har bir IP uchun so‘rovlar sonini hisoblash","5000 ta rasmni LSB steganografiyaga tekshirish (har rasm mustaqil)","Tarmoq trafigini 8 ta oqimga bo‘lib IDS signaturalari bilan tekshirish","Antivirus: 200 000 faylning SHA-256 xeshini hisoblab, bazadan qidirish","Blokcheynda Proof-of-Work nonce qidirish","Katta faylni AES-CTR rejimida shifrlash (bloklar mustaqil)","Katta faylni AES-CBC rejimida shifrlash (nega yomon parallellashadi?)","Pochta serverida 1 mln xatni spam/phishing filtri bilan tekshirish","SIEM’da 24 soatlik hodisalarni vaqt bo‘yicha saralab korrelyatsiya qilish","Butun /16 tarmoqni ochiq portlarga skanerlash (himoyachi auditi)","Zaxira nusxalarining yaxlitligini xesh orqali tekshirish (1000 ta arxiv)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Parallel va ketma-ket qismlar to‘g‘ri ajratilgan, p asoslangan</td><td>2</td></tr>
+    <tr><td>Amdahl jadvali to‘g‘ri hisoblangan (kod yoki jadval)</td><td>1</td></tr>
+    <tr><td>Xronologiya va xavfsizlik misollari aniq, manbali</td><td>1</td></tr>
+    <tr><td>Xulosa asoslangan, hisobot tartibli</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Kiberxavfsizlik</b>Kibermakondagi aktivlarni himoyalash holati va choralari majmui; uzluksiz jarayon (Govern → Recover).</div>
+    <div><b>CIA</b>Maxfiylik, yaxlitlik, mavjudlik — har bir chora shu xususiyatlardan biriga xizmat qiladi.</div>
+    <div><b>Tamoyillar</b>Eng kam imtiyoz, chuqur himoya, Zero Trust, xavfsiz sukut, Kerkxofs.</div>
+    <div><b>Parallel ↔ taqsimlangan</b>Umumiy xotira va tezlik ↔ xabar almashish, global soatsizlik, qisman nosozlik.</div>
+    <div><b>Amdahl</b>Ketma-ket qism tezlanishni chegaralaydi: S ≤ 1/(1−p).</div>
+    <div><b>Ikki tomonlama kuch</b>GPU-brute-force va botnetlar ↔ parallel SIEM, IDS va map-reduce tahlil.</div>
+    <div><b>Parollar</b>Uzunlik (A^L) + sekin xesh (bcrypt/Argon2) + MFA.</div>
+    <div><b>Tahdidlar</b>Ransomware, phishing, DDoS, ta’minot zanjiri, APT — himoya: IAM, shifrlash, segmentatsiya, monitoring, 3-2-1 zaxira.</div>
+  </div>
+</section>

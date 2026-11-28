@@ -1,0 +1,466 @@
+<!--meta
+{
+  "lead": "Bugun siz universitetning bulutli ta’lim platformasi uchun provayder bilan SLA tuzayotgan xavfsizlik bo‘limi vakilisiz. Avval SLA hujjati tarkibini tekshiruvchi dastur yozasiz, so‘ng mavjudlik va xato byudjetini, kechikish persentillarini, insidentlarga javob muddatlari bajarilishini, kompensatsiya va RPO/RTO ni hisoblaysiz. Yakunda SLA konstruktorida xavfsizlik talablarini o‘z ichiga olgan namunaviy SLA tayyorlaysiz, Boss levelda esa bir nechta hududdagi monitoring zondlari ma’lumotlarini birlashtirib, haqiqiy uzilishni «ko‘pchilik ovozi» bilan aniqlaysiz.",
+  "goals": [
+    "taqsimlangan yoki bulutli xizmat SLA hujjatining majburiy bo‘limlarini sanab, hujjat to‘liqligini avtomatik tekshira olasiz",
+    "rejalashtirilgan ishlarni hisobga olgan holda oylik mavjudlik va xato byudjetini hisoblay olasiz",
+    "turli hududlardagi kechikish o‘lchovlaridan to‘g‘ri global p95 ni hisoblab, «persentillar o‘rtachasi» xatosini tushuntira olasiz",
+    "insidentlarga javob va hal qilish muddatlari, MTTR, RPO/RTO va kompensatsiya bo‘yicha SLA bajarilishini baholay olasiz",
+    "maxfiylik, mavjudlik, ma’lumotlarni himoyalash va hodisalarga javob berish talablarini o‘lchanadigan SLA bandlariga aylantira olasiz",
+    "taqsimlangan monitoring zondlari natijalarini ko‘pchilik qoidasi bilan birlashtirib, global mavjudlikni hisoblay olasiz"
+  ],
+  "z": "Va’dani raqamda yoz",
+  "pyto": "SLA dagi har bir band uchun «tekshirish testi»ni o‘ylang: <b>kim o‘lchaydi, qanday o‘lchaydi va buzilsa nima bo‘ladi?</b> Agar bitta savolga javob bo‘lmasa, band — shunchaki chiroyli gap."
+}
+-->
+<div class="hook"><b class="q">«Biz 99,9 % ga kafolat beramiz» — buni qanday tekshirasiz?</b><p>Imtihon sessiyasida platforma 40 daqiqa ishlamadi. Provayder hisobotida esa «oy davomida mavjudlik — 100 %». Qanday qilib? Ma’lum bo‘lishicha, uzilish «rejalashtirilgan texnik ishlar» deb belgilangan, provayderning o‘z monitoringi esa faqat bitta ma’lumotlar markazidan tekshirgan. SLA da o‘lchash usuli, istisnolar va mustaqil monitoring yozilmagan bo‘lsa, eng chiroyli foiz ham hech narsani kafolatlamaydi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Xato byudjeti (error budget)","d":"SLO ruxsat bergan «nosozlik zaxirasi»: 99,9 % SLO da oyiga ≈ 43 daqiqa. Byudjet tugasa, yangi o‘zgarishlar o‘rniga barqarorlikka e’tibor qaratiladi (SRE amaliyoti)."},
+   {"t":"Persentil (p95, p99)","d":"O‘lchovlarning 95 % (99 %) i shu qiymatdan oshmaydi. Kechikish uchun o‘rtachadan ko‘ra adolatliroq ko‘rsatkich."},
+   {"t":"Kompensatsiya (service credit)","d":"SLO bajarilmaganda mijozga qaytariladigan to‘lov ulushi. Odatda provayderning yagona moliyaviy javobgarligi."},
+   {"t":"Javob va hal qilish vaqti","d":"Javob — provayder insidentni qabul qilib, ishga kirishgan vaqt; hal qilish — xizmat tiklangan vaqt. Muhimlik darajasiga (P1–P4) bog‘liq."},
+   {"t":"Rejalashtirilgan ishlar oynasi","d":"Oldindan e’lon qilingan texnik xizmat vaqti — ko‘pincha mavjudlik hisobidan chiqariladi. SLA da uning maksimal davomiyligi va e’lon muddati yozilishi kerak."},
+   {"t":"Sintetik monitoring (zond)","d":"Xizmatga turli hududlardan muntazam sun’iy so‘rov yuboruvchi kuzatuvchi. Foydalanuvchi ko‘zi bilan mavjudlikni o‘lchaydi."},
+   {"t":"Ma’lumot joylashuvi (data residency)","d":"Ma’lumot qaysi davlat hududidagi serverlarda saqlanishi va qayta ishlanishi talabi."},
+   {"t":"Mas’uliyat taqsimoti (shared responsibility)","d":"Bulutda nimani provayder (fizik xavfsizlik, gipervizor), nimani mijoz (hisoblar, ma’lumot, konfiguratsiya) himoyalashini belgilovchi model."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="11.1-mavzu">
+  <h2>SLA va kiberxavfsizlik me’yorlari</h2>
+  <p class="lead-p">7-ma’ruzada SLA turlari, «to‘qqizlar» jadvali, replikalar matematikasi va me’yoriy hujjatlar bilan tanishgansiz. Amaliyot uchun kerakli formulalarni yig‘amiz.</p>
+  <div class="table-wrap"><div class="cap">11.1-jadval. Amaliyot formulalari</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Formula</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Hisobot davri (daqiqa)</td><td>D = kunlar × 1440 − rejalashtirilgan ishlar</td><td>30 kun, 120 daq. reja → 43 080</td></tr>
+    <tr><td>Mavjudlik</td><td>A = (D − uzilishlar) / D × 100</td><td>55 daq. uzilish → 99,872 %</td></tr>
+    <tr><td>Xato byudjeti</td><td>B = D × (1 − SLO)</td><td>99,9 % → 43,1 daq.</td></tr>
+    <tr><td>MTTR</td><td>Σ(tiklash − aniqlash) / n</td><td>insidentlar bo‘yicha o‘rtacha</td></tr>
+    <tr><td>RPO bajarilishi</td><td>zaxira oralig‘i ≤ RPO</td><td>soatlik zaxira, RPO 15 daq. → buziladi</td></tr>
+    <tr><td>p95</td><td>saralangan qatordagi ⌈0,95·n⌉-element</td><td>20 o‘lchov → 19-element</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Me’yoriy asos</span><p>SLA dagi xavfsizlik bandlari bo‘sh joyda tug‘ilmaydi: «Kiberxavfsizlik to‘g‘risida»gi Qonun (2022) insidentlarga javob berish va muhim axborot infratuzilmasini himoyalash majburiyatlarini, «Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonun ma’lumotlarni himoyalash va saqlash joyiga oid talablarni belgilaydi; ISO/IEC 20000-1 SLA boshqaruvi jarayonini, ISO/IEC 27001, 27017 va 27018 esa bulut provayderidan talab qilinadigan nazorat choralarini tavsiflaydi. SLA — bu talablarni aniq raqamlarga aylantiradigan shartnoma.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Rejalashtirilgan ishlar SLA da cheklanmasa, provayder istalgan uzilishni «reja» deb belgilashi mumkin.","a":true,"e":"Shuning uchun oynaning maksimal davomiyligi, vaqti va e’lon muddati yoziladi."},
+   {"s":"Uch hududning p95 qiymatlari o‘rtachasi global p95 ga teng.","a":false,"e":"Persentillarni o‘rtachalab bo‘lmaydi — xom ma’lumot yoki gistogrammalarni birlashtirish kerak (3-topshiriq)."},
+   {"s":"Kompensatsiya odatda biznes yo‘qotishini to‘liq qoplaydi.","a":false,"e":"Ko‘pincha u faqat oylik to‘lovning bir qismi. Shuning uchun xavfni sug‘urta, zaxira provayder va arxitektura bilan ham kamaytirish kerak."},
+   {"s":"RPO = 15 daqiqa bo‘lsa, zaxira kamida har 15 daqiqada olinishi kerak.","a":true,"e":"Aks holda eng yomon holatda yo‘qotish RPO dan oshadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="SLA tarkibi" data-sub="11.2-mavzu">
+  <h2>Taqsimlangan yoki bulutli xizmat uchun SLA hujjatining asosiy tarkibiy qismlarini o‘rganish</h2>
+  <p class="lead-p">Yaxshi SLA — «uzun» hujjat emas, balki hech bir muhim savolni javobsiz qoldirmaydigan hujjat. Amaliyotda biz 12 ta majburiy bo‘limdan iborat shablondan foydalanamiz.</p>
+  <div class="table-wrap"><div class="cap">11.2-jadval. SLA bo‘limlari (amaliyot shabloni)</div>
+  <table><thead><tr><th>Kod</th><th>Bo‘lim</th><th>Asosiy savol</th></tr></thead><tbody>
+    <tr><td>tavsif</td><td>Xizmat tavsifi va chegaralari</td><td>Aynan nima taqdim etiladi, nima kirmaydi?</td></tr>
+    <tr><td>mavjudlik</td><td>Mavjudlik SLO va o‘lchash usuli</td><td>Qaysi foiz, qaysi davr, kim va qayerdan o‘lchaydi?</td></tr>
+    <tr><td>unumdorlik</td><td>Kechikish, o‘tkazuvchanlik</td><td>p95/p99 qancha, qaysi so‘rovlar uchun?</td></tr>
+    <tr><td>qollab</td><td>Qo‘llab-quvvatlash kanallari va ish vaqti</td><td>Qanday murojaat qilinadi, 24/7 mi?</td></tr>
+    <tr><td>insident</td><td>Xavfsizlik insidentlariga javob</td><td>Muhimlik darajalari, javob/hal qilish vaqti, xabar berish muddati</td></tr>
+    <tr><td>rto_rpo</td><td>Zaxira va tiklash</td><td>RTO, RPO, zaxira chastotasi, tiklash sinovlari</td></tr>
+    <tr><td>shifrlash</td><td>Ma’lumotlarni himoyalash</td><td>Yo‘lda va saqlanganda shifrlash, kalitlar kimda</td></tr>
+    <tr><td>joylashuv</td><td>Ma’lumot joylashuvi va o‘chirish</td><td>Qaysi davlatda, shartnoma tugaganda nima bo‘ladi?</td></tr>
+    <tr><td>audit</td><td>Audit huquqi va sertifikatlar</td><td>Mijoz tekshira oladimi, qaysi sertifikatlar bor?</td></tr>
+    <tr><td>kompensatsiya</td><td>Kompensatsiya va jarimalar</td><td>SLO buzilsa qancha qaytariladi?</td></tr>
+    <tr><td>istisnolar</td><td>Istisnolar</td><td>Rejalashtirilgan ishlar, fors-major, mijoz aybi</td></tr>
+    <tr><td>hisobot</td><td>Monitoring va hisobot</td><td>Qanchalik tez-tez, qanday formatda?</td></tr>
+  </tbody></table></div>
+  <div class="w-order" data-title="SLA ni tayyorlash bosqichlari" data-desc="Bosqichlarni mantiqiy tartibga keltiring.">
+  <script type="application/json">
+  ["Xizmat va uning biznes uchun muhimligini aniqlash","Foydalanuvchi nuqtai nazaridan SLI larni tanlash","SLO qiymatlarini va o‘lchash usulini kelishish","Xavfsizlik, insident va tiklash bandlarini yozish","Kompensatsiya, istisnolar va hisobot tartibini belgilash","Imzolash va muntazam qayta ko‘rib chiqish"]
+  </script></div>
+  <div class="w-py" data-title="1. SLA to‘liqligini tekshirish" data-stdin="tavsif mavjudlik unumdorlik qollab kompensatsiya istisnolar hisobot" data-rows="12" data-desc="Kiritish: bitta qatorda hujjatda mavjud bo‘limlar kodlari (bo‘sh joy bilan). 11.2-jadvaldagi 12 ta kod tartibida majburiy ro‘yxat bilan solishtiring. «To‘liqlik: k/12», so‘ng har yetishmagani uchun «Yetishmaydi: kod» (jadval tartibida); hammasi bo‘lsa «SLA to‘liq».">
+  <script type="text/plain" class="kod">
+MAJBURIY = ["tavsif", "mavjudlik", "unumdorlik", "qollab", "insident", "rto_rpo", "shifrlash", "joylashuv", "audit", "kompensatsiya", "istisnolar", "hisobot"]
+bor = set(input().split())
+# davom ettiring
+  </script>
+  <script type="application/json" class="testlar">[{"in": "tavsif mavjudlik unumdorlik qollab kompensatsiya istisnolar hisobot", "out": "To‘liqlik: 7/12\nYetishmaydi: insident\nYetishmaydi: rto_rpo\nYetishmaydi: shifrlash\nYetishmaydi: joylashuv\nYetishmaydi: audit"}, {"in": "tavsif mavjudlik unumdorlik qollab insident rto_rpo shifrlash joylashuv audit kompensatsiya istisnolar hisobot", "out": "To‘liqlik: 12/12\nSLA to‘liq"}]</script>
+  <script type="text/plain" class="yechim">
+MAJBURIY = ["tavsif", "mavjudlik", "unumdorlik", "qollab", "insident", "rto_rpo", "shifrlash", "joylashuv", "audit", "kompensatsiya", "istisnolar", "hisobot"]
+bor = set(input().split())
+yoq = [b for b in MAJBURIY if b not in bor]
+print(f"To‘liqlik: {len(MAJBURIY) - len(yoq)}/{len(MAJBURIY)}")
+for b in yoq:
+    print("Yetishmaydi:", b)
+if not yoq:
+    print("SLA to‘liq")
+  </script></div>
+  <p><b>Tahlil:</b> 1-testdagi hujjat — ko‘p uchraydigan «klassik» SLA: mavjudlik, qo‘llab-quvvatlash va kompensatsiya bor, lekin <b>xavfsizlikka oid beshta bo‘limning hammasi</b> yo‘q. Bunday SLA da provayder ma’lumot sizib chiqqanini sizga umuman aytmasligi mumkin.</p>
+</section>
+
+<section class="sec" data-toc="Sifat va xavfsizlik talablari" data-sub="11.3-mavzu">
+  <h2>Xizmat sifati va xavfsizligiga qo‘yiladigan talablarni aniqlash</h2>
+  <p class="lead-p">Talab o‘lchanadigan bo‘lishi uchun avval uni o‘lchaydigan ko‘rsatkich (SLI) tanlanadi. Bu bo‘limda ikkita eng muhim SLI — mavjudlik va kechikishni to‘g‘ri hisoblashni o‘rganamiz.</p>
+  <div class="table-wrap"><div class="cap">11.3-jadval. Talab → SLI → SLO</div>
+  <table><thead><tr><th>Talab (so‘z bilan)</th><th>SLI</th><th>SLO</th></tr></thead><tbody>
+    <tr><td>«Platforma doim ishlashi kerak»</td><td>Zondlarning muvaffaqiyatli tekshiruvlari ulushi</td><td>≥ 99,9 % oy davomida</td></tr>
+    <tr><td>«Tez ishlashi kerak»</td><td>Sahifa javob vaqti p95</td><td>≤ 300 ms</td></tr>
+    <tr><td>«Xavfsiz bo‘lishi kerak»</td><td>Kritik zaifliklarni yamash vaqti</td><td>CVSS ≥ 9,0 — 72 soat ichida</td></tr>
+    <tr><td>«Hujum bo‘lsa xabar berish»</td><td>Aniqlashdan xabargacha vaqt</td><td>P1 — 1 soat ichida</td></tr>
+    <tr><td>«Ma’lumot yo‘qolmasin»</td><td>Oxirgi muvaffaqiyatli zaxira yoshi</td><td>≤ 15 daqiqa (RPO)</td></tr>
+  </tbody></table></div>
+  <div class="w-py" data-title="2. Oylik mavjudlik va xato byudjeti" data-stdin="30\n99.9\n3\nuzilish 25\nreja 120\nuzilish 30" data-rows="14" data-desc="Kiritish: kunlar soni, SLO (%), n, keyin n qator «reja|uzilish daqiqa». Rejalashtirilgan ishlar davrdan chiqariladi. «Mavjudlik: x %» (3 xona), «Xato byudjeti: B daqiqa, sarflandi: U» (B — 1 xona), so‘ng «SLO bajarildi» yoki «SLO buzildi».">
+  <script type="text/plain" class="kod">
+kun = int(input())
+slo = float(input())
+n = int(input())
+jami = kun * 24 * 60
+uzilish = 0
+reja = 0
+# davom ettiring
+  </script>
+  <script type="application/json" class="testlar">[{"in": "30\n99.9\n3\nuzilish 25\nreja 120\nuzilish 30", "out": "Mavjudlik: 99.872 %\nXato byudjeti: 43.1 daqiqa, sarflandi: 55\nSLO buzildi"}, {"in": "30\n99.9\n2\nuzilish 20\nreja 240", "out": "Mavjudlik: 99.953 %\nXato byudjeti: 43.0 daqiqa, sarflandi: 20\nSLO bajarildi"}, {"in": "31\n99.95\n1\nuzilish 22", "out": "Mavjudlik: 99.951 %\nXato byudjeti: 22.3 daqiqa, sarflandi: 22\nSLO bajarildi"}]</script>
+  <script type="text/plain" class="yechim">
+kun = int(input())
+slo = float(input())
+n = int(input())
+jami = kun * 24 * 60
+uzilish = 0
+reja = 0
+for _ in range(n):
+    tur, daqiqa = input().split()
+    if tur == "reja":
+        reja += int(daqiqa)
+    else:
+        uzilish += int(daqiqa)
+hisob = jami - reja
+A = (hisob - uzilish) / hisob * 100
+byudjet = hisob * (1 - slo / 100)
+print(f"Mavjudlik: {A:.3f} %")
+print(f"Xato byudjeti: {byudjet:.1f} daqiqa, sarflandi: {uzilish}")
+print("SLO bajarildi" if A >= slo else "SLO buzildi")
+  </script></div>
+  <div class="w-trials" data-title="Sinov ishlari: istisnolar ta’siri"><script type="application/json">
+  [{"t":"Uzilish «reja» deb belgilansa","task":"<p>1-testda «uzilish 25» qatorini «reja 25» ga o‘zgartiring.</p>","predict":{"q":"SLO natijasi qanday o‘zgaradi?","o":["Buzilgan SLO «bajarildi» ga aylanadi","O‘zgarmaydi","Mavjudlik pasayadi","Xato byudjeti oshadi va SLO buziladi"],"a":0},"result":"Uzilish 30 daqiqa qoladi — 43 daqiqalik byudjetga sig‘adi.","why":"Istisnolar ta’rifi SLA da eng ko‘p bahslashiladigan joy: uzilishni «reja» deb belgilash huquqi cheklanishi kerak (oldindan e’lon, maksimal davomiylik, faqat tungi oyna)."},
+   {"t":"31 kunlik oy","task":"<p>3-testga qarang: 31 kun, SLO 99,95 %, 22 daqiqa uzilish.</p>","predict":{"q":"Natija?","o":["Zo‘rg‘a bajarildi — byudjet 22,3 daqiqa","Buzildi","Byudjet 43 daqiqa","Mavjudlik 100 %"],"a":0},"result":"99,951 % — chegaradan 0,3 daqiqa yuqori.","why":"Byudjet oy uzunligiga bog‘liq. Shuning uchun SLA da hisobot davri (kalendar oy yoki 30 kunlik sirpanuvchi oyna) aniq yoziladi."}]
+  </script></div>
+
+  <h3>Kechikish: taqsimlangan o‘lchovlarni to‘g‘ri birlashtirish</h3>
+  <p>Platforma Toshkent, Andijon va Nukusdagi zondlar bilan kuzatiladi. Har zond o‘z p95 ini hisoblaydi. Global p95 ni topish uchun ularni o‘rtachalash — klassik xato: persentil chiziqli funksiya emas. To‘g‘ri yo‘l — xom o‘lchovlarni (yoki gistogrammalarni) birlashtirib, persentilni qayta hisoblash. Bu taqsimlangan agregatsiyaning umumiy qoidasi: yig‘indi, son, minimum va maksimumni bo‘laklardan birlashtirish mumkin, mediana va persentillarni esa yo‘q.</p>
+  <div class="w-py" data-title="3. Hududlar bo‘yicha p95" data-stdin="3\nToshkent 40 42 45 41 39 44 43 40 41 120\nAndijon 60 65 62 70 61 64 66 63 300 68\nNukus 90 95 92 99 91 94 93 97 96 98" data-rows="14" data-desc="Kiritish: K, keyin K qator «hudud ms1 ms2 …». p95 = saralangan ro‘yxatdagi ⌈0,95·n⌉-element (1 dan sanaganda). Har hudud uchun «hudud: p95=X ms», so‘ng «p95 lar o‘rtachasi: Y ms» (1 xona) va barcha o‘lchovlar birlashtirilgandagi «Global p95: Z ms».">
+  <script type="text/plain" class="kod">
+import math
+def p95(x):
+    # saralang va kerakli elementni qaytaring
+    pass
+K = int(input())
+hammasi = []
+ortacha = 0
+  </script>
+  <script type="application/json" class="testlar">[{"in": "3\nToshkent 40 42 45 41 39 44 43 40 41 120\nAndijon 60 65 62 70 61 64 66 63 300 68\nNukus 90 95 92 99 91 94 93 97 96 98", "out": "Toshkent: p95=120 ms\nAndijon: p95=300 ms\nNukus: p95=99 ms\np95 lar o‘rtachasi: 173.0 ms\nGlobal p95: 120 ms"}, {"in": "2\nA 10 20\nB 30 40", "out": "A: p95=20 ms\nB: p95=40 ms\np95 lar o‘rtachasi: 30.0 ms\nGlobal p95: 40 ms"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+def p95(x):
+    x = sorted(x)
+    return x[math.ceil(0.95 * len(x)) - 1]
+K = int(input())
+hammasi = []
+ortacha = 0
+for i in range(K):
+    qism = input().split()
+    nom, vals = qism[0], list(map(int, qism[1:]))
+    hammasi += vals
+    p = p95(vals)
+    ortacha += p
+    print(f"{nom}: p95={p} ms")
+print(f"p95 lar o‘rtachasi: {ortacha / K:.1f} ms")
+print(f"Global p95: {p95(hammasi)} ms")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Maxfiylik, mavjudlik, insident" data-sub="11.4-mavzu">
+  <h2>SLA doirasida maxfiylik, mavjudlik, ma’lumotlarni himoyalash va hodisalarga javob berish talablarini belgilash</h2>
+  <p class="lead-p">Endi to‘rt yo‘nalishning har biri uchun aniq bandlar yozamiz va ularning bajarilishini hisoblaymiz.</p>
+  <div class="tabs">
+    <div class="tab" data-label="Maxfiylik"><ul><li>Ma’lumot yo‘lda TLS 1.2 yoki undan yuqori (tavsiya — TLS 1.3), saqlanganda AES-256 bilan shifrlanadi.</li><li>Shifrlash kalitlari mijoz boshqaradigan KMS da; provayder xodimlarining kirishi faqat mijoz ruxsati va jurnal bilan.</li><li>Provayder xodimlari NDA imzolagan, imtiyozli kirish MFA bilan.</li><li>Pudratchilar (subprotsessorlar) ro‘yxati oshkor qilinadi, o‘zgarishi oldindan xabar qilinadi.</li></ul></div>
+    <div class="tab" data-label="Mavjudlik"><ul><li>Oylik mavjudlik ≥ 99,9 %, mustaqil sintetik monitoring bilan kamida 3 hududdan o‘lchanadi.</li><li>Rejalashtirilgan ishlar: oyiga ≤ 4 soat, faqat 01:00–05:00 da, 72 soat oldin e’lon.</li><li>Imtihon sessiyasi davrida rejalashtirilgan ishlar taqiqlanadi.</li><li>DDoS himoyasi provayder tomonidan ta’minlanadi.</li></ul></div>
+    <div class="tab" data-label="Ma’lumotlarni himoyalash"><ul><li>Shaxsga doir ma’lumotlar O‘zbekiston Respublikasi hududidagi serverlarda saqlanadi.</li><li>Zaxira: har 15 daqiqada (RPO ≤ 15 daq.), RTO ≤ 4 soat, tiklash sinovi har chorakda.</li><li>Shartnoma tugaganda 30 kun ichida ma’lumot qaytariladi va o‘chirilganligi dalolatnoma bilan tasdiqlanadi.</li></ul></div>
+    <div class="tab" data-label="Insidentlar"><ul><li>Muhimlik darajalari: P1 (xizmat to‘liq to‘xtagan yoki ma’lumot sizgan), P2, P3, P4.</li><li>Javob: P1 — 15 daq., P2 — 1 soat, P3 — 4 soat, P4 — 1 ish kuni.</li><li>Shaxsga doir ma’lumot sizishi aniqlansa — mijozga 24 soat ichida yozma xabar va dastlabki hisobot.</li><li>P1 dan keyin 5 ish kunida ildiz sabab tahlili (RCA).</li></ul></div>
+  </div>
+
+  <div class="w-py" data-title="4. Insidentlarga javob muddatlari" data-stdin="4\nI1 P1 0 10 200\nI2 P1 100 130 400\nI3 P2 50 100 600\nI4 P3 0 200 2000" data-rows="16" data-desc="Kiritish: n, keyin n qator «id daraja aniqlandi javob hal» (daqiqalarda). Javob limiti: P1 15, P2 60, P3 240, P4 1440; hal qilish limiti: P1 240, P2 480, P3 2880, P4 10080. Har buzilish uchun «id daraja javob kechikdi: X daqiqa» va/yoki «id daraja hal qilish kechikdi: Y daqiqa» (X, Y — haqiqiy davomiylik). Oxirida «Buzilishlar: k» va «MTTR: m daqiqa» (hal − aniqlandi o‘rtachasi, 1 xona).">
+  <script type="text/plain" class="kod">
+JAVOB = {"P1": 15, "P2": 60, "P3": 240, "P4": 1440}
+HAL = {"P1": 240, "P2": 480, "P3": 2880, "P4": 10080}
+n = int(input())
+buzilish = 0
+tiklash = 0
+# davom ettiring
+  </script>
+  <script type="application/json" class="testlar">[{"in": "4\nI1 P1 0 10 200\nI2 P1 100 130 400\nI3 P2 50 100 600\nI4 P3 0 200 2000", "out": "I2 P1 javob kechikdi: 30 daqiqa\nI2 P1 hal qilish kechikdi: 300 daqiqa\nI3 P2 hal qilish kechikdi: 550 daqiqa\nBuzilishlar: 3\nMTTR: 762.5 daqiqa"}, {"in": "1\nX P4 0 60 500", "out": "Buzilishlar: 0\nMTTR: 500.0 daqiqa"}]</script>
+  <script type="text/plain" class="yechim">
+JAVOB = {"P1": 15, "P2": 60, "P3": 240, "P4": 1440}
+HAL = {"P1": 240, "P2": 480, "P3": 2880, "P4": 10080}
+n = int(input())
+buzilish = 0
+tiklash = 0
+for _ in range(n):
+    iid, sev, a, j, h = input().split()
+    a, j, h = int(a), int(j), int(h)
+    tiklash += h - a
+    if j - a > JAVOB[sev]:
+        print(iid, sev, "javob kechikdi:", j - a, "daqiqa")
+        buzilish += 1
+    if h - a > HAL[sev]:
+        print(iid, sev, "hal qilish kechikdi:", h - a, "daqiqa")
+        buzilish += 1
+print("Buzilishlar:", buzilish)
+print(f"MTTR: {tiklash / n:.1f} daqiqa")
+  </script></div>
+
+  <div class="w-py" data-title="5. Kompensatsiya hisobi" data-stdin="99.95\n12000000" data-rows="10" data-desc="Kiritish: oylik mavjudlik A (%) va oylik to‘lov (so‘m). Pog‘onalar: A ≥ 99,9 — 0 %; 99,0 ≤ A &lt; 99,9 — 10 %; 95,0 ≤ A &lt; 99,0 — 25 %; A &lt; 95,0 — 100 %. «Kompensatsiya: p %» va «Summa: S» (butun, to‘lov × p // 100).">
+  <script type="text/plain" class="kod">
+A = float(input())
+tolov = int(input())
+# pog'onani aniqlang
+  </script>
+  <script type="application/json" class="testlar">[{"in": "99.95\n12000000", "out": "Kompensatsiya: 0 %\nSumma: 0"}, {"in": "99.5\n12000000", "out": "Kompensatsiya: 10 %\nSumma: 1200000"}, {"in": "97\n8000000", "out": "Kompensatsiya: 25 %\nSumma: 2000000"}, {"in": "90\n5000000", "out": "Kompensatsiya: 100 %\nSumma: 5000000"}]</script>
+  <script type="text/plain" class="yechim">
+A = float(input())
+tolov = int(input())
+if A >= 99.9:
+    foiz = 0
+elif A >= 99.0:
+    foiz = 10
+elif A >= 95.0:
+    foiz = 25
+else:
+    foiz = 100
+print(f"Kompensatsiya: {foiz} %")
+print("Summa:", tolov * foiz // 100)
+  </script></div>
+
+  <div class="w-py" data-title="6. RPO va RTO tekshiruvi" data-stdin="60\n240\n60\n180\n1000" data-rows="12" data-desc="Kiritish (daqiqalarda): RPO, RTO, zaxira oralig‘i (zaxiralar 0, oraliq, 2·oraliq… daqiqalarda olinadi), tiklash sinovida o‘lchangan vaqt, hodisa vaqti. «Oxirgi zaxira: t», «Yo‘qotilgan ma’lumot: x daqiqa», «RPO: bajarildi|buzilishi mumkin» (oraliq ≤ RPO), «RTO: bajarildi|buzildi» (tiklash ≤ RTO).">
+  <script type="text/plain" class="kod">
+rpo = int(input())
+rto = int(input())
+oraliq = int(input())
+tiklash = int(input())
+hodisa = int(input())
+# hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in": "60\n240\n60\n180\n1000", "out": "Oxirgi zaxira: 960\nYo‘qotilgan ma’lumot: 40 daqiqa\nRPO: bajarildi\nRTO: bajarildi"}, {"in": "15\n120\n60\n150\n125", "out": "Oxirgi zaxira: 120\nYo‘qotilgan ma’lumot: 5 daqiqa\nRPO: buzilishi mumkin\nRTO: buzildi"}]</script>
+  <script type="text/plain" class="yechim">
+rpo = int(input())
+rto = int(input())
+oraliq = int(input())
+tiklash = int(input())
+hodisa = int(input())
+oxirgi = (hodisa // oraliq) * oraliq
+yoqotish = hodisa - oxirgi
+print("Oxirgi zaxira:", oxirgi)
+print("Yo‘qotilgan ma’lumot:", yoqotish, "daqiqa")
+print("RPO:", "bajarildi" if oraliq <= rpo else "buzilishi mumkin")
+print("RTO:", "bajarildi" if tiklash <= rto else "buzildi")
+  </script></div>
+  <div class="callout tip"><span class="ct">Parallel tiklash</span><p>RTO ga yetishning eng kuchli usullaridan biri — tiklashni parallellashtirish: katta bazani bo‘laklarda (shard) bir nechta serverga bir vaqtda tiklash yoki tayyor turgan zaxira hududga o‘tish (failover). Lekin Amdal qonuni bu yerda ham ishlaydi: insidentni aniqlash, qaror qabul qilish va tekshirish — ketma-ket qism. 5-amaliyotdagi T = h + ⌈S/k⌉·t formulasini eslang.</p></div>
+</section>
+
+<section class="sec" data-toc="Namunaviy SLA" data-sub="11.5-mavzu">
+  <h2>Berilgan xizmat uchun xavfsizlik talablarini o‘z ichiga olgan namunaviy SLA ishlab chiqish</h2>
+  <p class="lead-p">Barcha hisob-kitoblar tayyor. Endi ularni hujjatga yig‘amiz. Quyidagi konstruktor parametrlaringizdan SLA matnini tuzadi va ularning izchilligini tekshiradi — masalan, 99,99 % mavjudlik bitta hududda, yoki RPO zaxira oralig‘idan kichik bo‘lsa ogohlantiradi.</p>
+  <div class="card" id="a11-sla">
+    <style>
+      #a11-sla .a11-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:start}
+      @media (max-width:800px){#a11-sla .a11-g{grid-template-columns:minmax(0,1fr)}}
+      #a11-sla label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.84rem;margin:5px 0}
+      #a11-sla .a11-f{min-width:0}
+      #a11-sla label>*{min-width:0}
+      #a11-sla select,#a11-sla input[type=text]{padding:4px 6px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .82rem var(--f-mono);max-width:60%}
+      #a11-sla .a11-doc{padding:12px 14px;border-radius:10px;background:var(--surface-2);font:500 .8rem var(--f-mono);white-space:pre-wrap;max-height:460px;overflow:auto}
+      #a11-sla .a11-w{margin-top:10px;padding:10px 12px;border-radius:10px;font:600 .82rem var(--f-mono);white-space:pre-wrap}
+      #a11-sla .a11-w.ok{background:rgba(34,227,160,.12);color:var(--ok)}
+      #a11-sla .a11-w.bad{background:rgba(251,191,36,.12);color:var(--warn)}
+      #a11-sla .a11-m{height:10px;border-radius:5px;background:var(--surface);overflow:hidden;margin:8px 0}
+      #a11-sla .a11-m div{height:100%;background:var(--accent)}
+    </style>
+    <h4 style="margin-top:0">:ik-hujjat: SLA konstruktori</h4>
+    <div class="a11-g">
+      <div class="a11-f">
+        <label>Xizmat <input type="text" data-k="xizmat" value="ADU masofaviy ta’lim platformasi"></label>
+        <label>Provayder <input type="text" data-k="prov" value="«BulutUZ» MChJ (shartli)"></label>
+        <label>Mavjudlik SLO <select data-k="slo"><option>99.5</option><option selected>99.9</option><option>99.95</option><option>99.99</option></select></label>
+        <label>Hududlar soni <select data-k="hudud"><option selected>1</option><option>2</option><option>3</option></select></label>
+        <label>Kechikish p95 (ms) <select data-k="p95"><option>200</option><option selected>300</option><option>500</option><option>yo‘q</option></select></label>
+        <label>Zaxira oralig‘i (daq.) <select data-k="zax"><option>5</option><option selected>15</option><option>60</option><option>1440</option></select></label>
+        <label>RPO (daq.) <select data-k="rpo"><option>5</option><option selected>15</option><option>60</option><option>1440</option></select></label>
+        <label>RTO (soat) <select data-k="rto"><option>1</option><option selected>4</option><option>24</option></select></label>
+        <label>P1 javob (daq.) <select data-k="p1"><option selected>15</option><option>60</option><option>240</option></select></label>
+        <label>Sizish haqida xabar (soat) <select data-k="xabar"><option>12</option><option selected>24</option><option>72</option><option>yo‘q</option></select></label>
+        <label>Shifrlash <select data-k="shifr"><option value="toliq" selected>yo‘lda + saqlanganda, mijoz kaliti</option><option value="provayder">yo‘lda + saqlanganda, provayder kaliti</option><option value="yolda">faqat yo‘lda</option><option value="yoq">ko‘rsatilmagan</option></select></label>
+        <label>Ma’lumot joylashuvi <select data-k="joy"><option value="uz" selected>O‘zbekiston</option><option value="xorij">xorijiy ma’lumotlar markazi</option><option value="yoq">ko‘rsatilmagan</option></select></label>
+        <label>Kritik zaiflik yamash (soat) <select data-k="yamoq"><option>24</option><option selected>72</option><option>720</option><option>yo‘q</option></select></label>
+        <label>Audit huquqi <select data-k="audit"><option value="ha" selected>ha, yiliga 1 marta + sertifikatlar</option><option value="yoq">yo‘q</option></select></label>
+        <div class="a11-m"><div></div></div>
+        <div class="a11-w"></div>
+      </div>
+      <div class="a11-doc"></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a11-sla'); if(!w) return;
+    function v(k){return w.querySelector('[data-k="'+k+'"]').value}
+    function ruxsat(slo){return ((1-slo/100)*30*24*60).toFixed(1)}
+    function build(){
+      var o={};['xizmat','prov','slo','hudud','p95','zax','rpo','rto','p1','xabar','shifr','joy','yamoq','audit'].forEach(function(k){o[k]=v(k)});
+      var slo=+o.slo, ogoh=[], ball=0, jami=8;
+      if(slo>=99.95&&+o.hudud<2) ogoh.push('Bitta hudud bilan '+slo+' % ni ta’minlash real emas: hudud bo‘ylab nosozlikda xizmat to‘liq to‘xtaydi. Kamida 2 hudud kerak.');
+      if(+o.zax>+o.rpo) ogoh.push('Zaxira oralig‘i ('+o.zax+' daq.) RPO ('+o.rpo+' daq.) dan katta — RPO bajarilmaydi.');
+      if(o.xabar==='yoq') ogoh.push('Ma’lumot sizishi haqida xabar berish muddati yo‘q.'); else if(+o.xabar>24) ogoh.push('Sizish haqida '+o.xabar+' soatda xabar — insidentga javob uchun juda kech; ko‘p tashkilotlar 24 soatgacha talab qiladi.');
+      if(o.shifr==='yoq') ogoh.push('Shifrlash talabi yo‘q.'); else if(o.shifr==='yolda') ogoh.push('Saqlangan ma’lumot shifrlanmaydi — zaxira yoki disk o‘g‘irlansa ma’lumot ochiq.');
+      if(o.joy==='xorij') ogoh.push('Shaxsga doir ma’lumotlar xorijda — «Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonun talablarini tekshiring (respublika hududida saqlash talabi).'); else if(o.joy==='yoq') ogoh.push('Ma’lumot joylashuvi ko‘rsatilmagan.');
+      if(o.yamoq==='yoq'||+o.yamoq>72) ogoh.push('Kritik zaifliklarni yamash muddati yo‘q yoki juda uzoq.');
+      if(o.audit==='yoq') ogoh.push('Mijozning audit huquqi yo‘q — provayder va’dalarini tekshirib bo‘lmaydi.');
+      if(o.p95==='yo‘q') ogoh.push('Unumdorlik (kechikish) SLO si yo‘q.');
+      ball=jami-Math.min(jami,ogoh.length);
+      var shifrM={toliq:'Ma’lumotlar uzatishda TLS 1.2+ (tavsiya TLS 1.3), saqlanganda AES-256 bilan shifrlanadi; kalitlar Mijoz boshqaradigan KMS da saqlanadi.',provayder:'Ma’lumotlar uzatishda TLS 1.2+, saqlanganda AES-256 bilan shifrlanadi; kalitlarni Provayder boshqaradi, kirishlar jurnalga yoziladi.',yolda:'Ma’lumotlar uzatishda TLS 1.2+ bilan shifrlanadi.',yoq:'[ko‘rsatilmagan]'};
+      var joyM={uz:'O‘zbekiston Respublikasi hududidagi ma’lumotlar markazlarida',xorij:'xorijiy ma’lumotlar markazida',yoq:'[ko‘rsatilmagan]'};
+      var d='XIZMAT KO‘RSATISH DARAJASI TO‘G‘RISIDAGI KELISHUV (SLA)\n'+
+      'Xizmat: '+o.xizmat+'\nProvayder: '+o.prov+'\nMijoz: Andijon davlat universiteti\n\n'+
+      '1. Xizmat tavsifi. Platformani '+o.hudud+' ta hududda joylashtirish, ishlatish va monitoring qilish.\n'+
+      '2. Mavjudlik. Oylik mavjudlik ≥ '+slo+' % (30 kunlik oyda ≤ '+ruxsat(slo)+' daqiqa uzilish). Kamida 3 hududdan mustaqil sintetik monitoring bilan o‘lchanadi.\n'+
+      '3. Unumdorlik. '+(o.p95==='yo‘q'?'[ko‘rsatilmagan]':'Sahifa javob vaqti p95 ≤ '+o.p95+' ms.')+'\n'+
+      '4. Qo‘llab-quvvatlash. 24/7, telefon va tiket tizimi orqali.\n'+
+      '5. Xavfsizlik insidentlari. P1 ga javob ≤ '+o.p1+' daqiqa. '+(o.xabar==='yoq'?'Ma’lumot sizishi haqida xabar: [ko‘rsatilmagan].':'Shaxsga doir ma’lumot sizishi aniqlansa Mijozga '+o.xabar+' soat ichida yozma xabar.')+' P1 dan keyin 5 ish kunida RCA hisoboti.\n'+
+      '6. Zaxira va tiklash. Zaxira har '+o.zax+' daqiqada; RPO ≤ '+o.rpo+' daqiqa, RTO ≤ '+o.rto+' soat; tiklash sinovi har chorakda.\n'+
+      '7. Ma’lumotlarni himoyalash. '+shifrM[o.shifr]+'\n'+
+      '8. Joylashuv. Ma’lumotlar '+joyM[o.joy]+' saqlanadi; shartnoma tugagach 30 kunda qaytariladi va o‘chiriladi.\n'+
+      '9. Zaifliklar. '+(o.yamoq==='yoq'?'[ko‘rsatilmagan]':'CVSS ≥ 9,0 zaifliklar '+o.yamoq+' soat ichida yamaladi.')+'\n'+
+      '10. Audit. '+(o.audit==='ha'?'Mijoz yiliga bir marta audit o‘tkazish huquqiga ega; Provayder amaldagi ISO/IEC 27001 sertifikatini taqdim etadi.':'[ko‘rsatilmagan]')+'\n'+
+      '11. Kompensatsiya. 99,0–'+slo+' %: 10 %; 95,0–99,0 %: 25 %; 95 % dan past: oylik to‘lovning 100 %.\n'+
+      '12. Istisnolar. Rejalashtirilgan ishlar oyiga ≤ 4 soat, 01:00–05:00 da, 72 soat oldin e’lon; imtihon sessiyasida taqiqlanadi.\n'+
+      '13. Hisobot. Har oy 5-sanagacha SLI hisoboti; har chorakda xizmat ko‘rsatish sifati yig‘ilishi.';
+      w.querySelector('.a11-doc').textContent=d;
+      w.querySelector('.a11-m div').style.width=(ball/jami*100)+'%';
+      var we=w.querySelector('.a11-w'); we.className='a11-w '+(ogoh.length?'bad':'ok');
+      we.textContent='Izchillik: '+ball+'/'+jami+'\n'+(ogoh.length?ogoh.map(function(x){return '! '+x}).join('\n'):'✓ Ziddiyat topilmadi. Endi har bandni «kim o‘lchaydi va qanday?» savoli bilan tekshiring.');
+    }
+    w.addEventListener('input',build); w.addEventListener('change',build); build();
+  })();
+  </script>
+  <div class="w-trials" data-title="Konstruktorda tajriba"><script type="application/json">
+  [{"t":"To‘rtta to‘qqiz","task":"<p>SLO ni 99,99 % ga ko‘taring, hududlar sonini 1 da qoldiring.</p>","predict":{"q":"Konstruktor nima deydi?","o":["Bitta hudud bilan bu real emas — ogohlantirish","Hammasi joyida","Kompensatsiya 0 bo‘ladi","Hujjat yaratilmaydi"],"a":0},"result":"Ogohlantirish chiqadi; ruxsat etilgan uzilish oyiga ≈ 4,3 daqiqa.","why":"Bitta hudud — umumiy nosozlik nuqtasi (elektr, tarmoq, tabiiy ofat). Yuqori mavjudlik taqsimlangan arxitekturani talab qiladi (7-ma’ruzadagi 1 − (1 − a)ⁿ)."},
+   {"t":"Zaxira va RPO","task":"<p>Zaxira oralig‘ini 60 daqiqa, RPO ni 15 daqiqa qiling.</p>","predict":{"q":"Muammo bormi?","o":["Ha — eng yomon holatda 60 daqiqalik ma’lumot yo‘qoladi","Yo‘q","Faqat RTO buziladi","Hujjat avtomatik tuzatadi"],"a":0},"result":"«RPO bajarilmaydi» ogohlantirishi.","why":"Va’da (RPO) texnik imkoniyat (zaxira chastotasi) bilan mos bo‘lishi kerak — 6-topshiriqdagi hisob."}]
+  </script></div>
+  <h3>Namunaviy SLA ni rasmiylashtirish</h3>
+  <ul class="checklist">
+    <li data-pts="1">Barcha 12 bo‘lim mavjud (1-topshiriq dasturi bilan tekshirilgan).</li>
+    <li data-pts="1">Har SLO uchun o‘lchash usuli va manbasi yozilgan (kim, qayerdan, qanday chastotada).</li>
+    <li data-pts="1">Maxfiylik va ma’lumotlarni himoyalash bandlari: shifrlash, kalitlar, joylashuv, o‘chirish.</li>
+    <li data-pts="1">Insidentlar: muhimlik darajalari, javob/hal qilish vaqtlari, sizish haqida xabar muddati, RCA.</li>
+    <li data-pts="1">Konstruktor ogohlantirishlari bartaraf etilgan yoki asoslangan holda qabul qilingan.</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Mavjudlikni provayderning ichki monitoringi bilan o‘lchash</td><td>Foydalanuvchi ko‘rgan uzilishlar hisobga olinmaydi</td><td>Mustaqil, ko‘p hududli sintetik monitoring</td></tr>
+    <tr><td>Rejalashtirilgan ishlarni cheklamaslik</td><td>Istalgan uzilish «reja» bo‘lib qoladi</td><td>Davomiylik, vaqt oynasi, e’lon muddati</td></tr>
+    <tr><td>Hududlar p95 larini o‘rtachalash</td><td>Noto‘g‘ri global ko‘rsatkich</td><td>Xom ma’lumot yoki gistogrammalarni birlashtirish</td></tr>
+    <tr><td>RPO ni zaxira chastotasidan kichik qilib yozish</td><td>Bajarib bo‘lmaydigan va’da</td><td>Zaxira oralig‘i ≤ RPO</td></tr>
+    <tr><td>Faqat «javob vaqti»ni yozib, «hal qilish vaqti»ni yozmaslik</td><td>Provayder tez «qabul qiladi», lekin kunlab tuzatadi</td><td>Ikkala muddat ham, muhimlik bo‘yicha</td></tr>
+    <tr><td>Bitta zond natijasiga ishonish</td><td>Zondning o‘z tarmoq muammosi «uzilish» deb hisoblanadi</td><td>Ko‘p zond va ko‘pchilik qoidasi (Boss level)</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: taqsimlangan monitoring va ko‘pchilik qoidasi</h3>
+    <p>Platforma K ta hududdagi zondlar bilan har daqiqada tekshiriladi. Har zond o‘z natijalarini «1» (ishlayapti) va «0» (javob yo‘q) qatori sifatida yuboradi. Bitta zondning «0» i uning o‘z tarmog‘idagi muammo bo‘lishi mumkin, shuning uchun <b>global uzilish</b> — zondlarning yarmidan ko‘pi «0» bergan daqiqa. Kiritish: K, daqiqalar soni T, K qator «hudud qator». <span class="xp">+60 XP</span></p>
+    <ul>
+      <li>Har zond uchun (map): <code>hudud: x %</code> — o‘z mavjudligi (2 xona).</li>
+      <li>Reduce: har daqiqa uchun «0» lar soni·2 &gt; K bo‘lsa — global uzilish. <code>Global uzilish: u daqiqa</code>.</li>
+      <li><code>Global mavjudlik: y %</code> (2 xona).</li>
+    </ul>
+    <div class="w-py" data-title="Ko‘p hududli SLA monitoringi" data-stdin="3\n10\nToshkent 1111001111\nAndijon 1111000111\nFrankfurt 1110111111" data-rows="18">
+    <script type="text/plain" class="kod">
+K = int(input())
+T = int(input())
+zondlar = [input().split() for _ in range(K)]
+# map: har zond mavjudligi; reduce: daqiqalar bo'yicha ko'pchilik ovozi
+    </script>
+    <script type="application/json" class="testlar">[{"in": "3\n10\nToshkent 1111001111\nAndijon 1111000111\nFrankfurt 1110111111", "out": "Toshkent: 80.00 %\nAndijon: 70.00 %\nFrankfurt: 90.00 %\nGlobal uzilish: 2 daqiqa\nGlobal mavjudlik: 80.00 %"}, {"in": "2\n4\nA 1100\nB 1010", "out": "A: 50.00 %\nB: 50.00 %\nGlobal uzilish: 1 daqiqa\nGlobal mavjudlik: 75.00 %"}]</script>
+    <script type="text/plain" class="yechim">
+K = int(input())
+T = int(input())
+zondlar = []
+for _ in range(K):
+    nom, qator = input().split()
+    zondlar.append((nom, qator))
+for nom, q in zondlar:
+    print(f"{nom}: {q.count('1') / T * 100:.2f} %")
+ishlamagan = 0
+for t in range(T):
+    pastda = sum(1 for _, q in zondlar if q[t] == "0")
+    if pastda * 2 > K:
+        ishlamagan += 1
+A = (T - ishlamagan) / T * 100
+print("Global uzilish:", ishlamagan, "daqiqa")
+print(f"Global mavjudlik: {A:.2f} %")
+    </script></div>
+    <p><b>Muhokama:</b> 1-testda Andijon zondi 3 daqiqa, Toshkent 2 daqiqa «0» berdi, lekin global uzilish faqat 2 daqiqa — aynan ikkala zond bir vaqtda «0» bergan daqiqalar. Ikki zondli 2-testda esa teng ovoz (1 ga 1) uzilish hisoblanmaydi — juft sonli zondlar noaniqlik tug‘diradi. Bu taqsimlangan tizimlarda kvorum tamoyilining (7-amaliyotdagi BFT kvorumi bilan bir oila) monitoringdagi ko‘rinishi. Savol: hujumchi bitta zondni buzsa, u global natijani o‘zgartira oladimi? K = 5 da-chi? SLA ning «o‘lchash usuli» bo‘limiga bu qoidani qanday yozasiz?</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"30 kunlik oyda 99,9 % SLO ning xato byudjeti (rejalashtirilgan ishlarsiz)?","o":["43,2 daqiqa","8,76 soat","4,3 daqiqa","432 daqiqa"],"a":0,"e":"43 200 × 0,001 = 43,2."},
+   {"q":"Uch hududning global p95 ini qanday hisoblash kerak?","o":["Barcha o‘lchovlarni birlashtirib, qayta hisoblash","Uchta p95 ning o‘rtachasini olish","Eng kichik p95 ni olish","Medianalarni qo‘shish"],"a":0,"e":"Persentillar chiziqli emas."},
+   {"q":"Zaxira har soatda olinadi, RPO 15 daqiqa. Xulosa?","o":["RPO buzilishi mumkin","RPO bajariladi","RTO buziladi","Hech narsa demaydi"],"a":0,"e":"Eng yomon holatda 60 daqiqa ma’lumot yo‘qoladi."},
+   {"q":"SLA ning qaysi bo‘limi xavfsizlik insidentlari haqida xabar berish muddatini belgilaydi?","o":["Insidentlarga javob bo‘limi","Unumdorlik","Kompensatsiya","Tavsif"],"a":0,"e":"Muhimlik darajalari, javob, hal qilish va xabar berish muddatlari."},
+   {"q":"5 ta zondli monitoringda nechta zond «0» bersa, global uzilish hisoblanadi?","o":["Kamida 3 ta","Kamida 1 ta","Faqat 5 tasi","Kamida 2 ta"],"a":0,"e":"Yarmidan ko‘pi: 3·2 &gt; 5."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Bulutli xizmat SLA sining majburiy bo‘limlarini sanang.</summary><p>Tavsif, mavjudlik, unumdorlik, qo‘llab-quvvatlash, insidentlar, zaxira va tiklash, shifrlash, joylashuv, audit, kompensatsiya, istisnolar, hisobot.</p></details>
+    <details class="qa"><summary>SLI, SLO va xato byudjeti o‘zaro qanday bog‘liq?</summary><p>SLI — o‘lchov, SLO — uning maqsad qiymati, xato byudjeti — 1 − SLO ruxsat beradigan nosozlik miqdori; byudjet sarfi o‘zgarishlar tezligini boshqaradi.</p></details>
+    <details class="qa"><summary>Rejalashtirilgan ishlar mavjudlik hisobiga qanday ta’sir qiladi va SLA da qanday cheklanadi?</summary><p>Davrdan chiqariladi; shuning uchun ularning maksimal davomiyligi, vaqt oynasi, e’lon muddati va taqiqlangan davrlar yoziladi.</p></details>
+    <details class="qa"><summary>Nega persentillarni o‘rtachalab bo‘lmaydi?</summary><p>Persentil saralangan taqsimotdagi pozitsiya; u bo‘laklar bo‘yicha chiziqli emas. Birlashtirish uchun xom ma’lumot yoki gistogramma kerak.</p></details>
+    <details class="qa"><summary>Maxfiylik va ma’lumotlarni himoyalash bo‘yicha SLA bandlariga misollar keltiring.</summary><p>Yo‘lda va saqlanganda shifrlash, mijoz kalitlari, xodimlar kirishini jurnallash, ma’lumot joylashuvi, shartnoma tugagach o‘chirish va dalolatnoma.</p></details>
+    <details class="qa"><summary>Insidentlarga javob berish talablari qanday yoziladi?</summary><p>Muhimlik darajalari (P1–P4), har biri uchun javob va hal qilish vaqti, ma’lumot sizishi haqida xabar muddati va kanali, RCA hisoboti muddati.</p></details>
+    <details class="qa"><summary>RPO va RTO bajarilishi qanday tekshiriladi?</summary><p>RPO — zaxira oralig‘i va oxirgi muvaffaqiyatli zaxira yoshi bo‘yicha; RTO — muntazam tiklash sinovlarida o‘lchangan vaqt bo‘yicha.</p></details>
+    <details class="qa"><summary>Ko‘p hududli monitoringda ko‘pchilik qoidasi nima uchun kerak?</summary><p>Bitta zondning tarmoq muammosi yoki buzilishi soxta uzilish bermasligi uchun; bu taqsimlangan tizimlardagi kvorum g‘oyasining qo‘llanishi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (8 soat): <b>«Klasterli, grid va bulutli hisoblash texnologiyalarining axborot xavfsizligidagi qo‘llanilishi»</b>.</p>
+  <p>Ushbu amaliyot bilan bog‘lab bajaring: variantingizdagi bulutli yoki klasterli xizmat uchun (1) xizmat arxitekturasi (hududlar, replikalar, mas’uliyat taqsimoti) va undan kelib chiqadigan realistik SLO lar; (2) SLA konstruktori yordamida 13 bandli namunaviy SLA — barcha ogohlantirishlar bartaraf etilgan yoki asoslangan; (3) har SLO uchun o‘lchash usuli va 2–4-topshiriq dasturlari bilan namunaviy oy hisoboti; (4) Boss level dasturini K = 5 zond va o‘zingiz tuzgan 60 daqiqalik ma’lumot bilan ishga tushirib, ko‘pchilik qoidasining afzalligini ko‘rsating.</p>
+  <div class="w-variant" data-title="Individual topshiriq: bulutli yoki klasterli xizmat"><script type="application/json">
+  ["Universitet masofaviy ta’lim platformasi (LMS)","Onlayn imtihon va proktoring xizmati","Shifoxonalar elektron tibbiy kartalar buluti","Bank kartalari protsessing klasteri","Davlat xizmatlari portali backend’i","SOC uchun bulutli SIEM xizmati","Videokuzatuv arxivini bulutda saqlash","Elektron hujjat aylanishi SaaS tizimi","Ilmiy hisoblash klasteri (HPC) ijarasi","Onlayn do‘kon va to‘lov shlyuzi","IoT sensorlar ma’lumotlari platformasi","Zaxira nusxalash (Backup-as-a-Service) xizmati"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Arxitektura va realistik SLO lar asoslangan</td><td>1</td></tr>
+    <tr><td>Namunaviy SLA to‘liq, xavfsizlik bandlari o‘lchanadigan</td><td>2</td></tr>
+    <tr><td>Oy hisoboti dasturlar bilan hisoblangan</td><td>1</td></tr>
+    <tr><td>Ko‘p zondli monitoring tahlili</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>12 bo‘lim</b>Xavfsizlik bo‘limlari (insident, RTO/RPO, shifrlash, joylashuv, audit) ko‘pincha unutiladi.</div>
+    <div><b>Mavjudlik</b>Rejalashtirilgan ishlar chiqariladi — shuning uchun ular qat’iy cheklanadi.</div>
+    <div><b>Xato byudjeti</b>B = D × (1 − SLO); 99,9 % ≈ 43 daqiqa/oy.</div>
+    <div><b>Persentillar</b>Taqsimlangan o‘lchovlarda p95 ni o‘rtachalab bo‘lmaydi.</div>
+    <div><b>Insidentlar</b>Javob va hal qilish vaqtlari, sizish haqida xabar, RCA — har biri raqamda.</div>
+    <div><b>RPO/RTO</b>Va’da texnik imkoniyatga mos: zaxira oralig‘i ≤ RPO, tiklash sinovda ≤ RTO.</div>
+    <div><b>Monitoring</b>Ko‘p hududli zondlar va ko‘pchilik qoidasi — haqiqiy uzilishni ajratadi.</div>
+  </div>
+</section>

@@ -1,0 +1,564 @@
+<!--meta
+{
+  "lead": "Bugun siz steganalitik — «raqamli qo‘riqchi»siz. Fayl sarlavhalari va qo‘shimcha baytlarni tekshirasiz, histogramma va juftliklar statistikasini hisoblaysiz, RS tahlilni o‘zingiz dasturlaysiz, eng oddiy «ko‘r» klassifikatorni o‘qitasiz va 12 ta rasmdan iborat paketni detektorlar bilan tekshirib, xatolar matritsasi, ROC egri chizig‘i va P<sub>E</sub> bo‘yicha natijangizni baholaysiz. Paketni parallel ishchilarga bo‘lish ham shu yerda.",
+  "goals": [
+    "fayl darajasidagi belgilar (sarlavha imzosi, fayl oxiridagi qo‘shimcha baytlar) bo‘yicha shubhali obyektlarni aniqlay olasiz",
+    "histogramma, juftliklar notekisligi va xi-kvadrat statistikasi bilan LSB izini tekshira olasiz",
+    "RS tahlilning R/S guruhlarini hisoblab, yuklama haqida xulosa chiqara olasiz",
+    "belgilar asosida oddiy ko‘r (blind) klassifikator — eng yaqin markaz usulini qo‘llay olasiz",
+    "TP, FP, TN, FN, aniqlik, to‘liqlik, F1, FPR va P_E ko‘rsatkichlarini hisoblab, chegarani optimallashtira olasiz",
+    "rasmlar paketini statik va dinamik rejalashtirish bilan parallel tahlil qilish vaqtini baholay olasiz"
+  ],
+  "z": "Statistika yolg‘on gapirmaydi",
+  "pyto": "Steganalizda «100% aniq detektor» yo‘q. Har doim ikki xato bor: toza rasmni stego deb atash (soxta signal) va stego rasmni o‘tkazib yuborish. Bugun chegarani surib, bu ikki xato qanday «arqon tortishini» o‘z ko‘zingiz bilan ko‘rasiz."
+}
+-->
+<div class="hook"><b class="q">12 ta rasmning qaysi birida xabar bor?</b><p>DLP tizimi kun davomida chiqib ketgan rasmlardan 12 tasini shubhali deb belgiladi. Ba’zilarida hech narsa yo‘q, ba’zilarida 5% yuklama, birida esa butun rasm xabar bilan to‘la. Ko‘z bilan farqlab bo‘lmaydi — PSNR hammasida 50 dB dan yuqori. Qaysi biriga ishonasiz: xi-kvadratgami, RS’gami yoki ikkalasiga? Va xato qilsangiz, qaysi xato qimmatroq: begunoh xodimni shubha ostiga qo‘yishmi yoki ma’lumot sizishini o‘tkazib yuborishmi?</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Maqsadli steganaliz","d":"Aniq bir yashirish usuli (masalan, LSB almashtirish) izini qidiruvchi test: xi-kvadrat, RS, SPA."},
+   {"t":"Ko‘r (blind) steganaliz","d":"Algoritmni bilmasdan, ko‘p statistik belgilar va o‘qitilgan klassifikator bilan «toza/stego» qarorini chiqarish."},
+   {"t":"Fayl imzosi (magic bytes)","d":"Fayl boshidagi o‘zgarmas baytlar: PNG — 89 50 4E 47, JPEG — FF D8 FF, ZIP — 50 4B 03 04. Kengaytma bilan mos kelmasa — shubha."},
+   {"t":"RS guruhlar","d":"Piksel guruhining notekisligi (qo‘shni farqlar yig‘indisi f) LSB aylantirishdan keyin oshsa — Regular (R), kamaysa — Singular (S). M va −M maskalar bilan sanaladi."},
+   {"t":"Xatolar matritsasi","d":"TP (stegoni topdi), FP (tozani stego dedi), TN, FN (stegoni o‘tkazib yubordi)."},
+   {"t":"Aniqlik va to‘liqlik","d":"Precision = TP/(TP+FP) — «stego» deganlarimizning qanchasi to‘g‘ri; Recall = TP/(TP+FN) — stegolarning qanchasini topdik."},
+   {"t":"P_E","d":"Steganalizda keng qo‘llanadigan xatolik: <code>P_E = min (P_FA + P_MD)/2</code> — soxta signal va o‘tkazib yuborish ehtimollari o‘rtachasi. 0,5 — tanga tashlash darajasi."},
+   {"t":"ROC va AUC","d":"Chegara o‘zgarganda TPR va FPR bog‘liqligi grafigi; egri ostidagi yuza (AUC) 1 ga qancha yaqin bo‘lsa, detektor shuncha yaxshi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Kirish va nazariya" data-sub="4.1-mavzu">
+  <h2>Steganografik tahlil va yashirin ma’lumotlarni aniqlash</h2>
+  <p class="lead-p">2-ma’ruzada steganaliz usullarining g‘oyasini ko‘rdik. Amaliyotda ularni hisoblaymiz va eng muhimi — natijani <b>o‘lchaymiz</b>. Steganalizator ham har qanday klassifikator kabi xato qiladi, va bu xatolarni sonlarda ifodalash kerak.</p>
+  <div class="table-wrap"><div class="cap">4.1-jadval. Amaliyot uchun formulalar</div>
+  <table><thead><tr><th>Nima?</th><th>Formula / qoida</th><th>Talqin</th></tr></thead><tbody>
+    <tr><td>Xi-kvadrat (PoV)</td><td><code>χ² = Σ (h₂ₖ − eₖ)²/eₖ</code>, <code>eₖ = (h₂ₖ + h₂ₖ₊₁)/2</code></td><td>χ² kichik (p ≈ 1) → juftliklar tekislangan → LSB</td></tr>
+    <tr><td>Juftlik notekisligi</td><td><code>(1/m)·Σ |h₂ₖ − h₂ₖ₊₁| / (h₂ₖ + h₂ₖ₊₁)</code></td><td>0 ga yaqin → shubhali</td></tr>
+    <tr><td>Notekislik (variatsiya)</td><td><code>f(x₁…xₙ) = Σ |xᵢ₊₁ − xᵢ|</code></td><td>RS tahlil asosi</td></tr>
+    <tr><td>F₁ / F₋₁</td><td><code>F₁(x) = x ⊕ 1</code>; <code>F₋₁(x) = F₁(x + 1) − 1</code></td><td>2k↔2k+1 va 2k−1↔2k almashtirishlar</td></tr>
+    <tr><td>RS belgisi</td><td>toza: <code>R_M ≈ R₋M</code>, <code>S_M ≈ S₋M</code>; stego: <code>R_M − S_M</code> kamayadi, <code>R₋M − S₋M</code> oshadi</td><td>farq yuklama hajmiga bog‘liq</td></tr>
+    <tr><td>Baholash</td><td>Accuracy, Precision, Recall, F1, FPR, <code>P_E = (FPR + FNR)/2</code></td><td>chegara tanlovi xatolar muvozanatini belgilaydi</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"F₁(6) = 7 va F₁(7) = 6.","a":true,"e":"F₁ — LSB’ni teskarilash: 6 ⊕ 1 = 7, 7 ⊕ 1 = 6."},
+   {"s":"F₋₁(6) = 5.","a":true,"e":"F₋₁(x) = F₁(x+1) − 1 = F₁(7) − 1 = 6 − 1 = 5. Ya’ni 5 ↔ 6 juftligi."},
+   {"s":"P_E = 0,5 — mukammal detektor.","a":false,"e":"0,5 — tasodifiy taxmin darajasi. Mukammal detektorda P_E = 0."},
+   {"s":"Recall — topilgan stegolarning barcha stegolarga nisbati.","a":true,"e":"TP/(TP+FN)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Aniqlash usullari" data-sub="4.2-mavzu">
+  <h2>Steganografik obyektlarni aniqlash va tahlil qilish usullarini o‘rganish</h2>
+  <p class="lead-p">Steganaliz har doim eng arzon tekshiruvlardan boshlanadi: fayl tuzilmasi. Ko‘p «havaskor» steganografiya vositalari xabarni shunchaki fayl oxiriga qo‘shib qo‘yadi yoki ZIP arxivni rasm nomi bilan yashiradi. Bunday holatlar statistikasiz, bir necha bayt bilan topiladi.</p>
+
+  <div class="table-wrap"><div class="cap">4.2-jadval. Aniqlash bosqichlari va vositalari</div>
+  <table><thead><tr><th>Bosqich</th><th>Nimani tekshiradi?</th><th>Ochiq vositalar (misol)</th></tr></thead><tbody>
+    <tr><td>1. Fayl tuzilmasi</td><td>imzo ↔ kengaytma, fayl oxiridan keyingi baytlar, ichma-ich fayllar</td><td><code>file</code>, binwalk</td></tr>
+    <tr><td>2. Metama’lumotlar</td><td>EXIF, izohlar, g‘ayritabiiy maydonlar</td><td>exiftool</td></tr>
+    <tr><td>3. Vizual</td><td>bit-tekisliklar, rang kanallari</td><td>StegSolve kabi ko‘ruvchilar</td></tr>
+    <tr><td>4. Statistik (maqsadli)</td><td>xi-kvadrat, RS, SPA</td><td>StegExpose (LSB uchun bir necha testni birlashtiradi), zsteg (PNG/BMP)</td></tr>
+    <tr><td>5. Ko‘r / ML</td><td>boy belgilar (SRM) + klassifikator, CNN</td><td>tadqiqot vositalari (ansambl klassifikatorlar)</td></tr>
+  </tbody></table></div>
+
+  <h3>Namunaviy topshiriq. PNG fayl oxirida yashirilgan matn</h3>
+  <ol class="steps">
+    <li><div class="st-title">Imzoni tekshiring</div><p>PNG har doim <code>89 50 4E 47 0D 0A 1A 0A</code> bilan boshlanadi.</p></li>
+    <li><div class="st-title">IEND bo‘lagini toping</div><p>PNG oxirgi bo‘lagi: uzunlik (4 bayt, 0) + tur <code>49 45 4E 44</code> («IEND») + CRC (4 bayt). Shundan keyin hech narsa bo‘lmasligi kerak.</p></li>
+    <li><div class="st-title">Ortiqcha baytlarni o‘qing</div><p>IEND’dan keyingi baytlar — oddiy rasm ko‘ruvchi ularni e’tiborsiz qoldiradi, lekin ular yashirin ma’lumot bo‘lishi mumkin.</p></li>
+  </ol>
+  <div class="w-py" data-title="1. Imzo va kengaytma mosligi" data-desc="Birinchi qatorda n, keyin n ta «fayl HEX» qatori (HEX — faylning birinchi baytlari, probelsiz). Imzolar: PNG 89504E470D0A1A0A, JPEG FFD8FF, GIF 47494638, BMP 424D, ZIP 504B0304, PDF 25504446. Kengaytmalar: png, jpg/jpeg, gif, bmp, zip/docx, pdf. Har fayl uchun «fayl: TUR (mos)», «fayl: TUR (nomuvofiq!)» yoki «fayl: noma’lum»." data-stdin="3\nrasm.png 89504E470D0A1A0A\nmushuk.jpg 504B030414000600\nhisobot.pdf 25504446">
+  <script type="text/plain" class="kod">
+IMZO = [("PNG", "89504E470D0A1A0A"), ("JPEG", "FFD8FF"), ("GIF", "47494638"),
+        ("BMP", "424D"), ("ZIP", "504B0304"), ("PDF", "25504446")]
+KENG = {"png": "PNG", "jpg": "JPEG", "jpeg": "JPEG", "gif": "GIF", "bmp": "BMP",
+        "zip": "ZIP", "docx": "ZIP", "pdf": "PDF"}
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in": "3\nrasm.png 89504E470D0A1A0A\nmushuk.jpg 504B030414000600\nhisobot.pdf 25504446", "out": "rasm.png: PNG (mos)\nmushuk.jpg: ZIP (nomuvofiq!)\nhisobot.pdf: PDF (mos)"}, {"in": "2\nfoto.jpeg FFD8FFE000104A46\nmaqola.docx 504B030414000600", "out": "foto.jpeg: JPEG (mos)\nmaqola.docx: ZIP (mos)", "nom": "docx — aslida ZIP"}, {"in": "2\nx.bin 00000000\nlogo.gif 89504E470D0A1A0A", "out": "x.bin: noma’lum\nlogo.gif: PNG (nomuvofiq!)"}]</script>
+  <script type="text/plain" class="yechim">
+IMZO = [("PNG", "89504E470D0A1A0A"), ("JPEG", "FFD8FF"), ("GIF", "47494638"),
+        ("BMP", "424D"), ("ZIP", "504B0304"), ("PDF", "25504446")]
+KENG = {"png": "PNG", "jpg": "JPEG", "jpeg": "JPEG", "gif": "GIF", "bmp": "BMP",
+        "zip": "ZIP", "docx": "ZIP", "pdf": "PDF"}
+n = int(input())
+for _ in range(n):
+    fayl, hx = input().split()
+    hx = hx.upper()
+    tur = None
+    for nom, im in IMZO:
+        if hx.startswith(im):
+            tur = nom
+            break
+    if tur is None:
+        print(f"{fayl}: noma’lum")
+    else:
+        kutilgan = KENG.get(fayl.rsplit(".", 1)[-1].lower())
+        print(f"{fayl}: {tur} ({'mos' if kutilgan == tur else 'nomuvofiq!'})")
+  </script></div>
+
+  <div class="w-py" data-title="2. IEND’dan keyingi yashirin baytlar" data-desc="Bitta qatorda PNG faylning HEX ko‘rinishi. «49454E44» (IEND turi) ni toping; fayl oxiri = tur boshidan 8 bayt keyin (tur 4 + CRC 4). Undan keyingi baytlar bo‘lsa: «Ortiqcha: k bayt» va «Matn: …» (baytlarni ASCII sifatida); bo‘lmasa «Ortiqcha yo‘q». IEND topilmasa — «IEND topilmadi»." data-stdin="89504E470D0A1A0A0000000049454E44AE4260825345435245542131">
+  <script type="text/plain" class="kod">
+hx = input().strip().upper()
+  </script>
+  <script type="application/json" class="testlar">[{"in": "89504E470D0A1A0A0000000049454E44AE4260825345435245542131", "out": "Ortiqcha: 8 bayt\nMatn: SECRET!1"}, {"in": "89504E470D0A1A0A0000000049454E44AE426082", "out": "Ortiqcha yo‘q"}, {"in": "89504E470D0A1A0A0000000049454E44AE4260825061726F6C3A207161", "out": "Ortiqcha: 9 bayt\nMatn: Parol: qa"}, {"in": "FFD8FFE0", "out": "IEND topilmadi"}]</script>
+  <script type="text/plain" class="yechim">
+hx = input().strip().upper()
+i = hx.find("49454E44")
+while i != -1 and i % 2:
+    i = hx.find("49454E44", i + 1)
+if i == -1:
+    print("IEND topilmadi")
+else:
+    oxir = i + 16
+    qolgan = hx[oxir:]
+    if not qolgan:
+        print("Ortiqcha yo‘q")
+    else:
+        b = bytes.fromhex(qolgan)
+        print(f"Ortiqcha: {len(b)} bayt")
+        print("Matn:", b.decode("ascii", errors="replace"))
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Statistik belgilar" data-sub="4.3-mavzu">
+  <h2>Raqamli tasvirlarda yashirin ma’lumot mavjudligini statistik belgilar asosida tekshirish</h2>
+  <p class="lead-p">Fayl tuzilmasi toza bo‘lsa, piksellarning o‘ziga o‘tamiz. LSB almashtirish ikki xil iz qoldiradi: <b>histogrammada</b> (juftliklar tenglashadi) va <b>fazoviy tuzilmada</b> (qo‘shni piksellar silliqligi buziladi). Birinchisini xi-kvadrat va juftlik notekisligi, ikkinchisini RS tahlil o‘lchaydi.</p>
+
+  <div class="w-py" data-title="3. Juftlik notekisligi" data-desc="Bitta qatorda piksel qiymatlari. Histogramma tuzing va h₂ₖ + h₂ₖ₊₁ &gt; 0 bo‘lgan juftliklar bo‘yicha o‘rtacha |h₂ₖ − h₂ₖ₊₁| / (h₂ₖ + h₂ₖ₊₁) ni hisoblang. «Juftliklar: m», «Notekislik: x.xxx» va x &lt; 0.2 bo‘lsa «Shubhali», aks holda «Toza» deb chiqaring." data-stdin="10 10 10 12 12 14 14 14 16 11 20 20">
+  <script type="text/plain" class="kod">
+px = list(map(int, input().split()))
+  </script>
+  <script type="application/json" class="testlar">[{"in": "10 10 10 12 12 14 14 14 16 11 20 20", "out": "Juftliklar: 5\nNotekislik: 0.900\nToza"}, {"in": "10 11 10 11 12 13 13 12 50 51", "out": "Juftliklar: 3\nNotekislik: 0.000\nShubhali", "nom": "tekislangan juftliklar"}, {"in": "7 7 7 7", "out": "Juftliklar: 1\nNotekislik: 1.000\nToza"}]</script>
+  <script type="text/plain" class="yechim">
+px = list(map(int, input().split()))
+h = [0] * 256
+for v in px:
+    h[v] += 1
+s = 0.0
+m = 0
+for k in range(128):
+    a, b = h[2 * k], h[2 * k + 1]
+    if a + b > 0:
+        s += abs(a - b) / (a + b)
+        m += 1
+x = s / m
+print("Juftliklar:", m)
+print(f"Notekislik: {x:.3f}")
+print("Shubhali" if x < 0.2 else "Toza")
+  </script></div>
+
+  <h3>RS tahlil: qo‘lda hisoblash</h3>
+  <ol class="steps">
+    <li><div class="st-title">Guruhlarga bo‘ling</div><p>Piksellar ketma-ketligini 4 tadan guruhlang: (x₁, x₂, x₃, x₄).</p></li>
+    <li><div class="st-title">Notekislikni (f) hisoblang</div><p><code>f = |x₂−x₁| + |x₃−x₂| + |x₄−x₃|</code>.</p></li>
+    <li><div class="st-title">Maska M = [0, 1, 1, 0]</div><p>O‘rtadagi ikki pikselga F₁ qo‘llang: f oshsa — R_M, kamaysa — S_M. Xuddi shunday F₋₁ bilan: R₋M, S₋M.</p></li>
+    <li><div class="st-title">Solishtiring</div><p>Toza rasmda <code>R_M − S_M ≈ R₋M − S₋M</code>. LSB yozilganda F₁ bilan «silliqlashish» ehtimoli oshadi (R_M kamayadi, S_M oshadi), F₋₁ esa aksincha. Shuning uchun <code>(R₋M − S₋M) − (R_M − S_M)</code> katta musbat bo‘ladi.</p></li>
+  </ol>
+  <div class="w-trace" data-title="Bitta guruh uchun RS">
+  <script type="text/plain" class="kod">
+def f(g):
+    return sum(abs(g[i + 1] - g[i]) for i in range(3))
+F1 = lambda x: x ^ 1
+Fm1 = lambda x: ((x + 1) ^ 1) - 1
+g = [120, 123, 124, 126]
+f0 = f(g)
+a = [g[0], F1(g[1]), F1(g[2]), g[3]]
+b = [g[0], Fm1(g[1]), Fm1(g[2]), g[3]]
+print(f0, f(a), f(b))
+  </script></div>
+
+  <div class="w-py" data-title="4. RS tahlil (soddalashtirilgan)" data-desc="Bitta qatorda piksel qiymatlari (soni 4 ga karrali). 4 tadan guruhlab, M = [0,1,1,0] maska bilan R_M, S_M, R₋M, S₋M ni sanang (f teng qolsa — hech biriga qo‘shilmaydi). «R_M=a S_M=b R_-M=c S_-M=d» va g = guruhlar soni bo‘lsa, (c−d) − (a−b) &gt; 0.2·g sharti bajarilsa «LSB shubhasi», aks holda «Toza» deb chiqaring." data-stdin="123 125 124 125 126 131 131 132 137 139 142 141 145 147 146 151 153 158 156 156 161 160 163 161 164 166 167 166 165 169 168 170 170 172 170 170 171 168 169 169 173 169 170 169 167 163 167 164 165 160 160 162 161 155 153 154 154 151 150 145 147 146 141 137 136 137 130 131 127 127 124 123 124 119 119 114 111 111 102 105 104 99 100 96 91 93 90 89 88 89 85 84 83 77 82 76 78 74 73 73 77 74 71 71 69 70 69 72 67 69 68 69 72 71 73 74 75 71 75 72 76 81 78 79 81 83 84 84 89 91 90 93 95 98 99 101 101 102 105 110 112 113 113 117 122 124 122 125 125 127 132 134 138 141 142 145 143 144 149 155 152 151 155 159 155 160 159 164 164 164 169 165 165 171 166 173 169 167 170 170 170 170 172 165 168 169 172 164 167 164 165 166 165 166 161 161 162 160 156 157">
+  <script type="text/plain" class="kod">
+px = list(map(int, input().split()))
+F1 = lambda x: x ^ 1
+Fm1 = lambda x: ((x + 1) ^ 1) - 1
+  </script>
+  <script type="application/json" class="testlar">[{"in": "123 125 124 125 126 131 131 132 137 139 142 141 145 147 146 151 153 158 156 156 161 160 163 161 164 166 167 166 165 169 168 170 170 172 170 170 171 168 169 169 173 169 170 169 167 163 167 164 165 160 160 162 161 155 153 154 154 151 150 145 147 146 141 137 136 137 130 131 127 127 124 123 124 119 119 114 111 111 102 105 104 99 100 96 91 93 90 89 88 89 85 84 83 77 82 76 78 74 73 73 77 74 71 71 69 70 69 72 67 69 68 69 72 71 73 74 75 71 75 72 76 81 78 79 81 83 84 84 89 91 90 93 95 98 99 101 101 102 105 110 112 113 113 117 122 124 122 125 125 127 132 134 138 141 142 145 143 144 149 155 152 151 155 159 155 160 159 164 164 164 169 165 165 171 166 173 169 167 170 170 170 170 172 165 168 169 172 164 167 164 165 166 165 166 161 161 162 160 156 157", "out": "R_M=20 S_M=15 R_-M=22 S_-M=12\nToza", "nom": "toza signal"}, {"in": "122 125 125 124 127 130 130 132 136 139 142 141 145 147 147 150 152 158 156 156 161 160 163 160 165 167 166 167 165 169 169 171 170 173 171 171 170 168 169 168 172 168 170 168 167 163 166 164 165 160 161 163 161 154 152 154 154 150 150 144 147 147 141 137 137 137 131 130 126 127 125 123 124 118 118 114 110 110 103 105 105 98 101 96 90 92 91 89 89 89 84 84 83 77 82 77 78 75 72 72 77 74 71 71 69 70 68 73 66 68 69 68 73 70 72 75 75 70 74 72 76 81 79 79 80 82 84 85 89 91 90 92 94 98 98 101 100 102 105 111 112 112 113 117 122 125 123 125 125 127 132 135 138 141 142 144 142 144 149 154 152 150 154 159 155 161 158 165 165 164 168 164 164 170 166 172 169 166 171 171 171 170 172 164 168 169 173 165 167 165 165 167 165 166 161 160 162 160 157 156", "out": "R_M=10 S_M=13 R_-M=23 S_-M=6\nLSB shubhasi", "nom": "o‘sha signal, 100% LSB"}, {"in": "121 125 122 128 129 130 136 134 137 141 143 143 147 144 149 149 149 150 153 156 158 158 161 158 162 165 166 164 167 164 167 165 166 172 165 173 171 168 170 170 170 169 167 167 164 167 165 166 160 160 158 156 163 153 155 152 156 146 151 146 145 143 143 136 137 137 136 126 133 129 125 122 120 123 116 114 110 109 107 105 108 98 92 96 95 95 90 91 88 89 84 82 86 82 76 82 79 74 73 75 72 71 69 70 72 70 66 70 70 72 73 70 71 70 68 72 74 75 74 74 74 76 79 78 81 79 84 87 84 85 90 94 92 94 97 101 101 107 104 111 111 112 113 115 118 122 124 125 128 133 133 132 134 141 141 140 144 144 146 152 153 150 155 157 156 159 162 158 162 164 167 162 167 166 168 171 169 169 169 173 168 170 170 169 174 169 173 165 163 169 167 165 165 158 161 158 159 160 157 157", "out": "R_M=14 S_M=21 R_-M=27 S_-M=7\nLSB shubhasi", "nom": "boshqa signal, 100% LSB"}, {"in": "125 120 124 127 131 129 132 132 134 137 141 142 142 148 146 144 155 153 155 157 158 161 158 162 160 167 162 166 166 169 169 171 162 168 168 168 172 168 169 165 170 164 165 172 168 166 167 160 160 163 156 160 155 156 152 157 154 148 144 144 144 141 143 140 137 134 135 130 131 126 128 123 119 118 115 112 111 111 102 104 102 101 100 94 97 92 92 88 87 85 86 89 85 83 81 76 79 80 73 77 74 72 72 74 74 73 72 71 72 71 71 69 73 74 71 73 75 73 76 76 74 74 81 81 82 83 84 83 90 87 92 91 93 97 97 99 105 104 106 107 108 110 112 117 121 121 123 124 130 130 133 134 136 138 143 145 139 147 155 146 150 154 155 158 155 157 160 160 161 164 164 167 167 168 168 167 171 170 171 171 169 171 168 172 170 173 172 167 165 168 165 165 162 164 163 160 160 156 152 154", "out": "R_M=18 S_M=13 R_-M=19 S_-M=9\nToza", "nom": "kichik namuna — detektor xato qiladi"}]</script>
+  <script type="text/plain" class="yechim">
+px = list(map(int, input().split()))
+F1 = lambda x: x ^ 1
+Fm1 = lambda x: ((x + 1) ^ 1) - 1
+def f(g):
+    return sum(abs(g[i + 1] - g[i]) for i in range(3))
+R = S = Rm = Sm = 0
+g = len(px) // 4
+for i in range(g):
+    q = px[4 * i:4 * i + 4]
+    f0 = f(q)
+    fa = f([q[0], F1(q[1]), F1(q[2]), q[3]])
+    fb = f([q[0], Fm1(q[1]), Fm1(q[2]), q[3]])
+    if fa > f0:
+        R += 1
+    elif fa < f0:
+        S += 1
+    if fb > f0:
+        Rm += 1
+    elif fb < f0:
+        Sm += 1
+print(f"R_M={R} S_M={S} R_-M={Rm} S_-M={Sm}")
+print("LSB shubhasi" if (Rm - Sm) - (R - S) > 0.2 * g else "Toza")
+  </script></div>
+  <div class="callout warn"><span class="ct">4-test haqida</span><p>So‘nggi testda signal stego, lekin detektor «Toza» deydi. Sabab — atigi 50 ta guruh: statistik test kichik namunada ishonchsiz. Haqiqiy RS tahlil yuz minglab guruhda ishlaydi va yuklama hajmini kvadrat tenglama orqali baholaydi (Fridrich, Goljan, Du). Quyidagi laboratoriyada aynan shu to‘liq formula ishlatilgan.</p></div>
+</section>
+
+<section class="sec" data-toc="LSB va ko‘r aniqlash" data-sub="4.4-mavzu">
+  <h2>LSB steganografiyasini aniqlash va blind detection usulini qo‘llash</h2>
+  <p class="lead-p">Endi haqiqiy laboratoriya: 12 ta rasm, ba’zilarida turli hajmdagi LSB yuklama (kalitli, tasodifiy sochilgan). Har biri uchun ikki detektor hisoblanadi: <b>xi-kvadrat p-qiymati</b> va <b>RS yuklama bahosi p̂</b>. Detektor va chegarani tanlang — xatolar matritsasi va ROC egri chizig‘i darhol yangilanadi.</p>
+
+  <div class="card" id="a04-lab">
+    <style>
+      #a04-lab .a04-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 14px;align-items:end}
+      #a04-lab label{font:600 .78rem var(--f-mono);color:var(--text-2)}
+      #a04-lab label b{color:var(--accent)}
+      #a04-lab select{width:100%;margin-top:3px;padding:6px 8px;border-radius:9px;background:var(--bg);color:var(--text);border:1px solid var(--line-2);font:600 .8rem var(--f-mono)}
+      #a04-lab input[type=range]{width:100%;accent-color:#22E3A0}
+      #a04-lab .a04-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin-top:12px}
+      #a04-lab .a04-c{padding:6px;border-radius:10px;background:var(--surface-2);border:2px solid transparent;font:11px/1.45 var(--f-mono);color:var(--text-2)}
+      #a04-lab .a04-c canvas{width:100%;display:block;border-radius:6px;image-rendering:pixelated}
+      #a04-lab .a04-c.ok{border-color:#34D399} #a04-lab .a04-c.no{border-color:#FB7185}
+      #a04-lab .a04-d{display:inline-block;padding:1px 6px;border-radius:6px;font-weight:700}
+      #a04-lab .a04-d.s{background:rgba(251,113,133,.25);color:#FB7185} #a04-lab .a04-d.t{background:rgba(52,211,153,.18);color:#34D399}
+      #a04-lab .a04-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+      @media (max-width:720px){#a04-lab .a04-g2{grid-template-columns:1fr}}
+      #a04-lab .a04-m{padding:10px 12px;border-radius:10px;background:#05080F;border:1px solid var(--line);font:12.5px/1.65 var(--f-mono);color:#CFFFE3;white-space:pre-wrap}
+      #a04-lab canvas.a04-roc,#a04-lab canvas.a04-gantt{width:100%;display:block;background:#05080F;border-radius:10px;border:1px solid var(--line)}
+    </style>
+    <h4 style="margin-top:0">:ik-qidiruv: Steganaliz laboratoriyasi: 12 ta rasm</h4>
+    <div class="a04-ctl">
+      <label>Detektor<select class="a04-det"><option value="rs">RS bahosi p̂</option><option value="chi">Xi-kvadrat p</option><option value="max">Birlashgan: max(p̂, p)</option></select></label>
+      <label>Chegara (≥ bo‘lsa «stego») = <b class="a04-tv">0.15</b><input type="range" class="a04-t" min="0" max="1" step="0.01" value="0.15" aria-label="chegara"></label>
+      <label><input type="checkbox" class="a04-truth"> Haqiqiy javobni ko‘rsatish</label>
+      <label><input type="checkbox" class="a04-lsb"> LSB tekisliklarni ko‘rsatish</label>
+    </div>
+    <div class="a04-grid"></div>
+    <div class="a04-g2">
+      <div><div class="a04-m a04-met">Hisoblanmoqda…</div></div>
+      <div><canvas class="a04-roc" width="320" height="230"></canvas></div>
+    </div>
+    <h4 style="margin:16px 0 6px">:ik-tez: Paketni parallel tahlil qilish</h4>
+    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><label>Ishchilar<select class="a04-p"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
+      <label>Rejalashtirish<select class="a04-sch"><option value="dyn">dinamik (navbat)</option><option value="sta">statik (round-robin)</option></select></label>
+      <button type="button" class="btn sm primary a04-run">:ik-ijro: Hisoblash</button></div>
+    <canvas class="a04-gantt" width="640" height="140" style="margin-top:8px"></canvas>
+    <div class="a04-m a04-pm" style="margin-top:8px">Har bir rasm tahlilining haqiqiy vaqti shu brauzerda o‘lchandi; ishchilarga taqsimlash simulyatsiya qilinadi.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a04-lab'); if(!w) return;
+    var W=150, H=100, N=12, imgs=[];
+    function mb(a){ return function(){ a=(a+0x6D2B79F5)>>>0; var t=a; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }; }
+    var RATES=[0,0.25,0,0.05,1,0,0.1,0,0.5,0,0.75,0], NOISE=[.05,.04,.09,.05,.06,.03,.05,.07,.04,.06,.05,.1], SIZE=[1,1.4,.8,1,1.2,2.1,.9,1,1.6,1.1,.7,1.3];
+    function gen(i){
+      var r=mb(1000+i*77), ph=r()*6, cx=20+r()*110, cy=15+r()*70, rad=10+r()*10, px=new Uint8ClampedArray(W*H*3), nz=NOISE[i];
+      for(var y=0;y<H;y++) for(var x=0;x<W;x++){ var hill=48+12*Math.sin(x/(14+i)+ph), b;
+        if(Math.hypot(x-cx,y-cy)<rad) b=[.9,.74,.35]; else if(y<hill) b=[.3+.3*y/H,.45+.3*y/H,.75+.1*y/H];
+        else { var t=(y-hill)/(H-hill); b=[.2+.2*t+.06*Math.sin(x/4+ph),.4+.25*t+.05*Math.cos(y/3),.2+.1*t]; }
+        for(var c=0;c<3;c++) px[(y*W+x)*3+c]=Math.round(Math.max(0,Math.min(1,b[c]+(r()-.5)*nz))*255); }
+      var n=px.length, k=Math.floor(RATES[i]*n), idx=new Uint32Array(n); for(var j=0;j<n;j++) idx[j]=j;
+      for(var j2=n-1;j2>0;j2--){ var m=Math.floor(r()*(j2+1)), tt=idx[j2]; idx[j2]=idx[m]; idx[m]=tt; }
+      for(var q=0;q<k;q++){ var p=idx[q]; px[p]=(px[p]&254)|(r()<.5?0:1); }
+      return px;
+    }
+    function lgam(x){ var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.001208650973866179,-5395239384953e-18], y=x, t=x+5.5; t-=(x+.5)*Math.log(t); var s=1.000000000190015; for(var j=0;j<6;j++) s+=c[j]/++y; return -t+Math.log(2.5066282746310005*s/x); }
+    function gammp(a,x){ if(x<=0) return 0; var gl=lgam(a);
+      if(x<a+1){ var ap=a,sum=1/a,del=sum; for(var n=0;n<500;n++){ ap++; del*=x/ap; sum+=del; if(Math.abs(del)<Math.abs(sum)*1e-12) break; } return sum*Math.exp(-x+a*Math.log(x)-gl); }
+      var b=x+1-a,c=1e300,d=1/b,h=d; for(var i=1;i<500;i++){ var an=-i*(i-a); b+=2; d=an*d+b; if(Math.abs(d)<1e-300) d=1e-300; c=b+an/c; if(Math.abs(c)<1e-300) c=1e-300; d=1/d; var dl=d*c; h*=dl; if(Math.abs(dl-1)<1e-12) break; }
+      return 1-Math.exp(-x+a*Math.log(x)-gl)*h; }
+    function chiP(px){ var h=new Array(256).fill(0); for(var i=0;i<px.length;i++) h[px[i]]++; var chi=0,k=0;
+      for(var j=0;j<128;j++){ var e=(h[2*j]+h[2*j+1])/2; if(e>4){ chi+=(h[2*j]-e)*(h[2*j]-e)/e; k++; } } return k<2?0:1-gammp((k-1)/2,chi/2); }
+    function rsCount(px,flip){ var R=0,S=0,Rm=0,Sm=0;
+      function v(i){ return flip?(px[i]^1):px[i]; }
+      for(var c=0;c<3;c++) for(var y=0;y<H;y++) for(var x=0;x+3<W;x+=4){ var b=(y*W+x)*3+c, g0=v(b),g1=v(b+3),g2=v(b+6),g3=v(b+9);
+        var f0=Math.abs(g1-g0)+Math.abs(g2-g1)+Math.abs(g3-g2);
+        var a1=g1^1,a2=g2^1, fa=Math.abs(a1-g0)+Math.abs(a2-a1)+Math.abs(g3-a2);
+        var b1=((g1+1)^1)-1,b2=((g2+1)^1)-1, fb=Math.abs(b1-g0)+Math.abs(b2-b1)+Math.abs(g3-b2);
+        if(fa>f0) R++; else if(fa<f0) S++; if(fb>f0) Rm++; else if(fb<f0) Sm++; }
+      return [R,S,Rm,Sm]; }
+    function rsEst(px){ var a=rsCount(px,false), b=rsCount(px,true), d0=a[0]-a[1], d1=b[0]-b[1], m0=a[2]-a[3], m1=b[2]-b[3];
+      var A=2*(d1+d0), B=m0-m1-d1-3*d0, C=d0-m0, z;
+      if(Math.abs(A)<1e-9) z=-C/B; else { var D=Math.max(0,B*B-4*A*C), z1=(-B+Math.sqrt(D))/(2*A), z2=(-B-Math.sqrt(D))/(2*A); z=Math.abs(z1)<Math.abs(z2)?z1:z2; }
+      var p=z/(z-.5); return Math.max(0,Math.min(1,p)); }
+    var grid=w.querySelector('.a04-grid');
+    for(var i=0;i<N;i++){ var t0=performance.now(), px=gen(i), t1=performance.now(), cp=chiP(px), re=rsEst(px), t2=performance.now();
+      imgs.push({px:px,chi:cp,rs:re,rate:RATES[i],ms:(t2-t1)*SIZE[i]});
+      var d=document.createElement('div'); d.className='a04-c'; d.innerHTML='<canvas width="'+W+'" height="'+H+'"></canvas><div class="a04-i"></div>'; grid.appendChild(d); }
+    function drawThumbs(){ var lsb=w.querySelector('.a04-lsb').checked;
+      imgs.forEach(function(o,i){ var cv=grid.children[i].querySelector('canvas'), cx=cv.getContext('2d'), im=cx.createImageData(W,H);
+        for(var p=0;p<W*H;p++){ for(var c=0;c<3;c++) im.data[p*4+c]=lsb?(o.px[p*3+c]&1)*255:o.px[p*3+c]; im.data[p*4+3]=255; } cx.putImageData(im,0,0); }); }
+    function score(o){ var d=w.querySelector('.a04-det').value; return d==='rs'?o.rs:d==='chi'?o.chi:Math.max(o.rs,o.chi); }
+    function upd(){
+      var th=+w.querySelector('.a04-t').value, tr=w.querySelector('.a04-truth').checked, TP=0,FP=0,TN=0,FN=0;
+      w.querySelector('.a04-tv').textContent=th.toFixed(2);
+      imgs.forEach(function(o,i){ var s=score(o), st=s>=th, real=o.rate>0, card=grid.children[i];
+        if(st&&real) TP++; else if(st&&!real) FP++; else if(!st&&!real) TN++; else FN++;
+        card.className='a04-c'+(tr?(st===real?' ok':' no'):'');
+        card.querySelector('.a04-i').innerHTML='#'+(i+1)+' <span class="a04-d '+(st?'s':'t')+'">'+(st?'STEGO':'toza')+'</span><br>p̂ = '+o.rs.toFixed(3)+'<br>χ² p = '+o.chi.toFixed(3)+(tr?'<br>haqiqat: '+(o.rate?Math.round(o.rate*100)+'% yuklama':'toza'):''); });
+      var acc=(TP+TN)/N, pr=TP+FP?TP/(TP+FP):0, rc=TP+FN?TP/(TP+FN):0, fpr=FP+TN?FP/(FP+TN):0, f1=pr+rc?2*pr*rc/(pr+rc):0, pe=(fpr+(1-rc))/2;
+      w.querySelector('.a04-met').textContent='Xatolar matritsasi:\n            haqiqatan stego  haqiqatan toza\n «stego»          TP = '+TP+'          FP = '+FP+'\n «toza»           FN = '+FN+'          TN = '+TN+
+        '\n\nAccuracy  = '+acc.toFixed(3)+'\nPrecision = '+pr.toFixed(3)+'\nRecall    = '+rc.toFixed(3)+'\nF1        = '+f1.toFixed(3)+'\nFPR       = '+fpr.toFixed(3)+'\nP_E       = '+pe.toFixed(3);
+      roc(th);
+    }
+    function roc(th){ var cv=w.querySelector('.a04-roc'), cx=cv.getContext('2d'), Wc=cv.width, Hc=cv.height, L=34, B=26;
+      cx.clearRect(0,0,Wc,Hc); var pos=imgs.filter(function(o){return o.rate>0;}).length, neg=N-pos;
+      var ths=imgs.map(score).concat([-1,2]).sort(function(a,b){return b-a;}), pts=[];
+      ths.forEach(function(t){ var tp=0,fp=0; imgs.forEach(function(o){ if(score(o)>=t){ if(o.rate>0) tp++; else fp++; } }); pts.push([fp/neg,tp/pos]); });
+      var auc=0; for(var i=1;i<pts.length;i++) auc+=(pts[i][0]-pts[i-1][0])*(pts[i][1]+pts[i-1][1])/2;
+      function X(v){return L+(Wc-L-10)*v;} function Y(v){return Hc-B-(Hc-B-10)*v;}
+      cx.strokeStyle='rgba(255,255,255,.15)'; cx.strokeRect(L,10,Wc-L-10,Hc-B-10); cx.setLineDash([4,4]); cx.beginPath(); cx.moveTo(X(0),Y(0)); cx.lineTo(X(1),Y(1)); cx.stroke(); cx.setLineDash([]);
+      cx.strokeStyle='#22E3A0'; cx.lineWidth=2; cx.beginPath(); pts.forEach(function(p,i){ if(i) cx.lineTo(X(p[0]),Y(p[1])); else cx.moveTo(X(p[0]),Y(p[1])); }); cx.stroke();
+      var tp=0,fp=0; imgs.forEach(function(o){ if(score(o)>=th){ if(o.rate>0) tp++; else fp++; } }); cx.fillStyle='#FBBF24'; cx.beginPath(); cx.arc(X(fp/neg),Y(tp/pos),5,0,7); cx.fill();
+      cx.fillStyle='#A6C3BA'; cx.font='11px JetBrains Mono, monospace'; cx.fillText('FPR',Wc-36,Hc-8); cx.fillText('TPR',4,18); cx.fillText('AUC = '+auc.toFixed(3),L+8,26); cx.fillText('0',L-10,Hc-B+12); cx.fillText('1',X(1)-4,Hc-B+12);
+    }
+    function gantt(){
+      var P=+w.querySelector('.a04-p').value, sch=w.querySelector('.a04-sch').value, cv=w.querySelector('.a04-gantt'), cx=cv.getContext('2d');
+      var load=new Array(P).fill(0), bars=[];
+      imgs.forEach(function(o,i){ var k; if(sch==='sta') k=i%P; else { k=0; for(var j=1;j<P;j++) if(load[j]<load[k]) k=j; } bars.push([k,load[k],o.ms,i]); load[k]+=o.ms; });
+      var T1=imgs.reduce(function(s,o){return s+o.ms;},0), Tp=Math.max.apply(null,load), Lp=70, rowH=Math.min(26,(cv.height-24)/P);
+      cx.clearRect(0,0,cv.width,cv.height); cx.font='10px JetBrains Mono, monospace';
+      for(var r=0;r<P;r++){ cx.fillStyle='#6B8880'; cx.fillText('ishchi '+(r+1),4,8+r*rowH+rowH/2+3); }
+      bars.forEach(function(b){ var x=Lp+(cv.width-Lp-10)*b[1]/T1, ww=Math.max(2,(cv.width-Lp-10)*b[2]/T1-1), y=6+b[0]*rowH;
+        cx.fillStyle=imgs[b[3]].rate>0?'rgba(251,113,133,.7)':'rgba(34,227,160,.7)'; cx.fillRect(x,y,ww,rowH-4); cx.fillStyle='#05080F'; if(ww>14) cx.fillText('#'+(b[3]+1),x+2,y+rowH/2+1); });
+      cx.strokeStyle='#FBBF24'; var xm=Lp+(cv.width-Lp-10)*Tp/T1; cx.beginPath(); cx.moveTo(xm,2); cx.lineTo(xm,cv.height-14); cx.stroke(); cx.fillStyle='#FBBF24'; cx.fillText('makespan',Math.min(xm+3,cv.width-60),cv.height-4);
+      w.querySelector('.a04-pm').textContent='Ketma-ket (1 ishchi): '+T1.toFixed(2)+' ms   |   '+P+' ishchi, '+(sch==='dyn'?'dinamik':'statik')+': '+Tp.toFixed(2)+' ms\nTezlanish S = '+(T1/Tp).toFixed(2)+'×, samaradorlik E = '+(100*T1/Tp/P).toFixed(0)+'%. (Vaqtlar haqiqiy o‘lchov × rasm hajmi koeffitsiyenti.)';
+    }
+    ['.a04-det','.a04-t','.a04-truth'].forEach(function(s){ var e=w.querySelector(s); e.addEventListener('input',upd); e.addEventListener('change',upd); });
+    w.querySelector('.a04-lsb').addEventListener('change',drawThumbs);
+    w.querySelector('.a04-run').addEventListener('click',gantt);
+    drawThumbs(); upd(); gantt();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Laboratoriya vazifalari</span><p><b>1)</b> RS detektorida chegarani 0 dan 1 gacha suring: qaysi qiymatda P<sub>E</sub> eng kichik? <b>2)</b> Xi-kvadratga o‘ting: 100% yuklamani topadi, lekin 5–25% tasodifiy sochilgan yuklamani deyarli ko‘rmaydi — AUC’larni solishtiring. <b>3)</b> «Haqiqiy javob»ni yoqing: qaysi toza rasm soxta signal beryapti va nega (shovqin darajasiga e’tibor bering)? <b>4)</b> LSB tekisliklarni yoqing: tasodifiy sochilgan yuklamada vizual hujum ishlamasligini ko‘ring.</p></div>
+
+  <h3>Ko‘r aniqlash: eng yaqin markaz klassifikatori</h3>
+  <p>Ko‘r steganalizda algoritm noma’lum, shuning uchun bitta test o‘rniga <b>belgilar vektori</b> olinadi (masalan, χ² p, RS p̂, histogramma notekisligi, qo‘shni farqlar statistikasi) va o‘qitilgan model qaror chiqaradi. Eng sodda model — <b>eng yaqin markaz</b> (nearest centroid): har sinf uchun o‘qitish namunalarining o‘rtachasi hisoblanadi, yangi namuna qaysi markazga yaqin bo‘lsa, shu sinfga beriladi. Real tizimlarda o‘rniga ansambl klassifikatorlar va CNN’lar ishlatiladi, lekin g‘oya bir xil.</p>
+  <div class="w-py" data-title="5. Blind detection: eng yaqin markaz" data-desc="1-qatorda m (o‘qitish namunalari), keyin m ta «f1 f2 sinf» (sinf: toza/stego), so‘ng t va t ta «f1 f2» test namunasi. Har sinf markazini (o‘rtacha f1, f2) hisoblab «toza markaz: (a, b)» va «stego markaz: (c, d)» (3 xona) chiqaring, keyin har test uchun «i: sinf» (Evklid masofasi bo‘yicha; teng bo‘lsa — toza)." data-stdin="8\n0.01 0.04 toza\n0.00 0.08 toza\n0.03 0.02 toza\n0.10 0.06 toza\n0.95 0.92 stego\n0.40 0.35 stego\n0.70 0.55 stego\n0.20 0.30 stego\n3\n0.05 0.05\n0.60 0.50\n0.15 0.20">
+  <script type="text/plain" class="kod">
+m = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in": "8\n0.01 0.04 toza\n0.00 0.08 toza\n0.03 0.02 toza\n0.10 0.06 toza\n0.95 0.92 stego\n0.40 0.35 stego\n0.70 0.55 stego\n0.20 0.30 stego\n3\n0.05 0.05\n0.60 0.50\n0.15 0.20", "out": "toza markaz: (0.035, 0.050)\nstego markaz: (0.562, 0.530)\n1: toza\n2: stego\n3: toza"}, {"in": "2\n0 0 toza\n1 1 stego\n2\n0.5 0.5\n0.6 0.4", "out": "toza markaz: (0.000, 0.000)\nstego markaz: (1.000, 1.000)\n1: toza\n2: toza", "nom": "teng masofa — toza"}, {"in": "4\n0.1 0.1 toza\n0.3 0.1 toza\n0.9 0.8 stego\n0.7 0.6 stego\n2\n0.55 0.4\n0.45 0.3", "out": "toza markaz: (0.200, 0.100)\nstego markaz: (0.800, 0.700)\n1: stego\n2: toza"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+m = int(input())
+yig = {"toza": [0.0, 0.0, 0], "stego": [0.0, 0.0, 0]}
+for _ in range(m):
+    a, b, s = input().split()
+    yig[s][0] += float(a)
+    yig[s][1] += float(b)
+    yig[s][2] += 1
+mk = {s: (v[0] / v[2], v[1] / v[2]) for s, v in yig.items()}
+print(f"toza markaz: ({mk['toza'][0]:.3f}, {mk['toza'][1]:.3f})")
+print(f"stego markaz: ({mk['stego'][0]:.3f}, {mk['stego'][1]:.3f})")
+t = int(input())
+for i in range(1, t + 1):
+    a, b = map(float, input().split())
+    dt = math.dist((a, b), mk["toza"])
+    ds = math.dist((a, b), mk["stego"])
+    print(f"{i}: {'toza' if dt <= ds else 'stego'}")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Natijalarni baholash" data-sub="4.5-mavzu">
+  <h2>Tahlil natijalarini baholash va steganografik obyektlarni aniqlash samaradorligini aniqlash</h2>
+  <p class="lead-p">«Detektor 90% to‘g‘ri» degan gap hech narsa bildirmaydi, agar to‘plamda 90% rasm toza bo‘lsa — hammasini «toza» deyish ham 90% beradi! Shuning uchun steganalizda ikki xil xato alohida o‘lchanadi va P<sub>E</sub> hamda ROC/AUC ishlatiladi.</p>
+  <div class="table-wrap"><div class="cap">4.3-jadval. Baholash ko‘rsatkichlari</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Formula</th><th>Ma’nosi</th></tr></thead><tbody>
+    <tr><td>Accuracy</td><td>(TP + TN) / N</td><td>umumiy to‘g‘ri javoblar (muvozanatsiz to‘plamda aldaydi)</td></tr>
+    <tr><td>Precision</td><td>TP / (TP + FP)</td><td>«stego» qarorlarining ishonchliligi</td></tr>
+    <tr><td>Recall (TPR)</td><td>TP / (TP + FN)</td><td>stegolarning qanchasi topildi</td></tr>
+    <tr><td>FPR (P_FA)</td><td>FP / (FP + TN)</td><td>toza rasmlarda soxta signal ulushi</td></tr>
+    <tr><td>F1</td><td>2·P·R / (P + R)</td><td>precision va recall muvozanati</td></tr>
+    <tr><td>P_E</td><td>(FPR + FNR) / 2, FNR = 1 − TPR</td><td>steganalizdagi standart xatolik (min chegara bo‘yicha)</td></tr>
+  </tbody></table></div>
+
+  <div class="w-py" data-title="6. Xatolar matritsasi va ko‘rsatkichlar" data-desc="1-qatorda haqiqiy belgilar, 2-qatorda detektor qarorlari — ikkalasi ham 0/1 satr (1 — stego). «TP=a FP=b TN=c FN=d», keyin Accuracy, Precision, Recall, F1, P_E ni 3 xona aniqlikda «Nom: x.xxx» ko‘rinishida chiqaring (maxraj 0 bo‘lsa — 0.000)." data-stdin="110010010001\n100010110000">
+  <script type="text/plain" class="kod">
+y = input().strip()
+p = input().strip()
+  </script>
+  <script type="application/json" class="testlar">[{"in": "110010010001\n100010110000", "out": "TP=3 FP=1 TN=6 FN=2\nAccuracy: 0.750\nPrecision: 0.750\nRecall: 0.600\nF1: 0.667\nP_E: 0.271"}, {"in": "1111\n1111", "out": "TP=4 FP=0 TN=0 FN=0\nAccuracy: 1.000\nPrecision: 1.000\nRecall: 1.000\nF1: 1.000\nP_E: 0.000", "nom": "faqat stego"}, {"in": "0000\n0000", "out": "TP=0 FP=0 TN=4 FN=0\nAccuracy: 1.000\nPrecision: 0.000\nRecall: 0.000\nF1: 0.000\nP_E: 0.000", "nom": "faqat toza"}]</script>
+  <script type="text/plain" class="yechim">
+y = input().strip()
+p = input().strip()
+TP = sum(1 for a, b in zip(y, p) if a == "1" and b == "1")
+FP = sum(1 for a, b in zip(y, p) if a == "0" and b == "1")
+TN = sum(1 for a, b in zip(y, p) if a == "0" and b == "0")
+FN = sum(1 for a, b in zip(y, p) if a == "1" and b == "0")
+def bol(a, b):
+    return a / b if b else 0.0
+acc = bol(TP + TN, len(y))
+pr = bol(TP, TP + FP)
+rc = bol(TP, TP + FN)
+f1 = bol(2 * pr * rc, pr + rc)
+fpr = bol(FP, FP + TN)
+fnr = bol(FN, FN + TP)
+pe = (fpr + fnr) / 2
+print(f"TP={TP} FP={FP} TN={TN} FN={FN}")
+print(f"Accuracy: {acc:.3f}")
+print(f"Precision: {pr:.3f}")
+print(f"Recall: {rc:.3f}")
+print(f"F1: {f1:.3f}")
+print(f"P_E: {pe:.3f}")
+  </script></div>
+
+  <div class="w-py" data-title="7. Eng yaxshi chegarani tanlash" data-desc="1-qatorda detektor ballari (kasr sonlar), 2-qatorda haqiqiy belgilar (0/1, probel bilan). Nomzod chegaralar — barcha noyob ballar; ball ≥ chegara bo‘lsa «stego». Har chegara uchun P_E = (FPR + FNR)/2 ni hisoblab, eng kichigini (teng bo‘lsa — kichikroq chegarani) tanlang: «Chegara: x» (ball qanday kiritilgan bo‘lsa, float sifatida) va «P_E: y.yyy»." data-stdin="0.02 0.40 0.10 0.85 0.05 0.60 0.30 0.95\n0 1 0 1 0 1 0 1">
+  <script type="text/plain" class="kod">
+ball = list(map(float, input().split()))
+y = list(map(int, input().split()))
+  </script>
+  <script type="application/json" class="testlar">[{"in": "0.02 0.40 0.10 0.85 0.05 0.60 0.30 0.95\n0 1 0 1 0 1 0 1", "out": "Chegara: 0.4\nP_E: 0.000"}, {"in": "0.9 0.8 0.7 0.1\n0 1 1 0", "out": "Chegara: 0.7\nP_E: 0.250", "nom": "yomon detektor"}, {"in": "0.5 0.5 0.2\n1 0 0", "out": "Chegara: 0.5\nP_E: 0.250"}]</script>
+  <script type="text/plain" class="yechim">
+ball = list(map(float, input().split()))
+y = list(map(int, input().split()))
+pos = sum(y)
+neg = len(y) - pos
+eng = None
+for t in sorted(set(ball)):
+    tp = sum(1 for s, l in zip(ball, y) if s >= t and l == 1)
+    fp = sum(1 for s, l in zip(ball, y) if s >= t and l == 0)
+    fpr = fp / neg if neg else 0.0
+    fnr = (pos - tp) / pos if pos else 0.0
+    pe = (fpr + fnr) / 2
+    if eng is None or pe < eng[1] - 1e-12:
+        eng = (t, pe)
+print("Chegara:", eng[0])
+print(f"P_E: {eng[1]:.3f}")
+  </script></div>
+
+  <h3>Paketni parallel tahlil qilish: statik va dinamik rejalashtirish</h3>
+  <p>Rasmlar hajmi har xil bo‘lsa, ularni ishchilarga oldindan teng sonda bo‘lish (<b>statik</b>, round-robin) noqulay: bir ishchiga katta rasmlar tushib qolsa, qolganlar kutadi. <b>Dinamik</b> rejalashtirishda umumiy navbat bor — bo‘shagan ishchi navbatdagi rasmni oladi. Laboratoriyadagi Gantt diagrammasida ikkalasini solishtiring.</p>
+  <div class="w-py" data-title="8. Statik va dinamik makespan" data-desc="1-qatorda P (ishchilar), 2-qatorda rasmlarni tahlil qilish vaqtlari (butun sonlar, navbat tartibida). Statik: i-rasm → ishchi i mod P. Dinamik: rasmlar navbat tartibida eng kam yuklangan ishchiga (teng bo‘lsa — raqami kichigiga). «Statik: a», «Dinamik: b», «Ketma-ket: c» va «Tezlanish (dinamik): s» (c/b, 2 xona) chiqaring." data-stdin="3\n9 1 1 9 1 1 9 1 1">
+  <script type="text/plain" class="kod">
+P = int(input())
+t = list(map(int, input().split()))
+  </script>
+  <script type="application/json" class="testlar">[{"in": "3\n9 1 1 9 1 1 9 1 1", "out": "Statik: 27\nDinamik: 12\nKetma-ket: 33\nTezlanish (dinamik): 2.75"}, {"in": "2\n5 5 5 5", "out": "Statik: 10\nDinamik: 10\nKetma-ket: 20\nTezlanish (dinamik): 2.00"}, {"in": "4\n1 2 3 4 5 6 7 8", "out": "Statik: 12\nDinamik: 12\nKetma-ket: 36\nTezlanish (dinamik): 3.00"}]</script>
+  <script type="text/plain" class="yechim">
+P = int(input())
+t = list(map(int, input().split()))
+st = [0] * P
+for i, x in enumerate(t):
+    st[i % P] += x
+dn = [0] * P
+for x in t:
+    k = dn.index(min(dn))
+    dn[k] += x
+c = sum(t)
+print("Statik:", max(st))
+print("Dinamik:", max(dn))
+print("Ketma-ket:", c)
+print(f"Tezlanish (dinamik): {c / max(dn):.2f}")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Faqat accuracy bilan baholash</td><td>muvozanatsiz to‘plamda «hammasi toza» detektor ham yuqori natija beradi</td><td>Precision, Recall, FPR, P_E, AUC</td></tr>
+    <tr><td>Xi-kvadratni tasodifiy sochilgan kichik yuklamaga qo‘llash</td><td>yuklama o‘tkazib yuboriladi</td><td>RS/SPA yoki ko‘r klassifikator</td></tr>
+    <tr><td>Chegarani o‘qitish to‘plamida tanlab, o‘sha to‘plamda baholash</td><td>natija haddan tashqari optimistik</td><td>alohida test to‘plami, kross-validatsiya</td></tr>
+    <tr><td>Fayl tuzilmasini tekshirmasdan statistikaga o‘tish</td><td>eng oddiy (fayl oxiri, ZIP) holatlar o‘tib ketadi</td><td>avval imzo, IEND/EOF, metama’lumot</td></tr>
+    <tr><td>Kichik namunada RS natijasiga ishonish</td><td>tasodifiy xato katta</td><td>to‘liq rasm, ko‘p guruh, kvadrat tenglama bilan baholash</td></tr>
+    <tr><td>Paketni statik bo‘lish (hajmlar har xil)</td><td>bir ishchi uzoq ishlaydi, boshqalar bo‘sh</td><td>dinamik navbat yoki katta vazifalarni avval berish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: DLP shlyuzi uchun steganaliz hisoboti</h3>
+    <p>Har bir rasm uchun «nom chi_p rs haqiqat» berilgan (haqiqat: 1 — stego, 0 — toza). Qoida: rasm «STEGO», agar <code>rs ≥ 0.10</code> yoki <code>chi_p ≥ 0.50</code>, aks holda «toza». Har rasm uchun «nom: QAROR» (QAROR — STEGO/toza), so‘ng «TP=a FP=b TN=c FN=d», «P_E: x.xxx» va o‘tkazib yuborilgan stegolar ro‘yxati «O‘tkazib yuborildi: nom1, nom2» (bo‘lmasa — «O‘tkazib yuborildi: yo‘q»). <span class="xp">+50 XP</span></p>
+    <div class="w-py" data-title="Steganaliz hisoboti" data-stdin="6\nimg1 0.00 0.03 0\nimg2 0.98 0.95 1\nimg3 0.01 0.21 1\nimg4 0.02 0.12 0\nimg5 0.03 0.06 1\nimg6 0.00 0.01 0" data-rows="14">
+    <script type="text/plain" class="kod">
+n = int(input())
+# davom ettiring
+    </script>
+    <script type="application/json" class="testlar">[{"in": "6\nimg1 0.00 0.03 0\nimg2 0.98 0.95 1\nimg3 0.01 0.21 1\nimg4 0.02 0.12 0\nimg5 0.03 0.06 1\nimg6 0.00 0.01 0", "out": "img1: toza\nimg2: STEGO\nimg3: STEGO\nimg4: STEGO\nimg5: toza\nimg6: toza\nTP=2 FP=1 TN=2 FN=1\nP_E: 0.333\nO‘tkazib yuborildi: img5"}, {"in": "3\na 0.9 0.5 1\nb 0.0 0.0 0\nc 0.6 0.0 1", "out": "a: STEGO\nb: toza\nc: STEGO\nTP=2 FP=0 TN=1 FN=0\nP_E: 0.000\nO‘tkazib yuborildi: yo‘q", "nom": "mukammal"}, {"in": "4\nx 0.0 0.0 1\ny 0.0 0.0 1\nz 0.7 0.3 0\nq 0.0 0.0 0", "out": "x: toza\ny: toza\nz: STEGO\nq: toza\nTP=0 FP=1 TN=1 FN=2\nP_E: 0.750\nO‘tkazib yuborildi: x, y", "nom": "yomon kun"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+TP = FP = TN = FN = 0
+otkazildi = []
+for _ in range(n):
+    nom, chi, rs, h = input().split()
+    stego = float(rs) >= 0.10 or float(chi) >= 0.50
+    real = h == "1"
+    print(f"{nom}: {'STEGO' if stego else 'toza'}")
+    if stego and real:
+        TP += 1
+    elif stego:
+        FP += 1
+    elif real:
+        FN += 1
+        otkazildi.append(nom)
+    else:
+        TN += 1
+fpr = FP / (FP + TN) if FP + TN else 0.0
+fnr = FN / (FN + TP) if FN + TP else 0.0
+print(f"TP={TP} FP={FP} TN={TN} FN={FN}")
+print(f"P_E: {(fpr + fnr) / 2:.3f}")
+print("O‘tkazib yuborildi:", ", ".join(otkazildi) if otkazildi else "yo‘q")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"«mushuk.jpg» fayli 50 4B 03 04 baytlari bilan boshlanadi. Xulosa?","o":["Bu aslida ZIP arxiv — kengaytma niqob","Oddiy JPEG","Shikastlangan PNG","PDF hujjat"],"a":0,"e":"50 4B 03 04 — ZIP imzosi; JPEG FF D8 FF bilan boshlanadi."},
+   {"q":"RS tahlilda LSB yozilgan rasm uchun qaysi holat xarakterli?","o":["R₋M − S₋M oshadi, R_M − S_M kamayadi","Ikkalasi teng qoladi","R_M keskin oshadi","S₋M oshadi"],"a":0,"e":"F₁ bilan silliqlashish ehtimoli oshadi, F₋₁ esa teskarisi."},
+   {"q":"TP = 4, FP = 1, FN = 2, TN = 5. Recall?","o":["0,667","0,8","0,833","0,5"],"a":0,"e":"4/(4+2) ≈ 0,667."},
+   {"q":"Xuddi shu holatda P_E?","o":["≈ 0,25","≈ 0,1","≈ 0,5","≈ 0,33"],"a":0,"e":"FPR = 1/6 ≈ 0,167, FNR = 2/6 ≈ 0,333 → (0,167 + 0,333)/2 = 0,25."},
+   {"q":"Rasmlar hajmi har xil bo‘lganda qaysi rejalashtirish odatda yaxshiroq?","o":["Dinamik (umumiy navbat)","Statik (round-robin)","Bitta ishchi","Farqi yo‘q"],"a":0,"e":"Bo‘shagan ishchi darhol yangi ish oladi — yuklama muvozanatlashadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Steganalizni qaysi bosqichlardan boshlash kerak va nega?</summary><p>Fayl tuzilmasi (imzo, EOF/IEND, ichma-ich fayllar) va metama’lumotlardan — ular arzon va oddiy usullarni darhol fosh qiladi; keyin vizual, statistik va ko‘r usullar.</p></details>
+    <details class="qa"><summary>PNG faylda IEND’dan keyingi baytlar nimani bildiradi?</summary><p>Standart PNG IEND bilan tugaydi; undan keyingi baytlar ko‘ruvchi tomonidan e’tiborsiz qoldiriladi va ko‘pincha qo‘shib qo‘yilgan yashirin ma’lumot belgisi.</p></details>
+    <details class="qa"><summary>Juftlik notekisligi va xi-kvadrat qanday bog‘liq?</summary><p>Ikkalasi ham (2k, 2k+1) juftliklari chastotalarining farqini o‘lchaydi; LSB to‘liq yozilganda farq yo‘qoladi.</p></details>
+    <details class="qa"><summary>RS tahlilda F₁ va F₋₁ funksiyalari nima qiladi?</summary><p>F₁ — 2k ↔ 2k+1 (LSB teskarilash), F₋₁ — 2k−1 ↔ 2k. Notekislik (f) o‘zgarishiga qarab guruhlar R yoki S deb sanaladi.</p></details>
+    <details class="qa"><summary>Ko‘r steganaliz qanday ishlaydi?</summary><p>Ko‘p statistik belgilar olinadi va toza/stego namunalarda o‘qitilgan klassifikator (eng yaqin markaz, ansambl, CNN) qaror chiqaradi; algoritmni bilish shart emas.</p></details>
+    <details class="qa"><summary>Nega accuracy yetarli ko‘rsatkich emas?</summary><p>To‘plam muvozanatsiz bo‘lsa (toza rasmlar ko‘p), hamma narsani «toza» deyish ham yuqori accuracy beradi; ikki xil xato alohida o‘lchanishi kerak.</p></details>
+    <details class="qa"><summary>P_E va AUC nimani ko‘rsatadi?</summary><p>P_E — eng yaxshi chegaradagi soxta signal va o‘tkazib yuborish ehtimollari o‘rtachasi; AUC — chegaradan qat’i nazar detektorning umumiy ajratish qobiliyati.</p></details>
+    <details class="qa"><summary>Katta rasmlar paketini parallel tahlil qilishda statik va dinamik rejalashtirish farqi?</summary><p>Statik — ish oldindan bo‘linadi (oddiy, lekin notekis hajmda muvozanat buziladi); dinamik — umumiy navbatdan bo‘shagan ishchi oladi (muvozanat yaxshi, navbatni sinxronlash kerak).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi: <b>«Katta hajmdagi xavfsizlik ma’lumotlarini parallel va taqsimlangan qayta ishlash»</b> (8 soat).</p>
+  <ol class="num-list">
+    <li>Kamida 200 ta rasmdan iborat to‘plam tayyorlang (yarmiga 3-amaliy mashg‘ulotdagi dastur bilan turli yuklamada xabar yashiring).</li>
+    <li>Variantingizdagi detektorni Python’da yozib, to‘plamni <code>multiprocessing.Pool</code> bilan 1, 2, 4, 8 jarayonda tahlil qiling; vaqt va tezlanishni o‘lchang.</li>
+    <li>Natijalar uchun xatolar matritsasi, Precision, Recall, P_E va ROC egri chizig‘ini (AUC bilan) tuzing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Xi-kvadrat (PoV) detektori, ketma-ket LSB yuklama 10–100%","RS tahlil (to‘liq formula bilan yuklama bahosi)","Juftlik notekisligi + chegara optimallashtirish","Fayl tuzilmasi skaneri: IEND/EOF dan keyingi baytlar, 10 000 fayl","Imzo ↔ kengaytma nomuvofiqligi skaneri, katalog bo‘yicha parallel","Eng yaqin markaz klassifikatori (3 ta belgi)","k-NN klassifikatori (k = 5) va kross-validatsiya","LSB moslashtirish (±1) yuklamasini aniqlash: qaysi belgilar ishlaydi?","Kalitli tasodifiy LSB: xi-kvadrat va RS samaradorligini solishtirish","Statik va dinamik rejalashtirish: hajmi har xil 500 rasm","Map-reduce: belgilar (map) va qaror + hisobot (reduce)","Detektorlar ansambli: ovoz berish (majority voting) va P_E"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Detektor to‘g‘ri ishlaydi, to‘plam to‘g‘ri tayyorlangan</td><td>2</td></tr>
+    <tr><td>Parallel ishga tushirish va tezlanish o‘lchovlari</td><td>1</td></tr>
+    <tr><td>Baholash ko‘rsatkichlari, ROC/AUC to‘g‘ri</td><td>1</td></tr>
+    <tr><td>Xulosa: detektor cheklovlari va chegara tanlovi asoslangan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Avval fayl</b>Imzo ↔ kengaytma, IEND/EOF dan keyingi baytlar, metama’lumotlar.</div>
+    <div><b>Histogramma</b>Juftliklar tenglashishi: xi-kvadrat va notekislik.</div>
+    <div><b>RS</b>F₁/F₋₁, R/S guruhlar; to‘liq formula yuklama hajmini baholaydi.</div>
+    <div><b>Ko‘r aniqlash</b>Belgilar vektori + klassifikator (eng yaqin markaz → ansambl → CNN).</div>
+    <div><b>Ikki xato</b>Soxta signal (FP) va o‘tkazib yuborish (FN) — chegara ular muvozanatini belgilaydi.</div>
+    <div><b>Ko‘rsatkichlar</b>Precision, Recall, F1, FPR, P_E, ROC/AUC — accuracy yetarli emas.</div>
+    <div><b>Kichik namuna</b>Statistik testlar ko‘p ma’lumotda ishonchli.</div>
+    <div><b>Parallel</b>Paket — embarrassingly parallel; notekis hajmda dinamik navbat.</div>
+  </div>
+</section>

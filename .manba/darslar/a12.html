@@ -1,0 +1,480 @@
+<!--meta
+{
+  "lead": "Bugun siz shartli «UniNet» — uch binoda serverlari bo‘lgan universitet taqsimlangan tizimining xavfsizlik auditorisiz. Arxitekturani hujum yo‘llari bo‘yicha tahlil qilasiz, maxfiylik, yaxlitlik va mavjudlik muammolarini aniqlaysiz, sessiya loglaridan o‘g‘irlangan sessiyalarni topasiz, rollar asosida kirish nazoratini tekshirasiz va eng kam choralar bilan eng ko‘p muammoni yopadigan reja tuzasiz. Boss levelda esa sessiya loglarini bir nechta ishchiga bo‘lib, map-reduce usulida tahlil qilasiz.",
+  "goals": [
+    "taqsimlangan tizim arxitekturasini komponentlar, ishonch chegaralari va hujum yo‘llari bo‘yicha tahlil qila olasiz",
+    "graf ko‘rinishidagi arxitekturada eng qisqa hujum yo‘lini dastur bilan topa olasiz",
+    "hodisalarni maxfiylik, yaxlitlik va mavjudlik buzilishi bo‘yicha tasniflab, ketma-ket va parallel bog‘langan komponentlar mavjudligini hisoblay olasiz",
+    "sessiya loglaridan o‘g‘irlangan sessiyalarni aniqlay olasiz va RBAC asosida kirish so‘rovlarini tekshira olasiz",
+    "aniqlangan muammolarni kamaytirish uchun choralar to‘plamini ochko‘z (greedy) usulda tanlay olasiz",
+    "loglarni bo‘laklarga ajratib, map-reduce usulida parallel tahlil qila olasiz"
+  ],
+  "z": "Yo‘lni top, eshikni yop",
+  "pyto": "Auditorning oltin qoidasi: <b>hujumchi kabi o‘ylang, himoyachi kabi yozing</b>. Avval «Internetdan ma’lumotlar bazasigacha qaysi yo‘l bor?» deb so‘rang, keyin har bir yo‘lni eng arzon nuqtada kesing."
+}
+-->
+<div class="hook"><b class="q">Hujumchi bitta eshikni topishi kifoya. Himoyachi esa barcha eshiklarni bilishi shart. Siz ularni sanab chiqqanmisiz?</b><p>Universitet tizimi «oddiy sayt» emas: talabalar portali, baholar xizmati, fayl ombori, autentifikatsiya serveri, administratorlar uchun VPN — va bularning hammasi uch xil binodagi serverlarda, bir-biri bilan tarmoq orqali «gaplashib» ishlaydi. 8-ma’ruzada taqsimlangan tizimlarning muammolarini nazariy ko‘rdik. Bugun ularni aniq tizimda topamiz, o‘lchaymiz va yopamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Hujum yo‘li (attack path)","d":"Hujumchi kirish nuqtasidan nishongacha (masalan, Internetdan ma’lumotlar bazasigacha) o‘tadigan komponentlar zanjiri."},
+   {"t":"Hujum grafi","d":"Tugunlari — tizim komponentlari, qirralari — hujumchi bir komponentdan ikkinchisiga o‘ta olishi. Grafda qidiruv (BFS, DFS) yo‘llarni topadi."},
+   {"t":"Lateral harakat (lateral movement)","d":"Tizimga kirib olgan hujumchining bir serverdan boshqasiga «yonlama» o‘tishi."},
+   {"t":"Ketma-ket / parallel bog‘lanish","d":"Ketma-ket komponentlar — hammasi ishlashi shart (A = A₁·A₂…); parallel replikalar — bittasi ishlasa yetarli (A = 1 − ∏(1 − Aᵢ))."},
+   {"t":"Sessiya o‘g‘irlash (session hijacking)","d":"Hujumchi foydalanuvchining sessiya identifikatori yoki tokenini qo‘lga kiritib, uning nomidan ishlashi."},
+   {"t":"RBAC","d":"Rollarga asoslangan kirish nazorati: huquqlar rollarga, rollar foydalanuvchilarga beriladi."},
+   {"t":"Eng kam huquq (least privilege)","d":"Har bir foydalanuvchi va xizmatga faqat vazifasi uchun zarur huquqlar beriladi."},
+   {"t":"To‘plamni qoplash (set cover)","d":"Barcha muammolarni qoplaydigan eng kichik choralar to‘plamini tanlash masalasi; ochko‘z usul yaxshi taxminiy yechim beradi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="12.1-mavzu">
+  <h2>Taqsimlangan hisoblash tizimlarida axborot xavfsizligi muammolari</h2>
+  <p class="lead-p">8-ma’ruzadan amaliyot uchun kerakli formulalar va qoidalarni bir joyga yig‘amiz.</p>
+  <div class="table-wrap"><div class="cap">12.1-jadval. Amaliyot uchun formulalar va qoidalar</div>
+  <table><thead><tr><th>Mavzu</th><th>Qoida / formula</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Ketma-ket komponentlar</td><td>A = A₁ · A₂ · … · A<sub>n</sub></td><td>0,99 · 0,99 · 0,99 ≈ 0,9703</td></tr>
+    <tr><td>Parallel replikalar</td><td>A = 1 − (1 − a)<sup>n</sup></td><td>2 ta 99% replika: 1 − 0,01² = 99,99%</td></tr>
+    <tr><td>Yillik to‘xtash</td><td>(1 − A) × 525 600 daqiqa</td><td>99,9% → ≈ 525,6 daqiqa (≈ 8,8 soat)</td></tr>
+    <tr><td>Kvorum</td><td>R + W &gt; N — izchil o‘qish</td><td>N = 3: W = 2, R = 2</td></tr>
+    <tr><td>Vizantiya chidamliligi</td><td>n ≥ 3f + 1</td><td>f = 1 → 4 tugun</td></tr>
+    <tr><td>Taqsimlangan rate limit</td><td>Lokal hisoblagich: K × L urinish</td><td>4 tugun × 5 = 20 urinish</td></tr>
+    <tr><td>Amdal qonuni</td><td>S(N) = 1 / ((1 − p) + p/N)</td><td>p = 0,95, N = 8 → ≈ 5,9 marta</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Amaliyotdagi tizim (shartli)</span><p><b>UniNet</b>: yuk balanslagich (LB) va API shlyuz; xizmatlar — LMS (talabalar portali), Auth (login, tokenlar), Fayl (topshiriqlar ombori), Baholar; «Talabalar» ma’lumotlar bazasi uch binoda replikalangan; administratorlar VPN orqali Admin panelga kiradi. Barcha xizmatlar uch binodagi serverlarda taqsimlangan holda ishlaydi.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Ikkita 99% mavjudlikdagi komponent ketma-ket ulansa, umumiy mavjudlik 99% dan yuqori bo‘ladi.","a":false,"e":"Ketma-ket: 0,99 · 0,99 = 0,9801 — pasayadi."},
+   {"s":"Ikkita 99% replika parallel ishlasa, mavjudlik 99,99% ga chiqadi (mustaqil nosozliklarda).","a":true,"e":"1 − 0,01 · 0,01 = 0,9999."},
+   {"s":"Hujum yo‘li bitta bo‘lsa ham, uni yopmaguncha nishon himoyalanmagan.","a":true,"e":"Hujumchiga bitta ochiq yo‘l kifoya."},
+   {"s":"Eng kam huquq tamoyili faqat odamlarga tegishli, xizmat hisoblariga emas.","a":false,"e":"Xizmat hisoblari ham — aynan ular lateral harakat uchun eng ko‘p ishlatiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Arxitektura tahlili" data-sub="12.2-mavzu">
+  <h2>Taqsimlangan hisoblash tizimining xavfsizlik arxitekturasini tahlil qilish</h2>
+  <p class="lead-p">Arxitektura tahlili — tizimni hujumchi ko‘zi bilan ko‘rish: qayerdan kiradi, qayerga o‘tadi, nimaga yetib boradi.</p>
+
+  <h3>Namunaviy topshiriq. UniNet hujum grafi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Aktivlar va kirish nuqtalari</div><p>Eng qimmatli aktiv — «Talabalar» bazasi (shaxsiy ma’lumotlar, baholar). Kirish nuqtalari: Internetdan LB va VPN.</p></li>
+    <li><div class="st-title">Komponentlar va o‘tishlar</div><p>Har bir «A → B» qirrasi: A buzilgan bo‘lsa, hujumchi B ga o‘ta oladimi? Masalan, LMS’dagi zaif plagin orqali LMS egallanadi; LMS xizmat tokeni bilan Baholar xizmatiga murojaat qiladi; Baholar xizmati bazaga keng huquq bilan ulanadi.</p></li>
+    <li><div class="st-title">Yo‘llarni sanash</div><p>Internetdan bazagacha barcha oddiy yo‘llarni topamiz (DFS) va eng qisqasini (BFS) aniqlaymiz.</p></li>
+    <li><div class="st-title">Kesish nuqtalarini tanlash</div><p>Bir nechta yo‘l o‘tadigan qirralar — eng samarali himoya joyi. Maqsad: kam chora bilan barcha yo‘llarni kesish.</p></li>
+  </ol>
+
+  <h3>Interaktiv: hujum yo‘llari tadqiqotchisi</h3>
+  <p>Grafda har bir qirra — hujumchi o‘ta oladigan o‘tish; qavs ichida uni yopuvchi chora. Choralarni yoqing va Internetdan «Talabalar DB» gacha qolgan yo‘llar sonini kuzating. <b>Vazifa:</b> eng kam choralar bilan barcha yo‘llarni yoping.</p>
+  <div class="card" id="a12-ap">
+    <style>
+      #a12-ap .a12-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+      @media (max-width:760px){#a12-ap .a12-g{grid-template-columns:1fr}}
+      #a12-ap .a12-svg{width:100%;height:auto;display:block;background:var(--surface-2);border-radius:12px}
+      #a12-ap label{display:flex;gap:7px;align-items:flex-start;font-size:.85rem;margin:4px 0;cursor:pointer}
+      #a12-ap .a12-out{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font:500 .82rem var(--f-mono);white-space:pre-wrap}
+    </style>
+    <h4 style="margin-top:0">:ik-xarita: UniNet: Internet → Talabalar DB</h4>
+    <div class="a12-g">
+      <svg class="a12-svg" viewBox="0 0 680 280" role="img" aria-label="UniNet hujum grafi"></svg>
+      <div><div class="a12-c"></div></div>
+    </div>
+    <div class="a12-out" aria-live="polite"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a12-ap'); if(!w) return;
+    var N={inet:['Internet',50,140],lb:['LB',150,90],vpn:['VPN',150,215],gw:['Shlyuz',255,90],lms:['LMS',370,55],auth:['Auth',370,160],fayl:['Fayl',495,30],bah:['Baholar',495,105],adm:['Admin',495,225],db:['Talabalar DB',625,140]};
+    var E=[['inet','lb',''],['lb','gw',''],['gw','lms','yamoq'],['gw','auth','mfa'],['lms','fayl','mtls'],['lms','bah','mtls'],['lms','db','seg'],['fayl','db','seg'],['bah','db','ekh'],['auth','db','ekh'],['auth','adm','kms'],['inet','vpn',''],['vpn','adm','mfaa'],['adm','db','']];
+    var C=[['yamoq','LMS plaginini yamoqlash + WAF'],['mfa','Talabalar uchun MFA + global rate limit'],['mtls','Xizmatlar orasida mTLS + aud tekshiruvi'],['seg','Tarmoq segmentatsiyasi (LMS va Fayl bazaga to‘g‘ridan-to‘g‘ri ulana olmaydi)'],['ekh','Xizmat hisoblariga eng kam huquq'],['kms','Token imzo kaliti KMS’da (soxta admin tokeni yasab bo‘lmaydi)'],['mfaa','Admin VPN uchun MFA']];
+    var on={};
+    w.querySelector('.a12-c').innerHTML=C.map(function(c){return '<label><input type="checkbox" data-k="'+c[0]+'">'+c[1]+'</label>';}).join('');
+    w.querySelector('.a12-c').addEventListener('change',function(e){ on[e.target.getAttribute('data-k')]=e.target.checked; draw(); });
+    function act(e){ return !e[2] || !on[e[2]]; }
+    function paths(){ var res=[]; (function dfs(u,p){ if(u==='db'){ res.push(p.slice()); return; } E.forEach(function(e){ if(e[0]===u && act(e) && p.indexOf(e[1])<0){ p.push(e[1]); dfs(e[1],p); p.pop(); } }); })('inet',['inet']); return res; }
+    function draw(){
+      var P=paths(), used={}; P.forEach(function(p){ for(var i=0;i<p.length-1;i++) used[p[i]+'>'+p[i+1]]=1; });
+      var h='<defs><marker id="a12-m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FB7185"/></marker><marker id="a12-m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B7380"/></marker></defs>';
+      E.forEach(function(e){ var a=N[e[0]], b=N[e[1]], dx=b[1]-a[1], dy=b[2]-a[2], L=Math.sqrt(dx*dx+dy*dy), ux=dx/L, uy=dy/L;
+        var x1=a[1]+ux*30, y1=a[2]+uy*16, x2=b[1]-ux*34, y2=b[2]-uy*18, u=used[e[0]+'>'+e[1]], ok=act(e);
+        h+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+(u?'#FB7185':'#5B7380')+'" stroke-width="'+(u?2.2:1.3)+'"'+(ok?'':' stroke-dasharray="4 4" opacity=".5"')+' marker-end="url(#'+(u?'a12-m1':'a12-m2')+')"/>';
+        if(e[2]) h+='<text x="'+((x1+x2)/2).toFixed(1)+'" y="'+((y1+y2)/2-4).toFixed(1)+'" font-family="JetBrains Mono, monospace" font-size="9" fill="'+(ok?'#FBBF24':'#22E3A0')+'" text-anchor="middle">'+(ok?e[2]:'✓')+'</text>'; });
+      Object.keys(N).forEach(function(k){ var n=N[k], c=k==='db'?'#FB7185':k==='inet'?'#FBBF24':'#38BDF8', wd=k==='db'?96:70;
+        h+='<rect x="'+(n[1]-wd/2)+'" y="'+(n[2]-14)+'" width="'+wd+'" height="28" rx="8" fill="#0D171C" stroke="'+c+'"/><text x="'+n[1]+'" y="'+(n[2]+4)+'" font-family="JetBrains Mono, monospace" font-size="11" fill="#E6F4EF" text-anchor="middle">'+n[0]+'</text>'; });
+      w.querySelector('.a12-svg').innerHTML=h;
+      var k=Object.keys(on).filter(function(x){return on[x];}).length, t;
+      if(!P.length) t='Barcha hujum yo‘llari yopildi! Ishlatilgan choralar: '+k+' ta.'+(k===3?' Bu minimal to‘plam.':' Bundan kamroq chora bilan ham yopish mumkinmi?');
+      else { P.sort(function(a,b){return a.length-b.length;}); t='Ochiq hujum yo‘llari: '+P.length+' ta (eng qisqasi '+(P[0].length-1)+' qadam)\n'+P.slice(0,8).map(function(p){return '  '+p.map(function(x){return N[x][0];}).join(' → ');}).join('\n')+(P.length>8?'\n  …':''); }
+      w.querySelector('.a12-out').textContent=t+'\nYoqilgan choralar: '+k+'/7';
+    }
+    draw();
+  })();
+  </script>
+  <div class="w-trials" data-title="Grafda tajriba"><script type="application/json">
+  [{"t":"Chuqur himoya","task":"<p>Faqat «Segmentatsiya» va «Eng kam huquq»ni yoqing.</p>","predict":{"q":"Nechta yo‘l qoladi?","o":["2 ta — ikkalasi ham Admin orqali","0 ta","6 ta","1 ta"],"a":0},"result":"2 ta yo‘l: VPN → Admin → DB va Shlyuz → Auth → Admin → DB.","why":"Ichki choralar xizmatlardan bazaga yo‘llarni kesdi, lekin administrator yo‘li «qonuniy» — Admin bazaga to‘g‘ridan-to‘g‘ri kira oladi. Shuning uchun admin kirishi alohida himoya talab qiladi."},
+   {"t":"Minimal kesim","task":"<p>Barcha choralarni o‘chiring va faqat 3 ta chora bilan barcha yo‘llarni yopishga harakat qiling.</p>","predict":{"q":"Qaysi uchlik ishlaydi?","o":["Yamoq + talabalar MFA + admin MFA","Segmentatsiya + mTLS + KMS","mTLS + eng kam huquq + KMS","Segmentatsiya + eng kam huquq + yamoq"],"a":0},"result":"Yamoq, talabalar MFA va admin MFA — barcha yo‘l yopiladi.","why":"Uchala chora ham <b>kirish chegarasida</b>: har biri bir guruh yo‘llarning umumiy qirrasini kesadi. Bu grafdagi minimal kesim. Lekin real hayotda faqat chegaraga tayanish xavfli — bitta yangi zaiflik chiqsa, ichkarida to‘siq qolmaydi. Shuning uchun chegaraviy va ichki choralar birga qo‘llanadi (chuqurlashtirilgan himoya)."}]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-match" data-title="1. Komponent va uning xavfsizlik roli"><script type="application/json">
+  [["Yuk balanslagich (LB)","So‘rovlarni replikalarga taqsimlaydi; DDoS yukini yoyadi va sog‘ bo‘lmagan tugunni chetlatadi"],["API shlyuz","Tashqi so‘rovlar uchun yagona kirish: autentifikatsiya, rate limit, marshrutlash"],["Auth xizmati","Login, MFA, token berish va bekor qilish"],["Service mesh (mTLS)","Xizmatlar orasidagi har bir ulanishni shifrlaydi va ikki tomonni tasdiqlaydi"],["KMS","Shifrlash va imzo kalitlarini saqlaydi, aylantiradi, foydalanishni loglaydi"],["SIEM","Barcha tugun loglarini yig‘ib, hodisalarni korrelyatsiya qiladi"]]
+  </script></div>
+
+  <div class="w-py" data-title="2. Eng qisqa hujum yo‘li (BFS)" data-stdin="7\ninternet lb\nlb gw\ngw lms\ngw auth\nlms db\nauth admin\nadmin db\ninternet db" data-rows="18" data-desc="Kiritish: m (qirralar soni), m qator «a b» (a dan b ga o‘tish mumkin), so‘ng «boshlanish nishon». BFS bilan eng qisqa yo‘lni toping (qo‘shnilar qirralar kiritilgan tartibida ko‘riladi). Topilsa: yo‘lni «a -&gt; b -&gt; …» ko‘rinishida va «Qadamlar: k»; topilmasa «Yo‘l yo‘q».">
+  <script type="text/plain" class="kod">
+from collections import deque
+m = int(input())
+qoshni = {}
+for _ in range(m):
+    a, b = input().split()
+    qoshni.setdefault(a, []).append(b)
+bosh, nishon = input().split()
+# BFS: oldingi = {bosh: None}
+  </script>
+  <script type="application/json" class="testlar">[{"in":"7\ninternet lb\nlb gw\ngw lms\ngw auth\nlms db\nauth admin\nadmin db\ninternet db","out":"internet -> lb -> gw -> lms -> db\nQadamlar: 4","nom":"UniNet qismi"},{"in":"3\ninternet vpn\nvpn admin\nlms db\ninternet db","out":"Yo‘l yo‘q","nom":"yo‘l yopilgan"},{"in":"5\na b\nb c\nc d\na x\nx d\na d","out":"a -> x -> d\nQadamlar: 2","nom":"qisqa aylanma yo‘l"},{"in":"2\na b\nb a\na a","out":"a\nQadamlar: 0","nom":"boshlanish = nishon"}]</script>
+  <script type="text/plain" class="yechim">
+from collections import deque
+m = int(input())
+qoshni = {}
+for _ in range(m):
+    a, b = input().split()
+    qoshni.setdefault(a, []).append(b)
+bosh, nishon = input().split()
+oldingi = {bosh: None}
+nav = deque([bosh])
+while nav:
+    u = nav.popleft()
+    if u == nishon:
+        break
+    for v in qoshni.get(u, []):
+        if v not in oldingi:
+            oldingi[v] = u
+            nav.append(v)
+if nishon not in oldingi:
+    print("Yo‘l yo‘q")
+else:
+    yol = []
+    u = nishon
+    while u is not None:
+        yol.append(u)
+        u = oldingi[u]
+    yol.reverse()
+    print(" -> ".join(yol))
+    print("Qadamlar:", len(yol) - 1)
+  </script></div>
+  <div class="callout note"><span class="ct">Parallel hisoblash bilan bog‘liqlik</span><p>Real korporativ tarmoqda hujum grafi o‘n minglab tugun va millionlab qirradan iborat bo‘ladi (masalan, Active Directory’dagi foydalanuvchi–guruh–kompyuter munosabatlari). Bunday graflarda BFS <b>darajama-daraja</b> parallellanadi: har bir «to‘lqin» (bir xil masofadagi tugunlar) qo‘shnilari bir vaqtda ko‘p yadroda tekshiriladi. Graf tahlilining taqsimlangan freymvorklari aynan shu g‘oyaga asoslanadi.</p></div>
+</section>
+
+<section class="sec" data-toc="CIA muammolarini aniqlash" data-sub="12.3-mavzu">
+  <h2>Tizimda maxfiylik, yaxlitlik va mavjudlik bilan bog‘liq muammolarni aniqlash</h2>
+  <p class="lead-p">Har bir topilgan muammoga birinchi savol: u CIA’ning qaysi burchagini buzadi? Javob choraning turini belgilaydi: maxfiylik — shifrlash va kirish nazorati, yaxlitlik — imzo, xesh, tranzaksiya, mavjudlik — ortiqchalik va yukni boshqarish.</p>
+
+  <h3>Namunaviy topshiriq. UniNet bo‘yicha CIA reyestri</h3>
+  <div class="table-wrap"><div class="cap">12.2-jadval. Topilgan muammolar (namuna)</div>
+  <table><thead><tr><th>Muammo</th><th>CIA</th><th>Taqsimlangan tizimga xosligi</th></tr></thead><tbody>
+    <tr><td>Binolar orasidagi DB replikatsiya trafigi shifrlanmagan</td><td>C</td><td>Ma’lumot tugunlar orasida doim harakatda</td></tr>
+    <tr><td>Fayl xizmati zaxira nusxasi ochiq havolada</td><td>C</td><td>Har replika va zaxira — qo‘shimcha sizish nuqtasi</td></tr>
+    <tr><td>Ikki o‘qituvchi bir vaqtda bahoni o‘zgartirsa, biri yo‘qoladi</td><td>I</td><td>Parallel yozuvlar to‘qnashuvi (poyga holati)</td></tr>
+    <tr><td>Replikalar W = 1, R = 1 sozlangan</td><td>I</td><td>Eskirgan baho o‘qilishi mumkin (R + W ≤ N)</td></tr>
+    <tr><td>Imtihon kuni LMS to‘xtab qoldi — Auth sekinlashib, barcha so‘rovlar navbatda qoldi</td><td>A</td><td>Kaskadli nosozlik</td></tr>
+    <tr><td>Barcha DB replikalari bitta bino elektr tarmog‘ida</td><td>A</td><td>Korrelyatsiyalangan nosozlik</td></tr>
+  </tbody></table></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-quiz" data-title="3. Qaysi xususiyat buzilmoqda?"><script type="application/json">
+  [{"q":"Talabalarning parollari xeshlari bilan birga log faylga yozilib, log markaziy serverga shifrlanmasdan yuborilmoqda.","o":["Maxfiylik","Yaxlitlik","Mavjudlik","Hech biri"],"a":0,"e":"Maxfiy ma’lumot ruxsatsiz ko‘rinishi mumkin."},
+   {"q":"Hujumchi binolar orasidagi kanalda baholar replikatsiyasi paketlarini o‘zgartirib, bir talaba bahosini oshirdi.","o":["Yaxlitlik","Maxfiylik","Mavjudlik","Hisobdorlik emas"],"a":0,"e":"Ma’lumot ruxsatsiz o‘zgartirildi — MAC/imzo yo‘q."},
+   {"q":"Botnet imtihon oldidan login sahifasini so‘rovlarga ko‘mib tashladi.","o":["Mavjudlik","Maxfiylik","Yaxlitlik","Autentiklik"],"a":0,"e":"DDoS — mavjudlikka hujum."},
+   {"q":"Tarmoq ikkiga bo‘linib, ikki bino bir-biridan bexabar bir xil xonani ikki guruhga band qildi.","o":["Yaxlitlik (izchillik)","Maxfiylik","Faqat mavjudlik","Hech biri"],"a":0,"e":"Bo‘linish paytida ikki qism qarama-qarshi yozuv qildi — CAP’dagi izchillik yo‘qotildi."}]
+  </script></div>
+
+  <div class="w-py" data-title="4. Ketma-ket va parallel mavjudlik" data-stdin="3\nLB 2 99.9\nIlova 3 99.0\nDB 2 99.5" data-rows="16" data-desc="Kiritish: qatlamlar soni t, so‘ng t qator «nom n a» — qatlamda n ta mustaqil replika, har biri a% mavjud. Qatlam mavjudligi: 1 − (1 − a/100)ⁿ; qatlamlar ketma-ket. Har qatlam uchun «nom: X%» (4 xona), so‘ng «Tizim: Y%» (4 xona) va «To‘xtash: Z daqiqa/yil» (1 xona, 525600 daqiqa asosida).">
+  <script type="text/plain" class="kod">
+t = int(input())
+A = 1.0
+for _ in range(t):
+    nom, n, a = input().split()
+    # qatlam mavjudligini hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\nLB 2 99.9\nIlova 3 99.0\nDB 2 99.5","out":"LB: 99.9999%\nIlova: 99.9999%\nDB: 99.9975%\nTizim: 99.9973%\nTo‘xtash: 14.2 daqiqa/yil","nom":"UniNet"},{"in":"2\nWeb 1 99.0\nDB 1 99.0","out":"Web: 99.0000%\nDB: 99.0000%\nTizim: 98.0100%\nTo‘xtash: 10459.4 daqiqa/yil","nom":"replikasiz"},{"in":"1\nKesh 3 90","out":"Kesh: 99.9000%\nTizim: 99.9000%\nTo‘xtash: 525.6 daqiqa/yil","nom":"uchta zaif replika"}]</script>
+  <script type="text/plain" class="yechim">
+t = int(input())
+A = 1.0
+for _ in range(t):
+    nom, n, a = input().split()
+    q = 1 - (1 - float(a) / 100) ** int(n)
+    print(f"{nom}: {q * 100:.4f}%")
+    A *= q
+print(f"Tizim: {A * 100:.4f}%")
+print(f"To‘xtash: {(1 - A) * 525600:.1f} daqiqa/yil")
+  </script></div>
+  <div class="callout warn"><span class="ct">Ehtiyot bo‘ling</span><p>Formula replikalar <b>mustaqil</b> ishdan chiqadi deb faraz qiladi. UniNet’da DB ning ikki replikasi bitta binoda bo‘lsa, ular birga o‘chadi va «99,9975%» qog‘ozda qoladi. Auditor har doim so‘raydi: «Bu replikalar qanday umumiy narsaga bog‘liq — elektr, tarmoq, dasturiy versiya, administrator?»</p></div>
+</section>
+
+<section class="sec" data-toc="Autentifikatsiya va sessiyalar" data-sub="12.4-mavzu">
+  <h2>Autentifikatsiya, sessiyalarni boshqarish va kirishni nazorat qilish mexanizmlarini tahlil qilish</h2>
+  <p class="lead-p">Mexanizmlar qog‘ozda yaxshi ko‘rinadi. Haqiqat esa loglarda: kim, qayerdan, qaysi sessiya bilan, nimaga kirdi.</p>
+
+  <h3>Namunaviy topshiriq. UniNet autentifikatsiya auditi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Autentifikatsiya</div><p>Talabalar: login + parol, MFA yo‘q; administratorlar: VPN + parol. Xizmatlar o‘zaro: umumiy statik API kalit (barcha xizmatda bir xil!). Topilma: xizmatlar kalitini bitta xizmatdan o‘g‘irlagan hujumchi hamma xizmatga kiradi.</p></li>
+    <li><div class="st-title">Sessiyalar</div><p>Sessiya tokeni 30 kun amal qiladi, chiqishda (logout) serverda bekor qilinmaydi, token IP yoki qurilmaga bog‘lanmagan. Topilma: o‘g‘irlangan token bir oy ishlaydi.</p></li>
+    <li><div class="st-title">Kirish nazorati</div><p>Rollar: talaba, o‘qituvchi, dekanat, admin. «O‘qituvchi» roli barcha fanlar baholarini o‘zgartira oladi. Topilma: eng kam huquq buzilgan — faqat o‘z fanlari bo‘lishi kerak (ABAC atributi: fan_id).</p></li>
+    <li><div class="st-title">Loglar</div><p>Har bino o‘z logini saqlaydi, vaqt sinxronlanmagan. Topilma: hodisani binolar kesimida tiklab bo‘lmaydi.</p></li>
+  </ol>
+
+  <div class="w-trials" data-title="Bashorat qiling"><script type="application/json">
+  [{"t":"Soatlar farqi","task":"<p>Auth serveri tokenni 10:00 da, 15 daqiqa muddat bilan berdi. Baholar serverining soati 18 daqiqa oldinda.</p>","predict":{"q":"Baholar serveri tokenni qanday qabul qiladi?","o":["Muddati o‘tgan deb darhol rad etadi","Normal qabul qiladi","Muddatini 33 daqiqa deb hisoblaydi","Token avtomatik yangilanadi"],"a":0},"result":"Rad etiladi: serverda allaqachon 10:18.","why":"Taqsimlangan tizimda umumiy soat yo‘q. NTP bilan sinxronlash va kichik ruxsat etilgan farq (clock skew, masalan 1–2 daqiqa) kerak. Teskari holatda — soat orqada bo‘lsa — muddati o‘tgan token qabul qilinib qoladi, bu xavfliroq."},
+   {"t":"Logout","task":"<p>Talaba kompyuter sinfida «Chiqish»ni bosdi; tizim faqat brauzerdagi cookie’ni o‘chiradi, serverda hech narsa o‘zgarmaydi. Keyingi foydalanuvchi brauzer tarixidan tokenni topib oldi.</p>","predict":{"q":"Token ishlaydimi?","o":["Ha — muddati tugaguncha","Yo‘q — logout uni bekor qildi","Faqat o‘qish uchun","Faqat shu kompyuterda"],"a":0},"result":"Ishlaydi.","why":"Server tomonda sessiya bekor qilinmagan. Yechim: logout’da serverda bekor qilish (sessiya ombori yoki bekor qilish ro‘yxati), qisqa muddat, refresh tokenni aylantirish."}]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-py" data-title="5. O‘g‘irlangan sessiyalarni topish" data-stdin="6\n10:01 s1 aziz 10.0.0.5\n10:02 s2 malika 10.0.0.7\n10:05 s1 aziz 10.0.0.5\n10:06 s1 aziz 185.12.4.9\n10:09 s2 malika 10.0.0.7\n10:11 s3 bek 10.0.0.9" data-rows="18" data-desc="Kiritish: n, so‘ng n qator «vaqt sessiya foydalanuvchi ip». Bitta sessiya ikki va undan ortiq turli IP’dan ishlatilgan bo‘lsa — shubhali. Sessiyalarni birinchi uchragan tartibida tekshirib, har shubhali uchun «OGOH: sessiya foydalanuvchi ip1,ip2,…» (IP’lar birinchi uchragan tartibida) chiqaring. Oxirida «Shubhali sessiyalar: k».">
+  <script type="text/plain" class="kod">
+n = int(input())
+ip = {}      # sessiya -> IP'lar ro'yxati
+egasi = {}   # sessiya -> foydalanuvchi
+for _ in range(n):
+    vaqt, sid, user, adr = input().split()
+    # to'ldiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"6\n10:01 s1 aziz 10.0.0.5\n10:02 s2 malika 10.0.0.7\n10:05 s1 aziz 10.0.0.5\n10:06 s1 aziz 185.12.4.9\n10:09 s2 malika 10.0.0.7\n10:11 s3 bek 10.0.0.9","out":"OGOH: s1 aziz 10.0.0.5,185.12.4.9\nShubhali sessiyalar: 1","nom":"bitta o‘g‘irlangan"},{"in":"2\n09:00 a u1 1.1.1.1\n09:01 b u2 2.2.2.2","out":"Shubhali sessiyalar: 0","nom":"toza log"},{"in":"5\n1 x u 1.1.1.1\n2 y v 2.2.2.2\n3 y v 3.3.3.3\n4 x u 4.4.4.4\n5 x u 5.5.5.5","out":"OGOH: x u 1.1.1.1,4.4.4.4,5.5.5.5\nOGOH: y v 2.2.2.2,3.3.3.3\nShubhali sessiyalar: 2","nom":"ikki sessiya, tartib"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+ip = {}
+egasi = {}
+for _ in range(n):
+    vaqt, sid, user, adr = input().split()
+    egasi.setdefault(sid, user)
+    royxat = ip.setdefault(sid, [])
+    if adr not in royxat:
+        royxat.append(adr)
+k = 0
+for sid, royxat in ip.items():
+    if len(royxat) >= 2:
+        print(f"OGOH: {sid} {egasi[sid]} {','.join(royxat)}")
+        k += 1
+print("Shubhali sessiyalar:", k)
+  </script></div>
+  <div class="callout tip"><span class="ct">Real hayotda</span><p>Turli IP — har doim ham hujum emas: talaba Wi-Fi’dan mobil internetga o‘tsa ham IP o‘zgaradi. Shuning uchun SIEM qoidalari qo‘shimcha belgilarni ham tekshiradi: brauzer/qurilma izi, geolokatsiyaning «imkonsiz sayohati» (5 daqiqada Andijondan boshqa qit’aga), xatti-harakat o‘zgarishi.</p></div>
+
+  <div class="w-py" data-title="6. RBAC: so‘rovlarni tekshirish" data-stdin="3\ntalaba baho_korish,fayl_yuklash\noqituvchi baho_korish,baho_ozgartirish\nadmin foydalanuvchi_boshqarish\n3\naziz talaba\nnodira oqituvchi\nbek talaba,admin\n4\naziz baho_ozgartirish\nnodira baho_ozgartirish\nbek foydalanuvchi_boshqarish\nsardor baho_korish" data-rows="20" data-desc="Kiritish: R (rollar soni), R qator «rol huquq1,huquq2,…»; U (foydalanuvchilar), U qator «foydalanuvchi rol1,rol2,…»; Q (so‘rovlar), Q qator «foydalanuvchi huquq». Har so‘rov uchun «ALLOW foydalanuvchi huquq» yoki «DENY foydalanuvchi huquq». Noma’lum foydalanuvchi — DENY (sukut bo‘yicha rad etish).">
+  <script type="text/plain" class="kod">
+R = int(input())
+rol_huquq = {}
+for _ in range(R):
+    rol, h = input().split()
+    rol_huquq[rol] = set(h.split(","))
+# foydalanuvchilar va so'rovlarni o'qing
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\ntalaba baho_korish,fayl_yuklash\noqituvchi baho_korish,baho_ozgartirish\nadmin foydalanuvchi_boshqarish\n3\naziz talaba\nnodira oqituvchi\nbek talaba,admin\n4\naziz baho_ozgartirish\nnodira baho_ozgartirish\nbek foydalanuvchi_boshqarish\nsardor baho_korish","out":"DENY aziz baho_ozgartirish\nALLOW nodira baho_ozgartirish\nALLOW bek foydalanuvchi_boshqarish\nDENY sardor baho_korish","nom":"namuna"},{"in":"1\nr a,b\n1\nu r\n3\nu a\nu b\nu c","out":"ALLOW u a\nALLOW u b\nDENY u c","nom":"bitta rol"},{"in":"2\nx p\ny q\n1\nz x,y\n2\nz q\nz p","out":"ALLOW z q\nALLOW z p","nom":"ikki rol birlashmasi"}]</script>
+  <script type="text/plain" class="yechim">
+R = int(input())
+rol_huquq = {}
+for _ in range(R):
+    rol, h = input().split()
+    rol_huquq[rol] = set(h.split(","))
+U = int(input())
+huquqlar = {}
+for _ in range(U):
+    user, rollar = input().split()
+    s = set()
+    for r in rollar.split(","):
+        s |= rol_huquq.get(r, set())
+    huquqlar[user] = s
+Q = int(input())
+for _ in range(Q):
+    user, h = input().split()
+    if h in huquqlar.get(user, set()):
+        print("ALLOW", user, h)
+    else:
+        print("DENY", user, h)
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Amaliy yechimlar" data-sub="12.5-mavzu">
+  <h2>Aniqlangan xavfsizlik muammolarini kamaytirish uchun amaliy yechimlarni ishlab chiqish</h2>
+  <p class="lead-p">Muammolar ro‘yxati tayyor. Endi har biriga chora — va choralarni shunday tanlash kerakki, ular iloji boricha ko‘p muammoni bir vaqtda yopsin.</p>
+
+  <h3>Namunaviy topshiriq. Muammo → chora xaritasi</h3>
+  <div class="table-wrap"><div class="cap">12.3-jadval. UniNet uchun choralar rejasi (namuna)</div>
+  <table><thead><tr><th>Chora</th><th>Yopadigan muammolar</th><th>Turi</th></tr></thead><tbody>
+    <tr><td>mTLS (service mesh) + har xizmatga alohida sertifikat</td><td>Shifrlanmagan replikatsiya, umumiy API kalit, ichki MITM</td><td>Oldini oluvchi</td></tr>
+    <tr><td>SSO + MFA, qisqa token (15 daq) + refresh aylantirish + server tomonda logout</td><td>Parolni tanlash, uzoq sessiya, logout muammosi</td><td>Oldini oluvchi</td></tr>
+    <tr><td>ABAC: o‘qituvchi faqat o‘z fanlari (fan_id) bahosini o‘zgartiradi</td><td>Ortiqcha huquq</td><td>Oldini oluvchi</td></tr>
+    <tr><td>Kvorum W = 2, R = 2 (N = 3), optimistik bloklash (versiya raqami)</td><td>Eskirgan o‘qish, yo‘qolgan yozuv</td><td>Yaxlitlik</td></tr>
+    <tr><td>Replikalarni uch binoga, turli elektr manbaiga; circuit breaker</td><td>Korrelyatsiyalangan va kaskadli nosozlik</td><td>Mavjudlik</td></tr>
+    <tr><td>NTP + markaziy SIEM (UTC vaqt, sessiya qoidalari)</td><td>Tergov imkonsizligi, o‘g‘irlangan sessiyani sezmaslik</td><td>Aniqlovchi</td></tr>
+  </tbody></table></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <div class="w-py" data-title="7. Eng kam choralar bilan qoplash (greedy)" data-stdin="shifr kalit mfa sessiya huquq kvorum ntp\n5\nmTLS shifr,kalit\nSSO_MFA mfa,sessiya\nABAC huquq\nSIEM_NTP ntp,sessiya\nKvorum kvorum" data-rows="18" data-desc="1-qator: muammolar (probel bilan). So‘ng n va n qator «chora muammo1,muammo2,…». Ochko‘z usul: har qadamda eng ko‘p hali qoplanmagan muammoni yopuvchi chorani oling (teng bo‘lsa — Python sorted() tartibida oldingisi: katta harf kichik harfdan oldin), yangi muammo qolmaguncha yoki foydali chora qolmaguncha. Har tanlov uchun «+ chora (k yangi)». Oxirida hammasi yopilsa «Barcha muammolar qoplandi», aks holda «Qoplanmadi: …» (muammolar kiritilgan tartibda).">
+  <script type="text/plain" class="kod">
+muammolar = input().split()
+n = int(input())
+choralar = []
+for _ in range(n):
+    nom, q = input().split()
+    choralar.append((nom, set(q.split(","))))
+qolgan = set(muammolar)
+# ochko'z tanlov
+  </script>
+  <script type="application/json" class="testlar">[{"in":"shifr kalit mfa sessiya huquq kvorum ntp\n5\nmTLS shifr,kalit\nSSO_MFA mfa,sessiya\nABAC huquq\nSIEM_NTP ntp,sessiya\nKvorum kvorum","out":"+ SIEM_NTP (2 yangi)\n+ mTLS (2 yangi)\n+ ABAC (1 yangi)\n+ Kvorum (1 yangi)\n+ SSO_MFA (1 yangi)\nBarcha muammolar qoplandi","nom":"UniNet"},{"in":"a b c d\n2\nX a,b\nY b,c","out":"+ X (2 yangi)\n+ Y (1 yangi)\nQoplanmadi: d","nom":"qoplanmaydigan muammo"},{"in":"a b c\n3\nP a\nQ a,b,c\nR b","out":"+ Q (3 yangi)\nBarcha muammolar qoplandi","nom":"bitta universal chora"}]</script>
+  <script type="text/plain" class="yechim">
+muammolar = input().split()
+n = int(input())
+choralar = []
+for _ in range(n):
+    nom, q = input().split()
+    choralar.append((nom, set(q.split(","))))
+qolgan = set(muammolar)
+while qolgan:
+    eng = None
+    for nom, s in sorted(choralar):
+        k = len(s & qolgan)
+        if k > 0 and (eng is None or k > eng[1]):
+            eng = (nom, k, s)
+    if eng is None:
+        break
+    print(f"+ {eng[0]} ({eng[1]} yangi)")
+    qolgan -= eng[2]
+if qolgan:
+    print("Qoplanmadi:", " ".join(m for m in muammolar if m in qolgan))
+else:
+    print("Barcha muammolar qoplandi")
+  </script></div>
+  <div class="callout note"><span class="ct">Muhokama</span><p>Birinchi testda ochko‘z usul 5 ta chora tanladi — bu yerda optimal ham shu. Lekin umumiy holda to‘plamni qoplash NP-qiyin masala: ochko‘z usul optimaldan ko‘pi bilan taxminan ln(n) marta ko‘p chora tanlashi isbotlangan. Katta reyestrlarda (yuzlab muammo va chora) aniq yechim uchun butun sonli dasturlash ishlatiladi.</p></div>
+
+  <div class="w-match" data-title="8. Muammo → eng mos yechim"><script type="application/json">
+  [["Barcha xizmatlarda bir xil statik API kalit","Har xizmatga alohida qisqa muddatli sertifikat (mTLS)"],["Sessiya 30 kun amal qiladi, logout bekor qilmaydi","Qisqa access token + server tomonda bekor qilish"],["O‘qituvchi barcha fanlar bahosini o‘zgartira oladi","ABAC: fan_id atributi bilan eng kam huquq"],["Ikki bino bir xonani ikki guruhga band qildi","Kvorum (W + R &gt; N) yoki konsensus bilan yozish"],["Imtihon kuni sekin Auth hamma xizmatni to‘xtatdi","Circuit breaker, timeout va Auth replikalari"],["Hodisa vaqtida binolar loglari bir-biriga mos kelmaydi","NTP sinxronizatsiyasi va markaziy SIEM"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Faqat tashqi chegarani tahlil qilish</td><td>Ichkaridagi lateral harakat yo‘llari ko‘rinmaydi</td><td>Hujum grafini oxirigacha — nishon aktivgacha quring</td></tr>
+    <tr><td>«Qonuniy» yo‘llarni (admin → DB) hujum grafidan chiqarib tashlash</td><td>Eng xavfli yo‘l — administrator hisobini egallash — e’tibordan chetda</td><td>Admin kirishini alohida himoyalang: MFA, PAM, sessiya yozuvi</td></tr>
+    <tr><td>Mavjudlikni hisoblashda replikalarni mustaqil deb olish</td><td>Qog‘ozda 99,999%, hayotda bitta elektr uzilishi hammasini o‘chiradi</td><td>Umumiy bog‘liqliklarni (bino, elektr, versiya) tekshiring</td></tr>
+    <tr><td>Sessiya tahlilida faqat bitta belgiga (IP) tayanish</td><td>Mobil foydalanuvchilarda yolg‘on signal, ehtiyotkor hujumchida — sezilmaslik</td><td>IP + qurilma izi + geolokatsiya + xatti-harakat</td></tr>
+    <tr><td>RBAC’da sukut bo‘yicha ruxsat (default allow)</td><td>Noma’lum foydalanuvchi yoki yangi huquq avtomatik ochiq</td><td>Sukut bo‘yicha rad etish (default deny)</td></tr>
+    <tr><td>Map-reduce’da reduce bosqichini unutish</td><td>Bitta sessiya yozuvlari turli ishchilarga tushib, IP’lar hech birida ikki xil ko‘rinmaydi</td><td>Lokal natijalarni kalit (sessiya) bo‘yicha birlashtiring</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: sessiya loglarini parallel tahlil qilish</h3>
+    <p>UniNet’ning uch binosidagi loglar markaziy SIEM’ga oqib keladi va <b>K</b> ta ishchiga vaqt bo‘yicha bo‘lib tahlil qilinadi. Kiritish: K, yozuvlar soni n, so‘ng n qator <code>sessiya ip</code>. <span class="xp">+60 XP</span></p>
+    <ul>
+      <li>Bo‘lak o‘lchami — ⌈n / K⌉; i-ishchi ketma-ket kelgan o‘z bo‘lagini oladi (oxirgilari bo‘sh qolishi mumkin). Har ishchi uchun <code>ishchi i: m yozuv, s sessiya</code> (s — bo‘lakdagi turli sessiyalar soni).</li>
+      <li><b>Map:</b> har ishchi o‘z bo‘lagida sessiya → IP’lar ro‘yxatini (birinchi uchragan tartibida, takrorsiz) tuzadi.</li>
+      <li><b>Reduce:</b> ishchilar natijalarini 1-ishchidan boshlab tartib bilan birlashtiring (IP tartibi saqlansin, takrorlar tashlansin).</li>
+      <li>IP’lari soni ≥ 2 bo‘lgan sessiyalar uchun IP soni kamayish tartibida (teng bo‘lsa sessiya nomi alifbosi bo‘yicha) <code>OGOH sessiya: ip1 ip2 …</code>; yo‘q bo‘lsa <code>Shubhali sessiya yo‘q</code>.</li>
+    </ul>
+    <div class="w-py" data-title="Parallel sessiya detektori" data-stdin="2\n6\ns1 10.0.0.5\ns2 10.0.0.7\ns1 10.0.0.5\ns1 185.12.4.9\ns3 10.0.0.9\ns2 10.0.0.8" data-rows="24">
+    <script type="text/plain" class="kod">
+import math
+K = int(input())
+n = int(input())
+log = [input().split() for _ in range(n)]
+olcham = math.ceil(n / K)
+# 1) map: har ishchi o'z bo'lagi uchun {sessiya: [ip, ...]}
+# 2) reduce: birlashtirish
+    </script>
+    <script type="application/json" class="testlar">[{"in":"2\n6\ns1 10.0.0.5\ns2 10.0.0.7\ns1 10.0.0.5\ns1 185.12.4.9\ns3 10.0.0.9\ns2 10.0.0.8","out":"ishchi 1: 3 yozuv, 2 sessiya\nishchi 2: 3 yozuv, 3 sessiya\nOGOH s1: 10.0.0.5 185.12.4.9\nOGOH s2: 10.0.0.7 10.0.0.8","nom":"ikki ishchi"},{"in":"4\n3\na 1.1.1.1\na 1.1.1.1\nb 2.2.2.2","out":"ishchi 1: 1 yozuv, 1 sessiya\nishchi 2: 1 yozuv, 1 sessiya\nishchi 3: 1 yozuv, 1 sessiya\nishchi 4: 0 yozuv, 0 sessiya\nShubhali sessiya yo‘q","nom":"bo‘sh ishchi"},{"in":"3\n6\nx 1.1.1.1\ny 5.5.5.5\nx 2.2.2.2\ny 6.6.6.6\nx 3.3.3.3\nx 1.1.1.1","out":"ishchi 1: 2 yozuv, 2 sessiya\nishchi 2: 2 yozuv, 2 sessiya\nishchi 3: 2 yozuv, 1 sessiya\nOGOH x: 1.1.1.1 2.2.2.2 3.3.3.3\nOGOH y: 5.5.5.5 6.6.6.6","nom":"IP’lar turli ishchilarda — reduce shart"},{"in":"1\n4\nb 9.9.9.9\na 8.8.8.8\nb 7.7.7.7\na 6.6.6.6","out":"ishchi 1: 4 yozuv, 2 sessiya\nOGOH a: 8.8.8.8 6.6.6.6\nOGOH b: 9.9.9.9 7.7.7.7","nom":"teng — alifbo tartibi"}]</script>
+    <script type="text/plain" class="yechim">
+import math
+K = int(input())
+n = int(input())
+log = [input().split() for _ in range(n)]
+olcham = math.ceil(n / K)
+
+def ishchi(bolak):
+    d = {}
+    for sid, ip in bolak:
+        r = d.setdefault(sid, [])
+        if ip not in r:
+            r.append(ip)
+    return d
+
+natijalar = []
+for i in range(K):
+    bolak = log[i * olcham:(i + 1) * olcham]
+    d = ishchi(bolak)
+    print(f"ishchi {i + 1}: {len(bolak)} yozuv, {len(d)} sessiya")
+    natijalar.append(d)
+
+umumiy = {}
+for d in natijalar:
+    for sid, iplar in d.items():
+        r = umumiy.setdefault(sid, [])
+        for ip in iplar:
+            if ip not in r:
+                r.append(ip)
+
+shubhali = sorted([(sid, r) for sid, r in umumiy.items() if len(r) >= 2], key=lambda x: (-len(x[1]), x[0]))
+if not shubhali:
+    print("Shubhali sessiya yo‘q")
+for sid, r in shubhali:
+    print(f"OGOH {sid}:", *r)
+    </script></div>
+    <p><b>Muhokama:</b> 3-testda x sessiyasining uchta IP’si uch xil ishchiga tushgan — hech bir ishchi o‘zi «shubhali» deya olmaydi, faqat reduce manzarani tiklaydi. Agar loglar vaqt bo‘yicha emas, <b>sessiya identifikatori xeshi bo‘yicha</b> bo‘laklansa (bir sessiya — doim bir ishchi), reduce sodda bo‘ladi va natija real vaqtda chiqadi. Bunday bo‘laklashning qanday kamchiligi bor (bitta juda faol sessiya, ishchi o‘chib qolishi)? Ishchilar umumiy lug‘atga bir vaqtda yozsa nima bo‘ladi va buni qanday sinxronlash kerak?</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Hujum grafida bir nechta yo‘l o‘tadigan qirra nima uchun muhim?","o":["Uni yopish bir vaqtda ko‘p yo‘lni kesadi","U eng arzon server","U har doim shifrlangan","Uni tahlil qilish shart emas"],"a":0,"e":"Umumiy qirralar — minimal kesim nomzodlari."},
+   {"q":"Uch qatlam ketma-ket: 99,99%, 99,9%, 99,99%. Tizim mavjudligi taxminan?","o":["99,88%","99,99%","99,9%","99,97%"],"a":0,"e":"0,9999 · 0,999 · 0,9999 ≈ 0,9988 — eng zaif qatlam hal qiladi."},
+   {"q":"Bitta sessiya 10 daqiqa ichida Andijon va xorijiy IP’dan ishlatildi. Bu qanday belgi?","o":["Sessiya o‘g‘irlanganining mumkin bo‘lgan belgisi","Normal holat","DDoS","Replikatsiya"],"a":0,"e":"Qo‘shimcha belgilar bilan tekshirib, kerak bo‘lsa sessiyani bekor qilish kerak."},
+   {"q":"RBAC’da foydalanuvchi ro‘yxatda topilmasa, to‘g‘ri xatti-harakat?","o":["Rad etish (default deny)","Talaba huquqlarini berish","Admin huquqini berish","So‘rovni keshlab qo‘yish"],"a":0,"e":"Sukut bo‘yicha rad etish — xavfsiz standart."},
+   {"q":"Sessiya loglari vaqt bo‘yicha 3 ishchiga bo‘lindi. Nega reduce bosqichi shart?","o":["Bir sessiya yozuvlari turli ishchilarga tushadi","Reduce loglarni shifrlaydi","Ishchilar tezroq ishlashi uchun","Reduce shart emas"],"a":0,"e":"Faqat birlashtirilgan natija sessiyaning barcha IP’larini ko‘rsatadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Taqsimlangan tizim xavfsizlik arxitekturasini tahlil qilish qaysi bosqichlardan iborat?</summary><p>Aktivlar va kirish nuqtalarini aniqlash, komponentlar va o‘tishlarni (hujum grafi) chizish, yo‘llarni sanash, kesish nuqtalari va choralarni tanlash.</p></details>
+    <details class="qa"><summary>Hujum grafida BFS va DFS nima uchun ishlatiladi?</summary><p>BFS — eng qisqa (kam qadamli) hujum yo‘lini, DFS — barcha oddiy yo‘llarni topish uchun.</p></details>
+    <details class="qa"><summary>Ketma-ket va parallel komponentlar mavjudligi qanday hisoblanadi?</summary><p>Ketma-ket: ko‘paytma; parallel replikalar: 1 − ∏(1 − aᵢ). Mustaqillik farazini tekshirish shart.</p></details>
+    <details class="qa"><summary>Taqsimlangan tizimda yaxlitlik muammolariga misollar keltiring.</summary><p>Parallel yozuvlar to‘qnashuvi, eskirgan o‘qish (R + W ≤ N), replikatsiya kanalida ma’lumot o‘zgartirilishi, tarmoq bo‘linishidagi qarama-qarshi yozuvlar.</p></details>
+    <details class="qa"><summary>Sessiyalarni boshqarishdagi asosiy xatolar va ularning yechimlari?</summary><p>Uzoq muddatli token, server tomonda logout yo‘qligi, tokenning qurilmaga bog‘lanmaganligi; yechim — qisqa token, refresh aylantirish, bekor qilish, DPoP/mTLS bog‘lash.</p></details>
+    <details class="qa"><summary>RBAC va ABAC farqi nimada? UniNet’da qaysi biri kerak?</summary><p>RBAC — rol bo‘yicha huquq, ABAC — atributlar (fan_id, vaqt, joy) bo‘yicha. O‘qituvchi faqat o‘z fanlarini o‘zgartirishi uchun ABAC atributi kerak.</p></details>
+    <details class="qa"><summary>Choralarni tanlashda to‘plamni qoplash masalasi qanday qo‘llanadi?</summary><p>Har chora muammolar to‘plamini yopadi; eng kam choralar bilan barcha muammoni yopish — set cover; ochko‘z usul — tez taxminiy yechim.</p></details>
+    <details class="qa"><summary>Map-reduce usulida sessiya loglarini tahlil qilishda bo‘laklash strategiyasi natijaga qanday ta’sir qiladi?</summary><p>Vaqt bo‘yicha bo‘laklashda reduce shart; sessiya kaliti bo‘yicha bo‘laklashda reduce sodda, lekin yuk notekis bo‘lishi mumkin.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim mavzusi (6 soat): <b>«Jarayonlar, oqimlar (thread) va ularni boshqarish. Sinxronlashtirish usullari»</b>.</p>
+  <p>Ushbu amaliyot bilan bog‘lab bajaring: (1) variantingizdagi tizim uchun hujum grafini chizing va eng qisqa yo‘lni dastur bilan toping; (2) CIA reyestri (kamida 8 ta muammo) va mavjudlik hisobini tuzing; (3) autentifikatsiya, sessiya va kirish nazorati auditi natijalarini yozing; (4) choralarni ochko‘z usulda tanlang. <b>Sinxronlashtirish qismi:</b> Boss level dasturini kompyuteringizda <code>threading</code> yoki <code>multiprocessing</code> bilan haqiqiy parallel qiling; ishchilar umumiy lug‘atga yozganda poyga holati (race condition) qanday yuzaga kelishini tushuntiring va uni <code>Lock</code> bilan, so‘ng «har ishchi o‘z natijasini qaytaradi + reduce» usuli bilan hal qiling. Ikki usulni taqqoslang.</p>
+  <div class="w-variant" data-title="Individual topshiriq: taqsimlangan tizim"><script type="application/json">
+  ["Shahar poliklinikalari tarmog‘ining elektron navbat tizimi","Bankning filiallararo to‘lov tizimi","Universitet kutubxonalari yagona katalogi","Taksi xizmatining dispetcherlik va haydovchi ilovasi","Viloyat maktablari elektron kundaligi","Onlayn kinoteatr va kontent yetkazish tarmog‘i","Avtomobil zavodining ishlab chiqarish monitoringi","Aviakassa va bron qilish tizimi","Kommunal hisoblagichlarni masofadan o‘qish tizimi","Onlayn test va imtihon platformasi","Supermarketlar tarmog‘ining kassa va ombor tizimi","Mahalliy hokimiyatning murojaatlar portali"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Hujum grafi va eng qisqa yo‘l (dastur bilan)</td><td>1</td></tr>
+    <tr><td>CIA reyestri va mavjudlik hisobi</td><td>1</td></tr>
+    <tr><td>Autentifikatsiya, sessiya, kirish nazorati auditi va choralar rejasi</td><td>1,5</td></tr>
+    <tr><td>Parallel dastur, poyga holati tahlili va ikki sinxronlash usuli taqqoslanishi</td><td>1,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Hujum grafi</b>Arxitektura tahlili — Internetdan nishon aktivgacha barcha yo‘llarni topish.</div>
+    <div><b>Kesish nuqtalari</b>Ko‘p yo‘l o‘tadigan qirralar — eng samarali himoya joyi; chegaraviy va ichki choralar birga.</div>
+    <div><b>CIA reyestri</b>Har muammo CIA burchagi bilan belgilanadi — bu chora turini aniqlaydi.</div>
+    <div><b>Mavjudlik</b>Ketma-ket — ko‘paytma, parallel — 1 − ∏(1 − a); mustaqillikni tekshiring.</div>
+    <div><b>Sessiya va kirish</b>Loglardan o‘g‘irlangan sessiyani toping; RBAC/ABAC, default deny, eng kam huquq.</div>
+    <div><b>Choralar</b>To‘plamni qoplash: kam chora bilan ko‘p muammo; ochko‘z usul — tez taxmin.</div>
+    <div><b>Parallel tahlil</b>Map-reduce: bo‘laklash strategiyasi reduce murakkabligini va yuk muvozanatini belgilaydi.</div>
+  </div>
+</section>
