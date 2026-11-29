@@ -1,0 +1,1547 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice 2 Analyzing security threats in parallel and distributed systems Identifying and classifying security threats for a distributed system Detecting vulnerabilities in system components and evaluating potential attack vectors Analysing threats that affect privacy, integrity and availability. Development of appropriate protection measures for detected threats Parallel and distributed computing in information security</title>
+<meta name="description" content="Today, you're in the role of a threat modeler, reading data flow diagrams for UniLog, the university's distributed log analytics platform, classifying threats as STRIDE, assessing vulnerabilities in CVSS calculators, constructing a threat matrix and so on.">
+<meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
+<link rel="canonical" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html">
+<meta name="theme-color" content="#070D10">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('ph26:theme')||'dark')}catch(e){}</script>
+<script src="../../sayt.js" data-ks-ulangan></script>
+<style>
+/* ===== Kompyuter grafikasi — interaktiv dars dizayn tizimi ===== */
+:root{
+  --accent:#8B7CFF; --accent-2:#5EE6D0; --accent-rgb:139,124,255;
+  --bg:#0B0D14; --bg-2:#11141F; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --text:#ECEEF6; --text-2:#B4B9CC; --muted:#7D8399;
+  --ok:#3DDC97; --bad:#FF6B7A; --warn:#FFC145; --info:#52B6FF;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --f-display:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F6FA; --bg-2:#FFFFFF; --surface:rgba(255,255,255,.75); --surface-2:rgba(20,24,40,.045);
+  --line:rgba(20,24,40,.10); --line-2:rgba(20,24,40,.18);
+  --text:#151826; --text-2:#41465A; --muted:#6B7085;
+  --shadow:0 10px 30px rgba(30,35,60,.10);
+  color-scheme:light;
+}
+/* dastur ranglari */
+body[data-prog="ps"]{--accent:#31A8FF;--accent-2:#7FD0FF;--accent-rgb:49,168,255}
+body[data-prog="ai"]{--accent:#FF9A00;--accent-2:#FFC766;--accent-rgb:255,154,0}
+body[data-prog="cdr"]{--accent:#3DD68C;--accent-2:#A6F0C6;--accent-rgb:61,214,140}
+body[data-prog="id"]{--accent:#FF3D7F;--accent-2:#FF9EBF;--accent-rgb:255,61,127}
+body[data-prog="gd"]{--accent:#8B7CFF;--accent-2:#5EE6D0;--accent-rgb:139,124,255}
+:root[data-theme="light"] body[data-prog="ps"]{--accent:#0A84D6}
+:root[data-theme="light"] body[data-prog="ai"]{--accent:#D97B00}
+:root[data-theme="light"] body[data-prog="cdr"]{--accent:#16A866}
+:root[data-theme="light"] body[data-prog="id"]{--accent:#E01F63}
+:root[data-theme="light"] body[data-prog="gd"]{--accent:#6A58F0}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.22),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(var(--accent-rgb),.10),transparent 60%),
+   radial-gradient(600px 600px at 60% 110%,rgba(94,230,208,.07),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+::selection{background:rgba(var(--accent-rgb),.35)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:650;margin:1.8em 0 .6em}
+h4{font-size:1.05rem;font-weight:650;margin:1.4em 0 .4em}
+p{margin:.7em 0}
+strong{color:var(--text);font-weight:650}
+kbd{font:600 .82em var(--f-mono);padding:.15em .5em;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface-2);color:var(--text);white-space:nowrap}
+code{font:.88em var(--f-mono);background:var(--surface-2);padding:.1em .4em;border-radius:6px;overflow-wrap:anywhere}
+.menu{font:600 .86em var(--f-mono);color:var(--accent);background:rgba(var(--accent-rgb),.10);padding:.1em .5em;border-radius:6px;white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 .95rem var(--f-display);white-space:nowrap}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;font-weight:800;font-size:.8rem}
+.topbar .crumb{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.topbar .actions{display:flex;gap:8px;margin-left:auto}
+.topbar .brand{min-width:0;flex:0 1 auto;overflow:hidden}.topbar .brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.topbar .brand .logo{flex:none}.topbar .actions{flex:none}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.icon-btn svg{width:18px;height:18px}
+.read-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .1s}
+@media (max-width:640px){.topbar .crumb{display:none}}
+
+/* ===== Layout ===== */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 80px}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:18px 6px 18px 0;scrollbar-width:thin}
+.toc .toc-title{font:700 .72rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 12px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:7px 12px;border-radius:10px;color:var(--text-2);text-decoration:none;font-size:.9rem;line-height:1.4;border-left:2px solid transparent;transition:.15s}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{color:var(--text);background:rgba(var(--accent-rgb),.10);border-left-color:var(--accent)}
+.toc a .dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:.6rem;color:transparent;transition:.2s}
+.toc a.seen .dot{background:var(--accent);border-color:var(--accent);color:#0B0D14}
+.toc .toc-progress{margin:16px 12px 0;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-2)}
+.toc .bar{height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.toc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s}
+@media (max-width:1020px){.toc{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);top:0;max-height:none;z-index:60;background:var(--bg-2);padding:20px 10px;transform:translateX(-102%);transition:transform .3s;box-shadow:var(--shadow)}
+  .toc.open{transform:none}}
+.toc-toggle{display:none}
+@media (max-width:1020px){.toc-toggle{display:grid}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+main{min-width:0}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:28px 0 10px;padding:clamp(26px,4vw,48px);border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(var(--accent-rgb),.20),rgba(var(--accent-rgb),.03) 55%),var(--surface)}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 70%);filter:blur(60px);opacity:.35;pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font:700 .76rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  padding:6px 12px;border-radius:99px;background:rgba(var(--accent-rgb),.12);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:750;margin:18px 0 12px;max-width:22ch;position:relative;z-index:1}
+.hero .lead{font-size:1.1rem;color:var(--text-2);max-width:62ch;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;color:var(--text-2)}
+.chip b{color:var(--text);font-weight:650}
+.hero .num{position:absolute;right:clamp(16px,4vw,44px);bottom:-30px;font:800 clamp(7rem,16vw,12rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(var(--accent-rgb),.35);pointer-events:none;user-select:none}
+
+/* ===== Sections ===== */
+.sec{margin-top:clamp(44px,6vw,72px);scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .sec-no{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:750 1rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(var(--accent-rgb),.35)}
+.sec-head .sec-sub{display:block;font:600 .75rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,28px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.feature:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.45)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 1.1rem var(--f-display);margin-bottom:12px}
+.feature h4{margin:0 0 6px}
+.feature p{margin:0;color:var(--text-2);font-size:.94rem}
+.lead-p{font-size:1.08rem;color:var(--text-2)}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.35em 0}
+ol.num-list{counter-reset:n;list-style:none;padding:0;margin:1em 0;display:grid;gap:10px}
+ol.num-list>li{counter-increment:n;position:relative;padding:14px 16px 14px 58px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+ol.num-list>li::before{content:counter(n);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.15);color:var(--accent);font:700 .9rem var(--f-display)}
+
+/* goals / plan */
+.plan{display:grid;gap:8px;counter-reset:p;margin:0;padding:0;list-style:none}
+.plan li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.plan li::before{content:counter(p,decimal-leading-zero);font:700 .85rem var(--f-mono);color:var(--accent)}
+
+/* ===== Callouts ===== */
+.callout{position:relative;margin:22px 0;padding:18px 20px 18px 64px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.callout::before{position:absolute;left:18px;top:17px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-display)}
+.callout .ct{display:block;font:700 .74rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
+.callout p:first-of-type{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.def{border-color:rgba(var(--accent-rgb),.4);background:linear-gradient(120deg,rgba(var(--accent-rgb),.12),var(--surface))}
+.callout.def::before{content:"✎";background:rgba(var(--accent-rgb),.2);color:var(--accent)}.callout.def .ct{color:var(--accent)}
+.callout.tip{border-color:rgba(61,220,151,.35)}.callout.tip::before{content:"✓";background:rgba(61,220,151,.16);color:var(--ok)}.callout.tip .ct{color:var(--ok)}
+.callout.warn{border-color:rgba(255,193,69,.4)}.callout.warn::before{content:"!";background:rgba(255,193,69,.16);color:var(--warn)}.callout.warn .ct{color:var(--warn)}
+.callout.info{border-color:rgba(82,182,255,.35)}.callout.info::before{content:"?";background:rgba(82,182,255,.16);color:var(--info)}.callout.info .ct{color:var(--info)}
+.callout.note::before{content:"i";background:var(--surface-2);color:var(--text-2)}.callout.note .ct{color:var(--text-2)}
+.callout.bad{border-color:rgba(255,107,122,.4)}.callout.bad::before{content:"✕";background:rgba(255,107,122,.16);color:var(--bad)}.callout.bad .ct{color:var(--bad)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:20px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.table-wrap .cap{padding:14px 18px 0;font:650 .9rem var(--f-display);color:var(--text-2)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:650 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(var(--accent-rgb),.06)}
+td:first-child{font-weight:600;color:var(--text)}
+
+/* ===== Figures ===== */
+figure.fig{margin:26px 0;padding:clamp(14px,2vw,22px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);text-align:center}
+figure.fig figcaption b{color:var(--accent)}
+.svg-text{fill:var(--text);font-family:var(--f-body)}
+.svg-muted{fill:var(--muted);font-family:var(--f-body)}
+.svg-accent{fill:var(--accent)}
+.svg-stroke{stroke:var(--line-2)}
+.svg-surface{fill:var(--surface-2)}
+
+/* ===== Tabs ===== */
+.tabs{margin:22px 0;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.tabs .tab-list{display:flex;gap:4px;padding:6px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.tabs .tab-btn{flex:none;padding:9px 16px;border-radius:11px;border:0;background:transparent;color:var(--text-2);font:600 .9rem var(--f-body);cursor:pointer;transition:.2s}
+.tabs .tab-btn:hover{color:var(--text)}
+.tabs .tab-btn[aria-selected="true"]{background:var(--bg-2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2),inset 0 -2px 0 var(--accent)}
+.tabs .tab{padding:clamp(16px,2.4vw,24px);display:none;animation:fade .3s}
+.tabs .tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== Accordion / QA ===== */
+details.acc,details.qa{margin:10px 0;border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .2s}
+details.acc[open],details.qa[open]{border-color:rgba(var(--accent-rgb),.45)}
+details.acc summary,details.qa summary{cursor:pointer;list-style:none;padding:14px 50px 14px 18px;font-weight:600;position:relative}
+details summary::-webkit-details-marker{display:none}
+details.acc summary::after,details.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-weight:700;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details.acc .acc-body,details.qa .acc-body{padding:0 18px 16px;color:var(--text-2)}
+details.qa summary{padding-left:56px}
+details.qa summary::before{content:attr(data-n);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.14);color:var(--accent);font:700 .8rem var(--f-display)}
+details.qa .acc-body::before{content:"Javob namunasi";display:block;font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 .92rem var(--f-body);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0B0D14;border:0;box-shadow:0 6px 22px rgba(var(--accent-rgb),.35)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Widget shell ===== */
+.widget{margin:26px 0;border-radius:22px;border:1px solid rgba(var(--accent-rgb),.3);background:linear-gradient(160deg,rgba(var(--accent-rgb),.09),var(--surface) 50%);padding:clamp(18px,2.6vw,28px);position:relative}
+.widget .w-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.widget .w-badge{font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);padding:5px 10px;border-radius:99px;background:rgba(var(--accent-rgb),.13)}
+.widget .w-title{font:700 1.12rem var(--f-display)}
+.widget .w-score{margin-left:auto;font:600 .88rem var(--f-body);color:var(--text-2)}
+.widget .w-desc{color:var(--text-2);margin:-6px 0 16px;font-size:.95rem}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.93rem;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.35)}
+.fb.no{background:rgba(255,107,122,.10);border:1px solid rgba(255,107,122,.35)}
+
+/* quiz */
+.q-item{display:none}.q-item.on{display:block;animation:fade .3s}
+.q-num{font:600 .8rem var(--f-display);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-text{font:650 1.12rem/1.45 var(--f-display);margin:6px 0 16px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.97rem;cursor:pointer;transition:.18s;line-height:1.45}
+.q-opt:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6);transform:translateX(3px)}
+.q-opt .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font:700 .8rem var(--f-display);color:var(--text-2)}
+.q-opt.right{border-color:var(--ok);background:rgba(61,220,151,.12)}.q-opt.right .k{background:var(--ok);color:#0B0D14}
+.q-opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.10)}.q-opt.wrong .k{background:var(--bad);color:#0B0D14}
+.q-opt:disabled{cursor:default}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2)}
+.q-dots i.cur{background:var(--accent);border-color:var(--accent)}.q-dots i.ok{background:var(--ok);border-color:var(--ok)}.q-dots i.no{background:var(--bad);border-color:var(--bad)}
+.q-result{text-align:center;padding:16px 0;display:none}
+.q-result.on{display:block;animation:fade .4s}
+.q-ring{--p:0;width:130px;height:130px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0)}
+.q-ring span{width:104px;height:104px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;font:750 1.8rem var(--f-display)}
+
+/* flip cards */
+.flip-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.flip{perspective:1000px;height:170px;cursor:pointer;outline:none}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fbk{position:absolute;inset:0;border-radius:16px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flip .ff{background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--surface));text-align:center;align-items:center}
+.flip .ff b{font:700 1.12rem var(--f-display)}
+.flip .ff small{margin-top:8px;color:var(--muted);font-size:.75rem}
+.flip .fbk{transform:rotateY(180deg);background:var(--bg-2);font-size:.9rem;color:var(--text-2);line-height:1.5;overflow:auto}
+.flip:focus-visible .fi{outline:2px solid var(--accent);border-radius:16px}
+
+/* match */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.match-cols{grid-template-columns:1fr}}
+.match-cols .mc{display:grid;gap:9px;align-content:start}
+.m-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.93rem;text-align:left;cursor:pointer;transition:.18s;line-height:1.4}
+.m-item:hover:not(:disabled){border-color:rgba(var(--accent-rgb),.6)}
+.m-item.sel{border-color:var(--accent);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.m-item.done{border-color:var(--ok);background:rgba(61,220,151,.1);opacity:.75;cursor:default}
+.m-item.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* true/false */
+.tf-item{display:flex;gap:14px;align-items:center;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);margin:9px 0;flex-wrap:wrap}
+.tf-item .tf-s{flex:1;min-width:220px}
+.tf-item .tf-b{display:flex;gap:6px}
+.tf-item.ok{border-color:var(--ok)}.tf-item.no{border-color:var(--bad)}
+.tf-item .tf-e{flex-basis:100%;font-size:.88rem;color:var(--text-2);display:none}
+.tf-item.ok .tf-e,.tf-item.no .tf-e{display:block}
+
+/* order */
+.ord-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord-list li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:grab;user-select:none;transition:border-color .2s,background .2s}
+.ord-list li.drag{opacity:.4}
+.ord-list li.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.ord-list li.no{border-color:var(--bad)}
+.ord-list .grip{color:var(--muted);font-size:1.1rem;letter-spacing:-2px}
+.ord-list .t{flex:1;font-size:.94rem}
+.ord-list .mv{display:flex;gap:4px}
+.ord-list .mv button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+
+/* kbd trainer */
+.kt-q{font:650 1.2rem var(--f-display);margin:4px 0 14px}
+.kt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kt-opts button{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font:600 .95rem var(--f-mono);transition:.18s}
+.kt-opts button:hover:not(:disabled){border-color:var(--accent)}
+.kt-opts button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.kt-opts button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.kt-stats{display:flex;gap:16px;font-size:.88rem;color:var(--text-2);margin-top:14px;flex-wrap:wrap}
+.kt-stats b{color:var(--text)}
+
+/* hotspot map */
+.hs-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.hs-wrap svg{display:block;width:100%;height:auto}
+.hs-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#0B0D14;font:800 .75rem var(--f-display);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s infinite;padding:0}
+.hs-dot.on{background:#fff;animation:none;box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35)}
+.hs-dot.seen{background:var(--ok)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}70%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+.hs-info{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-height:76px}
+.hs-info b{font:700 1.05rem var(--f-display);color:var(--accent)}
+.hs-info p{margin:4px 0 0;color:var(--text-2);font-size:.94rem}
+
+/* steps (practical) */
+.steps{list-style:none;margin:20px 0;padding:0;counter-reset:s;position:relative}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 62px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);font:750 1rem var(--f-display);color:var(--text-2);transition:.25s;z-index:1}
+.steps>li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.steps>li.done::after{background:var(--ok)}
+.steps .st-card{padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:.25s}
+.steps>li.done .st-card{border-color:rgba(61,220,151,.4)}
+.steps .st-title{font:700 1.05rem var(--f-display);margin:0 0 6px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.steps .st-check{flex:none;font:600 .78rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+.steps>li.done .st-check{background:rgba(61,220,151,.15);color:var(--ok);border-color:rgba(61,220,151,.4)}
+.steps .st-card p{margin:.4em 0;color:var(--text-2)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.checklist li .box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:.75rem;color:transparent;transition:.2s}
+.checklist li.on{border-color:rgba(61,220,151,.4)}
+.checklist li.on .box{background:var(--ok);border-color:var(--ok);color:#0B0D14}
+.checklist li .pts{margin-left:auto;font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.cl-sum{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.92rem;color:var(--text-2)}
+.cl-sum .bar{flex:1;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.cl-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* variant picker */
+.vp-in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vp-in input{width:120px;padding:11px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:600 1rem var(--f-body)}
+.vp-out{margin-top:14px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.2),var(--surface));border:1px solid rgba(var(--accent-rgb),.4);display:none}
+.vp-out.on{display:block;animation:fade .35s}
+.vp-out .vn{font:700 .78rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.vp-out .vt{font:700 1.35rem var(--f-display);margin-top:4px}
+.vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:14px}
+.vp-grid div{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--text-2)}
+.vp-grid div.hl{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12)}
+.vp-grid div b{color:var(--accent);margin-right:6px}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timer .tv{font:700 1.4rem var(--f-mono);min-width:5ch}
+
+/* notes */
+.notes-box textarea{width:100%;min-height:150px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;resize:vertical}
+.notes-box .saved{font-size:.8rem;color:var(--muted);margin-top:6px}
+
+/* summary / key takeaways */
+.takeaways{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.takeaways div{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);font-size:.94rem;color:var(--text-2)}
+.takeaways div b{display:block;color:var(--text);font-family:var(--f-display);margin-bottom:4px}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.dodont>div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.dodont .do{border-top:3px solid var(--ok)}.dodont .dont{border-top:3px solid var(--bad)}
+.dodont h4{margin:0 0 8px}.dodont .do h4{color:var(--ok)}.dodont .dont h4{color:var(--bad)}
+.dodont ul{margin:0;padding-left:1.1em;color:var(--text-2);font-size:.94rem}
+
+/* timeline */
+.timeline{position:relative;margin:22px 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline .tl{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.timeline .tl::before{content:"";position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .tl .yr{font:700 .82rem var(--f-mono);color:var(--accent)}
+.timeline .tl h4{margin:2px 0 4px}
+.timeline .tl p{margin:0;color:var(--text-2);font-size:.93rem}
+
+/* demo playground */
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+.demo .stage{border-radius:16px;border:1px solid var(--line);background:var(--bg-2);min-height:240px;display:grid;place-items:center;overflow:hidden;position:relative}
+.demo .controls{display:grid;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text-2);margin-bottom:5px}
+.ctrl label output{font:600 .84rem var(--f-mono);color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,.inp{padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.92rem}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line-2);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);flex-wrap:wrap;gap:2px}
+.seg button{padding:7px 12px;border-radius:9px;border:0;background:transparent;color:var(--text-2);font:600 .85rem var(--f-body);cursor:pointer}
+.seg button.on{background:var(--bg-2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+
+/* result panel */
+.final{margin-top:60px;padding:clamp(22px,3vw,34px);border-radius:26px;border:1px solid rgba(var(--accent-rgb),.4);background:linear-gradient(140deg,rgba(var(--accent-rgb),.18),var(--surface) 60%)}
+.final h2{margin-bottom:6px}
+.final .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.final .stat{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.final .stat b{display:block;font:750 1.7rem var(--f-display)}
+.final .stat span{font-size:.84rem;color:var(--muted)}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:26px}
+.pager a{display:block;min-width:0;overflow-wrap:anywhere;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:.2s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.pager a b{font-family:var(--f-display);font-weight:650}
+.pager a.next{text-align:right}
+.pager .ph{visibility:hidden}
+@media (max-width:480px){.pager{grid-template-columns:minmax(0,1fr)}.pager .ph{display:none}.pager a.next{text-align:left}}
+.checklist li{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.checklist li>*{min-width:0}.checklist li .pts{min-width:0}.checklist li code{white-space:normal}.checklist li>.ct{flex:1 1 0;min-width:0}
+.pager a b{overflow-wrap:anywhere}
+footer.foot{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;padding:12px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);box-shadow:var(--shadow);z-index:100;transition:.35s;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.topbar,.toc,.to-top,.widget .btn,.pager{display:none!important}.layout{display:block}body{background:#fff;color:#000}}
+@media (max-width:600px){.menu,kbd{white-space:normal}}
+.demo .controls,.demo .stage{min-width:0}code{overflow-wrap:anywhere}
+
+/* ===== Sinov ishlari (Predict–Observe–Explain) ===== */
+.trials{display:grid;gap:16px}
+.tr-card{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .25s}
+.tr-card.done{border-color:rgba(61,220,151,.45)}
+.tr-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--surface-2)}
+.tr-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:750 .95rem var(--f-display);color:#0B0D14;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.tr-card.done .tr-no{background:var(--ok)}
+.tr-ttl{flex:1;min-width:0;font:700 1.03rem/1.35 var(--f-display)}
+.tr-ttl small{display:block;font:600 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.tr-tog{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:700;transition:transform .25s}
+.tr-card.open .tr-tog{transform:rotate(45deg)}
+.tr-body{display:none;padding:6px 18px 18px}
+.tr-card.open .tr-body{display:block;animation:fade .3s}
+.tr-part{margin-top:14px}
+.tr-lab{display:inline-flex;align-items:center;gap:6px;font:700 .7rem var(--f-display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.tr-lab.t1{color:var(--accent)}.tr-lab.t2{color:var(--info)}.tr-lab.t3{color:var(--warn)}.tr-lab.t4{color:var(--ok)}.tr-lab.t5{color:var(--text-2)}
+.tr-part p{margin:.35em 0;color:var(--text-2)}
+.tr-part ol,.tr-part ul{margin:.3em 0;padding-left:1.25em;color:var(--text-2)}
+.tr-part li{margin:.25em 0}
+.tr-pred{display:grid;gap:8px}
+.tr-pred button{text-align:left;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.4}
+.tr-pred button:hover:not(:disabled){border-color:var(--accent)}
+.tr-pred button.right{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tr-pred button.wrong{border-color:var(--bad);background:rgba(255,107,122,.1)}
+.tr-reveal{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(140deg,rgba(61,220,151,.10),var(--surface));border:1px solid rgba(61,220,151,.3)}
+.tr-card.shown .tr-reveal{display:block;animation:fade .35s}
+.tr-reveal .tr-part:first-child{margin-top:0}
+.tr-note textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);font:inherit;font-size:.93rem;resize:vertical}
+.tr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tr-sum{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.92rem;color:var(--text-2);flex-wrap:wrap}
+.tr-sum .bar{flex:1;min-width:120px;height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.tr-sum .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
+
+/* telefon (375px) uchun himoya — vidjet ichidagi flex/grid bolalari toshmasin */
+.sec-head>div{min-width:0}.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}.hook{overflow-wrap:anywhere}
+/* 390px: uzun variant/identifikatorlar katakni kengaytirmasin (tarjima-4 QA) */
+.ord-list{grid-template-columns:minmax(0,1fr)}
+.ord-list li>*{min-width:0}.ord-list li .t{min-width:0;overflow-wrap:anywhere}
+.q-opts{grid-template-columns:minmax(0,1fr)}
+.q-opt{min-width:0;overflow-wrap:anywhere}
+
+:root{--code-bg:#0B1020;--code-line:#1B2440}
+/* --- statik kod bloklari --- */
+pre.code,pre.pe-static{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--code-bg);border:1px solid var(--code-line);color:#E6EAFF;font:14px/1.6 var(--f-mono);overflow:auto;white-space:pre;tab-size:4}
+pre.code .cap,.code-cap{display:block;font:600 11px/1 var(--f-mono);color:#7A84A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.tc{color:#6B7699;font-style:italic}.ts{color:#FDE68A}.tk{color:#C4B5FD;font-weight:600}.tb{color:#5EEAD4}.tn{color:#FDBA74}
+/* terminal ko'rinishidagi natija */
+.term{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:#05080F}
+.term .tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0E1426;font:600 12px var(--f-mono);color:#7A84A8}
+.term .tbar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.term .tbar i:nth-child(2){background:#FEBC2E}.term .tbar i:nth-child(3){background:#28C840}
+.term .tbar span{margin-left:8px}
+.term pre{margin:0;padding:12px 16px;color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap}
+
+/* --- Python vidjeti --- */
+.pyw .pe-wrap{display:flex;border-radius:14px;overflow:hidden;border:1px solid var(--code-line);background:var(--code-bg);font:14px/1.55 var(--f-mono)}
+.pe-gut{flex:0 0 auto;padding:.65em .55em;text-align:right;color:#4B5577;background:#080D1C;user-select:none;overflow:hidden;min-width:2.6em}
+.pe-gut span{display:block;line-height:1.55}
+.pe-box{position:relative;flex:1;min-width:0}
+.pe-hl,.pe-ta{position:absolute;inset:0;margin:0;padding:.65em .9em;font:inherit;line-height:1.55;white-space:pre;overflow:auto;tab-size:4;border:0;letter-spacing:0;word-spacing:0}
+.pe-hl{color:#E6EAFF;pointer-events:none}
+.pe-ta{background:transparent;color:transparent;caret-color:var(--accent);resize:none;outline:none;-webkit-text-fill-color:transparent}
+.pe-ta::selection{background:rgba(var(--accent-rgb),.25);-webkit-text-fill-color:#fff}
+.pe-wrap:focus-within{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.12)}
+.pe-stdin{margin-top:10px}
+.pe-stdin label{display:block;font-size:.85rem;color:var(--text-2);margin-bottom:4px}
+.pe-stdin label small{color:var(--muted)}
+.pe-stdin textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:14px/1.5 var(--f-mono);padding:8px 10px;resize:vertical}
+.pe-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 10px}
+.pe-bar .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent));color:var(--bg);border-color:transparent;font-weight:700}
+.py-holat{font-size:.85rem;color:var(--muted);font-family:var(--f-mono)}
+.pe-out{margin:0;min-height:2.6em;max-height:340px;overflow:auto;padding:10px 14px;border-radius:12px;background:#05080F;border:1px solid var(--code-line);color:#CFFFE3;font:14px/1.55 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+.pe-out .pe-err{color:#FF8FA3}.pe-out .pe-in{color:#FACC15}.pe-ph{color:#4B5577;font-style:italic}
+.pe-hint{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.35);font-size:.94rem}
+.pe-hint .pe-q{color:var(--warn);font-weight:600}
+.pe-gui{margin-top:12px}
+.pe-turtle{display:block;margin:12px auto 0;max-width:100%;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.pe-tests{margin-top:10px}
+.pe-tsum{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:8px}
+.pe-tsum.ok{background:rgba(var(--accent-rgb),.10);border:1px solid rgba(var(--accent-rgb),.45);color:var(--ok)}
+.pe-tsum.no{background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.4);color:var(--bad)}
+details.pe-t{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+details.pe-t summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details.pe-t.ok summary{color:var(--ok)}details.pe-t.no summary{color:var(--bad)}
+details.pe-t div{padding:0 12px 10px;display:grid;gap:4px}
+details.pe-t code{display:block;white-space:pre-wrap;padding:6px 10px;color:var(--text)}
+/* qadamma-qadam */
+.pe-iz{margin-top:14px;border:1px solid var(--line-2);border-radius:14px;padding:12px;background:var(--surface)}
+.iz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.iz-n{font:600 .85rem var(--f-mono);color:var(--accent)}
+.iz-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media (max-width:760px){.iz-grid{grid-template-columns:1fr}}
+.iz-kod{max-height:320px;overflow:auto;border-radius:10px;background:var(--code-bg);padding:8px 0;font:13.5px/1.6 var(--f-mono);color:#E6EAFF}
+.iz-l{display:flex;gap:10px;padding:0 10px;border-left:3px solid transparent;white-space:pre}
+.iz-l code{background:none;padding:0;color:inherit;font:inherit}
+.iz-l.on{background:rgba(var(--accent-rgb),.14);border-left-color:var(--accent)}
+.iz-l.on .iz-no:before{content:"➜ ";color:var(--accent)}
+.iz-no{color:#4B5577;min-width:2.4em;text-align:right;user-select:none}
+.iz-stek{font-size:.85rem;color:var(--text-2);margin-bottom:6px}
+.iz-var{width:100%;border-collapse:collapse;font:13px var(--f-mono)}
+.iz-var th,.iz-var td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.iz-var th{background:var(--surface-2);font-family:var(--f-body);font-size:.8rem}
+.iz-var tr.yangi td{background:rgba(250,204,21,.14);transition:background .3s}
+.iz-var tr.glob td{background:var(--surface-2);color:var(--muted);font-size:.75rem}
+.iz-lab{margin:8px 0 4px;font-size:.8rem;color:var(--muted)}
+.iz-out{margin:0;padding:8px 10px;border-radius:8px;background:#05080F;color:#CFFFE3;font:13px/1.5 var(--f-mono);min-height:2em;max-height:140px;overflow:auto;white-space:pre-wrap}
+.iz-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.iz-nav input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+/* tkinter oynasi */
+.tk-oyna{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid #9aa3b5;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#f0f0f0;color:#111;font:14px "Segoe UI",system-ui,sans-serif;margin:0 12px 12px 0;vertical-align:top}
+.tk-sarl{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:6px 10px;background:#fff;border-bottom:1px solid #d5d8de;font-size:12.5px}
+.tk-b{display:flex;gap:12px}.tk-b i{display:block;width:10px;height:10px;border-radius:2px;border:1.5px solid #666}.tk-b i:last-child{border-color:#c33}
+.tk-ich{padding:10px;min-width:220px;min-height:60px;box-sizing:border-box;position:relative}
+.tk-ich.tk-grid,.tk-frame.tk-grid{display:grid;align-items:center;justify-items:start}
+.tkw{box-sizing:border-box;font:inherit;color:inherit}
+.tk-label{padding:2px 4px}
+.tk-btn{padding:5px 14px;border:1px solid #adadad;border-radius:3px;background:#e1e1e1;color:#111;cursor:pointer}
+.tk-btn:hover{background:#e5f1fb;border-color:#0078d7}.tk-btn:active{background:#cce4f7}
+.tk-entry,.tk-text,.tk-list,.tk-check input{font:inherit}
+.tk-entry{padding:4px 6px;border:1px solid #7a7a7a;background:#fff;color:#111;border-radius:2px}
+.tk-text{border:1px solid #7a7a7a;background:#fff;color:#111;padding:4px;min-width:30ch}
+.tk-list{border:1px solid #7a7a7a;background:#fff;color:#111;min-width:16ch}
+.tk-frame{display:block;padding:2px}
+.tk-lframe{border:1px solid #c6c6c6;border-radius:4px;padding:14px 8px 8px;position:relative;margin-top:8px}
+.tk-lframe:before{content:attr(data-t);position:absolute;top:-9px;left:8px;background:#f0f0f0;padding:0 4px;font-size:12px}
+.tk-check{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.tk-canvas{border:1px solid #bbb;background:#fff}
+/* Z-avlod elementlari */
+.hook{position:relative;margin:4px 0 22px;padding:18px 20px 18px 64px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--accent-rgb),.10),rgba(167,139,250,.12));border:1px solid rgba(var(--accent-rgb),.28)}
+.hook:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 2 4 14h7l-1 8 9-12h-7z%22/%3E%3C/svg%3E") center/contain no-repeat;position:absolute;left:18px;top:16px;font-size:28px}
+.hook b.q{display:block;font-family:var(--f-display);font-size:1.08rem;margin-bottom:4px}
+.hook p{margin:.2em 0 0}
+.minut{margin:22px 0;padding:18px 20px;border-radius:18px;border:1px dashed rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.05)}
+.minut h4{margin:0 0 8px;font-family:var(--f-mono);color:var(--accent);font-size:.95rem;letter-spacing:.04em}
+.minut ol{margin:0;padding-left:1.3em}.minut li{margin:4px 0}
+.hayot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.hayot>div{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hayot>div b{display:block;margin-bottom:4px}
+.hayot>div .e{font-size:1.6rem;line-height:1;display:block;margin-bottom:6px}
+.pyto{display:flex;gap:12px;align-items:flex-start;margin:16px 0;padding:12px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.pyto:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22/%3E%3C/svg%3E") center/contain no-repeat;font-size:26px;line-height:1}
+.pyto p{margin:0}
+.xp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--warn);font:700 .8rem var(--f-mono)}
+.boss{margin:26px 0;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,rgba(255,92,122,.12),rgba(167,139,250,.14));border:1px solid rgba(255,92,122,.35)}
+.boss h3{margin-top:0}
+.boss h3:before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z%22/%3E%3C/svg%3E") center/contain no-repeat;margin-right:.35em;}
+.xarita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.xarita a,.xarita div{display:block;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.xarita small{display:block;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+@media (max-width:600px){.pe-out{font-size:13px}.pyw .pe-wrap{font-size:13px}.hook{padding-left:54px}}
+
+/* --- SQL va veb vidjetlari --- */
+.sql-out{margin-top:4px}.sql-nat{margin:0}.sql-nat table{font:13.5px var(--f-mono)}.sql-nat td,.sql-nat th{padding:6px 10px}
+.sql-n{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}.nul{color:var(--muted)}
+.sql-jad{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}
+.web-tab{display:flex;gap:6px;margin-bottom:8px}
+.web-natija{display:block;width:100%;border:1px solid var(--line-2);border-radius:12px;background:#fff}
+.web-t{padding:6px 12px;border-radius:10px;margin:4px 0;font-size:.92rem}.web-t.ok{color:var(--ok);background:rgba(var(--accent-rgb),.06)}.web-t.no{color:var(--bad);background:rgba(255,92,122,.06)}
+/* 390px: uzun so'z/identifikatorlar chiqib ketmasin (tarjima-4 QA) */
+.minut li{overflow-wrap:anywhere}
+
+/* --- Moslashuvchanlik himoyasi (telefon 360px dan katta monitorgacha) --- */
+img,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+.sec{min-width:0;overflow-wrap:break-word}
+.sec .widget,.sec .card,.sec figure,.sec .tabs,.sec .grid>*{min-width:0;max-width:100%}
+.sec .widget,.sec figure{overflow-x:auto}
+.sec button,.sec .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sec code,.sec kbd,.sec .menu{overflow-wrap:anywhere}
+.sec table{max-width:100%}
+.sec svg{max-width:100%}
+@media (max-width:820px){.sec [style*="width:"]{max-width:100%}.sec pre{max-width:100%}}
+@media (max-width:480px){.steps .st-check{flex:0 1 auto;white-space:normal;text-align:center}.steps>li{flex-wrap:wrap}.sec select{max-width:100%;min-width:0}}
+
+/* «Kiberxavfsizlik markazi (SOC) — neon terminal» mavzusi */
+:root{--accent:#22E3A0;--accent-2:#38BDF8;--accent-rgb:34,227,160;--bg:#070D10;--bg-2:#0D171C;--text:#E6F4EF;--text-2:#A6C3BA;--muted:#6B8880;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
+  --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
+  --f-display:"Rajdhani","Segoe UI",system-ui,sans-serif;--f-body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--f-mono:"JetBrains Mono",Consolas,Menlo,monospace}
+[data-theme="light"]{--accent:#047857;--accent-2:#0369A1;--accent-rgb:4,120,87;--bg:#F4F8F7;--bg-2:#E6EFEC;--text:#0E1F1A;--text-2:#38524A;--muted:#6A8179;--code-bg:#0F172A;--code-line:#1B2440;--surface:#FFFFFF;--surface-2:rgba(0,0,0,.035);--line:rgba(20,30,60,.12);--line-2:rgba(20,30,60,.22);
+  --ok:#059669;--bad:#DC2626;--warn:#B45309;--info:#2563EB}
+body{background-image:linear-gradient(rgba(34,227,160,.035) 1px,transparent 1px) 0 0/22px 22px,radial-gradient(900px 420px at 90% -10%,rgba(56,189,248,.12),transparent 60%);background-attachment:fixed}
+.brand .logo{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:var(--bg)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+code{color:var(--accent)}
+.pe-bar .btn.primary{color:#fff}
+[data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
+.kicker{letter-spacing:.12em!important}
+.pyto:before{content:""!important;flex:0 0 30px;width:30px;height:30px;margin-top:2px;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM9 9v6M12 9v6M15 9v6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM9 9v6M12 9v6M15 9v6'/%3E%3C/svg%3E") center/contain no-repeat}
+
+</style>
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html">
+</head>
+<body data-prog="pth">
+<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "pth", "title": "Analysis of security threats in parallel and distributed systems. identification and classification of security threats for a distributed system. identification of vulnerabilities in the system components and assessment of potential attack vectors. analysis of threats affecting privacy, integrity and availability. Developing appropriate protection measures for identified threats", "lead": "Today, you're in the role of threat modeler. For UniLog, the university's distributed log analysis platform, you read a data flow diagram, classify threats by STRIDE, evaluate vulnerabilities in the CVSS calculator, construct a threat matrix and combine multiple endpoints to identify a distributed password attack. Finally, is a protection plan that calculates the residual risk.", "duration": "2 academic hours (80 minutes)", "goals": ["You can identify the concepts of threat, vulnerability, attack vector and risk, and use them to model threats.", "You can identify and classify STRIDE threats for data flow diagram (DFD) elements", "ochiq portlar va CVSS v3.1 vektori asosida komponent zaifliklarini baholay olasiz", "You can analyze the impact of threats on privacy, integrity and availability with a threat matrix", "map-reduce multiple node logs to detect distributed attacks", "You can calculate the residual risk by selecting protective measures for threats"], "plan": ["Analysis of security threats in parallel and distributed systems", "identification and classification of security threats for the flooded system", "Identify vulnerabilities in system components and evaluate potential attack vectors", "Analyzing threats to privacy, integrity and existence", "Developing appropriate protection measures for identified threats"], "file": "02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"}</script>
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and distributed computing in information security</span></a>
+  <span class="crumb">/ Practical training / Practice 2</span>
+  <div class="actions">
+    <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<aside class="toc" aria-label="Contents">
+  <div class="toc-title">Contents</div>
+  <nav id="tocList"></nav>
+  <div class="toc-progress">Mastery: <span id="tocPct"></span><div class="bar"><i id="tocBar"></i></div></div>
+</aside>
+<main>
+<header class="hero">
+  <span class="kicker">Practical training · Parallel computing · Security</span>
+  <h1 class="uzun">Analysis of security threats in parallel and distributed systems. identification and classification of security threats for a distributed system. identification of vulnerabilities in the system components and assessment of potential attack vectors. analysis of threats affecting privacy, integrity and availability. Developing appropriate protection measures for identified threats</h1>
+  <p class="lead">Today, you're in the role of threat modeler. For UniLog, the university's distributed log analysis platform, you read a data flow diagram, classify threats by STRIDE, evaluate vulnerabilities in the CVSS calculator, construct a threat matrix and combine multiple endpoints to identify a distributed password attack. Finally, is a protection plan that calculates the residual risk.</p>
+  <div class="meta">
+    <span class="chip">- two books: <b>Practical training 2</b></span>
+    <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
+    <span class="chip">: two shields: <b>Simulators with parallels</b> · In the Python browser</span>
+    <span class="chip">Disable first Protect later</span>
+  </div>
+  <div class="num">02</div>
+</header>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can identify the concepts of threat, vulnerability, attack vector and risk, and use them to model threats.</li><li>You can identify and classify STRIDE threats for data flow diagram (DFD) elements</li><li>ochiq portlar va CVSS v3.1 vektori asosida komponent zaifliklarini baholay olasiz</li><li>You can analyze the impact of threats on privacy, integrity and availability with a threat matrix</li><li>map-reduce multiple node logs to detect distributed attacks</li><li>You can calculate the residual risk by selecting protective measures for threats</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Analysis of security threats in parallel and distributed systems</li><li>identification and classification of security threats for the flooded system</li><li>Identify vulnerabilities in system components and evaluate potential attack vectors</li><li>Analyzing threats to privacy, integrity and existence</li><li>Developing appropriate protection measures for identified threats</li></ol></div></div><div class="pyto"><p>Four questions are enough to construct a threat model (A. Shostack): <b>1)</b> What are we building? <b>2)</b> What could go wrong? <b>3)</b> What do we do about it? <b>4)</b> Today in each section, we'll answer one of those questions.</p></div></section>
+<div class="hook"><b class="q">Does the attacker know your system better than you do?</b><p>In many cases, yes. The programmers see the system from a perspective of how it should work, and the attacker sees it from a perspective of how to break it. In distributed systems, this difference is even greater: dozens of nodes, queues, APIs, warehouses -- each one a door. Modeling threats is the art of looking at an attacker through his eyes before you do.</p></div>
+
+<section class="sec" data-toc="Key terms" data-sub="Glossary">
+  <h2>Key terms</h2>
+  <div class="w-flip" data-title="8 terms"><script type="application/json">
+  [
+   {"t":"Tahdid (threat)","d":"Potential event or action that could damage an asset: data theft, service interruption."},
+   {"t":"Zaiflik (vulnerability)","d":"The vulnerability that allows the threat to take place: unpatched software, weak password, open port, incorrect configuration."},
+   {"t":"Hujum vektori","d":"The attacker's path to the vulnerability: network, phishing email, USB, supply chain, API."},
+   {"t":"Xavf (risk)","d":"Tahdid amalga oshish ehtimolligi va uning ta’siri kombinatsiyasi: <code>Xavf = Ehtimollik × Ta’sir</code>."},
+   {"t":"STRIDE","d":"Threats are categorized as Spoofing, Tampering, Repudiation, Information disclosure, Denial of service and Elevation of privilege."},
+   {"t":"DFD","d":"Data flow diagram: external objects, processes, repositories, flows and boundaries of trust."},
+   {"t":"Trust boundary","d":"This is the line where trust levels change: Internet DMZ, user server, tenant tenant."},
+   {"t":"CVSS","d":"Common Vulnerability Scoring System: an open standard (FIRST) that rates the severity of vulnerabilities on a scale from 0 to 10 ."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Introduction and overview" data-sub="Topic 2.1">
+  <h2>Analysis of security threats in parallel and distributed systems</h2>
+  <p class="lead-p">Threat analysis is not a random chemical attack, it's an iterative process that costs less to do at the beginning of a project and more expensive after launch.</p>
+
+  <div class="table-wrap"><div class="cap">Table 2.1 Modeling the process of risk</div>
+  <table><thead><tr><th>Step</th><th>Question</th><th>Result</th></tr></thead><tbody>
+    <tr><td>1.Description of the system</td><td>What are we building?</td><td>list of assets, DFDs, limits of confidence</td></tr>
+    <tr><td>2.Identify the threats</td><td>What could go wrong?</td><td>List of threats by STRIDE</td></tr>
+    <tr><td>3 . Assessment is</td><td>Which is the most dangerous?</td><td>CVSS, probability × effect matrix</td></tr>
+    <tr><td>4 . Chores</td><td>What are we going to do?</td><td>mitigation, transfer (insurance), acceptance and removal</td></tr>
+    <tr><td>5 . Examination</td><td>Did we do well?</td><td>pentest, residual risk, and reconsideration</td></tr>
+  </tbody></table></div>
+
+  <h3>Relation between STRIDE and CIA</h3>
+  <div class="table-wrap"><div class="cap">Table 2.2 STRIDE: type of threat → vulnerability → main measure</div>
+  <table><thead><tr><th>Letter</th><th>Threat</th><th>Property violated</th><th>Main countermeasure</th></tr></thead><tbody>
+    <tr><td><b>S is</b></td><td>Spoofing Pretending to be someone else</td><td>Authenticity</td><td>strong authentication, MFA and mTLS</td></tr>
+    <tr><td><b>T by</b></td><td>Tampering changes the data</td><td>Integrity</td><td>HMAC, digital signature and access control</td></tr>
+    <tr><td><b>R is</b></td><td>Repudiation Deny the action</td><td>Non-repudiation</td><td>protected audit journal, signed</td></tr>
+    <tr><td><b>I to</b></td><td>Information disclosure release</td><td>Maxfiylik</td><td>encryption, the least privileged</td></tr>
+    <tr><td><b>D. Other</b></td><td>Denial of service Stop service</td><td>Availability</td><td>limits, scaling, filtering and backup</td></tr>
+    <tr><td><b>E and</b></td><td>Elevation of privilege</td><td>Authorization</td><td>minimum benefit, insulation and patches</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Distributed system-specific</span><p>In parallel and distributed environments , additional questions are added to the classic STRIDE list: <b>Byzantine knots</b> (the damaged node gives a false result T), <b>race conditions</b> (parallel flows bypass the clearance check E), <b>the exchange of information between tenants</b> (general apparatus, cache I) and <b>cascade failure</b> (one node pulls the others behind it D), <b>distributed attacks</b> (botnet, password cracking from multiple IPs S, D).</p></div>
+  <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
+  [{"s":"A failed Windows server is the threat.","a":false,"e":"It's a vulnerability, and the threat is an event that exploits it."},
+   {"s":"This is consistent with the failure of R in STRIDE to be non-repudiating.","a":true,"e":"Repudiation The entity performing the action can deny it because there is no reliable trace."},
+   {"s":"A confidence threshold is where information passes from one zone of trust to another.","a":true,"e":"For example, from the Internet to a DMZ or from a container to a host."},
+   {"s":"The risk is just the severity of the vulnerability, probability doesn't matter.","a":false,"e":"Xavf = ehtimollik × ta’sir. Kritik, lekin faqat fizik kirish bilan ishlatiladigan zaiflik izolyatsiyalangan xonada past xavfli bo‘lishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Classifying threats" data-sub="Topic 2.2">
+  <h2>identification and classification of security threats for the flooded system</h2>
+  <p class="lead-p">Object of analysis <b>UniLog is</b>: a platform that collects and analyzes server logs across university campuses in parallel. Click on each element of the diagram and classify the threats therein by STRIDE letter.</p>
+
+  <div class="card" id="a02-str">
+    <style>
+      #a02-str .a02-g{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+      @media (max-width:780px){#a02-str .a02-g{grid-template-columns:1fr}}
+      #a02-str svg.a02-dfd{width:100%;height:auto;display:block;background:#05080F;border-radius:12px;border:1px solid var(--line)}
+      #a02-str svg.a02-dfd .a02-el{cursor:pointer}
+      #a02-str svg.a02-dfd .a02-el:hover rect,#a02-str svg.a02-dfd .a02-el:hover ellipse{stroke-width:3}
+      #a02-str svg.a02-dfd .a02-el.on rect,#a02-str svg.a02-dfd .a02-el.on ellipse{fill:rgba(34,227,160,.25)}
+      #a02-str .a02-th{padding:9px 11px;border-radius:10px;background:var(--surface-2);margin-bottom:8px;font-size:.9rem}
+      #a02-str .a02-bs{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+      #a02-str .a02-bs button{width:34px;height:30px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:700 .85rem var(--f-mono);cursor:pointer}
+      #a02-str .a02-bs button.ok{background:#34D399;color:#04140d;border-color:#34D399}
+      #a02-str .a02-bs button.no{background:rgba(251,113,133,.25);border-color:#FB7185}
+      #a02-str .a02-ex{font-size:.82rem;color:var(--text-2);margin-top:5px;min-height:1em}
+      #a02-str .a02-sc{font:700 .9rem var(--f-mono);color:var(--accent);margin:8px 0}
+    </style>
+    <h4 style="margin-top:0">: search: STRIDE Classifier is UniLog DFD</h4>
+    <div class="a02-g">
+      <svg class="a02-dfd" viewBox="0 0 460 330" role="img" aria-label="UniLog data flow diagram">
+        <g font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
+          <rect x="150" y="8" width="302" height="314" rx="12" fill="none" stroke="#FB7185" stroke-dasharray="6 4"/><text x="300" y="316" fill="#FB7185" font-size="10">boundary of confidence: UniLog cluster</text>
+          <g stroke="#6B8880" stroke-width="1.6" fill="none"><path d="M118 60 L170 60"/><path d="M290 60 L330 60"/><path d="M380 82 L380 128"/><path d="M380 170 L380 214"/><path d="M330 236 L262 236"/><path d="M226 60 L226 214"/></g>
+          <g fill="#A6C3BA" font-size="9"><text x="144" y="52">HTTPS</text><text x="310" y="52">log</text><text x="398" y="108">vazifa</text><text x="398" y="195">natija</text><text x="296" y="228">amal</text><text x="242" y="140">so‘rov</text></g>
+          <g class="a02-el" data-i="0"><rect x="10" y="38" width="108" height="44" fill="rgba(56,189,248,.1)" stroke="#38BDF8"/><text x="64" y="58" fill="#38BDF8">User</text><text x="64" y="72" fill="#A6C3BA" font-size="9">external object</text></g>
+          <g class="a02-el" data-i="1"><ellipse cx="230" cy="60" rx="60" ry="24" fill="rgba(34,227,160,.1)" stroke="#22E3A0"/><text x="230" y="58" fill="#22E3A0">API gateway</text><text x="230" y="72" fill="#A6C3BA" font-size="9">jarayon</text></g>
+          <g class="a02-el" data-i="2"><rect x="330" y="38" width="110" height="44" rx="4" fill="rgba(251,191,36,.1)" stroke="#FBBF24"/><text x="385" y="58" fill="#FBBF24">Message queue</text><text x="385" y="72" fill="#A6C3BA" font-size="9">data flow</text></g>
+          <g class="a02-el" data-i="3"><ellipse cx="380" cy="150" rx="66" ry="22" fill="rgba(34,227,160,.1)" stroke="#22E3A0"/><text x="380" y="148" fill="#22E3A0">Working nodes</text><text x="380" y="161" fill="#A6C3BA" font-size="9">process × N</text></g>
+          <g class="a02-el" data-i="4"><rect x="330" y="214" width="110" height="44" fill="rgba(167,139,250,.1)" stroke="#A78BFA"/><text x="385" y="234" fill="#A78BFA">The event database</text><text x="385" y="248" fill="#A6C3BA" font-size="9">ombor</text></g>
+          <g class="a02-el" data-i="5"><rect x="160" y="214" width="102" height="44" fill="rgba(167,139,250,.1)" stroke="#A78BFA"/><text x="211" y="234" fill="#A78BFA">Audit log</text><text x="211" y="248" fill="#A6C3BA" font-size="9">ombor</text></g>
+        </g>
+      </svg>
+      <div>
+        <div class="a02-sc">Score: 0 / 0</div>
+        <div class="a02-list"><p style="color:var(--text-2)">Click an element in the diagram.</p></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a02-str'); if(!w) return;
+    var D=[
+      {n:'The user (external object)',t:[
+        ['An attacker steals an employee\'s session cookie and logs in on their behalf','S','Impersonating another person Spoofing. Example: MFA, short session, setting the cookie to HttpOnly/Secure.'],
+        ['Admin deactivates the alert rule and then says I didn\'t do it','R','Denial of action Repudiation: writing down who, when and what they did in a signed log.']]},
+      {n:'API gateway (process)',t:[
+        ['A request is sent with a fake JWT token whose signature cannot be verified','S','Fake ID Spoofing: Forced verification of the token signature and expiration.'],
+        ['The botnet sends hundreds of thousands of requests to the API per second','D','DoS (short for DDoS) is the term used to describe a denial-of-service attack.'],
+        ['Modifies rules by accessing the /admin endpoint','E','Elevation of privilege without permission RBAC at each endpoint .']]},
+      {n:'Message queue (data flow)',t:[
+        ['Listening to unencrypted channel and reading logs','I','Leakage of confidential information Information disclosure.'],
+        ['Changing queue entries and removing attack traces','T','Modifying data Tampering. Chora: restricting HMAC/signature, write-in permissions to messages in the queue']]},
+      {n:'Working nodes (process)',t:[
+        ['Injured worker falsifies test result as clean','T','The result of the distortion is Tampering (Byzantine knot).'],
+        ['Exits the host operating system through a container vulnerability','E','Elevation of privilege is the elevation from isolation.'],
+        ['Data from another tenant on a physical server is read through the cache side channel','I','Exfiltration Information disclosure: Separating tenants into separate hosts, microcode patches.']]},
+      {n:'Database of events (warehouse)',t:[
+        ['A backup of the database remains in a public cloud storage','I','Information disclosure. Step: verify the policy of the host, encrypt the backup.'],
+        ['SQL injection changes event table entries','T','Tampering. Character: parameterized queries, the least privileged user of a database.'],
+        ['Ransomware is encrypting database files','D','We have data, but we can\'t use it Denial of service.']]},
+      {n:'Audit journal (warehouse) is',t:[
+        ['No logging at all unknown who changed the policy','R','Repudiation: no proof, and the fourth is a mandatory audit by central SIEM.'],
+        ['The attacker edits its own log files','T','Tampering: changing the log. Chora: append-only log, hash chain'],
+        ['The log disk is intentionally filled and no new entries will be written','D','Denial of service versus logging, which is the issue with quotas and outsourcing.']]}
+    ];
+    var list=w.querySelector('.a02-list'), sc=w.querySelector('.a02-sc'), done={}, ok=0, tot=0;
+    D.forEach(function(e){ tot+=e.t.length; });
+    function score(){ sc.textContent='Ball: '+ok+' / '+tot+'  (javob berilgan: '+Object.keys(done).length+')'; if(Object.keys(done).length===tot) sc.textContent+=' Threat model is ready!'; }
+    function show(i){
+      [].forEach.call(w.querySelectorAll('.a02-el'),function(g){ g.classList.toggle('on',+g.getAttribute('data-i')===i); });
+      var e=D[i], h='<b>'+e.n+'</b>';
+      e.t.forEach(function(t,j){ var key=i+'-'+j;
+        h+='<div class="a02-th">'+t[0]+'<div class="a02-bs" data-k="'+key+'">'+'STRIDE'.split('').map(function(c){ var cls=''; if(done[key]){ if(c===t[1]) cls='ok'; else if(done[key].pick===c) cls='no'; } return '<button type="button" class="'+cls+'" data-c="'+c+'">'+c+'</button>'; }).join('')+'</div><div class="a02-ex">'+(done[key]?t[2]:'')+'</div></div>'; });
+      list.innerHTML=h;
+      [].forEach.call(list.querySelectorAll('.a02-bs button'),function(b){ b.addEventListener('click',function(){
+        var key=b.parentNode.getAttribute('data-k'); if(done[key]) return; var p=key.split('-'), t=D[+p[0]].t[+p[1]], c=b.getAttribute('data-c');
+        done[key]={pick:c}; if(c===t[1]) ok++; score(); show(i); }); });
+    }
+    [].forEach.call(w.querySelectorAll('.a02-el'),function(g){ g.addEventListener('click',function(){ show(+g.getAttribute('data-i')); }); });
+    score();
+  })();
+  </script>
+
+  <h3>The STRIDE rule for each element</h3>
+  <p>Each DFD element type typically has only certain STRIDE categories (the Microsoft approach). This rule helps to systematically count threats:</p>
+  <div class="table-wrap"><div class="cap">Table 2.3 Type of element → related threat categories</div>
+  <table><thead><tr><th>Element</th><th>S is</th><th>T by</th><th>R is</th><th>I to</th><th>D. Other</th><th>E and</th></tr></thead><tbody>
+    <tr><td>External object</td><td>✓</td><td></td><td>✓</td><td></td><td></td><td></td></tr>
+    <tr><td>Process</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Storage of data</td><td></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
+    <tr><td>Data flow</td><td></td><td>✓</td><td></td><td>✓</td><td>✓</td><td></td></tr>
+  </tbody></table></div>
+
+  <h3>Independent assignments (2.2)</h3>
+  <div class="w-py" id="py-1" data-title="1. statistics of STRIDE" data-desc="In the first row, there are n threats; then a row of N letters (N S, T, R, I, D or E). Subtract each category number in the order C S: k , followed by Most: HARF (first in the order STRIDE if it is equal)." data-stdin="5\nSoxta token;S\nDDoS;D\nLog o‘zgartirish;T\nBotnet;D\nCookie o‘g‘irlash;S">
+  <script type="text/plain" class="kod">
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5\nSoxta token;S\nDDoS;D\nLog o‘zgartirish;T\nBotnet;D\nCookie o‘g‘irlash;S","out":"S: 2\nT: 1\nR: 0\nI: 0\nD: 2\nE: 0\nEng ko‘p: S"},{"in":"3\nA;E\nB;E\nC;I","out":"S: 0\nT: 0\nR: 0\nI: 1\nD: 0\nE: 2\nEng ko‘p: E"},{"in":"1\nJurnal yo‘q;R","out":"S: 0\nT: 0\nR: 1\nI: 0\nD: 0\nE: 0\nEng ko‘p: R"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+sana = {h: 0 for h in "STRIDE"}
+for _ in range(n):
+    nom, h = input().rsplit(";", 1)
+    sana[h.strip()] += 1
+for h in "STRIDE":
+    print(f"{h}: {sana[h]}")
+eng = max("STRIDE", key=lambda h: sana[h])
+print("Eng ko‘p:", eng)
+  </script></div>
+
+  <div class="w-py" id="py-2" data-title="2 . STRIDE-per-element is defined as" data-desc="In the first row, list n, followed by a sequence of n number types (type: external, process, warehouse, flow). From Table 2.3, list names for each element: letters (letters in STRIDE order, without commas, e.g., SR). Finally, list Total threats to be checked: k (total number of characters)." data-stdin="4\nbrauzer tashqi\napi jarayon\nbaza ombor\nkafka oqim">
+  <script type="text/plain" class="kod">
+n = int(input())
+qoida = {"tashqi": "SR", "jarayon": "STRIDE", "ombor": "TRID", "oqim": "TID"}
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nbrauzer tashqi\napi jarayon\nbaza ombor\nkafka oqim","out":"brauzer: SR\napi: STRIDE\nbaza: TRID\nkafka: TID\nJami tekshiriladigan tahdidlar: 15"},{"in":"2\nishchi1 jarayon\nishchi2 jarayon","out":"ishchi1: STRIDE\nishchi2: STRIDE\nJami tekshiriladigan tahdidlar: 12"},{"in":"1\njurnal ombor","out":"jurnal: TRID\nJami tekshiriladigan tahdidlar: 4"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+qoida = {"tashqi": "SR", "jarayon": "STRIDE", "ombor": "TRID", "oqim": "TID"}
+jami = 0
+for _ in range(n):
+    nom, tur = input().split()
+    print(f"{nom}: {qoida[tur]}")
+    jami += len(qoida[tur])
+print("Jami tekshiriladigan tahdidlar:", jami)
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Weaknesses and attack vectors" data-sub="Topic 2.3">
+  <h2>Identify vulnerabilities in system components and evaluate potential attack vectors</h2>
+  <p class="lead-p">The challenge can be what, the vulnerability can be why. Searching for vulnerabilities in a distributed system is parallel: scanners scan hundreds of nodes at once, and the results are combined centrally.</p>
+
+  <h3>The attack secret: open ports</h3>
+  <div class="table-wrap"><div class="cap">Table 2.4 - Services with a network exposure risk (examples)</div>
+  <table><thead><tr><th>Port</th><th>Service</th><th>Why is it dangerous?</th></tr></thead><tbody>
+    <tr><td>21, 23</td><td>FTP and Telnet</td><td>password and information will be transmitted in plaintext</td></tr>
+    <tr><td>445</td><td>SMB</td><td>Worms like WannaCry are spread through SMBs</td></tr>
+    <tr><td>3389</td><td>RDP</td><td>the favorite target of password seizure attacks</td></tr>
+    <tr><td>6379, 9200, 27017</td><td>Redis, Elasticsearch and MongoDB</td><td>Open without authentication if set incorrectly Causes a lot of data loss</td></tr>
+  </tbody></table></div>
+  <div class="w-py" id="py-3" data-title="3 . Audit of the offensive secret" data-desc="The first row has n nodes, followed by a sequence of n nodes port1,port2,.... Dangerous ports: 21, 23, 445, 3389, 6379, 9200, 27017. If there are dangerous ports for each node node: HAVF 23,445 (in ascending order), then node: ok. Finally Hazardous ports total: k." data-stdin="3\nweb01 80,443,22\ndb01 5432,6379\nold01 23,21,445">
+  <script type="text/plain" class="kod">
+XAVFLI = {21, 23, 445, 3389, 6379, 9200, 27017}
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"3\nweb01 80,443,22\ndb01 5432,6379\nold01 23,21,445","out":"web01: ok\ndb01: XAVF 6379\nold01: XAVF 21,23,445\nXavfli portlar jami: 4"},{"in":"2\na 3389\nb 9200,27017,9200","out":"a: XAVF 3389\nb: XAVF 9200,27017\nXavfli portlar jami: 3","nom":"takror port bir marta"},{"in":"1\nsafe 443","out":"safe: ok\nXavfli portlar jami: 0"}]</script>
+  <script type="text/plain" class="yechim">
+XAVFLI = {21, 23, 445, 3389, 6379, 9200, 27017}
+n = int(input())
+jami = 0
+for _ in range(n):
+    nom, portlar = input().split()
+    p = sorted(set(int(x) for x in portlar.split(",")) & XAVFLI)
+    if p:
+        print(f"{nom}: XAVF " + ",".join(map(str, p)))
+        jami += len(p)
+    else:
+        print(f"{nom}: ok")
+print("Xavfli portlar jami:", jami)
+  </script></div>
+
+  <h3>This is a vulnerability assessment: CVSS v3.1</h3>
+  <p>The CVSS base is calculated from eight metrics: <b>attack vector</b> (AV network, neighboring network, local, physical), <b>complexity of attack</b> (AC) and <b>the required privilege</b> (PR) and <b>user participation</b> (UI) and <b>scale</b> (Will the S vulnerability affect another component) and <b>Effect on C, I, A</b>The result is converted to a quality scale: 0 no, 0.1 3.9 low, 4.0 6.9 medium, 7.0 8.9 high, 9.0 10.0 critical. (In 2023, CVSS v4.0 was released, but v3.1 is still widely used.)</p>
+
+  <div class="card" id="a02-cvss">
+    <style>
+      #a02-cvss .a02-cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+      #a02-cvss label{font:600 .78rem var(--f-mono);color:var(--text-2)}
+      #a02-cvss select{width:100%;margin-top:3px;padding:6px 8px;border-radius:9px;background:var(--bg);color:var(--text);border:1px solid var(--line-2);font:600 .8rem var(--f-mono)}
+      #a02-cvss .a02-out{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:12px;background:#05080F;border:1px solid var(--line)}
+      #a02-cvss .a02-n{font:800 2.2rem var(--f-mono)}
+      #a02-cvss .a02-v{font:12px var(--f-mono);color:#CFFFE3;word-break:break-all}
+      #a02-cvss .a02-bar{flex:1 1 160px;height:10px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+      #a02-cvss .a02-bar i{display:block;height:100%;transition:width .3s}
+      #a02-cvss .a02-pr{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+      #a02-cvss .a02-pr button{padding:5px 9px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text-2);font:600 .74rem var(--f-mono);cursor:pointer}
+    </style>
+    <h4 style="margin-top:0">: bi-calculator: CVSS v3.1 is the basic score calculator</h4>
+    <div class="a02-pr">
+      <button type="button" data-v="AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">Run remote code without authentication</button>
+      <button type="button" data-v="AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N">Reversed CSS</button>
+      <button type="button" data-v="AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H">Increase of local preferences</button>
+      <button type="button" data-v="AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H">Remote DoS</button>
+    </div>
+    <div class="a02-cg"></div>
+    <div class="a02-out"><span class="a02-n">—</span><div style="flex:1 1 220px"><div class="a02-s" style="font:700 1rem var(--f-mono)"></div><div class="a02-v"></div></div><div class="a02-bar"><i></i></div></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a02-cvss'); if(!w) return;
+    var MET=[['AV','Hujum vektori',[['N','Tarmoq'],['A','Qo‘shni tarmoq'],['L','Mahalliy'],['P','Fizik']]],['AC','Murakkablik',[['L','Past'],['H','Yuqori']]],
+      ['PR','Imtiyoz kerak',[['N','Yo‘q'],['L','Past'],['H','Yuqori']]],['UI','Foydalanuvchi ishtiroki',[['N','Yo‘q'],['R','Kerak']]],['S','Ko‘lam',[['U','O‘zgarmaydi'],['C','O‘zgaradi']]],
+      ['C','Maxfiylik',[['H','Yuqori'],['L','Past'],['N','Yo‘q']]],['I','Yaxlitlik',[['H','Yuqori'],['L','Past'],['N','Yo‘q']]],['A','Mavjudlik',[['H','Yuqori'],['L','Past'],['N','Yo‘q']]]];
+    var g=w.querySelector('.a02-cg'), sel={};
+    MET.forEach(function(m){ var l=document.createElement('label'); l.textContent=m[1]+' ('+m[0]+')'; var s=document.createElement('select');
+      m[2].forEach(function(o){ var op=document.createElement('option'); op.value=o[0]; op.textContent=o[0]+' — '+o[1]; s.appendChild(op); });
+      s.addEventListener('change',calc); l.appendChild(s); g.appendChild(l); sel[m[0]]=s; });
+    function roundup(x){ var i=Math.round(x*100000); return i%10000===0? i/100000 : (Math.floor(i/10000)+1)/10; }
+    function calc(){
+      var v={}; for(var k in sel) v[k]=sel[k].value; var ch=v.S==='C';
+      var AV={N:.85,A:.62,L:.55,P:.2}[v.AV], AC={L:.77,H:.44}[v.AC], PR={N:.85,L:ch?.68:.62,H:ch?.5:.27}[v.PR], UI={N:.85,R:.62}[v.UI], W={H:.56,L:.22,N:0};
+      var iss=1-(1-W[v.C])*(1-W[v.I])*(1-W[v.A]), imp=ch? 7.52*(iss-.029)-3.25*Math.pow(iss-.02,15) : 6.42*iss, ex=8.22*AV*AC*PR*UI;
+      var s= imp<=0?0:(ch? roundup(Math.min(1.08*(imp+ex),10)) : roundup(Math.min(imp+ex,10)));
+      var lab=s===0?'Yo‘q':s<4?'Past':s<7?'O‘rta':s<9?'Yuqori':'Kritik', col=s===0?'#6B8880':s<4?'#60A5FA':s<7?'#FBBF24':s<9?'#FB923C':'#FB7185';
+      var n=w.querySelector('.a02-n'); n.textContent=s.toFixed(1); n.style.color=col;
+      w.querySelector('.a02-s').textContent='Og‘irlik: '+lab+'   (Impact = '+Math.max(0,imp).toFixed(2)+', Exploitability = '+ex.toFixed(2)+')';
+      w.querySelector('.a02-v').textContent='CVSS:3.1/'+MET.map(function(m){return m[0]+':'+v[m[0]];}).join('/');
+      var b=w.querySelector('.a02-bar i'); b.style.width=(s*10)+'%'; b.style.background=col;
+    }
+    [].forEach.call(w.querySelectorAll('.a02-pr button'),function(b){ b.addEventListener('click',function(){ b.getAttribute('data-v').split('/').forEach(function(p){ var kv=p.split(':'); sel[kv[0]].value=kv[1]; }); calc(); }); });
+    calc();
+  })();
+  </script>
+
+  <div class="w-trials" data-title="Test on the calculator: predict first"><script type="application/json">
+  [{"t":"Tarmoqdan fizikka","task":"<p>Select the preset Run remote code without authentication, then change the AV from N to P (Physical).</p>","predict":{"q":"How does the ball change?","o":["Drops from 9.8 to 6.8","O‘zgarmaydi","10 ga chiqadi","0 ga tushadi"],"a":0},"result":"6,8 (O‘rta)","why":"If physical access is required, the probability of exploitation drops dramatically: AV decreases from 0.85 to 0.2."},
+   {"t":"Ko‘lam o‘zgarishi","task":"<p>Again, take the RCE preset and change S from U to C.</p>","predict":{"q":"Natija?","o":["10,0","9,8","8,1","7,5"],"a":0},"result":"10,0 (Kritik)","why":"When a vulnerability affects outside of its component (e.g., from container to host), the scale changes and the score increases."},
+   {"t":"Faqat mavjudlik","task":"<p>Select the preset of Different DoS</p>","predict":{"q":"Og‘irlik toifasi?","o":["Yuqori (7,5)","Kritik","Past","O‘rta"],"a":0},"result":"7,5 (Yuqori)","why":"C and I are unaffected, but can be terminated without authentication from the network critical to availability."}]
+  </script></div>
+
+  <div class="w-py" id="py-4" data-title="4 . Points from the CVSS vector" data-desc="The CVSS v3.1 vector in one row (for example, AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H). Calculate the score and get X.X Category (Categories: No, Low, Medium, High, Critical). Formula: ISS = 1−(1−C) ((1−I) ((1−A); Impact at S:U = 6.42·ISS, 7.52·(ISS−0.029) at S:C − 3.25·(ISS−0.02) ^15; Expl = 8.22·AV·AC·PR·UI; If Impact is ≤ 0, then 0 otherwise roundup ((min ((Impact+Expl, 10)) (S:C is multiplied by 1.08). Coefficients and roundup are given in the code." data-stdin="AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">
+  <script type="text/plain" class="kod">
+import math
+
+def roundup(x):
+    i = round(x * 100000)
+    return i / 100000.0 if i % 10000 == 0 else (math.floor(i / 10000) + 1) / 10.0
+
+AV = {"N": 0.85, "A": 0.62, "L": 0.55, "P": 0.2}
+AC = {"L": 0.77, "H": 0.44}
+PR_U = {"N": 0.85, "L": 0.62, "H": 0.27}
+PR_C = {"N": 0.85, "L": 0.68, "H": 0.5}
+UI = {"N": 0.85, "R": 0.62}
+CIA = {"H": 0.56, "L": 0.22, "N": 0.0}
+
+m = dict(q.split(":") for q in input().split("/"))
+# ballni hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H","out":"9.8 Kritik"},{"in":"AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N","out":"6.1 O‘rta","nom":"XSS, ko‘lam o‘zgaradi"},{"in":"AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H","out":"7.8 Yuqori"},{"in":"AV:P/AC:H/PR:H/UI:R/S:U/C:L/I:N/A:N","out":"1.6 Past"},{"in":"AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:N","out":"0.0 Yo‘q","nom":"ta’sir yo‘q"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+
+def roundup(x):
+    i = round(x * 100000)
+    return i / 100000.0 if i % 10000 == 0 else (math.floor(i / 10000) + 1) / 10.0
+
+AV = {"N": 0.85, "A": 0.62, "L": 0.55, "P": 0.2}
+AC = {"L": 0.77, "H": 0.44}
+PR_U = {"N": 0.85, "L": 0.62, "H": 0.27}
+PR_C = {"N": 0.85, "L": 0.68, "H": 0.5}
+UI = {"N": 0.85, "R": 0.62}
+CIA = {"H": 0.56, "L": 0.22, "N": 0.0}
+
+m = dict(q.split(":") for q in input().split("/"))
+ch = m["S"] == "C"
+iss = 1 - (1 - CIA[m["C"]]) * (1 - CIA[m["I"]]) * (1 - CIA[m["A"]])
+if ch:
+    imp = 7.52 * (iss - 0.029) - 3.25 * (iss - 0.02) ** 15
+else:
+    imp = 6.42 * iss
+pr = (PR_C if ch else PR_U)[m["PR"]]
+ex = 8.22 * AV[m["AV"]] * AC[m["AC"]] * pr * UI[m["UI"]]
+if imp <= 0:
+    s = 0.0
+elif ch:
+    s = roundup(min(1.08 * (imp + ex), 10))
+else:
+    s = roundup(min(imp + ex, 10))
+if s == 0:
+    t = "Yo‘q"
+elif s < 4:
+    t = "Past"
+elif s < 7:
+    t = "O‘rta"
+elif s < 9:
+    t = "Yuqori"
+else:
+    t = "Kritik"
+print(f"{s:.1f} {t}")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Influence on the CIA" data-sub="Topic 2.4">
+  <h2>Analyzing threats to privacy, integrity and existence</h2>
+  <p class="lead-p">Each threat impacts some feature of the CIA, but the degree of damage depends on the asset: integrity is paramount to a student's grade base; availability for test systems on exam day; privacy for medical records.</p>
+
+  <h3>Risk matrix</h3>
+  <div class="table-wrap"><div class="cap">Table 2.5 Probability × Effect (15) matrix and levels of risk</div>
+  <table><thead><tr><th>Ball (L × I)</th><th>Degree</th><th>Action</th></tr></thead><tbody>
+    <tr><td>1–4</td><td>Low</td><td>can be received, observed</td></tr>
+    <tr><td>5–9</td><td>O‘rta</td><td>planned measures</td></tr>
+    <tr><td>10–14</td><td>High</td><td>measures as soon as possible, notify the management</td></tr>
+    <tr><td>15–25</td><td>Critical</td><td>immediate measures</td></tr>
+  </tbody></table></div>
+  <div class="w-py" id="py-5" data-title="5 . Risk register is established by" data-desc="In the first row, there are n threats;L;I rows (L, I 1.5). Calculate Risk = L×I and degree (Table 2.5) and subtract threat:Danger (Grade) in decreasing order of risk (if equal to )." data-stdin="4\nDDoS;4;4\nLog o‘zgartirish;2;5\nCookie o‘g‘irlash;3;3\nFizik o‘g‘irlik;1;3">
+  <script type="text/plain" class="kod">
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nDDoS;4;4\nLog o‘zgartirish;2;5\nCookie o‘g‘irlash;3;3\nFizik o‘g‘irlik;1;3","out":"DDoS: 16 (Kritik)\nLog o‘zgartirish: 10 (Yuqori)\nCookie o‘g‘irlash: 9 (O‘rta)\nFizik o‘g‘irlik: 3 (Past)"},{"in":"3\nA;2;2\nB;5;3\nC;3;5","out":"B: 15 (Kritik)\nC: 15 (Kritik)\nA: 4 (Past)","nom":"teng xavf — kiritilish tartibi"},{"in":"2\nX;1;5\nY;5;1","out":"X: 5 (O‘rta)\nY: 5 (O‘rta)"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+reestr = []
+for _ in range(n):
+    nom, l, i = input().split(";")
+    reestr.append((nom, int(l) * int(i)))
+def daraja(x):
+    if x <= 4:
+        return "Past"
+    if x <= 9:
+        return "O‘rta"
+    if x <= 14:
+        return "Yuqori"
+    return "Kritik"
+for nom, x in sorted(reestr, key=lambda t: -t[1]):
+    print(f"{nom}: {x} ({daraja(x)})")
+  </script></div>
+
+  <h3>Detecting a distributed attack: password spraying</h3>
+  <p>The attacker doesn't have multiple passwords per account, <b>one or two passwords for multiple accounts</b> and the <b>from multiple IP addresses</b> Each server sees one or two errors in its logs and doesn't notice anything. Just reduce all the node logs, every multiple account <b>different IPs</b>An attack appears only when it is believed that an attempt has been made to access the account. It's a threat to privacy (account hijacking) and existence (account blocking).</p>
+  <div class="w-py" id="py-6" data-title="6. distributed log correlation" data-desc="In the first row, list n logins followed by a sequence of n login result (result: OK/FAIL), and in the last row, list k. For all nodes, count the number of FALSE IPs for each login. List no fewer than k logins in alphabetical order as login: m IP; otherwise No attack detected." data-stdin="7\nsrv1 10.1.1.1 aziz FAIL\nsrv2 10.1.1.2 aziz FAIL\nsrv3 10.1.1.3 aziz FAIL\nsrv1 10.1.1.4 malika FAIL\nsrv2 10.1.1.1 aziz FAIL\nsrv3 10.2.2.2 malika OK\nsrv1 10.1.1.5 aziz FAIL\n3">
+  <script type="text/plain" class="kod">
+n = int(input())
+yozuvlar = [input().split() for _ in range(n)]
+k = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"7\nsrv1 10.1.1.1 aziz FAIL\nsrv2 10.1.1.2 aziz FAIL\nsrv3 10.1.1.3 aziz FAIL\nsrv1 10.1.1.4 malika FAIL\nsrv2 10.1.1.1 aziz FAIL\nsrv3 10.2.2.2 malika OK\nsrv1 10.1.1.5 aziz FAIL\n3","out":"aziz: 4 ta IP"},{"in":"4\na 1.1.1.1 u1 FAIL\nb 2.2.2.2 u1 FAIL\nc 1.1.1.1 u2 FAIL\nd 3.3.3.3 u2 FAIL\n2","out":"u1: 2 ta IP\nu2: 2 ta IP"},{"in":"3\na 1.1.1.1 x FAIL\nb 1.1.1.1 x FAIL\nc 1.1.1.1 x FAIL\n2","out":"Hujum aniqlanmadi","nom":"bitta IP — purkash emas"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+yozuvlar = [input().split() for _ in range(n)]
+k = int(input())
+iplar = {}
+for tugun, ip, login, natija in yozuvlar:
+    if natija == "FAIL":
+        iplar.setdefault(login, set()).add(ip)
+topildi = sorted(l for l in iplar if len(iplar[l]) >= k)
+if topildi:
+    for l in topildi:
+        print(f"{l}: {len(iplar[l])} ta IP")
+else:
+    print("Hujum aniqlanmadi")
+  </script></div>
+
+  <div class="w-match" data-title="Threat → main vulnerability"><script type="application/json">
+  [["The event database cache is left open","Maxfiylik"],["Injured worker returns a false result","Yaxlitlik"],["Botnet completes the API gateway","Mavjudlik"],["Admin actions will not be logged","Non-repudiation"],["Upload from container to host","Avtorizatsiya (imtiyoz)"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Protective measures" data-sub="Subject 2.5 of the">
+  <h2>Developing appropriate protection measures for identified threats</h2>
+  <p class="lead-p">There are four types of risk responses: <b>softening</b> (the use of a cross), <b>transferring</b> (insurance, outsourcing), <b>receiving</b> (low risk, high cost) and <b>to delete</b> After the instrument is selected <b>residual risk</b> is considered.</p>
+
+  <div class="table-wrap"><div class="cap">Table 2.6 - Protection plan for UniLog (example)</div>
+  <table><thead><tr><th>Threat</th><th>STRIDE</th><th>Countermeasure</th><th>Type</th></tr></thead><tbody>
+    <tr><td>Fake JWT</td><td>S is</td><td>Compulsory verification of signature and term, key rotation</td><td>prevention of</td></tr>
+    <tr><td>DDoS</td><td>D. Other</td><td>rate limit, CDN/WAF, auto-switching</td><td>prevent + respond</td></tr>
+    <tr><td>Injured worker</td><td>T by</td><td>random recount, signature of the results</td><td>aniqlash</td></tr>
+    <tr><td>Listen to the channel</td><td>I to</td><td>TLS 1.3 or mTLS</td><td>prevention of</td></tr>
+    <tr><td>Out of the container</td><td>E and</td><td>Container without root, seccomp/AppArmor, patches</td><td>prevention of</td></tr>
+    <tr><td>Edit the log</td><td>T, R</td><td>append-only journal, hash chain, real time transmission to SIEM</td><td>aniqlash</td></tr>
+  </tbody></table></div>
+
+  <div class="w-py" id="py-7" data-title="7 . DDoS resilience and" data-desc="Input (each in a separate row): number of bots B, request rate per bot r, replication capacity per server c (requests/s), number of replicas n, filter efficiency (WAF) f (%; that's how much percent of attack traffic is discarded). Traffic reaching the server = B·r·(100−f)/100. If it doesn't exceed n·c gives Bratosh, otherwise Insufficient: You need at least X replicas (X = rounded up)." data-stdin="20000\n50\n100000\n4\n70">
+  <script type="text/plain" class="kod">
+import math
+B = int(input())
+r = int(input())
+c = int(input())
+n = int(input())
+f = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"20000\n50\n100000\n4\n70","out":"Trafik: 300000 so‘rov/s\nBardosh beradi"},{"in":"20000\n50\n100000\n2\n70","out":"Trafik: 300000 so‘rov/s\nYetarli emas: kamida 3 replika kerak"},{"in":"100000\n20\n150000\n5\n90","out":"Trafik: 200000 so‘rov/s\nBardosh beradi"},{"in":"50000\n30\n40000\n3\n0","out":"Trafik: 1500000 so‘rov/s\nYetarli emas: kamida 38 replika kerak","nom":"filtrsiz"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+B = int(input())
+r = int(input())
+c = int(input())
+n = int(input())
+f = int(input())
+trafik = B * r * (100 - f) // 100
+print(f"Trafik: {trafik} so‘rov/s")
+if trafik <= n * c:
+    print("Bardosh beradi")
+else:
+    print(f"Yetarli emas: kamida {math.ceil(trafik / c)} replika kerak")
+  </script></div>
+
+  <div class="w-order" data-title="Compilation of the threat model"><script type="application/json">
+  ["Assets and their valuation","Draw DFD and set confidence limits","Counting the number of STRIDE threats for each element","Identifying and assessing vulnerabilities with a CVSS/hazard matrix","Selection of measures and calculation of residual risk","Verify with Pentest and update the model"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Common mistakes" data-sub="Warning">
+  <h2>Common mistakes</h2>
+  <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
+    <tr><td>Mixing threat, vulnerability and risk</td><td>incorrect priority: open port is written as a threat</td><td>vulnerability → threat exploits it → risk = L × I</td></tr>
+    <tr><td>Accounting for external attackers only</td><td>internal worker, damaged node, supply chain is forgotten</td><td>drawing the boundaries of trust internally</td></tr>
+    <tr><td>Considering a CVSS score as a risk</td><td>environment and asset value are not taken into account</td><td>CVSS + significance of the asset + probability of exploitation</td></tr>
+    <tr><td>Analyze each node log separately</td><td>distributed attacks (burst, low and slow scan) are not visible</td><td>the central SIEM correlation</td></tr>
+    <tr><td>Calculate the risk to 0 after applying a parameter</td><td>false peace of mind</td><td>calculation and monitoring of residual risk</td></tr>
+    <tr><td>Build the threat model once</td><td>model becomes obsolete when new components and APIs are added</td><td>review each change</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Project">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: residual risk and protection plan</h3>
+    <p>For each threat, the probability is given as L, the impact I (15) and the effectiveness of the planned action e (%). Initial risk R = L×I, residual risk R′ = R·(100−e)/100 (with 1 room precision). List threats in decreasing order by R′ (in order of inclusion if equal to ) as nom: R -> R′. Then Acceptable: k/n (where R′ ≤ 4) and for the most dangerous residual threat. <span class="xp">+ 50 of XP</span></p>
+    <div class="w-py" id="py-8" data-title="Residual risk" data-stdin="4\nDDoS;4;4;75\nSoxta JWT;3;5;90\nZararlangan ishchi;2;5;40\nKanalni tinglash;3;4;95" data-rows="14">
+    <script type="text/plain" class="kod">
+n = int(input())
+# davom ettiring
+    </script>
+    <script type="application/json" class="testlar">[{"in":"4\nDDoS;4;4;75\nSoxta JWT;3;5;90\nZararlangan ishchi;2;5;40\nKanalni tinglash;3;4;95","out":"Zararlangan ishchi: 10 -> 6.0\nDDoS: 16 -> 4.0\nSoxta JWT: 15 -> 1.5\nKanalni tinglash: 12 -> 0.6\nQabul qilinadigan: 3/4\nUstuvor: Zararlangan ishchi"},{"in":"2\nA;5;5;0\nB;1;1;0","out":"A: 25 -> 25.0\nB: 1 -> 1.0\nQabul qilinadigan: 1/2\nUstuvor: A","nom":"chorasiz"},{"in":"2\nX;2;2;50\nY;4;1;50","out":"X: 4 -> 2.0\nY: 4 -> 2.0\nQabul qilinadigan: 2/2\nUstuvor: X","nom":"teng qoldiq"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+t = []
+for _ in range(n):
+    nom, l, i, e = input().split(";")
+    r = int(l) * int(i)
+    rq = r * (100 - int(e)) / 100
+    t.append((nom, r, rq))
+t.sort(key=lambda x: -x[2])
+for nom, r, rq in t:
+    print(f"{nom}: {r} -> {rq:.1f}")
+print(f"Qabul qilinadigan: {sum(1 for x in t if x[2] <= 4)}/{n}")
+print("Ustuvor:", t[0][0])
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Reinforcement" data-sub="Exercises">
+  <h2>Reinforcement</h2>
+  <div class="w-quiz" data-title="5 questions"><script type="application/json">
+  [{"q":"The attacker deleted his audit log entries Based on STRIDE:","o":["Tampering (and consequently Repudiation)","Spoofing","Information disclosure","Elevation of privilege"],"a":0,"e":"Jurnalni o‘zgartirish — T; oqibatda amalni isbotlab bo‘lmaydi — R."},
+   {"q":"According to the STRIDE-per-element rule, which categories are included in a data stream?","o":["T, I, D","S, R","S, T, R, I, D, E","T, R, I, D"],"a":0,"e":"In a data stream, information can be modified, read or interrupted."},
+   {"q":"AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H vektorining CVSS v3.1 balli:","o":["9,8","10,0","7,5","8,8"],"a":0,"e":"Run remote code without traditional authentication."},
+   {"q":"L = 3, I = 4 bo‘lsa xavf darajasi (2.5-jadval):","o":["Yuqori (12)","O‘rta","Kritik","Past"],"a":0,"e":"12 — 10–14 oralig‘ida."},
+   {"q":"When can a password spray attack be detected?","o":["Combining all the node logs and counting different IP addresses for each login","Viewing one server log","Faqat firewall’da","Antivirus bilan"],"a":0,"e":"In each node, the trace appears only in the correlation."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Review questions" data-sub="Q&A">
+  <h2>Review questions</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Differentiate the concepts of threat, vulnerability, attack vector and risk by example.</summary><p>Vulnerability open Redis port; threat data theft; attack vector direct connection to the Internet; risk likelihood of this × damage.</p></details>
+    <details class="qa"><summary>What are the steps in the threat modeling process?</summary><p>The system is described (assets, DFD), threats are identified (STRIDE), evaluated (CVSS, matrix), measures taken, verified and updated.</p></details>
+    <details class="qa"><summary>What characteristic does each letter of STRIDE correspond to?</summary><p>C is authenticity, T is integrity, R is non-repudiation, I is privacy, D is presence, E is authorization.</p></details>
+    <details class="qa"><summary>What is a confidence limit, and why does it matter?</summary><p>A line where the confidence level fluctuates; when data crosses this line, it needs to be verified This is where most threats are.</p></details>
+    <details class="qa"><summary>What are the metrics that determine a CVSS baseline score?</summary><p>AV, AC, PR, UI, S and C, I, A. The result is 010, the quality categories are: none, low, medium, high, critical.</p></details>
+    <details class="qa"><summary>What are the additional threats inherent in a distributed system?</summary><p>Byzantine nodes, race conditions, side channels between tenants, cascading failure, attacks from multiple sources (botnet, spray).</p></details>
+    <details class="qa"><summary>Name four types of reactions to danger.</summary><p>Softening, transferring, receiving, and destroying (renouncing risky activities).</p></details>
+    <details class="qa"><summary>What is residual risk and how is it calculated?</summary><p>Risk remaining after measures are applied; in the simplified model , R′ = R·(1 − efficiency).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Independent work" data-sub="Assignment">
+  <h2>Independent work</h2>
+  <p>The subject of independent education in the science program is: <b>Parallel computing in information security: IDS/IPS, SIEM and network monitoring</b> (8 hours)</p>
+  <ol class="num-list">
+    <li>Draw a DFD for your system, define confidence limits and write at least 10 threats per STRIDE-per-element.</li>
+    <li>Give a risk matrix and CVSS vector (if there is a vulnerability) for the top 5 threats, calculate measures and residual risks.</li>
+    <li>How are IDS/IPS and SIEM in the system <b>parallel to</b> Describe how it works: sensors, flow separation, correlation nodes; show which distributed attack is the only correlation approach as in task 6.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual assignment"><script type="application/json">
+  ["HEMIS portal of the University and its distributed database","Mobile banking app and microservices","Smart lighting network of cities (IoT nodes)","Online exam platform (with a proctoring)","The cloud-based electronic card system of the Medical Center","Taxi order service (with driver and passenger attachments)","Cluster of DNS servers from the provider","Kriptovalyuta birjasi","Portal of state services (access through ID)","Corporate mail and document exchange","Video surveillance cameras and central storage","The scientific GPU cluster (student tasks)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
+  <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
+    <tr><td>DFD is correct, confidence limits are set, ≥10 STRIDE threat</td><td>2</td></tr>
+    <tr><td>Risk matrix and CVSS are correct, residual risk is calculated</td><td>1</td></tr>
+    <tr><td>IDS/SIEM parallel architecture and an example of correlation</td><td>1</td></tr>
+    <tr><td>Reports, measures are justified</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Summary" data-sub="Wrap-up">
+  <h2>Summary</h2>
+  <div class="takeaways">
+    <div><b>The process</b>Threats are defined as the following: Description → threats → assessment → measures → verification.</div>
+    <div><b>STRIDE</b>It's called S-authenticity, T-secrecy, R-proof, I-confidentiality, D-presence and E-preference.</div>
+    <div><b>Per-element is</b>External: SR, process is STRIDE, warehouse is TRID, flow is TID.</div>
+    <div><b>The attack secret</b>Open ports, APIs, trust boundaries audit with parallel scanning.</div>
+    <div><b>CVSS</b>AV, AC, PR, UI, S, C/I/A → 010; 9.0+ is critical.</div>
+    <div><b>The Danger</b>L × I matrix; the asset value is important.</div>
+    <div><b>Correlation between</b>Distributed attacks are only visible when all node logs are combined.</div>
+    <div><b>Other instruments</b>Soften, pass, accept, eliminate; keep an eye on the residual risk.</div>
+  </div>
+</section>
+<section class="final" id="natija">
+  <h2>Your lesson results</h2>
+  <p style="color:var(--text-2);margin:0">Your results are saved in this browser. Read all the sections and complete the exercises and assignments.</p>
+  <div class="stats" id="finalStats"></div>
+  <div id="finalList" class="row"></div>
+  <h3>My personal notes</h3>
+  <div class="notes-box"></div>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
+</section>
+<nav class="pager"><a class="prev" href="01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"><small>← Previous lesson</small><b>Exercise 1.Introduction to parallel and distributed computing in information security. Identify the main components of a parallel and distributed computation environment. Explore data exchange and computational processes between nodes of a distributed system. Establishing and monitoring the performance of a simple distributed computing environment. Identify basic security requirements that may arise in the system</b></a><a class="next" href="03_Steganografiya_raqamli_malumotlarni_yashirish_usullari_Raqaml.html"><small>Next class →</small><b>Exercise 3: Steganography: methods of hiding digital information. Study the process of placing hidden information in a digital image. Placing data into a digital image using steganographic techniques such as LSB. Analyzing the size and visual quality of the produced stego-image. Evaluation of concealment capacity and efficiency of steganographic method</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the Science Program of Parallel and Distributed Computing in Information Security (AXPTH2204) <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">: home: Home page · eduhakimov.github.io</a></footer>
+</main>
+</div>
+<button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
+<script>
+/* ===== Dasturlash asoslari — interaktiv dars dvigateli ===== */
+(function(){
+"use strict";
+var META = {};
+try{ META = JSON.parse(document.getElementById('lesson-meta').textContent); }catch(e){}
+var LID = 'ph26:' + (META.id || location.pathname);
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem(LID+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set:function(k,v){ try{ localStorage.setItem(LID+':'+k, JSON.stringify(v)); }catch(e){} }
+};
+window.KG = {store:store, meta:META, toast:toast, shuffle:shuffle, prefix:'ph26:', setScore:function(a,b,c,d){setScore(a,b,c,d);}, refresh:function(){renderFinal();}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+function readJSON(w){ var s=w.querySelector('script[type="application/json"]'); if(!s) return null; try{return JSON.parse(s.textContent);}catch(e){ console.error('JSON xato', w, e); return null;} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var tt;
+function toast(msg){ var t=$('.toast'); if(!t){t=el('div','toast');document.body.appendChild(t);} t.innerHTML=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* ---- theme ---- */
+var root=document.documentElement;
+function applyTheme(t){ root.setAttribute('data-theme',t); try{localStorage.setItem('ph26:theme',t);}catch(e){} }
+var savedTheme='dark'; try{savedTheme=localStorage.getItem('ph26:theme')||'dark';}catch(e){}
+applyTheme(savedTheme);
+var tb=$('#themeBtn'); if(tb) tb.addEventListener('click',function(){applyTheme(root.getAttribute('data-theme')==='light'?'dark':'light');});
+
+/* ---- scores registry ---- */
+var SCORES = {}; // id -> {got,total,label}
+function setScore(id,got,total,label){ SCORES[id]={got:got,total:total,label:label}; store.set('score:'+id,SCORES[id]); renderFinal(); }
+
+/* ---- sections & toc ---- */
+var secs=$$('main .sec');
+var tocList=$('#tocList');
+secs.forEach(function(s,i){
+  if(!s.id) s.id='s'+(i+1);
+  var h=s.querySelector('h2');
+  if(h && !s.querySelector('.sec-head')){
+    var head=el('div','sec-head');
+    var no=el('div','sec-no', s.getAttribute('data-no') || String(i+1));
+    var wrap=el('div');
+    if(s.dataset.sub){ wrap.appendChild(el('span','sec-sub',esc(s.dataset.sub))); }
+    h.parentNode.insertBefore(head,h); wrap.appendChild(h); head.appendChild(no); head.appendChild(wrap);
+  }
+  if(tocList){
+    var a=el('a',null,'<span class="dot">✓</span><span>'+esc(s.dataset.toc || (h?h.textContent:'Section'))+'</span>');
+    a.href='#'+s.id; a.dataset.for=s.id; tocList.appendChild(a);
+  }
+});
+var seen=store.get('seen',{}); store.set('secTotal',secs.length);
+function markSeen(id){ if(!seen[id]){ seen[id]=1; store.set('seen',seen); } var a=$('.toc a[data-for="'+id+'"]'); if(a) a.classList.add('seen'); updateTocProg(); }
+function updateTocProg(){ var n=secs.filter(function(s){return seen[s.id];}).length; var p=secs.length?Math.round(n/secs.length*100):0; var b=$('#tocBar'); if(b) b.style.width=p+'%'; var t=$('#tocPct'); if(t) t.textContent=n+' / '+secs.length+' sections'; renderFinal(); }
+Object.keys(seen).forEach(function(id){var a=$('.toc a[data-for="'+id+'"]'); if(a)a.classList.add('seen');});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ $$('.toc a').forEach(function(a){a.classList.toggle('active',a.dataset.for===e.target.id);}); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var s=e.target; s._t=setTimeout(function(){markSeen(s.id);},2500);} else { clearTimeout(e.target._t);} }); },{threshold:.35});
+  secs.forEach(function(s){io2.observe(s);});
+}
+updateTocProg();
+var toc=$('.toc'), scrim=$('.scrim');
+var tg=$('#tocBtn'); if(tg) tg.addEventListener('click',function(){toc.classList.add('open');scrim.classList.add('show');});
+if(scrim) scrim.addEventListener('click',function(){toc.classList.remove('open');scrim.classList.remove('show');});
+$$('.toc a').forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');scrim&&scrim.classList.remove('show');});});
+
+/* read progress + to top */
+var rp=$('.read-progress'), top=$('.to-top');
+window.addEventListener('scroll',function(){ var h=document.documentElement; var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100; if(rp) rp.style.width=p+'%'; if(top) top.classList.toggle('show',h.scrollTop>900); },{passive:true});
+if(top) top.addEventListener('click',function(){window.scrollTo({top:0});});
+
+/* ---- tabs ---- */
+$$('.tabs').forEach(function(t){
+  var tabs=$$(':scope > .tab',t); var list=el('div','tab-list'); list.setAttribute('role','tablist');
+  tabs.forEach(function(tab,i){ var b=el('button','tab-btn',esc(tab.dataset.label||('Tab '+(i+1)))); b.type='button'; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===i); list.children[j].setAttribute('aria-selected',j===i);}); });
+    list.appendChild(b); });
+  t.insertBefore(list,t.firstChild); if(tabs.length){tabs[0].classList.add('on'); list.children[0].setAttribute('aria-selected','true');}
+});
+/* ---- qa numbering ---- */
+$$('.qa-list').forEach(function(l){ $$('details.qa',l).forEach(function(d,i){ var s=d.querySelector('summary'); if(s) s.setAttribute('data-n',i+1); }); });
+$$('details.qa, details.acc').forEach(function(d){ var s=d.querySelector('summary'); if(!s) return; if(!d.querySelector('.acc-body')){ var b=el('div','acc-body'); while(s.nextSibling) b.appendChild(s.nextSibling); d.appendChild(b);} });
+
+/* ---- widget shell helper ---- */
+var wcount=0;
+function shell(w,badge,defTitle){
+  wcount++; var id=w.id||('w'+wcount); w.id=id; w.classList.add('widget');
+  var head=el('div','w-head','<span class="w-badge">'+esc(badge)+'</span><span class="w-title">'+esc(w.dataset.title||defTitle)+'</span><span class="w-score"></span>');
+  w.insertBefore(head,w.firstChild);
+  if(w.dataset.desc){ head.insertAdjacentElement('afterend',el('p','w-desc',w.dataset.desc)); }
+  return id;
+}
+
+/* ---- QUIZ ---- */
+$$('.w-quiz').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Test','Test your knowledge');
+  var body=el('div'); w.appendChild(body);
+  var L='ABCDEFG'; var answers=[]; var cur=0;
+  var items=data.map(function(q,qi){
+    var it=el('div','q-item'); it.innerHTML='<div class="q-num">Question '+(qi+1)+' / '+data.length+'</div><div class="q-text">'+q.q+'</div>';
+    var opts=el('div','q-opts'); var order=shuffle(q.o.map(function(o,i){return i;}));
+    order.forEach(function(oi,k){ var b=el('button','q-opt','<span class="k">'+L[k]+'</span><span>'+q.o[oi]+'</span>'); b.type='button'; b.dataset.i=oi;
+      b.addEventListener('click',function(){ if(answers[qi]!=null) return; answers[qi]=oi;
+        $$('.q-opt',opts).forEach(function(x){x.disabled=true; if(+x.dataset.i===q.a) x.classList.add('right');});
+        if(oi!==q.a) b.classList.add('wrong');
+        var fb=it.querySelector('.fb'); fb.className='fb show '+(oi===q.a?'ok':'no'); fb.innerHTML=(oi===q.a?'<b>Correct!</b> ':'<b>Incorrect.</b> ')+(q.e||'');
+        dots(); nextBtn.disabled=false; upd(); });
+      opts.appendChild(b); });
+    it.appendChild(opts); it.appendChild(el('div','fb')); body.appendChild(it); return it; });
+  var nav=el('div','q-nav'); var dotsEl=el('div','q-dots'); var prevBtn=el('button','btn sm','← Previous'); var nextBtn=el('button','btn sm primary','Next →');
+  prevBtn.type=nextBtn.type='button';
+  nav.appendChild(prevBtn); nav.appendChild(dotsEl); nav.appendChild(nextBtn); w.appendChild(nav);
+  var res=el('div','q-result'); w.appendChild(res);
+  function dots(){ dotsEl.innerHTML=''; data.forEach(function(q,i){ var d=el('i'); if(answers[i]!=null) d.className=answers[i]===q.a?'ok':'no'; if(i===cur) d.classList.add('cur'); dotsEl.appendChild(d); }); }
+  function show(i){ cur=i; items.forEach(function(x,j){x.classList.toggle('on',j===i);}); prevBtn.disabled=i===0; nextBtn.disabled=answers[i]==null; nextBtn.textContent=i===data.length-1?'Result':'Next →'; dots(); }
+  function upd(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var done=answers.filter(function(a){return a!=null;}).length; $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'Test'); }
+  function finish(){ var got=answers.filter(function(a,i){return a===data[i].a;}).length; var p=Math.round(got/data.length*100);
+    items.forEach(function(x){x.classList.remove('on');}); nav.style.display='none';
+    var msg=p>=86?'Excellent! You have mastered the topic well.':p>=71?'Good result. Review the questions you got wrong.':p>=56?'Satisfactory. Read the topic through once more.':'Reread the topic and take the test again.';
+    res.innerHTML='<div class="q-ring" style="--p:'+p+'"><span>'+p+'%</span></div><h3 style="margin:0">'+got+' correct answers (out of '+data.length+')</h3><p style="color:var(--text-2)">'+msg+'</p><button class="btn" type="button">↻ Try again</button>';
+    res.classList.add('on'); res.querySelector('button').addEventListener('click',reset); }
+  function reset(){ answers=[]; res.classList.remove('on'); nav.style.display=''; items.forEach(function(it){ $$('.q-opt',it).forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');}); var fb=it.querySelector('.fb'); fb.className='fb'; var o=it.querySelector('.q-opts'); shuffle($$('.q-opt',o)).forEach(function(b,k){ b.querySelector('.k').textContent=L[k]; o.appendChild(b);}); }); $('.w-score',w).textContent=''; show(0); }
+  prevBtn.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  nextBtn.addEventListener('click',function(){ if(cur<data.length-1) show(cur+1); else finish(); });
+  var prev=store.get('score:'+id,null); if(prev){ SCORES[id]=prev; $('.w-score',w).textContent='Previous result: '+prev.got+' / '+prev.total; }
+  show(0);
+});
+
+/* ---- TRUE / FALSE ---- */
+$$('.w-tf').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'True / False','Is the statement true?');
+  var got=0, done=0;
+  data.forEach(function(d){ var it=el('div','tf-item','<div class="tf-s">'+d.s+'</div><div class="tf-b"><button class="btn sm" type="button" data-v="1">True</button><button class="btn sm" type="button" data-v="0">False</button></div><div class="tf-e"></div>');
+    $$('button',it).forEach(function(b){ b.addEventListener('click',function(){ if(it.dataset.done) return; it.dataset.done=1; done++; var ok=(b.dataset.v==='1')===!!d.a; if(ok)got++; it.classList.add(ok?'ok':'no'); b.classList.add('primary');
+      $$('button',it).forEach(function(x){x.disabled=true;}); it.querySelector('.tf-e').innerHTML=(ok?'✓ ':'✕ ')+'<b>'+(d.a?'True':'Incorrect')+'.</b> '+(d.e||'');
+      $('.w-score',w).textContent=got+' / '+data.length; if(done===data.length) setScore(id,got,data.length,w.dataset.title||'True/False'); }); });
+    w.appendChild(it); });
+  var r=el('button','btn sm','↻ Again'); r.type='button'; r.style.marginTop='8px'; r.addEventListener('click',function(){ got=0;done=0; $$('.tf-item',w).forEach(function(it){ delete it.dataset.done; it.classList.remove('ok','no'); $$('button',it).forEach(function(x){x.disabled=false;x.classList.remove('primary');}); }); $('.w-score',w).textContent=''; }); w.appendChild(r);
+});
+
+/* ---- MATCH ---- */
+$$('.w-match').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Matching','Find the pair');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Click an item in the left column, then the matching item in the right column.'));
+  var cols=el('div','match-cols'); var L=el('div','mc'), R=el('div','mc'); cols.appendChild(L); cols.appendChild(R); w.appendChild(cols);
+  var fb=el('div','fb'); w.appendChild(fb);
+  var sel=null, matched=0, errors=0;
+  function build(){ L.innerHTML='';R.innerHTML=''; sel=null; matched=0; errors=0; fb.className='fb'; $('.w-score',w).textContent='';
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][0]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; $$('.m-item',L).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel'); sel=b; }); L.appendChild(b); });
+    shuffle(data.map(function(p,i){return i;})).forEach(function(i){ var b=el('button','m-item',data[i][1]); b.type='button'; b.dataset.i=i; b.addEventListener('click',function(){ if(b.disabled)return; if(!sel){ toast('Pick from the left column first'); return; }
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove('sel'); sel.classList.add('done'); b.classList.add('done'); sel.disabled=b.disabled=true; sel=null; matched++;
+        $('.w-score',w).textContent=matched+' / '+data.length;
+        if(matched===data.length){ var g=Math.max(0,data.length-errors); fb.className='fb show ok'; fb.innerHTML='<b>Well done!</b> Everything is matched. Mistakes: '+errors+'. <button class="btn sm" type="button">↻ Qayta</button>'; fb.querySelector('button').addEventListener('click',build); setScore(id,g,data.length,w.dataset.title||'Matching'); }
+      } else { errors++; b.classList.add('shake'); setTimeout(function(){b.classList.remove('shake');},420); } }); R.appendChild(b); });
+  }
+  build();
+});
+
+/* ---- ORDER ---- */
+$$('.w-order').forEach(function(w){
+  var data=readJSON(w); if(!data) return; var id=shell(w,'Sequence','Put in the correct order');
+  if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','Drag the items or use the ↑ ↓ buttons to put them in the right order, then click “Check”.'));
+  var ul=el('ul','ord-list'); w.appendChild(ul);
+  var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','Check'), rs=el('button','btn sm','↻ Shuffle'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
+  var fb=el('div','fb'); w.appendChild(fb); var dragEl=null;
+  function build(){ ul.innerHTML=''; fb.className='fb'; var idx=shuffle(data.map(function(d,i){return i;})); if(data.length>2 && idx.every(function(v,i){return v===i;})) idx.reverse();
+    idx.forEach(function(i){ var li=el('li',null,'<span class="grip">⋮⋮</span><span class="t">'+data[i]+'</span><span class="mv"><button type="button" aria-label="Yuqoriga">↑</button><button type="button" aria-label="Pastga">↓</button></span>'); li.dataset.i=i; li.draggable=true;
+      var bs=$$('.mv button',li); bs[0].addEventListener('click',function(){ if(li.previousElementSibling) ul.insertBefore(li,li.previousElementSibling); clr(); }); bs[1].addEventListener('click',function(){ if(li.nextElementSibling) ul.insertBefore(li.nextElementSibling,li); clr(); });
+      li.addEventListener('dragstart',function(){dragEl=li;li.classList.add('drag');}); li.addEventListener('dragend',function(){li.classList.remove('drag');dragEl=null;clr();});
+      li.addEventListener('dragover',function(e){ e.preventDefault(); if(!dragEl||dragEl===li) return; var r=li.getBoundingClientRect(); ul.insertBefore(dragEl, (e.clientY-r.top)>r.height/2?li.nextSibling:li); });
+      ul.appendChild(li); }); }
+  function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
+  chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
+    fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>Correct order!</b> Great job.':'<b>'+got+' / '+data.length+'</b> items are in the right place. Rearrange the ones marked in red.';
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'Sequence'); });
+  rs.addEventListener('click',build); build();
+});
+
+/* ---- FLIP CARDS ---- */
+$$('.w-flip').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
+  var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
+  data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
+  var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
+  a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
+  row.appendChild(a);row.appendChild(b);row.appendChild(s); w.appendChild(row);
+});
+
+/* ---- KEYBOARD TRAINER ---- */
+$$('.w-kbd').forEach(function(w){
+  var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
+  var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
+  var stats=el('div','kt-stats'); w.appendChild(stats);
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  w.appendChild(tbl);
+  function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
+    var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
+    box.innerHTML='<div class="q-num">Which key?</div><div class="kt-q">'+d.d+'</div>'; var o=el('div','kt-opts'); box.appendChild(o);
+    opts.forEach(function(k){ var b=el('button',null,esc(k)); b.type='button'; b.addEventListener('click',function(){ total++; var ok=k===d.k; if(ok){right++;streak++;best=Math.max(best,streak);} else streak=0;
+      $$('button',o).forEach(function(x){x.disabled=true; if(x.textContent===d.k) x.classList.add('right');}); if(!ok) b.classList.add('wrong');
+      upd(); setTimeout(next, ok?650:1500); }); o.appendChild(b); }); }
+  function upd(){ stats.innerHTML='<span>Correct: <b>'+right+'</b> / '+total+'</span><span>Streak: <b>'+streak+'</b></span><span>Best: <b>'+best+'</b></span>'; $('.w-score',w).textContent=total?Math.round(right/total*100)+'%':''; if(total>=data.length) setScore(id,Math.min(right,data.length),data.length,w.dataset.title||'Keyboard shortcuts'); }
+  upd(); next();
+});
+
+/* ---- HOTSPOT MAP ---- */
+$$('.w-hotspot').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Interface map','Click the dots to explore');
+  var svg=w.querySelector('svg'); var wrap=el('div','hs-wrap'); if(svg){ svg.parentNode.insertBefore(wrap,svg); wrap.appendChild(svg); } else w.appendChild(wrap);
+  var info=el('div','hs-info','<b>Pick a dot</b><p>Click the numbered dots on the image — what each element does will appear here.</p>'); w.appendChild(info);
+  var cnt=0;
+  data.forEach(function(d,i){ var b=el('button','hs-dot',String(i+1)); b.type='button'; b.style.left=d.x+'%'; b.style.top=d.y+'%'; b.title=d.t.replace(/<[^>]+>/g,'');
+    b.addEventListener('click',function(){ $$('.hs-dot',wrap).forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); if(!b.dataset.s){b.dataset.s=1;cnt++;} b.classList.add('seen'); info.innerHTML='<b>'+(i+1)+'. '+d.t+'</b><p>'+d.d+'</p>'; $('.w-score',w).textContent=cnt+' / '+data.length+' learned'; });
+    wrap.appendChild(b); });
+});
+
+/* ---- VARIANT PICKER ---- */
+$$('.w-variant').forEach(function(w){
+  var data=readJSON(w); if(!data) return; shell(w,'Individual assignment','Find your variant');
+  var inp=el('div','vp-in','<label for="'+w.id+'n">Your number in the class register:</label><input id="'+w.id+'n" type="number" min="1" max="99" placeholder="e.g., 7"><button class="btn primary sm" type="button">Show</button>');
+  var out=el('div','vp-out'); var grid=el('div','vp-grid'); w.appendChild(inp); w.appendChild(out); w.appendChild(grid);
+  data.forEach(function(v,i){ grid.appendChild(el('div',null,'<b>'+(i+1)+'</b>'+v)); });
+  function go(){ var n=parseInt(inp.querySelector('input').value,10); if(!n||n<1){toast('Enter a number');return;} var k=(n-1)%data.length; out.innerHTML='<div class="vn">Your variant — '+(k+1)+'</div><div class="vt">'+data[k]+'</div>'+(n>data.length?'<p style="margin:.4em 0 0;color:var(--text-2);font-size:.88rem">'+n+' — as the list repeats, this number matches variant '+(k+1)+'.</p>':''); out.classList.add('on'); $$('div',grid).forEach(function(d,i){d.classList.toggle('hl',i===k);}); store.set('variant',n); }
+  inp.querySelector('button').addEventListener('click',go); inp.querySelector('input').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  var sv=store.get('variant',null); if(sv){ inp.querySelector('input').value=sv; go(); }
+});
+
+/* ---- STEPS ---- */
+$$('ol.steps').forEach(function(ol,oi){
+  var key='steps'+oi; var st=store.get(key,{});
+  $$(':scope > li',ol).forEach(function(li,i){ var title=li.querySelector('.st-title'); if(!title) return; var b=el('button','st-check','Done'); b.type='button'; title.appendChild(b);
+    function set(v){ li.classList.toggle('done',v); b.textContent=v?'✓ Done':'Done'; }
+    set(!!st[i]); b.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); set(st[i]); renderFinal(); }); });
+});
+
+/* ---- CHECKLIST ---- */
+$$('ul.checklist').forEach(function(ul,ci){
+  var key='cl'+ci; var st=store.get(key,{}); var items=$$(':scope > li',ul); var hasPts=items.some(function(li){return li.dataset.pts;});
+  var sum=el('div','cl-sum','<span class="v"></span><div class="bar"><i></i></div>'); ul.insertAdjacentElement('afterend',sum);
+  function upd(){ var tot=0,got=0,n=0; items.forEach(function(li,i){ var p=+(li.dataset.pts||1); tot+=p; if(st[i]){got+=p;n++;} }); sum.querySelector('.v').textContent=hasPts?(got+' / '+tot+' pts'):(n+' / '+items.length+' done'); sum.querySelector('i').style.width=(tot?got/tot*100:0)+'%'; renderFinal(); }
+  items.forEach(function(li,i){ /* li matnini bitta flex bandga o‘raymiz: ichidagi <code>/<b> alohida flex bo‘lib qolmasin (telefonda toshib ketadi) */
+    var ct=document.createElement('span'); ct.className='ct'; while(li.firstChild) ct.appendChild(li.firstChild); li.appendChild(ct);
+    li.insertAdjacentHTML('afterbegin','<span class="box">✓</span>'); if(li.dataset.pts) li.insertAdjacentHTML('beforeend','<span class="pts">'+li.dataset.pts+' pts</span>'); li.classList.toggle('on',!!st[i]);
+    li.addEventListener('click',function(){ st[i]=!st[i]; store.set(key,st); li.classList.toggle('on',st[i]); upd(); }); });
+  upd();
+});
+
+/* ---- JADVALLAR: .table-wrap siz jadvalni o‘rash (telefonda gorizontal aylantiriladi, sahifa toshmaydi) ---- */
+$$('table').forEach(function(t){ if(t.closest('.table-wrap,.widget,.pyw,pre')) return; var w=el('div','table-wrap',''); t.parentNode.insertBefore(w,t); w.appendChild(t); });
+
+/* ---- TIMER ---- */
+$$('.timer').forEach(function(t){
+  var mins=+(t.dataset.min||10); var left=mins*60, iv=null;
+  t.innerHTML='<span>⏱</span><span class="tv"></span><button class="btn sm" type="button">Start</button><button class="btn sm" type="button">↻</button>'+(t.dataset.label?'<span style="color:var(--text-2);font-size:.88rem">'+esc(t.dataset.label)+'</span>':'');
+  var tv=t.querySelector('.tv'), bs=$$('button',t);
+  function r(){ var m=Math.floor(left/60), s=left%60; tv.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; tv.style.color=left<60?'var(--bad)':''; }
+  bs[0].addEventListener('click',function(){ if(iv){clearInterval(iv);iv=null;bs[0].textContent='Continue';return;} bs[0].textContent='Pause'; iv=setInterval(function(){ left--; r(); if(left<=0){clearInterval(iv);iv=null;bs[0].textContent='Start';toast('⏰ Time’s up!');left=0;} },1000); });
+  bs[1].addEventListener('click',function(){ clearInterval(iv); iv=null; left=mins*60; bs[0].textContent='Start'; r(); }); r();
+});
+
+/* ---- NOTES ---- */
+$$('.notes-box').forEach(function(n,i){
+  var key='notes'+i; n.innerHTML='<textarea placeholder="Shu darsdan o\'zingiz uchun eslatmalar, savollar va g\'oyalarni yozing — ular shu brauzerda saqlanib qoladi."></textarea><div class="saved"></div>';
+  var ta=n.querySelector('textarea'), sv=n.querySelector('.saved'); ta.value=store.get(key,''); var to;
+  ta.addEventListener('input',function(){ clearTimeout(to); sv.textContent='Saving…'; to=setTimeout(function(){ store.set(key,ta.value); sv.textContent='✓ Saved'; },500); });
+});
+
+/* ---- FINAL PANEL ---- */
+function renderFinal(){
+  var f=$('#finalStats'); if(!f) return;
+  var ids=Object.keys(SCORES); var got=0,tot=0; ids.forEach(function(k){got+=SCORES[k].got; tot+=SCORES[k].total;});
+  var n=secs.filter(function(s){return seen[s.id];}).length;
+  var stepsDone=0, stepsTot=0; $$('ol.steps > li').forEach(function(li){ if(li.querySelector('.st-check')){stepsTot++; if(li.classList.contains('done'))stepsDone++;} });
+  var widgets=$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd').length+$$('.w-py').filter(function(w){return w.querySelector('script.testlar');}).length+$$('.w-sql').filter(function(w){return w.querySelector('script.yechim');}).length+$$('.w-web').filter(function(w){return w.querySelector('script.talablar');}).length;
+  var html='<div class="stat"><b>'+n+' / '+secs.length+'</b><span>sections read</span></div>'+
+    '<div class="stat"><b>'+ids.length+' / '+widgets+'</b><span>exercises completed</span></div>'+
+    '<div class="stat"><b>'+(tot?Math.round(got/tot*100):0)+'%</b><span>overall exercise score</span></div>';
+  if(stepsTot) html+='<div class="stat"><b>'+stepsDone+' / '+stepsTot+'</b><span>practical steps completed</span></div>';
+  f.innerHTML=html;
+  var list=$('#finalList'); if(list){ list.innerHTML=ids.map(function(k){var s=SCORES[k]; return '<span class="chip">'+esc(s.label)+': <b>'+s.got+'/'+s.total+'</b></span>';}).join(' '); }
+}
+$$('.w-quiz,.w-tf,.w-match,.w-order,.w-kbd,.w-py,.w-sql,.w-web').forEach(function(w){ if(!w.id) return; var p=store.get('score:'+w.id,null); if(p) SCORES[w.id]=p; });
+renderFinal();
+var rb=$('#resetBtn'); if(rb) rb.addEventListener('click',function(){ if(!confirm('Delete all results and marks for this lesson?')) return; try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(LID+':')===0) localStorage.removeItem(k); }); }catch(e){} location.reload(); });
+var pb=$('#printBtn'); if(pb) pb.addEventListener('click',function(){window.print();});
+})();
+
+/* ---- SINOV ISHLARI (w-trials) — Bashorat → Kuzatish → Izoh ---- */
+(function(){
+var LIDp = (function(){ try{ return document.getElementById('lesson-meta') ? JSON.parse(document.getElementById('lesson-meta').textContent).id : location.pathname; }catch(e){ return location.pathname; } })();
+var PFX = (window.KG && window.KG.prefix) || '';
+function sget(k,d){ try{ var v=localStorage.getItem(PFX+LIDp+':'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} }
+function sset(k,v){ try{ localStorage.setItem(PFX+LIDp+':'+k,JSON.stringify(v)); }catch(e){} }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var blocks=document.querySelectorAll('.w-trials');
+Array.prototype.forEach.call(blocks,function(w,wi){
+  var sc=w.querySelector('script[type="application/json"]'); if(!sc) return; var data;
+  try{ data=JSON.parse(sc.textContent); }catch(e){ console.error('w-trials JSON xato',e); return; }
+  var key='trials'+wi, st=sget(key,{});
+  w.classList.add('widget');
+  var head=document.createElement('div'); head.className='w-head';
+  head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
+  w.insertBefore(head,w.firstChild);
+  var desc=document.createElement('p'); desc.className='w-desc';
+  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  head.insertAdjacentElement('afterend',desc);
+  var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
+  var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
+  function upd(){ var d=0,p=0,pr=0; data.forEach(function(x,i){ var s=st[i]||{}; if(s.done)d++; if(x.predict){p++; if(s.pick!=null && s.pick===x.predict.a) pr++;} });
+    sum.querySelector('.v').innerHTML='Done: <b>'+d+' / '+data.length+'</b>'+(p?' · Correct predictions: <b>'+pr+' / '+p+'</b>':'');
+    sum.querySelector('i').style.width=(d/data.length*100)+'%'; head.querySelector('.w-score').textContent=d+' / '+data.length;
+    if(window.KG && window.KG.setScore && p){ var answered=data.filter(function(x,i){return x.predict && (st[i]||{}).pick!=null;}).length; if(answered===p) window.KG.setScore(w.id||('trials'+wi),pr,p,'Experiment predictions'); }
+    if(window.KG && window.KG.refresh) window.KG.refresh(); }
+  sum.querySelector('button').onclick=function(){ var all=list.querySelectorAll('.tr-card'); var anyClosed=Array.prototype.some.call(all,function(c){return !c.classList.contains('open');}); Array.prototype.forEach.call(all,function(c){c.classList.toggle('open',anyClosed);}); this.textContent=anyClosed?'Collapse all':'Expand all'; };
+  data.forEach(function(x,i){
+    var s=st[i]||(st[i]={});
+    var c=document.createElement('div'); c.className='tr-card'+(s.done?' done':'')+(s.shown?' shown':'');
+    var h='<div class="tr-head"><span class="tr-no">'+(i+1)+'</span><div class="tr-ttl"><small>Experiment '+(i+1)+' / '+data.length+(x.time?' · ⏱ '+esc(x.time):'')+'</small>'+x.t+'</div><span class="tr-tog">+</span></div><div class="tr-body">';
+    h+='<div class="tr-part"><div class="tr-lab t1">▶ Task — complete it</div>'+x.task+'</div>';
+    if(x.observe) h+='<div class="tr-part"><div class="tr-lab t2">◉ Observe</div><p>'+x.observe+'</p></div>';
+    if(x.predict){ h+='<div class="tr-part"><div class="tr-lab t3">? Predict first</div><p>'+x.predict.q+'</p><div class="tr-pred">'+x.predict.o.map(function(o,k){return '<button type="button" data-k="'+k+'">'+o+'</button>';}).join('')+'</div></div>'; }
+    h+='<div class="tr-reveal"><div class="tr-part"><div class="tr-lab t4">✓ Result</div><p>'+(x.result||'')+'</p></div><div class="tr-part"><div class="tr-lab t4">💡 Why is that? — explanation</div>'+(/^\s*</.test(x.why||'')?x.why:'<p>'+(x.why||'')+'</p>')+'</div>'+(x.more?'<div class="tr-part"><div class="tr-lab t5">↻ Try again</div><p>'+x.more+'</p></div>':'')+'</div>';
+    h+='<div class="tr-part tr-note"><div class="tr-lab t5">:ik-qalam: My observations and conclusion</div><textarea placeholder="Nimani koʻrdingiz? Bashoratingiz toʻgʻri chiqdimi? Nima uchun?"></textarea></div>';
+    h+='<div class="tr-actions"><button class="btn sm tr-show" type="button">💡 Show result and explanation</button><button class="btn sm primary tr-done" type="button">'+(s.done?'✓ Done':'Done')+'</button></div></div>';
+    c.innerHTML=h; list.appendChild(c);
+    c.querySelector('.tr-head').onclick=function(){ c.classList.toggle('open'); };
+    var ta=c.querySelector('textarea'); ta.value=s.note||''; var to; ta.oninput=function(){ clearTimeout(to); to=setTimeout(function(){ s.note=ta.value; sset(key,st); },400); };
+    function reveal(){ c.classList.add('shown'); s.shown=1; sset(key,st); }
+    c.querySelector('.tr-show').onclick=function(){ if(x.predict && s.pick==null && !confirm('Predicting first makes learning more effective. Open the explanation anyway?')) return; reveal(); };
+    c.querySelector('.tr-done').onclick=function(){ s.done=!s.done; c.classList.toggle('done',!!s.done); this.textContent=s.done?'✓ Done':'Done'; sset(key,st); upd(); };
+    if(x.predict){ var bs=c.querySelectorAll('.tr-pred button');
+      function mark(){ Array.prototype.forEach.call(bs,function(b){ b.disabled=true; var k=+b.dataset.k; if(k===x.predict.a) b.classList.add('right'); else if(k===s.pick) b.classList.add('wrong'); }); }
+      Array.prototype.forEach.call(bs,function(b){ b.onclick=function(){ if(s.pick!=null) return; s.pick=+b.dataset.k; sset(key,st); mark(); reveal(); upd(); }; });
+      if(s.pick!=null) mark(); }
+  });
+  if(list.firstChild) list.firstChild.classList.add('open');
+  upd();
+});
+})();
+
+</script>
+<script src="../py.js?v=080afe63"></script>
+</body>
+</html>
