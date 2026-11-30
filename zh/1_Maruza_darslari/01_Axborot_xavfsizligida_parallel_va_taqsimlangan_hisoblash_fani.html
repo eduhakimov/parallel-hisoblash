@@ -1172,7 +1172,7 @@ else:
     <li>网络安全的目标 <b>CIA</b>隐私，整体性，存在 （+真实性，不可否认性）.</li>
     <li>泰米尔人：最少的特权，深度保护，零信任，安全沉默和柯克霍夫斯.</li>
     <li>平行是速度，通常是共存;分布式是独立的节点，不接收消息，没有全球时钟，部分故障.</li>
-    <li>操作： <code>这样我们就知道了.</code>，边界 <code>1/（1−p） 的值</code>.</li>
+    <li>操作： <code>S = 1/((1−p)+p/N)</code>，边界 <code>1/（1−p） 的值</code>.</li>
     <li>平行力量是双向的：GPU-brute-force和尸网络 平行SIEM/IDS. 答案是长密码+缓慢哈希+MFA.</li>
   </ol></div>
   <div class="hayot">
@@ -1213,7 +1213,7 @@ else:
     <details class="qa"><summary>在分布式系统的例子中解释最小特权和深度保护原则.</summary><p>每个微服务只能访问它所需的资源; 保护由多个独立层组成：网络过器，mTLS，代币检查，加密存储，监控.</p></details>
     <details class="qa"><summary>给出并行和分布式系统的四个主要区别.</summary><p>目标 （速度资源共享，规模，可靠性），内存 （总量每个节点的自己），连接 （总变量网络消息），故障 （停机部分故障），全球时钟 （没有时间）.</p></details>
     <details class="qa"><summary>用安全的例子解释弗林分类中的四个类别.</summary><p>SISD 串行密码检查; SIMD 在GPU/AVX上使用相同的哈希对多个密码进行检查; MISD 通过几个独立算法检查一个信号; MIMD 分析集群中的每个节点自己的日志.</p></details>
-    <details class="qa"><summary>写下阿姆达尔定律，并从中推断出安全性是什么？</summary><p><code>这样我们就知道了.</code>. 密码的选择几乎完全平行，攻击者在加上 GPU 的时候会获得线条;而防御者则需要减少其分析系统中的序列部分 （合并，I/O）.</p></details>
+    <details class="qa"><summary>写下阿姆达尔定律，并从中推断出安全性是什么？</summary><p><code>S = 1/((1−p)+p/N)</code>. 密码的选择几乎完全平行，攻击者在加上 GPU 的时候会获得线条;而防御者则需要减少其分析系统中的序列部分 （合并，I/O）.</p></details>
     <details class="qa"><summary>为什么分布式系统的攻击隐性更高？</summary><p>有大量的漏洞，API，网络通道，密钥和设置;每一个都可能是个别的弱点，它们之间的通信也容易受到攻击.</p></details>
     <details class="qa"><summary>为什么密码被bcrypt/Argon2加密？</summary><p>它们是故意慢的 （并且需要Argon2/scrypt内存） 一次尝试成本会增加，GPU/ASIC并行性的效果会大大降低;而盐可以防止预制表.</p></details>
     <details class="qa"><summary>我们从WannaCry，NotPetya和Colonial Pipeline事件中可以吸取什么教训？</summary><p>及时安装封锁，考虑供应链风险，细分，MFA （尤其是VPN），隔离备份和事件响应计划.</p></details>

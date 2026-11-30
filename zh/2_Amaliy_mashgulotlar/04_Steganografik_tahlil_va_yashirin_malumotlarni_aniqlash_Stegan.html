@@ -667,7 +667,7 @@ code{color:var(--accent)}
   <table><thead><tr><th>是什么？</th><th>公式 / 规则</th><th>解释</th></tr></thead><tbody>
     <tr><td>千平方 （PoV）</td><td><code>χ2 = Σ （h2k − ek） 2 / 个</code>, <code>ek = (h2k + h2k+1) / 2</code></td><td>小 （p ≈ 1） 的 χ2 → 平衡对 → LSB</td></tr>
     <tr><td>偶数不等式</td><td><code>这样我们就知道了，这就是什么意思.</code></td><td>接近0 → 不确定</td></tr>
-    <tr><td>不平衡 （变量）</td><td><code>这样我们就知道了.</code></td><td>分析基础 RS</td></tr>
+    <tr><td>不平衡 （变量）</td><td><code>f(x₁…xₙ) = Σ |xᵢ₊₁ − xᵢ|</code></td><td>分析基础 RS</td></tr>
     <tr><td>F1 / F−1</td><td><code>F1 (x) = x  1</code>; <code>F−1（x） = F1（x + 1） − 1 在</code></td><td>2k2k+1 和 2k−12k 的交换</td></tr>
     <tr><td>RS 标记</td><td>清洁： <code>R_M ≈ R−M</code>, <code>≈ S−M 的时间</code>; 斯蒂戈： <code>R_M - S_M 在</code> 这样就会减少. <code>R−M − S−M</code> 增加</td><td>差异取决于加载量</td></tr>
     <tr><td>评估</td><td>准确性，精度，回忆力，F1，RPF <code>P_E = (FPR + FNR) / 2</code></td><td>边界选择可以设置误差平衡</td></tr>
@@ -676,7 +676,7 @@ code{color:var(--accent)}
   [{"s":"F₁(6) = 7 va F₁(7) = 6.","a":true,"e":"F₁ — LSB’ni teskarilash: 6 ⊕ 1 = 7, 7 ⊕ 1 = 6."},
    {"s":"F₋₁(6) = 5.","a":true,"e":"F₋₁(x) = F₁(x+1) − 1 = F₁(7) − 1 = 6 − 1 = 5. Ya’ni 5 ↔ 6 juftligi."},
    {"s":"P_E = 0,5 — mukammal detektor.","a":false,"e":"0,5 — tasodifiy taxmin darajasi. Mukammal detektorda P_E = 0."},
-   {"s":"Recall 发现的stego与所有stego之间的比率.","a":true,"e":"这是一个非常好的方法."}]
+   {"s":"Recall 发现的stego与所有stego之间的比率.","a":true,"e":"TP/(TP+FN)."}]
   </script></div>
 </section>
 

@@ -686,7 +686,7 @@ code{color:var(--accent)}
   <p class="lead-p">An audit always starts with an inventory: what servers are there, how they talk, and what protections each one has.</p>
   <h3>Sample assignment: Inventory of UniPay</h3>
   <ol class="steps">
-    <li><div class="st-title">List of services</div><p>This is a list of the most commonly used commands.</p></li>
+    <li><div class="st-title">List of services</div><p>gateway (tashqi kirish), auth (tokenlar), orders, payments, reports, baza, SIEM.</p></li>
     <li><div class="st-title">Three questions for each service</div><p>Is the traffic encrypted (TLS), is the requestor authenticated, and are actions logged in audit logs?</p></li>
     <li><div class="st-title">Automatically assemble the configuration</div><p>In the real world, this data is collected from Kubernetes manifests, service mesh policies and cloud configuration via scripts not manually.</p></li>
     <li><div class="st-title">Weaknesses and Priorities</div><p>The list of shortcomings is included in the weighted assessment in Section 10.5.</p></li>
@@ -792,7 +792,7 @@ print("Bardoshli" if yil >= 100 else "Zaif")
   </script></div>
 
   <h3>JWT: signature and duration</h3>
-  <pre class="code"><span class="code-cap">The structure of JWT</span>This is the first time that I ' ve seen a person with this kind of problem . &amp; quot; &lt;Signed&gt;
+  <pre class="code"><span class="code-cap">The structure of JWT</span>I ' ve seen a person with this kind of problem . &amp; quot; &lt;Signed&gt;
 <span class="tc"># header (name, type) load: {"sub":"dear","role":"student","exp":1800000000} HMAC-SHA256 ((sir, the header is loading)</span></pre>
   <p>Load encoded with base64url only <b>unencrypted</b>Security signature: If an attacker changes the role to "admin", the signature is invalid.</p>
   <div class="w-py" id="py-4" data-title="4 . JWT (HS256) inspector is" data-stdin="ADU-sir\neyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJheml6Iiwicm9sZSI6InRhbGFiYSIsImV4cCI6MTgwMDAwMDAwMH0.8TvAQylpe2os1n3kzYrn4JOoRUvvOQkA2RIjjeB_ndo\n1750000000" data-rows="16" data-desc="Signature = base64url ((HMAC-SHA256 ((signature, title.top)) = you If not matched RAD: the signature is incorrect; if current time ≥ exp RAD: expired; otherwise LESS sub role">

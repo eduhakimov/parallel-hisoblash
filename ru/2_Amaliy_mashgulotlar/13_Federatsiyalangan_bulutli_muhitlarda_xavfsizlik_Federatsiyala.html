@@ -784,7 +784,7 @@ print("Uzatma yaroqli" if yaroqli else "Uzatma rad etildi")
   </script></div>
   <div class="callout tip"><span class="ct">Почему подписывается манифест?</span><p>Если злоумышленник сможет изменить как передачу, так и манифест, проверка хеша будет бесполезна он запишет новые хэши. Манифест подписывается ключом отправителя (или HMAC), чтобы можно было проверить не только хэши, но и сам манифест.</p></div>
 
-  <div class="w-py" id="py-2" data-title="4 . Политика продления" data-stdin="5\nvideo ochiq P1 P2 yoq\nzaxira shaxsiy P1 P3 ha\nstatistika ichki P1 P2 yoq\nmijozlar shaxsiy P1 P2 ha\nmodel maxfiy P3 P1 ha" data-rows="18" data-desc="Провайдеры: P1 (UZ, доверие 3), P2 (XO, 5), P3 (UZ, 4). Ввод: n, затем n строк название класса шифр источника знака (класс: открытый/внутренний/частный/конфиденциальный; шифр: да/нет). Правила в таком порядке: не зашифрованные и класс не открытый → ПРЕДЕЛЬНОЕ имя: не зашифровано; персональный и логотип не UZ → ПРЭДЕЛЬНОе имя: резидент; секретный и значок доверия меньше 4 → ПРИЗНАНОЕ название: недостоверное; в противном случае ВЫДОЛЖЕНОЕ имя.">
+  <div class="w-py" id="py-2" data-title="4 . Политика продления" data-stdin="5\nvideo ochiq P1 P2 yoq\nzaxira shaxsiy P1 P3 ha\nstatistika ichki P1 P2 yoq\nmijozlar shaxsiy P1 P2 ha\nmodel maxfiy P3 P1 ha" data-rows="18" data-desc="Провайдеры: P1 (UZ, доверие 3), P2 (XO, 5), P3 (UZ, 4). Ввод: n, затем n строк название класса шифр источника знака (класс: открытый/внутренний/частный/конфиденциальный; шифр: да/нет). Правила в таком порядке: не зашифрованные и класс не открытый → ПРЕДЕЛЬНОЕ имя: не зашифровано; персональный и логотип не UZ → ПРЭДЕЛЬНОе имя: резидент; секретный и значок доверия меньше 4 → ПРИЗНАНОЕ название: недостоверное ВЫДОЛЖЕНОЕ имя.">
   <script type="text/plain" class="kod">
 P = {"P1": ("UZ", 3), "P2": ("XO", 5), "P3": ("UZ", 4)}
 n = int(input())
@@ -921,7 +921,7 @@ for i in range(1, n + 1):
         print(f"{i}: QABUL")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="6. Картировка атрибутов в роли" data-stdin="4\nidp.edufed.uz students talaba\nidp.edufed.uz staff oqituvchi\nidp.edufed.uz it-admins admin\nidp.ilm.uz researchers tadqiqotchi\n4\nidp.edufed.uz aziz students\nidp.ilm.uz nodira researchers,it-admins\nidp.edufed.uz bek staff,it-admins\nidp.hujum.example x it-admins" data-rows="20" data-desc="Вход: r, затем rта правило idp группа рол (роль присваивается только этой группе из данного IdP); k, затем kта вход пользовательская группа1, группа2,.... Для каждого входа: если IdP не встречается ни в одном правиле пользователь: ненадежный IdP; в противном случае соответствующие роли (в алфавитном порядке, без повторения) пользователь: rol1,rol2; Пользователь: нет роли, доступ отклонен.">
+  <div class="w-py" id="py-4" data-title="6. Картировка атрибутов в роли" data-stdin="4\nidp.edufed.uz students talaba\nidp.edufed.uz staff oqituvchi\nidp.edufed.uz it-admins admin\nidp.ilm.uz researchers tadqiqotchi\n4\nidp.edufed.uz aziz students\nidp.ilm.uz nodira researchers,it-admins\nidp.edufed.uz bek staff,it-admins\nidp.hujum.example x it-admins" data-rows="20" data-desc="Вход: r, затем rта правило idp группа рол (роль присваивается только этой группе из данного IdP); k, затем kта вход пользовательская группа1, группа2,.... Для каждого входа: если IdP не встречается ни в одном правиле пользователь: ненадежный IdP соответствующие роли (в алфавитном порядке, без повторения) пользователь: rol1,rol2; Пользователь: нет роли, доступ отклонен.">
   <script type="text/plain" class="kod">
 r = int(input())
 qoida = {}
