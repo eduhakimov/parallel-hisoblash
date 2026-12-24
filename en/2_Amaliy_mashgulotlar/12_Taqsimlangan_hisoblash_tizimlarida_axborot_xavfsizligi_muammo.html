@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exercise 12: Information security problems in distributed computing systems. Analysis of the security architecture of a distributed computing system. Identify issues related to privacy, integrity and availability in the system. Analyze authentication, session management and access control mechanisms. Develop practical solutions to mitigate identified security problems Parallel and distributed computing in information security</title>
-<meta name="description" content="Today, you're the security auditor for a university-wide distributed system with conditional UniNet servers in three buildings, analyzing architecture for attack paths, identifying privacy, integrity and availability issues, finding stolen sessions from session logs, role-based">
+<title>Practical class 12. Information security problems in distributed computing systems. Analyzing the security architecture of a distributed computing system. Identifying problems related to confidentiality, integrity and availability in the system. Analyzing authentication, session management and access control mechanisms. Developing practical solutions to reduce the identified security problems — Parallel and Distributed Computing in Information Security</title>
+<meta name="description" content="Today you are the security auditor of “UniNet”, a fictional university distributed system with servers in three buildings.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html">
 <meta name="theme-color" content="#070D10">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "pth", "title": "Information security problems in distributed computing systems. Analysis of the security architecture of a distributed computing system. Identification of issues related to privacy, integrity and availability in the system. Analysis of authentication, session management and access control mechanisms. Developing practical solutions to mitigate identified security problems", "lead": "Today, you're the security auditor for a university-wide distributed system with conditional UniNet servers in three buildings. You analyze the architecture for attack paths, identify privacy, integrity and availability issues, find stolen sessions from session logs, check role-based access control, and create a plan that closes most problems with minimum action. At the boss level, you map-reduce session logs to multiple workers.", "duration": "2 academic hours (80 minutes)", "goals": ["analyze the distributed system architecture in terms of components, trust limits and attack pathways", "you can find the shortest attack path in a graph-like architecture", "You can classify events by privacy, integrity and presence violations and calculate whether there are consecutive or parallel linked components", "You can detect stolen sessions from session logs and check for RBAC-based access requests", "You can choose a set of measures to reduce the identified problems in a greedy way", "You can map-reduce the logs and analyze them in parallel."], "plan": ["Information security problems in distributed computing systems", "Analyzing the security architecture of a distributed computing system", "Identify issues related to privacy, integrity and availability in the system", "Analyzing authentication, session management and access control mechanisms", "Developing practical solutions to mitigate identified security problems"], "file": "12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "pth", "title": "Information security problems in distributed computing systems. Analyzing the security architecture of a distributed computing system. Identifying problems related to confidentiality, integrity and availability in the system. Analyzing authentication, session management and access control mechanisms. Developing practical solutions to reduce the identified security problems", "lead": "Today you are the security auditor of “UniNet”, a fictional university distributed system with servers in three buildings. You will analyse the architecture by attack paths, identify confidentiality, integrity and availability problems, find stolen sessions in session logs, check role-based access control and draw up a plan that closes the most problems with the fewest measures. In the boss level you split session logs among several workers and analyse them map-reduce style.", "duration": "2 academic hours (80 minutes)", "goals": ["analyze the distributed system architecture in terms of components, trust limits and attack pathways", "you can find the shortest attack path in a graph-like architecture", "You can classify events by privacy, integrity and presence violations and calculate whether there are consecutive or parallel linked components", "You can detect stolen sessions from session logs and check for RBAC-based access requests", "You can choose a set of measures to reduce the identified problems in a greedy way", "You can map-reduce the logs and analyze them in parallel."], "plan": ["Information security problems in distributed computing systems", "Analyzing the security architecture of a distributed computing system", "Identify issues related to privacy, integrity and availability in the system", "Analyzing authentication, session management and access control mechanisms", "Developing practical solutions to mitigate identified security problems"], "file": "12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and distributed computing in information security</span></a>
-  <span class="crumb">/ Practical training / 12th practical training</span>
+  <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
+  <span class="crumb">/ Practical class / Practical class 12</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,14 +631,14 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical training · Parallel computing · Security</span>
-  <h1 class="uzun">Information security problems in distributed computing systems. Analysis of the security architecture of a distributed computing system. Identification of issues related to privacy, integrity and availability in the system. Analysis of authentication, session management and access control mechanisms. Developing practical solutions to mitigate identified security problems</h1>
-  <p class="lead">Today, you're the security auditor for a university-wide distributed system with conditional UniNet servers in three buildings. You analyze the architecture for attack paths, identify privacy, integrity and availability issues, find stolen sessions from session logs, check role-based access control, and create a plan that closes most problems with minimum action. At the boss level, you map-reduce session logs to multiple workers.</p>
+  <span class="kicker">Practical class · Parallel computing · security</span>
+  <h1 class="uzun">Information security problems in distributed computing systems. Analyzing the security architecture of a distributed computing system. Identifying problems related to confidentiality, integrity and availability in the system. Analyzing authentication, session management and access control mechanisms. Developing practical solutions to reduce the identified security problems</h1>
+  <p class="lead">Today you are the security auditor of “UniNet”, a fictional university distributed system with servers in three buildings. You will analyse the architecture by attack paths, identify confidentiality, integrity and availability problems, find stolen sessions in session logs, check role-based access control and draw up a plan that closes the most problems with the fewest measures. In the boss level you split session logs among several workers and analyse them map-reduce style.</p>
   <div class="meta">
-    <span class="chip">- two books: <b>Practical training 12</b></span>
+    <span class="chip">:ik-kitob: <b>Practical class 12</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
-    <span class="chip">: two shields: <b>Simulators with parallels</b> · In the Python browser</span>
-    <span class="chip">Find a way, close the door</span>
+    <span class="chip">:ik-qalqon: <b>Parallel simulators</b> · Python in the browser</span>
+    <span class="chip">⚡ Find the path, close the door</span>
   </div>
   <div class="num">12</div>
 </header>
@@ -661,14 +661,14 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory note" data-sub="Topic 12.1">
+<section class="sec" data-toc="Theory notes" data-sub="Topic 12.1">
   <h2>Information security problems in distributed computing systems</h2>
   <p class="lead-p">In paper 8, we'll put together a set of formulas and rules for practice.</p>
   <div class="table-wrap"><div class="cap">Table 12.1 . Formulas and rules for the practice</div>
   <table><thead><tr><th>Subject</th><th>Rule / formula</th><th>Example</th></tr></thead><tbody>
     <tr><td>Sequential components</td><td>A = A1 · A2 · ... · A<sub>and n</sub></td><td>0,99 · 0,99 · 0,99 ≈ 0,9703</td></tr>
     <tr><td>Parallel replicas</td><td>A = 1 − (1 − a)<sup>and n</sup></td><td>2 copies of 99%: 1 - 0.012 = 99.99%</td></tr>
-    <tr><td>Annual downtime</td><td>(1 − A) × 525 600 daqiqa</td><td>99.9% → ≈ 525.6 minutes (≈ 8.8 hours)</td></tr>
+    <tr><td>Annual downtime</td><td>(1 − A) × 525,600 minutes</td><td>99.9% → ≈ 525.6 minutes (≈ 8.8 hours)</td></tr>
     <tr><td>The Quorum</td><td>R + W &gt; N consistent reading</td><td>N = 3: W = 2 , R = 2</td></tr>
     <tr><td>Byzantine Resilience</td><td>n ≥ 3f + 1</td><td>f = 1 → 4 nodes</td></tr>
     <tr><td>Allocated rate limit</td><td>Local counter: K × L of attempts</td><td>4 knots × 5 = 20 attempts</td></tr>
@@ -705,7 +705,7 @@ code{color:var(--accent)}
       #a12-ap label{display:flex;gap:7px;align-items:flex-start;font-size:.85rem;margin:4px 0;cursor:pointer}
       #a12-ap .a12-out{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font:500 .82rem var(--f-mono);white-space:pre-wrap}
     </style>
-    <h4 style="margin-top:0">:ik-map: UniNet: Internet → Student database is also available .</h4>
+    <h4 style="margin-top:0">:ik-xarita: UniNet: Internet → Student DB</h4>
     <div class="a12-g">
       <svg class="a12-svg" viewBox="0 0 680 280" role="img" aria-label="Graph of a UniNet attack"></svg>
       <div><div class="a12-c"></div></div>
@@ -746,7 +746,7 @@ code{color:var(--accent)}
    {"t":"Minimal kesim","task":"<p>Delete all measures and try to close all paths with only 3 measures.</p>","predict":{"q":"Which triad works?","o":["Yamoq + students MFA + admin MFA","Segmentation + mTLS and KMS","mTLS + Minimal rights + KMS","Segmentation + Minimal right + fold"],"a":0},"result":"Yamoq, students of MFA and admin of MFA all road will be closed.","why":"All three measures <b>at the entrance</b>: each of these intersects the common edge of a group of paths. This is the minimum cross-section on the graph. But in real life, it's dangerous to rely solely on the boundary if one new vulnerability emerges, there will be no barrier inside. So border and internal measures are applied together (fortified protection)."}]
   </script></div>
 
-  <h3>Independent assignments</h3>
+  <h3>Independent tasks</h3>
   <div class="w-match" data-title="1.Component and its safety role"><script type="application/json">
   [["Load balancing device (LB)","So‘rovlarni replikalarga taqsimlaydi; DDoS yukini yoyadi va sog‘ bo‘lmagan tugunni chetlatadi"],["API shlyuz","Single entry for external requests: authentication, rate limit and routing"],["Auth xizmati","Login, MFA, token allocation and cancellation"],["Service mesh (mTLS) is","Encrypts every connection between services and provides two-way authentication"],["KMS","Stores, rotates and logs encryption and signature keys"],["SIEM","Collects all node logs and correlates events"]]
   </script></div>
@@ -811,7 +811,7 @@ else:
     <tr><td>All database replicas on the same building power grid</td><td>The</td><td>Correlated Failure</td></tr>
   </tbody></table></div>
 
-  <h3>Independent assignments</h3>
+  <h3>Independent tasks</h3>
   <div class="w-quiz" data-title="3.What property is being violated?"><script type="application/json">
   [{"q":"Students' passwords, along with their hashes, are written to a log file and sent unencrypted to the central server.","o":["Maxfiylik","Yaxlitlik","Mavjudlik","Hech biri"],"a":0,"e":"Confidential information may appear unauthorized."},
    {"q":"The attacker altered the replication packets of prices in a channel between buildings, raising the price per student.","o":["Yaxlitlik","Maxfiylik","Mavjudlik","Hisobdorlik emas"],"a":0,"e":"Data has been modified without permission No MAC/signature."},
@@ -859,7 +859,7 @@ print(f"To‘xtash: {(1 - A) * 525600:.1f} daqiqa/yil")
    {"t":"Logout","task":"<p>Talaba kompyuter sinfida «Chiqish»ni bosdi; tizim faqat brauzerdagi cookie’ni o‘chiradi, serverda hech narsa o‘zgarmaydi. Keyingi foydalanuvchi brauzer tarixidan tokenni topib oldi.</p>","predict":{"q":"Token ishlaydimi?","o":["Yes Until expiry","No log-out has cancelled it","Read only","Only on this computer"],"a":0},"result":"Ishlaydi.","why":"The server-side session has not been canceled. Solution: Cancel on the server at logon (session store or cancel list), short term, convert refresh token."}]
   </script></div>
 
-  <h3>Independent assignments</h3>
+  <h3>Independent tasks</h3>
   <div class="w-py" id="py-3" data-title="5 . Locating stolen sessions" data-stdin="6\n10:01 s1 aziz 10.0.0.5\n10:02 s2 malika 10.0.0.7\n10:05 s1 aziz 10.0.0.5\n10:06 s1 aziz 185.12.4.9\n10:09 s2 malika 10.0.0.7\n10:11 s3 bek 10.0.0.9" data-rows="18" data-desc="Input: n, followed by an n-row of time session user ip. If a single session is used from two or more different IPs then it's suspicious. Check sessions in the order they first occurred and output for each suspect NOTICE: session user ip1,ip2,... (in the order IPs first occurred). Finally Suspicious sessions: k.">
   <script type="text/plain" class="kod">
 n = int(input())
@@ -938,7 +938,7 @@ for _ in range(Q):
     <tr><td>NTP + central SIEM (UTC time, rules of the session)</td><td>Inability to investigate, not detecting the stolen session</td><td>Determining</td></tr>
   </tbody></table></div>
 
-  <h3>Independent assignments</h3>
+  <h3>Independent tasks</h3>
   <div class="w-py" id="py-5" data-title="7 . Minimum compensation (greedy)" data-stdin="shifr kalit mfa sessiya huquq kvorum ntp\n5\nmTLS shifr,kalit\nSSO_MFA mfa,sessiya\nABAC huquq\nSIEM_NTP ntp,sessiya\nKvorum kvorum" data-rows="18" data-desc="Row 1: problems (with a problem). Then n and n rows chora Problem1,problem2,.... Open method: take the solution that closes most of the uncovered problem in each step (if equal to Python sorted() in order from before: uppercase before lowercase), until there is no new problem or useful solution left. For each choice, + solution (k new) . If it closes at the end, All problems are closed; otherwise Not closed: ... (in order of entries).">
   <script type="text/plain" class="kod">
 muammolar = input().split()
@@ -997,12 +997,12 @@ else:
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level: parallel analysis of the session logs</h3>
-    <p>The logs from the three buildings of UniNet are fed to a central SIEM , and <b>K is</b> input: K, the number of entries is n, then there are n rows <code>the session string</code>. <span class="xp">+ 60 XP</span></p>
+    <p>The logs from the three buildings of UniNet are fed to a central SIEM , and <b>K</b> input: K, the number of entries is n, then there are n rows <code>sessiya ip</code>. <span class="xp">+ 60 XP</span></p>
     <ul>
       <li>Piece size n / K; the i-worker gets his next piece (the last ones can be left empty). <code>working i: m recording, s session</code> (number of different sessions in s block)</li>
       <li><b>The map:</b> each worker creates a session → IP list (in the order of first encounter, non-repeating) in their section.</li>
       <li><b>Reduce:</b> combine the results of workers in order starting from 1st worker (preserve the IP order , exclude repetitions).</li>
-      <li>For sessions with ≥ 2 IP addresses , the number of IPs is in descending order (if equal , alphabetically) <code>The session of the Alert: ip1 ip2 ...</code>; if not <code>No suspicious session</code>.</li>
+      <li>For sessions with ≥ 2 IP addresses , the number of IPs is in descending order (if equal , alphabetically) <code>OGOH sessiya: ip1 ip2 …</code>; if not <code>Shubhali sessiya yo‘q</code>.</li>
     </ul>
     <div class="w-py" id="py-6" data-title="Parallel session detector" data-stdin="2\n6\ns1 10.0.0.5\ns2 10.0.0.7\ns1 10.0.0.5\ns1 185.12.4.9\ns3 10.0.0.9\ns2 10.0.0.8" data-rows="24">
     <script type="text/plain" class="kod">
@@ -1083,7 +1083,7 @@ for sid, r in shubhali:
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
   <p>The subject of independent education in the science program (6 hours): <b>Threads, threads and how to manage them.</b>.</p>
-  <p>Link this exercise to: (1) Draw an attack graph for your preferred system and find the shortest path with a program; (2) create a CIA registry (at least 8 issues) and availability accounting; (3) record the results of authentication, session, and access control audits; (4) choose measures in a generous manner. <b>The sync part:</b> Installing the Boss level program on your computer <code>threading</code> or <code>multiprocessing</code> Draw a real parallel with the race condition; explain how it occurs when workers write in a common dictionary and describe what they mean by " race condition . " <code>Locked ...</code> So if you want to solve the problem with this equation, we'll do it in the following way: will return its result + reduce.</p>
+  <p>Link this exercise to: (1) Draw an attack graph for your preferred system and find the shortest path with a program; (2) create a CIA registry (at least 8 issues) and availability accounting; (3) record the results of authentication, session, and access control audits; (4) choose measures in a generous manner. <b>The sync part:</b> Installing the Boss level program on your computer <code>threading</code> or <code>multiprocessing</code> Draw a real parallel with the race condition; explain how it occurs when workers write in a common dictionary and describe what they mean by " race condition . " <code>Lock</code> So if you want to solve the problem with this equation, we'll do it in the following way: will return its result + reduce.</p>
   <div class="w-variant" data-title="Individual assignment: distributed system"><script type="application/json">
   ["Electronic queue system of the city polyclinics network","Inter-branch payment system of the Bank","Unified catalogue of libraries of the University","Dispatch and driver application of the taxi service","Electronic diary of schools in the region","Online cinema and content delivery network","Production monitoring of the automobile plant","Air ticketing and reservation system","Remote reading system of utility meters","Online testing and exam platform","Cash and warehouse system of supermarket chain","Portal of appeals of local authorities"]
   </script></div>
@@ -1117,8 +1117,8 @@ for sid, r in shubhali:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="11_SLA_va_kiberxavfsizlik_meyorlari_Taqsimlangan_yoki_bulutli_xi.html"><small>← Previous lesson</small><b>Practice 11 SLA and cybersecurity standards Explore the key components of an SLA document for a distributed or cloud service Identify requirements for quality and security of services Determine privacy, availability, data protection, and incident response requirements within the scope of an SLA Development of a model SLA for the given service , including security requirements</b></a><a class="next" href="13_Federatsiyalangan_bulutli_muhitlarda_xavfsizlik_Federatsiyala.html"><small>Next class →</small><b>Exercise 13: Security in a federated cloud environment: Explore the components and interactions of a federated cloud environment. Analyze the security of resource and data exchange between multiple cloud providers. Explore the mechanisms of authentication, authorization and data protection in a federated environment. Identify and evaluate security issues arising from inter-cloud interaction</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the Science Program of Parallel and Distributed Computing in Information Security (AXPTH2204) <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">: home: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="11_SLA_va_kiberxavfsizlik_meyorlari_Taqsimlangan_yoki_bulutli_xi.html"><small>← Previous lesson</small><b>Practical class 11. SLA and cybersecurity standards. Studying the main components of an SLA document for a distributed or cloud service. Identifying the requirements for service quality and security. Defining the confidentiality, availability, data protection and incident response requirements within an SLA. Developing a sample SLA that includes the security requirements for a given service</b></a><a class="next" href="13_Federatsiyalangan_bulutli_muhitlarda_xavfsizlik_Federatsiyala.html"><small>Next lesson →</small><b>Practical class 13. Security in federated cloud environments. Studying the components and interactions of a federated cloud environment. Analyzing the security of resource and data exchange between several cloud providers. Studying authentication, authorization and data protection mechanisms in a federated environment. Identifying and assessing security problems that arise in inter-cloud cooperation</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Parallel and Distributed Computing in Information Security” course syllabus (AXPTH2204) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

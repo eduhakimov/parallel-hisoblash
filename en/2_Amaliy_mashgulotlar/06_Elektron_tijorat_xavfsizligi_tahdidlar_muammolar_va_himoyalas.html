@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exercise 6: Security of electronic commerce: threats, problems and protection methods. Analysis of the main components and operation process of an electronic commerce system. Identification of existing security threats to electronic payments and user data. Study methods of authentication, data protection and organization of secure transactions in electronic commerce system. Development and evaluation of complex security measures for the system Parallel and distributed computing in information security</title>
-<meta name="description" content="Today, you're the security engineer for a conditional MarketGo marketplace, and you'll be writing a state machine that checks the order lifecycle, a speed rule that traps carding, an idempotent key that stops salty password cache checking and recurring billing.">
+<title>Practical class 6. E-commerce security: threats, problems and protection methods. Analyzing the main components and workflow of an e-commerce system. Identifying existing security threats to electronic payments and user data. Studying methods of organizing authentication, data protection and secure transactions in an e-commerce system. Developing and evaluating comprehensive protection measures for the system — Parallel and Distributed Computing in Information Security</title>
+<meta name="description" content="Today you are the security engineer of a fictional marketplace, “BozorGo”. You will write a state machine that checks the order life cycle, a velocity rule that catches carding, salted password hash verification and idempotency keys that stop duplicate payments.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html">
 <meta name="theme-color" content="#070D10">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "pth", "title": "E-commerce security: threats, problems and protection methods. Analysis of the main components and operation process of an e-commerce system. Identification of existing security threats to electronic payments and user data. Study methods of authentication, data protection and organization of secure transactions in the electronic commerce system. Development and evaluation of complex security measures for the system", "lead": "Today, you're the security engineer for a conditional MarketGo marketplace, and you'll be writing a contingency machine that checks the order lifecycle, a speed rule that traps carding, salty password cache checks, and idempotent keys that stop recurring charges. <b>status of race</b> Simulator: you see how two parallel requests that come at the same time take twice as much out of your balance sheet, and then you fix it with a lock and an atomic switch.", "duration": "2 academic hours (80 minutes)", "goals": ["Analyze the components of an e-commerce system and order lifecycle to identify unauthorized transactions", "identify payment and user data threats, and program a speed rule for your card", "you can safely check the password based on a PBKDF2 entry with salt", "You can explain the race condition in parallel queries, and you can eliminate it with a lock and atomic action.", "You can write a program that avoids duplicate payments with idempotent keys", "You can evaluate complex protective measures based on a weighted assessment model"], "plan": ["E-commerce security: threats, problems and ways to protect", "Analysis of the main components and operation process of electronic commerce system", "Identification of existing security threats to electronic payments and user data", "Study methods of authentication, data protection and organization of secure transactions in the electronic commerce system", "Development and evaluation of complex protection measures for the system"], "file": "06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "pth", "title": "E-commerce security: threats, problems and protection methods. Analyzing the main components and workflow of an e-commerce system. Identifying existing security threats to electronic payments and user data. Studying methods of organizing authentication, data protection and secure transactions in an e-commerce system. Developing and evaluating comprehensive protection measures for the system", "lead": "Today you are the security engineer of a fictional marketplace, “BozorGo”. You will write a state machine that checks the order life cycle, a velocity rule that catches carding, salted password hash verification and idempotency keys that stop duplicate payments. The most interesting part is the <b>race condition</b> simulator: you will see how two parallel requests arriving at the same time withdraw money from the balance twice, and fix it with a lock and an atomic operation.", "duration": "2 academic hours (80 minutes)", "goals": ["Analyze the components of an e-commerce system and order lifecycle to identify unauthorized transactions", "identify payment and user data threats, and program a speed rule for your card", "you can safely check the password based on a PBKDF2 entry with salt", "You can explain the race condition in parallel queries, and you can eliminate it with a lock and atomic action.", "You can write a program that avoids duplicate payments with idempotent keys", "You can evaluate complex protective measures based on a weighted assessment model"], "plan": ["E-commerce security: threats, problems and protection methods", "Analysis of the main components and operation process of electronic commerce system", "Identification of existing security threats to electronic payments and user data", "Study methods of authentication, data protection and organization of secure transactions in the electronic commerce system", "Development and evaluation of complex protection measures for the system"], "file": "06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and distributed computing in information security</span></a>
-  <span class="crumb">/ Practical training / Practical training 6</span>
+  <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
+  <span class="crumb">/ Practical class / Practical class 6</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,18 +631,18 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Practical training · Parallel computing · Security</span>
-  <h1 class="uzun">E-commerce security: threats, problems and protection methods. Analysis of the main components and operation process of an e-commerce system. Identification of existing security threats to electronic payments and user data. Study methods of authentication, data protection and organization of secure transactions in the electronic commerce system. Development and evaluation of complex security measures for the system</h1>
-  <p class="lead">Today, you're the security engineer for a conditional MarketGo marketplace, and you'll be writing a contingency machine that checks the order lifecycle, a speed rule that traps carding, salty password cache checks, and idempotent keys that stop recurring charges. <b>status of race</b> Simulator: you see how two parallel requests that come at the same time take twice as much out of your balance sheet, and then you fix it with a lock and an atomic switch.</p>
+  <span class="kicker">Practical class · Parallel computing · security</span>
+  <h1 class="uzun">E-commerce security: threats, problems and protection methods. Analyzing the main components and workflow of an e-commerce system. Identifying existing security threats to electronic payments and user data. Studying methods of organizing authentication, data protection and secure transactions in an e-commerce system. Developing and evaluating comprehensive protection measures for the system</h1>
+  <p class="lead">Today you are the security engineer of a fictional marketplace, “BozorGo”. You will write a state machine that checks the order life cycle, a velocity rule that catches carding, salted password hash verification and idempotency keys that stop duplicate payments. The most interesting part is the <b>race condition</b> simulator: you will see how two parallel requests arriving at the same time withdraw money from the balance twice, and fix it with a lock and an atomic operation.</p>
   <div class="meta">
-    <span class="chip">- two books: <b>Practical training 6</b></span>
+    <span class="chip">:ik-kitob: <b>Practical class 6</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
-    <span class="chip">: two shields: <b>Simulators with parallels</b> · In the Python browser</span>
-    <span class="chip">One request one payment</span>
+    <span class="chip">:ik-qalqon: <b>Parallel simulators</b> · Python in the browser</span>
+    <span class="chip">⚡ One request — one payment</span>
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>Analyze the components of an e-commerce system and order lifecycle to identify unauthorized transactions</li><li>identify payment and user data threats, and program a speed rule for your card</li><li>you can safely check the password based on a PBKDF2 entry with salt</li><li>You can explain the race condition in parallel queries, and you can eliminate it with a lock and atomic action.</li><li>You can write a program that avoids duplicate payments with idempotent keys</li><li>You can evaluate complex protective measures based on a weighted assessment model</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>E-commerce security: threats, problems and ways to protect</li><li>Analysis of the main components and operation process of electronic commerce system</li><li>Identification of existing security threats to electronic payments and user data</li><li>Study methods of authentication, data protection and organization of secure transactions in the electronic commerce system</li><li>Development and evaluation of complex protection measures for the system</li></ol></div></div><div class="pyto"><p>In a parallel system, we have two steps between "check first and then write". <b>another stream may get in</b>When dealing with money, always ask: What if this request comes twice at the same time?</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>Analyze the components of an e-commerce system and order lifecycle to identify unauthorized transactions</li><li>identify payment and user data threats, and program a speed rule for your card</li><li>you can safely check the password based on a PBKDF2 entry with salt</li><li>You can explain the race condition in parallel queries, and you can eliminate it with a lock and atomic action.</li><li>You can write a program that avoids duplicate payments with idempotent keys</li><li>You can evaluate complex protective measures based on a weighted assessment model</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>E-commerce security: threats, problems and protection methods</li><li>Analysis of the main components and operation process of electronic commerce system</li><li>Identification of existing security threats to electronic payments and user data</li><li>Study methods of authentication, data protection and organization of secure transactions in the electronic commerce system</li><li>Development and evaluation of complex protection measures for the system</li></ol></div></div><div class="pyto"><p>In a parallel system, we have two steps between "check first and then write". <b>another stream may get in</b>When dealing with money, always ask: What if this request comes twice at the same time?</p></div></section>
 <div class="hook"><b class="q">How can 140 thousand soums be withdrawn from a wallet of 100 thousand soums?</b><p>The user clicked the Payment button twice as fast, or the script sent two requests at once. Both requests were checked for balance 100 000, 70 000 solvable and both released money. This is not an imaginary error in parallel systems <b>status of race</b> The race condition is found over and over again in bonuses, coupon codes, wallets -- today you're going to see it with your own eyes and fix it.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -661,8 +661,8 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Theory note" data-sub="Topic 6.1">
-  <h2>E-commerce security: threats, problems and ways to protect</h2>
+<section class="sec" data-toc="Theory notes" data-sub="Topic 6.1">
+  <h2>E-commerce security: threats, problems and protection methods</h2>
   <p class="lead-p">In the 6th lecture, we explore e-commerce architecture, its inherent threats, payment protection and security life cycle.</p>
   <div class="table-wrap"><div class="cap">Table 6.1 Threat → method of protection (brief note)</div>
   <table><thead><tr><th>Threat</th><th>Protection mode</th><th>What to do today</th></tr></thead><tbody>
@@ -686,13 +686,13 @@ code{color:var(--accent)}
 
   <h3>Model assignment. life cycle of the order</h3>
   <ol class="steps">
-    <li><div class="st-title">Count states</div><p><code>created</code>, <code>worn</code>, <code>sent out</code>, <code>delivered</code>, <code>not valid</code>, <code>returned</code>.</p></li>
-    <li><div class="st-title">Allowed passes</div><p>created → completed. canceled; completed → sent. canceled; sent → delivered; delivered → returned. <code>not valid</code> and <code>returned</code> final states.</p></li>
-    <li><div class="st-title">Locate dangerous passages</div><p><code>created → sent</code> Unpaid shipping (fraud!). <code>discontinued → completed</code> Payment for a cancelled order. <code>delivered → canceled</code> The product is in hand, the money will be returned.</p></li>
-    <li><div class="st-title">Who is going to change it?</div><p>Only one trusted service executes each transition: <code>worn</code> only after the signature verified payment receipt; never the client's browser.</p></li>
+    <li><div class="st-title">Count states</div><p><code>yaratildi</code>, <code>tolandi</code>, <code>yuborildi</code>, <code>yetkazildi</code>, <code>bekor</code>, <code>qaytarildi</code>.</p></li>
+    <li><div class="st-title">Allowed passes</div><p>created → completed. canceled; completed → sent. canceled; sent → delivered; delivered → returned. <code>bekor</code> and <code>qaytarildi</code> final states.</p></li>
+    <li><div class="st-title">Locate dangerous passages</div><p><code>yaratildi → yuborildi</code> Unpaid shipping (fraud!). <code>discontinued → completed</code> Payment for a cancelled order. <code>delivered → canceled</code> The product is in hand, the money will be returned.</p></li>
+    <li><div class="st-title">Who is going to change it?</div><p>Only one trusted service executes each transition: <code>tolandi</code> only after the signature verified payment receipt; never the client's browser.</p></li>
   </ol>
 
-  <h3>Independent assignments</h3>
+  <h3>Independent tasks</h3>
   <div class="w-order" data-title="1 . Secure checkout procedure" data-desc="Organize the steps of the buying process in BazaarGo."><script type="application/json">
   ["The buyer logs in (password + MFA on the new device)","The basket is generated on the server, prices are taken from the database","The order is stored with an idempotent key in the created state","The buyer is redirected to the payment provider ' s page (the card does not go into the store)","The issuer authenticates the buyer through 3-D Secure","Provider sends notification signed by HMAC, store verifies signature","The order automatically goes to the told state and the assignment goes to the warehouse"]
   </script></div>
@@ -745,7 +745,7 @@ else:
     <li><div class="st-title">Parallels</div><p>Each card is analyzed independently while cards are distributed to workers, millions of transactions are analyzed in parallel (one card one worker).</p></li>
   </ol>
 
-  <h3>Independent assignments</h3>
+  <h3>Independent tasks</h3>
   <div class="w-quiz" data-title="3.What threat does the log entry indicate?"><script type="application/json">
   [{"q":"4,000 different login attempts from the same IP in 10 minutes, 0.5% success rate.","o":["Credential stuffing","Karding","Veb-skimming","Narx manipulyatsiyasi"],"a":0,"e":"Checking the list of logins and passwords you have broken."},
    {"q":"Buyurtma so‘rovida <code>quantity=-3</code> va jami summa manfiy chiqqan.","o":["Failure to verify the input (price/quantity manipulation)","DDoS","Phishing","Spyware"],"a":0,"e":"The quantity and price should be checked only on the server, with limits."},
@@ -788,7 +788,7 @@ for k in topildi:
   <p class="lead-p">Let's manually assemble the three mechanisms: secure password verification, correct balance unlocking in parallel requests and protection against recurring charges.</p>
 
   <h3>Sample assignment 1.How is the password record set up?</h3>
-  <p>You can use MarketGo to <code>pbkdf2_sha256$iteration$thousand$hash is used</code> On login, the server receives salt and iteration from the recording, calculates a similar hash from the entered password, and <b>constant time</b> In the real world, there are hundreds of thousands of iterations; in a training exercise, 1,000 is taken for speed. <code>hashed.pbkdf2_hmac</code> doesn't exist, so we wrote PBKDF2 in code ourselves which also shows its internal structure: HMAC is replicated n times, and that replication makes each attempt costly for the attacker (which can be done on a local machine) <code>hashed.pbkdf2_hmac</code> will give the same result).</p>
+  <p>You can use MarketGo to <code>pbkdf2_sha256$iteratsiya$tuz$xesh</code> On login, the server receives salt and iteration from the recording, calculates a similar hash from the entered password, and <b>constant time</b> In the real world, there are hundreds of thousands of iterations; in a training exercise, 1,000 is taken for speed. <code>hashlib.pbkdf2_hmac</code> doesn't exist, so we wrote PBKDF2 in code ourselves which also shows its internal structure: HMAC is replicated n times, and that replication makes each attempt costly for the attacker (which can be done on a local machine) <code>hashlib.pbkdf2_hmac</code> will give the same result).</p>
   <div class="w-py" id="py-3" data-title="5 Verify password by record" data-stdin="Andijon2026!\npbkdf2_sha256$1000$a1b2c3d4e5f60718$7f00170818ff4757a6a6b765a9d5626e3448e4022028635d5fb4e237b3f74fe6" data-rows="14" data-desc="Line 1 is the entered password, line 2 is the saved entry. hash if it matches the pre-entered pbkdf2_sha256 function (salt hex) in the code: Entry allowed otherwise Password incorrect. use hmac.compare_digest">
   <script type="text/plain" class="kod">
 import hashlib, hmac
@@ -851,7 +851,7 @@ print("Kirish ruxsat etildi" if hmac.compare_digest(hisob, xesh) else "Parol not
       #a06-race .a06-res.bad{border-left:4px solid var(--bad)}
       #a06-race .a06-res.good{border-left:4px solid var(--ok)}
     </style>
-    <h4 style="margin-top:0">Speed: Simulator of the race condition</h4>
+    <h4 style="margin-top:0">:ik-tez: Race condition simulator</h4>
     <div class="a06-top">
       <select class="a06-mode" aria-label="Mode">
         <option value="0">1) Unlocked: read → check → write</option>
@@ -958,18 +958,18 @@ print("Takrorlar:", takror)
   <h2>Development and evaluation of complex protection measures for the system</h2>
   <p class="lead-p">We're going to put them together into a single blueprint, and we're going to make it something that measures the level of protection.</p>
   <div class="table-wrap"><div class="cap">Table 6.2 . BozorGo complex protection plan (example)</div>
-  <table><thead><tr><th>Direction</th><th>Countermeasure</th><th>Against which threat</th><th>Measure (KPI)</th><th>Weight</th></tr></thead><tbody>
+  <table><thead><tr><th>Field of study</th><th>Countermeasure</th><th>Against which threat</th><th>Measure (KPI)</th><th>Weight</th></tr></thead><tbody>
     <tr><td>Authentication</td><td>MFA (admin required, buyer in new build)</td><td>ATO, credential stuffing</td><td>Coverage of MFA, %</td><td>20</td></tr>
     <tr><td>Link</td><td>TLS 1.2+ or HSTS</td><td>Listening, stealing the session</td><td>The cost of SSL verification</td><td>10</td></tr>
     <tr><td>Passwords are</td><td>Argon2id/bcrypt/PBKDF2 + salt is used</td><td>The database is broken</td><td>Share of old hashes</td><td>15</td></tr>
     <tr><td>The card information</td><td>Tokenization, provider page</td><td>Web skimming and scraping</td><td>Number of systems stored in PAN</td><td>15</td></tr>
     <tr><td>Transactions</td><td>HMAC signature, idempotence and atomic writing</td><td>False report, double release</td><td>Results of race tests</td><td>10</td></tr>
-    <tr><td>Restore</td><td>Offline backup and recovery exercise</td><td>Ransomware</td><td>Recovery time (RTO)</td><td>10</td></tr>
+    <tr><td>Recover</td><td>Offline backup and recovery exercise</td><td>Ransomware</td><td>Recovery time (RTO)</td><td>10</td></tr>
     <tr><td>Monitoring</td><td>SIEM, rules against fraud</td><td>Carding and anomalies</td><td>Determining time</td><td>10</td></tr>
     <tr><td>People</td><td>Training of staff, phishing exercises</td><td>Phishing by BEC</td><td>Share of clicks on exercise</td><td>10</td></tr>
   </tbody></table></div>
 
-  <h3>Independent assignments</h3>
+  <h3>Independent tasks</h3>
   <div class="w-py" id="py-5" data-title="7 . Assessment of the level of protection" data-stdin="ha\nha\nha\nha\nha\nha\nha\nha" data-rows="18" data-desc="Enter ha/light for the 8 measures in the table (in order). Ball: X/100 and subtract degree: 85+ Range: High, 6084 Range: Medium, remainder Range: Low. Then enter High/Light in the table order for measures of weight 15 or more but not Light.">
   <script type="text/plain" class="kod">
 choralar = [("MFA", 20), ("TLS", 10), ("Parol xeshi", 15), ("Tokenizatsiya", 15),
@@ -1002,9 +1002,9 @@ for (nom, v), j in zip(choralar, javob):
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>The Balance <code>SELECT</code> And then you can do it in Python, and then <code>UPDATE</code></td><td>Race condition double release</td><td>Conditional atomic <code>UPDATE ... where balance &gt;= x</code> or transaction + row lock</td></tr>
+    <tr><td>The Balance <code>SELECT</code> And then you can do it in Python, and then <code>UPDATE</code></td><td>Race condition double release</td><td>Conditional atomic <code>UPDATE … WHERE balans &gt;= x</code> or transaction + row lock</td></tr>
     <tr><td>Storing the idempotent key in memory for each server</td><td>Replicas received from different servers are both executed</td><td>Shared storage and UNIQUE restriction</td></tr>
-    <tr><td>The hash <code>==</code> Comparison with</td><td>The risk of a Timing attack</td><td><code>What is hmac.compare_digest</code></td></tr>
+    <tr><td>The hash <code>==</code> Comparison with</td><td>The risk of a Timing attack</td><td><code>hmac.compare_digest</code></td></tr>
     <tr><td>One salt for each user</td><td>Same passwords, same hashes, one account for all checks</td><td>Unique random salt for each record</td></tr>
     <tr><td>Do not sort times in the Speed Rule</td><td>Attack logs from different servers are not visible</td><td>Group by key, sort by time</td></tr>
     <tr><td>Acceptance of order status from customer request</td><td><code>status=tolandi</code> and receive the goods free of charge</td><td>Changes state only for server, authorized transitions</td></tr>
@@ -1015,13 +1015,13 @@ for (nom, v), j in zip(choralar, javob):
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level: a secure payment processor</h3>
-    <p>Write the MarketGo wallet service. Input: initial balance B, number of queries n, then n rows <code>key sum signature</code> (signed by: <code>yeah</code> passed the HMAC inspection, <code>not available</code> The queries are processed sequentially (atomically) by the database: <span class="xp">+ 60 XP</span></p>
+    <p>Write the MarketGo wallet service. Input: initial balance B, number of queries n, then n rows <code>key sum signature</code> (signed by: <code>ha</code> passed the HMAC inspection, <code>yoq</code> The queries are processed sequentially (atomically) by the database: <span class="xp">+ 60 XP</span></p>
     <ul>
-      <li>Signed <code>not available</code> → <code>RAD key signed</code> (the key is not remembered the attacker cannot block the key);</li>
-      <li>key was reworked before → <code>The key</code>;</li>
-      <li>the sum is greater than the balance → <code>RAD key balance is</code> (remember the key retry will get the same result);</li>
+      <li>Signed <code>yoq</code> → <code>RAD key signed</code> (the key is not remembered the attacker cannot block the key);</li>
+      <li>key was reworked before → <code>TAKROR kalit</code>;</li>
+      <li>the sum is greater than the balance → <code>RAD kalit balans</code> (remember the key retry will get the same result);</li>
       <li>otherwise remove it, <code>OK key sum residual</code>;</li>
-      <li>at the end <code>Balance: X</code>.</li>
+      <li>at the end <code>Balans: X</code>.</li>
     </ul>
     <div class="w-py" id="py-6" data-title="Secure wallet" data-stdin="100000\n5\no1 70000 ha\no2 70000 ha\no1 70000 ha\no3 20000 yoq\no3 20000 ha" data-rows="20">
     <script type="text/plain" class="kod">
@@ -1086,7 +1086,7 @@ print("Balans:", B)
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
   <p>The subject of independent education in the science program (6 hours): <b>Threads, threads and how to manage them.</b>.</p>
-  <p>In conjunction with this exercise, do the following: (1) Briefly describe process and flow differential, critical section, mutex, semaphore, atomic action concepts; (2) demonstrate Python's <code>threading</code> Repeat the race condition with module: several flows from total balance current → wait (<code>time. sleep</code>) → draw money in writing, write the result; then <code>threading. Lock</code> Fix and explain the difference (Python in a browser doesn't run actual streams do it on your local machine); (3) describe how to create a queue for an e-commerce function of your choice, and how to overcome that queue (lock, atomic SQL, idempotence).</p>
+  <p>In conjunction with this exercise, do the following: (1) Briefly describe process and flow differential, critical section, mutex, semaphore, atomic action concepts; (2) demonstrate Python's <code>threading</code> Repeat the race condition with module: several flows from total balance current → wait (<code>time.sleep</code>) → draw money in writing, write the result; then <code>threading.Lock</code> Fix and explain the difference (Python in a browser doesn't run actual streams do it on your local machine); (3) describe how to create a queue for an e-commerce function of your choice, and how to overcome that queue (lock, atomic SQL, idempotence).</p>
   <div class="w-variant" data-title="Individual assignment: function with race condition risk"><script type="application/json">
   ["Withdrawal from the wallet (two payments at once)","Apply a one-time promo code","Sale of the last item in stock","Reserving a single seat in the cinema","Giving a bonus for the first purchase","Distribution of the coupon limit (1000 units)","Converting bonus points to cash","Selling the last seat in Aviareys","Calculation of referral reward","Enrollment for limited places","Use the gift card balance","Sale of goods worth 1 soum (100 pieces) in flash sale"]
   </script></div>
@@ -1119,8 +1119,8 @@ print("Balans:", B)
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"><small>← Previous lesson</small><b>Exercise 5: Security threats and vulnerabilities in e-business. Identify the main components of an e-business system and information flows. Analyze vulnerabilities and security threats encountered in e-business systems. Evaluate the impact of phishing, malware, ransomware, and other threats. Development of protection and prevention measures for the identified vulnerabilities</b></a><a class="next" href="07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"><small>Next class →</small><b>Practice 7 Introduction to blockchain technology and its security mechanisms Study the structure of a simple blockchain network and how it works Analyze the interconnectedness of blocks, transactions, and cryptographic hashes Study the role of consensus mechanism in blockchain security. Assessment of the main security features of blockchain system by practical example</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the Science Program of Parallel and Distributed Computing in Information Security (AXPTH2204) <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">: home: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"><small>← Previous lesson</small><b>Practical class 5. Security threats and vulnerabilities in e-business. Identifying the main components and information flows of an e-business system. Analyzing the vulnerabilities and security threats found in e-business systems. Assessing the impact of phishing, malware, ransomware and other threats. Developing protection and prevention measures for the identified vulnerabilities</b></a><a class="next" href="07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"><small>Next lesson →</small><b>Practical class 7. Introduction to blockchain technology and its security mechanisms. Studying the structure and operating principle of a simple blockchain network. Analyzing the interrelation of blocks, transactions and cryptographic hashes. Studying the role of the consensus mechanism in blockchain security. Evaluating the main security properties of a blockchain system through a practical example</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Parallel and Distributed Computing in Information Security” course syllabus (AXPTH2204) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>

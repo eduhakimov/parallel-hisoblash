@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实践练习15：为分布式系统开发一个复杂的网络安全模型. 识别分布式系统的信息资产，组件和安全要求. 分析系统中的威胁，漏洞和风险. 将身份验证，授权，加密，安全通信和监控机制整合到一个单一的安全模型中. 评估并确定如何改进已开发的复杂网络安全模型的有效性</title>
-<meta name="description" content="最后的实践是将你学到的所有科学知识汇集在一个项目中. 你为有条件的SmartPay分布式支付系统开发了一个复杂的网络安全模型：清单资产和需求，并通过CVSS和资产临界评估来评估威胁，漏洞和风险.">
+<title>实践课 15. 为分布式系统开发综合网络安全模型。确定分布式系统的信息资产、组件和安全要求。分析系统中的威胁、漏洞和风险。将身份认证、授权、加密、安全通信和监控机制整合为统一的安全模型。评估所开发的综合网络安全模型的有效性并确定改进方向 — 信息安全中的并行与分布式计算</title>
+<meta name="description" content="最后一次实践课，是把本课程所学的全部内容汇总到一个项目中。你将为虚构的分布式支付系统“SmartPay”开发一套综合网络安全模型：盘点资产和需求，依据CVSS和资产关键度评估威胁、漏洞和风险，把身份认证、授权、加密、安全通信和监控整合为统一的分层模型，再用MTTD、MTTR、残余风险和ROSI衡量其…">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/15_Taqsimlangan_tizim_uchun_kompleks_kiberxavfsizlik_modelini_is.html">
 <meta name="theme-color" content="#070D10">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/15_Taqsimlangan_tizim_uchun_kompleks_kiberxavfsizlik_modelini_is.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/15_Taqsimlangan_tizim_uchun_kompleks_kiberxavfsizlik_modelini_is.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/15_Taqsimlangan_tizim_uchun_kompleks_kiberxavfsizlik_modelini_is.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/15_Taqsimlangan_tizim_uchun_kompleks_kiberxavfsizlik_modelini_is.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/15_Taqsimlangan_tizim_uchun_kompleks_kiberxavfsizlik_modelini_is.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "pth", "title": "为分布式系统开发复杂的网络安全模型. 识别分布式系统的信息资产，组件和安全要求. 分析系统中的威胁，漏洞和风险. 将身份验证，授权，加密，安全通信和监控机制整合到一个单一的安全模型中. 评估已开发的复杂网络安全模型的有效性并确定改进方法", "lead": "最后的实践是把你学到的一切科学知识汇集成一个项目. 你将为有条件的SmartPay分布式支付系统开发复杂的网络安全模型： 通过CVSS和资产关键性来评估威胁，漏洞和风险. 将身份验证，授权，加密，安全通信和监控整合到一个单一的模型中，然后用MTTD，MTTR，剩余风险和ROSI来衡量其效率. 在boss级别的分布式SIEM中，你会写出一个平行对应函数来确定攻击链.", "duration": "2 个学时（80 分钟）", "goals": ["通过对分布式系统的信息资产，组件和CIA要求进行清单并根据关键性加以分类.", "您可以根据STRIDE，CVSS和资产关键性来优先考虑威胁，漏洞和风险", "通过覆盖矩阵将身份验证，授权，加密，安全通信和监控整合到一个单一的模型中.", "在多层级的防护中 ，您可以计算攻击成功和被发现的概率", "通过MTTD，MTTR，残留风险和ROSI来评估模型的效率并确定改进方向", "通过并行处理多个节点日志，您可以将攻击链联系起来."], "plan": ["开发分布式系统的综合网络安全模型", "识别分布式系统的信息资产，组件和安全要求", "分析系统威胁，漏洞和风险", "将身份验证，授权，加密，安全通信和监控机制整合到一个单一的安全模型中", "评估开发的综合网络安全模型的有效性并确定改进之路"], "file": "15_Taqsimlangan_tizim_uchun_kompleks_kiberxavfsizlik_modelini_is.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "pth", "title": "为分布式系统开发综合网络安全模型。确定分布式系统的信息资产、组件和安全要求。分析系统中的威胁、漏洞和风险。将身份认证、授权、加密、安全通信和监控机制整合为统一的安全模型。评估所开发的综合网络安全模型的有效性并确定改进方向", "lead": "最后一次实践课，是把本课程所学的全部内容汇总到一个项目中。你将为虚构的分布式支付系统“SmartPay”开发一套综合网络安全模型：盘点资产和需求，依据CVSS和资产关键度评估威胁、漏洞和风险，把身份认证、授权、加密、安全通信和监控整合为统一的分层模型，再用MTTD、MTTR、残余风险和ROSI衡量其成效。在Boss关卡中，你将为分布式SIEM编写识别攻击链的并行关联分析器。", "duration": "2 个学时（80 分钟）", "goals": ["通过对分布式系统的信息资产，组件和CIA要求进行清单并根据关键性加以分类.", "您可以根据STRIDE，CVSS和资产关键性来优先考虑威胁，漏洞和风险", "通过覆盖矩阵将身份验证，授权，加密，安全通信和监控整合到一个单一的模型中.", "在多层级的防护中 ，您可以计算攻击成功和被发现的概率", "通过MTTD，MTTR，残留风险和ROSI来评估模型的效率并确定改进方向", "通过并行处理多个节点日志，您可以将攻击链联系起来."], "plan": ["开发分布式系统的综合网络安全模型", "识别分布式系统的信息资产，组件和安全要求", "分析系统威胁，漏洞和风险", "将身份验证，授权，加密，安全通信和监控机制整合到一个单一的安全模型中", "评估开发的综合网络安全模型的有效性并确定改进之路"], "file": "15_Taqsimlangan_tizim_uchun_kompleks_kiberxavfsizlik_modelini_is.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行和分布式计算</span></a>
-  <span class="crumb">/ 实践课程 / 15</span>
+  <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
+  <span class="crumb">/ 实践课 / 实践课 15</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,14 +631,14 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">实习 · 平行计算 · 安全</span>
-  <h1 class="uzun">为分布式系统开发复杂的网络安全模型. 识别分布式系统的信息资产，组件和安全要求. 分析系统中的威胁，漏洞和风险. 将身份验证，授权，加密，安全通信和监控机制整合到一个单一的安全模型中. 评估已开发的复杂网络安全模型的有效性并确定改进方法</h1>
-  <p class="lead">最后的实践是把你学到的一切科学知识汇集成一个项目. 你将为有条件的SmartPay分布式支付系统开发复杂的网络安全模型： 通过CVSS和资产关键性来评估威胁，漏洞和风险. 将身份验证，授权，加密，安全通信和监控整合到一个单一的模型中，然后用MTTD，MTTR，剩余风险和ROSI来衡量其效率. 在boss级别的分布式SIEM中，你会写出一个平行对应函数来确定攻击链.</p>
+  <span class="kicker">实践课 · 并行计算 · 安全</span>
+  <h1 class="uzun">为分布式系统开发综合网络安全模型。确定分布式系统的信息资产、组件和安全要求。分析系统中的威胁、漏洞和风险。将身份认证、授权、加密、安全通信和监控机制整合为统一的安全模型。评估所开发的综合网络安全模型的有效性并确定改进方向</h1>
+  <p class="lead">最后一次实践课，是把本课程所学的全部内容汇总到一个项目中。你将为虚构的分布式支付系统“SmartPay”开发一套综合网络安全模型：盘点资产和需求，依据CVSS和资产关键度评估威胁、漏洞和风险，把身份认证、授权、加密、安全通信和监控整合为统一的分层模型，再用MTTD、MTTR、残余风险和ROSI衡量其成效。在Boss关卡中，你将为分布式SIEM编写识别攻击链的并行关联分析器。</p>
   <div class="meta">
-    <span class="chip">：双册： <b>第十五次实践</b></span>
-    <span class="chip">⏱ <b>2个学术小时 （80分钟）</b></span>
-    <span class="chip">： 双盾： <b>平行模拟器</b> 在 Python 浏览器中</span>
-    <span class="chip">一个单一的盾牌</span>
+    <span class="chip">:ik-kitob: <b>实践课 15</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">:ik-qalqon: <b>并行模拟器</b> · 浏览器中的Python</span>
+    <span class="chip">⚡ 碎片汇成一面盾牌</span>
   </div>
   <div class="num">15</div>
 </header>
@@ -647,7 +647,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"Aktivlar inventari","d":"列出了所有对该组织有价值的信息，系统和服务以及密钥的所有者，位置和CIA要求."},
    {"t":"Aktiv kritikligi","d":"Aktivning maxfiylik, yaxlitlik va mavjudlik buzilishidagi zarar darajasi (masalan, 1–3 shkalada); ustuvorlikni belgilaydi."},
@@ -689,7 +689,7 @@ code{color:var(--accent)}
     <tr><td>东北地区</td><td>中等 （明确 - 开始），中等 （边际 - 明确）</td><td>分钟或小时</td></tr>
     <tr><td>ROSI</td><td>（亚洲地区）<sub>在此之前</sub> - 获取<sub>然后</sub> - 价格） / 价格</td><td>(200 − 50 − 60) / 60 = 1,5</td></tr>
   </tbody></table></div>
-  <div class="w-tf" data-title="热身：4 个想法"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"通过三个独立的层，每一个都有50%的机会阻止攻击.","a":true,"e":"0,5³ = 0,125."},
    {"s":"在CVSS9.0之后，一个7.5的弱点总是被纠正.","a":false,"e":"此外，也考虑了资产的关键性和运行情况：关键资产上的7.5可能比较早于服务器中的9.0."},
    {"s":"如果MTTD减少，攻击者在系统中隐藏的时间也会缩短.","a":true,"e":"更快的发现，更少的伤害."},
@@ -707,14 +707,14 @@ code{color:var(--accent)}
   <table><thead><tr><th>资产</th><th>所有者</th><th>位置</th><th>C 类型</th><th>第一个</th><th>一个</th><th>基本要求</th></tr></thead><tbody>
     <tr><td>帐户和平衡的基础</td><td>财政部</td><td>3 DC，定数复制</td><td>3</td><td>3</td><td>3</td><td>可行性 （没有两次解），可用性</td></tr>
     <tr><td>卡代币和密钥 （HSM）</td><td>安全部分</td><td>服务器集群</td><td>3</td><td>3</td><td>2</td><td>隐私和密钥管理</td></tr>
-    <tr><td>Tranzaksiyalar navbati</td><td>平台组合</td><td>3 个直流</td><td>2</td><td>3</td><td>3</td><td>能干，有序，不重复</td></tr>
+    <tr><td>交易队列</td><td>平台组合</td><td>3 个直流</td><td>2</td><td>3</td><td>3</td><td>能干，有序，不重复</td></tr>
     <tr><td>移动应用程序和 API  шлюз</td><td>产品组合</td><td>CDN + 3 DC 在线</td><td>2</td><td>2</td><td>3</td><td>可用性，身份验证</td></tr>
     <tr><td>SIEM 记录</td><td>SOC</td><td>分布的集群</td><td>2</td><td>3</td><td>2</td><td>容量 （不可更改），保存期</td></tr>
     <tr><td>营销网站</td><td>营销活动</td><td>公有云</td><td>1</td><td>2</td><td>1</td><td>基本卫生</td></tr>
   </tbody></table></div>
 
   <h3>自主任务</h3>
-  <div class="w-py" id="py-1" data-title="1. 资产的关键分类" data-stdin="6\nHisoblar_DB 3 3 3\nHSM_kalitlar 3 3 2\nNavbat 2 3 3\nAPI_shlyuz 2 2 3\nSIEM 2 3 2\nMarketing 1 2 1" data-rows="18" data-desc="Kiritish: n, so‘ng n qator «aktiv C I A» (1–3). Kritiklik = max(C, I, A); yig‘indi S = C + I + A. Sinf: max = 3 va S ≥ 8 → «KRITIK»; max = 3 → «YUQORI»; max = 2 → «O‘RTA»; aks holda «PAST». Aktivlarni S kamayish tartibida (teng bo‘lsa — nomi alifbosi) «sinf aktiv (S)» ko‘rinishida chiqaring, oxirida «Kritik aktivlar: k».">
+  <div class="w-py" id="py-1" data-title="1. 资产的关键分类" data-stdin="6\nHisoblar_DB 3 3 3\nHSM_kalitlar 3 3 2\nNavbat 2 3 3\nAPI_shlyuz 2 2 3\nSIEM 2 3 2\nMarketing 1 2 1" data-rows="18" data-desc="输入：n，然后是n行“aktiv C I A”（1–3）。关键度 = max(C, I, A)；总和S = C + I + A。分级：max = 3且S ≥ 8 → “KRITIK”；max = 3 → “YUQORI”；max = 2 → “O‘RTA”；否则“PAST”。按S从大到小（相同时按名称字母顺序）以“sinf aktiv (S)”格式输出资产，最后输出“Kritik aktivlar: k”。">
   <script type="text/plain" class="kod">
 n = int(input())
 A = []
@@ -747,7 +747,7 @@ print("Kritik aktivlar:", k)
   </script></div>
 
   <div class="w-match" data-title="2. 主动 → 首要需求"><script type="application/json">
-  [["数据库 （复制品）","优点：定数记录，交易，避免重复解答"],["HSM’dagi kalitlar","隐私： 钥匙永远不会在 HSM 上打开"],["Tranzaksiyalar navbati","不重复性和顺序：权限密钥，签名消息"],["API shlyuz","可用性和身份验证：限速限制，反DDoS，代币检查"],["SIEM loglari","功能：只能添加 ，可以连接"],["Xodimlar noutbuklari","EDR，磁盘加密，MFA"]]
+  [["数据库 （复制品）","优点：定数记录，交易，避免重复解答"],["HSM’dagi kalitlar","隐私： 钥匙永远不会在 HSM 上打开"],["交易队列","不重复性和顺序：权限密钥，签名消息"],["API shlyuz","可用性和身份验证：限速限制，反DDoS，代币检查"],["SIEM loglari","功能：只能添加 ，可以连接"],["Xodimlar noutbuklari","EDR，磁盘加密，MFA"]]
   </script></div>
 </section>
 
@@ -832,7 +832,7 @@ print("Darhol tuzatish:", d)
       #a15-mdl input[type=range]{width:150px;vertical-align:middle}
       #a15-mdl .a15-bud{font:600 .84rem var(--f-mono);color:var(--text-2);margin-bottom:6px}
     </style>
-    <h4 style="margin-top:0">两个盾牌： SmartPay： 复杂的模式</h4>
+    <h4 style="margin-top:0">:ik-qalqon: SmartPay：综合模型</h4>
     <div class="a15-bud">预算： <b class="a15-bv">25</b> 亿苏姆 / 月 <input type="range" min="10" max="50" value="25" class="a15-b" aria-label="预算"></div>
     <div class="a15-g">
       <div class="a15-ctl"></div>
@@ -1042,13 +1042,13 @@ else:
   <h2>Boss level</h2>
   <div class="boss">
     <h3>管理层： 分布SIEM的攻击链系数</h3>
-    <p>如何使用SmartPay <b>没有</b> 每个SIEM节点都会收到自己的数据中心日志. 一次攻击将在多个数据中心留下痕迹：网络鱼邮件 （phishing message） 在电子邮件服务器上，访问 （access） 在VPN中，横向移动 （sideways movement） 在内部网络上，输出 （output） 在边境 （border）. 输入：K，然后每一个节点的m行和m行 <code>时间主机阶段</code> (bosqich: phish, login, lateral, exfil). <span class="xp">+ 80 XP 的时间</span></p>
+    <p>如何使用SmartPay <b>K</b> 每个SIEM节点都会收到自己的数据中心日志. 一次攻击将在多个数据中心留下痕迹：网络鱼邮件 （phishing message） 在电子邮件服务器上，访问 （access） 在VPN中，横向移动 （sideways movement） 在内部网络上，输出 （output） 在边境 （border）. 输入：K，然后每一个节点的m行和m行 <code>时间主机阶段</code> (bosqich: phish, login, lateral, exfil). <span class="xp">+ 80 XP 的时间</span></p>
     <ul>
-      <li><b>在地图</b> （每个节点单独，并行）：根据主机分组自己的记录. 输出： <code>节点 i： m 记录， h 主机</code>.</li>
+      <li><b>在地图</b> （每个节点单独，并行）：根据主机分组自己的记录. 输出： <code>tugun i: m yozuv, h host</code>.</li>
       <li><b>减少：</b> 按主机对所有节点的结果进行整合，然后根据时间排序每个主机事件.</li>
-      <li>如果主机的 phish → login → lateral → exfil 阶段以这个顺序发生 （可能是时间上的，间隔中的其他事件）： <code>服务链： 主机 （t1 -> t4）</code>， t1 第一阶段，t4 出行时间 （最早的完整链）.</li>
-      <li>没有完整的链，但至少有2个阶段符合顺序： <code>警告： 主机 k/4</code> （k 是连续匹配的最多阶段）.</li>
-      <li>主机按字母顺序排列; 如果没有找到 <code>没有发现威胁链</code>.</li>
+      <li>如果主机的 phish → login → lateral → exfil 阶段以这个顺序发生 （可能是时间上的，间隔中的其他事件）： <code>HUJUM ZANJIRI: host (t1 -> t4)</code>， t1 第一阶段，t4 出行时间 （最早的完整链）.</li>
+      <li>没有完整的链，但至少有2个阶段符合顺序： <code>OGOH: host k/4</code> （k 是连续匹配的最多阶段）.</li>
+      <li>主机按字母顺序排列; 如果没有找到 <code>Tahdid zanjirlari topilmadi</code>.</li>
     </ul>
     <div class="w-py" id="py-7" data-title="平行杀链相关系数" data-stdin="3\n3\n10 ws-07 phish\n12 ws-11 phish\n95 ws-07 exfil\n2\n30 ws-07 login\n31 ws-11 login\n2\n50 ws-07 lateral\n60 db-01 lateral" data-rows="28">
     <script type="text/plain" class="kod">
@@ -1113,7 +1113,7 @@ if not topildi:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"对于每个威胁的最小条件 （在实践中） 是什么 ？","o":["至少有一种预防措施和一种检测措施","只有预防措施","Faqat zaxira","至少5项措施"],"a":0,"e":"O va A — majburiy; J — kuchli tavsiya."},
    {"q":"CVSS 9.8 在营销网站 （关键1） 和 CVSS 7.5 在帐户数据库 （关键3） 中.在这个模型中，哪个是前面的？","o":["Hisoblar bazasidagi (7,5 × 3 = 22,5)","Marketing saytidagi (9,8)","Bir vaqtda","Hech qaysi"],"a":0,"e":"优先级是CVSS × 关键."},
    {"q":"p = 0,8 va p = 0,5 bo‘lgan ikki mustaqil qatlamdan hujum o‘tish ehtimoli?","o":["10%","40%","65%","30%"],"a":0,"e":"0,2 × 0,5 = 0,1."},
@@ -1173,8 +1173,8 @@ if not topildi:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"><small>← 上一个课</small><b>实践练习14：基于多重目标安全优化来分配资源.在联邦云环境中，制定资源配置问题.确定安全性，成本，效率和服务质量优化的标准. 基于多目标优化开发最佳资源分配模型.根据安全性和效率指标对比所获得的结果</b></a><span class="ph"></span></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 基于"信息安全中的并行和分布式计算"科研计划 （AXPTH2204） · 安迪жан州立大学 <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">： 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"><small>← 上一课</small><b>实践课 14. 基于安全多目标优化的资源分配。提出联邦云环境中的资源分配问题。确定资源分配中优化安全、成本、性能和服务质量的标准。基于多目标优化制定最优资源分配模型。按安全和效率指标对所得结果进行比较</b></a><span class="ph"></span></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《信息安全中的并行与分布式计算》课程大纲（AXPTH2204） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

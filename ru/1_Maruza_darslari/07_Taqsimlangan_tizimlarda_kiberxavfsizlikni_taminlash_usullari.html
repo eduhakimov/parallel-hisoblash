@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Доклад No 7: Методы обеспечения кибербезопасности в распределенных системах, соглашения об уровне обслуживания (SLA) и другие нормативные документы по кибербезопасности Параллельные и распределённые вычисления в информационной безопасности</title>
-<meta name="description" content="За одним банковским приложением стоят десятки микросервисов, несколько дата-центров и облачных провайдеров, которые общаются друг с другом через ненадежную сеть, каждый из которых может выйти из строя в любое время.">
+<title>Лекция 7. Методы обеспечения кибербезопасности в распределённых системах, соглашения об уровне обслуживания (SLA) и другие нормативные документы по кибербезопасности — Параллельные и распределённые вычисления в информационной безопасности</title>
+<meta name="description" content="За одним банковским приложением стоят десятки микросервисов, несколько дата-центров и облачный провайдер. Они общаются друг с другом по ненадёжной сети, и любой из них может отказать в любой момент.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html">
 <meta name="theme-color" content="#070D10">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "pth", "title": "Taqsimlangan tizimlarda kiberxavfsizlikni ta’minlash usullari, xizmat ko‘rsatish darajasi to‘g‘risidagi kelishuvlar (SLA) va boshqa kiberxavfsizlik me’yoriy hujjatlari", "lead": "Bitta bank ilovasi ortida o‘nlab mikroservis, bir nechta ma’lumotlar markazi va bulut provayderi turadi. Ular bir-biri bilan ishonchsiz tarmoq orqali gaplashadi, har biri istalgan paytda ishdan chiqishi mumkin. Bu ma’ruzada taqsimlangan tizimni qanday himoyalashni, xabar yo‘lda o‘zgartirilmaganini qanday isbotlashni, provayder bilan «qancha ishlashi kerak va buzilsa kim javob beradi» degan kelishuvni (SLA) qanday yozishni hamda bu ishlarni tartibga soluvchi qonun va standartlarni o‘rganasiz.", "duration": "2 академических часа (80 минут)", "goals": ["taqsimlangan tizimga xos xavfsizlik talablari va muammolarini (qisman nosozlik, ishonchsiz tarmoq, katta hujum sirti, Vizantiya nosozliklari) tushuntira olasiz", "xesh, MAC (HMAC) va raqamli imzoni farqlab, TLS/mTLS xabar maxfiyligi, yaxlitligi va qayta yuborishdan himoyani qanday ta’minlashini tushuntira olasiz", "MITM hujumini simulyatorda sinab, shifrlash yaxlitlikni kafolatlamasligini isbotlay olasiz", "SLA turlari va tarkibiy qismlarini sanab, mavjudlik foizini yillik to‘xtash vaqtiga va RTO/RPO, MTTR ko‘rsatkichlariga aylantira olasiz", "replikatsiya (parallel zaxira) tizim mavjudligini qanday oshirishini hisoblay olasiz", "«Kiberxavfsizlik to‘g‘risida»gi Qonun, ISO/IEC 27001, NIST CSF kabi me’yoriy hujjatlar va ichki xavfsizlik hujjatlari ierarxiyasini bir-biridan ajrata olasiz"], "plan": ["Taqsimlangan tizimlarda kiberxavfsizlik tushunchasi, xavfsizlik talablari va asosiy muammolar", "Taqsimlangan tizimlarda xavfsiz aloqa, xabarlar yaxlitligi va maxfiyligini ta’minlash usullari", "Xizmat ko‘rsatish darajasi to‘g‘risidagi kelishuvlar (SLA), ularning turlari, tarkibiy qismlari va xavfsizlikdagi o‘rni", "Kiberxavfsizlikni tartibga soluvchi me’yorlar, huquqiy talablar va boshqa kiberxavfsizlik hujjatlari"], "file": "07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "pth", "title": "Методы обеспечения кибербезопасности в распределённых системах, соглашения об уровне обслуживания (SLA) и другие нормативные документы по кибербезопасности", "lead": "За одним банковским приложением стоят десятки микросервисов, несколько дата-центров и облачный провайдер. Они общаются друг с другом по ненадёжной сети, и любой из них может отказать в любой момент. На этой лекции вы узнаете, как защищать распределённую систему, как доказать, что сообщение не изменено в пути, как составить с провайдером соглашение о том, «сколько должно работать и кто отвечает, если сломается» (SLA), и какие законы и стандарты это регулируют.", "duration": "2 академических часа (80 минут)", "goals": ["вы сможете объяснить требования и проблемы безопасности, характерные для распределённых систем (частичный отказ, ненадёжная сеть, большая поверхность атаки, византийские отказы)", "вы сможете различать хеш, MAC (HMAC) и цифровую подпись и объяснить, как TLS/mTLS обеспечивает конфиденциальность, целостность сообщений и защиту от повторной отправки", "вы сможете испытать MITM-атаку в симуляторе и доказать, что шифрование не гарантирует целостность", "вы сможете перечислить виды и составные части SLA и перевести процент доступности в годовое время простоя и показатели RTO/RPO, MTTR", "вы сможете рассчитать, как репликация (параллельное резервирование) повышает доступность системы", "вы сможете различать нормативные документы вроде Закона «О кибербезопасности», ISO/IEC 27001, NIST CSF и иерархию внутренних документов по безопасности"], "plan": ["Понятие кибербезопасности в распределённых системах, требования безопасности и основные проблемы", "Безопасная связь в распределённых системах, способы обеспечения целостности и конфиденциальности сообщений", "Соглашения об уровне обслуживания (SLA), их виды, составные части и роль в безопасности", "Нормы, регулирующие кибербезопасность, правовые требования и другие документы по кибербезопасности"], "file": "07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">∥</span><span>Параллельные и распределенные вычисления в информационной безопасности</span></a>
-  <span class="crumb">/ Урок лекции / Лекция No 7</span>
+  <a class="brand" href="../index.html"><span class="logo">∥</span><span>Параллельные и распределённые вычисления в информационной безопасности</span></a>
+  <span class="crumb">/ Лекция / Лекция 7</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить цветовую тему" title="Тёмный / светлый режим"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,18 +631,18 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Лекционный урок · Параллельные вычисления · Безопасность</span>
-  <h1 class="uzun">Taqsimlangan tizimlarda kiberxavfsizlikni ta’minlash usullari, xizmat ko‘rsatish darajasi to‘g‘risidagi kelishuvlar (SLA) va boshqa kiberxavfsizlik me’yoriy hujjatlari</h1>
-  <p class="lead">Bitta bank ilovasi ortida o‘nlab mikroservis, bir nechta ma’lumotlar markazi va bulut provayderi turadi. Ular bir-biri bilan ishonchsiz tarmoq orqali gaplashadi, har biri istalgan paytda ishdan chiqishi mumkin. Bu ma’ruzada taqsimlangan tizimni qanday himoyalashni, xabar yo‘lda o‘zgartirilmaganini qanday isbotlashni, provayder bilan «qancha ishlashi kerak va buzilsa kim javob beradi» degan kelishuvni (SLA) qanday yozishni hamda bu ishlarni tartibga soluvchi qonun va standartlarni o‘rganasiz.</p>
+  <span class="kicker">Лекция · Параллельные вычисления · безопасность</span>
+  <h1 class="uzun">Методы обеспечения кибербезопасности в распределённых системах, соглашения об уровне обслуживания (SLA) и другие нормативные документы по кибербезопасности</h1>
+  <p class="lead">За одним банковским приложением стоят десятки микросервисов, несколько дата-центров и облачный провайдер. Они общаются друг с другом по ненадёжной сети, и любой из них может отказать в любой момент. На этой лекции вы узнаете, как защищать распределённую систему, как доказать, что сообщение не изменено в пути, как составить с провайдером соглашение о том, «сколько должно работать и кто отвечает, если сломается» (SLA), и какие законы и стандарты это регулируют.</p>
   <div class="meta">
-    <span class="chip">: двухкнига: <b>Доклад No 7</b></span>
+    <span class="chip">:ik-kitob: <b>Лекция 7</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
-    <span class="chip">: двухщитный: <b>Параллельные симуляторы</b> · В браузере Python</span>
-    <span class="chip">Доверяйте, проверяйте, согласовывайте</span>
+    <span class="chip">:ik-qalqon: <b>Параллельные симуляторы</b> · Python в браузере</span>
+    <span class="chip">⚡ Не доверяй, проверяй, договаривайся</span>
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>taqsimlangan tizimga xos xavfsizlik talablari va muammolarini (qisman nosozlik, ishonchsiz tarmoq, katta hujum sirti, Vizantiya nosozliklari) tushuntira olasiz</li><li>xesh, MAC (HMAC) va raqamli imzoni farqlab, TLS/mTLS xabar maxfiyligi, yaxlitligi va qayta yuborishdan himoyani qanday ta’minlashini tushuntira olasiz</li><li>MITM hujumini simulyatorda sinab, shifrlash yaxlitlikni kafolatlamasligini isbotlay olasiz</li><li>SLA turlari va tarkibiy qismlarini sanab, mavjudlik foizini yillik to‘xtash vaqtiga va RTO/RPO, MTTR ko‘rsatkichlariga aylantira olasiz</li><li>replikatsiya (parallel zaxira) tizim mavjudligini qanday oshirishini hisoblay olasiz</li><li>«Kiberxavfsizlik to‘g‘risida»gi Qonun, ISO/IEC 27001, NIST CSF kabi me’yoriy hujjatlar va ichki xavfsizlik hujjatlari ierarxiyasini bir-biridan ajrata olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Taqsimlangan tizimlarda kiberxavfsizlik tushunchasi, xavfsizlik talablari va asosiy muammolar</li><li>Taqsimlangan tizimlarda xavfsiz aloqa, xabarlar yaxlitligi va maxfiyligini ta’minlash usullari</li><li>Xizmat ko‘rsatish darajasi to‘g‘risidagi kelishuvlar (SLA), ularning turlari, tarkibiy qismlari va xavfsizlikdagi o‘rni</li><li>Kiberxavfsizlikni tartibga soluvchi me’yorlar, huquqiy talablar va boshqa kiberxavfsizlik hujjatlari</li></ol></div></div><div class="pyto"><p>В распределенной системе есть два золотых правила: <b>не доверять сети</b> (каждое сообщение проходит аутентификацию и проверку целостности) <b>запишите обещание в цифре</b> (Пусть каждое требование в SLA будет измеримым).</p></div></section>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>вы сможете объяснить требования и проблемы безопасности, характерные для распределённых систем (частичный отказ, ненадёжная сеть, большая поверхность атаки, византийские отказы)</li><li>вы сможете различать хеш, MAC (HMAC) и цифровую подпись и объяснить, как TLS/mTLS обеспечивает конфиденциальность, целостность сообщений и защиту от повторной отправки</li><li>вы сможете испытать MITM-атаку в симуляторе и доказать, что шифрование не гарантирует целостность</li><li>вы сможете перечислить виды и составные части SLA и перевести процент доступности в годовое время простоя и показатели RTO/RPO, MTTR</li><li>вы сможете рассчитать, как репликация (параллельное резервирование) повышает доступность системы</li><li>вы сможете различать нормативные документы вроде Закона «О кибербезопасности», ISO/IEC 27001, NIST CSF и иерархию внутренних документов по безопасности</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Понятие кибербезопасности в распределённых системах, требования безопасности и основные проблемы</li><li>Безопасная связь в распределённых системах, способы обеспечения целостности и конфиденциальности сообщений</li><li>Соглашения об уровне обслуживания (SLA), их виды, составные части и роль в безопасности</li><li>Нормы, регулирующие кибербезопасность, правовые требования и другие документы по кибербезопасности</li></ol></div></div><div class="pyto"><p>В распределенной системе есть два золотых правила: <b>не доверять сети</b> (каждое сообщение проходит аутентификацию и проверку целостности) <b>запишите обещание в цифре</b> (Пусть каждое требование в SLA будет измеримым).</p></div></section>
 <div class="hook"><b class="q">Сервер работает на 99,9% Это хорошо или плохо?</b><p>На первый взгляд, это здорово. <b>8 часов 46 минут</b> А что, если это 8 часов в день Чёрной пятницы? Или кто будет оповещен провайдером через несколько часов после того, как клиентская база выйдет из-под контроля? Безопасность распределенных систем - это не только шифрование: это сочетание технической защиты, четко измеряемых соглашений и законодательных требований.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Словарь">
@@ -665,10 +665,10 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Понятия и проблемы" data-sub="Тема 7.1">
-  <h2>Taqsimlangan tizimlarda kiberxavfsizlik tushunchasi, xavfsizlik talablari va asosiy muammolar</h2>
+  <h2>Понятие кибербезопасности в распределённых системах, требования безопасности и основные проблемы</h2>
   <p class="lead-p">Защита одного компьютера похожа на защиту одного дома. Защита распределенной системы - это как защита целого города: улицы (сеть) открыты, домов (колыбели) много, часть из них постоянно находится в ремонте.</p>
 
-  <div class="callout def"><span class="ct">Определение</span><p><strong>Кибербезопасность в распределенной системе</strong> совокупность технических, организационных и правовых мер, защищающих узлы, взаимодействующие через сеть, каналы связи между ними, данные и управленческие процессы от нарушения конфиденциальности, целостности и существования. <b>отсутствие полной надежности ни одного компонента</b> и ~ ~ ~ статьями <b>постоянная вероятность частичной неисправности</b>.</p></div>
+  <div class="callout def"><span class="ct">Определение</span><p><strong>Кибербезопасность в распределенной системе</strong> совокупность технических, организационных и правовых мер, защищающих узлы, взаимодействующие через сеть, каналы связи между ними, данные и управленческие процессы от нарушения конфиденциальности, целостности и существования. <b>отсутствие полной надежности ни одного компонента</b> и <b>постоянная вероятность частичной неисправности</b>.</p></div>
 
   <h3>Требования безопасности</h3>
   <div class="table-wrap"><div class="cap">Таблица 7.1 . Основные требования безопасности и их содержание в распределенной среде</div>
@@ -683,12 +683,12 @@ code{color:var(--accent)}
 
   <h3>Основные проблемы</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">: ip-сеть: Сеть ненадежная</h4><p>В списке "недопониманий о дефиницированных вычислениях" (Peter Deutsch и др.) есть представление, что "сеть надежна" и "сеть безопасна", тогда как на самом деле пакеты могут быть потеряны, задержаны, перехвачены и подделаны.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-tarmoq: Сеть ненадёжна</h4><p>В списке "недопониманий о дефиницированных вычислениях" (Peter Deutsch и др.) есть представление, что "сеть надежна" и "сеть безопасна", тогда как на самом деле пакеты могут быть потеряны, задержаны, перехвачены и подделаны.</p></div>
     <div class="card"><h4 style="margin-top:0">:ik-ogoh: Частичная неисправность</h4><p>В случае отсутствия полного ответа невозможно определить , выключен ли он, замедлился или сеть была прервана. Атакующий использует эту неопределенность (например, "ослепление" узла).</p></div>
-    <div class="card"><h4 style="margin-top:0">:ик-аралаш: Византийские неисправности</h4><p>Разрушенный узел не просто останавливается, он лжет разным узлам по-разному. Система с n узлами f обычно требует n ≥ 3f + 1 для того, чтобы выдержать каждый такой узел.</p></div>
-    <div class="card"><h4 style="margin-top:0">: ик-стрелка: Латеральное движение</h4><p>В случае срыва одного уязвимого микросервиса, злоумышленник переходит через внутреннюю сеть к соседям.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ик-час: Время и соглашение</h4><p>Часы не одинаковы: срок действия сертификата, время действия токена и корреляция журналов зависят от синхронизации часов.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ик-кутти: Цепочка поставок</h4><p>Контейнерные образы, открытые библиотеки, сторонние API - все это потенциальные точки доступа.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-aralash: Византийские отказы</h4><p>Разрушенный узел не просто останавливается, он лжет разным узлам по-разному. Система с n узлами f обычно требует n ≥ 3f + 1 для того, чтобы выдержать каждый такой узел.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-strelka: Латеральное перемещение</h4><p>В случае срыва одного уязвимого микросервиса, злоумышленник переходит через внутреннюю сеть к соседям.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-soat: Время и согласование</h4><p>Часы не одинаковы: срок действия сертификата, время действия токена и корреляция журналов зависят от синхронизации часов.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-quti: Цепочка поставок</h4><p>Контейнерные образы, открытые библиотеки, сторонние API - все это потенциальные точки доступа.</p></div>
   </div>
 
   <h3>Параллельная и распределенная защита</h3>
@@ -703,7 +703,7 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Безопасная связь" data-sub="Тема 7.2">
-  <h2>Taqsimlangan tizimlarda xavfsiz aloqa, xabarlar yaxlitligi va maxfiyligini ta’minlash usullari</h2>
+  <h2>Безопасная связь в распределённых системах, способы обеспечения целостности и конфиденциальности сообщений</h2>
   <p class="lead-p">Приложение Payme сообщает серверу, что перевело 100 000 сумов. Может ли кто-нибудь по дороге обменять его на 900 000? Сможет ли он прочитать это? Смогут ли они отправить то же самое сообщение через час? Три вопроса три вида защиты.</p>
 
   <h3>Хеш, MAC и цифровые подписи</h3>
@@ -714,7 +714,7 @@ code{color:var(--accent)}
     <tr><td>Цифровая подпись (ECDSA, Ed25519, RSA-PSS)</td><td>Пара личных / публичных ключей</td><td>Доброта + аутентификация + неотрицание</td><td>Расчет дороже; требуется управление ключами (PKI)</td></tr>
     <tr><td>AEAD (AES-GCM, ChaCha20-Poly1305)</td><td>Симметричный ключ</td><td>Конфиденциальность + целостность в одном акте (обязательно для TLS 1.3)</td><td>Повторение нонса нарушит безопасность</td></tr>
   </tbody></table></div>
-  <p>HMAC рассчитывается следующим образом: <code>HMAC (((K, m) = H ((((K opad) ‖ H (((K ipad) ‖ m))</code>. Двухэтажная конструкция обычная <code>H(K ‖ м)</code> защищает от слабости (length extension).</p>
+  <p>HMAC рассчитывается следующим образом: <code>HMAC(K, m) = H((K ⊕ opad) ‖ H((K ⊕ ipad) ‖ m))</code>. Двухэтажная конструкция обычная <code>H(K ‖ m)</code> защищает от слабости (length extension).</p>
 
   <h3>Лаборатория МИТМ</h3>
   <p>Узел A отправляет команду на выплату платежа узлу B, а в пути сидит нападающий M (Мэллори). Выберите режим защиты и вид атаки и посмотрите, что произойдет. Зашифровка без MAC обратите особое внимание: нападающий не знает ключ, но все равно меняет сумму!</p>
@@ -732,7 +732,7 @@ code{color:var(--accent)}
       #m07-mitm .m07-v.ok{background:rgba(34,227,160,.12);color:var(--ok)}
       #m07-mitm .m07-v.bad{background:rgba(251,113,133,.12);color:var(--bad)}
     </style>
-    <h4 style="margin-top:0">:ик-айг-акчи: A → M → B: атака человека из середины</h4>
+    <h4 style="margin-top:0">:ik-ayg-oqchi: A → M → B: атака «человек посередине»</h4>
     <div class="m07-ctl">
       <fieldset><legend>Режим защиты</legend>
         <label><input type="radio" name="m07-r" value="ochiq" checked> Открытый текст (HTTP)</label>
@@ -741,7 +741,7 @@ code{color:var(--accent)}
         <label><input type="radio" name="m07-r" value="tls"> Стиль TLS: шифр + MAC + порядковый номер</label>
       </fieldset>
       <fieldset><legend>Действия атакующего</legend>
-        <label><input type="radio" name="m07-h" value="tinglash" checked> Faqat tinglash</label>
+        <label><input type="radio" name="m07-h" value="tinglash" checked> Только прослушивание</label>
         <label><input type="radio" name="m07-h" value="ozgart"> Преобразовать сумму в 100000 → 900000</label>
         <label><input type="radio" name="m07-h" value="replay"> Отправить сообщение повторно</label>
       </fieldset>
@@ -818,12 +818,12 @@ code{color:var(--accent)}
   <div class="w-trials" data-title="Прогнозировать в лаборатории"><script type="application/json">
   [{"t":"Shifr bor, MAC yo‘q","task":"<p>«Shifrlash, MACsiz» + «Summani o‘zgartirish» ni tanlang.</p>","predict":{"q":"B o‘zgarishni sezadimi?","o":["Yo‘q, 900000 ni qabul qiladi","Ha, shifr ochilmaydi","Ha, xabar buziladi va o‘qib bo‘lmaydi","Hujumchi kalitsiz hech narsa qilolmaydi"],"a":0},"result":"B «sum=900000» ni oladi.","why":"Oqimli shifrda shifrmatn biti o‘zgarsa, ochiq matnning aynan o‘sha biti o‘zgaradi. Ochiq matn tuzilmasini bilgan hujumchi kalitsiz ham «nishonga» tegadi."},
    {"t":"HMAC va replay","task":"<p>«HMAC» + «Qayta yuborish» ni tanlang.</p>","predict":{"q":"Natija?","o":["B to‘lovni ikkinchi marta bajaradi","B rad etadi, chunki MAC xato","Hujumchi MAC ni o‘zgartirishi kerak","Xabar shifrlanadi"],"a":0},"result":"MAC to‘g‘ri — xabar qabul qilinadi.","why":"MAC xabar mazmunini tasdiqlaydi, uning «yangiligini» emas. Takrordan himoya uchun nonce, vaqt oynasi yoki ketma-ketlik raqami kerak."},
-   {"t":"TLS uslubi","task":"<p>«TLS uslubi» + istalgan hujum.</p>","predict":{"q":"Qaysi hujum o‘tadi?","o":["Hech biri","Faqat tinglash","Faqat replay","Faqat o‘zgartirish"],"a":0},"result":"Uchala hujum ham to‘xtatildi.","why":"AEAD maxfiylik va yaxlitlikni, ketma-ketlik raqami esa takrorni to‘sadi. TLS 1.3 aynan shu kombinatsiyani beradi."}]
+   {"t":"TLS uslubi","task":"<p>«TLS uslubi» + istalgan hujum.</p>","predict":{"q":"Qaysi hujum o‘tadi?","o":["Hech biri","Только прослушивание","Faqat replay","Faqat o‘zgartirish"],"a":0},"result":"Uchala hujum ham to‘xtatildi.","why":"AEAD maxfiylik va yaxlitlikni, ketma-ketlik raqami esa takrorni to‘sadi. TLS 1.3 aynan shu kombinatsiyani beradi."}]
   </script></div>
 
   <h3>TLS 1.3 и mTLS</h3>
   <ol class="steps">
-    <li><div class="st-title">ClientHello / ServerHello (по умолчанию)</div><p>Стороны согласовывают набор шифров, и начинается временный обмен ключами DiffieHellman (ECDHE), в результате чего для каждой сессии появляется новый ключ forward secrecy: старый записанный трафик не будет открыт даже если серверный ключ позже будет украден.</p></li>
+    <li><div class="st-title">ClientHello / ServerHello</div><p>Стороны согласовывают набор шифров, и начинается временный обмен ключами DiffieHellman (ECDHE), в результате чего для каждой сессии появляется новый ключ forward secrecy: старый записанный трафик не будет открыт даже если серверный ключ позже будет украден.</p></li>
     <li><div class="st-title">Сертификат и подпись</div><p>Сервер указывает свой сертификат и подписывает запись рукопожатия. В mTLS клиент (например, другой микросервис) также указывает сертификат двухсторонняя аутентификация.</p></li>
     <li><div class="st-title">Шифрованные записи</div><p>Данные передаются с помощью AEAD (AES-GCM или ChaCha20-Poly1305); каждая запись имеет имплицитный последовательный номер , который изменяется и определяется повторно.</p></li>
   </ol>
@@ -849,7 +849,7 @@ if hmac.compare_digest(togri, mac):
 else:
     print("RAD: yaxlitlik buzilgan")
   </script></div>
-  <div class="callout note"><span class="ct">Почему compare_digest?</span><p>Обычный <code>==</code> останавливается на первом отличительном знаке. Измеряя время ответа слишком много раз, нападающий может сделать оценку правильного MAC (временно боковой канал атаки). <code>hmac.compare_digest (на английском языке)</code> сопоставляет в постоянном времени.</p></div>
+  <div class="callout note"><span class="ct">Почему compare_digest?</span><p>Обычный <code>==</code> останавливается на первом отличительном знаке. Измеряя время ответа слишком много раз, нападающий может сделать оценку правильного MAC (временно боковой канал атаки). <code>hmac.compare_digest</code> сопоставляет в постоянном времени.</p></div>
 
   <div class="w-py" id="py-2" data-title="Задание 2: Защита от повторения" data-stdin="30\n5\n100 95 n1\n110 108 n2\n120 118 n1\n200 150 n3\n210 205 n3" data-rows="16" data-desc="Ввод: окно времени W (секунды), количество сообщений n, затем n строк прибытие_время_значок_времени nonce. &gt; Если W i RAD устаревший , если нонц был ранее принят i RAD повторяется; в противном же случае i РАБОТНЫЙ (в памяти будут сохранены только принятые нонцы).">
   <script type="text/plain" class="kod">
@@ -880,7 +880,7 @@ for i in range(1, n + 1):
 </section>
 
 <section class="sec" data-toc="SLA" data-sub="Тема 7.3">
-  <h2>Xizmat ko‘rsatish darajasi to‘g‘risidagi kelishuvlar (SLA), ularning turlari, tarkibiy qismlari va xavfsizlikdagi o‘rni</h2>
+  <h2>Соглашения об уровне обслуживания (SLA), их виды, составные части и роль в безопасности</h2>
   <p class="lead-p">Университет разместил платформу дистанционного обучения в облачном провайдере. В день экзамена платформа не работала 3 часа. Кто виноват, что платит провайдер и как это предотвратить? Все эти вопросы должны быть написаны в SLA.</p>
 
   <div class="callout def"><span class="ct">Определение</span><p><strong>SLA</strong> (Service Level Agreement, на русском <i>соглашение об уровне обслуживания</i>) официальное соглашение между поставщиком и клиентом, в котором определены характеристики услуги, измеримые показатели качества (SLO), способ их измерения, обязательства сторон и меры, которые применяются при невыполнении показателей.</p></div>
@@ -898,22 +898,22 @@ for i in range(1, n + 1):
 
   <h3>Составные части</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">:ик-документ: Основная часть</h4><ul><li>Описание и ограничения услуги (что входит, а что не входит)</li><li>Показатели доступности, производительности (задержка, проницаемость)</li><li>Поддержка: время ответа и решения по степени важности</li><li>Порядок измерения , мониторинга и отчетности</li><li>Исключения: плановые технические работы , форс-мажор</li><li>Компенсация (service credit), штрафы, условия аннулирования</li></ul></div>
-    <div class="card"><h4 style="margin-top:0">:ик-щит: Часть безопасности</h4><ul><li>Требования к шифрованию (в пути и при сохранении), кто владеет ключами</li><li>Управление доступом, МФА, журнал льготного доступа</li><li>Срок и канал сообщения о инциденте</li><li>Испытания RTO/RPO, частоты резервных копий и восстановления</li><li>Местонахождение данных (в каком государстве), удаление при окончании договора</li><li>Право на аудит, сертификаты (например, ISO/IEC 27001), срок исправления уязвимостей</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-hujjat: Основная часть</h4><ul><li>Описание и ограничения услуги (что входит, а что не входит)</li><li>Показатели доступности, производительности (задержка, проницаемость)</li><li>Поддержка: время ответа и решения по степени важности</li><li>Порядок измерения , мониторинга и отчетности</li><li>Исключения: плановые технические работы , форс-мажор</li><li>Компенсация (service credit), штрафы, условия аннулирования</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qalqon: Часть о безопасности</h4><ul><li>Требования к шифрованию (в пути и при сохранении), кто владеет ключами</li><li>Управление доступом, МФА, журнал льготного доступа</li><li>Срок и канал сообщения о инциденте</li><li>Испытания RTO/RPO, частоты резервных копий и восстановления</li><li>Местонахождение данных (в каком государстве), удаление при окончании договора</li><li>Право на аудит, сертификаты (например, ISO/IEC 27001), срок исправления уязвимостей</li></ul></div>
   </div>
 
   <h3>Математика наличности</h3>
   <div class="table-wrap"><div class="cap">Таблица 7.4 . Девятки и допустимое время остановки (365 дней в году)</div>
   <table><thead><tr><th>Доступность</th><th>В год</th><th>В месяц (30 дней)</th><th>За неделю</th></tr></thead><tbody>
     <tr><td>99 %</td><td>3,65 дней (87,6 часов)</td><td>7,2 часа</td><td>1,68 часов</td></tr>
-    <tr><td>99,5 %</td><td>43,8 soat</td><td>3,6 часа</td><td>50,4 минуты</td></tr>
-    <tr><td>99,9 %</td><td>8,76 soat</td><td>43,2 минуты</td><td>10,1 мин .</td></tr>
+    <tr><td>99,5 %</td><td>43,8 часа</td><td>3,6 часа</td><td>50,4 минуты</td></tr>
+    <tr><td>99,9 %</td><td>8,76 часа</td><td>43,2 минуты</td><td>10,1 мин .</td></tr>
     <tr><td>99,95 %</td><td>4,38 часов</td><td>21,6 минут</td><td>5,04 минуты</td></tr>
-    <tr><td>99,99 %</td><td>52,6 daqiqa</td><td>4,32 минуты</td><td>1,01 минуты</td></tr>
+    <tr><td>99,99 %</td><td>52,6 минуты</td><td>4,32 минуты</td><td>1,01 минуты</td></tr>
     <tr><td>99,999 %</td><td>5,26 минут</td><td>25,9 секунды</td><td>6,05 секунды</td></tr>
   </tbody></table></div>
-  <p>Наличие может быть рассчитано из статистики неисправностей: <code>А = МДРП / (МДРП + РНР)</code>. Например, если сервер выходит из строя в среднем один раз каждые 1000 часов и восстанавливается через 2 часа, то A = 1000 / 1002 ≈ 99,8%. Два способа увеличить доступность: меньше сбоев (MTBF ↑) или более быстрое восстановление (MTTR ↓) второй часто дешевле.</p>
-  <p><b>Распределенный архитектурный ключ:</b> увеличивается наличие последовательно подключенных компонентов (<code>A = A1·A2·A3</code> каждое дополнительное соединение ослабляет систему), а параллельные реплики <code>A = 1 − (1 − a) n</code> каждое дополнительное копирование увеличивает вероятность сбоя на 1 − а, то есть уменьшает его в 1/(1 − a). <b>самостоятельно</b> Три реплики в одном центре обработки данных будут уничтожены вместе при одном сбое.</p>
+  <p>Наличие может быть рассчитано из статистики неисправностей: <code>A = MTBF / (MTBF + MTTR)</code>. Например, если сервер выходит из строя в среднем один раз каждые 1000 часов и восстанавливается через 2 часа, то A = 1000 / 1002 ≈ 99,8%. Два способа увеличить доступность: меньше сбоев (MTBF ↑) или более быстрое восстановление (MTTR ↓) второй часто дешевле.</p>
+  <p><b>Распределенный архитектурный ключ:</b> увеличивается наличие последовательно подключенных компонентов (<code>A = A₁·A₂·A₃</code> каждое дополнительное соединение ослабляет систему), а параллельные реплики <code>A = 1 − (1 − a)ⁿ</code> каждое дополнительное копирование увеличивает вероятность сбоя на 1 − а, то есть уменьшает его в 1/(1 − a). <b>самостоятельно</b> Три реплики в одном центре обработки данных будут уничтожены вместе при одном сбое.</p>
 
   <div class="card" id="m07-sla">
     <style>
@@ -925,7 +925,7 @@ for i in range(1, n + 1):
       #m07-sla .m07-o{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font:500 .86rem var(--f-mono);white-space:pre-wrap}
       #m07-sla .m07-big{font:700 1.3rem var(--f-mono);color:var(--accent)}
     </style>
-    <h4 style="margin-top:0">:ик-калькулятор: калькулятор архитектуры SLA</h4>
+    <h4 style="margin-top:0">:ik-kalkulyator: Калькулятор SLA-архитектуры</h4>
     <p style="font-size:.88rem;margin-top:0">Трехслойный сервис: веб → приложение → база (последовательность). Выберите, сколько независимых реплик будет в каждом слое и есть ли одна реплика. Цель SLO, обещанная провайдером.</p>
     <div class="m07-g"></div>
     <label style="display:block;margin-top:10px;font-size:.86rem">Целевой SLO: <select class="m07-slo"><option value="99.5">99,5 %</option><option value="99.9" selected>99,9 %</option><option value="99.95">99,95 %</option><option value="99.99">99,99 %</option></select></label>
@@ -994,7 +994,7 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
 </section>
 
 <section class="sec" data-toc="Нормативные документы" data-sub="Тема 7.4">
-  <h2>Kiberxavfsizlikni tartibga soluvchi me’yorlar, huquqiy talablar va boshqa kiberxavfsizlik hujjatlari</h2>
+  <h2>Нормы, регулирующие кибербезопасность, правовые требования и другие документы по кибербезопасности</h2>
   <p class="lead-p">Магистр-специалист должен уметь говорить на всех трех уровнях: "как" - техническая защита, "насколько" - SLA, а "почему" - законы и стандарты.</p>
 
   <h3>Законодательство Узбекистана</h3>
@@ -1013,7 +1013,7 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
     <tr><td>ISO/IEC 20000-1</td><td>Система управления услугами ИТ (управление SLA здесь)</td><td>Процессы SLA, OLA, UC</td></tr>
     <tr><td>NIST CSF 2.0 (2024)</td><td>6 функций: Управлять, Определять, Защищать, Обнаруживать, Отвечать, Восстанавливать</td><td>Составление программы безопасности и оценка зрелости</td></tr>
     <tr><td>NIST SP 800-207</td><td>Архитектура Zero Trust</td><td>Модель доверия для микросервисов и гибридного облака</td></tr>
-    <tr><td>PCI DSS v4.0 (по умолчанию)</td><td>Защита данных платежных карт</td><td>Все узлы , через которые проходит информация о карте</td></tr>
+    <tr><td>PCI DSS v4.0</td><td>Защита данных платежных карт</td><td>Все узлы , через которые проходит информация о карте</td></tr>
     <tr><td>GDPR (ЕС, 2016/679)</td><td>Защита персональных данных; уведомление надзорного органа о нарушении в течение 72 часов</td><td>Любая система обработки данных европейских граждан</td></tr>
   </tbody></table></div>
 
@@ -1062,9 +1062,9 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
     <li>Закон (2022, 2019) → стандарты (ISO/IEC 27001, NIST CSF 2.0) → внутренние документы (политика → стандарт → процедура → инструкция).</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">: телефон:</span><b>Мобильный банк</b>Каждый запрос передается через TLS, а транзакция подписывается с помощью одноразового кода конфиденциальность, целостность и защита от повторения.</div>
-    <div><span class="e">: облачность:</span><b>Облачная платформа</b>Система LMS университета заключает SLA с провайдером: наличие и RTO для дней экзамена записываются отдельно.</div>
-    <div><span class="e">: ик-сервер:</span><b>Микросервисы</b>Service mesh объединяет весь межсервисный трафик с mTLS и управляет политикой разрешений центрально.</div>
+    <div><span class="e">:ik-telefon:</span><b>Мобильный банк</b>Каждый запрос идёт по TLS, а транзакция — ещё и с подписью и одноразовым кодом: конфиденциальность, целостность и защита от повтора.</div>
+    <div><span class="e">:ik-bulut:</span><b>Облачная платформа</b>LMS университета заключает с провайдером SLA: доступность и RTO для дней экзаменов прописываются отдельно.</div>
+    <div><span class="e">:ik-server:</span><b>Микросервисы</b>Service mesh оборачивает весь межсервисный трафик в mTLS и централизованно управляет политиками доступа.</div>
   </div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
   [{"s":"HMAC inkor etmaslikni (non-repudiation) ta’minlaydi.","a":false,"e":"Kalit ikkala tomonda — kim yaratganini uchinchi tomonga isbotlab bo‘lmaydi. Buning uchun raqamli imzo kerak."},
@@ -1081,7 +1081,7 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
   [{"q":"Vizantiya nosozligining oddiy to‘xtash nosozligidan farqi?","o":["Tugun turli tugunlarga turlicha noto‘g‘ri ma’lumot berishi mumkin","Tugun shunchaki javob bermaydi","Faqat disk buziladi","Faqat tarmoq sekinlashadi"],"a":0,"e":"Vizantiya tuguni o‘zini noto‘g‘ri va izchilsiz tutadi."},
    {"q":"Oqimli shifrlashda MAC bo‘lmasa, qaysi hujum mumkin?","o":["Bit almashtirish orqali ochiq matnni maqsadli o‘zgartirish","Kalitni darhol tiklash","Shifrni tezroq ochish","Hech qaysi"],"a":0,"e":"Shifrmatn biti o‘zgarsa, ochiq matnning o‘sha biti o‘zgaradi."},
    {"q":"Qaysi mexanizm inkor etmaslikni ta’minlaydi?","o":["Raqamli imzo","HMAC","SHA-256 xesh","CRC32"],"a":0,"e":"Faqat imzo egasining shaxsiy kaliti bilan yaratiladi."},
-   {"q":"99,95 % mavjudlik yiliga qancha to‘xtashga ruxsat beradi?","o":["Taxminan 4,38 soat","8,76 soat","52,6 daqiqa","43,8 soat"],"a":0,"e":"0,0005 × 8760 = 4,38 soat."},
+   {"q":"99,95 % mavjudlik yiliga qancha to‘xtashga ruxsat beradi?","o":["Taxminan 4,38 soat","8,76 часа","52,6 минуты","43,8 часа"],"a":0,"e":"0,0005 × 8760 = 4,38 soat."},
    {"q":"MTBF = 500 soat, MTTR = 5 soat. Mavjudlik taxminan?","o":["99,0 %","99,9 %","95 %","99,5 %"],"a":0,"e":"500 / 505 ≈ 0,990."},
    {"q":"RPO nimani bildiradi?","o":["Yo‘qotilishi mumkin bo‘lgan ma’lumotning maksimal vaqt oralig‘i","Tiklashning maksimal vaqti","Nosozliklar orasidagi o‘rtacha vaqt","Javob berish vaqti"],"a":0,"e":"RPO — «qancha ma’lumotni yo‘qotishga rozimiz», RTO — «qancha vaqt to‘xtashga rozimiz»."},
    {"q":"OLA bu…","o":["Tashkilot ichidagi bo‘limlar o‘rtasidagi kelishuv","Tashqi yetkazib beruvchi bilan shartnoma","Mijoz bilan SLA","ISO standarti"],"a":0,"e":"Operational Level Agreement — ichki kelishuv; tashqi — UC."},
@@ -1110,7 +1110,7 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
 <section class="sec" data-toc="Самостоятельная работа" data-sub="Задание">
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельного образования в программе предмета (10 часов): <b>Использование GPU и высокопроизводительных вычислительных технологий в информационной безопасности.</b>.</p>
-  <p>В связи с этим докладом выполните: (1) архитектурную схему и границы доверия для распределенной службы вашего варианта; (2) механизм конфиденциальности/исключительности/защиты от повторения (таблицу) для каждого канала связи; (3) устойчивость к ошибкам: количество реплик, зоны и доступность, рассчитанная программой задания 4; (4) краткое обоснование того, почему скорость выбора пароля с помощью GPU требует сохранения паролей в bcrypt/Argon2.</p>
+  <p>Выполните в связи с этой лекцией: для распределённого сервиса вашего варианта (1) схема архитектуры и границы доверия; (2) механизм конфиденциальности/целостности/защиты от повтора для каждого канала связи (таблица); (3) отказоустойчивость: число реплик, зоны и доступность, рассчитанная программой из задания 4; (4) пункты SLA сервиса по безопасности (не менее 6 измеримых пунктов); (5) кратко обоснуйте, почему скорость подбора паролей на GPU требует хранить пароли с помощью bcrypt/Argon2.</p>
   <div class="w-variant" data-title="Индивидуальное задание: распределенная служба"><script type="application/json">
   ["Universitet masofaviy ta’lim platformasi (LMS)","Shahar avtobuslari onlayn chipta va kuzatuv tizimi","Klinikalar tarmog‘ining elektron tibbiy karta xizmati","Onlayn to‘lov shlyuzi (savdo nuqtalari uchun API)","Bank mobil ilovasining mikroservisli backend’i","Davlat xizmatlari portaliga ulangan ariza qabul qilish tizimi","Logistika kompaniyasining yuk kuzatuv platformasi","Taksi chaqirish xizmati (haydovchi va yo‘lovchi ilovalari)","Elektron kutubxona va ilmiy maqolalar repozitoriysi","Aqlli uy qurilmalari (IoT) boshqaruv buluti","Videokuzatuv kameralari arxivini saqlash xizmati","Onlayn imtihon va proktoring tizimi"]
   </script></div>
@@ -1145,8 +1145,8 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><small>← Предыдущий урок</small><b>Доклад No 6: Безопасность электронной коммерции: угрозы, проблемы и способы защиты</b></a><a class="next" href="08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><small>Следующий урок →</small><b>Доклад No 8 . Информационная безопасность в распределенных вычислительных системах: проблемы и проблемные вопросы</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · На основе программы Параллельный и распределенный вычисления в информационной безопасности (AXPTH2204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">Дом: Главная страница eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><small>← Предыдущее занятие</small><b>Лекция 6. Безопасность электронной коммерции: угрозы, проблемы и методы защиты</b></a><a class="next" href="08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><small>Следующее занятие →</small><b>Лекция 8. Информационная безопасность в распределённых вычислительных системах: проблемы и проблемные задачи</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Параллельные и распределённые вычисления в информационной безопасности» (AXPTH2204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>

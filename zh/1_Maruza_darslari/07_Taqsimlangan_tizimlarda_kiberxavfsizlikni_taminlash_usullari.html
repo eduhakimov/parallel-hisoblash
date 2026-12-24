@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第7报告. 分布式系统的网络安全方法，服务级别协议 （SLA） 和其他网络安全标准文件 信息安全中的并行和分布式计算</title>
-<meta name="description" content="一个银行应用程序背后有几十种微服务，多个数据中心和云计算提供商. 他们通过一个不可靠的网络相互交流，每个人都可能随时停用. 这篇文章介绍了如何保护分布式系统，确保消息在传输中没有被更改.">
+<title>讲座 7. 分布式系统中保障网络安全的方法、服务水平协议（SLA）及其他网络安全规范性文件 — 信息安全中的并行与分布式计算</title>
+<meta name="description" content="一个银行应用的背后是数十个微服务、多个数据中心和一家云服务商。它们通过不可信的网络相互通信，任何一个都可能随时故障。本讲你将学习如何保护分布式系统、如何证明消息在途中未被篡改、如何与服务商签订“应运行多长时间、出故障由谁负责”的协议（SLA），以及规范这些工作的法律和标准。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html">
 <meta name="theme-color" content="#070D10">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "pth", "title": "Taqsimlangan tizimlarda kiberxavfsizlikni ta’minlash usullari, xizmat ko‘rsatish darajasi to‘g‘risidagi kelishuvlar (SLA) va boshqa kiberxavfsizlik me’yoriy hujjatlari", "lead": "Bitta bank ilovasi ortida o‘nlab mikroservis, bir nechta ma’lumotlar markazi va bulut provayderi turadi. Ular bir-biri bilan ishonchsiz tarmoq orqali gaplashadi, har biri istalgan paytda ishdan chiqishi mumkin. Bu ma’ruzada taqsimlangan tizimni qanday himoyalashni, xabar yo‘lda o‘zgartirilmaganini qanday isbotlashni, provayder bilan «qancha ishlashi kerak va buzilsa kim javob beradi» degan kelishuvni (SLA) qanday yozishni hamda bu ishlarni tartibga soluvchi qonun va standartlarni o‘rganasiz.", "duration": "2 个学时（80 分钟）", "goals": ["taqsimlangan tizimga xos xavfsizlik talablari va muammolarini (qisman nosozlik, ishonchsiz tarmoq, katta hujum sirti, Vizantiya nosozliklari) tushuntira olasiz", "xesh, MAC (HMAC) va raqamli imzoni farqlab, TLS/mTLS xabar maxfiyligi, yaxlitligi va qayta yuborishdan himoyani qanday ta’minlashini tushuntira olasiz", "MITM hujumini simulyatorda sinab, shifrlash yaxlitlikni kafolatlamasligini isbotlay olasiz", "SLA turlari va tarkibiy qismlarini sanab, mavjudlik foizini yillik to‘xtash vaqtiga va RTO/RPO, MTTR ko‘rsatkichlariga aylantira olasiz", "replikatsiya (parallel zaxira) tizim mavjudligini qanday oshirishini hisoblay olasiz", "«Kiberxavfsizlik to‘g‘risida»gi Qonun, ISO/IEC 27001, NIST CSF kabi me’yoriy hujjatlar va ichki xavfsizlik hujjatlari ierarxiyasini bir-biridan ajrata olasiz"], "plan": ["Taqsimlangan tizimlarda kiberxavfsizlik tushunchasi, xavfsizlik talablari va asosiy muammolar", "Taqsimlangan tizimlarda xavfsiz aloqa, xabarlar yaxlitligi va maxfiyligini ta’minlash usullari", "Xizmat ko‘rsatish darajasi to‘g‘risidagi kelishuvlar (SLA), ularning turlari, tarkibiy qismlari va xavfsizlikdagi o‘rni", "Kiberxavfsizlikni tartibga soluvchi me’yorlar, huquqiy talablar va boshqa kiberxavfsizlik hujjatlari"], "file": "07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "pth", "title": "分布式系统中保障网络安全的方法、服务水平协议（SLA）及其他网络安全规范性文件", "lead": "一个银行应用的背后是数十个微服务、多个数据中心和一家云服务商。它们通过不可信的网络相互通信，任何一个都可能随时故障。本讲你将学习如何保护分布式系统、如何证明消息在途中未被篡改、如何与服务商签订“应运行多长时间、出故障由谁负责”的协议（SLA），以及规范这些工作的法律和标准。", "duration": "2 个学时（80 分钟）", "goals": ["能够解释分布式系统特有的安全需求与问题（部分故障、不可信网络、巨大的攻击面、拜占庭故障）", "能够区分哈希、MAC（HMAC）和数字签名，并解释TLS/mTLS如何保证消息的机密性、完整性和防重放", "能够在模拟器中测试MITM攻击，并证明加密并不保证完整性", "能够列举SLA的类型和组成部分，并把可用性百分比换算成年停机时间以及RTO/RPO、MTTR指标", "能够计算复制（并联冗余）如何提高系统可用性", "能够区分《网络安全法》、ISO/IEC 27001、NIST CSF等规范性文件以及内部安全文件的层级"], "plan": ["分布式系统中的网络安全概念、安全需求与主要问题", "分布式系统中的安全通信，保证消息完整性与机密性的方法", "服务级别协议（SLA）及其类型、组成部分和在安全中的作用", "规范网络安全的标准、法律要求及其他网络安全文件"], "file": "07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行和分布式计算</span></a>
-  <span class="crumb">/ 讲座课程 / 第7讲</span>
+  <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
+  <span class="crumb">/ 讲座 / 讲座 7</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,24 +631,24 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">讲座课程 · 平行计算 · 安全</span>
-  <h1 class="uzun">Taqsimlangan tizimlarda kiberxavfsizlikni ta’minlash usullari, xizmat ko‘rsatish darajasi to‘g‘risidagi kelishuvlar (SLA) va boshqa kiberxavfsizlik me’yoriy hujjatlari</h1>
-  <p class="lead">Bitta bank ilovasi ortida o‘nlab mikroservis, bir nechta ma’lumotlar markazi va bulut provayderi turadi. Ular bir-biri bilan ishonchsiz tarmoq orqali gaplashadi, har biri istalgan paytda ishdan chiqishi mumkin. Bu ma’ruzada taqsimlangan tizimni qanday himoyalashni, xabar yo‘lda o‘zgartirilmaganini qanday isbotlashni, provayder bilan «qancha ishlashi kerak va buzilsa kim javob beradi» degan kelishuvni (SLA) qanday yozishni hamda bu ishlarni tartibga soluvchi qonun va standartlarni o‘rganasiz.</p>
+  <span class="kicker">讲座 · 并行计算 · 安全</span>
+  <h1 class="uzun">分布式系统中保障网络安全的方法、服务水平协议（SLA）及其他网络安全规范性文件</h1>
+  <p class="lead">一个银行应用的背后是数十个微服务、多个数据中心和一家云服务商。它们通过不可信的网络相互通信，任何一个都可能随时故障。本讲你将学习如何保护分布式系统、如何证明消息在途中未被篡改、如何与服务商签订“应运行多长时间、出故障由谁负责”的协议（SLA），以及规范这些工作的法律和标准。</p>
   <div class="meta">
-    <span class="chip">：双册： <b>第七次报告</b></span>
-    <span class="chip">⏱ <b>2个学术小时 （80分钟）</b></span>
-    <span class="chip">： 双盾： <b>平行模拟器</b> 在 Python 浏览器中</span>
-    <span class="chip">不信任，检查，达成协议</span>
+    <span class="chip">:ik-kitob: <b>讲座 7</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">:ik-qalqon: <b>并行模拟器</b> · 浏览器中的Python</span>
+    <span class="chip">⚡ 不轻信，要验证，达成共识</span>
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>taqsimlangan tizimga xos xavfsizlik talablari va muammolarini (qisman nosozlik, ishonchsiz tarmoq, katta hujum sirti, Vizantiya nosozliklari) tushuntira olasiz</li><li>xesh, MAC (HMAC) va raqamli imzoni farqlab, TLS/mTLS xabar maxfiyligi, yaxlitligi va qayta yuborishdan himoyani qanday ta’minlashini tushuntira olasiz</li><li>MITM hujumini simulyatorda sinab, shifrlash yaxlitlikni kafolatlamasligini isbotlay olasiz</li><li>SLA turlari va tarkibiy qismlarini sanab, mavjudlik foizini yillik to‘xtash vaqtiga va RTO/RPO, MTTR ko‘rsatkichlariga aylantira olasiz</li><li>replikatsiya (parallel zaxira) tizim mavjudligini qanday oshirishini hisoblay olasiz</li><li>«Kiberxavfsizlik to‘g‘risida»gi Qonun, ISO/IEC 27001, NIST CSF kabi me’yoriy hujjatlar va ichki xavfsizlik hujjatlari ierarxiyasini bir-biridan ajrata olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>Taqsimlangan tizimlarda kiberxavfsizlik tushunchasi, xavfsizlik talablari va asosiy muammolar</li><li>Taqsimlangan tizimlarda xavfsiz aloqa, xabarlar yaxlitligi va maxfiyligini ta’minlash usullari</li><li>Xizmat ko‘rsatish darajasi to‘g‘risidagi kelishuvlar (SLA), ularning turlari, tarkibiy qismlari va xavfsizlikdagi o‘rni</li><li>Kiberxavfsizlikni tartibga soluvchi me’yorlar, huquqiy talablar va boshqa kiberxavfsizlik hujjatlari</li></ol></div></div><div class="pyto"><p>分布式系统有两个黄金规则： <b>不信任网络</b> （每个消息都经过认证和完整性检查） 和 <b>用数字写出承诺</b> （SLA中的每个要求都是可量化的）.</p></div></section>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够解释分布式系统特有的安全需求与问题（部分故障、不可信网络、巨大的攻击面、拜占庭故障）</li><li>能够区分哈希、MAC（HMAC）和数字签名，并解释TLS/mTLS如何保证消息的机密性、完整性和防重放</li><li>能够在模拟器中测试MITM攻击，并证明加密并不保证完整性</li><li>能够列举SLA的类型和组成部分，并把可用性百分比换算成年停机时间以及RTO/RPO、MTTR指标</li><li>能够计算复制（并联冗余）如何提高系统可用性</li><li>能够区分《网络安全法》、ISO/IEC 27001、NIST CSF等规范性文件以及内部安全文件的层级</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>分布式系统中的网络安全概念、安全需求与主要问题</li><li>分布式系统中的安全通信，保证消息完整性与机密性的方法</li><li>服务级别协议（SLA）及其类型、组成部分和在安全中的作用</li><li>规范网络安全的标准、法律要求及其他网络安全文件</li></ol></div></div><div class="pyto"><p>分布式系统有两个黄金规则： <b>不信任网络</b> （每个消息都经过认证和完整性检查） 和 <b>用数字写出承诺</b> （SLA中的每个要求都是可量化的）.</p></div></section>
 <div class="hook"><b class="q">服务器运行率为99.9% 这是好还是坏？</b><p>表面上看起来很好，但99.9%的存在时间大约是 <b>8 小时 46 分钟</b> 假如黑色星期五的8个小时，或者如果客户数量下降了，网络服务提供商会在几个小时内通知谁呢？ 分布式系统安全不仅仅是加密：它还包括技术保护，可测量的协议和监管要求.</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
   <p class="lead-p">首先，请记住这个词的意思，然后点击查看.</p>
-  <div class="w-flip" data-title="10 个核心术语"><script type="application/json">
+  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
   [
    {"t":"Taqsimlangan tizim","d":"Tarmoq orqali xabar almashuvchi va foydalanuvchiga yagona tizim bo‘lib ko‘rinadigan mustaqil kompyuterlar (tugunlar) to‘plami."},
    {"t":"Nol ishonch (Zero Trust)","d":"Tarmoqdagi joylashuvi tufayli hech bir tugun yoki foydalanuvchiga avtomatik ishonilmaydi: har so‘rov alohida autentifikatsiya va avtorizatsiya qilinadi (NIST SP 800-207)."},
@@ -665,7 +665,7 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="问题与理解" data-sub="主题 7.1">
-  <h2>Taqsimlangan tizimlarda kiberxavfsizlik tushunchasi, xavfsizlik talablari va asosiy muammolar</h2>
+  <h2>分布式系统中的网络安全概念、安全需求与主要问题</h2>
   <p class="lead-p">保护一个计算机就像保护一所房子，而保护一个分布式系统就像保护整个城市：街道 （网络） 是开放的，房屋 （区块链），其中一些总是在维修.</p>
 
   <div class="callout def"><span class="ct">定义</span><p><strong>分布式系统中的网络安全</strong> 通过网络交互的节点，它们之间的通道，以及保护数据和管理流程不被侵犯隐私，完整性和存在性的技术，组织和法律措施. 它的特征是： <b>没有任何组件是完全可靠的</b> 和第 <b>一定可能的部分故障</b>.</p></div>
@@ -683,12 +683,12 @@ code{color:var(--accent)}
 
   <h3>主要问题</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">： 微网络： 不可靠的网络</h4><p>描述性计算的误解 （Peter Deutsch等） 包括网络可靠和网络安全，而实际上数据包会丢失，延迟，被拦截或伪造.</p></div>
-    <div class="card"><h4 style="margin-top:0">：ik-ogoh： 部分故障</h4><p>如果没有完整的响应，就无法确定它是否关闭了，减速了或网络断开了. 攻击者会利用这种不确定性 （例如，将节点盲）.</p></div>
-    <div class="card"><h4 style="margin-top:0">：二元化：拜占庭的缺陷</h4><p>破碎的节点不仅会停下来，还会向不同的节点说谎. 一个有n个节点的系统通常需要n ≥ 3f + 1才能承受每一个这样的节点.</p></div>
-    <div class="card"><h4 style="margin-top:0">：ik-strelka： 侧向运动</h4><p>如果一个微软服务被破坏，攻击者就会通过内部网络进入邻居. 边界模型"在里面都是朋友"，因此需要过时的"零信任".</p></div>
-    <div class="card"><h4 style="margin-top:0">时间和协议</h4><p>时钟不一样：证书的有效期，代币的有效时间和日志的相关性取决于时钟同步. CAP定理：当网络被分割时，在连续性和可用性之间进行选择.</p></div>
-    <div class="card"><h4 style="margin-top:0">：二组： 供应链</h4><p>容器图像，开放库和第三方API都是潜在的入口.越多组件，攻击隐私就越大.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-tarmoq: 网络不可信</h4><p>描述性计算的误解 （Peter Deutsch等） 包括网络可靠和网络安全，而实际上数据包会丢失，延迟，被拦截或伪造.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-ogoh: 部分故障</h4><p>如果没有完整的响应，就无法确定它是否关闭了，减速了或网络断开了. 攻击者会利用这种不确定性 （例如，将节点盲）.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-aralash: 拜占庭故障</h4><p>破碎的节点不仅会停下来，还会向不同的节点说谎. 一个有n个节点的系统通常需要n ≥ 3f + 1才能承受每一个这样的节点.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-strelka: 横向移动</h4><p>如果一个微软服务被破坏，攻击者就会通过内部网络进入邻居. 边界模型"在里面都是朋友"，因此需要过时的"零信任".</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-soat: 时间与共识</h4><p>时钟不一样：证书的有效期，代币的有效时间和日志的相关性取决于时钟同步. CAP定理：当网络被分割时，在连续性和可用性之间进行选择.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-quti: 供应链</h4><p>容器图像，开放库和第三方API都是潜在的入口.越多组件，攻击隐私就越大.</p></div>
   </div>
 
   <h3>平行和分布式保护</h3>
@@ -703,7 +703,7 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="安全连接" data-sub="主题 7.2">
-  <h2>Taqsimlangan tizimlarda xavfsiz aloqa, xabarlar yaxlitligi va maxfiyligini ta’minlash usullari</h2>
+  <h2>分布式系统中的安全通信，保证消息完整性与机密性的方法</h2>
   <p class="lead-p">一个Payme应用程序告诉服务器转移100，000. 在路上，有人能把它换成900，000吗？ 能读到吗？ 可以在一小时后再次发送相同的信息吗？ 三个问题三种保护.</p>
 
   <h3>哈希，MAC 和数字签名</h3>
@@ -714,7 +714,7 @@ code{color:var(--accent)}
     <tr><td>数字签名 （ECDSA，Ed25519，RSA-PSS）</td><td>私钥/公钥对</td><td>善良 + 认证 + 不否认</td><td>计算更昂贵;需要密钥管理 （PKI）</td></tr>
     <tr><td>AEAD （AES-GCM，ChaCha20-Poly1305） 提供一个</td><td>对称键</td><td>隐私 + 整合在一个实践中 （TLS 1.3 的强制性）</td><td>如果nonce重复 ，则会破坏安全性</td></tr>
   </tbody></table></div>
-  <p>HMAC的计算方法如下： <code>HMAC ((K,m) = H (k  opad) ‖ H (k  ipad) ‖ m))</code>. 两层结构简单 <code>H ((K ‖ m)</code> 保护我们免受长度扩展的弱点.</p>
+  <p>HMAC的计算方法如下： <code>HMAC(K, m) = H((K ⊕ opad) ‖ H((K ⊕ ipad) ‖ m))</code>. 两层结构简单 <code>H(K ‖ m)</code> 保护我们免受长度扩展的弱点.</p>
 
   <h3>MITM 实验室</h3>
   <p>节点A向节点B发送付款命令，而攻击者M （马洛里） 就在路上.选择防护模式和攻击类型，看看会发生什么.特别注意加密，没有MAC的模式：攻击者不知道密钥，但仍然改变了数量！</p>
@@ -732,7 +732,7 @@ code{color:var(--accent)}
       #m07-mitm .m07-v.ok{background:rgba(34,227,160,.12);color:var(--ok)}
       #m07-mitm .m07-v.bad{background:rgba(251,113,133,.12);color:var(--bad)}
     </style>
-    <h4 style="margin-top:0">：小白：A → M → B：中间人攻击</h4>
+    <h4 style="margin-top:0">:ik-ayg-oqchi: A → M → B：中间人攻击</h4>
     <div class="m07-ctl">
       <fieldset><legend>保护模式</legend>
         <label><input type="radio" name="m07-r" value="ochiq" checked> 打开文本 （HTTP）</label>
@@ -741,7 +741,7 @@ code{color:var(--accent)}
         <label><input type="radio" name="m07-r" value="tls"> TLS 方式：密码 + MAC + 序列号</label>
       </fieldset>
       <fieldset><legend>攻击者的行动</legend>
-        <label><input type="radio" name="m07-h" value="tinglash" checked> Faqat tinglash</label>
+        <label><input type="radio" name="m07-h" value="tinglash" checked> 仅监听</label>
         <label><input type="radio" name="m07-h" value="ozgart"> 转换为 100000 → 900000</label>
         <label><input type="radio" name="m07-h" value="replay"> 再发送消息 （重播）</label>
       </fieldset>
@@ -818,7 +818,7 @@ code{color:var(--accent)}
   <div class="w-trials" data-title="在实验室预测"><script type="application/json">
   [{"t":"Shifr bor, MAC yo‘q","task":"<p>«Shifrlash, MACsiz» + «Summani o‘zgartirish» ni tanlang.</p>","predict":{"q":"B o‘zgarishni sezadimi?","o":["Yo‘q, 900000 ni qabul qiladi","Ha, shifr ochilmaydi","Ha, xabar buziladi va o‘qib bo‘lmaydi","Hujumchi kalitsiz hech narsa qilolmaydi"],"a":0},"result":"B «sum=900000» ni oladi.","why":"Oqimli shifrda shifrmatn biti o‘zgarsa, ochiq matnning aynan o‘sha biti o‘zgaradi. Ochiq matn tuzilmasini bilgan hujumchi kalitsiz ham «nishonga» tegadi."},
    {"t":"HMAC va replay","task":"<p>«HMAC» + «Qayta yuborish» ni tanlang.</p>","predict":{"q":"Natija?","o":["B to‘lovni ikkinchi marta bajaradi","B rad etadi, chunki MAC xato","Hujumchi MAC ni o‘zgartirishi kerak","Xabar shifrlanadi"],"a":0},"result":"MAC to‘g‘ri — xabar qabul qilinadi.","why":"MAC xabar mazmunini tasdiqlaydi, uning «yangiligini» emas. Takrordan himoya uchun nonce, vaqt oynasi yoki ketma-ketlik raqami kerak."},
-   {"t":"TLS uslubi","task":"<p>«TLS uslubi» + istalgan hujum.</p>","predict":{"q":"Qaysi hujum o‘tadi?","o":["Hech biri","Faqat tinglash","Faqat replay","Faqat o‘zgartirish"],"a":0},"result":"Uchala hujum ham to‘xtatildi.","why":"AEAD maxfiylik va yaxlitlikni, ketma-ketlik raqami esa takrorni to‘sadi. TLS 1.3 aynan shu kombinatsiyani beradi."}]
+   {"t":"TLS uslubi","task":"<p>«TLS uslubi» + istalgan hujum.</p>","predict":{"q":"Qaysi hujum o‘tadi?","o":["Hech biri","仅监听","Faqat replay","Faqat o‘zgartirish"],"a":0},"result":"Uchala hujum ham to‘xtatildi.","why":"AEAD maxfiylik va yaxlitlikni, ketma-ketlik raqami esa takrorni to‘sadi. TLS 1.3 aynan shu kombinatsiyani beradi."}]
   </script></div>
 
   <h3>TLS 1.3 和 mTLS</h3>
@@ -849,7 +849,7 @@ if hmac.compare_digest(togri, mac):
 else:
     print("RAD: yaxlitlik buzilgan")
   </script></div>
-  <div class="callout note"><span class="ct">为什么要使用 compare_digest？</span><p>简单的 <code>==</code> 在第一个区分符上停下来.通过测量响应时间太多次，攻击者可能会以标记估计正确的MAC （即时侧通道攻击）. <code>在 hmac.compare_digest</code> 在常态时间内进行比较.</p></div>
+  <div class="callout note"><span class="ct">为什么要使用 compare_digest？</span><p>简单的 <code>==</code> 在第一个区分符上停下来.通过测量响应时间太多次，攻击者可能会以标记估计正确的MAC （即时侧通道攻击）. <code>hmac.compare_digest</code> 在常态时间内进行比较.</p></div>
 
   <div class="w-py" id="py-2" data-title="任务二：防止重复" data-stdin="30\n5\n100 95 n1\n110 108 n2\n120 118 n1\n200 150 n3\n210 205 n3" data-rows="16" data-desc="输入：时间窗口 W （秒），邮件数 n，接着是n行到的_时间_标记 nonce. &gt; 如果W是i RAD过时; 否则，如果nonce已经被接受了 ，那么它会重复i RAD; 否则 ，它会记住 （只记住已接受的nonce）.">
   <script type="text/plain" class="kod">
@@ -880,7 +880,7 @@ for i in range(1, n + 1):
 </section>
 
 <section class="sec" data-toc="SLA" data-sub="主题 7.3">
-  <h2>Xizmat ko‘rsatish darajasi to‘g‘risidagi kelishuvlar (SLA), ularning turlari, tarkibiy qismlari va xavfsizlikdagi o‘rni</h2>
+  <h2>服务级别协议（SLA）及其类型、组成部分和在安全中的作用</h2>
   <p class="lead-p">大学将远程学习平台安装在云计算提供商上. 考试当天，该平台停机了3个小时. 谁是错误的？ 考试提供商支付什么费用？ 为防止这种情况再次发生做些什么？ 所有这些都应该写在SLA中.</p>
 
   <div class="callout def"><span class="ct">定义</span><p><strong>SLA</strong> （服务水平协议） <i>服务于水域的协议</i>） 服务提供商与客户之间的正式协议，规定了服务的规范，可测量的质量指标 （SLO），其测量方法，各方的义务以及在不履行指标时采取的措施.</p></div>
@@ -898,22 +898,22 @@ for i in range(1, n + 1):
 
   <h3>组成部分</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">： 文件： 主要部分</h4><ul><li>服务描述和限制 （包括什么，不包含什么）</li><li>可用性，效率 （延迟，传导） 的指标</li><li>支持：响应和解决时间按优先级</li><li>测量，监控和报告的程序</li><li>规划技术工作，突击</li><li>赔偿 （服务信用），罚款，取消条件</li></ul></div>
-    <div class="card"><h4 style="margin-top:0">：二盾：安全部分</h4><ul><li>加密要求 （在路上和存储时）， 谁拥有钥匙</li><li>访问管理，MFA，优惠入口期刊</li><li>报告事件的时间和通道</li><li>RTO/RPO，备份频率和恢复测试</li><li>数据位置 （国家），在合同结束时删除</li><li>审计权，证书 （例如ISO/IEC 27001），修复漏洞的时间</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-hujjat: 主体部分</h4><ul><li>服务描述和限制 （包括什么，不包含什么）</li><li>可用性，效率 （延迟，传导） 的指标</li><li>支持：响应和解决时间按优先级</li><li>测量，监控和报告的程序</li><li>规划技术工作，突击</li><li>赔偿 （服务信用），罚款，取消条件</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qalqon: 安全部分</h4><ul><li>加密要求 （在路上和存储时）， 谁拥有钥匙</li><li>访问管理，MFA，优惠入口期刊</li><li>报告事件的时间和通道</li><li>RTO/RPO，备份频率和恢复测试</li><li>数据位置 （国家），在合同结束时删除</li><li>审计权，证书 （例如ISO/IEC 27001），修复漏洞的时间</li></ul></div>
   </div>
 
   <h3>存在的数学</h3>
   <div class="table-wrap"><div class="cap">表7.4 . 九和允许停留时间 （365天年）</div>
   <table><thead><tr><th>可用性</th><th>每年</th><th>每月（30 天）</th><th>每周</th></tr></thead><tbody>
     <tr><td>99 %</td><td>3.65天 （87.6小时）</td><td>7,2 小时</td><td>1.68 小时</td></tr>
-    <tr><td>99,5 %</td><td>43,8 soat</td><td>3,6 小时</td><td>50.4 分钟</td></tr>
-    <tr><td>99,9 %</td><td>8,76 soat</td><td>43,2 分钟</td><td>10.1 分钟</td></tr>
+    <tr><td>99,5 %</td><td>43.8小时</td><td>3,6 小时</td><td>50.4 分钟</td></tr>
+    <tr><td>99,9 %</td><td>8.76小时</td><td>43,2 分钟</td><td>10.1 分钟</td></tr>
     <tr><td>99,95 %</td><td>4.38 小时</td><td>21.6 分钟</td><td>5，04 分钟</td></tr>
-    <tr><td>99,99 %</td><td>52,6 daqiqa</td><td>4,32 分钟</td><td>1，01 分钟</td></tr>
+    <tr><td>99,99 %</td><td>52.6分钟</td><td>4,32 分钟</td><td>1，01 分钟</td></tr>
     <tr><td>99,999 %</td><td>时间： 5.26 分钟</td><td>25，9 秒</td><td>6，05 秒钟</td></tr>
   </tbody></table></div>
-  <p>也可以从故障统计数据计算可用性： <code>A = MTBF / （MTBF + MTTR） 在</code>. 例如，如果服务器平均每1000小时中断一次并在2小时内恢复，那么A = 1000 / 1002 ≈ 99.8%.增加可用性的两种方法是：减少故障 （MTBF ↑） 或更快地恢复 （MTTR ↓） 后者通常是更便宜.</p>
-  <p><b>分布的架构密钥：</b> 连接组件的可用性增加 （<code>A = A1·A2·A3</code> 每一个额外的关节都会削弱系统），而并行副本 <code>A = 1 − (1 − a) n</code> 每次多复制，就增加了 （1 − a） 的失败率，也就是减少了 1/（1 − a）. <b>独立的</b> 在一个数据中心的三个副本将在一次停电中被关闭.</p>
+  <p>也可以从故障统计数据计算可用性： <code>A = MTBF / (MTBF + MTTR)</code>. 例如，如果服务器平均每1000小时中断一次并在2小时内恢复，那么A = 1000 / 1002 ≈ 99.8%.增加可用性的两种方法是：减少故障 （MTBF ↑） 或更快地恢复 （MTTR ↓） 后者通常是更便宜.</p>
+  <p><b>分布的架构密钥：</b> 连接组件的可用性增加 （<code>A = A₁·A₂·A₃</code> 每一个额外的关节都会削弱系统），而并行副本 <code>A = 1 − (1 − a)ⁿ</code> 每次多复制，就增加了 （1 − a） 的失败率，也就是减少了 1/（1 − a）. <b>独立的</b> 在一个数据中心的三个副本将在一次停电中被关闭.</p>
 
   <div class="card" id="m07-sla">
     <style>
@@ -925,7 +925,7 @@ for i in range(1, n + 1):
       #m07-sla .m07-o{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font:500 .86rem var(--f-mono);white-space:pre-wrap}
       #m07-sla .m07-big{font:700 1.3rem var(--f-mono);color:var(--accent)}
     </style>
-    <h4 style="margin-top:0">：二计算器： SLA 架构计算器</h4>
+    <h4 style="margin-top:0">:ik-kalkulyator: SLA架构计算器</h4>
     <p style="font-size:.88rem;margin-top:0">三层服务：web → app → database （连续）. 选择每个层有多少个独立的副本，以及是否有一个. 目标是提供商承诺的SLO.</p>
     <div class="m07-g"></div>
     <label style="display:block;margin-top:10px;font-size:.86rem">目标SLO： <select class="m07-slo"><option value="99.5">99,5 %</option><option value="99.9" selected>99,9 %</option><option value="99.95">99,95 %</option><option value="99.99">99,99 %</option></select></label>
@@ -994,7 +994,7 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
 </section>
 
 <section class="sec" data-toc="标准文件" data-sub="主题 7.4">
-  <h2>Kiberxavfsizlikni tartibga soluvchi me’yorlar, huquqiy talablar va boshqa kiberxavfsizlik hujjatlari</h2>
+  <h2>规范网络安全的标准、法律要求及其他网络安全文件</h2>
   <p class="lead-p">技术保护是什么，SLA是多少，法律和标准是为什么强制性的. 专业士必须能够在三种层面上说话.</p>
 
   <h3>根据</h3>
@@ -1062,9 +1062,9 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
     <li>法律 （2022， 2019） →标准 （ISO/IEC 27001，NIST CSF 2.0） →内部文件 （政策 → 标准 → 程序 → 指南）.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">电话：</span><b>移动银行</b>每个请求都是通过TLS进行的，每次交易都需要一个签名和一次性代码来实现： 隐私，完整性和重复保护.</div>
-    <div><span class="e">两个云：</span><b>在云端的平台</b>大学的LMS系统与提供商签订了SLA：单独记录考试日的可用性和RTO.</div>
-    <div><span class="e">：ik服务器：</span><b>微服务</b>服务网将所有跨服务流量包裹在mTLS中，并从中心控制权限策略.</div>
+    <div><span class="e">:ik-telefon:</span><b>手机银行</b>每个请求都经过TLS，交易还带有签名和一次性验证码——机密性、完整性和防重放。</div>
+    <div><span class="e">:ik-bulut:</span><b>云平台</b>大学的LMS系统与服务商签订SLA：考试日的可用性和RTO单独写明。</div>
+    <div><span class="e">:ik-server:</span><b>微服务</b>Service mesh用mTLS包裹所有服务间流量，并集中管理访问策略。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
   [{"s":"HMAC inkor etmaslikni (non-repudiation) ta’minlaydi.","a":false,"e":"Kalit ikkala tomonda — kim yaratganini uchinchi tomonga isbotlab bo‘lmaydi. Buning uchun raqamli imzo kerak."},
@@ -1075,13 +1075,13 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
   </script></div>
 </section>
 
-<section class="sec" data-toc="结业测试" data-sub="检测">
-  <h2>结业测试</h2>
+<section class="sec" data-toc="总测验" data-sub="考核">
+  <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 7 结业测试"><script type="application/json">
   [{"q":"Vizantiya nosozligining oddiy to‘xtash nosozligidan farqi?","o":["Tugun turli tugunlarga turlicha noto‘g‘ri ma’lumot berishi mumkin","Tugun shunchaki javob bermaydi","Faqat disk buziladi","Faqat tarmoq sekinlashadi"],"a":0,"e":"Vizantiya tuguni o‘zini noto‘g‘ri va izchilsiz tutadi."},
    {"q":"Oqimli shifrlashda MAC bo‘lmasa, qaysi hujum mumkin?","o":["Bit almashtirish orqali ochiq matnni maqsadli o‘zgartirish","Kalitni darhol tiklash","Shifrni tezroq ochish","Hech qaysi"],"a":0,"e":"Shifrmatn biti o‘zgarsa, ochiq matnning o‘sha biti o‘zgaradi."},
    {"q":"Qaysi mexanizm inkor etmaslikni ta’minlaydi?","o":["Raqamli imzo","HMAC","SHA-256 xesh","CRC32"],"a":0,"e":"Faqat imzo egasining shaxsiy kaliti bilan yaratiladi."},
-   {"q":"99,95 % mavjudlik yiliga qancha to‘xtashga ruxsat beradi?","o":["Taxminan 4,38 soat","8,76 soat","52,6 daqiqa","43,8 soat"],"a":0,"e":"0,0005 × 8760 = 4,38 soat."},
+   {"q":"99,95 % mavjudlik yiliga qancha to‘xtashga ruxsat beradi?","o":["Taxminan 4,38 soat","8.76小时","52.6分钟","43.8小时"],"a":0,"e":"0,0005 × 8760 = 4,38 soat."},
    {"q":"MTBF = 500 soat, MTTR = 5 soat. Mavjudlik taxminan?","o":["99,0 %","99,9 %","95 %","99,5 %"],"a":0,"e":"500 / 505 ≈ 0,990."},
    {"q":"RPO nimani bildiradi?","o":["Yo‘qotilishi mumkin bo‘lgan ma’lumotning maksimal vaqt oralig‘i","Tiklashning maksimal vaqti","Nosozliklar orasidagi o‘rtacha vaqt","Javob berish vaqti"],"a":0,"e":"RPO — «qancha ma’lumotni yo‘qotishga rozimiz», RTO — «qancha vaqt to‘xtashga rozimiz»."},
    {"q":"OLA bu…","o":["Tashkilot ichidagi bo‘limlar o‘rtasidagi kelishuv","Tashqi yetkazib beruvchi bilan shartnoma","Mijoz bilan SLA","ISO standarti"],"a":0,"e":"Operational Level Agreement — ichki kelishuv; tashqi — UC."},
@@ -1145,8 +1145,8 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><small>← 上一个课</small><b>第6报告 电子商务安全：威胁，问题和保护方法</b></a><a class="next" href="08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><small>下一个课 →</small><b>报告8 . 分布式计算系统的信息安全：问题和挑战</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 基于"信息安全中的并行和分布式计算"科研计划 （AXPTH2204） · 安迪жан州立大学 <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">： 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><small>← 上一课</small><b>讲座 6. 电子商务安全：威胁、问题与防护方法</b></a><a class="next" href="08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><small>下一课 →</small><b>讲座 8. 分布式计算系统中的信息安全：问题与难题</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《信息安全中的并行与分布式计算》课程大纲（AXPTH2204） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

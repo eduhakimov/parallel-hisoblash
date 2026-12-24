@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实习9 网络攻击风险和关键基础设施安全. 识别关键基础架构对象及其信息系统. 对关键基础架构进行可能的网络攻击分析. 评估勒索软件和其他恶意攻击对基础架构活动的影响. 制定保护关键基础设施免受网络攻击的安全措施</title>
-<meta name="description" content="今天，你是苏州省水务局的网络安全顾问. 你在Purdue模型下配置了各种资产，从站控制器到计算系统， 捕获Modbus日志中的陌生命令，">
+<title>实践课 9. 网络战风险与关键基础设施安全。确定关键基础设施对象及其信息系统。分析针对关键基础设施可能发生的网络攻击。评估勒索软件（ransomware）及其他恶意攻击对基础设施运行的影响。制定保护关键基础设施免受网络攻击的安全措施 — 信息安全中的并行与分布式计算</title>
+<meta name="description" content="今天你是虚构的州级供水企业“TozaSuv”的网络安全顾问。你将按Purdue模型布置从泵站控制器到计费系统的各类资产，在Modbus日志中抓出外来指令，计算勒索软件会让供水中断多少小时，并在攻击场景模拟器中测试防护措施组合。在Boss关卡中，你将并行分析数十个泵站的传感器，找出攻击迹象。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/09_Kiberurush_xavfi_va_muhim_infratuzilma_xavfsizligi_Muhim_infr.html">
 <meta name="theme-color" content="#070D10">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/09_Kiberurush_xavfi_va_muhim_infratuzilma_xavfsizligi_Muhim_infr.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/09_Kiberurush_xavfi_va_muhim_infratuzilma_xavfsizligi_Muhim_infr.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/09_Kiberurush_xavfi_va_muhim_infratuzilma_xavfsizligi_Muhim_infr.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/09_Kiberurush_xavfi_va_muhim_infratuzilma_xavfsizligi_Muhim_infr.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/09_Kiberurush_xavfi_va_muhim_infratuzilma_xavfsizligi_Muhim_infr.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "pth", "title": "网络攻击风险和关键基础设施安全. 识别关键基础设施对象及其信息系统. 对关键基础设施进行可能的网络攻击分析. 评估勒索软件和其他恶意攻击对基础设施运行的影响. 制定保护重要基础设施免受网络攻击的安全措施", "lead": "今天，你是苏州水务公司的网络安全顾问. 从站的控制器到计算系统，你会使用Purdue模型来配置资产，在Modbus日志中捕获陌生命令，计算勒索软件将关闭供水的时间，并在攻击场景模拟器上测试保护套. 在老板级别，你会同时分析几十个站点的传感器来寻找攻击标志.", "duration": "2 个学时（80 分钟）", "goals": ["确定关键的基础设施及其IT/OT信息系统，并将其置于Purdue模型层面.", "编写可以检测OT网络上可见的设备和恶意Modbus命令的程序", "分析关键基础设施的攻击情景", "通过备份和手动管理 ，您可以评估勒索软件和其他攻击对服务的影响", "您可以设计一个包含分段，MFA，线下备份，USB控制，OT监控和手动操作计划的保护套件并评估其效率.", "您可以通过 map-reduce 对分布式传感器数据进行并行分析"], "plan": ["网络攻击风险和重要基础设施安全", "确定重要基础设施和其信息系统", "对重要基础设施可能发生的网络攻击分析", "评估勒索软件和其他恶意攻击对基础设施运行的影响", "制定保护重要基础设施免受网络攻击的安全措施"], "file": "09_Kiberurush_xavfi_va_muhim_infratuzilma_xavfsizligi_Muhim_infr.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "pth", "title": "网络战风险与关键基础设施安全。确定关键基础设施对象及其信息系统。分析针对关键基础设施可能发生的网络攻击。评估勒索软件（ransomware）及其他恶意攻击对基础设施运行的影响。制定保护关键基础设施免受网络攻击的安全措施", "lead": "今天你是虚构的州级供水企业“TozaSuv”的网络安全顾问。你将按Purdue模型布置从泵站控制器到计费系统的各类资产，在Modbus日志中抓出外来指令，计算勒索软件会让供水中断多少小时，并在攻击场景模拟器中测试防护措施组合。在Boss关卡中，你将并行分析数十个泵站的传感器，找出攻击迹象。", "duration": "2 个学时（80 分钟）", "goals": ["确定关键的基础设施及其IT/OT信息系统，并将其置于Purdue模型层面.", "编写可以检测OT网络上可见的设备和恶意Modbus命令的程序", "分析关键基础设施的攻击情景", "通过备份和手动管理 ，您可以评估勒索软件和其他攻击对服务的影响", "您可以设计一个包含分段，MFA，线下备份，USB控制，OT监控和手动操作计划的保护套件并评估其效率.", "您可以通过 map-reduce 对分布式传感器数据进行并行分析"], "plan": ["网络攻击风险和重要基础设施安全", "确定重要基础设施和其信息系统", "对重要基础设施可能发生的网络攻击分析", "评估勒索软件和其他恶意攻击对基础设施运行的影响", "制定保护重要基础设施免受网络攻击的安全措施"], "file": "09_Kiberurush_xavfi_va_muhim_infratuzilma_xavfsizligi_Muhim_infr.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行和分布式计算</span></a>
-  <span class="crumb">/ 实践训练 / 9次实践训练</span>
+  <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
+  <span class="crumb">/ 实践课 / 实践课 9</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="首页" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切换颜色主题" title="深色 / 浅色模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,14 +631,14 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">实习 · 平行计算 · 安全</span>
-  <h1 class="uzun">网络攻击风险和关键基础设施安全. 识别关键基础设施对象及其信息系统. 对关键基础设施进行可能的网络攻击分析. 评估勒索软件和其他恶意攻击对基础设施运行的影响. 制定保护重要基础设施免受网络攻击的安全措施</h1>
-  <p class="lead">今天，你是苏州水务公司的网络安全顾问. 从站的控制器到计算系统，你会使用Purdue模型来配置资产，在Modbus日志中捕获陌生命令，计算勒索软件将关闭供水的时间，并在攻击场景模拟器上测试保护套. 在老板级别，你会同时分析几十个站点的传感器来寻找攻击标志.</p>
+  <span class="kicker">实践课 · 并行计算 · 安全</span>
+  <h1 class="uzun">网络战风险与关键基础设施安全。确定关键基础设施对象及其信息系统。分析针对关键基础设施可能发生的网络攻击。评估勒索软件（ransomware）及其他恶意攻击对基础设施运行的影响。制定保护关键基础设施免受网络攻击的安全措施</h1>
+  <p class="lead">今天你是虚构的州级供水企业“TozaSuv”的网络安全顾问。你将按Purdue模型布置从泵站控制器到计费系统的各类资产，在Modbus日志中抓出外来指令，计算勒索软件会让供水中断多少小时，并在攻击场景模拟器中测试防护措施组合。在Boss关卡中，你将并行分析数十个泵站的传感器，找出攻击迹象。</p>
   <div class="meta">
-    <span class="chip">：双册： <b>第九次实习</b></span>
-    <span class="chip">⏱ <b>2个学术小时 （80分钟）</b></span>
-    <span class="chip">： 双盾： <b>平行模拟器</b> 在 Python 浏览器中</span>
-    <span class="chip">让水流，不要攻击</span>
+    <span class="chip">:ik-kitob: <b>实践课 9</b></span>
+    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">:ik-qalqon: <b>并行模拟器</b> · 浏览器中的Python</span>
+    <span class="chip">⚡ 让水流淌，别让攻击蔓延</span>
   </div>
   <div class="num">09</div>
 </header>
@@ -647,7 +647,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8 个术语"><script type="application/json">
+  <div class="w-flip" data-title="8个术语"><script type="application/json">
   [
    {"t":"SCADA","d":"监督控制和数据采集 （Supervisory Control and Data Acquisition） 是一种系统，可以从分布式对象 （发电站，变压站等） 收集信息并将其集中控制."},
    {"t":"PLC / RTU","d":"可编程的逻辑控制器和远程终端设备可以读取子，直接控制，门和连接器."},
@@ -674,7 +674,7 @@ code{color:var(--accent)}
     <tr><td>手动控制计划</td><td>数字系统停机后仍可提供服务</td><td>乌克兰 2015  手动恢复</td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">法律基础</span><p>在"2022年乌兹别克斯坦网络安全法 <b>重要信息基础设施</b> 定义和保护要求. 在实践中，适用于条件的"洁净水"，学习对象;对于现实的对象，则适用于授权机构的要求和行业标准.</p></div>
-  <div class="w-tf" data-title="热身：4 个想法"><script type="application/json">
+  <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"在OT网络上，随时启动防病毒扫描器是没有问题的.","a":false,"e":"Og‘ir skanerlash eski HMI yoki SCADA serverini sekinlashtirib, jarayonga ta’sir qilishi mumkin; OT’da o‘zgarishlar rejali va sinovdan o‘tgan holda kiritiladi."},
    {"s":"历史学家通常是IT和OT之间的数据桥梁.","a":true,"e":"因此，它通常被放置在DMZ中作为一个副本."},
    {"s":"在原始模式中，命令不会验证它来自谁.","a":true,"e":"任何进入网络的节点都可能写入注册表，因此需要细分和监控."},
@@ -750,7 +750,7 @@ print(f"OT qurilmalar: {ot}, IT qurilmalar: {it}")
   <div class="table-wrap"><div class="cap">表9.2 . 场景阶段和确定可能性</div>
   <table><thead><tr><th>阶段</th><th>攻击者的行动</th><th>哪些日志/传感器可以看到</th><th>停止措施</th></tr></thead><tbody>
     <tr><td>调查报告</td><td>承包商的员工在社交媒体上发现;开放VPN门</td><td>—</td><td>缩小外观</td></tr>
-    <tr><td>入口</td><td>使用已破解的密码登录VPN</td><td>VPN日志 （随机时间/位置）</td><td>MFA 限制承包商的时间</td></tr>
+    <tr><td>导论</td><td>使用已破解的密码登录VPN</td><td>VPN日志 （随机时间/位置）</td><td>MFA 限制承包商的时间</td></tr>
     <tr><td>横向移动</td><td>从 VPN 切换到 SCADA 网络</td><td>安全围墙，NetFlow</td><td>只有在 DMZ 的跳转服务器上使用 VPN; 分段</td></tr>
     <tr><td>影响</td><td>将压力设置点写成危险值</td><td>历史异常的OT IDS</td><td>允许的源名单，值边界，PLC上的强限</td></tr>
   </tbody></table></div>
@@ -868,7 +868,7 @@ else:
       #a09-cii .a09-m b{display:block;font:700 1.1rem var(--f-mono);color:var(--text)}
       #a09-cii .a09-cost{font:600 .85rem var(--f-mono);color:var(--muted);margin-top:6px}
     </style>
-    <h4 style="margin-top:0">重要基础设施：攻击场景模拟器 （有条件）</h4>
+    <h4 style="margin-top:0">:ik-qalqon: 关键基础设施：攻击场景模拟器（示意）</h4>
     <div class="a09-g">
       <div>
         <select class="a09-sc" aria-label="场景">
@@ -886,7 +886,7 @@ else:
           <label><input type="checkbox" data-d="man"><span>手动控制计划和练习<small>成本： 1 个单位</small></span></label>
         </div>
         <div class="a09-cost"></div>
-        <div class="row" style="margin-top:8px"><button class="btn sm primary a09-run" type="button">：ik-ijro：开始攻击</button></div>
+        <div class="row" style="margin-top:8px"><button class="btn sm primary a09-run" type="button">:ik-ijro: 开始攻击</button></div>
       </div>
       <div>
         <div class="a09-path"></div>
@@ -926,7 +926,7 @@ else:
         var det=d.ids;
         st('Ta’sir (OT): '+(sc===0?'SCADA/HMI 加密 操作员 盲人':'改变了PLC设置点/逻辑'),det, det?'操作系统IDS发现了异常命令，SOC终止了会话，PLC恢复了值.':'没有发现异常.');
         if(det) ot=d.man?0:2; else ot=d.man?(d.bak?6:10):(d.bak?24:48);
-        st('Tiklash',!!(d.man||d.bak), (d.man?'操作人员转向了手动控制. ':'没有手动的操作计划. ')+(d.bak?'从离线副本恢复了PLC/SCADA配置.':'手动重建配置.'));
+        st('恢复',!!(d.man||d.bak), (d.man?'操作人员转向了手动控制. ':'没有手动的操作计划. ')+(d.bak?'从离线副本恢复了PLC/SCADA配置.':'手动重建配置.'));
       }
       if(sc===0 && d.seg && !otReached){ ot=d.man?0:8; st('结论：是否需要停止使用？',d.man,d.man?'机器人可以在隔离状态下运行，手动进行计算.':'没有信任，没有手动的计费计划 '+ot+' 需要停的时间 （殖民管道场景）.'); }
       return [P,it,ot];
@@ -952,16 +952,16 @@ else:
   <h3>综合行动计划</h3>
   <div class="table-wrap"><div class="cap">表9.4 . 清洁的保护措施 （样本）</div>
   <table><thead><tr><th>专业方向</th><th>措施</th><th>NIST CSF 函数</th></tr></thead><tbody>
-    <tr><td>管理</td><td>信息安全政策，负责人，与承包商的合同中的安全要求</td><td>管理员</td></tr>
+    <tr><td>控制</td><td>信息安全政策，负责人，与承包商的合同中的安全要求</td><td>管理员</td></tr>
     <tr><td>清单</td><td>所有的OT设备，通道和外部接入列表，定期更新</td><td>标识</td></tr>
     <tr><td>架构</td><td>区域和传送器 （IEC 62443），IT/OT DMZ，跳转服务器，没有从互联网直接访问TO</td><td>保护</td></tr>
-    <tr><td>入口</td><td>MFA，临时承包商的入场，账户生命周期，最低权限</td><td>保护</td></tr>
+    <tr><td>导论</td><td>MFA，临时承包商的入场，账户生命周期，最低权限</td><td>保护</td></tr>
     <tr><td>监控</td><td>OT IDS （Modbus/DNP3分析），历史异常，SIEM相关性</td><td>检测到</td></tr>
     <tr><td>答案</td><td>操作系统的事件响应计划：决定谁停止进程</td><td>响应时间</td></tr>
-    <tr><td>Tiklash</td><td>线下备份 （包括 PLC 程序），手动操作</td><td>恢复程序</td></tr>
+    <tr><td>恢复</td><td>线下备份 （包括 PLC 程序），手动操作</td><td>恢复程序</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="7. 边 → 它的终结链阶段"><script type="application/json">
-  [["网络鱼和邮件过器","Yetkazish"],["在远程访问时MFA","输入 （初步获取）"],["IT/OT 分段和DMZ","横向移动"],["监控 OT IDS 和 SOC","早期发现影响"],["线下备份和手动管理","Tiklash"],["USB nazorati","通过接收运营商传递"]]
+  [["网络鱼和邮件过器","Yetkazish"],["在远程访问时MFA","输入 （初步获取）"],["IT/OT 分段和DMZ","横向移动"],["监控 OT IDS 和 SOC","早期发现影响"],["线下备份和手动管理","恢复"],["USB nazorati","通过接收运营商传递"]]
   </script></div>
 </section>
 
@@ -981,10 +981,10 @@ else:
   <h2>Boss level</h2>
   <div class="boss">
     <h3>总监级别： 在分布式传感器上并行检测攻击</h3>
-    <p>每个ToussaWav的站都会发送压力数据. <b>独立的</b> 就是说，它们在并行工作器 （map） 中被分析，然后将结果整合起来 （reduce）.输入：允许偏差 d，站数 K，接着是 K 行 <code>名称 v1 v2 ... 在</code> （m  是一个奇数）. <span class="xp">+ 60 XP 的时间</span></p>
+    <p>每个ToussaWav的站都会发送压力数据. <b>独立的</b> 就是说，它们在并行工作器 （map） 中被分析，然后将结果整合起来 （reduce）.输入：允许偏差 d，站数 K，接着是 K 行 <code>nom v1 v2 … vm</code> （m  是一个奇数）. <span class="xp">+ 60 XP 的时间</span></p>
     <ul>
-      <li><b>在地图</b> （每个站点）：中位数M和v是M的值 &gt; 测量次数为 d a . 输出： <code>名称：中位数=M，异常值=a</code> （按入口顺序）</li>
-      <li><b>减少</b>： a ≥ 2 的站点 <code>标题：名称1 ，名称2</code> （按输入顺序）;如果没有这样的站 ，则 <code>所有站点都在正常状态</code>.</li>
+      <li><b>在地图</b> （每个站点）：中位数M和v是M的值 &gt; 测量次数为 d a . 输出： <code>nom: median=M, anomaliya=a</code> （按入口顺序）</li>
+      <li><b>减少</b>： a ≥ 2 的站点 <code>标题：名称1 ，名称2</code> （按输入顺序）;如果没有这样的站 ，则 <code>Barcha stansiyalar normal</code>.</li>
     </ul>
     <div class="w-py" id="py-4" data-title="平行传感器分析" data-stdin="5\n3\nN1 50 51 49 50 52\nN2 50 80 85 49 51\nN3 30 31 29 45 30" data-rows="20">
     <script type="text/plain" class="kod">
@@ -1031,7 +1031,7 @@ else:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5个问题"><script type="application/json">
   [{"q":"在Purdue模型中，SCADA服务器和运营商的HMI在哪个位置？","o":["2-daraja","0-daraja","4-daraja","3.5 (DMZ)"],"a":0,"e":"Nazorat darajasi."},
    {"q":"在模块中，哪些函数是注册的代码？","o":["6 va 16","3 va 4","1 va 2","22 va 80"],"a":0,"e":"6 — bitta registr, 16 — bir nechta registrga yozish; 3 — o‘qish."},
    {"q":"D = 800 m³/soat, qo‘lda boshqarish 50%, zaxira 2000 m³. Zaxira necha soatga yetadi?","o":["5 soat","2,5 soat","10 soat","4 soat"],"a":0,"e":"Taqchillik 400; 2000 / 400 = 5."},
@@ -1092,8 +1092,8 @@ else:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
-<nav class="pager"><a class="prev" href="08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"><small>← 上一个课</small><b>实习8 在区块链上维护数据完整性和分析交易. 在区块链中分析区块和交易. 使用加密哈希检查数据完整性. 当你修改一个事务时，确定哈希值的变化. 在区块链上实践评估数据不变性和交易完整性</b></a><a class="next" href="10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><small>下一个课 →</small><b>实习10：分布式系统中的网络安全方法. 在分布式系统中识别和分析存在的安全机制. 创建身份验证和授权机制. 保护数据，并应用安全通信方式来实现系统节点之间的连接. 评估分布式系统的安全水平并制定改进措施</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 基于"信息安全中的并行和分布式计算"科研计划 （AXPTH2204） · 安迪жан州立大学 <a href="../index.html">课程页面</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">： 首页 · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"><small>← 上一课</small><b>实践课 8. 保障区块链中的数据完整性并分析交易。分析区块链中的区块和交易。使用加密哈希检查数据完整性。确定交易被修改时哈希值的变化。从实践角度评估区块链中数据的不可篡改性和交易完整性</b></a><a class="next" href="10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><small>下一课 →</small><b>实践课 10. 分布式系统中保障网络安全的方法。识别并分析分布式系统中现有的安全机制。组织身份认证（authentication）和授权（authorization）机制。保护系统节点之间的数据并应用安全通信方法。评估分布式系统的安全水平并制定改进措施</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《信息安全中的并行与分布式计算》课程大纲（AXPTH2204） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

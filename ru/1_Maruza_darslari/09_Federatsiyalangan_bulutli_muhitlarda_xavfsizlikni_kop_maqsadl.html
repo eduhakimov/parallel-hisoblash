@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Доклад No 9 . Распределение организаций на основе многоцелевой оптимизации безопасности в федерализованных облачных средах Параллельные и распределенные вычисления в информационной безопасности</title>
-<meta name="description" content="Банк, клиника и интернет-магазин хотят разместить свои системы у нескольких облачных провайдеров: один дешевый, один надежный, другой ближе к пользователю. Нет лучшего варианта Если вы повышаете безопасность, цена возрастает; если снижаете цену, риск увеличивается.">
+<title>Лекция 9. Распределение организаций на основе многоцелевой оптимизации безопасности в федеративных облачных средах — Параллельные и распределённые вычисления в информационной безопасности</title>
+<meta name="description" content="Банк, клиника и интернет-магазин хотят разместить свои системы у нескольких облачных провайдеров: один дешёвый, другой надёжный, третий близко к пользователям. «Лучшего» варианта нет — повысите безопасность, вырастет цена; снизите цену, вырастет риск.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html">
 <meta name="theme-color" content="#070D10">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "pth", "title": "Распределение организаций на основе многоцелевой оптимизации безопасности в федерализованных облачных средах", "lead": "Bank, klinika va onlayn do‘kon o‘z tizimlarini bir nechta bulut provayderiga joylashtirmoqchi: biri arzon, biri ishonchli, biri foydalanuvchiga yaqin. «Eng yaxshi» variant yo‘q — xavfsizlikni oshirsangiz, narx oshadi; narxni tushirsangiz, xavf oshadi. Bu darsda federatsiyalangan bulutli muhit arxitekturasini, tashkilot va resurslarni taqsimlashdagi xavfsizlik muammolarini o‘rganasiz, so‘ng ko‘p maqsadli optimallashtirish — Pareto fronti, skalyarizatsiya va evolyutsion algoritmlar yordamida tashkilotlarni xavfsiz va maqbul taqsimlashni simulyator hamda Python’da bajarasiz.", "duration": "2 академических часа (80 минут)", "goals": ["описать федеративную облачную среду, объяснить ее участников (провайдер, брокер, пользовательская организация, идентификационная федерация) и архитектуру", "вы можете определить проблемы безопасности при распределении организаций по провайдерам (многоквартирные отношения, совместное размещение, юрисдикция, конфликт интересов, уровень доверия)", "вы можете представить проблему распределения как задачу многоцелевой оптимизации с критериями и ограничениями", "Вы можете рассчитать доминанту Парето и фронт, чтобы объяснить ограничение метода весовой суммы.", "Вы можете проверить ограничения BrewerNash (Китайская стена) и резидентности данных в распределении", "Вы можете реализовать параллельную оптимизацию, разделив поисковое поле на рабочие и объединив локальные фронты Парето."], "plan": ["Понятие федеративной облачной среды, ее архитектура и основные характеристики", "Проблемы безопасности , связанные с распределением организаций и ресурсов в федерализованных облаках", "Подход многоцелевой оптимизации с учетом безопасности, затрат, производительности и других критериев", "Методы оптимального и безопасного распределения организаций в федерализованной облачной среде"], "file": "09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "pth", "title": "Распределение организаций на основе многоцелевой оптимизации безопасности в федеративных облачных средах", "lead": "Банк, клиника и интернет-магазин хотят разместить свои системы у нескольких облачных провайдеров: один дешёвый, другой надёжный, третий близко к пользователям. «Лучшего» варианта нет — повысите безопасность, вырастет цена; снизите цену, вырастет риск. На этом уроке вы изучите архитектуру федеративной облачной среды и проблемы безопасности при распределении организаций и ресурсов, а затем выполните в симуляторе и на Python безопасное и приемлемое распределение организаций с помощью многокритериальной оптимизации — фронта Парето, скаляризации и эволюционных алгоритмов.", "duration": "2 академических часа (80 минут)", "goals": ["описать федеративную облачную среду, объяснить ее участников (провайдер, брокер, пользовательская организация, идентификационная федерация) и архитектуру", "вы можете определить проблемы безопасности при распределении организаций по провайдерам (многоквартирные отношения, совместное размещение, юрисдикция, конфликт интересов, уровень доверия)", "вы можете представить проблему распределения как задачу многоцелевой оптимизации с критериями и ограничениями", "Вы можете рассчитать доминанту Парето и фронт, чтобы объяснить ограничение метода весовой суммы.", "Вы можете проверить ограничения BrewerNash (Китайская стена) и резидентности данных в распределении", "Вы можете реализовать параллельную оптимизацию, разделив поисковое поле на рабочие и объединив локальные фронты Парето."], "plan": ["Понятие федеративной облачной среды, ее архитектура и основные характеристики", "Проблемы безопасности , связанные с распределением организаций и ресурсов в федерализованных облаках", "Подход многоцелевой оптимизации с учетом безопасности, затрат, производительности и других критериев", "Методы оптимального и безопасного распределения организаций в федерализованной облачной среде"], "file": "09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">∥</span><span>Параллельные и распределенные вычисления в информационной безопасности</span></a>
-  <span class="crumb">/ Урок лекции / Лекция No 9</span>
+  <a class="brand" href="../index.html"><span class="logo">∥</span><span>Параллельные и распределённые вычисления в информационной безопасности</span></a>
+  <span class="crumb">/ Лекция / Лекция 9</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Главная" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить цветовую тему" title="Тёмный / светлый режим"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,14 +631,14 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Лекционный урок · Параллельные вычисления · Безопасность</span>
-  <h1 class="uzun">Распределение организаций на основе многоцелевой оптимизации безопасности в федерализованных облачных средах</h1>
-  <p class="lead">Bank, klinika va onlayn do‘kon o‘z tizimlarini bir nechta bulut provayderiga joylashtirmoqchi: biri arzon, biri ishonchli, biri foydalanuvchiga yaqin. «Eng yaxshi» variant yo‘q — xavfsizlikni oshirsangiz, narx oshadi; narxni tushirsangiz, xavf oshadi. Bu darsda federatsiyalangan bulutli muhit arxitekturasini, tashkilot va resurslarni taqsimlashdagi xavfsizlik muammolarini o‘rganasiz, so‘ng ko‘p maqsadli optimallashtirish — Pareto fronti, skalyarizatsiya va evolyutsion algoritmlar yordamida tashkilotlarni xavfsiz va maqbul taqsimlashni simulyator hamda Python’da bajarasiz.</p>
+  <span class="kicker">Лекция · Параллельные вычисления · безопасность</span>
+  <h1 class="uzun">Распределение организаций на основе многоцелевой оптимизации безопасности в федеративных облачных средах</h1>
+  <p class="lead">Банк, клиника и интернет-магазин хотят разместить свои системы у нескольких облачных провайдеров: один дешёвый, другой надёжный, третий близко к пользователям. «Лучшего» варианта нет — повысите безопасность, вырастет цена; снизите цену, вырастет риск. На этом уроке вы изучите архитектуру федеративной облачной среды и проблемы безопасности при распределении организаций и ресурсов, а затем выполните в симуляторе и на Python безопасное и приемлемое распределение организаций с помощью многокритериальной оптимизации — фронта Парето, скаляризации и эволюционных алгоритмов.</p>
   <div class="meta">
-    <span class="chip">: двухкнига: <b>Доклад No 9</b></span>
+    <span class="chip">:ik-kitob: <b>Лекция 9</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
-    <span class="chip">: двухщитный: <b>Параллельные симуляторы</b> · В браузере Python</span>
-    <span class="chip">Дешево, безопасно, быстро Выберите два?</span>
+    <span class="chip">:ik-qalqon: <b>Параллельные симуляторы</b> · Python в браузере</span>
+    <span class="chip">⚡ Дёшево, безопасно, быстро — выберите два?</span>
   </div>
   <div class="num">09</div>
 </header>
@@ -682,13 +682,13 @@ code{color:var(--accent)}
       <defs><marker id="m09-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
       <g font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
         <g fill="#E6F4EF">
-          <rect x="14" y="40" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="61">Bank</text>
+          <rect x="14" y="40" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="61">Банк</text>
           <rect x="14" y="100" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="121">Клиника</text>
           <rect x="14" y="160" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="181">Магазин</text>
           <rect x="14" y="220" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="241">Страхование</text>
           <rect x="196" y="90" width="150" height="110" rx="12" fill="rgba(34,227,160,.08)" stroke="#22E3A0"/>
           <text x="271" y="114" fill="#22E3A0">Федерация</text><text x="271" y="130" fill="#22E3A0">brokeri</text>
-          <text x="271" y="152" font-size="10" fill="#A6C3BA">taqsimlash</text><text x="271" y="166" font-size="10" fill="#A6C3BA">Мониторинг SLA</text><text x="271" y="180" font-size="10" fill="#A6C3BA">siyosatlar</text>
+          <text x="271" y="152" font-size="10" fill="#A6C3BA">распределение</text><text x="271" y="166" font-size="10" fill="#A6C3BA">Мониторинг SLA</text><text x="271" y="180" font-size="10" fill="#A6C3BA">siyosatlar</text>
           <rect x="196" y="236" width="150" height="40" rx="10" fill="#0D171C" stroke="#A78BFA"/><text x="271" y="253" fill="#A78BFA">Федеральное МИР</text><text x="271" y="267" font-size="10" fill="#A6C3BA">SAML / OIDC</text>
           <rect x="420" y="24" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="48" fill="#38BDF8">P1 локальный центр данных</text><text x="560" y="70" font-size="10" fill="#A6C3BA">дешевые · близкие (мало задержки) · Узбекистан</text>
           <rect x="420" y="114" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="138" fill="#38BDF8">P2 глобальное публичное облако</text><text x="560" y="160" font-size="10" fill="#A6C3BA">сильная защита · дальняя · иностранная юрисдикция</text>
@@ -707,14 +707,14 @@ code{color:var(--accent)}
 
   <h3>Основные участники и особенности</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">Персонал: Участники (близкие к ролям NIST)</h4><ul>
+    <div class="card"><h4 style="margin-top:0">:ik-odamlar: Участники (близко к ролям NIST)</h4><ul>
       <li><b>Организация пользователя</b> (Арендатор) обладатель рабочей нагрузки и информации.</li>
       <li><b>Провайдеры</b> вычислительные, хранилища, сетевые ресурсы.</li>
       <li><b>Брокер</b> выбор, распределение, перемещение грузов, контроль SLA.</li>
       <li><b>Федерация идентификации</b> IDP и доверяющие ему провайдеры.</li>
       <li><b>Аудитор</b> независимо оценивает безопасность и соответствие.</li>
     </ul></div>
-    <div class="card"><h4 style="margin-top:0">: параметры: Особенности</h4><ul>
+    <div class="card"><h4 style="margin-top:0">:ik-sozlama: Свойства</h4><ul>
       <li><b>Совместимость</b> (interoperability) общие API и форматы.</li>
       <li><b>Эластичность</b> Если один провайдер загружен, то нагрузка переходит к другому.</li>
       <li><b>Географическое распределение</b> расположение вблизи пользователя.</li>
@@ -837,10 +837,10 @@ print("Buzilishlar:", len(buz))
       #m09-pf .m09-info{padding:10px 12px;border-radius:10px;background:var(--surface-2);font:500 .84rem var(--f-mono);white-space:pre-wrap;min-height:120px}
       #m09-pf input[type=range]{width:160px;vertical-align:middle}
     </style>
-    <h4 style="margin-top:0">: ик-график: Лаборатория выбора плана</h4>
+    <h4 style="margin-top:0">:ik-grafik: Лаборатория выбора плана</h4>
     <div class="m09-row">
-      <label>Стрелка X: <select class="m09-x"><option value="0" selected>narx</option><option value="1">xavf</option><option value="2">kechikish</option></select></label>
-      <label>В-ось: <select class="m09-y"><option value="0">narx</option><option value="1" selected>xavf</option><option value="2">kechikish</option></select></label>
+      <label>Стрелка X: <select class="m09-x"><option value="0" selected>цена</option><option value="1">xavf</option><option value="2">задержка</option></select></label>
+      <label>В-ось: <select class="m09-y"><option value="0">цена</option><option value="1" selected>xavf</option><option value="2">задержка</option></select></label>
       <label>Масса: X <b class="m09-wv">0.50</b> · Е <b class="m09-wy">0.50</b> <input type="range" min="0" max="100" value="50" class="m09-w" aria-label="Критерий массы X"></label>
     </div>
     <div class="m09-g">
@@ -898,7 +898,7 @@ print("Buzilishlar:", len(buz))
 
   <h3>Карта маршрутов</h3>
   <div class="table-wrap"><div class="cap">Таблица 9.5 Методы многоцелевой оптимизации</div>
-  <table><thead><tr><th>Способ</th><th>Идея</th><th>Преимущество / недостаток</th></tr></thead><tbody>
+  <table><thead><tr><th>Метод</th><th>Идея</th><th>Преимущество / недостаток</th></tr></thead><tbody>
     <tr><td>Важная сумма</td><td>F = Σ wi·f̂i (нормализованный критерий f̂ )</td><td>Простые, быстро / локтно не находят фронтальных частей, тяжесть трудно обосновать</td></tr>
     <tr><td>ε-ограничение</td><td>Один критерий минимизируется, остальные ограничиваются: опасность ≤ 30, цена минимизирована</td><td>Найдёт весь фронт (включая фрагменты) / Нужно выбрать значения ε</td></tr>
     <tr><td>Лексикографический</td><td>Сначала самый важный критерий, если равен - следующий</td><td>Большая потеря за удобный / небольшой разрыв , если приоритет ясен</td></tr>
@@ -950,7 +950,7 @@ print(f"Pareto: {len(front)}/{n}")
   </ol>
 
   <div class="table-wrap"><div class="cap">Таблица 9.6 . Сравнение методов распределения</div>
-  <table><thead><tr><th>Способ</th><th>Когда</th><th>Сложность</th></tr></thead><tbody>
+  <table><thead><tr><th>Метод</th><th>Когда</th><th>Сложность</th></tr></thead><tbody>
     <tr><td>Полное сортировку (brute force)</td><td>m ≤ 1012 организация, 34 провайдер</td><td>pm: 310 = 59 049 легко; 330 невозможно</td></tr>
     <tr><td>Жадная эвристика</td><td>Если требуется быстрое приближенное решение</td><td>Слишком быстро, не оптимально</td></tr>
     <tr><td>Программирование на целое число (ILP)</td><td>Линейная модель, один критерий или ε-ограничение</td><td>Удельный размер с проедающими приложениями</td></tr>
@@ -1060,9 +1060,9 @@ for narx, xavf, t in umumiy:
     <li>Параллельный поиск: фронт объединения локальных фронтов = глобальный.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">: телефон:</span><b>Выбор телефона</b>Цена, камера, аккумулятор - всё это выбросано из списка моделей "худших по качеству" и выбрано из остальных.</div>
-    <div><span class="e">:и-машина:</span><b>Навигатор</b>Самые быстрые, самые короткие, бесплатные маршруты многоцелевые трассы на одной карте.</div>
-    <div><span class="e">Здание:</span><b>Отдел ИТ банка</b>Клиентская база на локальном частном облаке, маркетинговый сайт в глобальной CDN устанавливают ограничения распределения.</div>
+    <div><span class="e">:ik-telefon:</span><b>Выбор телефона</b>Цена, камера, батарея — вы отбрасываете модели, «хуже по всем параметрам», и выбираете из оставшихся. Это и есть фронт Парето.</div>
+    <div><span class="e">:ik-mashina:</span><b>Навигатор</b>Маршруты «самый быстрый», «самый короткий», «без платных дорог» — многокритериальные компромиссы на одной карте.</div>
+    <div><span class="e">:ik-bino:</span><b>ИТ-отдел банка</b>База клиентов — в местном частном облаке, маркетинговый сайт — в глобальном CDN: распределение задают ограничения.</div>
   </div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
   [{"s":"(narx 10, xavf 5) yechimi (narx 10, xavf 7) ni dominatsiya qiladi.","a":true,"e":"Стоимость равна, риск ниже."},
@@ -1107,7 +1107,7 @@ for narx, xavf, t in umumiy:
 <section class="sec" data-toc="Самостоятельная работа" data-sub="Задание">
   <h2>Самостоятельная работа</h2>
   <p>Тема самостоятельного образования в программе предмета (8 часов): <b>Применение кластерных, сетевых и облачных вычислительных технологий в информационной безопасности</b>.</p>
-  <p>Соединить с этим докладом:</p>
+  <p>Выполните в связи с этой лекцией:</p>
   <ol class="num-list">
     <li>Составьте таблицу, сравнивающую кластерные, сетевые и облачные вычисления с точки зрения безопасности (владение ресурсом, лимит доверия, многоквартирная аренда, типичные угрозы).</li>
     <li>Опишите 3 провайдера и как минимум 4 организации/загрузки для вашей ситуации (нагрузка, требование доверия, резидентство, класс интересов).</li>
@@ -1149,8 +1149,8 @@ for narx, xavf, t in umumiy:
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Сбросить результаты</button></div>
 </section>
-<nav class="pager"><a class="prev" href="08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><small>← Предыдущий урок</small><b>Доклад No 8 . Информационная безопасность в распределенных вычислительных системах: проблемы и проблемные вопросы</b></a><span class="ph"></span></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · На основе программы Параллельный и распределенный вычисления в информационной безопасности (AXPTH2204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">Дом: Главная страница eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><small>← Предыдущее занятие</small><b>Лекция 8. Информационная безопасность в распределённых вычислительных системах: проблемы и проблемные задачи</b></a><span class="ph"></span></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · По программе курса «Параллельные и распределённые вычисления в информационной безопасности» (AXPTH2204) · Андижанский государственный университет · <a href="../index.html">Страница курса</a> · <a href="https://eduhakimov.github.io/?lang=ru" rel="author">:ik-uy: Главная · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Наверх">↑</button>
