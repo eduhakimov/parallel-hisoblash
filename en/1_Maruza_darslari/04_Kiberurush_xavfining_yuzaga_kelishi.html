@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Cyber warfare","d":"Cyberattacks are acts by states or groups acting on their behalf to cause damage to another state through political or military motives. There is no single rigorous definition in international law."},
-   {"t":"APT (advanced persistent threat)","d":"A complex and long-term threat: a well-funded group can remain hidden in the target network for months before achieving its goal."},
-   {"t":"Critical infrastructure","d":"The systems where the outage would have a significant impact on national security, the economy and people's lives: energy, water, transportation, communications, health care, finance."},
-   {"t":"Operational technology (OT)","d":"The technologies that control physical processes: SCADA, PLCs (Programmable Logic Controllers), HMI. IT is about data and AI is about process."},
-   {"t":"Atributsiya","d":"Identifying who carried out the attack is one of the most difficult issues in cyberwarfare because technical clues can be falsified."},
-   {"t":"Wiper","d":"Malware that destroys data beyond recovery, sometimes disguised as ransomware."},
-   {"t":"Supply Chain Attack","d":"Access to a niche is not directly, but through a vendor it trusts (software update, service provider)."},
-   {"t":"DDoS","d":"Distributed denial of service: Thousands of infected devices (botnets) simultaneously send requests to disable the service."},
-   {"t":"Cyber Kill Chain","d":"The Lockheed Martin model is intelligence → armament → delivery → exploitation → deployment → control channel (C2) → goal attainment."},
-   {"t":"Gibrid urush","d":"The combined use of military, economic, informational (disinformation) and cyber means."}
+   {"t":"Cyber warfare","d":"States, or groups acting for them, harming another state through cyberattacks for political or military goals. International law has no single strict definition yet."},
+   {"t":"APT (Advanced Persistent Threat)","d":"A sophisticated long-term threat: a well-funded group stays hidden in the target network for months and reaches its goal."},
+   {"t":"Critical infrastructure","d":"Systems whose failure seriously affects national security, the economy and people's lives: energy, water, transport, communications, healthcare, finance."},
+   {"t":"OT (Operational Technology)","d":"Technology that controls physical processes: SCADA, PLC (programmable logic controller), HMI. IT works with data, OT with the process."},
+   {"t":"Atributsiya","d":"Determining who carried out an attack. It is one of the hardest problems of cyber warfare because technical traces can be faked."},
+   {"t":"Wiper","d":"Malware that destroys data beyond recovery. It is sometimes disguised as ransomware."},
+   {"t":"Supply chain attack","d":"Getting into a target not directly but through a supplier it trusts (a software update, a service provider)."},
+   {"t":"DDoS","d":"Distributed denial of service: thousands of infected devices (a botnet) send requests at once and knock the service out."},
+   {"t":"Cyber Kill Chain","d":"The Lockheed Martin model: reconnaissance → weaponisation → delivery → exploitation → installation → command and control (C2) → actions on objectives."},
+   {"t":"Gibrid urush","d":"The combined use of military, economic, information (disinformation) and cyber means."}
   ]
   </script></div>
 </section>
@@ -700,7 +700,7 @@ code{color:var(--accent)}
   <h3>Anatomy of an attack: the Cyber Kill Chain</h3>
   <p>A complex attack does not happen in a single move. In the model proposed by Lockheed Martin it is divided into seven stages, and the defender's goal is to break the chain <b>as early as possible</b>. Put the stages in order:</p>
   <div class="w-order" data-title="Cyber Kill Chain" data-desc="Put the stages in the correct order (drag them or press ↑ ↓)."><script type="application/json">
-  ["Intelligence: collecting information about staff, domains, and open services","Equipment: preparation of exploits and harmful cargo","Delivered by phishing email, USB drive, infected update","Exploitation: running code by exploiting a vulnerability","Installation: anchorage in the system, back door","Control channel (C2): communication with the attacker server","Achieving the goal: steal, encrypt or sabotage data"]
+  ["Reconnaissance: gathering information on staff, domains and open services","Weaponisation: preparing the exploit and payload","Delivery: a phishing email, USB, a compromised update","Exploitation: running code through a vulnerability","Installation: gaining a foothold, a backdoor","Command and control (C2): contact with the attacker's server","Actions on objectives: data theft, encryption or sabotage"]
   </script></div>
   <div class="callout info"><span class="ct">Connection with parallel computing</span><p>At the reconnaissance stage attackers may scan the entire IPv4 address space (≈ 4.3 billion addresses). Open research tools such as ZMap and masscan have been reported to do this in about an hour or even faster over a good link — thanks to sending a great many requests in parallel. The defender must do the same: scan their own network in parallel and find vulnerable services before the attacker does.</p></div>
 </section>
@@ -852,14 +852,14 @@ print("Soni:", len(korilgan))
     var w=document.getElementById('m04-net'); if(!w) return;
     function $(c){return w.querySelector(c);}
     var cv=$('.m04-cv'), c=cv.getContext('2d'), COLS=20, ROWS=8, N=COLS*ROWS, st=[], step=0, tm=null, seed=1;
-    var NAMES=['Ofis','Buxgalteriya','Serverlar','OT (sex)'];
+    var NAMES=['Office','Buxgalteriya','Serverlar','OT (sex)'];
     function rnd(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }
     function seg(i){ return Math.floor((i%COLS)/5); }
-    function label(){ $('.m04-pv').textContent=$('.m04-p').value+'%'; $('.m04-kv').textContent=$('.m04-k').value; var d=+$('.m04-d').value; $('.m04-dv').textContent=d?d+'-qadam':'yo‘q'; }
+    function label(){ $('.m04-pv').textContent=$('.m04-p').value+'%'; $('.m04-kv').textContent=$('.m04-k').value; var d=+$('.m04-d').value; $('.m04-dv').textContent=d?d+'-step':'no'; }
     function reset(){
       if(tm){clearInterval(tm);tm=null;} seed=12345+(+$('.m04-p').value)*7; step=0; st=[];
       var p=+$('.m04-p').value/100; for(var i=0;i<N;i++) st.push(rnd()<p?1:0);
-      var s0=COLS*3+1; st[s0]=2; draw(); stats(); $('.m04-msg').textContent='Patient zero: one computer in the office (opened a phishing app).';
+      var s0=COLS*3+1; st[s0]=2; draw(); stats(); $('.m04-msg').textContent='Patient zero: one computer in the office (an attachment from a phishing email was opened).';
     }
     function draw(){
       var W=cv.width,H=cv.height; c.clearRect(0,0,W,H); var cw=W/COLS, ch=(H-24)/ROWS;
@@ -872,7 +872,7 @@ print("Soni:", len(korilgan))
     function tick(){
       step++; var k=+$('.m04-k').value, sg=$('.m04-seg').checked, d=+$('.m04-d').value, inf=[];
       for(var i=0;i<N;i++) if(st[i]===2) inf.push(i);
-      if($('.m04-ks').checked && step===4){ clearInterval(tm); tm=null; $('.m04-msg').innerHTML=':ik-ok: Kill switch ishladi: worm tarqalishni to‘xtatdi. Lekin bunga tayanib bo‘lmaydi — keyingi variantlarda kill switch bo‘lmasligi mumkin.'; stats(); return; }
+      if($('.m04-ks').checked && step===4){ clearInterval(tm); tm=null; $('.m04-msg').innerHTML=':ik-ok: The kill switch worked: the worm stopped spreading. But you cannot rely on it — later variants may have no kill switch.'; stats(); return; }
       inf.forEach(function(i){ for(var t=0;t<k;t++){
         var j; if(rnd()<0.75){ j=Math.floor(rnd()*N); } else { j=i+[1,-1,COLS,-COLS][Math.floor(rnd()*4)]; if(j<0||j>=N) continue; }
         if(sg && seg(j)!==seg(i) && rnd()<0.998) continue;
@@ -881,7 +881,7 @@ print("Soni:", len(korilgan))
       draw(); var z=stats();
       if(z===0 || step>=14){ clearInterval(tm); tm=null; var o=+$('.m04-s3').textContent, iz=0; for(var r=0;r<N;r++) if(st[r]===3) iz++;
         var lost=0; for(var r2=0;r2<N;r2++) if(st[r2]>=2) lost++;
-        $('.m04-msg').innerHTML=(lost>N*0.5?':ik-xato: Tarmoqning '+Math.round(lost/N*100)+'% i has failed NotPetya script.':lost>N*0.15?':ik-info: Zarar o‘rtacha: '+lost+' I lost all my computers.':':ik-kubok: Ajoyib! Zarar '+lost+' I was limited to a computer.')+(o?' OT bo‘limida '+o+' If a node is damaged, the output stops.':' The OT division survived.');
+        $('.m04-msg').innerHTML=(lost>N*0.5?':ik-xato: Of the whole network, '+Math.round(lost/N*100)+'% went down — the NotPetya scenario.':lost>N*0.15?':ik-info: Moderate damage: '+lost+' computers lost.':':ik-kubok: Ajoyib! Zarar '+lost+' computers — the damage stopped there.')+(o?' In the OT section, '+o+' nodes are infected — production stops.':' The OT section survived.');
       }
     }
     $('.m04-run').addEventListener('click',function(){ reset(); tm=setInterval(tick,450); });
@@ -892,9 +892,9 @@ print("Soni:", len(korilgan))
   })();
   </script>
   <div class="w-trials" data-title="Experiment in the simulator: predict first"><script type="application/json">
-  [{"t":"Faqat yamoq","task":"<p>Increase the bandwidth from 30% to 80% with segmentation and SOC open.</p>","predict":{"q":"How does the number of casualties change?","o":["Decreases sharply worm runs out of fuel","Deyarli o‘zgarmaydi","Ko‘payadi","Only the OT is affected"],"a":0},"result":"The number of victims drops dramatically.","why":"It's like in epidemiology: when there are fewer vulnerable nodes, each infected node has a hard time finding new ones and the spread is stunted."},
-   {"t":"Segmentatsiya","task":"<p>Close to 30%, and turn on segmentation.</p>","predict":{"q":"What happens to the OT partition?","o":["Survives more often or suffers less damage","Be the first to be affected","Segmentation does not change anything","OT is turned off"],"a":0},"result":"The OT often survives.","why":"The filter between the partitions slows down propagation: an attacker has to overcome each boundary separately, so a hard border (DMZ) is created between IT and OT."},
-   {"t":"Tez aniqlash","task":"<p>Set the SOC isolation step to 3.</p>","predict":{"q":"Natija?","o":["The damage will be much smaller","Nothing changes","Zararlanganlar ko‘payadi","The worm is instantly eliminated, and no one gets infected."],"a":0},"result":"The damage will be small, but it's not zero.","why":"The worm spreads exponentially: each delayed step multiplies the damage, which is why it's important for SIEM to analyze parallel logs in real time."}]
+  [{"t":"Patching only","task":"<p>Raise patching from 30% to 80%, with segmentation and SOC off.</p>","predict":{"q":"How will the number of infected change?","o":["It drops sharply — the worm runs out of “fuel”","It hardly changes at all","It goes up","Only OT is hit"],"a":0},"result":"The number of infected drops sharply.","why":"As in epidemiology: with few vulnerable nodes, each infected node struggles to find new ones and the spread dies out."},
+   {"t":"Segmentatsiya","task":"<p>Patching at 30%, switch segmentation on.</p>","predict":{"q":"What happens to the OT section?","o":["It usually survives or suffers only slightly","It is the first of all to be infected","Segmentation makes no difference at all","OT shuts down"],"a":0},"result":"The OT section usually survives.","why":"A filter between sections slows the spread: the attacker must overcome each boundary separately. That is why a strict boundary (DMZ) is built between IT and OT."},
+   {"t":"Quick detection","task":"<p>Set the SOC isolation step to 3.</p>","predict":{"q":"Natija?","o":["The damage will be far smaller","Nothing changes","More computers get infected","The worm vanishes at once and nothing is infected"],"a":0},"result":"The damage is smaller, but not zero.","why":"A worm spreads exponentially: every step of delay multiplies the damage. So it is important for a SIEM to analyse logs in parallel in real time."}]
   </script></div>
 
   <h3>DDoS: a distributed response to a distributed attack</h3>
@@ -950,7 +950,7 @@ for s, ip in hujum:
     <tr><td>Recover</td><td>Recovery plan, lessons learned</td><td>Restoring from offline backups, drills in manual control mode</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="Which NIST function does the measure belong to?"><script type="application/json">
-  [["List all PLCs and SCADA servers","Identify"],["Implementing MFA when logging into a VPN","Protect"],["Tracking unusual Modbus commands on the OT network with IDS","Detect"],["Disconnect the segment when ransomware is detected","Respond"],["Restore and practice servers from offline backup","Recover"],["Approval of the Cybersecurity Policy and Responsible Leader","Govern"]]
+  [["Make an inventory of all PLC and SCADA servers","Identify"],["Introduce MFA for VPN access","Protect"],["Monitor unusual Modbus commands in the OT network with an IDS","Detect"],["Disconnect the network segment when ransomware is detected","Respond"],["Restore servers from offline backups and rehearse it","Recover"],["Appoint a cybersecurity lead and approve the policy","Govern"]]
   </script></div>
 
   <h3>Modern approaches</h3>
@@ -1019,27 +1019,27 @@ for ip, iz in sorted(ip_tugun.items()):
     <div><span class="e">:ik-qalqon:</span><b>In your profession</b>A master of information security is the specialist who designs exactly these measures at critical infrastructure facilities.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"Stuxnet has damaged physics equipment centrifuges.","a":true,"e":"He used the PLCs to disrupt the centrifuges."},
-   {"s":"The Colonial Pipeline attack began with a direct breach of OT controllers.","a":false,"e":"Hujum IT tizimlariga ransomware bilan bo‘lgan; quvur kompaniya qarori bilan ehtiyot chorasi sifatida to‘xtatilgan."},
-   {"s":"The starting point for the spread of NotPetya was an update to accounting software.","a":true,"e":"This is a classic example of supply chain attack."},
-   {"s":"Network segmentation slows down the spread of worms.","a":true,"e":"The boundary of each segment is an additional barrier."},
-   {"s":"Attribution is defined within hours of a cyberattack.","a":false,"e":"It often takes months and years, sometimes it's controversial."}]
+  [{"s":"Stuxnet damaged physical equipment — centrifuges.","a":true,"e":"Through PLCs it disrupted the operating mode of the centrifuges."},
+   {"s":"The Colonial Pipeline attack began with a direct compromise of OT controllers.","a":false,"e":"It was a ransomware attack on IT systems; the pipeline was shut down as a precaution by the company's own decision."},
+   {"s":"The starting point of NotPetya's spread was an accounting software update.","a":true,"e":"This is a classic example of a supply chain attack."},
+   {"s":"Network segmentation slows down the spread of a worm.","a":true,"e":"Each segment boundary is an extra barrier."},
+   {"s":"Attribution is established with certainty within a few hours of a cyberattack.","a":false,"e":"It often takes months or years, and sometimes stays disputed."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 4"><script type="application/json">
-  [{"q":"What's the main difference between cyberwarfare and cybercrime?","o":["Political or military objective in the public interest","Only money is required","DDoS only","Hujum hajmi"],"a":0,"e":"Kiberjinoyatning asosiy motivi — pul; kiberurushniki — strategik/siyosiy."},
-   {"q":"In the Cyber Kill Chain, which stage follows \"Delivery\"?","o":["Eksploytatsiya","Razvedka","Boshqaruv kanali (C2)","Qurollantirish"],"a":0,"e":"Once the payload is delivered, it exploits that vulnerability."},
-   {"q":"What is typically the highest security priority in an IT system?","o":["Availability and Physical Security","Maxfiylik","Anonimlik","Non-repudiation"],"a":0,"e":"The continuity of the process and people's safety comes first."},
-   {"q":"Basically, how did Stuxnet get into the insulated network?","o":["Through USB carriers","Wi-Fi orqali","Phishing by SMS","DDoS orqali"],"a":0,"e":"Air Talk was bypassed via USB."},
-   {"q":"What is it about WannaCry that has made it so popular?","o":["Self-propagating through SMBv1 vulnerability like a worm","Only manually installed","Only Linux is affected","Distributed via Bluetooth"],"a":0,"e":"It's a combination of ransomware and worms."},
-   {"q":"What do most analysts think of NotPetya?","o":["The wiper in the Ransomware mask","Real ransomware, files recovered after payment","Reklama dasturi","Antivirus"],"a":0,"e":"The mechanism for recovering encrypted data didn't actually work."},
-   {"q":"The initial entry point in the state of Colonial Pipeline?","o":["Password for a VPN account without MFA","USB fleshka","Zero-day vulnerability in SCADA","Physical intrusion"],"a":0,"e":"One account can cause a whole pipeline to stop."},
-   {"q":"NIST CSF 2.0 da avvalgi 1.1 versiyaga nisbatan qo‘shilgan yangi funksiya qaysi?","o":["Govern","Detect","Recover","Protect"],"a":0,"e":"2.0 versiyada boshqaruv (Govern) alohida funksiya sifatida qo‘shildi."},
-   {"q":"What do you call the effects of power outages on water, communications and hospitals?","o":["Cascading effect","Atributsiya","Eksploytatsiya","Haktivizm"],"a":0,"e":"The sectors are interconnected."},
-   {"q":"Why does DDoS protection need to be distributed?","o":["The attack comes from multiple sources and exceeds the capacity of a single point","Because a distributed system is cheaper","DDoS attacks only come from one IP","The law requires"],"a":0,"e":"CDN, anycast and provider filters slow down traffic at many points."}]
+  [{"q":"What mainly distinguishes cyber warfare from cybercrime?","o":["A political or military goal serving a state's interest","Only the fact that money is demanded","Only the fact that DDoS is used","Attack volume"],"a":0,"e":"The main motive of cybercrime is money; of cyber warfare, strategy and politics."},
+   {"q":"In the Cyber Kill Chain, which stage follows “Delivery”?","o":["Eksploytatsiya","Razvedka","Command and control channel (C2)","Qurollantirish"],"a":0,"e":"Once the payload is delivered, it is run by exploiting a vulnerability."},
+   {"q":"Which security property usually has top priority in OT systems?","o":["Availability and physical safety","Confidentiality","Anonimlik","Non-repudiation"],"a":0,"e":"Keeping the process running and people safe comes first."},
+   {"q":"How is Stuxnet mainly believed to have entered the isolated network?","o":["Through USB drives","Over Wi-Fi","Through phishing SMS","Through DDoS"],"a":0,"e":"The air gap was bypassed via USB."},
+   {"q":"Which feature let WannaCry spread so fast?","o":["It spread by itself like a worm through the SMBv1 flaw","It was installed only by hand","It infected only Linux","It spread over Bluetooth"],"a":0,"e":"A combination of ransomware and a worm."},
+   {"q":"How do most analysts assess NotPetya?","o":["A wiper disguised as ransomware","Real ransomware: files were returned after payment","Adware","Antivirus"],"a":0,"e":"In practice the mechanism for recovering encrypted data did not work."},
+   {"q":"What was the initial entry point in the Colonial Pipeline case?","o":["A leaked password of a VPN account without MFA","USB flash drive","A zero-day vulnerability in SCADA","A physical break-in"],"a":0,"e":"One account was enough to halt the whole pipeline."},
+   {"q":"Which new function was added in NIST CSF 2.0 compared with version 1.1?","o":["Govern","Detect","Recover","Protect"],"a":0,"e":"Version 2.0 added Govern as a separate function."},
+   {"q":"What is it called when an energy failure affects water, communications and hospitals?","o":["Cascading (chain) effect","Atributsiya","Eksploytatsiya","Haktivizm"],"a":0,"e":"The sectors depend on one another."},
+   {"q":"Why must the defence against DDoS also be distributed?","o":["The attack comes from many sources and exceeds what one point can handle","Because a distributed system is cheaper","DDoS comes from only one IP","Because the law requires it"],"a":0,"e":"CDN, anycast and provider filters absorb the traffic at many points."}]
   </script></div>
 </section>
 
@@ -1064,7 +1064,7 @@ for ip, iz in sorted(ip_tugun.items()):
   <p>Independent study topic from the course syllabus (8 hours): <b>“Parallel and distributed processing of large volumes of security data”</b>.</p>
   <p>Complete it in connection with this lecture: for the case or scenario in your variant, (1) write a short analysis based on open sources (by Kill Chain stages; cite your sources and take figures only from reliable ones); (2) justify which logs are needed to detect such an attack and their approximate volume; (3) draw a scheme for processing the logs in parallel (sensors → queue → parallel workers → correlation → SOC); (4) extend the DDoS or SIEM correlation program from the lesson to fit your scenario.</p>
   <div class="w-variant" data-title="Individual assignment: a case or scenario"><script type="application/json">
-  ["Estonia 2007: DDoS attacks on government sites","Stuxnet: a cyberweapon that targets the OT","Energy of Ukraine 2015: switching off via SCADA","WannaCry 2017: the ransomware worm and health","NotPetya 2017: supply chain wiper","Colonial Pipeline 2021: VPN password and fuel supply","Conditional scenario: a ransomware attack on the provincial water supply company","Conditional scenario: DDoS and phishing attacks on airport check-in system","Conditional scenario: an OT attack on the city ' s subway signaling system","Conditional scenario: credential stuffing distributed to a bank payment system","Conditional scenario: Supply chain attack on a telecom operator","Conditional scenario: attack on medical image servers in the hospital network"]
+  ["Estonia 2007: DDoS on government websites","Stuxnet: a cyber weapon aimed at an OT system","Ukraine's power grid 2015: blackout via SCADA","WannaCry 2017: ransomware worm and healthcare","NotPetya 2017: a wiper through the supply chain","Colonial Pipeline 2021: a VPN password and fuel supply","Hypothetical scenario: ransomware at a regional water supply company","Hypothetical scenario: DDoS and phishing against an airport check-in system","Hypothetical scenario: an OT attack on a city metro signalling system","Hypothetical scenario: distributed credential stuffing against a bank payment system","Hypothetical scenario: a supply chain attack on a telecom operator","Hypothetical scenario: an attack on medical image servers in a hospital network"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1407,7 +1407,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

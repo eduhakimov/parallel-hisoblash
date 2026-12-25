@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/09_Kiberurush_xavfi_va_muhim_infratuzilma_xavfsizligi_Muhim_infr.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/09_Kiberurush_xavfi_va_muhim_infratuzilma_xavfsizligi_Muhim_infr.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/09_Kiberurush_xavfi_va_muhim_infratuzilma_xavfsizligi_Muhim_infr.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/09_Kiberurush_xavfi_va_muhim_infratuzilma_xavfsizligi_Muhim_infr.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/09_Kiberurush_xavfi_va_muhim_infratuzilma_xavfsizligi_Muhim_infr.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "pth", "title": "网络战风险与关键基础设施安全。确定关键基础设施对象及其信息系统。分析针对关键基础设施可能发生的网络攻击。评估勒索软件（ransomware）及其他恶意攻击对基础设施运行的影响。制定保护关键基础设施免受网络攻击的安全措施", "lead": "今天你是虚构的州级供水企业“TozaSuv”的网络安全顾问。你将按Purdue模型布置从泵站控制器到计费系统的各类资产，在Modbus日志中抓出外来指令，计算勒索软件会让供水中断多少小时，并在攻击场景模拟器中测试防护措施组合。在Boss关卡中，你将并行分析数十个泵站的传感器，找出攻击迹象。", "duration": "2 个学时（80 分钟）", "goals": ["识别关键基础设施对象及其 IT/OT 信息系统，并按 Purdue 模型层级进行归位", "编写程序发现 OT 网络中暴露于互联网的设备和危险的 Modbus 指令", "按 Kill Chain 分析针对关键基础设施的攻击场景", "结合备份和手动操作能力，评估 ransomware 及其他攻击对服务提供的影响", "制定包含网络分段、MFA、离线备份、USB 管控、OT 监控和手动操作预案的防护组合，并评估其效果", "用 map-reduce 方法并行分析分布式传感器数据"], "plan": ["网络战风险与关键基础设施安全", "识别关键基础设施对象及其信息系统", "分析针对关键基础设施可能发生的网络攻击", "评估 ransomware 及其他恶意攻击对基础设施运行的影响", "制定保护关键基础设施免受网络攻击的安全措施"], "file": "09_Kiberurush_xavfi_va_muhim_infratuzilma_xavfsizligi_Muhim_infr.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A09", "kind": "amaliy", "num": 9, "prog": "pth", "title": "网络战风险与关键基础设施安全。确定关键基础设施对象及其信息系统。分析针对关键基础设施可能发生的网络攻击。评估勒索软件（ransomware）及其他恶意攻击对基础设施运行的影响。制定保护关键基础设施免受网络攻击的安全措施", "lead": "今天你是虚构的州级供水企业“TozaSuv”的网络安全顾问。你将按Purdue模型布置从泵站控制器到计费系统的各类资产，在Modbus日志中抓出外来指令，计算勒索软件会让供水中断多少小时，并在攻击场景模拟器中测试防护措施组合。在Boss关卡中，你将并行分析数十个泵站的传感器，找出攻击迹象。", "duration": "2课时（80分钟）", "goals": ["识别关键基础设施对象及其 IT/OT 信息系统，并按 Purdue 模型层级进行归位", "编写程序发现 OT 网络中暴露于互联网的设备和危险的 Modbus 指令", "按 Kill Chain 分析针对关键基础设施的攻击场景", "结合备份和手动操作能力，评估 ransomware 及其他攻击对服务提供的影响", "制定包含网络分段、MFA、离线备份、USB 管控、OT 监控和手动操作预案的防护组合，并评估其效果", "用 map-reduce 方法并行分析分布式传感器数据"], "plan": ["网络战风险与关键基础设施安全", "识别关键基础设施对象及其信息系统", "分析针对关键基础设施可能发生的网络攻击", "评估 ransomware 及其他恶意攻击对基础设施运行的影响", "制定保护关键基础设施免受网络攻击的安全措施"], "file": "09_Kiberurush_xavfi_va_muhim_infratuzilma_xavfsizligi_Muhim_infr.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"SCADA","d":"监督控制和数据采集 （Supervisory Control and Data Acquisition） 是一种系统，可以从分布式对象 （发电站，变压站等） 收集信息并将其集中控制."},
-   {"t":"PLC / RTU","d":"可编程的逻辑控制器和远程终端设备可以读取子，直接控制，门和连接器."},
-   {"t":"HMI","d":"人机界面 （HMI） 操作员看到并发出命令的屏幕 （面板或程序）."},
-   {"t":"Historian","d":"Jarayon ko‘rsatkichlarini vaqt bo‘yicha saqlovchi baza; ko‘pincha IT tizimlari OT ma’lumotini aynan undan oladi."},
-   {"t":"Purdue modeli","d":"工业网络分为级别的参考模型：0触摸器，1控制器，2监控 （HMI/SCADA），3对象操作，DMZ，45企业IT."},
-   {"t":"Modbus","d":"工业中常见的旧协议：读 （函数3） 和写 （6，16） 的注册表."},
-   {"t":"IT/OT DMZ （非军事区）","d":"企业网络和技术网络之间的缓冲区：它们不是直接交换，而是通过DMZ中的中间服务器进行交换."},
-   {"t":"区域和传导器","d":"在IEC 62443系列标准中，网络安全要求被分为相同的区域，它们之间的通信只能通过可控制的导体 （conduits）."}
+   {"t":"SCADA","d":"Supervisory Control and Data Acquisition——从分布式对象（泵站、变电站）采集数据并集中监控的系统。"},
+   {"t":"PLC / RTU","d":"可编程逻辑控制器和远程终端单元——读取传感器，直接控制水泵、阀门和断路器。"},
+   {"t":"HMI","d":"Human-Machine Interface——操作员查看过程并下达指令的屏幕（面板或软件）。"},
+   {"t":"Historian","d":"按时间存储过程数据的数据库；IT系统往往正是从它获取OT数据。"},
+   {"t":"Purdue 模型","d":"把工业网络划分为层级的参考模型：0——传感器，1——控制器，2——监控（HMI/SCADA），3——现场运营，DMZ，4–5——企业IT。"},
+   {"t":"Modbus","d":"工业领域广泛使用的老协议：读寄存器（功能码3）和写寄存器（6、16）。原始版本没有认证和加密。"},
+   {"t":"IT/OT DMZ","d":"企业网络与工艺网络之间的缓冲区：两者不直接通信，只通过DMZ中的中间服务器交换数据。"},
+   {"t":"区域与管道","d":"IEC 62443系列标准的方法：把网络划分为安全要求一致的区域，区域之间只能通过受控管道（conduits）通信。"}
   ]
   </script></div>
 </section>
@@ -675,10 +675,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">法律依据</span><p>乌兹别克斯坦 2022 年《网络安全法》界定了<b>关键信息基础设施对象</b>的概念及其保护要求。实践课中的“TozaSuv”是一个虚构的教学对象；真实对象适用主管机关的要求和行业规范。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"在OT网络上，随时启动防病毒扫描器是没有问题的.","a":false,"e":"Og‘ir skanerlash eski HMI yoki SCADA serverini sekinlashtirib, jarayonga ta’sir qilishi mumkin; OT’da o‘zgarishlar rejali va sinovdan o‘tgan holda kiritiladi."},
-   {"s":"历史学家通常是IT和OT之间的数据桥梁.","a":true,"e":"因此，它通常被放置在DMZ中作为一个副本."},
-   {"s":"在原始模式中，命令不会验证它来自谁.","a":true,"e":"任何进入网络的节点都可能写入注册表，因此需要细分和监控."},
-   {"s":"当一个IT网络被勒索软件感染时，OT总是会自动受到攻击.","a":false,"e":"Yaxshi segmentatsiyada OT ishlashda davom etadi; lekin ishonch yo‘qligi sababli operator uni ehtiyotan to‘xtatishi mumkin (Colonial Pipeline)."}]
+  [{"s":"在OT网络中随时运行杀毒扫描都不会有问题。","a":false,"e":"高负载扫描可能拖慢老旧的HMI或SCADA服务器并影响生产过程；在OT中，变更要按计划且经过测试后实施。"},
+   {"s":"历史数据库（historian）常常是IT与OT之间的数据桥梁。","a":true,"e":"因此它通常以副本形式部署在DMZ中。"},
+   {"s":"原始的Modbus不认证指令是谁发出的。","a":true,"e":"任何进入网络的节点都能写寄存器——因此必须进行网络分段和监控。"},
+   {"s":"只要IT网络感染了勒索软件，OT总会自动被感染。","a":false,"e":"在良好分段下OT仍可继续运行；但由于无法确信安全，运营方可能出于谨慎将其停机（Colonial Pipeline）。"}]
   </script></div>
 </section>
 
@@ -709,11 +709,11 @@ code{color:var(--accent)}
 
   <h3>自主任务</h3>
   <div class="w-match" data-title="1. 设备及其职能"><script type="application/json">
-  [["PLC","根据压力计开关的控制器"],["RTU","通过无线电/调制解调器从远程站传输数据的装置"],["HMI","操作员查看进程并发出命令的屏幕"],["SCADA serveri","收集所有站点的信息，并提供中央监控"],["Historian","保持压力，水位和耗电数年的状态."],["工程站 （EWS）","编辑和加载 PLC 的计算机"]]
+  [["PLC","根据压力传感器启停水泵的控制器"],["RTU","通过无线电/调制解调器从远方站点传输数据的设备"],["HMI","操作员查看过程并下达指令的屏幕"],["SCADA serveri","汇集所有站点的数据，实现集中监控"],["Historian","多年保存压力、液位和流量数据"],["工程师站（EWS）","用于修改和下载PLC程序的计算机"]]
   </script></div>
 
   <div class="w-order" data-title="2. Purdue 层级（自下而上）" data-desc="把各层级按从物理过程到互联网的顺序排列。"><script type="application/json">
-  ["0 电源和主动器 （水龙头，门）","1  PLC 和 RTU","2  SCADA 和 HMI","3 历史学家，工程师","3.5 — IT/OT DMZ","45 企业IT和互联网"]
+  ["0——传感器和执行器（水泵、阀门）","1——PLC和RTU","2——SCADA和HMI","3——历史数据库、工程师站","3.5——IT/OT DMZ","4–5——企业IT和互联网"]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. OT 资产清单：互联网可见的设备" data-stdin="5\nPLC-1 1 yoq\nHMI-1 2 ha\nHistorian 3 yoq\nBilling 4 ha\nEWS 3 ha" data-rows="16" data-desc="输入 n 以及 n 行“nom daraja internet”（daraja 为 0–5，internet 为 ha/yoq）。对层级为 3 及以下（OT）且互联网可见的每个设备，按输入顺序输出“XAVF: nom (daraja d) Internetdan ko‘rinadi”。最后输出“OT qurilmalar: x, IT qurilmalar: y”。">
@@ -757,10 +757,10 @@ print(f"OT qurilmalar: {ot}, IT qurilmalar: {it}")
 
   <h3>自主任务</h3>
   <div class="w-quiz" data-title="4. 场景与主要入侵途径"><script type="application/json">
-  [{"q":"Muhandis uyidan olib kelgan fleshkada PLC dasturining «yangilangan» versiyasi bor edi; EWS’ga ulangach, kontroller mantiqi o‘zgardi.","o":["通过接收运营商传递 （Stuxnet模式）","Credential stuffing","DDoS","Veb-skimming"],"a":0,"e":"只有已签名/验证的应用程序才需要下载."},
-   {"q":"账单部门的计算机被加密，OT 被隔离了，但管理层决定关闭.","o":["由于IT中的勒索软件而紧急关闭OT","直接攻击 OT","Insayder sabotaji","Tabiiy ofat"],"a":0,"e":"殖民管道场景：损失源于缺乏信任和无法进行交易."},
-   {"q":"同时，12个电台的RTU也失去了响应，在广播频道上发现了强大的噪音.","o":["影响通道 （累计）","Phishing","SQL in’ektsiya","Spyware"],"a":0,"e":"分布对象取决于通讯道的备份道，并且需要手动控制."},
-   {"q":"被解雇的操作员没有删除帐户，他远程登录了HMI.","o":["内部威胁和账户管理缺陷","Worm","DDoS","Ta’minot zanjiri"],"a":0,"e":"账户的生命周期是强制性的."}]
+  [{"q":"工程师从家里带来的U盘中有PLC程序的“更新版”；插入EWS后，控制器逻辑被改变。","o":["通过可移动介质投递（Stuxnet手法）","Credential stuffing","DDoS","Veb-skimming"],"a":0,"e":"需要管控USB，并且只下载经过签名/验证的程序。"},
+   {"q":"计费部门的计算机被加密，OT处于隔离状态，但管理层决定停运水泵。","o":["因IT中的勒索软件而预防性停运OT","对OT的直接攻击","Insayder sabotaji","自然灾害"],"a":0,"e":"Colonial Pipeline情景：损失源于无法确信系统安全以及计费系统无法工作。"},
+   {"q":"12个站点的RTU同时不再响应，无线信道中发现强烈干扰噪声。","o":["对通信信道的干扰（jamming）","Phishing","SQL注入","Spyware"],"a":0,"e":"分布式对象依赖通信信道——需要备用信道和手动控制。"},
+   {"q":"被解雇操作员的账户没有删除，他远程登录了HMI。","o":["内部威胁和账户管理缺陷","Worm","DDoS","供应链"],"a":0,"e":"必须有账户生命周期（入职/离职）管理流程。"}]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="5. Modbus 日志中的危险指令" data-stdin="10.0.2.10 10.0.2.11\n20 80\n5\n08:00 10.0.2.10 3 0\n08:01 10.0.2.10 6 55\n08:02 10.0.9.99 6 60\n08:03 10.0.2.11 16 95\n08:04 10.0.9.99 3 0" data-rows="20" data-desc="第 1 行是允许写入的来源，第 2 行是安全数值范围“min max”，第 3 行是 n，接着是 n 行“vaqt manba funksiya qiymat”。只检查写指令（功能码 6 或 16）：来源未获授权则输出“BEGONA YOZISH: vaqt manba”，否则若数值超出范围则输出“XAVFLI QIYMAT: vaqt manba qiymat”。最后输出“Ogohlantirishlar: k”。">
@@ -831,8 +831,8 @@ else:
         print(f"Natija: uzilish {T - X:.1f} soat")
   </script></div>
   <div class="w-trials" data-title="请预测"><script type="application/json">
-  [{"t":"Tiklashni tezlashtirish","task":"<p>我们将T从24小时缩短到12小时 （在线备份的并行恢复）.</p>","predict":{"q":"这会有多长时间？","o":["2 soat","12 soat","0","14 soat"],"a":0},"result":"12 − 10 = 2 soat","why":"恢复时间 （RTO） 和储备可以协同工作：恢复速度加快两倍，降低了中断的7倍."},
-   {"t":"手动控制练习","task":"<p>Muntazam mashqlar tufayli qo‘lda boshqarish unumdorligi 40% dan 70% ga oshdi (T = 24).</p>","predict":{"q":"Natija?","o":["储存时间为20小时，停机时间为4小时","Uzilish yo‘q","Uzilish 14 soat","Zaxira cheksiz"],"a":0},"result":"缺货为300元，储备时间是20小时，停机时间是4小时.","why":"非技术措施 （人力和流程） 极大地减少了数字攻击的影响.截至2015年，乌克兰的电力供应仍以手动控制方式恢复."}]
+  [{"t":"加快恢复","task":"<p>在示例情况中，我们把T从24小时缩短到12小时（从离线备份并行恢复）。</p>","predict":{"q":"停水会持续多久？","o":["2 小时","12 soat","0","14 soat"],"a":0},"result":"12 − 10 = 2 soat","why":"恢复时间（RTO）与储备（蓄水池）协同作用：恢复速度提高一倍，停水时间缩短到七分之一。"},
+   {"t":"手动控制演练","task":"<p>通过定期演练，手动控制的生产能力从40%提高到70%（T = 24）。</p>","predict":{"q":"Natija?","o":["储备可维持20小时，停水4小时","不会停水","停水14小时","储备无限"],"a":0},"result":"缺口300，储备可用20小时，停水4小时。","why":"非技术措施（人员和流程）能大幅减轻数字攻击的后果。2015年乌克兰事件中，供电同样是靠手动控制恢复的。"}]
   </script></div>
 
   <div class="table-wrap"><div class="cap">表 9.3 攻击类型及其对基础设施的影响</div>
@@ -904,31 +904,31 @@ else:
     function $(c){return w.querySelector(c);}
     var COST={ph:2,mfa:1,seg:3,usb:1,ids:3,bak:2,man:1}, tm=[];
     function D(){ var o={}; [].forEach.call(w.querySelectorAll('[data-d]'),function(x){o[x.getAttribute('data-d')]=x.checked;}); return o; }
-    function cost(){ var d=D(),s=0; for(var k in d) if(d[k]) s+=COST[k]; $('.a09-cost').textContent='选择措施的价格： '+s+' / 13 birlik'; }
+    function cost(){ var d=D(),s=0; for(var k in d) if(d[k]) s+=COST[k]; $('.a09-cost').textContent='所选措施的成本： '+s+' / 13 个单位'; }
     function plan(sc,d){
       var P=[], it=0, ot=0, otReached=false;
       function st(t,stop,why){ P.push([t,stop,why]); return stop; }
       if(sc===0){
-        if(st('送达：附带"账单"的信件给发票员',d.ph,d.ph?'这位员工将这封邮件发送给了安全部门，而EDR则阻止了该应用程序.':'应用程序打开，恶意软件被运行.')) return [P,0,0];
-        st('横向移动： 在IT网络中传播',false,'管理员帐户数据被盗.');
-        it=d.bak?12:72; st('影响 （IT）： 账单和邮件被加密',false,d.bak?'Oflayn zaxiradan '+it+' 在每小时内恢复.':'备份也是加密的 恢复 '+it+' soat+.');
-        if(st('尝试转到IT → OT',d.seg,d.seg?'DMZ va xavfsizlik devori OT’ga yo‘l bermadi; OT ishlashda davom etmoqda.':'平面网络：SCADA服务器也被加密.')){ ot=0; }
+        if(st('投递：向计费部门员工发送带“发票”附件的邮件',d.ph,d.ph?'员工把邮件转给了安全部门，EDR拦截了附件。':'附件被打开，恶意软件开始运行。')) return [P,0,0];
+        st('横向移动：在IT网络中扩散',false,'管理员凭据被窃取。');
+        it=d.bak?12:72; st('影响（IT）：计费系统和邮件被加密',false,d.bak?'从离线备份恢复可在 '+it+' 小时内完成。':'备份也被加密——恢复需要 '+it+' soat+.');
+        if(st('尝试从IT进入OT',d.seg,d.seg?'DMZ和防火墙阻止了其进入OT；OT继续运行。':'扁平网络：SCADA服务器也被加密。')){ ot=0; }
         else { otReached=true; }
       } else if(sc===1){
-        if(st('登录： 用您的密码创建承包商VPN',d.mfa,d.mfa?'要求 MFA 攻击者无法进入.':'没有 MFA 开启了 VPN 会话.')) return [P,0,0];
-        if(st('横向移动： VPN → SCADA网络',d.seg,d.seg?'VPN faqat DMZ’dagi jump-serverga ulanadi; SCADA’ga yo‘l yo‘q.':'VPN 直接发送到 OT 网络上.')) return [P,0,0];
+        if(st('入侵：使用泄露密码登录承包商VPN',d.mfa,d.mfa?'系统要求MFA——攻击者无法进入。':'没有MFA——VPN会话已建立。')) return [P,0,0];
+        if(st('横向移动：VPN → SCADA网络',d.seg,d.seg?'VPN只能连接DMZ中的跳板机；无法通往SCADA。':'VPN直接接入OT网络。')) return [P,0,0];
         otReached=true;
       } else {
-        if(st('交付：连接到机床工程师站',d.usb,d.usb?'已被禁用未经授权的USB，文件已发送到检查中.':'已将文件转移到 EWS')) return [P,0,0];
+        if(st('投递：U盘插入工程师站',d.usb,d.usb?'未授权的USB设备被阻止，文件被送检。':'文件已复制到EWS。')) return [P,0,0];
         otReached=true;
       }
       if(otReached){
         var det=d.ids;
-        st('Ta’sir (OT): '+(sc===0?'SCADA/HMI 加密 操作员 盲人':'改变了PLC设置点/逻辑'),det, det?'操作系统IDS发现了异常命令，SOC终止了会话，PLC恢复了值.':'没有发现异常.');
+        st('影响（OT）： '+(sc===0?'SCADA/HMI被加密——操作员“失明”':'PLC设定值/逻辑被篡改'),det, det?'OT IDS发现异常指令，SOC切断会话，PLC数值已恢复。':'没有发现异常——过程处于无监控状态。');
         if(det) ot=d.man?0:2; else ot=d.man?(d.bak?6:10):(d.bak?24:48);
-        st('恢复',!!(d.man||d.bak), (d.man?'操作人员转向了手动控制. ':'没有手动的操作计划. ')+(d.bak?'从离线副本恢复了PLC/SCADA配置.':'手动重建配置.'));
+        st('恢复',!!(d.man||d.bak), (d.man?'操作员改为手动控制。 ':'没有手动控制预案。 ')+(d.bak?'PLC/SCADA配置已从离线副本恢复。':'配置正在手工重建。'));
       }
-      if(sc===0 && d.seg && !otReached){ ot=d.man?0:8; st('结论：是否需要停止使用？',d.man,d.man?'机器人可以在隔离状态下运行，手动进行计算.':'没有信任，没有手动的计费计划 '+ot+' 需要停的时间 （殖民管道场景）.'); }
+      if(sc===0 && d.seg && !otReached){ ot=d.man?0:8; st('决策：是否出于谨慎停运OT？',d.man,d.man?'OT隔离运行，计费改为手工处理——无需停运。':'无法确信系统安全，又没有手工计费预案——管理层将水泵停运了 '+ot+' 小时以防万一（Colonial Pipeline情景）。'); }
       return [P,it,ot];
     }
     function run(){
@@ -937,7 +937,7 @@ else:
       box.innerHTML=P.map(function(p,i){ return '<div class="a09-st '+(p[1]?'stop':'pass')+'"><b>'+(i+1)+'. '+p[0]+'</b><br>'+(p[1]?':ik-ok: ':':ik-ogoh: ')+p[2]+'</div>'; }).join('');
       var S=box.querySelectorAll('.a09-st'); ['.a09-m1','.a09-m2','.a09-m3'].forEach(function(c){ $(c).textContent='…'; });
       [].forEach.call(S,function(s,i){ tm.push(setTimeout(function(){ s.classList.add('on'); },400*i+100)); });
-      tm.push(setTimeout(function(){ $('.a09-m1').textContent=r[1]?r[1]+' soat':'yo‘q'; $('.a09-m2').textContent=r[2]?r[2]+' soat':'yo‘q'; $('.a09-m3').textContent=r[2]?'≈120 ming kishi':'yo‘q'; },400*S.length+150));
+      tm.push(setTimeout(function(){ $('.a09-m1').textContent=r[1]?r[1]+' soat':'否'; $('.a09-m2').textContent=r[2]?r[2]+' soat':'否'; $('.a09-m3').textContent=r[2]?'≈12 万人':'否'; },400*S.length+150));
     }
     [].forEach.call(w.querySelectorAll('[data-d]'),function(x){ x.addEventListener('change',cost); });
     $('.a09-run').addEventListener('click',run); $('.a09-sc').addEventListener('change',run);
@@ -945,8 +945,8 @@ else:
   })();
   </script>
   <div class="w-trials" data-title="用模拟器做实验"><script type="application/json">
-  [{"t":"Minimal byudjet","task":"<p>只有4个.试着找到一个不包含所有三个情景的组合.</p>","predict":{"q":"哪个组合更好？","o":["MFA + USB 监控 + 网络鱼练习","仅使用 OT IDS","只有线下备份","只有细分 + MFA"],"a":0},"result":"MFA (1) + USB (1) + phishing/EDR (2) = 4 birlik: uchala ssenariy ham birinchi bosqichda to‘xtaydi.","why":"早期的低成本措施会从一开始就破坏杀戮链. 但它们是\"一个层\"：如果员工仍然点击，那么你需要下一个层 （细分，监控，备份）."},
-   {"t":"Segmentatsiyasiz ransomware","task":"<p>场景1：只有线下备份和手动控制启用.</p>","predict":{"q":"供水可能会出现停电吗？","o":["是的，但短暂 （几个小时）","Yo‘q","48 soat","也不会影响IT"],"a":0},"result":"电脑也会受到损害，但是手动控制和备份的停机时间将减少几个小时.","why":"恢复措施可以减少损害，但不能阻止攻击. 最好的结果是预防性，检测性和恢复性的整合."}]
+  [{"t":"最低预算","task":"<p>只有4个单位。试着找出一套组合，使三种情景都无法到达OT。</p>","predict":{"q":"哪套组合更好？","o":["MFA + USB管控 + 钓鱼演练","只用OT IDS","只用离线备份","只用网络分段 + MFA"],"a":0},"result":"MFA（1）+ USB（1）+ 钓鱼/EDR（2）= 4个单位：三种情景都在第一阶段被阻止。","why":"早期阶段的低成本措施在一开始就切断了杀伤链（Kill Chain）。但它们只是“一层”：如果员工还是点击了，就需要后续各层（分段、监控、备份）。"},
+   {"t":"无网络分段时的勒索软件","task":"<p>情景1：只启用了离线备份和手动控制。</p>","predict":{"q":"供水会中断吗？","o":["会，但时间很短（几小时）","否","48 soat","IT也不会被感染"],"a":0},"result":"OT同样会被感染，但手动控制和备份把停水时间缩短到几小时。","why":"恢复性措施能减少损失，但无法阻止攻击。最佳效果是预防性、检测性和恢复性措施并用。"}]
   </script></div>
 
   <h3>综合措施计划</h3>
@@ -961,7 +961,7 @@ else:
     <tr><td>恢复</td><td>离线备份（含 PLC 程序）、手动操作演练</td><td>Recover（恢复）</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="7. 措施 → 它切断的 Kill Chain 阶段"><script type="application/json">
-  [["网络鱼和邮件过器","Yetkazish"],["远程访问启用 MFA","输入 （初步获取）"],["IT/OT 分段和DMZ","横向移动"],["监控 OT IDS 和 SOC","早期发现影响"],["线下备份和手动管理","恢复"],["USB nazorati","通过接收运营商传递"]]
+  [["钓鱼演练和邮件过滤器","Yetkazish"],["远程访问启用 MFA","入侵（初始访问）"],["IT/OT分段与DMZ","横向移动"],["OT IDS与SOC监控","及早发现影响"],["离线备份与手动控制","恢复"],["USB 管控","通过可移动介质投递"]]
   </script></div>
 </section>
 
@@ -1032,11 +1032,11 @@ else:
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"在Purdue模型中，SCADA服务器和运营商的HMI在哪个位置？","o":["2-daraja","0-daraja","4-daraja","3.5 (DMZ)"],"a":0,"e":"Nazorat darajasi."},
-   {"q":"在模块中，哪些函数是注册的代码？","o":["6 va 16","3 va 4","1 va 2","22 va 80"],"a":0,"e":"6 — bitta registr, 16 — bir nechta registrga yozish; 3 — o‘qish."},
-   {"q":"D = 800 m³/soat, qo‘lda boshqarish 50%, zaxira 2000 m³. Zaxira necha soatga yetadi?","o":["5 soat","2,5 soat","10 soat","4 soat"],"a":0,"e":"Taqchillik 400; 2000 / 400 = 5."},
-   {"q":"哪一个对子是最好的限制承包商VPN的访问？","o":["仅在MFA和DMZ的跳服务器连接","更长的密码和防病毒工具","快速将VPN移动到一个频道","Loglarni o‘chirish"],"a":0,"e":"限制了入口和侧面的运动."},
-   {"q":"那么，为什么我们可以在不同站点上并行分析传感器数据呢？","o":["每个站点的数据可以独立处理","站点发送相同的值","中位数不算为平行","不需要Reduce步骤"],"a":0,"e":"Mustaqil bo‘laklar — map bosqichi; umumiy xulosa — reduce."}]
+  [{"q":"在普渡（Purdue）模型中，SCADA服务器和操作员HMI位于哪一层？","o":["2-daraja","0-daraja","4-daraja","3.5 (DMZ)"],"a":0,"e":"管控级别。"},
+   {"q":"Modbus中哪些功能码表示写寄存器？","o":["6 和 16","3 和 4","1 和 2","22 和 80"],"a":0,"e":"6为写单个寄存器，16为写多个寄存器；3为读取。"},
+   {"q":"D = 800 m³/小时，手动控制50%，储备2000 m³。储备能维持几个小时？","o":["5 soat","2,5 soat","10 soat","4 soat"],"a":0,"e":"缺口400；2000 / 400 = 5。"},
+   {"q":"哪两项措施组合最能限制经承包商VPN的访问？","o":["MFA和仅连接DMZ中的跳板机","更长的密码和杀毒软件","把VPN迁到更快的线路","删除日志"],"a":0,"e":"入侵和横向移动都受到限制。"},
+   {"q":"为什么传感器数据可以按站点并行分析？","o":["每个站点的数据都与其他站点独立处理","各站点发送相同的数值","中位数无法并行计算","不需要reduce阶段"],"a":0,"e":"相互独立的分块是map阶段；汇总结论是reduce。"}]
   </script></div>
 </section>
 
@@ -1059,7 +1059,7 @@ else:
   <p>课程大纲中的自主学习题目（8 学时）：<b>“分布式系统中的数据交换与资源分配”</b>。</p>
   <p>请结合本次实践课完成：针对你所在变体的关键基础设施对象，(1) 按 Purdue 模型归位资产，并说明分布式对象（泵站、变电站）如何与中心交换数据（协议、通道、轮询周期）；(2) 按 Kill Chain 分析三个攻击场景；(3) 结合储备和手动操作计算 ransomware 的影响；(4) 提出为传感器数据流并行分析分配计算资源的方案（泵站在工作单元间的划分、负载均衡、某个工作单元失效时怎么办）；(5) 按 NIST CSF 制定措施计划。</p>
   <div class="w-variant" data-title="个人任务：关键基础设施对象"><script type="application/json">
-  ["省发电公司 （分站和调节）","城市供热 （炉和热网）","主干气管压缩站","大都会 （信号和火车控制系统）","铁路站和火箭车的中央管理","机场 （乘客系统和行李线）","区域多领域医院 （医疗设备和信息系统）","移动通信运营商 （基站和核心网络）","污水处理装置","Gidroelektr stansiyasi","谷物电梯和面粉厂 （自动化线路）","银行处理中心和ATM网络"]
+  ["州级配电企业（变电站与调度）","城市供热（锅炉房与热力管网）","天然气干线管道压气站","地铁（信号与列车控制系统）","铁路车站与道岔的集中控制","机场（旅客系统与行李线）","州级综合医院（医疗设备与信息系统）","移动通信运营商（基站与核心网）","污水处理厂","Gidroelektr stansiyasi","粮仓与面粉厂（自动化生产线）","银行处理中心与ATM网络"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1257,7 +1257,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1271,7 +1271,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1403,7 +1403,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

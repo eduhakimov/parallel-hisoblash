@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "pth", "title": "分布式计算系统中的信息安全问题。分析分布式计算系统的安全架构。识别系统中与机密性、完整性和可用性有关的问题。分析身份认证、会话管理和访问控制机制。制定缓解已发现安全问题的实用解决方案", "lead": "今天你是虚构的大学分布式系统“UniNet”的安全审计员，该系统的服务器分布在三栋楼里。你将按攻击路径分析架构，找出机密性、完整性和可用性问题，从会话日志中发现被盗会话，检查基于角色的访问控制，并制定用最少措施解决最多问题的方案。在Boss关卡中，你将把会话日志分给多个工作节点，用map-reduce方式分析。", "duration": "2 个学时（80 分钟）", "goals": ["从组件、信任边界和攻击路径几个方面分析分布式系统的架构", "用程序在以图表示的架构中找出最短攻击路径", "按保密性、完整性和可用性受损对事件分类，并计算串联和并联组件的可用性", "根据会话日志发现被盗会话，并基于 RBAC 校验访问请求", "用贪心（greedy）方法选出一组措施来减轻已发现的问题", "将日志分块，用 map-reduce 方法并行分析"], "plan": ["分布式计算系统中的信息安全问题", "分析分布式计算系统的安全架构", "找出系统中与保密性、完整性和可用性有关的问题", "分析身份认证、会话管理和访问控制机制", "制定减轻已发现安全问题的可行方案"], "file": "12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "pth", "title": "分布式计算系统中的信息安全问题。分析分布式计算系统的安全架构。识别系统中与机密性、完整性和可用性有关的问题。分析身份认证、会话管理和访问控制机制。制定缓解已发现安全问题的实用解决方案", "lead": "今天你是虚构的大学分布式系统“UniNet”的安全审计员，该系统的服务器分布在三栋楼里。你将按攻击路径分析架构，找出机密性、完整性和可用性问题，从会话日志中发现被盗会话，检查基于角色的访问控制，并制定用最少措施解决最多问题的方案。在Boss关卡中，你将把会话日志分给多个工作节点，用map-reduce方式分析。", "duration": "2课时（80分钟）", "goals": ["从组件、信任边界和攻击路径几个方面分析分布式系统的架构", "用程序在以图表示的架构中找出最短攻击路径", "按保密性、完整性和可用性受损对事件分类，并计算串联和并联组件的可用性", "根据会话日志发现被盗会话，并基于 RBAC 校验访问请求", "用贪心（greedy）方法选出一组措施来减轻已发现的问题", "将日志分块，用 map-reduce 方法并行分析"], "plan": ["分布式计算系统中的信息安全问题", "分析分布式计算系统的安全架构", "找出系统中与保密性、完整性和可用性有关的问题", "分析身份认证、会话管理和访问控制机制", "制定减轻已发现安全问题的可行方案"], "file": "12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"攻击路径","d":"从攻击者访问点到目标 （例如，从互联网到数据库） 的连锁组件."},
-   {"t":"Hujum grafi","d":"图表中的搜索 （BFS， DFS） 会找到攻击者从一个组件到另一个组件的路径."},
-   {"t":"侧向运动 （lateral movement）","d":"一个入侵者从一个服务器转移到另一个服务器."},
-   {"t":"连续 / 平行链接","d":"Ketma-ket komponentlar — hammasi ishlashi shart (A = A₁·A₂…); parallel replikalar — bittasi ishlasa yetarli (A = 1 − ∏(1 − Aᵢ))."},
-   {"t":"会话劫持 （session hijacking）","d":"攻击者可以获取用户的会话ID或代币，并代表其进行操作."},
-   {"t":"RBAC","d":"基于角色的访问控制：权限被赋予角色，而角色则授予用户."},
-   {"t":"最小权限 （least privilege）","d":"每个用户和服务只能获得其任务所需的权限."},
-   {"t":"套件覆盖 （set cover）","d":"Barcha muammolarni qoplaydigan eng kichik choralar to‘plamini tanlash masalasi; ochko‘z usul yaxshi taxminiy yechim beradi."}
+   {"t":"攻击路径（attack path）","d":"攻击者从入口点到目标（例如从互联网到数据库）所经过的组件链。"},
+   {"t":"Hujum grafi","d":"节点是系统组件，边表示攻击者能从一个组件进入另一个组件。图搜索（BFS、DFS）可找出路径。"},
+   {"t":"横向移动（lateral movement）","d":"已侵入系统的攻击者从一台服务器“横向”转到另一台。"},
+   {"t":"串联 / 并联","d":"串联组件——必须全部正常（A = A₁·A₂…）；并联副本——一个正常即可（A = 1 − ∏(1 − Aᵢ)）。"},
+   {"t":"会话劫持（session hijacking）","d":"攻击者获取用户的会话标识或令牌，冒充其身份进行操作。"},
+   {"t":"RBAC","d":"基于角色的访问控制：权限授予角色，角色分配给用户。"},
+   {"t":"最小权限（least privilege）","d":"每个用户和服务只获得完成任务所必需的权限。"},
+   {"t":"集合覆盖（set cover）","d":"选择能覆盖所有问题的最小措施集合的问题；贪心法可给出较好的近似解。"}
   ]
   </script></div>
 </section>
@@ -676,10 +676,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">实践所用系统（假想）</span><p><b>UniNet</b>：一台负载均衡器（LB）和一个 API 网关；服务包括 LMS（学生门户）、Auth（登录、令牌）、文件（作业存储）、成绩；在三栋楼之间复制的“学生”数据库；管理员通过 VPN 进入管理后台。所有服务都分布部署在三栋楼的服务器上。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"如果两个99%可用组件连接在一起，总的可用性将超过99%.","a":false,"e":"Ketma-ket: 0,99 · 0,99 = 0,9801 — pasayadi."},
-   {"s":"如果有两个99%的副本并行运行，可用性会达到99.99% （在独立故障中）.","a":true,"e":"1 − 0,01 · 0,01 = 0,9999."},
-   {"s":"即使只有一个攻击路径，目标在被封闭之前是不安全的.","a":true,"e":"只有一个通道是足够的."},
-   {"s":"最少的权利原则只适用于个人，而不是服务账户.","a":false,"e":"服务账户也是最常用于横向移动的."}]
+  [{"s":"两个可用性99%的组件串联，总可用性高于99%。","a":false,"e":"串联：0.99 · 0.99 = 0.9801——反而下降。"},
+   {"s":"两个99%的副本并行运行时，可用性可达99.99%（故障相互独立时）。","a":true,"e":"1 − 0,01 · 0,01 = 0,9999."},
+   {"s":"即使只有一条攻击路径，在封堵之前目标就没有得到保护。","a":true,"e":"攻击者只需要一条开放的路径。"},
+   {"s":"最小权限原则只适用于人，不适用于服务账户。","a":false,"e":"服务账户同样适用——横向移动恰恰最常利用它们。"}]
   </script></div>
 </section>
 
@@ -715,9 +715,9 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a12-ap'); if(!w) return;
-    var N={inet:['Internet',50,140],lb:['LB',150,90],vpn:['VPN',150,215],gw:['Shlyuz',255,90],lms:['LMS',370,55],auth:['Auth',370,160],fayl:['Fayl',495,30],bah:['Baholar',495,105],adm:['Admin',495,225],db:['Talabalar DB',625,140]};
+    var N={inet:['互联网',50,140],lb:['LB',150,90],vpn:['VPN',150,215],gw:['Shlyuz',255,90],lms:['LMS',370,55],auth:['Auth',370,160],fayl:['Fayl',495,30],bah:['成绩',495,105],adm:['Admin',495,225],db:['学生数据库',625,140]};
     var E=[['inet','lb',''],['lb','gw',''],['gw','lms','yamoq'],['gw','auth','mfa'],['lms','fayl','mtls'],['lms','bah','mtls'],['lms','db','seg'],['fayl','db','seg'],['bah','db','ekh'],['auth','db','ekh'],['auth','adm','kms'],['inet','vpn',''],['vpn','adm','mfaa'],['adm','db','']];
-    var C=[['yamoq','将LMS插件 + WAF进行接'],['mfa','学生MFA + 全球利率限制'],['mtls','跨服务的mTLS + 审计'],['seg','网络细分 （无法直接访问LMS和文件库）'],['ekh','服务账户的最低权限'],['kms','代币签名密钥在 KMS 中 （无法创建假 admin 代码）'],['mfaa','管理员 VPN 的 MFA']];
+    var C=[['yamoq','修补LMS插件 + WAF'],['mfa','学生MFA + 全局限流'],['mtls','服务间mTLS + aud校验'],['seg','网络分段（LMS和文件服务不能直接连接数据库）'],['ekh','服务账户最小权限'],['kms','令牌签名密钥存于KMS（无法伪造管理员令牌）'],['mfaa','管理员VPN启用MFA']];
     var on={};
     w.querySelector('.a12-c').innerHTML=C.map(function(c){return '<label><input type="checkbox" data-k="'+c[0]+'">'+c[1]+'</label>';}).join('');
     w.querySelector('.a12-c').addEventListener('change',function(e){ on[e.target.getAttribute('data-k')]=e.target.checked; draw(); });
@@ -734,21 +734,21 @@ code{color:var(--accent)}
         h+='<rect x="'+(n[1]-wd/2)+'" y="'+(n[2]-14)+'" width="'+wd+'" height="28" rx="8" fill="#0D171C" stroke="'+c+'"/><text x="'+n[1]+'" y="'+(n[2]+4)+'" font-family="JetBrains Mono, monospace" font-size="11" fill="#E6F4EF" text-anchor="middle">'+n[0]+'</text>'; });
       w.querySelector('.a12-svg').innerHTML=h;
       var k=Object.keys(on).filter(function(x){return on[x];}).length, t;
-      if(!P.length) t='所有的攻击路径都被封闭了！ 使用的措施： '+k+' ta.'+(k===3?' 这是一个最小的集合.':' 你能否用更少的方法完成它？');
-      else { P.sort(function(a,b){return a.length-b.length;}); t='开放的攻击路径： '+P.length+' 最短的一份 '+(P[0].length-1)+' qadam)\n'+P.slice(0,8).map(function(p){return '  '+p.map(function(x){return N[x][0];}).join(' → ');}).join('\n')+(P.length>8?'\n  …':''); }
-      w.querySelector('.a12-out').textContent=t+'\nYoqilgan choralar: '+k+'/7';
+      if(!P.length) t='所有攻击路径已封堵！使用的措施数： '+k+' ta.'+(k===3?' 这是最小集合。':' 能否用更少的措施封堵？');
+      else { P.sort(function(a,b){return a.length-b.length;}); t='开放的攻击路径： '+P.length+' 条（最短的是 '+(P[0].length-1)+' 步)\n'+P.slice(0,8).map(function(p){return '  '+p.map(function(x){return N[x][0];}).join(' → ');}).join('\n')+(P.length>8?'\n  …':''); }
+      w.querySelector('.a12-out').textContent=t+'\n已启用的措施： '+k+'/7';
     }
     draw();
   })();
   </script>
   <div class="w-trials" data-title="在图上动手试验"><script type="application/json">
-  [{"t":"Chuqur himoya","task":"<p>只有启用\"分区\"和\"最小权限\".</p>","predict":{"q":"剩下的路有多少？","o":["2 通过 Admin","0 ta","6 ta","1 ta"],"a":0},"result":"两个路径：VPN → Admin → DB和道 → Auth → Admin → DB.","why":"内部措施切断了从服务到数据库的通道，但管理员通道合法 Admin可以直接访问数据库. 因此需要特殊保护来进行管理员访问."},
-   {"t":"Minimal kesim","task":"<p>关闭所有步骤，并试图用3个步骤来关闭所有的路径.</p>","predict":{"q":"哪个三角形可以工作？","o":["亚马克 + 学生MFA + 管理 MFA","分区 + mTLS + KMS","mTLS + 最少权限 + KMS","分区 + 最小权限 + 接"],"a":0},"result":"，MFA的学生和管理 MFA的所有道路关闭.","why":"这三种措施 <b>在入口边界</b>每个边界切断的路径都是一个集成的路线. 这是图中的最小切断. 但在现实生活中，只依赖于边界是危险的 - 如果出现了一个新的漏洞，就不会留下任何障碍. 因此，边界和内部措施同时被应用 （加固保护）."}]
+  [{"t":"纵深防御","task":"<p>只启用“网络分段”和“最小权限”。</p>","predict":{"q":"还剩几条路径？","o":["2条——都经过Admin","0 ta","6 ta","1 ta"],"a":0},"result":"2条路径：VPN → Admin → DB 和 网关 → Auth → Admin → DB。","why":"内部措施切断了从各服务到数据库的路径，但管理员路径是“合法”的——Admin可以直接访问数据库。因此管理员登录需要单独保护。"},
+   {"t":"Minimal kesim","task":"<p>关闭全部措施，尝试只用3项措施封堵所有路径。</p>","predict":{"q":"哪三项措施组合有效？","o":["补丁 + 学生MFA + 管理员MFA","网络分段 + mTLS + KMS","mTLS + 最小权限 + KMS","网络分段 + 最小权限 + 补丁"],"a":0},"result":"补丁、学生MFA和管理员MFA——所有路径都被封堵。","why":"三项措施都位于<b>入口边界</b>：每一项切断一组路径的公共边。这就是图中的最小割。但现实中只依赖边界很危险——一旦出现一个新漏洞，内部就毫无屏障。因此边界措施与内部措施要结合使用（纵深防御）。"}]
   </script></div>
 
   <h3>自主任务</h3>
   <div class="w-match" data-title="1. 组件及其安全职能"><script type="application/json">
-  [["载荷平衡器 （LB）","So‘rovlarni replikalarga taqsimlaydi; DDoS yukini yoyadi va sog‘ bo‘lmagan tugunni chetlatadi"],["API shlyuz","外部请求的单一访问：身份验证，限速限制，路由"],["Auth xizmati","登录，MFA，发放和取消代币"],["服务网 （mTLS）","加密服务间的每个连接并进行双向验证"],["KMS","存储和转换加密和签名钥匙，并记录使用情况"],["SIEM","收集所有节点日志并将事件关联起来"]]
+  [["负载均衡器（LB）","把请求分发到各副本；分散DDoS流量并剔除不健康节点"],["API shlyuz","外部请求的唯一入口：认证、限流、路由"],["Auth 服务","登录、MFA、签发和吊销令牌"],["服务网格（mTLS）","加密服务间的每个连接，并验证双方身份"],["KMS","保存并轮换加密与签名密钥，记录使用日志"],["SIEM","收集所有节点日志并关联分析事件"]]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="2. 最短攻击路径（BFS）" data-stdin="7\ninternet lb\nlb gw\ngw lms\ngw auth\nlms db\nauth admin\nadmin db\ninternet db" data-rows="18" data-desc="输入：m（边数）、m 行 «a b»（可以从 a 跳到 b），然后是 «boshlanish nishon»。用 BFS 求最短路径（邻居按边的输入顺序访问）。若找到，按 «a -&gt; b -&gt; …» 的形式输出路径以及 «Qadamlar: k»；若找不到，输出 «Yo‘l yo‘q»。">
@@ -813,10 +813,10 @@ else:
 
   <h3>自主任务</h3>
   <div class="w-quiz" data-title="3. 破坏的是哪种属性？"><script type="application/json">
-  [{"q":"学生的密码和标签被写入日志文件，然后将其发送到中央服务器.","o":["Maxfiylik","Yaxlitlik","Mavjudlik","Hech biri"],"a":0,"e":"隐私信息可能会被视为未经授权."},
-   {"q":"袭击者在建筑物间的道上改变了价格复制包，提高了一名学生的价格.","o":["Yaxlitlik","Maxfiylik","Mavjudlik","Hisobdorlik emas"],"a":0,"e":"未经授权更改数据 没有MAC/签名."},
-   {"q":"尸网络在考试前埋藏了登录页面的请求.","o":["Mavjudlik","Maxfiylik","Yaxlitlik","Autentiklik"],"a":0,"e":"这是一次DDoS攻击."},
-   {"q":"网络分为两部分，使得两个建筑在不知情的情况下占据了同一间房.","o":["Yaxlitlik (izchillik)","Maxfiylik","Faqat mavjudlik","Hech biri"],"a":0,"e":"在分离过程中，两个部分对立地记录了  CAP的连续性丢失."}]
+  [{"q":"学生密码连同哈希一起写入日志文件，日志未经加密就发送到中央服务器。","o":["保密性","Yaxlitlik","Mavjudlik","Hech biri"],"a":0,"e":"机密数据可能被未授权查看。"},
+   {"q":"攻击者在楼宇间链路上篡改成绩复制数据包，提高了一名学生的成绩。","o":["Yaxlitlik","保密性","Mavjudlik","不是可问责性"],"a":0,"e":"数据被未授权修改——没有MAC/签名。"},
+   {"q":"考试前，僵尸网络用大量请求淹没了登录页面。","o":["Mavjudlik","保密性","Yaxlitlik","Autentiklik"],"a":0,"e":"DDoS——针对可用性的攻击。"},
+   {"q":"网络被一分为二，两栋楼互不知情，把同一间教室分别预订给了两个班。","o":["完整性（一致性）","保密性","仅可用性","Hech biri"],"a":0,"e":"分区期间两部分写入了相互矛盾的记录——丧失了CAP中的一致性。"}]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="4. 串联与并联的可用性" data-stdin="3\nLB 2 99.9\nIlova 3 99.0\nDB 2 99.5" data-rows="16" data-desc="输入：层数 t，然后是 t 行 «nom n a»——该层有 n 个独立副本，每个可用性为 a%。层可用性：1 − (1 − a/100)ⁿ；各层串联。对每一层输出 «nom: X%»（4 位小数），然后输出 «Tizim: Y%»（4 位小数）和 «To‘xtash: Z daqiqa/yil»（1 位小数，按 525600 分钟计算）。">
@@ -855,8 +855,8 @@ print(f"To‘xtash: {(1 - A) * 525600:.1f} daqiqa/yil")
   </ol>
 
   <div class="w-trials" data-title="请预测"><script type="application/json">
-  [{"t":"Soatlar farqi","task":"<p>Auth serveri tokenni 10:00 da, 15 daqiqa muddat bilan berdi. Baholar serverining soati 18 daqiqa oldinda.</p>","predict":{"q":"价格服务器如何接受代币？","o":["立即拒绝因为过期","接受正常","计算为 33 分钟","自动更新代币"],"a":0},"result":"Rad etiladi: serverda allaqachon 10:18.","why":"分布式系统没有共享时钟.需要与NTP同步，并允许小差距 （例如12分钟的时钟偏移）.相反，如果时刻落后于时，则会接受过期代币，这更危险."},
-   {"t":"Logout","task":"<p>Talaba kompyuter sinfida «Chiqish»ni bosdi; tizim faqat brauzerdagi cookie’ni o‘chiradi, serverda hech narsa o‘zgarmaydi. Keyingi foydalanuvchi brauzer tarixidan tokenni topib oldi.</p>","predict":{"q":"Token ishlaydimi?","o":["是  在期限结束之前","没有 登录已取消","仅供阅读","仅在此计算机上"],"a":0},"result":"Ishlaydi.","why":"服务器端没有取消会话. 解决方案：在登录时在服务器上取消 （会话存储或取消列表），暂时，转换刷新代币."}]
+  [{"t":"时钟偏差","task":"<p>Auth服务器在10:00签发了有效期15分钟的令牌。成绩服务器的时钟快了18分钟。</p>","predict":{"q":"成绩服务器会如何处理该令牌？","o":["认为已过期，直接拒绝","正常接受","认为有效期为33分钟","令牌自动续期"],"a":0},"result":"被拒绝：该服务器上已经是10:18。","why":"分布式系统中没有全局时钟。需要用NTP同步，并允许很小的偏差（clock skew，如1–2分钟）。反过来，如果时钟偏慢，过期令牌会被接受，这更危险。"},
+   {"t":"Logout","task":"<p>学生在机房点击了“退出”；系统只删除浏览器中的cookie，服务器端没有任何变化。下一位用户从浏览器历史记录中找到了令牌。</p>","predict":{"q":"Token ishlaydimi?","o":["能——直到过期为止","不能——退出已将其吊销","只能用于读取","只能在这台电脑上"],"a":0},"result":"能正常工作。","why":"服务器端没有吊销会话。解决办法：退出时在服务器端吊销（会话存储或吊销列表）、缩短有效期、轮换刷新令牌。"}]
   </script></div>
 
   <h3>自主任务</h3>
@@ -977,7 +977,7 @@ else:
   <div class="callout note"><span class="ct">讨论</span><p>在第一个测试中，贪心法选了 5 项措施——这里它恰好也是最优解。但一般情况下，集合覆盖是 NP 难问题：可以证明，贪心法选出的措施数最多约为最优解的 ln(n) 倍。对于大型清单（数百个问题和措施），要用整数规划求精确解。</p></div>
 
   <div class="w-match" data-title="8. 问题 → 最合适的解决方案"><script type="application/json">
-  [["在所有服务中使用相同的静态 API 密钥","每个服务单独的短期证书 （mTLS）"],["会话有效期为 30 天，不会退出","简短的访问令牌 + 在服务器端取消"],["教师可以修改所有科目的分数","使用 fan_id 属性的 ABAC： 最小权限"],["两个房间分为两组","准数 （W + R） &gt; 或通过共识写信"],["在测试日缓慢 Auth 停止所有服务","断路器，时间终止和 Auth 复制"],["事故发生时的建筑物日志不一致","NTP同步和中央SIEM"]]
+  [["所有服务使用同一个静态API密钥","每个服务使用独立的短期证书（mTLS）"],["会话有效30天，退出也不吊销","短期访问令牌 + 服务器端吊销"],["教师可以修改所有课程的成绩","ABAC：按fan_id属性实行最小权限"],["两栋楼把同一教室订给了两个班","用法定人数（W + R &gt; N）或共识写入"],["考试当天，缓慢的Auth导致所有服务停摆","熔断器、超时和Auth副本"],["事件发生时各楼日志对不上","NTP同步和中央SIEM"]]
   </script></div>
 </section>
 
@@ -1058,11 +1058,11 @@ for sid, r in shubhali:
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"攻击图中的边缘为什么是重要的？","o":["关闭它可以同时切断多个路径","它是最便宜的服务器","它始终是加密的","不需要解析"],"a":0,"e":"总体边缘是最少的切片候选人."},
-   {"q":"这是一个三层次的序列： 99.99%，99.9%，99.99%.","o":["99,88%","99,99%","99,9%","99,97%"],"a":0,"e":"0.9999 · 0.999 · 0.9999 ≈ 0.9988 是最脆弱的层."},
-   {"q":"一个会话在10分钟内从安迪日和外国IP被使用.这是什么标志？","o":["可能会话被盗的标志","Normal holat","DDoS","Replikatsiya"],"a":0,"e":"您可以通过更多的标记来检查并取消会话，如果有必要."},
-   {"q":"如果没有在 RBAC 中找到用户，该如何处理？","o":["拒绝 （默认的）","授予学生权限","赋予管理员权限","暂停查询"],"a":0,"e":"沉默拒绝是一种安全的标准."},
-   {"q":"会议记录被分为3个工作人员的时间. 为什么需要一个回复阶段？","o":["一个会话的记录可以传递给多名员工","将减少日志加密","为了让员工更快地工作","不需要 Reduce"],"a":0,"e":"只有合并结果会显示所有 IP 地址."}]
+  [{"q":"攻击图中被多条路径经过的边为什么重要？","o":["封堵它可以同时切断多条路径","它是最便宜的服务器","它总是加密的","它无需分析"],"a":0,"e":"公共边是最小割的候选。"},
+   {"q":"三层串联：99.99%、99.9%、99.99%。系统可用性大约是多少？","o":["99,88%","99,99%","99,9%","99,97%"],"a":0,"e":"0.9999 · 0.999 · 0.9999 ≈ 0.9988——由最弱的一层决定。"},
+   {"q":"同一会话在10分钟内被安集延和境外IP使用。这是什么迹象？","o":["会话可能被盗的迹象","正常情况","DDoS","Replikatsiya"],"a":0,"e":"应结合其他特征核实，必要时吊销会话。"},
+   {"q":"在RBAC中，如果列表里找不到用户，正确的处理是什么？","o":["拒绝（默认拒绝）","授予学生权限","授予管理员权限","缓存该请求"],"a":0,"e":"默认拒绝是安全的标准做法。"},
+   {"q":"会话日志按时间分给3个工作进程。为什么必须有reduce阶段？","o":["同一会话的记录会落到不同的工作进程","reduce负责加密日志","为了让工作进程更快","不需要reduce"],"a":0,"e":"只有合并后的结果才能显示该会话的全部IP。"}]
   </script></div>
 </section>
 
@@ -1085,7 +1085,7 @@ for sid, r in shubhali:
   <p>课程大纲中的自主学习题目（6 学时）：<b>“进程、线程（thread）及其管理。同步方法”</b>。</p>
   <p>请结合本次实践完成：（1）为你所选题目中的系统画出攻击图，并用程序找出最短路径；（2）编制 CIA 问题清单（至少 8 个问题）并计算可用性；（3）写出身份认证、会话和访问控制的审计结果；（4）用贪心法选择措施。<b>同步部分：</b>在自己的电脑上用 <code>threading</code> 或 <code>multiprocessing</code> 把 Boss level 程序改成真正的并行程序；说明当多个工作节点写入共享字典时竞态条件（race condition）是如何产生的，先用 <code>Lock</code> 解决，再用“每个节点返回自己的结果 + reduce”的方法解决，并比较这两种方法。</p>
   <div class="w-variant" data-title="个人作业：分布式系统"><script type="application/json">
-  ["城市诊所网络的电子队列系统","银行的支付系统","大学图书馆的统一目录","出租车服务的调度和驾驶员应用","地区学校电子日记","在线电影院和内容传输网络","汽车工厂生产监测","航空票据和预订系统","远程读取公用事业计数器系统","在线测验与考试平台","超市连锁店的柜台和仓库系统","地方政府的申请门户"]
+  ["城市门诊部网络的电子排队系统","银行的分行间支付系统","大学图书馆联合目录","出租车服务的调度与司机应用","州内学校电子记事本","在线影院与内容分发网络","汽车厂生产监控","航空售票与预订系统","公用事业计量表远程抄表系统","在线测验与考试平台","连锁超市的收银与仓储系统","地方政府的市民诉求门户"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1282,7 +1282,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1296,7 +1296,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1428,7 +1428,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

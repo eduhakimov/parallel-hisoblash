@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "pth", "title": "电子商务中的安全威胁与漏洞", "lead": "今天你是虚构网店“SavdoPlus”的安全分析员。先绘制系统组件和信息流图，再按STRIDE分析漏洞与威胁，用苏姆计算网络钓鱼和勒索软件造成的损失，并在有限预算内选出最有效的防护措施。在Boss关卡中，你将把登录日志分给多个“工作节点”，并行发现密码猜测攻击。", "duration": "2 个学时（80 分钟）", "goals": ["识别电子商务系统的组件、信任区域和信息流，并找出有风险的数据流", "运用 STRIDE 和风险矩阵分析漏洞与威胁，并对风险排序", "借助 SLE、ARO、ALE 指标和停机时间，以金额评估 phishing 和 ransomware 的影响", "计算并行恢复团队的数量对停机时间的影响", "在预算约束下按效果选择防护措施", "编写程序把日志分块（map-reduce），检测密码猜测攻击"], "plan": ["电子商务中的安全威胁与漏洞", "确定电子商务系统的主要组件和信息流", "分析电子商务系统中的漏洞和安全威胁", "评估 phishing、恶意软件、ransomware 及其他威胁的影响", "针对发现的漏洞制定防护和预防措施"], "file": "05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "pth", "title": "电子商务中的安全威胁与漏洞", "lead": "今天你是虚构网店“SavdoPlus”的安全分析员。先绘制系统组件和信息流图，再按STRIDE分析漏洞与威胁，用苏姆计算网络钓鱼和勒索软件造成的损失，并在有限预算内选出最有效的防护措施。在Boss关卡中，你将把登录日志分给多个“工作节点”，并行发现密码猜测攻击。", "duration": "2课时（80分钟）", "goals": ["识别电子商务系统的组件、信任区域和信息流，并找出有风险的数据流", "运用 STRIDE 和风险矩阵分析漏洞与威胁，并对风险排序", "借助 SLE、ARO、ALE 指标和停机时间，以金额评估 phishing 和 ransomware 的影响", "计算并行恢复团队的数量对停机时间的影响", "在预算约束下按效果选择防护措施", "编写程序把日志分块（map-reduce），检测密码猜测攻击"], "plan": ["电子商务中的安全威胁与漏洞", "确定电子商务系统的主要组件和信息流", "分析电子商务系统中的漏洞和安全威胁", "评估 phishing、恶意软件、ransomware 及其他威胁的影响", "针对发现的漏洞制定防护和预防措施"], "file": "05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Aktiv (asset)","d":"任何对组织有价值的东西：客户群，网站，支付集成，声誉，员工."},
-   {"t":"信息流图 （DFD）","d":"这是一个数据流动的图表，它显示了信息从哪里传输到哪里以及通过哪些道."},
-   {"t":"值得信任的边界","d":"区分互联网 → DMZ → 内网，每个跨越边界的流量都必须被检查."},
-   {"t":"单损失预期 （SLE）","d":"Bitta hodisadan kutiladigan zarar: SLE = AV × EF (aktiv qiymati × zarar ulushi)."},
-   {"t":"年化发生率 （ARO）","d":"预期每年发生事件的次数： 0.5  每两年一次."},
-   {"t":"年化损失预期","d":"Yillik kutiladigan zarar: ALE = SLE × ARO. Himoya chorasi narxi bilan solishtiriladi."},
-   {"t":"剩余风险 （residual risk）","d":"保护措施的后续风险是无法降为零的，它可以被接受，保证或进一步减少."},
-   {"t":"Map-reduce","d":"这是一个将大数据分成小块的模型，并对每个零件进行平行处理 （map），然后把结果整合起来 （reduce）."}
+   {"t":"Aktiv (asset)","d":"对组织有价值的一切：客户数据库、网站、支付集成、声誉、员工。"},
+   {"t":"数据流图（DFD）","d":"展示数据从哪里流向哪里、经由何种通道的图示。它是威胁建模的基础。"},
+   {"t":"信任边界（trust boundary）","d":"不同信任级别区域之间的边界：互联网 → DMZ → 内部网络。每个跨越边界的数据流都必须检查。"},
+   {"t":"SLE（Single Loss Expectancy）","d":"单次事件的预期损失：SLE = AV × EF（资产价值 × 损失比例）。"},
+   {"t":"ARO（Annualized Rate of Occurrence）","d":"事件每年预期发生的次数：0.5表示两年一次。"},
+   {"t":"ALE（Annualized Loss Expectancy）","d":"年预期损失：ALE = SLE × ARO。用于与防护措施的成本进行比较。"},
+   {"t":"残余风险","d":"采取防护措施后仍然存在的风险。它无法降为零——只能接受、投保或进一步降低。"},
+   {"t":"Map-reduce","d":"将大数据分块、并行处理每一块（map）再合并结果（reduce）的模型。"}
   ]
   </script></div>
 </section>
@@ -681,10 +681,10 @@ code{color:var(--accent)}
     <tr><td>1–3</td><td>低</td><td>可以接受</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"AV = 300 mln, EF = 50%, ARO = 2 bo‘lsa, ALE = 300 mln so‘m.","a":true,"e":"SLE = 150 mln; ALE = 150 × 2 = 300 mln."},
-   {"s":"如果措施的成本大于ACE降低，那么它是经济合理的.","a":false,"e":"相反：保护不应比预期的损害更昂贵 （标准要求除外）."},
-   {"s":"任何跨越信任边界的数据流都需要被加密和验证.","a":true,"e":"越过边界的流动可以被攻击者杀或伪造."},
-   {"s":"如果我们增加一倍的重建团队， 停机时间总是会减少一倍.","a":false,"e":"准备时间 h 是一个整数，S/k是个整数. 这是一个类似于安达尔定律的限制"}]
+  [{"s":"若AV = 3亿，EF = 50%，ARO = 2，则ALE = 3亿苏姆。","a":true,"e":"SLE = 150 mln; ALE = 150 × 2 = 300 mln."},
+   {"s":"如果措施的成本高于ALE的减少额，那么它在经济上是合理的。","a":false,"e":"恰恰相反：防护成本不应高于预期损失（法规要求除外）。"},
+   {"s":"跨越信任边界的数据流必须加密并进行身份认证。","a":true,"e":"跨越边界的数据流正是攻击者可能“窃听”或“伪造”的地方。"},
+   {"s":"恢复团队数量增加一倍，停机时间总是恰好减少一半。","a":false,"e":"准备时间h是串行部分，且⌈S/k⌉要取整——这是类似阿姆达尔定律的限制。"}]
   </script></div>
 </section>
 
@@ -728,7 +728,7 @@ code{color:var(--accent)}
 
   <h3>自主任务</h3>
   <div class="w-match" data-title="1. 组件及其职能"><script type="application/json">
-  [["CDN","从客户端附近的节点分发静态文件并分配DDoS负载"],["API serveri","执行订单，购物篮和登录逻辑"],["To‘lov provayderi","接收卡的信息，并将代币和结果返回商店"],["CRM","客户和订单历史处理系统"],["Zaxira ombori","勒索软件和故障恢复备份"],["SIEM","收集所有组件的日志，并将事件关联起来"]]
+  [["CDN","从靠近买家的节点分发静态文件，并分摊DDoS流量"],["API serveri","执行订单、购物车和登录逻辑"],["支付服务商","接收银行卡数据，向商店返回令牌和处理结果"],["CRM","管理客户和订单历史的系统"],["Zaxira ombori","用于在勒索软件攻击或故障后恢复的副本"],["SIEM","收集所有组件的日志并对事件做关联分析"]]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="2. 找出有风险的数据流" data-stdin="4\nbrauzer api login ha\napi baza buyurtma yoq\napi tolov karta ha\ncrm baza mijoz yoq" data-rows="16" data-desc="第一行是数据流数量 n，接着是 n 行：“来源 接收方 数据 加密”（shifr：ha/yoq）。区域已在字典中给出。对跨区域（来源与接收方区域不同）且未加密的数据流输出“XAVF: manba -> qabul (ma’lumot)”，最后输出“Jami xavfli oqim: k”。">
@@ -804,21 +804,21 @@ print("Jami xavfli oqim:", xavfli)
   (function(){
     var w=document.getElementById('a05-heat'); if(!w) return;
     var R=[
-      ['给员工的网络鱼信',5,4,'网络鱼练习 + 邮件过器','E',-2],
-      ['凭证填充 （客户账号）',4,4,'限制FAM和尝试','E',-3],
-      ['Ransomware (serverlar)',3,5,'线下备份 + 恢复计划','T',-3],
-      ['未打补丁的 CMS 插件',4,5,'控制封闭过程','E',-3],
-      ['在查询中更改值',3,4,'在服务器上计算价格','E',-2],
-      ['促销当天遭受 DDoS',3,4,'CDN + 限制速度','T',-2],
-      ['客户数据库错误 （不正确的设置）',2,5,'配置审计 + 加密','T',-2],
-      ['内部人员：员工复制数据库',2,4,'最少权限 + DLP + 日志','E',-1]
+      ['发给员工的钓鱼邮件',5,4,'钓鱼演练 + 邮件过滤器','E',-2],
+      ['撞库攻击（买家账户）',4,4,'MFA与限制尝试次数','E',-3],
+      ['勒索软件（服务器）',3,5,'离线备份 + 恢复计划','T',-3],
+      ['未打补丁的 CMS 插件',4,5,'补丁管理流程','E',-3],
+      ['在请求中篡改价格',3,4,'在服务器端计算价格','E',-2],
+      ['促销当天遭受 DDoS',3,4,'CDN + 限流','T',-2],
+      ['客户数据库泄露（配置错误）',2,5,'配置审计 + 加密','T',-2],
+      ['内部人员：员工复制数据库',2,4,'最小权限 + DLP + 日志','E',-1]
     ];
     var st=R.map(function(r){return {e:r[1],t:r[2],on:false};});
     function cls(v){ return v>=15?['KRITIK','#FB7185']:v>=8?['高','#FBBF24']:v>=4?['中','#38BDF8']:['低','#22E3A0']; }
     function res(i){ var s=st[i], e=s.e, t=s.t; if(s.on){ if(R[i][4]==='E') e=Math.max(1,e+R[i][5]); else t=Math.max(1,t+R[i][5]); } return [e,t]; }
     function opt(v){ var h=''; for(var k=1;k<=5;k++) h+='<option'+(k===v?' selected':'')+'>'+k+'</option>'; return h; }
     var tb=w.querySelector('.a05-tb');
-    tb.innerHTML=R.map(function(r,i){ return '<tr><td><span class="a05-n">'+(i+1)+'</span></td><td>'+r[0]+'</td><td><select data-i="'+i+'" data-k="e" aria-label="Ehtimollik">'+opt(r[1])+'</select></td><td><select data-i="'+i+'" data-k="t" aria-label="Ta’sir">'+opt(r[2])+'</select></td><td><label class="a05-ctl"><input type="checkbox" data-i="'+i+'">'+r[3]+' ('+r[4]+' '+r[5]+')</label></td><td class="a05-r" data-r="'+i+'"></td></tr>'; }).join('');
+    tb.innerHTML=R.map(function(r,i){ return '<tr><td><span class="a05-n">'+(i+1)+'</span></td><td>'+r[0]+'</td><td><select data-i="'+i+'" data-k="e" aria-label="可能性">'+opt(r[1])+'</select></td><td><select data-i="'+i+'" data-k="t" aria-label="影响">'+opt(r[2])+'</select></td><td><label class="a05-ctl"><input type="checkbox" data-i="'+i+'">'+r[3]+' ('+r[4]+' '+r[5]+')</label></td><td class="a05-r" data-r="'+i+'"></td></tr>'; }).join('');
     tb.addEventListener('change',function(e){ var x=e.target, i=+x.getAttribute('data-i'); if(x.tagName==='SELECT') st[i][x.getAttribute('data-k')]=+x.value; else st[i].on=x.checked; draw(); });
     function draw(){
       var g=w.querySelector('.a05-grid'), h='', cells={}, sum0=0, sum1=0, kr0=0, kr1=0;
@@ -827,22 +827,22 @@ print("Jami xavfli oqim:", xavfli)
         var key=r[0]+'_'+r[1]; (cells[key]=cells[key]||[]).push(i+1); });
       for(var e=5;e>=1;e--){ h+='<div class="a05-ax">'+e+'</div>'; for(var t=1;t<=5;t++){ var c=cls(e*t)[1], k=e+'_'+t; h+='<div class="a05-c" style="background:'+c+'22;border:1px solid '+c+'55">'+(cells[k]||[]).map(function(n){return '<span class="a05-n">'+n+'</span>';}).join('')+'</div>'; } }
       h+='<div></div>'; for(var t2=1;t2<=5;t2++) h+='<div class="a05-ax">'+t2+'</div>'; g.innerHTML=h;
-      w.querySelector('.a05-sum').textContent='总的原始风险： '+sum0+' (kritik: '+kr0+'） → 剩余风险总和： '+sum1+' (kritik: '+kr1+')\nKamayish: '+(sum0?Math.round((sum0-sum1)/sum0*100):0)+'%';
+      w.querySelector('.a05-sum').textContent='固有风险合计： '+sum0+' (kritik: '+kr0+')   →   残余风险合计： '+sum1+' (kritik: '+kr1+')\n降低： '+(sum0?Math.round((sum0-sum1)/sum0*100):0)+'%';
     }
     draw();
   })();
   </script>
   <div class="w-trials" data-title="矩阵实验"><script type="application/json">
-  [{"t":"Bitta chora","task":"<p>仅启动第2行中的MFA.</p>","predict":{"q":"凭证充填的风险会如何变化？","o":["16 → 4 （从上/关键到中）","16 → 12","O‘zgarmaydi","16 → 0"],"a":0},"result":"E 4 → 1, risk 16 → 4.","why":"MFA 极大地降低了密码入口的可能性，但效果 （如果帐户被抓获会发生什么） 是相同的.风险永远不会降至零."},
-   {"t":"Ransomware","task":"<p>打开第3行 （线下备份） 的方法.</p>","predict":{"q":"储备会减少E还是T？","o":["攻击T，但后果会减轻.","E  的攻击率更低","Ikkalasini","Hech birini"],"a":0},"result":"T 5 → 2, risk 15 → 6.","why":"他没有停止攻击. <b>恢复时间</b> 为了降低风险，需要采取其他措施 （如锁，EDR，MFA） 因此保护是多层次的."}]
+  [{"t":"一项措施","task":"<p>只启用第2行的措施（MFA）。</p>","predict":{"q":"撞库风险会怎样变化？","o":["16 → 4（从高/严重降为中）","16 → 12","保持不变","16 → 0"],"a":0},"result":"E 4 → 1, risk 16 → 4.","why":"MFA大幅降低了用泄露密码登录的可能性，但影响（账户被接管后的后果）不变。风险永远不会降为零。"},
+   {"t":"Ransomware","task":"<p>启用第3行的措施（离线备份）。</p>","predict":{"q":"备份降低的是E还是T？","o":["T——攻击仍会发生，但后果减轻","E——攻击会变少","两者","两者都不要"],"a":0},"result":"T 5 → 2, risk 15 → 6.","why":"备份无法阻止攻击，它是一种<b>恢复</b>措施。要降低可能性，还需要其他措施（打补丁、EDR、MFA）——所以防护要分多层。"}]
   </script></div>
 
   <h3>自主任务</h3>
   <div class="w-quiz" data-title="3. 判断 STRIDE 类别"><script type="application/json">
-  [{"q":"Xaridor pochtasiga do‘kon nomidan, lekin <code>savdoplus-uz.shop</code> domenidan «buyurtmangizni tasdiqlang» xati keldi.","o":["Spoofing","Tampering","Repudiation","权限提升"],"a":0,"e":"这家店的名字是伪造的."},
-   {"q":"CRM’dagi oddiy operator so‘rovdagi <code>role=operator</code> ni <code>role=admin</code> ga o‘zgartirib, admin funksiyalariga kirdi.","o":["权限提升","Information disclosure","拒绝服务（Denial of service）","Spoofing"],"a":0,"e":"没有在服务器端检查权限."},
-   {"q":"备份文件是通过公共链接公开的.","o":["Information disclosure","Tampering","Repudiation","拒绝服务（Denial of service）"],"a":0,"e":"Maxfiylik buzilishi."},
-   {"q":"机器人正在缓慢搜索页面的速度，每秒数以千计.","o":["拒绝服务（Denial of service）","Spoofing","Tampering","Repudiation"],"a":0,"e":"Mavjudlikka hujum."}]
+  [{"q":"买家收到一封以商店名义发送的“请确认订单”邮件，但发件域名是<code>savdoplus-uz.shop</code>。","o":["Spoofing","Tampering","Repudiation","权限提升"],"a":0,"e":"商店名称被冒用。"},
+   {"q":"一名普通CRM操作员把请求中的<code>role=operator</code>改为<code>role=admin</code>，进入了管理员功能。","o":["权限提升","Information disclosure","Denial of service","Spoofing"],"a":0,"e":"没有在服务器端检查权限。"},
+   {"q":"备份文件通过公开链接对所有人开放。","o":["Information disclosure","Tampering","Repudiation","Denial of service"],"a":0,"e":"机密性遭到破坏。"},
+   {"q":"一个机器人程序每秒发出数千个请求，拖慢了搜索页面。","o":["Denial of service","Spoofing","Tampering","Repudiation"],"a":0,"e":"Mavjudlikka hujum."}]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="4. 风险登记册" data-stdin="3\nPhishing;5;4\nDDoS;3;4\nIDOR;2;3" data-rows="16" data-desc="输入 n 以及 n 行“nom;E;T”。对每一行输出“risk daraja nom”：按风险从高到低排列，相等时按名称字母顺序。等级：15+ 为 KRITIK，8–14 为 YUQORI，4–7 为 O‘RTA，1–3 为 PAST。最后输出“Kritiklar: k”。">
@@ -890,8 +890,8 @@ print("Kritiklar:", kritik)
     <li><div class="st-title">小结</div><p>即使有 12 个团队也无法少于 7 小时——串行部分（4 小时）和恢复单台服务器的时间决定了下限。这就是 Amdahl 定律在现实中的体现。</p></li>
   </ol>
   <div class="w-trials" data-title="请预测"><script type="application/json">
-  [{"t":"5 jamoa","task":"<p>S = 12, t = 3, h = 4, k = 5.</p>","predict":{"q":"To‘xtash vaqti?","o":["13 soat","11,2 soat","10 soat","7 soat"],"a":0},"result":"13 soat","why":"⌈12/5⌉ = 3 «to‘lqin»: 5 + 5 + 2 server. Oxirgi to‘lqinda 3 ta jamoa bo‘sh turadi. Butun songa yaxlitlash parallel samaradorlikni pasaytiradi (yuk muvozanati muammosi)."},
-   {"t":"Phishing kampaniyasi","task":"<p>Xodimlarga 400 ta phishing xati keldi; 10% havolani bosdi, bosganlarning 25% i parolini kiritdi.</p>","predict":{"q":"有多少帐户信息被破坏？","o":["10","40","100","25"],"a":0},"result":"400 × 0,10 × 0,25 = 10 ta hisob","why":"每个阶段都像一个子一样缩小，但10个账户是10个潜在的入口点.如果这是MFA，它们中的大多数将会变得无用."}]
+  [{"t":"5 jamoa","task":"<p>S = 12, t = 3, h = 4, k = 5.</p>","predict":{"q":"停机时间是多少？","o":["13 soat","11,2 soat","10 soat","7 soat"],"a":0},"result":"13 soat","why":"⌈12/5⌉ = 3个“波次”：5 + 5 + 2台服务器。最后一波有3个团队闲置。取整降低了并行效率（负载均衡问题）。"},
+   {"t":"Phishing kampaniyasi","task":"<p>员工收到400封钓鱼邮件；10%点击了链接，点击者中有25%输入了密码。</p>","predict":{"q":"有多少个账户的凭据泄露了？","o":["10","40","100","25"],"a":0},"result":"400 × 0.10 × 0.25 = 10个账户","why":"每个阶段像漏斗一样逐层减少，但10个账户就是10个潜在入口。有了MFA，其中大多数将毫无用处。"}]
   </script></div>
 
   <h3>自主任务</h3>
@@ -983,7 +983,7 @@ print("Kamaytirildi:", kam)
   <div class="callout warn"><span class="ct">注意：贪心法并不总是最优的</span><p>在第 3 个测试中，贪心法选了 Z（60）。而 X + Y 花 5000 万只能得到 55——更少。换一组数据结果也可能相反：这就是“背包问题”（knapsack），要得到精确解需要动态规划。多目标优化将在第9讲和实践课 14 中深入讨论。</p></div>
 
   <div class="w-match" data-title="8. 威胁 → 最合适的措施类型"><script type="application/json">
-  [["员工点击网络鱼链接","领先者： 教程和邮件过器"],["攻击者在网络上隐藏了数周","标识： SIEM 和 EDR 的监控"],["Serverlar shifrlandi","恢复器： 从线下备份恢复"],["使用破解的密码登录","领先的是： MFA"],["不知是谁调整了价格","检测：审计日志"],["火灾摧毁了数据中心","修复器： 另一个区域的备份站点"]]
+  [["员工点击钓鱼链接","预防性：培训和邮件过滤器"],["攻击者在网络中潜伏数周未被发现","检测性：SIEM与EDR监控"],["服务器被加密","恢复性：从离线备份恢复"],["使用泄露的密码登录","预防性：MFA"],["不知道是谁修改了价格","检测性：审计日志"],["火灾摧毁了数据中心","恢复性：另一地区的备用站点"]]
   </script></div>
 </section>
 
@@ -1069,11 +1069,11 @@ for s, ip in blok:
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"在DFD中，流量越过信任边界时首先需要什么？","o":["加密和身份验证","只有更快的频道","没有，如果流是内部的","Faqat loglash"],"a":0,"e":"在边境，攻击者可能会窃听或伪造交通."},
-   {"q":"AV = 200 mln, EF = 25%, ARO = 4. ALE = ?","o":["200 mln so‘m","50 mln so‘m","800 mln so‘m","12,5 mln so‘m"],"a":0,"e":"SLE = 50 mln; ALE = 50 × 4 = 200 mln."},
-   {"q":"离线储备可以减去风险公式中的哪个乘数？","o":["Ta’sirni","Ehtimollikni","两个都等","Hech birini"],"a":0,"e":"攻击会发生，但恢复速度更快，伤害也更小."},
-   {"q":"h = 2, S = 10, t = 2, k = 3. To‘xtash vaqti?","o":["10 soat","8,7 soat","22 soat","6 soat"],"a":0,"e":"2 + ⌈10/3⌉ × 2 = 2 + 4 × 2 = 10."},
-   {"q":"在地图缩小日志分析中，为什么需要减少？","o":["为了将不同工作者的相同IP结果结合起来","删除日志","为了加快工作","Shifrlash uchun"],"a":0,"e":"一个IP条目可以被分为多个部分."}]
+  [{"q":"对于DFD中跨越信任边界的数据流，首先需要什么？","o":["加密和身份认证","只需更快的通道","如果是内部流则无需任何措施","只需记录日志"],"a":0,"e":"在边界处，攻击者可能窃听或伪造流量。"},
+   {"q":"AV = 200 mln, EF = 25%, ARO = 4. ALE = ?","o":["2亿苏姆","5000万苏姆","8亿苏姆","1250万苏姆"],"a":0,"e":"SLE = 50 mln; ALE = 50 × 4 = 200 mln."},
+   {"q":"离线备份降低风险公式中的哪个因子？","o":["影响","Ehtimollikni","两者同等降低","两者都不要"],"a":0,"e":"攻击仍会发生，但恢复更快，损失更小。"},
+   {"q":"h = 2，S = 10，t = 2，k = 3。停机时间是多少？","o":["10 soat","8,7 soat","22 soat","6 soat"],"a":0,"e":"2 + ⌈10/3⌉ × 2 = 2 + 4 × 2 = 10."},
+   {"q":"在map-reduce日志分析中，reduce阶段有什么作用？","o":["合并不同工作进程中同一IP的结果","删除日志","加快工作进程","进行加密"],"a":0,"e":"同一IP的记录可能落在不同的分块中。"}]
   </script></div>
 </section>
 
@@ -1096,7 +1096,7 @@ for s, ip in blok:
   <p>课程大纲中的自主学习题目（6 学时）：<b>“并行算法的设计与问题并行化方法”</b>。</p>
   <p>请结合本次实践课完成：针对你所在变体的电子商务系统，(1) 绘制 DFD 和信任区域；(2) 按 STRIDE 建立至少包含 8 个威胁的风险登记册；(3) 为最危险的两个威胁计算 SLE/ALE；(4) 将一项安全任务（日志分析、邮件扫描、文件完整性校验或从备份恢复）<b>并行化</b>：写明任务的划分方式（按数据 / 按任务）、串行部分、预期加速比（Amdahl）和负载均衡问题；把 Boss 关卡的程序改造用于该任务。</p>
   <div class="w-variant" data-title="个人作业：电子商务对象"><script type="application/json">
-  ["本地服装品牌的在线商店","汽车租服务 （在线预订和付款）","连锁餐厅的传递应用","私人诊所的在线队列和支付系统","建筑材料B2B门户网站","在线讲习平台","旅游局的旅游网站","家具厂经销商办公室","电子书和音频书籍商店","健身俱乐部网络的订阅系统","农业产品出口平台","本地快递服务的跟踪系统"]
+  ["本地服装品牌的网店","汽车租赁服务（在线预订和支付）","连锁餐厅的外卖应用","私立诊所的在线挂号与支付系统","建筑材料B2B门户","在线辅导平台","旅行社的旅游产品销售网站","家具厂的经销商专区","电子书和有声书商店","连锁健身房的会籍系统","农产品出口平台","本地快递服务的追踪系统"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1293,7 +1293,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1307,7 +1307,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1328,7 +1328,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1439,7 +1439,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

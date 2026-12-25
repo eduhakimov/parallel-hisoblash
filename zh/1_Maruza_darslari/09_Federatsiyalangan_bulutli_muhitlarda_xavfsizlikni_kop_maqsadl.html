@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "pth", "title": "基于安全多目标优化在联邦云环境中分配组织", "lead": "银行、诊所和网店想把各自的系统部署在多家云服务商上：一家便宜，一家可靠，一家离用户近。不存在“最佳”方案——提高安全性，价格就上升；压低价格，风险就增加。本课中你将学习联邦云环境的架构以及组织与资源分配中的安全问题，然后借助多目标优化——帕累托前沿、标量化和进化算法——在模拟器和Python中完成安全且合理的组织分配。", "duration": "2 个学时（80 分钟）", "goals": ["给出联邦云环境的定义，并解释其参与方（服务商、代理方、用户组织、身份联邦）和架构", "识别将组织分配给服务商时的安全问题（多租户、共置、司法管辖、利益冲突、信任级别）", "将分配任务表述为带有目标和约束的多目标优化问题", "计算帕累托支配关系与帕累托前沿，并解释加权求和法的局限", "检查分配方案是否满足 Brewer–Nash（“中国墙”）约束和数据驻留约束", "将搜索空间划分给多个工作节点，通过合并局部帕累托前沿实现并行优化"], "plan": ["联邦云环境的概念、架构与主要特点", "联邦云中与组织和资源分配相关的安全问题", "兼顾安全、成本、性能等指标的多目标优化方法", "联邦云环境中组织最优且安全分配的方法"], "file": "09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "pth", "title": "基于安全多目标优化在联邦云环境中分配组织", "lead": "银行、诊所和网店想把各自的系统部署在多家云服务商上：一家便宜，一家可靠，一家离用户近。不存在“最佳”方案——提高安全性，价格就上升；压低价格，风险就增加。本课中你将学习联邦云环境的架构以及组织与资源分配中的安全问题，然后借助多目标优化——帕累托前沿、标量化和进化算法——在模拟器和Python中完成安全且合理的组织分配。", "duration": "2课时（80分钟）", "goals": ["给出联邦云环境的定义，并解释其参与方（服务商、代理方、用户组织、身份联邦）和架构", "识别将组织分配给服务商时的安全问题（多租户、共置、司法管辖、利益冲突、信任级别）", "将分配任务表述为带有目标和约束的多目标优化问题", "计算帕累托支配关系与帕累托前沿，并解释加权求和法的局限", "检查分配方案是否满足 Brewer–Nash（“中国墙”）约束和数据驻留约束", "将搜索空间划分给多个工作节点，通过合并局部帕累托前沿实现并行优化"], "plan": ["联邦云环境的概念、架构与主要特点", "联邦云中与组织和资源分配相关的安全问题", "兼顾安全、成本、性能等指标的多目标优化方法", "联邦云环境中组织最优且安全分配的方法"], "file": "09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"联合云 （cloud federation）","d":"多个独立云提供商的联盟，根据协议和共同接口共享资源，服务和身份."},
-   {"t":"云中介 （cloud broker）","d":"用户与提供商之间的中间人：选择，整合，分配和管理服务 （NIST SP 500-292中的角色）."},
-   {"t":"多租户（multi-tenancy）","d":"在一个物理基础设施中，不同组织 （租户） 的资源可以隔离地协作."},
-   {"t":"数据居住地","d":"Ma’lumot qaysi mamlakat hududida jismonan saqlanishi kerakligi haqidagi talab; yurisdiksiya — qaysi davlat qonunlari amal qilishi."},
-   {"t":"Federativ identifikatsiya","d":"Bir tashkilot identifikatsiya provayderi (IdP) bergan tasdiqni boshqa provayderlar qabul qilishi (SAML 2.0, OpenID Connect)."},
-   {"t":"多目的优化 （MOO）","d":"它是同时优化多个，通常相互矛盾的目标函数 （风险，成本，延迟）."},
-   {"t":"Pareto dominatsiyasi","d":"解决方案A在所有标准上都不比B差，并且至少在其中一个方面更好时就会占优势."},
-   {"t":"Pareto fronti","d":"解决方案集，没有其他解决方案可以占主导地位：改善一个标准必须使另一个变得更糟."},
-   {"t":"升级 （权重总和）","d":"Bir nechta mezonni normallashtirib, vaznlar bilan bitta raqamga keltirish: F = Σ wᵢ·fᵢ. Sodda, lekin frontning botiq qismini topa olmaydi."},
-   {"t":"布鲁纳什模型 （中国长城）","d":"访问控制模型 （1989年），在利益冲突 （竞争） 的组织数据之间设置隔墙 ."}
+   {"t":"云联邦（cloud federation）","d":"多个独立云服务商依据协议和通用接口，相互共享资源、服务和身份认证的联合体。"},
+   {"t":"云代理（cloud broker）","d":"用户与服务商之间的中介：挑选、整合、分配并管理服务（NIST SP 500-292中的角色）。"},
+   {"t":"多租户（multi-tenancy）","d":"不同组织（租户）的资源在同一套物理基础设施上相互隔离地共同运行。"},
+   {"t":"数据驻留（data residency）","d":"关于数据必须物理存放在哪个国家境内的要求；司法管辖权指适用哪个国家的法律。"},
+   {"t":"Federativ identifikatsiya","d":"其他服务商接受某组织身份提供方（IdP）签发的身份断言（SAML 2.0、OpenID Connect）。"},
+   {"t":"多目标优化（MOO）","d":"同时优化多个、且往往相互冲突的目标函数（风险、价格、延迟）的问题。"},
+   {"t":"Pareto dominatsiyasi","d":"若A在所有准则上都不差于B，且至少在一项上更优，则解A支配解B。"},
+   {"t":"Pareto fronti","d":"不被任何其他解支配的解的集合：要改善某一准则，必须牺牲另一项。"},
+   {"t":"标量化（加权和）","d":"把多个准则归一化后按权重合成一个数：F = Σ wᵢ·fᵢ。简单，但找不到前沿的非凸（凹）部分。"},
+   {"t":"Brewer–Nash模型（“中国墙”）","d":"在利益冲突（相互竞争）的组织数据之间筑墙的访问控制模型（1989年）。"}
   ]
   </script></div>
 </section>
@@ -735,10 +735,10 @@ code{color:var(--accent)}
   <div class="callout warn"><span class="ct">注意</span><p>无论采用哪种模型，<b>数据和访问权限</b>的责任始终在客户。公有云中的大型泄露事件多数并非服务商被攻破，而是客户侧配置错误所致（例如存储桶对所有人开放）。</p></div>
 
   <div class="w-tf" data-title="快速检测：主题 9.1"><script type="application/json">
-  [{"s":"多云和联合云是一回事.","a":false,"e":"在多云中，提供商是独立的，而在联盟中，他们会根据协议共享资源和身份."},
-   {"s":"经纪人负责将组织的负担分配给提供商，并监督SLA的执行.","a":true,"e":"这就是NIST云架构中的经纪人角色."},
-   {"s":"在SaaS模式下，提供商也负责设置数据访问权限.","a":false,"e":"谁能看到什么，总是由客户来决定."},
-   {"s":"联络可以减少对单一供应商的依赖.","a":true,"e":"能够将货物转移到另一个供应商可以降低厂商锁定的风险."}]
+  [{"s":"多云与联邦云是一回事。","a":false,"e":"多云中各服务商相互独立；联邦中它们依协议共享资源和身份认证。"},
+   {"s":"代理负责把组织的负载分配给各服务商，并监督SLA的履行。","a":true,"e":"这正是NIST云架构中代理的角色。"},
+   {"s":"在SaaS模式下，配置数据访问权限也是服务商的责任。","a":false,"e":"设置谁能看什么，始终是客户的任务。"},
+   {"s":"联邦降低了对单一服务商的依赖。","a":true,"e":"能把负载迁到另一服务商，就降低了厂商锁定（vendor lock-in）风险。"}]
   </script></div>
 </section>
 
@@ -797,9 +797,9 @@ print("Buzilishlar:", len(buz))
   </script></div>
 
   <div class="w-quiz" data-title="是哪个问题？"><script type="application/json">
-  [{"q":"两个竞争对手的支付机构在同一台物理服务器上运行虚拟机. 主要风险？","o":["通过侧通道进行交易和利益冲突","只有价格上","Kechikish ortishi","数据存在的情况"],"a":0,"e":"Birga joylashish (co-residency) yon kanal hujumlari uchun shart-sharoit yaratadi; Brewer–Nash cheklovi buni taqiqlaydi."},
-   {"q":"公共诊所的患者数据库被转移到海外供应商，因为成本低廉.","o":["违反司法管辖权和居民身份要求","侧通道攻击","DDoS","Vendor lock-in"],"a":0,"e":"对于个人数据来说，有本地化要求 - 这是一个严格的限制，而不是一个优化的标准."},
-   {"q":"联邦中的所有 ISP 都信任一个 IP.IP 的管理员帐户被破坏了.结果是什么？","o":["攻击者可以访问所有提供商的资源","只有一个服务提供商受影响","无关任何事项 每个提供商都有不同的密码","只有邮件无法使用"],"a":0,"e":"联邦身份证所有信息都包含在一个密钥中：IDP是最有价值的标志，需要得到最大程度的保护."}]
+  [{"q":"两家相互竞争的支付机构的VM运行在同一台物理服务器上。主要风险是什么？","o":["侧信道泄露和利益冲突","只是价格上涨","延迟增加","违反数据驻留要求"],"a":0,"e":"同机共置（co-residency）为侧信道攻击创造条件；Brewer–Nash限制禁止这样做。"},
+   {"q":"某公立诊所为了省钱把患者数据库迁到境外服务商。主要问题是什么？","o":["违反司法管辖和数据驻留要求","侧信道攻击","DDoS","Vendor lock-in"],"a":0,"e":"个人数据有本地化要求——这是硬性约束，而不是优化准则。"},
+   {"q":"联邦中所有服务商都信任同一个IdP。IdP管理员账户被攻破。后果如何？","o":["攻击者可访问所有服务商上的资源","只有一个服务商受损","没有影响：各服务商另有口令","只有邮件无法使用"],"a":0,"e":"联邦身份认证意味着“全系于一把钥匙”：IdP是最有价值的目标，必须给予最强保护。"}]
   </script></div>
 </section>
 
@@ -852,7 +852,7 @@ print("Buzilishlar:", len(buz))
   (function(){
     var w=document.getElementById('m09-pf'); if(!w) return;
     var D=[[20,85,40],[28,60,55],[40,50,30],[50,30,70],[70,18,45],[95,10,25],[30,75,20],[35,70,35],[45,62,25],[52,55,15],[60,40,50],[65,48,22],[75,35,30],[80,25,60],[85,30,18],[90,22,40],[100,15,35],[55,65,28],[42,80,12],[25,92,30],[68,58,20],[98,28,15],[33,64,45],[78,20,55]];
-    var NM=['价格 （百万苏姆）','xavf (ball)','kechikish (ms)'], sel=-1;
+    var NM=['价格（百万苏姆）','xavf (ball)','延迟（ms）'], sel=-1;
     function q(s){return w.querySelector(s);}
     function dom(a,b,ix){ var le=true, lt=false; ix.forEach(function(k){ if(a[k]>b[k]) le=false; if(a[k]<b[k]) lt=true; }); return le&&lt; }
     function front(ix){ return D.map(function(p,i){ return !D.some(function(o){return dom(o,p,ix);}); }); }
@@ -873,15 +873,15 @@ print("Buzilishlar:", len(buz))
       if(fp.length>1){ var d='M'+sx(fp[0][X])+' '+sy(fp[0][Y]); for(var k=1;k<fp.length;k++){ d+=' L'+sx(fp[k][X])+' '+sy(fp[k-1][Y])+' L'+sx(fp[k][X])+' '+sy(fp[k][Y]); } h+='<path d="'+d+'" fill="none" stroke="#22E3A0" stroke-width="1.5" stroke-dasharray="5 3"/>'; }
       D.forEach(function(p,i){ var c=f[i]?'#22E3A0':'#5B7380', r=f[i]?7:5;
         if(sel>=0 && i!==sel && dom(p,D[sel],ix)) c='#FB7185';
-        h+='<circle cx="'+sx(p[X])+'" cy="'+sy(p[Y])+'" r="'+r+'" fill="'+c+'" fill-opacity=".85" stroke="'+(i===sel?'#FDE68A':'none')+'" stroke-width="2" data-i="'+i+'"><title>Reja '+(i+1)+'</title></circle>';
+        h+='<circle cx="'+sx(p[X])+'" cy="'+sy(p[Y])+'" r="'+r+'" fill="'+c+'" fill-opacity=".85" stroke="'+(i===sel?'#FDE68A':'none')+'" stroke-width="2" data-i="'+i+'"><title>方案 '+(i+1)+'</title></circle>';
         h+='<text x="'+(sx(p[X])+8)+'" y="'+(sy(p[Y])-6)+'" font-family="JetBrains Mono, monospace" font-size="9" fill="#7FA89C">'+(i+1)+'</text>'; });
       if(best>=0){ var bp=D[best]; h+='<circle cx="'+sx(bp[X])+'" cy="'+sy(bp[Y])+'" r="13" fill="none" stroke="#FBBF24" stroke-width="2.5"/>'; }
       q('.m09-plot').innerHTML=h;
       var fl=[]; f.forEach(function(v,i){ if(v) fl.push(i+1); });
       var c3=f3.filter(Boolean).length;
-      var t='Pareto fronti ('+NM[X].split(' ')[0]+(X!==Y?' – '+NM[Y].split(' ')[0]:'')+'): '+fl.length+' ta reja\n  '+fl.join(', ')+'\nVaznli yig‘indi tanlovi: Reja '+(best+1)+' ('+D[best].join(' / ')+')\n3 mezon bo‘yicha Pareto: '+c3+' ta reja';
+      var t='Pareto fronti ('+NM[X].split(' ')[0]+(X!==Y?' – '+NM[Y].split(' ')[0]:'')+'): '+fl.length+' 个方案\n  '+fl.join(', ')+'\n加权和选中：方案 '+(best+1)+' ('+D[best].join(' / ')+')\n按3个准则的帕累托解： '+c3+' 个方案';
       if(sel>=0){ var dl=[]; D.forEach(function(o,i){ if(dom(o,D[sel],ix)) dl.push(i+1); });
-        t+='\n\nReja '+(sel+1)+': narx '+D[sel][0]+', xavf '+D[sel][1]+', kechikish '+D[sel][2]+'\n'+(dl.length?'主导者 （红色）： '+dl.join(', '):'没有人占主导地位 Pareto-optimal'); }
+        t+='\n\nReja '+(sel+1)+': narx '+D[sel][0]+', xavf '+D[sel][1]+'，延迟 '+D[sel][2]+'\n'+(dl.length?'支配它的方案（红色）： '+dl.join(', '):'没有方案支配它——帕累托最优'); }
       q('.m09-info').textContent=t;
     }
     q('.m09-plot').addEventListener('click',function(e){ var c=e.target.closest('circle[data-i]'); sel=c?+c.getAttribute('data-i'):-1; draw(); });
@@ -891,9 +891,9 @@ print("Buzilishlar:", len(buz))
   </script>
 
   <div class="w-trials" data-title="在实验室中做实验"><script type="application/json">
-  [{"t":"在前面有多少计划？","task":"<p>箭头：价格风险. 在绿色的点上数一下.</p>","predict":{"q":"在这24个计划中，有多少是巴雷托最佳方案？","o":["6 ta","24 ta","1 ta","12 ta"],"a":0},"result":"6 ta: 1, 2, 3, 4, 5, 6.","why":"另外18个方案中的每一个都有一个不错的价格和风险. 决策者只能从6种选择中做出选择，这使得分析简化了4倍."},
-   {"t":"Botiq nuqta","task":"<p>慢慢地将滑块从0移动到100，然后在黄色圆圈上写下哪些平面.</p>","predict":{"q":"3计划 （价格为 40，风险为 50） 是否会被选中？","o":["没有，即使他在前线，重量总和永远不会选择他.","Ha, vazn 0.5 da","Ha, vazn 1.0 da","总是选择"],"a":0},"result":"计划3从来没有被选中.","why":"计划3 在连接第二和第四的直线上方 <b>这里</b> 重量积只能在前沿的状皮层上找到点. 这种解决方案需要一个e-metering方法或进化算法."},
-   {"t":"Uchinchi mezon","task":"<p>将y轴转换为\"延迟\". 数据显示了三个标准的帕雷托数.</p>","predict":{"q":"随着标准的增加，帕雷托最佳方案的数量通常是...","o":["ko‘payadi","kamayadi","o‘zgarmaydi","nolga tushadi"],"a":0},"result":"在3个标准中，帕雷托计划数量超过了2个标准.","why":"标准越多，在某个方面败的计划就难以主宰. 在多项问题上，前线变得越大，需要更多的选择方法 （TOPSIS，优先级）."}]
+  [{"t":"前沿上有几个方案？","task":"<p>坐标轴：价格 – 风险。数一数绿色的点。</p>","predict":{"q":"24个方案中有几个是帕累托最优的？","o":["6 ta","24 ta","1 ta","12 ta"],"a":0},"result":"6 ta: 1, 2, 3, 4, 5, 6.","why":"其余18个方案中的每一个，都存在价格和风险均不比它差的其他方案。决策者只需在6个选项中挑选——分析简化为原来的四分之一。"},
+   {"t":"凹点","task":"<p>把权重滑块从0缓慢拖到100，记下橙色圆环落在哪些方案上。</p>","predict":{"q":"方案3（价格40，风险50）会被选中吗？","o":["不会——虽然它在前沿上，加权和永远选不到它","Ha, vazn 0.5 da","Ha, vazn 1.0 da","总是会被选中"],"a":0},"result":"方案3永远不会被选中。","why":"方案3位于连接方案2和4的直线上方——处于前沿的<b>凹</b>（非支撑）部分。加权和只能找到前沿凸包上的点。这类解需要ε-约束法或进化算法。"},
+   {"t":"第三个指标","task":"<p>把Y轴改为“延迟”。数据中给出了按3个准则的帕累托方案数。</p>","predict":{"q":"准则数量增加时，帕累托最优方案数通常……","o":["增多","kamayadi","保持不变","降为零"],"a":0},"result":"3个准则下的帕累托方案比2个准则下多。","why":"准则越多，在某方面“胜出”的方案就越多——支配变得更难。多准则问题中前沿会变得非常庞大，选择时需要额外方法（TOPSIS、优先级）。"}]
   </script></div>
 
   <h3>方法图谱</h3>
@@ -1033,7 +1033,7 @@ for narx, xavf, t in umumiy:
   <div class="callout note"><span class="ct">解读结果</span><p>在全部5个前沿解中，银行都位于“私有”云：它要求信任级别4且数据必须留在乌兹别克斯坦——只有私有云能满足。保险公司（与银行属同一利益冲突类）从不与银行处于同一服务商。在前沿的前四步中，每增加1200万苏姆成本，风险降低4分；而最后一步花2400万苏姆仅降低2分（收益递减）——应当向管理层展示的正是这个“权衡代价”。此外，工作节点4的分块中没有任何可行方案：分块大小相等，但有效工作量不等——这就是<b>负载均衡</b>问题（可用动态分配或工作窃取 work stealing 解决）。</p></div>
 
   <div class="w-order" data-title="分配流程的顺序" data-desc="请将代理方部署组织的流程按顺序排列。"><script type="application/json">
-  ["收集组织和提供商的信息 （负载，要求，信任，价格，管辖权）","设置强制性的安全限制 （信任，居住地，BrewerNash，容量）","确定和规范目标函数 （风险，价格，延迟）","执行搜索 （并行排序或NSGA-II） 并获得帕雷托阵线","在战线内以领导为优先选择解决方案 （重量， ε-边界， TOPSIS）","Joylashtirish, SLA va monitoring; o‘zgarishlarda qayta optimallashtirish"]
+  ["收集组织与服务商数据（负载、需求、信任度、资费、司法管辖）","设定硬性安全约束（信任、数据驻留、Brewer–Nash、容量）","确定并归一化目标函数（风险、价格、延迟）","执行搜索（并行排序或NSGA-II）并得到帕累托前沿","按管理层优先级从前沿中选定方案（权重、ε界限、TOPSIS）","部署、SLA与监控；情况变化时重新优化"]
   </script></div>
 </section>
 
@@ -1065,27 +1065,27 @@ for narx, xavf, t in umumiy:
     <div><span class="e">:ik-bino:</span><b>银行IT部门</b>客户数据库放在本地私有云，营销网站放在全球CDN——分配方案由约束条件决定。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"(narx 10, xavf 5) yechimi (narx 10, xavf 7) ni dominatsiya qiladi.","a":true,"e":"价格是一样的，风险绝对低."},
-   {"s":"(narx 10, xavf 5) va (narx 8, xavf 9) — biri ikkinchisini dominatsiya qiladi.","a":false,"e":"每个人都在同一条标杆上，所以他们都可能是前线的."},
-   {"s":"如果重量是正确的，重量的总和可以找到任何一个帕雷托阵线.","a":false,"e":"Faqat qavariq qobiqdagi nuqtalarni; botiq qismdagilar hech qanday vaznda tanlanmaydi."},
-   {"s":"在优化过程中，数据存储的要求是最好的限制.","a":true,"e":"合法要求不是以价格售的."},
-   {"s":"如果我们把搜索区分为4个，全球战线可能会改变.","a":false,"e":"地方阵线的结合总是与全球阵线相同."}]
+  [{"s":"解（价格10，风险5）支配（价格10，风险7）。","a":true,"e":"价格相等，风险严格更小。"},
+   {"s":"（价格10，风险5）与（价格8，风险9）之中，一个支配另一个。","a":false,"e":"各有一项准则占优——两者都可能在前沿上。"},
+   {"s":"只要权重选得对，加权和能找到帕累托前沿上的任意一点。","a":false,"e":"只能找到凸包上的点；凹部的点无论什么权重都选不到。"},
+   {"s":"在优化中把数据驻留要求表示为硬性约束是正确的。","a":true,"e":"法律要求不能拿价格来“交换”。"},
+   {"s":"把搜索空间分给4个工作单元，全局前沿可能改变。","a":false,"e":"由各局部前沿之并集得到的前沿总与全局前沿一致。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 9 结业测试"><script type="application/json">
-  [{"q":"什么是联合云与多重云的区别？","o":["提供商将根据协议共享资源和身份","只使用一个提供商","只有私有服务器","Internetga ulanmaydi"],"a":0,"e":"在多云中，提供商是独立的，相互关联的."},
-   {"q":"在云架构中，NIST的角色是如何选择，集成和分发服务？","o":["Broker","Auditor","Tashuvchi (carrier)","Iste’molchi"],"a":0,"e":"云计算经纪人是一个中间商."},
-   {"q":"什么样的模式可以避免两家竞争银行在同一主机上？","o":["布鲁纳什 （中国长城）","Bell–LaPadula","Biba","RBAC"],"a":0,"e":"利益冲突是阶级之间的隔."},
-   {"q":"A = (xavf 3, narx 7), B = (xavf 3, narx 9). Qaysi gap to‘g‘ri?","o":["A 占据了 B 的地位","在 B A 上占主导地位","Ular taqqoslanmaydi","这两者都占主导地位."],"a":0,"e":"对于价格来说，A是最好的."},
-   {"q":"什么是权重积分方法的主要缺点？","o":["无法找到 Pareto 前线的垂直解决方案","Juda sekin","只能使用一个标准","不能支持限制"],"a":0,"e":"它只能提供状外皮上的点."},
-   {"q":"参数是不同的单位 （千亿美元，毫秒，分）. 在加起来之前要做什么？","o":["Normallashtirish","Yaxlitlash","Saralash","Shifrlash"],"a":0,"e":"如果没有，那么很多的标准会压倒所有其他标准."},
-   {"q":"如何将个人信息的存储需求表达为优化模型？","o":["作为绝对限制","作为一个微量标准","根本没有考虑","仅添加到价格"],"a":0,"e":"法律的要求不是可以被打破的标准."},
-   {"q":"搜索区分为8个工作人员. 我们如何获取全球帕雷托阵线？","o":["通过将本地阵线结合起来，计算它们的阵线.","从每个员工中获得一个最便宜的解决方案","仅获取第 1 个工作结果","获取局部阵线的平均值"],"a":0,"e":"联合的前线是全球性的."},
-   {"q":"什么类型的算法是 NSGA-II？","o":["多用途进化 （遗传） 算法","Simmetrik shifrlash","Konsensus protokoli","Xeshlash funksiyasi"],"a":0,"e":"根据Deb和同事 （2002） 的建议，以统治程度和多样性进行排序."},
-   {"q":"如果联邦唯一的IDP被破坏，那么最大的风险是什么？","o":["打开所有提供商的资源","只有价格上","只有延迟增加","没有 提供商独立"],"a":0,"e":"联邦信任将所有人联系在一个密钥上."}]
+  [{"q":"联邦云区别于多云的主要特征是什么？","o":["各服务商依协议相互共享资源和身份认证","只使用唯一一家服务商","只有私有服务器","不连接互联网"],"a":0,"e":"多云中服务商相互独立，联邦中则彼此互联。"},
+   {"q":"NIST云架构中负责挑选、整合和分配服务的是哪个角色？","o":["Broker","Auditor","Tashuvchi (carrier)","消费者"],"a":0,"e":"云代理就是中介。"},
+   {"q":"不把两家竞争银行放在同一主机上，依据的是哪个模型？","o":["Brewer–Nash（“中国墙”）","Bell–LaPadula","Biba","RBAC"],"a":0,"e":"在利益冲突类别之间筑墙。"},
+   {"q":"A =（风险3，价格7），B =（风险3，价格9）。哪个说法正确？","o":["A支配B","B支配A","它们无法比较","两者都被支配"],"a":0,"e":"风险相同，价格上A更好。"},
+   {"q":"加权和方法的主要缺点是什么？","o":["找不到帕累托前沿凹部的解","非常慢","只能处理单一准则","无法施加任何约束"],"a":0,"e":"它只能给出凸包上的点。"},
+   {"q":"各准则单位不同（百万苏姆、ms、分值）。相加之前应做什么？","o":["Normallashtirish","舍入","排序","加密"],"a":0,"e":"否则数值大的准则会压倒其他准则。"},
+   {"q":"个人数据须存放境内的要求，在优化模型中如何表示？","o":["作为硬性约束条件","作为权重很小的准则","完全不予考虑","只是加到价格里"],"a":0,"e":"法律要求不是可以违反的准则。"},
+   {"q":"搜索空间分给了8个工作单元。如何正确得到全局帕累托前沿？","o":["合并各局部前沿并计算其前沿","从每个单元取一个最便宜的解","只采用第1个工作单元的结果","取各局部前沿的平均值"],"a":0,"e":"并集的前沿等于全局前沿。"},
+   {"q":"NSGA-II属于哪类算法？","o":["多目标进化（遗传）算法","对称加密","Konsensus protokoli","哈希函数"],"a":0,"e":"由Deb等人（2002）提出，按支配层级和多样性排序。"},
+   {"q":"联邦中唯一的IdP被攻破，主要风险是什么？","o":["所有服务商上的资源都可被访问","只是价格上涨","只是延迟增加","没有影响：服务商相互独立"],"a":0,"e":"联邦信任把一切系于一把钥匙。"}]
   </script></div>
 </section>
 
@@ -1116,7 +1116,7 @@ for narx, xavf, t in umumiy:
     <li>分别用 K = 1、2、4 个工作节点运行搜索：说明全局前沿保持不变，以及各节点负载不均的现象。</li>
   </ol>
   <div class="w-variant" data-title="个人作业：联邦场景"><script type="application/json">
-  ["地区医院网络 （病人库，远程医学，实验室）","三家商业银行和微型金融机构","大学联盟 （LMS，科学计算集群，图书馆）","物流公司和海关门户","在线游戏工作室 （游戏服务器，支付，分析）","城市智能交通系统 （摄像头，收费，调度）","保险公司和汽车沙龙","国家服务和公证机构","在线教育平台和测试中心","能源公司 （SCADA报告，计费，客户门户）","电子商务市场和卖家","科学研究机构 （基因组数据，GPU计算）"]
+  ["州级医院网络（患者数据库、远程医疗、实验室）","三家商业银行和一家小额信贷机构","大学联盟（LMS、科学计算集群、图书馆）","物流公司与海关门户","网络游戏工作室（游戏服务器、支付、分析）","城市“智能交通”系统（摄像头、支付、调度）","保险公司与汽车经销商","政务服务与公证机构","在线学习平台与考试中心","能源公司（SCADA报表、计费、客户门户）","电子商务交易平台与商家","科研机构（基因组数据、GPU计算）"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1314,7 +1314,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1328,7 +1328,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1460,7 +1460,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

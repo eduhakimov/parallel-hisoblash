@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"The transaction ID is","d":"A hash of the transaction content. When the content changes, so does the value so it serves as both a name and an integrity check."},
-   {"t":"Avalanche effects","d":"A single bit change in the input changes about half of the bits in the output, a sign of a good hash function."},
-   {"t":"To‘qnashuvga chidamlilik","d":"It is virtually impossible to find two different logins with the same hash. A total attack for SHA-256 requires about 2,128 actions."},
-   {"t":"Resistance to the second sample","d":"The impossibility of finding another message with the same hash as a given message versus making a fake transaction instead."},
-   {"t":"The proof of Merkle","d":"List of adjacent hashes in the path from leaf to root. only log2n hashes in n transactions"},
-   {"t":"SPV mijoz","d":"It's a lightweight wallet that stores only block titles, and it checks for transactions using the proof of Merkle."},
-   {"t":"Spend twice","d":"An attempt to spend the same amount of money on two transactions, as determined by a balance sheet or expense account."},
-   {"t":"Hamming masofasi","d":"The number of positions in which two rows of bits of the same length differ."}
+   {"t":"Transaction identifier (txid)","d":"The hash of the transaction contents. If the contents change, the txid changes too, so it serves both as a name and as an integrity check."},
+   {"t":"Avalanche effect","d":"A change of one input bit changes about half of the output bits. A mark of a good hash function."},
+   {"t":"Collision resistance","d":"The practical impossibility of finding two different inputs with the same hash. For SHA-256 a generic attack needs about 2¹²⁸ operations."},
+   {"t":"Second preimage resistance","d":"The impossibility of finding another message with the same hash as a given one — protects against “fitting” a fake transaction."},
+   {"t":"Merkle proof","d":"The list of sibling hashes on the path from a leaf to the root. For n transactions only ⌈log₂n⌉ hashes."},
+   {"t":"SPV mijoz","d":"A “light” wallet that stores only block headers. It checks that a transaction exists using a Merkle proof."},
+   {"t":"Double spending","d":"An attempt to spend the same funds in two transactions. It is detected from the balance or the list of spent outputs."},
+   {"t":"Hamming distance","d":"The number of positions where two bit strings of equal length differ. We use it to measure the avalanche effect."}
   ]
   </script></div>
 </section>
@@ -680,10 +680,10 @@ code{color:var(--accent)}
     <tr><td>Merkle proof step</td><td><code>L neighbour</code> — the neighbour is on the left: H(neighbour + current); <code>R neighbour</code> — on the right: H(current + neighbour)</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"For a block with 1024 transactions, the Merkle proof is made up of 10 hashes.","a":true,"e":"log₂1024 = 10."},
-   {"s":"If the two transactions are swapped, the Merkle root remains unchanged.","a":false,"e":"H(a+b) ≠ H(b+a): tartib ham himoyalangan."},
-   {"s":"Because a chid is the hash of the transaction's contents, if the contents change, it won't be compatible with the old chid.","a":true,"e":"Therefore, recalculating the value is the simplest integrity check."},
-   {"s":"By changing the hash, you can tell what part of the data has changed.","a":false,"e":"The hash change due to the shift effect tells us nothing about location."}]
+  [{"s":"The Merkle proof for a block of 1,024 transactions consists of 10 hashes.","a":true,"e":"log₂1024 = 10."},
+   {"s":"If two transactions swap places, the Merkle root does not change.","a":false,"e":"H(a+b) ≠ H(b+a): order is protected too."},
+   {"s":"Since a txid is the hash of the transaction contents, changed contents no longer match the old txid.","a":true,"e":"So recomputing the txid is the simplest integrity check."},
+   {"s":"From how the hash changed you can tell which part of the data changed.","a":false,"e":"Because of the avalanche effect, a changed hash says nothing about the “place”. Finding the place requires a Merkle tree."}]
   </script></div>
 </section>
 
@@ -730,8 +730,8 @@ print("Eng katta:", eng[1], eng[0])
   </script></div>
 
   <div class="w-trials" data-title="Test runs: balance analysis"><script type="application/json">
-  [{"t":"Tartib muhim","task":"<p>Initial balance: Governor 200. sequence is t1 Governor→Governor 300, and t2 Governor→Council 600.</p>","predict":{"q":"t2 qabul qilinadimi?","o":["No, Vali has 500.","Ha","Faqat qisman — 500","t1 bekor qilinadi"],"a":0},"result":"t2 rad etiladi: 200 + 300 = 500 &lt; 600.","why":"The balance is calculated in the order of transactions. If the order is different (before t2), then the result is also different so consensus agrees on the order."},
-   {"t":"Takroriy txid","task":"<p>The same t1 came a second time.</p>","predict":{"q":"What should be done?","o":["Discard this is a replay or double spend","Accept if funds are available","Cancel the first","Summani ikkilantirish"],"a":0},"result":"RAD: repeated chid.","why":"A transaction can only be executed once, and in Ethereum this is done by a token called the Expenditure of Outputs (ETO)."}]
+  [{"t":"Order matters","task":"<p>Initial balance: Vali 200. In order: t1 Ali→Vali 300, t2 Vali→Gul 600.</p>","predict":{"q":"t2 qabul qilinadimi?","o":["No, Vali has 500","Ha","Only partly — 500","t1 gets canceled"],"a":0},"result":"t2 is rejected: 200 + 300 = 500 &lt; 600.","why":"The balance is computed in transaction order. With a different order (t2 first) the result differs, so consensus agrees on the order."},
+   {"t":"Duplicate txid","task":"<p>The same “t1” arrived a second time.</p>","predict":{"q":"What should be done?","o":["Reject it: this is a replay, or double spending","Accept it if funds are enough","Cancel the first one","Double the amount"],"a":0},"result":"“REJECTED: duplicate txid”.","why":"A transaction is executed only once. Ethereum ensures this with the account nonce, Bitcoin with unspent outputs (UTXO)."}]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="2. Balance validator (double spending)" data-stdin="3\nAli 1000\nVali 200\nGul 0\n5\nt1 Ali Vali 300\nt2 Vali Gul 600\nt3 Ali Gul 700\nt1 Ali Vali 300\nt4 Vali Gul 500" data-rows="18" data-desc="Input: m and m lines “nom balans”; n and n lines “txid kim kimga summa”. In order: if the txid has already been accepted, “txid RAD: takroriy txid”; if the sender’s balance is less than the amount, “txid RAD: mablag‘ yetarli emas”; otherwise update the balances and print “txid OK”. At the end print all balances as “nom balans” in alphabetical order of names.">
@@ -885,7 +885,7 @@ print("ISBOT TO‘G‘RI" if h == ildiz else "ISBOT XATO")
       var a=w.querySelector('.a08-a').value,b=w.querySelector('.a08-b').value,ha=sha(a),hb=sha(b),ba=bits(ha),bb=bits(hb),d=0,h='';
       for(var i=0;i<256;i++){var x=ba[i]!==bb[i];if(x)d++;h+='<span'+(x?' class="d"':'')+'></span>';}
       w.querySelector('.a08-grid').innerHTML=h;
-      w.querySelector('.a08-o1').textContent='H(1) = '+ha+'\nH(2) = '+hb+'\nFarqli bitlar: '+d+' / 256 ('+(d/256*100).toFixed(1)+' %) red cells. the expected value for an ideal hash is ≈ 128 (50%).';
+      w.querySelector('.a08-o1').textContent='H(1) = '+ha+'\nH(2) = '+hb+'\nDiffering bits: '+d+' / 256 ('+(d/256*100).toFixed(1)+' %) — red cells. The expected value for an ideal hash is ≈ 128 (50%).';
     }
     w.querySelector('.a08-a').addEventListener('input',av); w.querySelector('.a08-b').addEventListener('input',av); av();
     var ASL=['Ali>Vali 100','Vali>Gul 20','Gul>Sami 75','Sami>Ali 10','Ali>Gul 5','Vali>Sami 40','Gul>Ali 60','Sami>Vali 15'];
@@ -902,14 +902,14 @@ print("ISBOT TO‘G‘RI" if h == ildiz else "ISBOT XATO")
         h+='<rect x="'+(cx-wd/2)+'" y="'+cy+'" width="'+wd+'" height="28" rx="6" fill="'+(bad?'#FB718533':'#22E3A022')+'" stroke="'+(bad?'#FB7185':'#22E3A0')+'"/><text x="'+cx+'" y="'+(cy+18)+'" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="'+(bad?'#FB7185':'#22E3A0')+'">'+(l===lv-1?'ildiz ':'')+T[l][i].slice(0,6)+'</text>';}}
       w.querySelector('.a08-sv').innerHTML=h;
       var changed=[];tx.forEach(function(t,i){if(t!==ASL[i])changed.push(i)});
-      w.querySelector('.a08-o2').textContent=(changed.length?'O‘zgargan tranzaksiyalar: '+changed.map(function(i){return 'tx'+i}).join(', ')+'\nQizargan tugunlar: '+ch+' ta (15 tadan). Har bir o‘zgargan barg uchun yo‘l: barg → … → ildiz = '+lv+' ta tugun.\nAuditor tepadan pastga tushib, faqat qizil tarmoq bo‘ylab yursa, o‘zgarishni '+(lv)+' qadamda topadi.':'The tree is in its original state. '+T[lv-1][0].slice(0,16)+'…\nIstalgan tranzaksiya maydonida bitta belgini o‘zgartiring.');
+      w.querySelector('.a08-o2').textContent=(changed.length?'Changed transactions: '+changed.map(function(i){return 'tx'+i}).join(', ')+'\nReddened nodes: '+ch+' (out of 15). The path for each changed leaf: leaf → … → root = '+lv+' nodes.\nAn auditor going from the top down along the red branch only finds the change in '+(lv)+' steps.':'The tree is in its original state. Root: '+T[lv-1][0].slice(0,16)+'…\nChange one character in any transaction field.');
     }
     w.querySelector('.a08-tx').addEventListener('input',mk); mk();
   })();
   </script>
   <div class="w-trials" data-title="Make a prediction in the lab"><script type="application/json">
-  [{"t":"Bitta belgi","task":"<p>In Part 1, see 100 being changed to 900, and then align the second text exactly with the first.</p>","predict":{"q":"How many different bits are there?","o":["≈ 128 and 0 when the texts are equal","Faqat 1–2 bit","Har doim 256","Always accurate 128"],"a":0},"result":"Taxminan 120–140 bit; teng matnlarda 0.","why":"The hash is deterministic (same input → same output), but responds to a small change with a large change that appears random."},
-   {"t":"How many nodes does a tree have?","task":"<p>In part 2, just change the tx5.</p>","predict":{"q":"How many nodes are red?","o":["4 (leaf + 2 inner + root)","15 ta","1 ta","8 ta"],"a":0},"result":"4 ta tugun.","why":"Faqat bargdan ildizgacha bo‘lgan yo‘l o‘zgaradi: log₂8 + 1 = 4. Qolgan 11 tugun o‘zgarmaydi — shuning uchun daraxtni qisman qayta hisoblash ham mumkin."}]
+  [{"t":"One feature","task":"<p>In part 1, look at the case where “100” is changed to “900”, then make the second text exactly equal to the first.</p>","predict":{"q":"How many differing bits will there be?","o":["≈ 128, and 0 once the texts match","Only 1–2 bits","Always 256","Always exactly 128"],"a":0},"result":"Taxminan 120–140 bit; teng matnlarda 0.","why":"A hash is deterministic (same input → same output), yet it answers a tiny change with a big, random-looking change."},
+   {"t":"How many nodes of the tree will turn red?","task":"<p>In part 2, change only tx5.</p>","predict":{"q":"How many nodes will be red?","o":["4 (leaf + 2 internal + root)","15 ta","1 ta","8 ta"],"a":0},"result":"4 nodes.","why":"Only the path from the leaf to the root changes: log₂8 + 1 = 4. The other 11 nodes stay the same, so the tree can also be recomputed partially."}]
   </script></div>
 
   <div class="w-py" id="py-5" data-title="5. Measuring the avalanche effect" data-stdin="Ali Vali 100\nAli Vali 900" data-rows="10" data-desc="Two lines of text are entered. Convert both SHA-256 hashes into integers (int(hex, 16)), XOR them and count the 1 bits. Print “Farqli bitlar: k” and “Ulush: p %” (1 decimal place).">
@@ -1085,11 +1085,11 @@ print("MOS" if parallel == ketma else "MOS EMAS")
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"In a block of 4,096 transactions, how many hashes does Merkle's proof have?","o":["12","4096","64","2048"],"a":0,"e":"log₂4096 = 12."},
-   {"q":"How many bits does SHA-256 change on average when a single character changes?","o":["≈ 128","1","8","256"],"a":0,"e":"The shift effect is about half."},
-   {"q":"What's the main problem with parallelizing balance checks across transactions?","o":["The result depends on the order of transactions","The cache is too slow","Does not need Merkle tree","There is no problem"],"a":0,"e":"Transactions related to one account must be executed sequentially by the same employee."},
-   {"q":"In an 8-leaf tree, if one leaf changes, how many nodes do they change?","o":["4","8","15","1"],"a":0,"e":"A leaf, two inner nodes and a root."},
-   {"q":"Why isn't a low-complexity private blockchain fixed?","o":["Re-mining is cheap Multiple devices rewrites the chain quickly","SHA-256 buzilgan","There is no Merkle tree","Tranzaksiyalar imzolangan"],"a":0,"e":"The consistency is based on the attack price."}]
+  [{"q":"How many hashes does the Merkle proof have in a block of 4,096 transactions?","o":["12","4096","64","2048"],"a":0,"e":"log₂4096 = 12."},
+   {"q":"How many bits change on average in SHA-256 when one character changes?","o":["≈ 128","1","8","256"],"a":0,"e":"Avalanche effect — about half."},
+   {"q":"What is the main problem in parallelizing the balance check over transactions?","o":["The result depends on the transaction order","Hashing is too slow","No Merkle tree is needed","There is no problem"],"a":0,"e":"Transactions of one account must be executed in order by a single worker."},
+   {"q":"In a tree with 8 leaves, how many nodes change if one leaf changes?","o":["4","8","15","1"],"a":0,"e":"The leaf, two internal nodes and the root."},
+   {"q":"Why is a private blockchain with low difficulty not “immutable”?","o":["Re-mining is cheap: a few devices can rewrite the chain quickly","SHA-256 has been broken","There is no Merkle tree","The transactions are signed"],"a":0,"e":"Immutability rests on the cost of an attack."}]
   </script></div>
 </section>
 
@@ -1112,7 +1112,7 @@ print("MOS" if parallel == ketma else "MOS EMAS")
   <p>Independent study topic from the course syllabus (8 hours): <b>“Parallel and distributed processing of large volumes of security data”</b>.</p>
   <p>Complete it in connection with this practical class: for the data set in your variant (1) build a “block” of at least 16 records and compute their txids; (2) change 2 records and detect them with the programs of tasks 3 and 6 (extend task 6 so that it finds several changes); (3) with the Boss level program compute the Merkle root for K = 1, 2, 4, 8 and measure the time (<code>time.perf_counter</code>); (4) draw up a parallel integrity audit scheme for a log of a million records: chunking, workers, reduce, expected speed-up.</p>
   <div class="w-variant" data-title="Individual task: data set"><script type="application/json">
-  ["Transfers between bank cards","The university's journal of grades (subject, student, and points)","Warehouse receipts","Firewall logs (source IP, port, and movement)","Electronic document circulation (document, signatory and date)","Pharmacy prescription records","Bus fare payments","Municipal charges (account number, amount, month)","Login log of the server (user, time and result)","Delivery orders","Kriptohamyon tranzaksiyalari","Protocol on the results of sports competition"]
+  ["Transfers between bank cards","University gradebook (subject, student, score)","Warehouse stock in/out records","Firewall logs (source IP, port, action)","Electronic document workflow (document, signer, date)","Pharmacy prescription records","Bus ticket payments","Utility payments (account number, amount, month)","Server login journal (user, time, result)","Delivery orders","Kriptohamyon tranzaksiyalari","Official record of sports competition results"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1344,7 +1344,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1455,7 +1455,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

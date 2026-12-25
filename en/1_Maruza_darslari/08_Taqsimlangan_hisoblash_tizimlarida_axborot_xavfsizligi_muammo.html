@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">First recall the meaning of the term yourself, then tap the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Distributed system","d":"A collection of independent computers (nodes) that appear to the user as a single coherent system, communicating only over a network (Tanenbaum definition)."},
-   {"t":"Tugun (node)","d":"The individual computing element of a distributed system: server, container, virtual machine or device."},
-   {"t":"Replika (replica)","d":"A copy of data or a service on another node, which increases availability and speed but also expands the attack surface."},
-   {"t":"Kvorum (quorum)","d":"Amal muvaffaqiyatli hisoblanishi uchun javob berishi shart bo‘lgan replikalar soni. R + W > N bo‘lsa, o‘qish albatta eng so‘nggi yozuvni ko‘radi."},
-   {"t":"Byzantine fault","d":"The knot doesn't simply cut, but responds incorrectly, counter-intuitively or maliciously (a broken or an attacker-controlled knot)."},
-   {"t":"CAP teoremasi","d":"Tarmoq bo‘linganda (Partition) tizim izchillik (Consistency) va mavjudlikdan (Availability) faqat bittasini to‘liq saqlay oladi (Brewer, 2000; Gilbert va Lynch isboti, 2002)."},
-   {"t":"Sessiya (session)","d":"A mechanism that stores the user's status after authentication for several requests: a cookie, session ID or token."},
-   {"t":"Token (JWT)","d":"A collection of signed claims (who, what role, to whom, when) that any service can verify without going through a central database (RFC 7519)."},
-   {"t":"mTLS (mutual TLS)","d":"Double-sided TLS: not only the server, but also the client authenticates with a certificate."},
-   {"t":"Zero Trust is used","d":"Don't trust anyone automatically, always check the principle: being in a network is not a cause of trust (NIST SP 800-207, 2020)."}
+   {"t":"Distributed system","d":"A set of independent computers (nodes) that work only by exchanging messages over a network and appear to the user as one coherent system (Tanenbaum's definition)."},
+   {"t":"Tugun (node)","d":"A separate computing element of a distributed system: a server, container, virtual machine or device."},
+   {"t":"Replika (replica)","d":"A copy of data or a service on another node. It raises availability and speed, but also widens the attack surface."},
+   {"t":"Kvorum (quorum)","d":"The number of replicas that must respond for an operation to count as successful. If R + W > N, a read always sees the latest write."},
+   {"t":"Byzantine fault","d":"The node does not just stop but answers wrongly, inconsistently or maliciously (a broken or attacker-controlled node). Tolerating it needs n ≥ 3f + 1 nodes."},
+   {"t":"CAP teoremasi","d":"During a network partition a system can fully keep only one of consistency and availability (Brewer, 2000; proof by Gilbert and Lynch, 2002)."},
+   {"t":"Sessiya (session)","d":"A mechanism that keeps the user's state across several requests after authentication: a cookie, session identifier or token."},
+   {"t":"Token (JWT)","d":"A signed set of claims (who, what role, for whom, valid until when). Every service can verify it without querying a central database (RFC 7519)."},
+   {"t":"mTLS (mutual TLS)","d":"Two-way TLS: not only the server but also the client proves its identity with a certificate. The main protection of communication between microservices."},
+   {"t":"Zero Trust","d":"The principle “never trust automatically, always verify”: being inside the network is no reason for trust (NIST SP 800-207, 2020)."}
   ]
   </script></div>
 </section>
@@ -739,10 +739,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">Connection with parallel computing</span><p>Being distributed is not only a problem but also a weapon of defence. A SIEM that collects terabytes of logs a day cannot analyze them on one server — the logs are split into parts and processed in <b>parallel</b> on dozens of nodes (map-reduce). At the same time the attacker also uses parallelism: a botnet cracks passwords from thousands of nodes at once. That is why the defence must be “on the same scale”.</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 8.1"><script type="application/json">
-  [{"s":"Distributed system nodes typically share memory and a common clock.","a":false,"e":"Instead, the nodes are independent but communicate with each other and have slightly different clocks."},
-   {"s":"Transparency is user-friendly, but can complicate security controls.","a":true,"e":"It's also hard to control who can access the data if it is hidden in which replica and in which country."},
-   {"s":"Network secure One of the fallacious assumptions of distributed computing.","a":true,"e":"This is the fourth of eight mistaken assumptions, and the one that comes out of it is Let's not encrypt internal traffic."},
-   {"s":"It's not necessary for accounting requirements to synchronize the clocks of different nodes.","a":false,"e":"If the clocks are different, it's impossible to reconstruct the sequence of events in the logs and that can confuse an investigation."}]
+  [{"s":"The nodes of a distributed system usually have shared memory and a shared clock.","a":false,"e":"On the contrary: nodes are independent, only exchange messages, and their clocks differ a little. Shared memory belongs to parallel (SMP) systems."},
+   {"s":"Transparency is convenient for the user but can complicate security control.","a":true,"e":"If it is hidden which replica and which country the data is in, controlling who can access it also gets harder."},
+   {"s":"“The network is secure” is one of the fallacies of distributed computing.","a":true,"e":"The fourth of the eight fallacies. The mistake that follows from it is not encrypting internal traffic."},
+   {"s":"For accountability it does not matter whether the clocks of different nodes are synchronised.","a":false,"e":"If clocks differ, the order of events cannot be restored from logs and the investigation gets confused."}]
   </script></div>
 </section>
 
@@ -811,32 +811,32 @@ code{color:var(--accent)}
     var w=document.getElementById('m08-kv'); if(!w) return;
     var N=5, W=3, R=3, nodes=[], ver=0, log=[];
     function q(s){return w.querySelector(s);}
-    function reset(){ nodes=[]; for(var i=0;i<N;i++) nodes.push({s:'ok',v:0,val:'x=0',sig:true}); ver=0; log=['Boshlang‘ich holat: barcha replikalarda x=0 (versiya 0).']; draw(); }
+    function reset(){ nodes=[]; for(var i=0;i<N;i++) nodes.push({s:'ok',v:0,val:'x=0',sig:true}); ver=0; log=['Initial state: x=0 on all replicas (version 0).']; draw(); }
     function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
     function up(){ var r=[]; nodes.forEach(function(n,i){ if(n.s!=='down') r.push(i); }); return r; }
     function byzN(){ return nodes.filter(function(n){return n.s==='byz';}).length; }
     function draw(){
       q('.m08-vn').textContent=N; q('.m08-vw').textContent=W; q('.m08-vr').textContent=R;
       q('.m08-sw').max=N; q('.m08-sr').max=N;
-      var h=''; nodes.forEach(function(n,i){ var lab=n.s==='ok'?'sog‘':n.s==='down'?'o‘chgan':'Vizantiya';
+      var h=''; nodes.forEach(function(n,i){ var lab=n.s==='ok'?'healthy':n.s==='down'?'down':'Vizantiya';
         h+='<button type="button" class="m08-n '+n.s+'" data-i="'+i+'">R'+(i+1)+'<small>'+lab+'</small><small>v'+n.v+': '+n.val+'</small></button>'; });
       q('.m08-nodes').innerHTML=h;
       var u=up().length, f=byzN(), st='';
-      st+='<div>'+(R+W>N?'<span style="color:var(--ok)">R+W='+(R+W)+' &gt; N='+N+'</span><br>read saw the last entry':'<span style="color:var(--warn)">R+W='+(R+W)+' ≤ N='+N+'</span><br>obsolete can be read')+'</div>';
-      st+='<div>Ishlayotgan: '+u+'/'+N+'<br>'+(u>=W?'<span style="color:var(--ok)">yozish mumkin</span>':'<span style="color:var(--bad)">stops writing (not available)</span>')+'</div>';
-      st+='<div>Vizantiya tugunlari f='+f+'<br>'+(N>=3*f+1?'<span style="color:var(--ok)">N ≥ 3f+1 BFT consensus is possible</span>':'<span style="color:var(--bad)">N &lt; 3f+1 BFT is not guaranteed</span>')+'</div>';
+      st+='<div>'+(R+W>N?'<span style="color:var(--ok)">R+W='+(R+W)+' &gt; N='+N+'</span><br>a read sees the latest write':'<span style="color:var(--warn)">R+W='+(R+W)+' ≤ N='+N+'</span><br>a stale read is possible')+'</div>';
+      st+='<div>Working: '+u+'/'+N+'<br>'+(u>=W?'<span style="color:var(--ok)">writing is possible</span>':'<span style="color:var(--bad)">writing stops (not available)</span>')+'</div>';
+      st+='<div>Vizantiya tugunlari f='+f+'<br>'+(N>=3*f+1?'<span style="color:var(--ok)">N ≥ 3f+1 — BFT consensus is possible</span>':'<span style="color:var(--bad)">N &lt; 3f+1 — no BFT guarantee</span>')+'</div>';
       q('.m08-st').innerHTML=st;
       q('.m08-log').textContent=log.slice(-12).join('\n');
     }
     function write(){
-      var u=up(); if(u.length<W){ log.push('The record is set to: '+u.length+' tugun ishlayapti, W='+W+' kerak.'); draw(); return; }
+      var u=up(); if(u.length<W){ log.push('WRITE REJECTED: '+u.length+' tugun ishlayapti, W='+W+' required.'); draw(); return; }
       ver++; var tg=shuffle(u).slice(0,W), nm=[];
       tg.forEach(function(i){ var n=nodes[i]; if(n.s==='byz'){ n.v=ver; n.val='x=???'; n.sig=false; } else { n.v=ver; n.val='x='+ver*10; n.sig=true; } nm.push('R'+(i+1)); });
-      log.push('YOZISH v'+ver+' (x='+ver*10+') tasdiqladi: '+nm.join(', '));
+      log.push('WRITE v'+ver+' (x='+ver*10+') confirmed by: '+nm.join(', '));
       draw(); flash(tg);
     }
     function readOnce(silent){
-      var u=up(); if(u.length<R){ if(!silent) log.push('O‘QISH RAD ETILDI: R='+R+' I need an answer.'); return 'rad'; }
+      var u=up(); if(u.length<R){ if(!silent) log.push('READ REJECTED: R='+R+' responses required.'); return 'rad'; }
       var tg=shuffle(u).slice(0,R), sig=q('.m08-sig').checked, best=null, nm=[];
       tg.forEach(function(i){ var n=nodes[i], resp;
         if(n.s==='byz') resp={v:ver+50,val:'x=SOXTA',sig:false}; else resp={v:n.v,val:n.val,sig:n.sig};
@@ -848,15 +848,15 @@ code{color:var(--accent)}
       else if(best.val==='x=SOXTA') nat='soxta';
       else if(best.v<ver) nat='eski';
       else nat='togri';
-      if(!silent){ log.push('O‘QISH '+nm.join(', ')+' → '+(best?best.val+' (v'+best.v+')':'hech narsa')+'  ['+(nat==='togri'?'TO‘G‘RI':nat==='eski'?'ESKIRGAN':'SOXTA!')+']'); flash(tg); }
+      if(!silent){ log.push('READ '+nm.join(', ')+' → '+(best?best.val+' (v'+best.v+')':'nothing')+'  ['+(nat==='togri'?'CORRECT':nat==='eski'?'ESKIRGAN':'FAKE!')+']'); flash(tg); }
       return nat;
     }
     function flash(tg){ draw(); tg.forEach(function(i){ var b=w.querySelector('[data-i="'+i+'"]'); if(b) b.classList.add('hit'); }); }
     q('.m08-nodes').addEventListener('click',function(e){ var b=e.target.closest('.m08-n'); if(!b) return; var n=nodes[+b.getAttribute('data-i')];
-      n.s=n.s==='ok'?'down':n.s==='down'?'byz':'ok'; if(n.s==='ok'){ n.val=n.sig?n.val:'x=???'; } log.push('R'+(+b.getAttribute('data-i')+1)+' holati: '+n.s); draw(); });
+      n.s=n.s==='ok'?'down':n.s==='down'?'byz':'ok'; if(n.s==='ok'){ n.val=n.sig?n.val:'x=???'; } log.push('R'+(+b.getAttribute('data-i')+1)+' status: '+n.s); draw(); });
     q('.m08-w').onclick=write;
     q('.m08-r').onclick=function(){ readOnce(false); draw(); };
-    q('.m08-r10').onclick=function(){ var c={togri:0,eski:0,soxta:0,rad:0}; for(var k=0;k<20;k++) c[readOnce(true)]++; log.push('20 readings: correct '+c.togri+', eskirgan '+c.eski+', soxta '+c.soxta+', rad '+c.rad); draw(); };
+    q('.m08-r10').onclick=function(){ var c={togri:0,eski:0,soxta:0,rad:0}; for(var k=0;k<20;k++) c[readOnce(true)]++; log.push('20 reads: correct '+c.togri+', eskirgan '+c.eski+', fake '+c.soxta+', rad '+c.rad); draw(); };
     q('.m08-z').onclick=reset;
     q('.m08-sn').oninput=function(){ N=+this.value; if(W>N) W=N; if(R>N) R=N; q('.m08-sw').value=W; q('.m08-sr').value=R; reset(); };
     q('.m08-sw').oninput=function(){ W=+this.value; draw(); };
@@ -866,10 +866,10 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-trials" data-title="Experiment in the simulator"><script type="application/json">
-  [{"t":"Kvorum yetmasa","task":"<p>N = 5, W = 1, R = 1. Uch marta «Yozish», so‘ng «20 marta o‘qish»ni bosing.</p>","predict":{"q":"Nima kuzatiladi?","o":["Multiple readings return an outdated value","All read correct","Rejected recording","All readings are false"],"a":0},"result":"Usually more than 20 OLD PEOPLE.","why":"R + W = 2 ≤ 5: o‘qilgan tugun so‘nggi yozuvni olmagan bo‘lishi ehtimoli katta. Ma’lumot «yo‘qolmagan», lekin izchillik buzilgan — bank balansida bu ikki marta pul yechishga olib kelishi mumkin."},
-   {"t":"If the quorum condition is met","task":"<p>Endi W = 3, R = 3 qiling, «Yozish» va «20 marta o‘qish».</p>","predict":{"q":"How many readings are out of date?","o":["0","Taxminan yarmi","Hammasi","Faqat 1–2 ta"],"a":0},"result":"All readings are OFF.","why":"3 + 3 = 6 &gt; 5: har qanday 3 ta o‘qilgan tugun 3 ta yozilgan tugun bilan kamida bittada kesishadi, eng katta versiya esa so‘nggisi."},
-   {"t":"Yolg‘onchi tugun","task":"<p>Double-click R2 to switch it to Byzantine mode. Signature check is open. Write, then Read 20 times.</p>","predict":{"q":"Nima bo‘ladi?","o":["SOXTA gains value each time R2 logs in","Nothing changes","Rejected recording","Only outdated values"],"a":0},"result":"A lot of SOXTA results.","why":"The Byzantine node claimed a very large version number and the newest version wins rule selected it."},
-   {"t":"A signature is helpful","task":"<p>In the same situation, turn on HMAC and read it again 20 times.</p>","predict":{"q":"Soxta o‘qishlar?","o":["0 ga tushadi","O‘zgarmaydi","Ko‘payadi","All are rejected"],"a":0},"result":"LATER results are lost.","why":"Yozuvni faqat kalitga ega yozuvchi imzolaydi; buzilgan replika to‘g‘ri imzo yasay olmaydi, shuning uchun uning javobi tashlanadi. Kriptografik yaxlitlik + kvorum birgalikda ishlaydi. Ba’zan bitta-ikkita ESKIRGAN natija chiqishi mumkin: tashlangan javob kvorumni amalda kichraytiradi — shuning uchun BFT tizimlarda kvorumlar kattaroq olinadi (masalan, 3f + 1 tugundan 2f + 1 ta javob). (Bu yerda yozuvchi ishonchli deb faraz qilingan; to‘liq BFT protokollar yozuvchini ham tekshiradi.)"}]
+  [{"t":"If there is no quorum","task":"<p>N = 5, W = 1, R = 1. Press “Write” three times, then “20 reads”.</p>","predict":{"q":"What do we observe?","o":["Many reads return a stale value","All reads are correct","Writing is rejected","All reads are fake"],"a":0},"result":"Usually most of the 20 are STALE.","why":"R + W = 2 ≤ 5: the node read has very likely not received the latest write. The data is not “lost”, but consistency is broken — with a bank balance this could mean withdrawing money twice."},
+   {"t":"When the quorum condition holds","task":"<p>Now set W = 3, R = 3, then “Write” and “20 reads”.</p>","predict":{"q":"The number of stale reads?","o":["0","About half","All of them","Only 1 or 2"],"a":0},"result":"All reads are CORRECT.","why":"3 + 3 = 6 &gt; 5: any 3 nodes read overlap with the 3 nodes written in at least one, and the highest version is the latest."},
+   {"t":"The lying node","task":"<p>Click R2 twice to make it Byzantine. Signature check is off. “Write”, then “20 reads”.</p>","predict":{"q":"What happens?","o":["Every time R2 is read, the FAKE value wins","Nothing changes","Writing is rejected","There are only stale values"],"a":0},"result":"Many FAKE results.","why":"The Byzantine node “claims” a huge version number, and the “newest version wins” rule picks it. A quorum is designed only for crash faults."},
+   {"t":"Signatures come to the rescue","task":"<p>In the same state switch on “Signature check (HMAC)” and run “20 reads” again.</p>","predict":{"q":"Fake reads?","o":["They drop to 0","Does not change","It goes up","All are rejected"],"a":0},"result":"The FAKE results disappear.","why":"Only the writer holding the key signs a record; a compromised replica cannot make a valid signature, so its answer is discarded. Cryptographic integrity and the quorum work together. Occasionally one or two STALE results may appear: a discarded answer effectively shrinks the quorum, so BFT systems use larger quorums (for example, 2f + 1 answers from 3f + 1 nodes). (Here the writer is assumed to be trusted; full BFT protocols check the writer too.)"}]
   </script></div>
 
   <h3>Calculating availability: a k-of-n system</h3>
@@ -1027,14 +1027,14 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
   <script>
   (function(){
     var w=document.getElementById('m08-ss'); if(!w) return;
-    var C=[['mfa','MFA (two-step verification) is'],['qisqa','Short term token (15 min) + refresh round'],['mtls','mTLS between services'],['bog','Linking the token to a client key (DPoP)'],['aud','Audit/scope checks for each service'],['jti','The cache of the one-time identifier (jti/nonce)'],['http','HttpOnly + Secure cookie, CSP'],['rev','Central revocation list']];
+    var C=[['mfa','MFA (two-step verification)'],['qisqa','Short-lived token (15 min) + refresh rotation'],['mtls','mTLS between services'],['bog','Binding the token to the client\'s key (DPoP)'],['aud','aud/scope check in every service'],['jti','Cache of one-time identifiers (jti/nonce)'],['http','HttpOnly + Secure cookie, CSP'],['rev','Central revocation list']];
     var A=[
-      ['Steal a token through the XSS',['http','bog'],['qisqa','rev']],
-      ['Log in with broken password (credential stuffing)',['mfa'],[]],
-      ['Resend the captured request (replay)',['jti','bog'],['qisqa']],
-      ['MITM on the internal network (between services)',['mtls'],[]],
-      ['Use one service token on another',['aud'],['bog']],
-      ['The token of the terminated employee is still valid',['rev'],['qisqa']]
+      ['Stealing the token through XSS',['http','bog'],['qisqa','rev']],
+      ['Login with a leaked password (credential stuffing)',['mfa'],[]],
+      ['Resending an intercepted request (replay)',['jti','bog'],['qisqa']],
+      ['MITM in the internal network (between services)',['mtls'],[]],
+      ['Using one service\'s token at another service',['aud'],['bog']],
+      ['A dismissed employee\'s token is still valid',['rev'],['qisqa']]
     ];
     var on={};
     w.querySelector('.m08-c').innerHTML=C.map(function(c){return '<label><input type="checkbox" data-k="'+c[0]+'">'+c[1]+'</label>';}).join('');
@@ -1046,15 +1046,15 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
         var s=bl?['BLOKLANDI','var(--ok)']:ym?['YUMSHATILDI','var(--warn)']:['OCHIQ','var(--bad)'];
         if(bl) b++; else if(ym) q++; else o++;
         return '<tr><td>'+a[0]+'</td><td><span class="m08-b" style="color:'+s[1]+';border:1px solid '+s[1]+'">'+s[0]+'</span></td></tr>'; }).join('');
-      w.querySelector('.m08-sum').textContent='Bloklandi: '+b+'  ·  yumshatildi: '+q+'  ·  ochiq: '+o+'  ·  yoqilgan choralar: '+n+'/8'+(o===0&&q===0?'  All attacks closed!':'');
+      w.querySelector('.m08-sum').textContent='Bloklandi: '+b+'  ·  yumshatildi: '+q+'  ·  ochiq: '+o+'  ·  measures enabled: '+n+'/8'+(o===0&&q===0?'  — all attacks are closed!':'');
     }
     draw();
   })();
   </script>
   <div class="w-quiz" data-title="Analyze the situation"><script type="application/json">
-  [{"q":"The Buyurtma service took the user's token and asked for other user information from the Ombor service with its extensive service account.","o":["Confused deputy Access control issue","Replay hujumi","DDoS","Steganografiya"],"a":0,"e":"The service has misused its privilege on behalf of the user. Solution Pass the user context (token exchange, scope) to the end and verify at each stage."},
-   {"q":"The two servers have a time difference of 7 minutes, and Kerberos is rejecting tickets.","o":["Time out of sync exceeded allowable difference","Parol noto‘g‘ri","Certificate expired","DNS xatosi"],"a":0,"e":"Kerberos replay himoyasi uchun vaqt belgilaridan foydalanadi; odatiy ruxsat etilgan farq — 5 daqiqa. Yechim — NTP orqali sinxronlash."},
-   {"q":"Traffic between microservices is not encrypted on the intranet.","o":["«Tarmoq xavfsiz»","Delay is zero","«Topologiya o‘zgarmaydi»","Capacity is unlimited"],"a":0,"e":"If an attacker is able to enter the perimeter, they can easily listen in on unencrypted internal traffic."}]
+  [{"q":"The “Orders” service took the user's token and then, with its own broadly privileged service account, also requested other users' data from the “Warehouse” service. What problem is this?","o":["Confused deputy — an access control problem","Replay hujumi","DDoS","Steganografiya"],"a":0,"e":"The service misused its rights on the user's behalf. The fix is to pass the user context (token exchange, scope) all the way and check it at every step."},
+   {"q":"The clocks of two servers differ by 7 minutes and Kerberos tickets are being rejected. Why?","o":["Time synchronisation is broken — the allowed skew is exceeded","The password is wrong","The certificate has expired","DNS xatosi"],"a":0,"e":"Kerberos uses timestamps for replay protection; the usual allowed skew is 5 minutes. The fix is to synchronise via NTP."},
+   {"q":"Traffic between microservices is not encrypted in the internal network. Which fallacy is at work?","o":["“The network is secure”","“Latency is zero”","“Topology does not change”","“Bandwidth is infinite”"],"a":0,"e":"If an attacker gets past the perimeter, they can freely listen to unencrypted internal traffic. The fix is mTLS."}]
   </script></div>
 </section>
 
@@ -1076,11 +1076,11 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
   <div class="callout info"><span class="ct">The Uzbekistan context</span><p>The Law “On Cybersecurity” (2022) sets general requirements such as protecting cybersecurity entities and critical information infrastructure facilities and responding to cyber incidents. When designing cloud and distributed services, such legal requirements (as well as personal data legislation) are considered alongside technical ones — this topic was covered in detail in Lecture 7 and continues in Lecture 9 on the federated cloud.</p></div>
 
   <div class="w-match" data-title="Problem → promising solution"><script type="application/json">
-  [["The attacker hacked in via VPN, giving everyone free access to the server.","Zero Trust and micro-segmentation"],["The cloud administrator can view the client ' s data in memory","Confidential computing (TEE enclave)"],["Two banks try to find common fraudsters without disclosing their clients","Secure multi-party computing (MPC)"],["You need to compute statistics on encrypted medical data","Gomomorf shifrlash"],["The quantum computer of the future could unlock today ' s recorded traffic","Post-quantum cryptography (ML-KEM) is used"],["We don &amp; apos; t know which of our systems has the vulnerability in this library .","SBOM and Supply Chain Control"]]
+  [["An attacker got in through the VPN and freely reached every server","Zero Trust and micro-segmentation"],["A cloud administrator may see a customer's data in memory","Confidential computing (TEE enclave)"],["Two banks want to find common fraudsters without disclosing their customers","Secure multi-party computation (MPC)"],["Statistics must be computed over encrypted medical data","Homomorphic encryption"],["A future quantum computer may decrypt traffic recorded today","Post-quantum cryptography (ML-KEM)"],["We don't know which of our systems contain a library vulnerability","SBOM and supply chain control"]]
   </script></div>
 
   <div class="w-order" data-title="How is a request checked under Zero Trust?" data-desc="Arrange the steps from the arrival of the request to the granting of permission."><script type="application/json">
-  ["Request is coming (user + device + resource)","Identification is confirmed (SSO + MFA)","The condition of the installation is checked (buildings, EDR)","The policy mechanism makes decisions based on context (role, time, place, level of risk)","Only necessary resources are allowed, for a short period of time.","Behavior is monitored and logged during the session"]
+  ["A request arrives (user + device + resource)","Identity is verified (SSO + MFA)","The device state is checked (patches, EDR)","The policy engine decides based on context (role, time, place, risk level)","Access is granted only to the needed resource, for a short time","Behaviour is monitored and logged during the session"]
   </script></div>
 </section>
 
@@ -1113,27 +1113,27 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
     <div><span class="e">:ik-bulut:</span><b>Cloud services</b>Data is replicated across three different zones — the service keeps running even if one data centre burns down.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"N = 5, W = 2, R = 3 bo‘lsa, o‘qish albatta so‘nggi yozuvni ko‘radi.","a":false,"e":"R + W = 5 = N, shart R + W &gt; N bajarilmaydi — kesishmaslik mumkin."},
-   {"s":"A 7-node BFT system withstands two Byzantine endings.","a":true,"e":"3 × 2 + 1 = 7."},
-   {"s":"A signed token can be verified on any service without going to a central database.","a":true,"e":"It's enough to verify the signature and expiration with a public key or shared key so tokens are well-scaled."},
-   {"s":"Three replicas in the same data center completely satisfy the assumption of independent failures.","a":false,"e":"General electricity, mains power or a fire will turn them off together Failures are correlated."},
-   {"s":"The NIST standards for postquantum algorithms were published in 2024.","a":true,"e":"FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA) are effective as of August 2024."}]
+  [{"s":"If N = 5, W = 2, R = 3, a read always sees the latest write.","a":false,"e":"R + W = 5 = N, so the condition R + W &gt; N fails — there may be no overlap."},
+   {"s":"A 7-node BFT system tolerates 2 Byzantine nodes.","a":true,"e":"3 × 2 + 1 = 7."},
+   {"s":"A signed token can be verified in every service without querying a central database.","a":true,"e":"Checking the signature and expiry with a public or shared key is enough — so tokens scale well."},
+   {"s":"3 replicas in the same data centre fully satisfy the assumption of independent failures.","a":false,"e":"A shared power supply, network or fire takes them down together — the failures are correlated."},
+   {"s":"NIST standards for post-quantum algorithms were published in 2024.","a":true,"e":"FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA) — August 2024."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 8"><script type="application/json">
-  [{"q":"What is the main characteristic that distinguishes a distributed system from a parallel (common memory) system?","o":["Tugons only exchange messages, no shared memory and no common clock","Maximum number of processors","Works only on Linux","No graphical user interface"],"a":0,"e":"A distributed system is a model of communication, independent nodes."},
-   {"q":"N = 3 replikada qaysi kvorum sozlamasi bitta tugun o‘chganda ham yozish va izchil o‘qishni saqlaydi?","o":["W = 2, R = 2","W = 3, R = 1","W = 1, R = 1","W = 1, R = 2"],"a":0,"e":"2 + 2 &gt; 3 and one knot goes off, but there's still 2 left."},
-   {"q":"f = 1 Vizantiya tuguniga bardosh berish uchun kamida nechta tugun kerak?","o":["4","3","2","5"],"a":0,"e":"n ≥ 3f + 1 = 4."},
-   {"q":"Har bir tugun p = 0,99 mavjudlikka ega. 3 tadan kamida 2 tasi kerak bo‘lsa, tizim mavjudligi taxminan qancha?","o":["99,97%","99%","98,01%","97,03%"],"a":0,"e":"3 · 0,99² · 0,01 + 0,99³ ≈ 0,9997."},
-   {"q":"According to the CAP theorem, when a network is partitioned, what does the system have to choose?","o":["One of the sequence or existence","Encryption or Signature","TCP or UDP","Privacy or integrity"],"a":0,"e":"C and A cannot be fully stored together during partition."},
-   {"q":"The login service applies a 5 attempt limit with the local counter at 4 nodes. What is the maximum number of attempts an attacker can get?","o":["20","5","4","9"],"a":0,"e":"Har tugunda 5 tadan: 4 × 5 = 20."},
-   {"q":"Why is time synchronization important in Kerberos?","o":["Timestamps of tickets are checked against a replay attack","Passwords are encrypted with time","To increase network speed","DNS to run"],"a":0,"e":"Tickets will be refused if the time difference is more than allowed."},
-   {"q":"A check that prevents a token assigned to one service from being used in another?","o":["checking the aud (audience) field","Verify the length of token","Logging the IP address","Sahifani yangilash"],"a":0,"e":"Each service receives only the tokens that are assigned to it."},
-   {"q":"What does the Merkle hash tree tell us about comparing replicas?","o":["Enable to find and send only different blocks","Ma’lumotni shifrlashni","Reducing the number of logs","Parolni tiklashni"],"a":0,"e":"Ildizlar mos bo‘lsa — hech narsa yuborilmaydi; farq bo‘lsa — faqat farqli bloklar."},
-   {"q":"A line of defense in the hardware enclave while data is being processed?","o":["Confidential computing (TEE)","Gomomorf shifrlash","SBOM","Rate limiting"],"a":0,"e":"TEE's such as Intel SGX, AMD SEV also protect memory from the provider."}]
+  [{"q":"What mainly distinguishes a distributed system from a parallel (shared memory) one?","o":["Nodes only exchange messages; no shared memory or clock","A large number of processors","It runs only on Linux","It has no graphical interface"],"a":0,"e":"A distributed system is the message passing model with independent nodes."},
+   {"q":"With N = 3 replicas, which quorum setting keeps both writing and consistent reading when one node is down?","o":["W = 2, R = 2","W = 3, R = 1","W = 1, R = 1","W = 1, R = 2"],"a":0,"e":"2 + 2 &gt; 3, and even if one node fails, 2 remain."},
+   {"q":"At least how many nodes are needed to tolerate f = 1 Byzantine node?","o":["4","3","2","5"],"a":0,"e":"n ≥ 3f + 1 = 4."},
+   {"q":"Each node has availability p = 0.99. If at least 2 of 3 are needed, what is the system availability roughly?","o":["99,97%","99%","98,01%","97,03%"],"a":0,"e":"3 · 0,99² · 0,01 + 0,99³ ≈ 0,9997."},
+   {"q":"By the CAP theorem, what must a system choose when the network is partitioned?","o":["Either consistency or availability","Either encryption or signature","Either TCP or UDP","Either confidentiality or integrity"],"a":0,"e":"During a partition you cannot fully keep both C and A."},
+   {"q":"A login service applies a “5 attempts” limit with a local counter on each of 4 nodes. At most how many attempts does an attacker get?","o":["20","5","4","9"],"a":0,"e":"5 on each node: 4 × 5 = 20."},
+   {"q":"Why is time synchronisation important in Kerberos?","o":["Ticket timestamps are checked against replay attacks","Passwords are encrypted depending on time","To increase network speed","So that DNS can work"],"a":0,"e":"If clocks differ more than allowed, tickets are rejected."},
+   {"q":"Which check prevents a token issued for one service from being used at another?","o":["Checking the aud (audience) field","Checking the token length","Logging the IP address","Refreshing the page"],"a":0,"e":"Each service accepts only tokens meant for it."},
+   {"q":"What does a hash tree (Merkle) give when comparing replicas?","o":["It lets you find and send only the differing blocks","It encrypts the data","It reduces the number of nodes","Password reset"],"a":0,"e":"If the roots match, nothing is sent; if they differ, only the differing blocks."},
+   {"q":"Which approach protects data in a hardware enclave even while it is being processed?","o":["Confidential computing (TEE)","Homomorphic encryption","SBOM","Rate limiting"],"a":0,"e":"TEEs such as Intel SGX and AMD SEV protect memory even from the provider."}]
   </script></div>
 </section>
 
@@ -1165,7 +1165,7 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
     <li><b>GPU/HPC part:</b> how are the passwords in your system hashed? Explain in your own words the difference between a fast hash (SHA-256) and a slow hash (bcrypt/Argon2) for an attacker with GPUs (do not quote specific speed figures without a source).</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: a distributed system"><script type="application/json">
-  ["Electronic magazine of the University (servers in 3 branches)","Online tracking system of city buses","Mobile application and microservices of the Bank","Online marketplace (sellers and buyers)","Telemedicine platform (video communication with a doctor or nurse)","Utility payments portal","Warehouse management system of a logistics company","Network of online game servers","Calling a taxi","Electronic library and repository","Cloud platform for smart home devices","Authentication service for the portal of state services"]
+  ["University electronic gradebook (servers at 3 branches)","Online tracking system for city buses","A bank's mobile app and microservices","Online marketplace (sellers and buyers)","Telemedicine platform (doctor–patient video calls)","Utility payments portal","A logistics company's warehouse management system","Network of online game servers","Taxi service","Digital library and repository","Cloud platform for smart home devices","Authentication service for the government services portal"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1509,7 +1509,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/11_SLA_va_kiberxavfsizlik_meyorlari_Taqsimlangan_yoki_bulutli_xi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/11_SLA_va_kiberxavfsizlik_meyorlari_Taqsimlangan_yoki_bulutli_xi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/11_SLA_va_kiberxavfsizlik_meyorlari_Taqsimlangan_yoki_bulutli_xi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/11_SLA_va_kiberxavfsizlik_meyorlari_Taqsimlangan_yoki_bulutli_xi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/11_SLA_va_kiberxavfsizlik_meyorlari_Taqsimlangan_yoki_bulutli_xi.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "pth", "title": "SLA 与网络安全规范。学习分布式或云服务 SLA 文档的主要组成部分。确定对服务质量和安全的要求。在 SLA 范围内规定保密性、可用性、数据保护和事件响应的要求。为给定服务制定包含安全要求的示范 SLA", "lead": "今天你代表安全部门，为大学的云端教学平台与服务商签订SLA。先编写检查SLA文档内容的程序，再计算可用性和错误预算、延迟百分位数、事件响应时限的达标情况、赔偿以及RPO/RTO。最后在SLA构造器中拟定一份包含安全要求的示范SLA，并在Boss关卡中汇总多个区域监控探针的数据，用“多数表决”判定真正的故障。", "duration": "2 个学时（80 分钟）", "goals": ["列举分布式或云服务 SLA 文件的必备章节，并自动检查文件的完整性", "在考虑计划内维护的情况下计算月度可用性和错误预算", "根据不同地区的延迟测量值正确计算全局 p95，并解释“百分位数取平均”的错误", "从事件响应与解决时限、MTTR、RPO/RTO 和赔偿等方面评估 SLA 的履行情况", "把保密性、可用性、数据保护和事件响应要求转化为可度量的 SLA 条款", "按多数规则汇总分布式监控探针的结果，并计算全局可用性"], "plan": ["SLA 与网络安全规范", "学习分布式或云服务 SLA 文件的主要组成部分", "明确对服务质量和安全的要求", "在 SLA 中规定保密性、可用性、数据保护和事件响应要求", "为给定服务编写一份包含安全要求的示范 SLA"], "file": "11_SLA_va_kiberxavfsizlik_meyorlari_Taqsimlangan_yoki_bulutli_xi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "pth", "title": "SLA 与网络安全规范。学习分布式或云服务 SLA 文档的主要组成部分。确定对服务质量和安全的要求。在 SLA 范围内规定保密性、可用性、数据保护和事件响应的要求。为给定服务制定包含安全要求的示范 SLA", "lead": "今天你代表安全部门，为大学的云端教学平台与服务商签订SLA。先编写检查SLA文档内容的程序，再计算可用性和错误预算、延迟百分位数、事件响应时限的达标情况、赔偿以及RPO/RTO。最后在SLA构造器中拟定一份包含安全要求的示范SLA，并在Boss关卡中汇总多个区域监控探针的数据，用“多数表决”判定真正的故障。", "duration": "2课时（80分钟）", "goals": ["列举分布式或云服务 SLA 文件的必备章节，并自动检查文件的完整性", "在考虑计划内维护的情况下计算月度可用性和错误预算", "根据不同地区的延迟测量值正确计算全局 p95，并解释“百分位数取平均”的错误", "从事件响应与解决时限、MTTR、RPO/RTO 和赔偿等方面评估 SLA 的履行情况", "把保密性、可用性、数据保护和事件响应要求转化为可度量的 SLA 条款", "按多数规则汇总分布式监控探针的结果，并计算全局可用性"], "plan": ["SLA 与网络安全规范", "学习分布式或云服务 SLA 文件的主要组成部分", "明确对服务质量和安全的要求", "在 SLA 中规定保密性、可用性、数据保护和事件响应要求", "为给定服务编写一份包含安全要求的示范 SLA"], "file": "11_SLA_va_kiberxavfsizlik_meyorlari_Taqsimlangan_yoki_bulutli_xi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"错误预算（error budget）","d":"SLO 允许的\"缺陷储备\"：每月约43分钟在 99.9% 的 SLO.当预算耗尽时，重点是可持续性而不是新变化 （SRE实践）."},
-   {"t":"Persentil (p95, p99)","d":"95% （99%） 的测量都不会超过这个值. 这是一个比平均水平更公平的延迟指标."},
-   {"t":"补偿 （服务信用）","d":"如果SLO没有执行，客户将收到的部分费用.通常是提供商的唯一财务责任."},
-   {"t":"响应和解决时间","d":"Javob — provayder insidentni qabul qilib, ishga kirishgan vaqt; hal qilish — xizmat tiklangan vaqt. Muhimlik darajasiga (P1–P4) bog‘liq."},
-   {"t":"预定任务窗口","d":"预先公布的维修时间通常会被扣除.SLA应记录其最大持续时间和公告期限."},
-   {"t":"合成监测 （单位）","d":"监视器从不同地区定期向服务发送人工请求. 用户可以通过眼睛来测量可用性."},
-   {"t":"数据所在地 （data residency）","d":"数据存储和处理在哪个国家的服务器上的要求."},
-   {"t":"责任分担（shared responsibility）","d":"云中的提供者 （物理安全，超级视频） 和客户 （帐户，数据，配置） 所保护的模型."}
+   {"t":"错误预算（error budget）","d":"SLO允许的“故障余量”：SLO为99.9%时每月约43分钟。预算耗尽后，重点从发布新变更转向稳定性（SRE实践）。"},
+   {"t":"Persentil (p95, p99)","d":"95%（99%）的测量值不超过该值。用来衡量延迟比平均值更公平。"},
+   {"t":"赔偿（service credit）","d":"未达到SLO时返还给客户的费用比例。通常是服务商唯一的经济责任。"},
+   {"t":"响应时间与解决时间","d":"响应指服务商受理事件并开始处理的时间；解决指服务恢复的时间。取决于严重级别（P1–P4）。"},
+   {"t":"计划维护窗口","d":"提前公布的维护时间——通常不计入可用性。SLA中必须写明其最长时长和提前通知期限。"},
+   {"t":"合成监控（探测）","d":"定期从不同地区向服务发送模拟请求的监控工具。它从用户视角衡量可用性。"},
+   {"t":"数据驻留（data residency）","d":"关于数据在哪个国家境内服务器上存储和处理的要求。"},
+   {"t":"责任分担（shared responsibility）","d":"界定云中哪些由服务商保护（物理安全、虚拟机监控器）、哪些由客户保护（账户、数据、配置）的模型。"}
   ]
   </script></div>
 </section>
@@ -675,10 +675,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">法规依据</span><p>SLA 中的安全条款并非凭空产生：《网络安全法》（2022 年）规定了事件响应和保护关键信息基础设施的义务，《个人数据法》规定了数据保护和存储地点方面的要求；ISO/IEC 20000-1 描述 SLA 管理流程，ISO/IEC 27001、27017 和 27018 则描述应当要求云服务商落实的控制措施。SLA 就是把这些要求变成具体数字的合同。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"如果SLA不限制计划中的工作，提供商可以将任何中断定义为\"计划\".","a":true,"e":"因此，我们会记录窗口的最大持续时间和发布时间."},
-   {"s":"三个区域的p95值均为全球p95.","a":false,"e":"百分比不能取中位数 需要将原始数据或线程组合在一起 （任务3）."},
-   {"s":"补偿通常可以完全弥补业务损失.","a":false,"e":"通常情况下，这只是每月支付的一小部分费用，所以你需要通过保险，备份供应商和架构来降低风险."},
-   {"s":"RPO = 15 daqiqa bo‘lsa, zaxira kamida har 15 daqiqada olinishi kerak.","a":true,"e":"否则，最坏的情况是损失超过RPO."}]
+  [{"s":"如果SLA不限制计划维护，服务商就可以把任何中断都说成“计划内”。","a":true,"e":"因此要写明维护窗口的最长时长、时间和提前通知期限。"},
+   {"s":"三个地区p95值的平均数等于全局p95。","a":false,"e":"百分位数不能取平均——要合并原始数据或直方图（任务3）。"},
+   {"s":"赔偿通常能完全弥补业务损失。","a":false,"e":"它往往只是月费的一部分。因此还要靠保险、备用服务商和架构设计来降低风险。"},
+   {"s":"若RPO = 15分钟，则至少每15分钟备份一次。","a":true,"e":"否则最坏情况下的损失会超过RPO。"}]
   </script></div>
 </section>
 
@@ -702,7 +702,7 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="w-order" data-title="编制 SLA 的步骤" data-desc="请将步骤按逻辑顺序排列。">
   <script type="application/json">
-  ["确定服务及其对业务的重要性","从用户角度选择 SLI","协调SLO值和测量方法","写出安全，事故和恢复条款","确定补偿，豁免和报告程序","签名并定期审查"]
+  ["明确服务及其对业务的重要性","从用户视角选择SLI","商定SLO数值和测量方法","编写安全、事件和恢复条款","确定赔偿、例外情形和报告流程","签署并定期复审"]
   </script></div>
   <div class="w-py" id="py-1" data-title="1. 检查 SLA 的完整性" data-stdin="tavsif mavjudlik unumdorlik qollab kompensatsiya istisnolar hisobot" data-rows="12" data-desc="输入：一行，列出文件中已有章节的代码（用空格分隔）。按表 11.2 的顺序与 12 个必备代码的清单进行比较。先输出 «To‘liqlik: k/12»，然后对每个缺失项输出 «Yetishmaydi: kod»（按表中顺序）；若全部齐备，输出 «SLA to‘liq»。">
   <script type="text/plain" class="kod">
@@ -767,8 +767,8 @@ print(f"Xato byudjeti: {byudjet:.1f} daqiqa, sarflandi: {uzilish}")
 print("SLO bajarildi" if A >= slo else "SLO buzildi")
   </script></div>
   <div class="w-trials" data-title="动手试验：例外条款的影响"><script type="application/json">
-  [{"t":"如果切断标记为\"计划\"","task":"<p>在第1个测试中，将缩25变为计划25.</p>","predict":{"q":"如何改变SLO的结果？","o":["被破坏的 SLO 将变成 完成了","O‘zgarmaydi","Mavjudlik pasayadi","错误预算增加并破坏SLO"],"a":0},"result":"截止时间为30分钟，可以容纳43分钟的预算.","why":"在SLA中，例外的定义是最有争议的地方：限制将断电标记为\"计划\" （预先公布，最大持续时间，仅限夜间窗口）."},
-   {"t":"31 kunlik oy","task":"<p>测试3：31天，SLO为99.95%，停机时间22分钟.</p>","predict":{"q":"Natija?","o":["完成了精心工作 预算22.3分钟","Buzildi","Byudjet 43 daqiqa","Mavjudlik 100 %"],"a":0},"result":"99.951%  0.3分钟高于上限.","why":"预算取决于月份的长度.因此，SLA会在报告期 （日历月或30天滚动窗口） 中写明确的内容."}]
+  [{"t":"当中断被标为“计划内”","task":"<p>在测试1中，把“uzilish 25”这一行改为“reja 25”。</p>","predict":{"q":"SLO结果会怎样变化？","o":["未达标的SLO变成“达标”","保持不变","可用性下降","错误预算增加且SLO被违反"],"a":0},"result":"中断时间剩下30分钟——在43分钟预算之内。","why":"例外情形的定义是SLA中争议最多的部分：把中断认定为“计划内”的权利必须受限（提前通知、最长时长、仅限夜间窗口）。"},
+   {"t":"31天的月份","task":"<p>请看测试3：31天，SLO 99.95%，中断22分钟。</p>","predict":{"q":"Natija?","o":["勉强达标——预算为22.3分钟","Buzildi","预算 43 分钟","可用性100%"],"a":0},"result":"99.951%——比下限高出0.3分钟的余量。","why":"预算取决于月份长度。因此SLA中要明确报告周期（自然月或30天滑动窗口）。"}]
   </script></div>
 
   <h3>延迟：正确合并分布式测量数据</h3>
@@ -941,43 +941,43 @@ print("RTO:", "bajarildi" if tiklash <= rto else "buzildi")
     function build(){
       var o={};['xizmat','prov','slo','hudud','p95','zax','rpo','rto','p1','xabar','shifr','joy','yamoq','audit'].forEach(function(k){o[k]=v(k)});
       var slo=+o.slo, ogoh=[], ball=0, jami=8;
-      if(slo>=99.95&&+o.hudud<2) ogoh.push('有一个区域 '+slo+' % 不真实：在区域内发生故障时，服务会完全停止. 需要至少 2 个区域');
-      if(+o.zax>+o.rpo) ogoh.push('Zaxira oralig‘i ('+o.zax+' daq.) RPO ('+o.rpo+' RPO 不执行.');
-      if(o.xabar==='yoq') ogoh.push('没有报告数据泄露的期限.'); else if(+o.xabar>24) ogoh.push('Sizish haqida '+o.xabar+' soatda xabar — insidentga javob uchun juda kech; ko‘p tashkilotlar 24 soatgacha talab qiladi.');
-      if(o.shifr==='yoq') ogoh.push('不需要加密.'); else if(o.shifr==='yolda') ogoh.push('存储的数据不会被加密. 如果备份或磁盘被盗，则可以使用该数据.');
-      if(o.joy==='xorij') ogoh.push('个人数据在国外  检查"个人数据法"的要求 （对共和国境内存储的要求）.'); else if(o.joy==='yoq') ogoh.push('没有指定数据位置.');
-      if(o.yamoq==='yoq'||+o.yamoq>72) ogoh.push('关键漏洞的修复时间过长或不存在.');
-      if(o.audit==='yoq') ogoh.push('没有客户审计权限 无法检查提供商的承诺.');
-      if(o.p95==='否') ogoh.push('没有延迟SLO.');
+      if(slo>=99.95&&+o.hudud<2) ogoh.push('只靠一个地区无法保证 '+slo+' %：一旦整个地区发生故障，服务会完全中断。至少需要2个地区。');
+      if(+o.zax>+o.rpo) ogoh.push('备份间隔（'+o.zax+' daq.) RPO ('+o.rpo+' 分钟）大于RPO——无法满足RPO。');
+      if(o.xabar==='yoq') ogoh.push('没有规定数据泄露的通知时限。'); else if(+o.xabar>24) ogoh.push('泄露通知时限为 '+o.xabar+' 小时——对事件响应来说太晚了；许多组织要求不超过24小时。');
+      if(o.shifr==='yoq') ogoh.push('没有加密要求。'); else if(o.shifr==='yolda') ogoh.push('静态数据未加密——备份或磁盘一旦被盗，数据就会暴露。');
+      if(o.joy==='xorij') ogoh.push('个人数据存放在境外——请核对《个人数据法》的要求（须在本国境内存储）。'); else if(o.joy==='yoq') ogoh.push('未说明数据存放位置。');
+      if(o.yamoq==='yoq'||+o.yamoq>72) ogoh.push('没有规定修补严重漏洞的时限，或时限过长。');
+      if(o.audit==='yoq') ogoh.push('客户没有审计权——无法核实服务商的承诺。');
+      if(o.p95==='否') ogoh.push('没有性能（延迟）SLO。');
       ball=jami-Math.min(jami,ogoh.length);
-      var shifrM={toliq:'Ma’lumotlar uzatishda TLS 1.2+ (tavsiya TLS 1.3), saqlanganda AES-256 bilan shifrlanadi; kalitlar Mijoz boshqaradigan KMS da saqlanadi.',provayder:'Ma’lumotlar uzatishda TLS 1.2+, saqlanganda AES-256 bilan shifrlanadi; kalitlarni Provayder boshqaradi, kirishlar jurnalga yoziladi.',yolda:'Ma’lumotlar uzatishda TLS 1.2+ bilan shifrlanadi.',yoq:'[ko‘rsatilmagan]'};
-      var joyM={uz:'在乌兹别克斯坦境内的数据中心',xorij:'在外国数据中心',yoq:'[ko‘rsatilmagan]'};
-      var d='XIZMAT KO‘RSATISH DARAJASI TO‘G‘RISIDAGI KELISHUV (SLA)\n'+
-      'Xizmat: '+o.xizmat+'\nProvayder: '+o.prov+'\nMijoz: Andijon davlat universiteti\n\n'+
-      '1. 服务描述. 平台 '+o.hudud+' ta hududda joylashtirish, ishlatish va monitoring qilish.\n'+
-      '2. 可用性. 月度可用性≥ '+slo+' % (30 kunlik oyda ≤ '+ruxsat(slo)+' daqiqa uzilish). Kamida 3 hududdan mustaqil sintetik monitoring bilan o‘lchanadi.\n'+
-      '3. Unumdorlik. '+(o.p95==='否'?'[ko‘rsatilmagan]':'页面响应时间： p95 ≤ '+o.p95+' ms.')+'\n'+
-      '4. Qo‘llab-quvvatlash. 24/7, telefon va tiket tizimi orqali.\n'+
-      '5. 安全事件. 对P1的响应 ≤ '+o.p1+' daqiqa. '+(o.xabar==='yoq'?'数据丢失报告： [未显示].':'如果发现个人数据泄露 ，请通知客户 '+o.xabar+' 在一小时内发送短信.')+' P1 dan keyin 5 ish kunida RCA hisoboti.\n'+
-      '6. 备份和恢复. '+o.zax+' daqiqada; RPO ≤ '+o.rpo+' daqiqa, RTO ≤ '+o.rto+' soat; tiklash sinovi har chorakda.\n'+
-      '7. Ma’lumotlarni himoyalash. '+shifrM[o.shifr]+'\n'+
-      '8. Joylashuv. Ma’lumotlar '+joyM[o.joy]+' saqlanadi; shartnoma tugagach 30 kunda qaytariladi va o‘chiriladi.\n'+
-      '9. Zaifliklar. '+(o.yamoq==='yoq'?'[ko‘rsatilmagan]':'CVSS ≥ 9,0 zaifliklar '+o.yamoq+' 只有几个小时.')+'\n'+
-      '10. Audit. '+(o.audit==='ha'?'Mijoz yiliga bir marta audit o‘tkazish huquqiga ega; Provayder amaldagi ISO/IEC 27001 sertifikatini taqdim etadi.':'[ko‘rsatilmagan]')+'\n'+
-      '11. Kompensatsiya. 99,0–'+slo+' %: 10 %; 95,0–99,0 %: 25 %; 95 % dan past: oylik to‘lovning 100 %.\n'+
-      '12. Istisnolar. Rejalashtirilgan ishlar oyiga ≤ 4 soat, 01:00–05:00 da, 72 soat oldin e’lon; imtihon sessiyasida taqiqlanadi.\n'+
-      '13. Hisobot. Har oy 5-sanagacha SLI hisoboti; har chorakda xizmat ko‘rsatish sifati yig‘ilishi.';
+      var shifrM={toliq:'数据传输时用TLS 1.2+加密（建议TLS 1.3），存储时用AES-256加密；密钥保存在由客户管理的KMS中。',provayder:'数据传输时用TLS 1.2+、存储时用AES-256加密；密钥由服务商管理，访问记入日志。',yolda:'数据传输时用TLS 1.2+加密。',yoq:'[ko‘rsatilmagan]'};
+      var joyM={uz:'在乌兹别克斯坦共和国境内的数据中心',xorij:'在境外数据中心',yoq:'[ko‘rsatilmagan]'};
+      var d='服务级别协议（SLA）\n'+
+      '服务： '+o.xizmat+'\nProvayder: '+o.prov+'\n客户：安集延国立大学\n\n'+
+      '1. 服务说明。在 '+o.hudud+' 个地区部署、运行和监控平台。\n'+
+      '2. 可用性。月度可用性 ≥ '+slo+' %（30天的月份内中断 ≤ '+ruxsat(slo)+' 分钟）。由至少3个地区的独立合成监控进行测量。\n'+
+      '3. 性能。 '+(o.p95==='否'?'[ko‘rsatilmagan]':'页面响应时间p95 ≤ '+o.p95+' ms.')+'\n'+
+      '4. 支持。7×24小时，通过电话和工单系统。\n'+
+      '5. 安全事件。P1响应时间 ≤ '+o.p1+' daqiqa. '+(o.xabar==='yoq'?'数据泄露通知：[未规定]。':'一旦发现个人数据泄露，将在 '+o.xabar+' 小时内书面通知客户。')+' P1事件后5个工作日内提交RCA报告。\n'+
+      '6. 备份与恢复。每隔 '+o.zax+' daqiqada; RPO ≤ '+o.rpo+' daqiqa, RTO ≤ '+o.rto+' 小时备份一次；每季度进行恢复测试。\n'+
+      '7. 数据保护。 '+shifrM[o.shifr]+'\n'+
+      '8. 数据位置。数据存储 '+joyM[o.joy]+' ；合同终止后30天内归还并删除。\n'+
+      '9. 漏洞。 '+(o.yamoq==='yoq'?'[ko‘rsatilmagan]':'CVSS ≥ 9.0的漏洞在 '+o.yamoq+' 小时内修补。')+'\n'+
+      '10. Audit. '+(o.audit==='ha'?'客户有权每年审计一次；服务商提供现行有效的ISO/IEC 27001证书。':'[ko‘rsatilmagan]')+'\n'+
+      '11. Kompensatsiya. 99,0–'+slo+' %：10%；95.0–99.0%：25%；低于95%：月费的100%。\n'+
+      '12. 例外情形。计划维护每月 ≤ 4小时，在01:00–05:00进行，提前72小时公告；考试期间禁止。\n'+
+      '13. 报告。每月5日前提交SLI报告；每季度召开服务质量会议。';
       w.querySelector('.a11-doc').textContent=d;
       w.querySelector('.a11-m div').style.width=(ball/jami*100)+'%';
       var we=w.querySelector('.a11-w'); we.className='a11-w '+(ogoh.length?'bad':'ok');
-      we.textContent='Izchillik: '+ball+'/'+jami+'\n'+(ogoh.length?ogoh.map(function(x){return '! '+x}).join('\n'):'✓没有发现冲突.现在通过"谁在测量，以及如何？"来验证每个项目.');
+      we.textContent='一致性： '+ball+'/'+jami+'\n'+(ogoh.length?ogoh.map(function(x){return '! '+x}).join('\n'):'✓ 未发现矛盾。现在请用“谁来测量、如何测量？”逐条检查。');
     }
     w.addEventListener('input',build); w.addEventListener('change',build); build();
   })();
   </script>
   <div class="w-trials" data-title="在生成器中动手试验"><script type="application/json">
-  [{"t":"To‘rtta to‘qqiz","task":"<p>将SLO提高到99.99%，保持区域数为1.</p>","predict":{"q":"设计师说什么？","o":["只有一个区域是不切实际的警告","Hammasi joyida","Kompensatsiya 0 bo‘ladi","Hujjat yaratilmaydi"],"a":0},"result":"Ogohlantirish chiqadi; ruxsat etilgan uzilish oyiga ≈ 4,3 daqiqa.","why":"一个区域一个通用故障点 （电力，网络，自然灾害）. 高可用性需要分布式架构 （第7讲中的1 − （1 − a） n）."},
-   {"t":"备份和RPO","task":"<p>备份时间60分钟，RPO时间15分钟.</p>","predict":{"q":"Muammo bormi?","o":["是  最坏情况下会丢失 60 分钟的数据","Yo‘q","只有 RTO 的故障","自动修复文档"],"a":0},"result":"没有执行RPO警告.","why":"承诺 （RPO） 与技术可行性 （备份频率） 相匹配."}]
+  [{"t":"四个9","task":"<p>把SLO提高到99.99%，地区数保持为1。</p>","predict":{"q":"构建器会给出什么提示？","o":["单个地区无法实现——给出警告","一切正常","赔偿变为0","不会生成文档"],"a":0},"result":"会出现警告；每月允许中断 ≈ 4.3分钟。","why":"单一地区是单点故障（电力、网络、自然灾害）。高可用性需要分布式架构（第7讲中的1 − (1 − a)ⁿ）。"},
+   {"t":"备份与RPO","task":"<p>把备份间隔设为60分钟，RPO设为15分钟。</p>","predict":{"q":"有问题吗？","o":["会——最坏情况下丢失60分钟的数据","否","只有RTO被违反","文档会自动修正"],"a":0},"result":"“无法满足RPO”的警告。","why":"承诺（RPO）必须与技术能力（备份频率）相符——即任务6中的计算。"}]
   </script></div>
   <h3>定稿示范 SLA</h3>
   <ul class="checklist">
@@ -1044,11 +1044,11 @@ print(f"Global mavjudlik: {A:.2f} %")
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"在 30 日月份 ， 99.9% 的 SLO 错误预算 （没有计划工作）？","o":["43,2 daqiqa","8,76 soat","4,3 daqiqa","432 daqiqa"],"a":0,"e":"43 200 × 0,001 = 43,2."},
-   {"q":"如何计算三个区域的全球p95？","o":["将所有尺寸结合起来并重新计算","得到三个p95的平均值","获取最小的 p95","Medianalarni qo‘shish"],"a":0,"e":"百分比不是线性的."},
-   {"q":"备份每小时一次，RPO 15 分钟.","o":["可能会破坏RPO","RPO bajariladi","RTO buziladi","没有说什么"],"a":0,"e":"最糟糕的情况是60分钟的数据丢失."},
-   {"q":"哪个SLA部门规定了安全事件报告的期限？","o":["事件响应部分","Unumdorlik","Kompensatsiya","Tavsif"],"a":0,"e":"重要程度，回应时间，解决方案和报告时间."},
-   {"q":"在 5 个探测器监控中，如果有多少探测器是0，那么它就是全球断裂.","o":["Kamida 3 ta","Kamida 1 ta","Faqat 5 tasi","Kamida 2 ta"],"a":0,"e":"Yarmidan ko‘pi: 3·2 &gt; 5."}]
+  [{"q":"30天的月份中，99.9% SLO的错误预算是多少（不含计划维护）？","o":["43.2 分钟","8.76小时","4,3 daqiqa","432 daqiqa"],"a":0,"e":"43 200 × 0,001 = 43,2."},
+   {"q":"三个地区的全局p95应如何计算？","o":["合并全部测量值后重新计算","取三个p95的平均值","取最小的p95","把中位数相加"],"a":0,"e":"百分位数不是线性的。"},
+   {"q":"每小时备份一次，RPO为15分钟。结论是什么？","o":["RPO可能被违反","RPO能够满足","RTO被违反","说明不了任何问题"],"a":0,"e":"最坏情况下丢失60分钟的数据。"},
+   {"q":"SLA的哪一部分规定安全事件的通知时限？","o":["事件响应部分","Unumdorlik","Kompensatsiya","Tavsif"],"a":0,"e":"严重级别以及响应、解决和通知时限。"},
+   {"q":"在5个探测点的监控中，几个返回“0”才算全局中断？","o":["至少3个","至少1个","只有全部5个","至少2个"],"a":0,"e":"超过半数：3·2 &gt; 5。"}]
   </script></div>
 </section>
 
@@ -1071,7 +1071,7 @@ print(f"Global mavjudlik: {A:.2f} %")
   <p>课程大纲中的自主学习主题（8学时）：<b>“集群、网格与云计算技术在信息安全中的应用”</b>。</p>
   <p>请结合本次实践，针对你所选题目中的云服务或集群服务完成：（1）服务架构（地区、副本、责任划分）以及由此得出的切合实际的 SLO；（2）借助 SLA 生成器编写一份包含 13 项条款的示范 SLA——所有警告均已消除或说明理由；（3）每个 SLO 的测量方法，以及用任务 2–4 的程序算出的示范月度报告；（4）用 K = 5 个探针和自己编写的 60 分钟数据运行 Boss level 程序，展示多数规则的优势。</p>
   <div class="w-variant" data-title="个人作业：云服务或集群服务"><script type="application/json">
-  ["大学远程教育平台 （LMS）","在线考试和检察官服务","医院电子医疗卡云","银行卡处理集群","国家服务门户网站的后台","为 SOC 提供云端 SIEM服务","在云端存储视频监控档案","电子文档流程SaaS系统","科学计算集群 （HPC） 的租","在线商店和支付门户","物联网传感器数据平台","备份服务 （Backup-as-a-Service）"]
+  ["大学远程教学平台（LMS）","在线考试与监考服务","医院电子病历云","银行卡处理集群","政务服务门户后端","面向SOC的云端SIEM服务","视频监控存档云存储","电子公文流转SaaS系统","科学计算集群（HPC）租赁","网店与支付网关","物联网传感器数据平台","备份即服务（Backup-as-a-Service）"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1268,7 +1268,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1282,7 +1282,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1414,7 +1414,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

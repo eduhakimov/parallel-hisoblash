@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Maqsadli steganaliz","d":"A test that looks for a specific method of concealment (e.g., LSB replacement): chi-square, RS, SPA."},
-   {"t":"Blind steganalizing","d":"Making a pure/stego decision without knowing the algorithm, with lots of statistical cues and a trained classifier."},
-   {"t":"Signature of the file (magic bytes)","d":"The constant bytes at the beginning of a file are: PNG 89 50 4E 47, JPEG FF D8 FF, ZIP 50 4B 03 04."},
-   {"t":"RS guruhlar","d":"If the pixel group inequality (sum of adjacent differences f) increases after LSB rotation, then Regular (R), decreases Singular (S). M and −M are calculated with masks."},
-   {"t":"Xatolar matritsasi","d":"TP (found the stego), FP (said clean stego), TN, FN (missed the stego)."},
-   {"t":"Accuracy and completeness","d":"Precision = TP/(TP+FP) — «stego» deganlarimizning qanchasi to‘g‘ri; Recall = TP/(TP+FN) — stegolarning qanchasini topdik."},
-   {"t":"P_E","d":"Steganalizda keng qo‘llanadigan xatolik: <code>P_E = min (P_FA + P_MD)/2</code> — soxta signal va o‘tkazib yuborish ehtimollari o‘rtachasi. 0,5 — tanga tashlash darajasi."},
-   {"t":"ROC and AUC","d":"Chegara o‘zgarganda TPR va FPR bog‘liqligi grafigi; egri ostidagi yuza (AUC) 1 ga qancha yaqin bo‘lsa, detektor shuncha yaxshi."}
+   {"t":"Maqsadli steganaliz","d":"A test that looks for traces of one specific hiding method (e.g., LSB replacement): chi-square, RS, SPA."},
+   {"t":"Blind steganalysis","d":"Deciding “clean/stego” from many statistical features and a trained classifier, without knowing the algorithm."},
+   {"t":"File signature (magic bytes)","d":"Fixed bytes at the start of a file: PNG — 89 50 4E 47, JPEG — FF D8 FF, ZIP — 50 4B 03 04. A mismatch with the extension is suspicious."},
+   {"t":"RS guruhlar","d":"If the roughness of a pixel group (sum of neighbor differences f) grows after LSB flipping, it is Regular (R); if it falls, Singular (S). Counted with the masks M and −M."},
+   {"t":"Confusion matrix","d":"TP (stego detected), FP (clean called stego), TN, FN (stego missed)."},
+   {"t":"Precision and recall","d":"Precision = TP/(TP+FP) — how many of those we called “stego” are correct; Recall = TP/(TP+FN) — how many of the stego files we found."},
+   {"t":"P_E","d":"An error measure widely used in steganalysis: <code>P_E = min (P_FA + P_MD)/2</code> — the average of the false alarm and missed detection probabilities. 0.5 is coin-toss level."},
+   {"t":"ROC and AUC","d":"A plot of TPR against FPR as the threshold changes; the closer the area under the curve (AUC) is to 1, the better the detector."}
   ]
   </script></div>
 </section>
@@ -674,10 +674,10 @@ code{color:var(--accent)}
     <tr><td>Evaluation</td><td>Accuracy, Precision, Recall, F1, FPR, <code>P_E = (FPR + FNR)/2</code></td><td>the choice of threshold sets the balance of errors</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"F₁(6) = 7 va F₁(7) = 6.","a":true,"e":"F₁ — LSB’ni teskarilash: 6 ⊕ 1 = 7, 7 ⊕ 1 = 6."},
-   {"s":"F₋₁(6) = 5.","a":true,"e":"F₋₁(x) = F₁(x+1) − 1 = F₁(7) − 1 = 6 − 1 = 5. Ya’ni 5 ↔ 6 juftligi."},
+  [{"s":"F₁(6) = 7 and F₁(7) = 6.","a":true,"e":"F₁ is LSB flipping: 6 ⊕ 1 = 7, 7 ⊕ 1 = 6."},
+   {"s":"F₋₁(6) = 5.","a":true,"e":"F₋₁(x) = F₁(x+1) − 1 = F₁(7) − 1 = 6 − 1 = 5. That is, the pair 5 ↔ 6."},
    {"s":"P_E = 0,5 — mukammal detektor.","a":false,"e":"0,5 — tasodifiy taxmin darajasi. Mukammal detektorda P_E = 0."},
-   {"s":"Recall is the ratio of recovered stegos to all stegos.","a":true,"e":"TP/(TP+FN) is used."}]
+   {"s":"Recall is the ratio of detected stego files to all stego files.","a":true,"e":"TP/(TP+FN) is used."}]
   </script></div>
 </section>
 
@@ -926,9 +926,9 @@ print("LSB shubhasi" if (Rm - Sm) - (R - S) > 0.2 * g else "Toza")
       imgs.forEach(function(o,i){ var s=score(o), st=s>=th, real=o.rate>0, card=grid.children[i];
         if(st&&real) TP++; else if(st&&!real) FP++; else if(!st&&!real) TN++; else FN++;
         card.className='a04-c'+(tr?(st===real?' ok':' no'):'');
-        card.querySelector('.a04-i').innerHTML='#'+(i+1)+' <span class="a04-d '+(st?'s':'t')+'">'+(st?'STEGO':'toza')+'</span><br>p̂ = '+o.rs.toFixed(3)+'<br>χ² p = '+o.chi.toFixed(3)+(tr?'<br>haqiqat: '+(o.rate?Math.round(o.rate*100)+'% yuklama':'toza'):''); });
+        card.querySelector('.a04-i').innerHTML='#'+(i+1)+' <span class="a04-d '+(st?'s':'t')+'">'+(st?'STEGO':'toza')+'</span><br>p̂ = '+o.rs.toFixed(3)+'<br>χ² p = '+o.chi.toFixed(3)+(tr?'<br>actual: '+(o.rate?Math.round(o.rate*100)+'% payload':'toza'):''); });
       var acc=(TP+TN)/N, pr=TP+FP?TP/(TP+FP):0, rc=TP+FN?TP/(TP+FN):0, fpr=FP+TN?FP/(FP+TN):0, f1=pr+rc?2*pr*rc/(pr+rc):0, pe=(fpr+(1-rc))/2;
-      w.querySelector('.a04-met').textContent='Xatolar matritsasi:\n            haqiqatan stego  haqiqatan toza\n «stego»          TP = '+TP+'          FP = '+FP+'\n «toza»           FN = '+FN+'          TN = '+TN+
+      w.querySelector('.a04-met').textContent='Confusion matrix:\n            actually stego   actually clean\n “stego”          TP = '+TP+'          FP = '+FP+'\n «toza»           FN = '+FN+'          TN = '+TN+
         '\n\nAccuracy  = '+acc.toFixed(3)+'\nPrecision = '+pr.toFixed(3)+'\nRecall    = '+rc.toFixed(3)+'\nF1        = '+f1.toFixed(3)+'\nFPR       = '+fpr.toFixed(3)+'\nP_E       = '+pe.toFixed(3);
       roc(th);
     }
@@ -953,7 +953,7 @@ print("LSB shubhasi" if (Rm - Sm) - (R - S) > 0.2 * g else "Toza")
       bars.forEach(function(b){ var x=Lp+(cv.width-Lp-10)*b[1]/T1, ww=Math.max(2,(cv.width-Lp-10)*b[2]/T1-1), y=6+b[0]*rowH;
         cx.fillStyle=imgs[b[3]].rate>0?'rgba(251,113,133,.7)':'rgba(34,227,160,.7)'; cx.fillRect(x,y,ww,rowH-4); cx.fillStyle='#05080F'; if(ww>14) cx.fillText('#'+(b[3]+1),x+2,y+rowH/2+1); });
       cx.strokeStyle='#FBBF24'; var xm=Lp+(cv.width-Lp-10)*Tp/T1; cx.beginPath(); cx.moveTo(xm,2); cx.lineTo(xm,cv.height-14); cx.stroke(); cx.fillStyle='#FBBF24'; cx.fillText('makespan',Math.min(xm+3,cv.width-60),cv.height-4);
-      w.querySelector('.a04-pm').textContent='Ketma-ket (1 ishchi): '+T1.toFixed(2)+' ms   |   '+P+' ishchi, '+(sch==='dyn'?'dinamik':'statik')+': '+Tp.toFixed(2)+' ms\nTezlanish S = '+(T1/Tp).toFixed(2)+'×, samaradorlik E = '+(100*T1/Tp/P).toFixed(0)+'% (Coefficient of time actual measurement × image size.)';
+      w.querySelector('.a04-pm').textContent='Sequential (1 worker): '+T1.toFixed(2)+' ms   |   '+P+' ishchi, '+(sch==='dyn'?'dinamik':'statik')+': '+Tp.toFixed(2)+' ms\nSpeedup S = '+(T1/Tp).toFixed(2)+'×, efficiency E = '+(100*T1/Tp/P).toFixed(0)+'%. (Times are a real measurement × an image size factor.)';
     }
     ['.a04-det','.a04-t','.a04-truth'].forEach(function(s){ var e=w.querySelector(s); e.addEventListener('input',upd); e.addEventListener('change',upd); });
     w.querySelector('.a04-lsb').addEventListener('change',drawThumbs);
@@ -1137,11 +1137,11 @@ print("O‘tkazib yuborildi:", ", ".join(otkazildi) if otkazildi else "yo‘q")
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"«mushuk.jpg» fayli 50 4B 03 04 baytlari bilan boshlanadi. Xulosa?","o":["This is actually a ZIP archive extension mask","Oddiy JPEG","Shikastlangan PNG","PDF hujjat"],"a":0,"e":"50 4B 03 04 — ZIP imzosi; JPEG FF D8 FF bilan boshlanadi."},
-   {"q":"What is the case for an image that has LSB in RS analysis?","o":["R₋M − S₋M oshadi, R_M − S_M kamayadi","They 'll both be equal","R_M keskin oshadi","S₋M oshadi"],"a":0,"e":"F1 increases the probability of slipping, and F−1 decreases the likelihood of slipping."},
+  [{"q":"The file “mushuk.jpg” starts with the bytes 50 4B 03 04. Your conclusion?","o":["It is really a ZIP archive — the extension is a disguise","Ordinary JPEG","Shikastlangan PNG","PDF document"],"a":0,"e":"50 4B 03 04 is the ZIP signature; a JPEG starts with FF D8 FF."},
+   {"q":"In RS analysis, which situation is typical of an image with LSB embedding?","o":["R₋M − S₋M grows, R_M − S_M shrinks","The two remain equal","R_M grows sharply","S₋M grows"],"a":0,"e":"Under F₁ the chance of smoothing increases, while under F₋₁ it is the opposite."},
    {"q":"TP = 4, FP = 1, FN = 2, TN = 5. Recall?","o":["0,667","0,8","0,833","0,5"],"a":0,"e":"4/(4+2) ≈ 0,667."},
-   {"q":"In the same situation, P_E?","o":["≈ 0,25","≈ 0,1","≈ 0,5","≈ 0,33"],"a":0,"e":"FPR = 1/6 ≈ 0,167, FNR = 2/6 ≈ 0,333 → (0,167 + 0,333)/2 = 0,25."},
-   {"q":"Which layout is usually better when images are of different sizes?","o":["Dynamic (general sequence)","Statik (round-robin)","Bitta ishchi","Farqi yo‘q"],"a":0,"e":"The unemployed worker immediately gets a new job the load balances."}]
+   {"q":"P_E in this same situation?","o":["≈ 0,25","≈ 0,1","≈ 0,5","≈ 0,33"],"a":0,"e":"FPR = 1/6 ≈ 0,167, FNR = 2/6 ≈ 0,333 → (0,167 + 0,333)/2 = 0,25."},
+   {"q":"Which scheduling is usually better when image sizes differ?","o":["Dynamic (shared queue)","Static (round-robin)","One worker","It makes no difference"],"a":0,"e":"A freed worker takes new work at once, so the load gets balanced."}]
   </script></div>
 </section>
 
@@ -1168,7 +1168,7 @@ print("O‘tkazib yuborildi:", ", ".join(otkazildi) if otkazildi else "yo‘q")
     <li>Build the confusion matrix, Precision, Recall, P_E and the ROC curve (with AUC) for the results.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Chi-square (PoV) detector, sequential LSB loading of 10100%","RS analysis (load estimate with full formula)","Pair inequality + boundary optimization","Scanner of the file structure: bytes after IEND/EOF, 10 000 files","Signature extension mismatch scanner, parallel across the directory","Classifier of the nearest center (3 characters)","k-NN klassifikatori (k = 5) va kross-validatsiya","Determining the LSB fit (±1) load: which characters work?","Keyed random LSB: comparing the efficiency of xi-square and RS","Static and dynamic scheduling: 500 images of various sizes","Map-reduce: characters (map) and decision + report (reduce)","Ensemble of detectors: majority voting and P_E"]
+  ["Chi-square (PoV) detector, sequential LSB payload 10–100%","RS analysis (payload estimate with the full formula)","Pair roughness + threshold optimization","File structure scanner: bytes after IEND/EOF, 10,000 files","Signature ↔ extension mismatch scanner, parallel across a directory","Nearest centroid classifier (3 features)","k-NN classifier (k = 5) with cross-validation","Detecting an LSB matching (±1) payload: which features work?","Keyed random LSB: compare the effectiveness of chi-square and RS","Static vs. dynamic scheduling: 500 images of different sizes","Map-reduce: features (map) and decision + report (reduce)","Ensemble of detectors: majority voting and P_E"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1512,7 +1512,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

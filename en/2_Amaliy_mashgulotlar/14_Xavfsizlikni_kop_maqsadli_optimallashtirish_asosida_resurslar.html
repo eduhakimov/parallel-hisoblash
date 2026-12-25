@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Qaror o‘zgaruvchisi","d":"The value selected as the result of optimization: xj j-the provider where the workload is located."},
-   {"t":"Maqsad funksiyasi","d":"The metric that is minimized or maximized: cost, risk, delay, availability."},
-   {"t":"Qat’iy cheklov","d":"It's a condition that any solution must satisfy: degree of trust, residency, capacity, wall of interest."},
-   {"t":"Min-max normallashtirish","d":"f̂ = (f − f_min) / (f_max − f_min): turli birlikdagi mezonlarni [0; 1] oralig‘iga keltirish."},
-   {"t":"ε-cheklov usuli","d":"One criterion is minimized, the others are limited: Let risk ≤ ε, minimize cost."},
-   {"t":"TOPSIS","d":"The method of choosing the nearest to an ideal solution and the farthest from a worst-case solution (Hwang and Yoon, 1981)."},
-   {"t":"Gipervolyum (hypervolume)","d":"The size of the dominated area between the front and the selected negative point. Front is larger, better."},
-   {"t":"Island model","d":"Divide the search into several independent populations (intervals) and run them in parallel on different processors."}
+   {"t":"Decision variable","d":"The value chosen by the optimization: xⱼ is the provider where workload j is placed."},
+   {"t":"Objective function","d":"A metric to be minimized or maximized: price, risk, latency, availability."},
+   {"t":"Hard constraint","d":"A condition every solution must satisfy: trust level, residency, capacity, ethical wall."},
+   {"t":"Min-max normalization","d":"f̂ = (f − f_min) / (f_max − f_min): bringing criteria in different units into the range [0; 1]."},
+   {"t":"ε-constraint method","d":"One criterion is minimized and the others are bounded: “keep risk ≤ ε and minimize price”."},
+   {"t":"TOPSIS","d":"A method that picks the option closest to the ideal solution and farthest from the worst one (Hwang and Yoon, 1981)."},
+   {"t":"Gipervolyum (hypervolume)","d":"The size of the region dominated between the front and a chosen reference (bad) point. The bigger it is, the better the front."},
+   {"t":"Island model","d":"Splitting the search into several independent populations (islands) and running them in parallel on different processors."}
   ]
   </script></div>
 </section>
@@ -674,10 +674,10 @@ code{color:var(--accent)}
     <tr><td>Hypervolume (2D)</td><td>HV = Σ (x<sub>i+1</sub> − xᵢ) · (r<sub>y</sub> − yᵢ)</td><td>the front is sorted by x, x<sub>k+1</sub> = r<sub>x</sub></td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"(narx 170, xavf 30) yechim (narx 170, xavf 30) yechimni dominatsiya qiladi.","a":false,"e":"Equivalent solutions don't dominate each other -- you need at least one significant improvement."},
-   {"s":"In a weighted sum without normalization, the price in million soums is heavier than the delay in ms.","a":true,"e":"A large number of criteria determines the outcome and is therefore normalized."},
-   {"s":"TOPSIS da C = 1 yechim ideal nuqtaning o‘zi.","a":true,"e":"d⁺ = 0 bo‘lsa, C = 1."},
-   {"s":"The smaller the hypervolume, the better the front.","a":false,"e":"On the contrary, the farther away from a frontal pivot point that area dominates, the better."}]
+  [{"s":"The solution (price 170, risk 30) dominates the solution (price 170, risk 30).","a":false,"e":"Equal solutions do not dominate each other — at least one strict improvement is needed."},
+   {"s":"In a weighted sum without normalization, a price in million soum “outweighs” a latency in ms.","a":true,"e":"The criterion with large numbers would decide the result, so values are normalized."},
+   {"s":"In TOPSIS a solution with C = 1 is the ideal point itself.","a":true,"e":"If d⁺ = 0, then C = 1."},
+   {"s":"The smaller the hypervolume, the better the front.","a":false,"e":"The opposite: the larger the region a front dominates away from the reference point, the better."}]
   </script></div>
 </section>
 
@@ -712,7 +712,7 @@ code{color:var(--accent)}
 
   <h3>Independent tasks</h3>
   <div class="w-match" data-title="1. Model element and example"><script type="application/json">
-  [["Qaror o‘zgaruvchisi","x₃ = P2 — do‘kon global bulutga joylashadi"],["Strict restriction (residency)","The clinic is only available in P1 or P3"],["The strict limitation (sequence)","The total load in P3 does not exceed 6"],["The BrewerNash is strictly limited","Banking and insurance at various providers"],["The target function (security)","Σ load · (6 − confidence) + fine for co-location"],["The target function (responsibility)","Average load delay (ms)"]]
+  [["Decision variable","x₃ = P2 — the store is placed in the global cloud"],["Hard constraint (residency)","The clinic is on P1 or P3 only"],["Hard constraint (capacity)","The total load on P3 is at most 6"],["Hard constraint (Brewer–Nash)","Bank and insurance are on different providers"],["Objective function (security)","Σ load · (6 − trust) + co-location penalty"],["Objective function (performance)","Load-weighted average latency (ms)"]]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="2. Checking and scoring an allocation" data-stdin="P3 P1 P1 P1 P4" data-rows="30" data-desc="Input: 5 providers on one line (for Bank, Clinic, Shop, Insurance, Analytics). Print the violations in this order: for each workload «ISHONCH: nom» and «REZIDENTLIK: nom»; for each provider (P1..P4), if its capacity is exceeded, «SIG‘IM: Pk (yuk/sig‘im)»; for each pair «DEVOR: nom1 va nom2». If there is a violation, print «Taqsimot yaroqsiz» at the end. Otherwise print «Narx: N», «Xavf: X», «Kechikish: K ms» (1 decimal place).">
@@ -813,9 +813,9 @@ print("Eng yaxshi:", eng[0])
   </script></div>
 
   <div class="w-quiz" data-title="4. Classify the criterion correctly"><script type="application/json">
-  [{"q":"Bank information is only available from an ISO/IEC 27001 certified provider.","o":["qat’iy cheklov","minimallashtiriladigan mezon","maksimallashtiriladigan mezon","ahamiyatsiz"],"a":0,"e":"If it doesn't, the solution is useless."},
-   {"q":"What is the criterion for having an SLA (99.5%, 99.9%, 99.95%)?","o":["Maximized (or −minimized)","Minimallashtiriladigan","Always restrict","Mezon emas"],"a":0,"e":"The minus sign or (100 − A) is used to bring down the minimization."},
-   {"q":"What group does the number of migrations fall into?","o":["Cost and safety (every move transmission risk)","Faqat unumdorlik","Faqat QoS","Hech qaysi"],"a":0,"e":"Transfer is both a money and an inter-provider transfer risk (Procedure 13)."}]
+  [{"q":"“Bank data only on a provider with an ISO/IEC 27001 certificate” — this is…","o":["a hard constraint","criterion to be minimized","criterion to be maximized","ahamiyatsiz"],"a":0,"e":"If it is not met, the solution is invalid."},
+   {"q":"What kind of criterion is SLA availability (99.5%, 99.9%, 99.95%)?","o":["One to maximize (or −availability is minimized)","Minimallashtiriladigan","Always a constraint","Not a criterion"],"a":0,"e":"To turn it into minimization, use a minus sign or (100 − A)."},
+   {"q":"Which group does the number of migrations belong to?","o":["Cost and security (each move carries transfer risk)","Performance only","QoS only","None of them"],"a":0,"e":"A move costs money and also carries a risk in transfer between providers (practical class 13)."}]
   </script></div>
 </section>
 
@@ -857,8 +857,8 @@ print("Eng yaxshi:", eng[0])
     var PN=['P1','P2','P3','P4'], P=[[3,10,8,7,'UZ'],[5,16,45,10,'XO'],[4,22,5,6,'UZ'],[4,14,25,6,'XO']];
     var W=[['Bank',3,4,true,'moliya'],['Klinika',2,3,true,'tibbiyot'],['Shop',3,2,false,'savdo'],['Insurance',2,3,false,'moliya'],['Analitika',2,2,false,'ilm']];
     function check(x){ var b=[], load=[0,0,0,0];
-      W.forEach(function(t,j){ var p=P[x[j]]; if(p[0]<t[2]) b.push('ISHONCH: '+t[0]); if(t[3]&&p[4]!=='UZ') b.push('REZIDENTLIK: '+t[0]); load[x[j]]+=t[1]; });
-      load.forEach(function(l,i){ if(l>P[i][3]) b.push('SIG‘IM: '+PN[i]+' ('+l+'/'+P[i][3]+')'); });
+      W.forEach(function(t,j){ var p=P[x[j]]; if(p[0]<t[2]) b.push('ISHONCH: '+t[0]); if(t[3]&&p[4]!=='UZ') b.push('RESIDENCY: '+t[0]); load[x[j]]+=t[1]; });
+      load.forEach(function(l,i){ if(l>P[i][3]) b.push('CAPACITY: '+PN[i]+' ('+l+'/'+P[i][3]+')'); });
       for(var a=0;a<5;a++) for(var c=a+1;c<5;c++) if(W[a][4]===W[c][4]&&x[a]===x[c]) b.push('DEVOR: '+W[a][0]+' va '+W[c][0]);
       return b; }
     function f(x){ var n=0,r=0,k=0,s=0,j2=0; W.forEach(function(t,j){ var p=P[x[j]]; n+=t[1]*p[1]; r+=t[1]*(6-p[0]); k+=t[1]*p[2]; s+=t[1]; });
@@ -885,24 +885,24 @@ print("Eng yaxshi:", eng[0])
       var h='<g font-family="JetBrains Mono, monospace" font-size="10" fill="#A6C3BA"><line x1="45" y1="290" x2="410" y2="290" stroke="#3B5560"/><line x1="45" y1="290" x2="45" y2="18" stroke="#3B5560"/>';
       for(var g=X0;g<=X1;g+=20) h+='<text x="'+sx(g)+'" y="304" text-anchor="middle">'+g+'</text>';
       for(var q=Y0;q<=Y1;q+=7) h+='<text x="40" y="'+(sy(q)+3)+'" text-anchor="end">'+q+'</text>';
-      h+='<text x="228" y="318" text-anchor="middle">price (million soums / month) →</text><text x="12" y="150" transform="rotate(-90 12 150)" text-anchor="middle">the risk →</text></g>';
+      h+='<text x="228" y="318" text-anchor="middle">price (million soum/month) →</text><text x="12" y="150" transform="rotate(-90 12 150)" text-anchor="middle">risk →</text></g>';
       var fp=ALL.filter(function(s){return s.front;}).map(function(s){return s.v;}).sort(function(a,c){return a[0]-c[0];});
       var d=''; fp.forEach(function(p,i){ d+=(i?' L':'M')+sx(p[0])+' '+sy(p[1]); }); h+='<path d="'+d+'" fill="none" stroke="#22E3A0" stroke-dasharray="4 3"/>';
       ALL.forEach(function(s){ h+='<circle cx="'+sx(s.v[0])+'" cy="'+sy(s.v[1])+'" r="'+(s.front?5:4)+'" fill="'+(s.front?'#22E3A0':'#5B7380')+'" fill-opacity=".8"/>'; });
       if(!b.length) h+='<circle cx="'+sx(v[0])+'" cy="'+sy(v[1])+'" r="10" fill="none" stroke="#FBBF24" stroke-width="2.5"/>';
       w.querySelector('.a14-svg').innerHTML=h;
-      if(b.length) t='Yaroqsiz taqsimot:\n  '+b.join('\n  ');
+      if(b.length) t='Invalid allocation:\n  '+b.join('\n  ');
       else { var me=ALL.filter(function(s){return s.x.join()===cur.join();})[0], dl=ALL.filter(function(s){return dom(s.v,v);});
-        t='Narx: '+v[0]+' mln so‘m/oy\nXavf: '+v[1]+'\nKechikish: '+v[2]+' ms\n'+(me.front?'Pareto-optimal (cost risk) ✓':'Dominatsiya qilinadi: '+dl.length+' ta yechim yaxshiroq.\nMasalan: '+dl[0].x.map(function(i){return PN[i];}).join(' ')+' → '+dl[0].v[0]+' / '+dl[0].v[1]); }
-      w.querySelector('.a14-out').textContent=t+'\n\nRuxsat etilgan: '+ALL.length+' / 1024 · frontda: '+ALL.filter(function(s){return s.front;}).length;
+        t='Narx: '+v[0]+' million soum/month\nRisk: '+v[1]+'\nLatency: '+v[2]+' ms\n'+(me.front?'Pareto-optimal (price–risk) ✓':'Dominated: '+dl.length+' better solution(s).\nFor example: '+dl[0].x.map(function(i){return PN[i];}).join(' ')+' → '+dl[0].v[0]+' / '+dl[0].v[1]); }
+      w.querySelector('.a14-out').textContent=t+'\n\nFeasible: '+ALL.length+' / 1024 · frontda: '+ALL.filter(function(s){return s.front;}).length;
     }
     draw();
   })();
   </script>
   <div class="w-trials" data-title="Experiment with the optimiser"><script type="application/json">
-  [{"t":"How many constraints are there?","task":"<p>Read the number Allowed at the bottom of the panel.</p>","predict":{"q":"How many of the 1024 options pass all constraints?","o":["69 ta","1024 ta","512 ta","5 ta"],"a":0},"result":"69 ta (taxminan 7%).","why":"The security constraints narrow the search area dramatically: the bank only goes down to P3 (trust 4 and UZ), the clinic P1 or P3, capacity and wall also filters extra."},
-   {"t":"Arzondan xavfsizgacha","task":"<p>Cheapest, then click the button Most secure.</p>","predict":{"q":"How much extra cost per month would it take to bring the risk down from 37 to 23?","o":["30 mln so‘m","5 mln so‘m","100 mln so‘m","Hech qancha"],"a":0},"result":"164 → 194 million soums: +30 million soums / month, the risk is -14 points.","why":"This is the basic number presented to management: each point of risk costs ~2 million soums on average. Across the front, this price varies: one point of risk in some steps costs 1 million soums and 6 million soums in others (e.g., 182 → 188). Finding the cheapest steps is the main task of the analyst."},
-   {"t":"TOPSIS tanlovi","task":"<p>Click TOPSIS and find the result on the graph.</p>","predict":{"q":"Does the TOPSIS solution lie on the cost/risk front?","o":["No it was selected for the third criterion (delay)","Yes, always","U yaroqsiz yechim","It ' s the same thing as the cheapest solution ."],"a":0},"result":"TOPSIS: P3 P1 P3 P1 P4 → price 200, risk 32, delay 9.3 ms price is outside the danger front.","why":"TOPSIS took into account all three criteria, including latency. At 3 criteria, this solution appears to be Pareto-optimal; at 2 criteria, it seems to dominate the graph."}]
+  [{"t":"How much do the constraints “eat”?","task":"<p>Read the “Feasible” number at the bottom of the panel.</p>","predict":{"q":"How many of the 1,024 options pass all constraints?","o":["69 ta","1024 ta","512 ta","5 ta"],"a":0},"result":"69 (about 7%).","why":"Security constraints sharply narrow the search space: the bank goes only to P3 (trust 4 and UZ), the clinic to P1 or P3, and capacity and the wall filter further. That is why in real problems constraints come first, then optimization."},
+   {"t":"From cheapest to safest","task":"<p>Press “Cheapest”, then “Safest”.</p>","predict":{"q":"How much extra per month does reducing risk from 37 to 23 cost?","o":["30 million soum","5 million soum","100 million soum","None at all"],"a":0},"result":"164 → 194 million soum: +30 million soum/month, risk −14 points.","why":"This is the key figure to present to management: “each point of risk costs about 2 million soum on average”. Along the front this price is not constant: in some steps a point of risk costs 1 million soum, in others 6 million (e.g., 182 → 188). Finding the “cheapest” steps is the analyst's main task."},
+   {"t":"TOPSIS tanlovi","task":"<p>Press “TOPSIS” and find the result on the chart.</p>","predict":{"q":"Does the TOPSIS solution lie on the price–risk front?","o":["No — it was chosen thanks to a third criterion (latency)","Yes, always","It is an invalid solution","It is the same as the cheapest solution"],"a":0},"result":"TOPSIS: P3 P1 P3 P1 P4 → price 200, risk 32, latency 9.3 ms — off the price–risk front.","why":"TOPSIS took all three criteria into account (latency too). With 3 criteria this solution is Pareto-optimal, but on a 2-criteria chart it looks dominated. Lesson: always state clearly which criteria you built the front on."}]
   </script></div>
 
   <h3>Independent tasks</h3>
@@ -1058,7 +1058,7 @@ print("Yaxshiroq: A" if ha > hb else "Yaxshiroq: B" if hb > ha else "Teng")
   <div class="callout warn"><span class="ct">Attention</span><p>Hypervolume depends on the reference point: it must be chosen <b>the same</b> for all the sets being compared and slightly worse than any solution. HV values obtained with different reference points cannot be compared.</p></div>
 
   <div class="w-match" data-title="8. Indicator → what it measures"><script type="application/json">
-  [["Price (million soums / month)","Efficiency: the financial cost"],["Xavf balli","Security: provider trust and co-location"],["O‘rtacha kechikish","Productivity: the user experience"],["Gipervolyum","Quality of the entire front: proximity and coverage combined"],["Number of front points","The variety of compromises presented to the decision maker"],["Share of authorized","How strict the restrictions are"]]
+  [["Price (million soum/month)","Efficiency: financial cost"],["Xavf balli","Security: provider trust and co-location"],["Average latency","Performance: user experience"],["Gipervolyum","Quality of the whole front: closeness and coverage together"],["Number of front points","The variety of trade-offs offered to the decision maker"],["Share of feasible options","How strict the constraints are"]]
   </script></div>
 </section>
 
@@ -1167,11 +1167,11 @@ print(f"Gipervolyum: {hv(G) if G else 0} / {hv(H)}")
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"The price went from 164 to 176 and the risk went from 37 to 29.","o":["1,5 mln so‘m","12 mln so‘m","8 mln so‘m","0,67 mln so‘m"],"a":0,"e":"12 / 8 = 1,5 mln so‘m/ball."},
-   {"q":"ε-cheklov usulida ε = 22 bo‘lsa va hech bir ruxsat etilgan yechim xavfi 22 dan kichik bo‘lmasa?","o":["No solution ε needs to be mitigated or a new measure","The cheapest solution","The danger is automatically set to 22","Restrictions are ignored"],"a":0,"e":"The requirement is not met with current providers."},
-   {"q":"What is the range of C in TOPSIS?","o":["[0; 1]","[−1; 1]","[0; ∞)","Faqat 0 yoki 1"],"a":0,"e":"C = d⁻ / (d⁺ + d⁻)."},
-   {"q":"What must be the same in hypervolume to compare two algorithm fronts?","o":["Tayanch nuqta","Nuqtalar soni","Algoritm tezligi","Rang"],"a":0,"e":"Different reference points are not comparable to HV."},
-   {"q":"In the island model, what do you do to get a global front?","o":["A front is a combination of local fronts","Select the island with most points","Getting the average of local fronts","Getting the first island result"],"a":0,"e":"Reduce: union → front."}]
+  [{"q":"Price rose from 164 to 176 and risk fell from 37 to 29. What is the “price” of this trade-off per point of risk?","o":["1.5 million soum","12 million soum","8 million soum","0.67 million soum"],"a":0,"e":"12 / 8 = 1.5 million soum per point."},
+   {"q":"In the ε-constraint method, what if ε = 22 and no feasible solution has risk below 22?","o":["No solution — relax ε or find a new measure","The cheapest solution comes out","The risk automatically becomes 22","The constraints are ignored"],"a":0,"e":"The requirement cannot be met with the current providers."},
+   {"q":"In which range does the C value lie in TOPSIS?","o":["[0; 1]","[−1; 1]","[0; ∞)","Only 0 or 1"],"a":0,"e":"C = d⁻ / (d⁺ + d⁻)."},
+   {"q":"To compare the fronts of two algorithms by hypervolume, what must be the same?","o":["Reference point","The number of points","Algorithm speed","Color"],"a":0,"e":"HV values with different reference points are not comparable."},
+   {"q":"What is done in the island model to get the global front?","o":["The front is computed from the union of the local fronts","The island with the most points is chosen","The local fronts are averaged","The first island's result is taken"],"a":0,"e":"Reduce: union → front."}]
   </script></div>
 </section>
 
@@ -1194,7 +1194,7 @@ print(f"Gipervolyum: {hv(G) if G else 0} / {hv(H)}")
   <p>Independent study topic from the course syllabus (6 hours): <b>“Developing parallel algorithms and methods for parallelising problems”</b>.</p>
   <p>Complete the following in connection with this practical: (1) for the scenario in your variant, build a model with at least 5 workloads and 3–4 providers (constraints, 3 criteria); (2) find the front by exhaustive search and compare the ε-constraint and TOPSIS solutions in the form of Table 14.5; (3) <b>parallelisation part:</b> compare two ways of dividing the search space (by index ranges and by islands/random samples) in terms of decomposition, communication (passing local fronts), load balance and the sequential part (reduce); use Amdahl’s law to estimate the expected speedup for K = 2, 4, 8, and run the Boss level program on your computer with <code>multiprocessing.Pool</code> to measure the actual time.</p>
   <div class="w-variant" data-title="Individual assignment: an allocation scenario"><script type="application/json">
-  ["Three bank branch systems + payment gateway + analytics","Network of hospitals: EHR, laboratory, telemedicine and reserve","University: LMS, exam system, academic cluster, library and post office","Online shop: showcase, payment, store, recommendations and logs","The state portal: authentication, appeals, archives and statistics","Logistics: follow-up, routing, customer cabinet, invoicing","Telecom: billing, CRM, SMS gateway and network monitoring","Insurance: policies, claims, fraud analysis and the customer portal","Media: video storage, transcoding, CDN, and subscriptions","Energy: SCADA reporting, billing and forecasting, customer portal","Educational platform: video lessons, tests, payments and analytics","Smart city: camera archives, transportation and parking fees"]
+  ["Systems of three bank branches + payment gateway + analytics","Hospital network: EHR, laboratory, telemedicine, backup","University: LMS, exam system, research cluster, library, email","Online store: storefront, payment, warehouse, recommendations, logs","Government portal: authentication, appeals, archive, statistics","Logistics: tracking, routing, customer account, invoicing","Telecom: billing, CRM, SMS gateway, network monitoring","Insurance: policies, claims, fraud analysis, customer portal","Media: video storage, transcoding, CDN, subscriptions","Energy: SCADA reports, billing, forecasting, customer portal","Education platform: video lessons, tests, payments, analytics","Smart city: camera archive, transport, parking payment, dispatch"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1537,7 +1537,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

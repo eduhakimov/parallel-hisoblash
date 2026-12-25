@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "pth", "title": "分析并行与分布式系统中的安全威胁。识别并分类分布式系统的安全威胁。发现系统组件中的漏洞并评估潜在的攻击向量。分析影响机密性、完整性和可用性的威胁。针对已识别的威胁制定相应的防护措施", "lead": "今天你扮演威胁建模者（threat modeler）。针对大学的分布式日志分析平台“UniLog”，你将阅读数据流图，按STRIDE对威胁分类，在CVSS计算器中评估漏洞，建立风险矩阵，并通过合并来自多个节点的日志发现分布式密码攻击。最后制定一份计算残余风险的防护方案。", "duration": "2 个学时（80 分钟）", "goals": ["区分威胁、漏洞、攻击向量和风险等概念，并运用威胁建模流程", "按 STRIDE 识别并分类数据流图（DFD）各元素面临的威胁", "根据开放端口和CVSS v3.1向量评估组件漏洞", "用风险矩阵分析威胁对机密性、完整性和可用性的影响", "通过合并多个节点的日志（map-reduce）发现分布式攻击", "为威胁选择防护措施并计算剩余风险"], "plan": ["分析并行与分布式系统中的安全威胁", "识别并分类分布式系统面临的安全威胁", "识别系统组件中的漏洞并评估潜在攻击向量", "分析影响机密性、完整性和可用性的威胁", "针对已识别的威胁制定相应防护措施"], "file": "02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "pth", "title": "分析并行与分布式系统中的安全威胁。识别并分类分布式系统的安全威胁。发现系统组件中的漏洞并评估潜在的攻击向量。分析影响机密性、完整性和可用性的威胁。针对已识别的威胁制定相应的防护措施", "lead": "今天你扮演威胁建模者（threat modeler）。针对大学的分布式日志分析平台“UniLog”，你将阅读数据流图，按STRIDE对威胁分类，在CVSS计算器中评估漏洞，建立风险矩阵，并通过合并来自多个节点的日志发现分布式密码攻击。最后制定一份计算残余风险的防护方案。", "duration": "2课时（80分钟）", "goals": ["区分威胁、漏洞、攻击向量和风险等概念，并运用威胁建模流程", "按 STRIDE 识别并分类数据流图（DFD）各元素面临的威胁", "根据开放端口和CVSS v3.1向量评估组件漏洞", "用风险矩阵分析威胁对机密性、完整性和可用性的影响", "通过合并多个节点的日志（map-reduce）发现分布式攻击", "为威胁选择防护措施并计算剩余风险"], "plan": ["分析并行与分布式系统中的安全威胁", "识别并分类分布式系统面临的安全威胁", "识别系统组件中的漏洞并评估潜在攻击向量", "分析影响机密性、完整性和可用性的威胁", "针对已识别的威胁制定相应防护措施"], "file": "02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Tahdid (threat)","d":"潜在的事件或动作可能会损害资产：数据盗窃，服务中断."},
-   {"t":"Zaiflik (vulnerability)","d":"导致威胁的缺陷：未安装程序，弱密码，开放端口和错误配置."},
-   {"t":"Hujum vektori","d":"攻击者使用的漏洞：网络，鱼邮件，USB，供应链，API."},
-   {"t":"Xavf (risk)","d":"Tahdid amalga oshish ehtimolligi va uning ta’siri kombinatsiyasi: <code>Xavf = Ehtimollik × Ta’sir</code>."},
-   {"t":"STRIDE","d":"威胁的分类：欺骗，改，否认，信息披露，拒绝提供服务，升级特权."},
-   {"t":"DFD","d":"数据流图：外部对象，过程，存储器，数据流和可信度边界."},
-   {"t":"值得信任的边界","d":"互联网是DMZ，用户是服务器，租户是租户."},
-   {"t":"CVSS","d":"常见的脆弱性评分系统 （CWS） 是一个开放式标准 ，使用010级别来衡量脆弱性的严重程度 ."}
+   {"t":"Tahdid (threat)","d":"可能损害资产的潜在事件或行为：数据窃取、服务中断。"},
+   {"t":"漏洞（vulnerability）","d":"使威胁得以实现的缺陷：未打补丁的软件、弱口令、开放端口、错误配置。"},
+   {"t":"Hujum vektori","d":"攻击者接触到漏洞的途径：网络、钓鱼邮件、USB、供应链、API。"},
+   {"t":"Xavf (risk)","d":"威胁发生的可能性与其影响的组合：<code>风险 = 可能性 × 影响</code>。"},
+   {"t":"STRIDE","d":"威胁分类：Spoofing、Tampering、Repudiation、Information disclosure、Denial of service、Elevation of privilege。"},
+   {"t":"DFD","d":"数据流图：外部实体、处理过程、数据存储、数据流和信任边界。"},
+   {"t":"信任边界（trust boundary）","d":"信任级别发生变化的界线：互联网 ↔ DMZ、用户 ↔ 服务器、租户 ↔ 租户。威胁往往出现在这里。"},
+   {"t":"CVSS","d":"Common Vulnerability Scoring System：按0–10分评定漏洞严重程度的开放标准（FIRST组织）。"}
   ]
   </script></div>
 </section>
@@ -686,10 +686,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">分布式系统特有</span><p>在并行与分布式环境中，经典 STRIDE 清单还要补充一些问题：<b>拜占庭节点</b>（被感染节点给出虚假结果——T）、<b>竞态条件</b>（并行线程绕过权限检查——E）、<b>租户间泄露</b>（共享硬件、缓存——I）、<b>级联故障</b>（一个节点拖垮其他节点——D）、<b>分布式攻击</b>（僵尸网络、从大量 IP 进行口令喷洒——S、D）。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"一个不正常的 Windows 服务器就是一个威胁.","a":false,"e":"这是一个漏洞. 威胁是它被利用的事件 （比如勒索软件）."},
-   {"s":"这与STRIDE的R不可抗拒性质有所不同.","a":true,"e":"拒绝 （Repudiation） 是指主体可以否认某种行为，因为没有可靠的证据."},
-   {"s":"信任边界是数据从一个信任区转移到另一个信任区的位置.","a":true,"e":"例如从网络到非军事区，或从容器到主机."},
-   {"s":"风险仅取决于弱点的严重程度，不考虑可能性.","a":false,"e":"Xavf = ehtimollik × ta’sir. Kritik, lekin faqat fizik kirish bilan ishlatiladigan zaiflik izolyatsiyalangan xonada past xavfli bo‘lishi mumkin."}]
+  [{"s":"未打补丁的Windows服务器是一个威胁。","a":false,"e":"它是漏洞。威胁是利用漏洞的事件（例如勒索蠕虫）。"},
+   {"s":"STRIDE中的“R”对应不可否认性遭到破坏。","a":true,"e":"Repudiation——由于没有可靠记录，行为主体可以否认自己的操作。"},
+   {"s":"信任边界是数据从一个信任区进入另一个信任区的位置。","a":true,"e":"例如从互联网进入DMZ，或从容器进入宿主机。"},
+   {"s":"风险只取决于漏洞的严重程度，可能性并不重要。","a":false,"e":"风险 = 可能性 × 影响。一个严重但只能通过物理接触利用的漏洞，在隔离房间内风险可能很低。"}]
   </script></div>
 </section>
 
@@ -738,32 +738,32 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a02-str'); if(!w) return;
     var D=[
-      {n:'用户 （外部对象）',t:[
-        ['攻击者窃取了员工的会话cookie并代表他们登录','S','伪造身份欺骗. 框架：MFA，短会话，使用HttpOnly/Secure Cookie'],
-        ['管理员会删除警示规则，然后说"我没有做过这件事".','R','步骤：记录在一个签名的日记里，知道谁做了什么，何时做了什么.']]},
-      {n:'API  шлюз （进程）',t:[
-        ['发送了未经签名验证的假JWT代币请求','S','虚假身份证欺诈行为：强制检查代币签名和期限.'],
-        ['尸网络每秒向API发送数十万个请求','D','服务的破坏是DoS （简称DDoS）.'],
-        ['通过访问 / admin 端点来修改规则','E','没有权限的高级特权  Elevation of privilege . 边框： 在每个端点上授权 （RBAC）.']]},
-      {n:'消息队列 （数据流）',t:[
-        ['监听未加密的频道并读取日志','I','隐私泄露 信息披露. 标签：TLS'],
-        ['修改后续记录并删除攻击痕迹','T','修改数据调整. 限制： HMAC/签名，对邮件的排队权限.']]},
-      {n:'工作节点 （进程）',t:[
-        ['受害工人伪造了检测结果为"清洁"','T','破坏结果 （Byzantine butt） 调整. 查尔斯：重复计算，证明'],
-        ['通过容器中的漏洞进入主机操作系统','E','脱离隔离是特权的升级. ：一个没有根的容器，一个无根的容器，一块电脑.'],
-        ['在物理服务器上读取其他租户的数据通过缓存侧通道','I','信息披露：将租户分为不同的主机和微编码.']]},
-      {n:'事件数据库 （仓储）',t:[
-        ['数据库的备份仍在公开云端','I','信息披露. 步骤：检查存储方针，加密备份'],
-        ['通过 SQL 注射修改事件表记录','T','改. 查拉：已设置的查询，最小权限的数据库用户'],
-        ['勒索软件对数据库文件进行加密','D','我们有数据，但无法使用它. 拒绝服务 （DDoS） 情况：隔离备份，细分.']]},
-      {n:'审计期刊 （仓库）',t:[
-        ['永远不会写入日志 未知是谁修改了此策略','R','拒绝：没有证据.'],
-        ['攻击者正在编辑日志文件中的自己的记录','T','修改：更改日志. 框：只添加日志，缓冲链'],
-        ['日志磁盘故意被填满，不会有新记录','D','拒绝服务与日志. ：配额，将日志传送到外部系统.']]}
+      {n:'用户（外部实体）',t:[
+        ['攻击者盗取员工的会话cookie，以其身份登录系统','S','冒充他人就是Spoofing。措施：MFA、缩短会话时间、cookie设为HttpOnly/Secure。'],
+        ['管理员删掉告警规则，事后说“不是我干的”','R','否认操作就是Repudiation。措施：把谁在何时做了什么写入签名日志。']]},
+      {n:'API网关（处理过程）',t:[
+        ['用签名不被校验的伪造JWT令牌发送请求','S','伪造身份就是Spoofing。措施：强制校验令牌签名和有效期。'],
+        ['僵尸网络每秒向API发送数十万个请求','D','使服务无法运行就是DoS（分布式即DDoS）。措施：限流、WAF、扩容。'],
+        ['普通用户进入 /admin 端点并修改规则','E','未经授权获得高权限就是Elevation of privilege。措施：每个端点都做授权（RBAC）。']]},
+      {n:'消息队列（数据流）',t:[
+        ['未加密的信道被监听，日志记录遭读取','I','机密信息泄露就是Information disclosure。措施：TLS。'],
+        ['队列中的记录被篡改，攻击痕迹被抹除','T','篡改数据就是Tampering。措施：消息加HMAC/签名，限制队列写权限。']]},
+      {n:'工作节点（处理过程）',t:[
+        ['被入侵的工作单元把分析结果伪造成“无异常”','T','破坏结果就是Tampering（拜占庭节点）。措施：重复计算、证明（attestation）。'],
+        ['利用容器漏洞逃逸到宿主机操作系统','E','突破隔离就是Elevation of privilege。措施：打补丁、无root容器、seccomp。'],
+        ['通过缓存侧信道读取同一物理服务器上其他租户的数据','I','泄露属于Information disclosure。措施：租户分置不同主机、微码补丁。']]},
+      {n:'事件数据库（数据存储）',t:[
+        ['数据库备份遗留在公开可访问的云存储中','I','Information disclosure。措施：检查存储策略，加密备份。'],
+        ['通过SQL注入篡改事件表中的记录','T','Tampering。措施：参数化查询、最小权限的数据库用户。'],
+        ['勒索软件加密数据库文件','D','数据还在但无法使用——Denial of service。措施：隔离备份、网络分段。']]},
+      {n:'审计日志（数据存储）',t:[
+        ['完全不记日志——无从得知是谁改了规则','R','Repudiation：没有证据。措施：强制审计、集中式SIEM。'],
+        ['攻击者编辑日志文件中记录自己行为的条目','T','Tampering：篡改日志。措施：只追加（append-only）日志、哈希链。'],
+        ['日志磁盘被故意写满，新记录无法写入','D','针对日志的Denial of service。措施：设置配额，把日志传到外部系统。']]}
     ];
     var list=w.querySelector('.a02-list'), sc=w.querySelector('.a02-sc'), done={}, ok=0, tot=0;
     D.forEach(function(e){ tot+=e.t.length; });
-    function score(){ sc.textContent='Ball: '+ok+' / '+tot+'  (javob berilgan: '+Object.keys(done).length+')'; if(Object.keys(done).length===tot) sc.textContent+=' 威胁模型已经准备好了！'; }
+    function score(){ sc.textContent='Ball: '+ok+' / '+tot+'  （已回答： '+Object.keys(done).length+')'; if(Object.keys(done).length===tot) sc.textContent+=' ——威胁模型完成！'; }
     function show(i){
       [].forEach.call(w.querySelectorAll('.a02-el'),function(g){ g.classList.toggle('on',+g.getAttribute('data-i')===i); });
       var e=D[i], h='<b>'+e.n+'</b>';
@@ -887,9 +887,9 @@ print("Xavfli portlar jami:", jami)
   <script>
   (function(){
     var w=document.getElementById('a02-cvss'); if(!w) return;
-    var MET=[['AV','Hujum vektori',[['N','Tarmoq'],['A','Qo‘shni tarmoq'],['L','Mahalliy'],['P','Fizik']]],['AC','Murakkablik',[['L','Past'],['H','Yuqori']]],
-      ['PR','Imtiyoz kerak',[['N','Yo‘q'],['L','Past'],['H','Yuqori']]],['UI','Foydalanuvchi ishtiroki',[['N','Yo‘q'],['R','Kerak']]],['S','Ko‘lam',[['U','O‘zgarmaydi'],['C','O‘zgaradi']]],
-      ['C','机密性',[['H','Yuqori'],['L','Past'],['N','Yo‘q']]],['I','Yaxlitlik',[['H','Yuqori'],['L','Past'],['N','Yo‘q']]],['A','Mavjudlik',[['H','Yuqori'],['L','Past'],['N','Yo‘q']]]];
+    var MET=[['AV','Hujum vektori',[['N','网络'],['A','相邻网络'],['L','Mahalliy'],['P','物理']]],['AC','Murakkablik',[['L','Past'],['H','Yuqori']]],
+      ['PR','需要权限',[['N','否'],['L','Past'],['H','Yuqori']]],['UI','Foydalanuvchi ishtiroki',[['N','否'],['R','需要']]],['S','规模',[['U','保持不变'],['C','改变']]],
+      ['C','机密性',[['H','Yuqori'],['L','Past'],['N','否']]],['I','Yaxlitlik',[['H','Yuqori'],['L','Past'],['N','否']]],['A','Mavjudlik',[['H','Yuqori'],['L','Past'],['N','否']]]];
     var g=w.querySelector('.a02-cg'), sel={};
     MET.forEach(function(m){ var l=document.createElement('label'); l.textContent=m[1]+' ('+m[0]+')'; var s=document.createElement('select');
       m[2].forEach(function(o){ var op=document.createElement('option'); op.value=o[0]; op.textContent=o[0]+' — '+o[1]; s.appendChild(op); });
@@ -900,9 +900,9 @@ print("Xavfli portlar jami:", jami)
       var AV={N:.85,A:.62,L:.55,P:.2}[v.AV], AC={L:.77,H:.44}[v.AC], PR={N:.85,L:ch?.68:.62,H:ch?.5:.27}[v.PR], UI={N:.85,R:.62}[v.UI], W={H:.56,L:.22,N:0};
       var iss=1-(1-W[v.C])*(1-W[v.I])*(1-W[v.A]), imp=ch? 7.52*(iss-.029)-3.25*Math.pow(iss-.02,15) : 6.42*iss, ex=8.22*AV*AC*PR*UI;
       var s= imp<=0?0:(ch? roundup(Math.min(1.08*(imp+ex),10)) : roundup(Math.min(imp+ex,10)));
-      var lab=s===0?'Yo‘q':s<4?'Past':s<7?'中':s<9?'Yuqori':'Kritik', col=s===0?'#6B8880':s<4?'#60A5FA':s<7?'#FBBF24':s<9?'#FB923C':'#FB7185';
+      var lab=s===0?'否':s<4?'Past':s<7?'中':s<9?'Yuqori':'Kritik', col=s===0?'#6B8880':s<4?'#60A5FA':s<7?'#FBBF24':s<9?'#FB923C':'#FB7185';
       var n=w.querySelector('.a02-n'); n.textContent=s.toFixed(1); n.style.color=col;
-      w.querySelector('.a02-s').textContent='Og‘irlik: '+lab+'   (Impact = '+Math.max(0,imp).toFixed(2)+', Exploitability = '+ex.toFixed(2)+')';
+      w.querySelector('.a02-s').textContent='严重程度： '+lab+'   (Impact = '+Math.max(0,imp).toFixed(2)+', Exploitability = '+ex.toFixed(2)+')';
       w.querySelector('.a02-v').textContent='CVSS:3.1/'+MET.map(function(m){return m[0]+':'+v[m[0]];}).join('/');
       var b=w.querySelector('.a02-bar i'); b.style.width=(s*10)+'%'; b.style.background=col;
     }
@@ -912,9 +912,9 @@ print("Xavfli portlar jami:", jami)
   </script>
 
   <div class="w-trials" data-title="用计算器尝试：先预测"><script type="application/json">
-  [{"t":"Tarmoqdan fizikka","task":"<p>选择\"未经身份验证地执行远程代码\"的预设，然后将 AV 从 N 改为 P （物理）.</p>","predict":{"q":"蜂蜜会发生什么变化？","o":["从 9.8 降至 6.8","O‘zgarmaydi","10 ga chiqadi","0 ga tushadi"],"a":0},"result":"6,8 (O‘rta)","why":"如果需要实体访问，就会大大降低运行概率：从0.85下降到0.2的AV系数."},
-   {"t":"Ko‘lam o‘zgarishi","task":"<p>再使用RCE预设，将S从U改为C.</p>","predict":{"q":"Natija?","o":["10,0","9,8","8,1","7,5"],"a":0},"result":"10,0 (Kritik)","why":"当漏洞影响到其组件之外 （比如从容器到主机），范围会改变，得分也会增加."},
-   {"t":"Faqat mavjudlik","task":"<p>选择一个不同的 DoS 前置.</p>","predict":{"q":"Og‘irlik toifasi?","o":["Yuqori (7,5)","Kritik","Past","中"],"a":0},"result":"7,5 (Yuqori)","why":"C和I不受影响，但在没有网络身份验证的情况下可以终止服务."}]
+  [{"t":"从网络到物理","task":"<p>选择“无需认证的远程代码执行”预设，然后把AV从N改为P（物理）。</p>","predict":{"q":"分数会怎样变化？","o":["从9.8降到6.8","保持不变","升到10","降到0"],"a":0},"result":"6.8（中危）","why":"若需要物理接触，被利用的可能性大幅下降：AV系数从0.85降到0.2。"},
+   {"t":"范围变化","task":"<p>再次选择RCE预设，把S从U改为C。</p>","predict":{"q":"Natija?","o":["10,0","9,8","8,1","7,5"],"a":0},"result":"10,0 (Kritik)","why":"若漏洞影响超出其自身组件（例如从容器波及宿主机），范围改变，分数上升。"},
+   {"t":"仅可用性","task":"<p>选择“远程DoS”预设。</p>","predict":{"q":"严重程度类别是什么？","o":["Yuqori (7,5)","Kritik","Past","中"],"a":0},"result":"7,5 (Yuqori)","why":"对C和I没有影响，但可以从网络上无需认证就让服务停止——对可用性很严重。"}]
   </script></div>
 
   <div class="w-py" id="py-4" data-title="4. 由 CVSS 向量计算评分" data-desc="一行给出 CVSS v3.1 向量（例如 AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H）。计算评分并输出“X.X Toifa”（Toifa 即类别：Yo‘q、Past、O‘rta、Yuqori、Kritik）。公式：ISS = 1−(1−C)(1−I)(1−A)；S:U 时 Impact = 6.42·ISS，S:C 时为 7.52·(ISS−0.029) − 3.25·(ISS−0.02)^15；Expl = 8.22·AV·AC·PR·UI；若 Impact ≤ 0 则为 0；否则 roundup(min(Impact+Expl, 10))（S:C 时和值乘以 1.08）。系数和 roundup 函数在代码中给出。" data-stdin="AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">
@@ -1040,7 +1040,7 @@ else:
   </script></div>
 
   <div class="w-match" data-title="威胁 → 主要受损的属性"><script type="application/json">
-  [["事件数据库的备份已打开","机密性"],["受到损害的员工给出虚假结果","Yaxlitlik"],["尸网络填补了 API  шлюз","Mavjudlik"],["不能记录管理员的操作","不可否认性"],["从容器上升到主机","Avtorizatsiya (imtiyoz)"]]
+  [["事件数据库备份处于公开状态","机密性"],["被入侵的工作单元给出虚假结果","Yaxlitlik"],["僵尸网络淹没API网关","Mavjudlik"],["管理员操作未写入日志","不可否认性"],["从容器逃逸到宿主机","Avtorizatsiya (imtiyoz)"]]
   </script></div>
 </section>
 
@@ -1084,7 +1084,7 @@ else:
   </script></div>
 
   <div class="w-order" data-title="建立威胁模型的步骤"><script type="application/json">
-  ["确定资产及其价值","绘制DFD并设置可靠边界","为每个元素计算STRIDE威胁","发现漏洞并使用CVSS/危险矩阵进行评估","选择子并计算残留风险","使用Pentest检查和更新模型"]
+  ["识别资产及其价值","绘制DFD并标出信任边界","逐个元素列出STRIDE威胁","查找漏洞并用CVSS/风险矩阵评估","选定控制措施并计算残余风险","用渗透测试验证并持续更新模型"]
   </script></div>
 </section>
 
@@ -1131,11 +1131,11 @@ print("Ustuvor:", t[0][0])
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"攻击者删除了其审计日记中的记录  STRIDE 的基本值为：","o":["改 （并导致拒绝）","Spoofing","Information disclosure","权限提升"],"a":0,"e":"Jurnalni o‘zgartirish — T; oqibatda amalni isbotlab bo‘lmaydi — R."},
-   {"q":"根据STRIDE-per-element规则，哪些类别属于数据流？","o":["T, I, D","S, R","S, T, R, I, D, E","T, R, I, D"],"a":0,"e":"在流中，信息可以被修改，读取或停止."},
-   {"q":"AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H vektorining CVSS v3.1 balli:","o":["9,8","10,0","7,5","8,8"],"a":0,"e":"在没有传统身份验证的情况下执行远程代码."},
-   {"q":"L = 3, I = 4 bo‘lsa xavf darajasi (2.5-jadval):","o":["Yuqori (12)","中","Kritik","Past"],"a":0,"e":"12 — 10–14 oralig‘ida."},
-   {"q":"什么时候可以识别密码喷雾攻击？","o":["通过将所有节点的日志整合起来，计算每个登录的不同IP","查看一个服务器日志","Faqat firewall’da","Antivirus bilan"],"a":0,"e":"每个结点的小只能在关联中出现."}]
+  [{"q":"“攻击者删除了审计日志中记录自己的条目”——按STRIDE主要属于：","o":["Tampering（并由此导致Repudiation）","Spoofing","Information disclosure","权限提升"],"a":0,"e":"篡改日志是T；结果是行为无法证实——即R。"},
+   {"q":"按STRIDE-per-element规则，数据流适用哪些类别？","o":["T, I, D","S, R","S, T, R, I, D, E","T, R, I, D"],"a":0,"e":"数据流中的数据可能被篡改、读取或阻断。"},
+   {"q":"向量AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H的CVSS v3.1分数：","o":["9,8","10,0","7,5","8,8"],"a":0,"e":"典型的无需认证远程代码执行。"},
+   {"q":"若L = 3、I = 4，风险等级（表2.5）为：","o":["Yuqori (12)","中","Kritik","Past"],"a":0,"e":"12——处于10–14区间。"},
+   {"q":"什么情况下能发现口令喷洒（password spraying）攻击？","o":["合并所有节点日志，按账号统计不同来源IP时","查看单台服务器的日志时","只在防火墙上","借助杀毒软件"],"a":0,"e":"每个节点上的痕迹都很小——只有关联分析才能看出。"}]
   </script></div>
 </section>
 
@@ -1162,7 +1162,7 @@ print("Ustuvor:", t[0][0])
     <li>说明系统中的 IDS/IPS 和 SIEM 如何<b>并行</b>工作：传感器、数据流划分、关联分析节点；仿照任务 6，指出哪种分布式攻击只有靠关联分析才能发现。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["大学HEMIS门户网站及其分布式数据库","移动银行应用程序和微服务","城市智能灯光网络 （IoT节点）","在线考试平台 （与代理）","医疗中心的云电子卡系统","出租车订购服务 （司机和乘客附件）","提供者的 DNS 服务器集群","Kriptovalyuta birjasi","国家服务门户 （通过ID访问）","企业邮件和文件交换","视频监控摄像头和中央存储","科学GPU集群 （学生任务）"]
+  ["大学HEMIS门户及其分布式数据库","手机银行应用与微服务","城市“智能红绿灯”网络（IoT节点）","在线考试平台（含监考）","医疗中心的云端电子病历系统","出租车预订服务（司机端和乘客端应用）","运营商的DNS服务器集群","Kriptovalyuta birjasi","政务服务门户（凭ID登录）","企业邮件与公文流转","监控摄像头与集中存储","科研GPU集群（学生作业）"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1360,7 +1360,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1374,7 +1374,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1506,7 +1506,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

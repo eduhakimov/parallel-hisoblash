@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "pth", "title": "电子商务中的安全威胁与漏洞", "lead": "Telegram上收到一条消息：“Uzum送您价值1 000 000苏姆的礼物——点击链接！”只要点一下，网上商店、支付系统和买家的钱就同时陷入危险。本讲你将学习<b>电子商务</b>是如何构建的、哪些地方薄弱，phishing、malware、ransomware、spyware、蠕虫和木马如何运作，以及防护机制。最重要的是，你将在模拟器中看到几秒内检查数百万邮件和事件的<b>并行防护</b>是如何工作的。", "duration": "2 个学时（80 分钟）", "goals": ["解释电子商务（e-business）和电子交易（e-commerce）的概念、模式（B2B、B2C、C2C、B2G）及发展阶段", "区分漏洞、威胁和风险，并基于 CIA 三元组和 OWASP Top 10 对电子商务安全问题进行分类", "识别网络钓鱼、恶意软件、勒索软件、间谍软件、蠕虫和木马攻击的工作机制与特征", "编写用启发式规则评估可疑链接的 Python 程序", "选择多层防护（defense in depth）机制，并将事件响应阶段排序", "运用 Amdahl 定律计算并行检查安全数据所获得的加速比"], "plan": ["电子商务（e-business）的概念、发展及其在现代信息系统中的地位", "电子商务系统中的主要安全问题、漏洞与威胁", "针对电子商务的网络攻击：网络钓鱼、恶意软件、勒索软件、间谍软件、蠕虫和特洛伊木马", "电子商务系统的防护与安全威胁预防机制"], "file": "03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "pth", "title": "电子商务中的安全威胁与漏洞", "lead": "Telegram上收到一条消息：“Uzum送您价值1 000 000苏姆的礼物——点击链接！”只要点一下，网上商店、支付系统和买家的钱就同时陷入危险。本讲你将学习<b>电子商务</b>是如何构建的、哪些地方薄弱，phishing、malware、ransomware、spyware、蠕虫和木马如何运作，以及防护机制。最重要的是，你将在模拟器中看到几秒内检查数百万邮件和事件的<b>并行防护</b>是如何工作的。", "duration": "2课时（80分钟）", "goals": ["解释电子商务（e-business）和电子交易（e-commerce）的概念、模式（B2B、B2C、C2C、B2G）及发展阶段", "区分漏洞、威胁和风险，并基于 CIA 三元组和 OWASP Top 10 对电子商务安全问题进行分类", "识别网络钓鱼、恶意软件、勒索软件、间谍软件、蠕虫和木马攻击的工作机制与特征", "编写用启发式规则评估可疑链接的 Python 程序", "选择多层防护（defense in depth）机制，并将事件响应阶段排序", "运用 Amdahl 定律计算并行检查安全数据所获得的加速比"], "plan": ["电子商务（e-business）的概念、发展及其在现代信息系统中的地位", "电子商务系统中的主要安全问题、漏洞与威胁", "针对电子商务的网络攻击：网络钓鱼、恶意软件、勒索软件、间谍软件、蠕虫和特洛伊木马", "电子商务系统的防护与安全威胁预防机制"], "file": "03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"电子商业（e-business）","d":"通过数字网络和信息系统管理组织的业务流程 （销售，供应，财务，客户服务，人力资源）.电子商务是其交易部分."},
-   {"t":"Zaiflik (vulnerability)","d":"系统漏洞：过时的程序，错误的设置，虚弱的密码，未经验证的输入.攻击者可能会利用这些."},
-   {"t":"Tahdid (threat)","d":"攻击者，恶意软件，内部人员，自然灾害等."},
-   {"t":"Xavf (risk)","d":"Tahdid zaiflikdan foydalanish ehtimoli va bunda yetadigan zarar kattaligining birikmasi. Soddalashtirilgan baho: Risk = Ehtimollik × Ta’sir."},
-   {"t":"Phishing","d":"通过虚假邮件，短信或网站欺骗用户的密码，卡片信息或SMS代码."},
-   {"t":"Malware","d":"恶意软件的通用名称是病毒，虫，木马，勒索软件，间软件，rootkit等."},
-   {"t":"Ransomware","d":"恶意软件是通过加密文件 （通常还包括窃取数据） 要求付费的.最新版本为双重勒索."},
-   {"t":"Worm (chuvalchang)","d":"恶意软件在没有用户干预的情况下通过网络自我复制. 它通常利用未被修复的服务漏洞."},
-   {"t":"特洛伊木马","d":"恶意软件伪装成一个实用程序：游戏，账单，更新. 不会自行复制，由用户发动."},
-   {"t":"Amdal qonuni","d":"Parallel tezlanish chegarasi: S(N) = 1 / ((1 − p) + p/N), bu yerda p — parallellashadigan ulush, N — protsessorlar soni."}
+   {"t":"电子商业（e-business）","d":"组织通过数字网络和信息系统开展业务流程（销售、供应、财务、客户服务、HR）。电子商务是其中的交易部分。"},
+   {"t":"漏洞（vulnerability）","d":"系统中的缺陷：过时的软件、错误的配置、弱口令、未经校验的输入。攻击者可以加以利用。"},
+   {"t":"Tahdid (threat)","d":"可能利用漏洞造成损害的事件或来源：攻击团伙、恶意软件、内部人员、自然灾害。"},
+   {"t":"Xavf (risk)","d":"威胁利用漏洞的可能性与由此造成损失大小的组合。简化评估：Risk = 可能性 × 影响。"},
+   {"t":"Phishing","d":"冒充可信机构，用假邮件、短信或网站骗取口令、银行卡信息或短信验证码。针对特定目标的类型是spear phishing（鱼叉式钓鱼）。"},
+   {"t":"Malware","d":"恶意软件（malicious software）的总称：病毒、蠕虫、木马、ransomware、spyware、rootkit等。"},
+   {"t":"Ransomware","d":"加密文件（往往还窃取数据）并索要赎金的恶意软件。其现代形式是“双重勒索”（double extortion）。"},
+   {"t":"Worm (chuvalchang)","d":"无需用户操作就能通过网络自我复制的恶意软件。常常利用未打补丁服务的漏洞。"},
+   {"t":"木马（Trojan Horse）","d":"伪装成有用程序的恶意代码：“免费游戏”“发票”“更新”。它自身不会复制——由用户亲手运行。"},
+   {"t":"Amdal qonuni","d":"并行加速比的极限：S(N) = 1 / ((1 − p) + p/N)，其中p为可并行部分的比例，N为处理器数。"}
   ]
   </script></div>
 </section>
@@ -717,10 +717,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">与并行计算的联系</span><p>并行性在电子商务中是双向起作用的。<b>对企业而言</b>：大量应用服务器同时处理成千上万笔订单，SIEM 在多个节点上并行分析每秒数千个事件。<b>对攻击者而言</b>：僵尸网络中的数千台设备同时破解口令（撞库，credential stuffing），或用请求“淹没”网站（DDoS）。安全是一场竞赛：看谁的并行资源更多、用得更聪明。</p></div>
 
   <div class="w-tf" data-title="快速检测：主题 3.1"><script type="application/json">
-  [{"s":"任何电子商务都是电子商务.","a":false,"e":"电子商务是电子商务的销售部分，例如人力资源管理系统 （HR） 是电子商务而不是电子商务."},
-   {"s":"电子交税是B2G模式的一个例子.","a":true,"e":"企业与政府机构的电子互动."},
-   {"s":"横向扩展：将更多的RAM放入一个服务器.","a":false,"e":"这是一个垂直的扩展. 横向的是增加相同数量的服务器，并将负载分配到它们之间."},
-   {"s":"凭据填充攻击使用并行计算.","a":true,"e":"尸网络同时在数千个节点上测试错误的登录密码对."}]
+  [{"s":"任何电子业务都是电子商务。","a":false,"e":"恰恰相反：电子商务是电子业务中的交易部分。例如，员工的电子化管理（HR系统）属于电子业务，但不属于电子商务。"},
+   {"s":"以电子方式报送税务报表是B2G模式的例子。","a":true,"e":"企业与政府机关进行电子化往来。"},
+   {"s":"水平扩展就是给一台服务器增加RAM。","a":false,"e":"那是垂直扩展。水平扩展是增加相同服务器的数量，并把负载分配给它们。"},
+   {"s":"撞库（credential stuffing）攻击利用了并行计算。","a":true,"e":"僵尸网络在成千上万个节点上同时尝试泄露的账号口令对。"}]
   </script></div>
 </section>
 
@@ -791,9 +791,9 @@ for r, nom in reyestr:
   <div class="callout warn"><span class="ct">注意</span><p>风险 = 可能性 × 影响，这是一种<b>简化的</b>定性评估。在专业实践中，还要考虑漏洞的CVSS评分、资产价值和现有防护措施（这些将在第7讲和实践课中深入讨论）。</p></div>
 
   <div class="w-quiz" data-title="STRIDE：找出威胁"><script type="application/json">
-  [{"q":"Hujumchi to‘lov so‘rovidagi <code>amount=450000</code> ni <code>amount=450</code> ga o‘zgartirdi. STRIDE bo‘yicha bu qaysi toifa?","o":["Tampering","Spoofing","Repudiation","拒绝服务（Denial of service）"],"a":0,"e":"在路上改变了数据 完整性被破坏."},
-   {"q":"卖家说：\"我没有改变这个价格\"，但系统并未记录谁在什么时候改变.这是一个问题吗？","o":["Repudiation","Information disclosure","权限提升","Tampering"],"a":0,"e":"如果没有审计日志来证明这些行为，则可能会被拒绝."},
-   {"q":"客户数据库的备份通过公开链接被打开. OWASP是哪个类别？","o":["A05 Security Misconfiguration","A03 Injection","A10 SSRF","A08 Integrity Failures"],"a":0,"e":"错误的存储器配置 经典的错误配置."}]
+  [{"q":"攻击者把支付请求中的 <code>amount=450000</code> 改成了 <code>amount=450</code>。这属于STRIDE的哪一类？","o":["Tampering","Spoofing","Repudiation","Denial of service"],"a":0,"e":"数据在传输途中被改动——完整性遭到破坏。"},
+   {"q":"卖家说“这个价格不是我改的”，而系统没有记录是谁、何时改的。这是什么问题？","o":["Repudiation","Information disclosure","权限提升","Tampering"],"a":0,"e":"如果没有能证明操作行为的审计日志，当事人就可以抵赖。"},
+   {"q":"客户数据库的备份可通过公开链接访问。属于哪个OWASP类别？","o":["A05 Security Misconfiguration","A03 Injection","A10 SSRF","A08 Integrity Failures"],"a":0,"e":"配置错误的存储是典型的misconfiguration（配置错误）。"}]
   </script></div>
 </section>
 
@@ -856,28 +856,28 @@ for r, nom in reyestr:
   (function(){
     var w=document.getElementById('m03-phish'); if(!w) return;
     var Q=[
-      {f:'短信： + 998 9X XXX XX XX',t:'佩梅：您的帐户被暂时结. 如果在24小时内不确认，资金将被结.',l:'http://payme-uz.verify-account.top/login',p:1,e:'Qizil bayroqlar: oddiy raqamdan kelgan SMS, shoshiltirish («24 soat»), qo‘rqitish, domen payme.uz emas, https yo‘q.'},
-      {f:'点击 （官方简称）',t:'支付： 45，000 苏姆. Uzcard *4821. 余额为 312，400 苏姆.',l:'',p:0,e:'没有链接，也没有要求任何东西. 这只是一个简单的交易消息. 如果你不是这笔钱，你需要打开应用程序来检查它.'},
-      {f:'Telegram: «Uzum Market | Sovg‘alar»',t:'恭喜你！ 你刚赢得了100万苏姆的奖金. 请输入信用卡号码和短信代码来领取.',l:'https://uzum-sovga.online/olish',p:1,e:'Qizil bayroqlar: siz qatnashmagan «yutuq», SMS-kod so‘ralmoqda (hech bir xizmat SMS-kodni so‘ramaydi!), domen uzum.uz emas.'},
-      {f:'buxgalteriya@hamkor-firma.uz',t:'您好. 我们的账号已经改变了，请将今天的付款转移到新的道具上. 经理不是在电话里，很急.',l:'',p:1,e:'经典的BEC：变更+紧急 +限制检查.规则：不允许变更 <b>已知电话号码</b> 您可以通过'},
-      {f:'noreply@github.com',t:'您的帐户已添加新的SSH密码. 如果不是您，请检查安全设置.',l:'https://github.com/settings/keys',p:0,e:'域名是正确的，链接将带到官方设置页面，不要求密码. 这些提示很有用请注意.'},
-      {f:'IT bo‘limi <it-support@company-helpdesk.co>',t:'您的邮箱已经充满了.请在30分钟内验证您的企业登录和密码，以增加存储量.',l:'http://company-helpdesk.co/owa/auth',p:1,e:'红旗：外部域名 （不是公司的域名），请求密码，时间压力. IT从来不会通过邮件询问密码.'},
-      {f:'my.gov.uz',t:'您的申请已被批准，您可以在个人办公室查看结果.',l:'https://my.gov.uz',p:0,e:'官方的域名，https，不需要下载或输入任何代码. 最安全的方式是自行编写网站.'},
-      {f:'Kuryer xizmati',t:'Posilkangiz yetkazilmadi. Manzilni yangilash uchun ilovani o‘rnating: Yetkazish.apk',l:'https://dostavka-track.site/Yetkazish.apk',p:1,e:'红旗： .apk文件不是来自官方商店的这是一种Android木马 （通常是窃取短信密码）. 官方应用程序只能从Google Play / App Store.'}
+      {f:'短信：+998 9X XXX XX XX',t:'Payme：您的账户已被暂时冻结。如24小时内不确认，资金将被锁定。',l:'http://payme-uz.verify-account.top/login',p:1,e:'危险信号：短信来自普通号码、催促（“24小时”）、恐吓、域名不是payme.uz、没有https。'},
+      {f:'Click（官方短号码）',t:'支付：45 000苏姆。Uzcard *4821。余额：312 400苏姆。',l:'',p:0,e:'没有链接，也没有索要任何信息——普通的交易通知。如果这笔支付不是您本人操作的，请自行打开应用核实。'},
+      {f:'Telegram：“Uzum Market | 礼品”',t:'恭喜！您赢得了价值1 000 000苏姆的礼品。领取请输入银行卡号和短信验证码。',l:'https://uzum-sovga.online/olish',p:1,e:'危险信号：您从未参加过的“中奖”、索要短信验证码（任何服务都不会索要！）、域名不是uzum.uz。'},
+      {f:'buxgalteriya@hamkor-firma.uz',t:'您好。我们的收款账户已变更，请把今天的款项汇到新账户。负责人无法接电话，很紧急。',l:'',p:1,e:'典型的BEC：变更账户 + 催促 + 限制核实。原则：账户变更要通过<b>已知的电话号码</b>确认。'},
+      {f:'noreply@github.com',t:'您的账户新增了一个SSH密钥。如果不是您本人操作，请检查安全设置。',l:'https://github.com/settings/keys',p:0,e:'域名正确，链接指向官方设置页面，也没有索要口令。这类提醒很有用——不要忽视。'},
+      {f:'IT部门 <it-support@company-helpdesk.co>',t:'您的邮箱已满。要扩容，请在30分钟内确认企业账号和口令。',l:'http://company-helpdesk.co/owa/auth',p:1,e:'危险信号：外部域名（不是公司域名）、索要口令、时间压力。IT部门绝不会通过邮件索要口令。'},
+      {f:'my.gov.uz',t:'您的申请已审核完毕。可在个人中心查看结果。',l:'https://my.gov.uz',p:0,e:'官方域名、https，也没有要求下载或输入验证码。尽管如此，最安全的做法还是自己输入网址打开。'},
+      {f:'快递服务',t:'您的包裹未能投递。要更新地址，请安装应用：Yetkazish.apk',l:'https://dostavka-track.site/Yetkazish.apk',p:1,e:'危险信号：非官方商店的 .apk 文件——这是安卓木马（常常窃取短信验证码）。正规应用只从Google Play / App Store下载。'}
     ];
     var o=Q.map(function(_,i){return i;}).sort(function(){return Math.random()-.5;}), i=0, ok=0, done=false;
     function $(c){return w.querySelector(c);}
     var B=w.querySelectorAll('.m03-btns button'), ex=$('.m03-exp'), nx=$('.m03-next');
     function show(){
-      if(i>=Q.length){ $('.m03-from').textContent='结果'; $('.m03-txt').innerHTML='<b>'+ok+' / '+Q.length+'</b> to‘g‘ri. '+(ok>=7?':ik-kubok: Siz SOC tahlilchisi darajasidasiz! <span class="xp">+30 XP</span>':'请再次检查任何红色标志，然后再试一次.'); $('.m03-link').textContent=''; ex.textContent=''; ex.className='m03-exp'; nx.textContent='Qaytadan'; [].forEach.call(B,function(b){b.disabled=true;}); $('.m03-bar i').style.width='100%'; return; }
-      var q=Q[o[i]]; done=false; $('.m03-from').textContent=(i+1)+'/'+Q.length+' · '+q.f; $('.m03-txt').textContent=q.t; $('.m03-link').textContent=q.l?('Havola: '+q.l):'';
+      if(i>=Q.length){ $('.m03-from').textContent='结果'; $('.m03-txt').innerHTML='<b>'+ok+' / '+Q.length+'</b> 正确。 '+(ok>=7?':ik-kubok: 您已达到SOC分析师水平！<span class="xp">+30 XP</span>':'请再看一遍危险信号，然后重试。'); $('.m03-link').textContent=''; ex.textContent=''; ex.className='m03-exp'; nx.textContent='重新开始'; [].forEach.call(B,function(b){b.disabled=true;}); $('.m03-bar i').style.width='100%'; return; }
+      var q=Q[o[i]]; done=false; $('.m03-from').textContent=(i+1)+'/'+Q.length+' · '+q.f; $('.m03-txt').textContent=q.t; $('.m03-link').textContent=q.l?('链接： '+q.l):'';
       ex.textContent=''; ex.className='m03-exp'; nx.textContent='下一个'; [].forEach.call(B,function(b){b.disabled=false;});
-      $('.m03-sc').textContent='To‘g‘ri: '+ok; $('.m03-bar i').style.width=(i/Q.length*100)+'%';
+      $('.m03-sc').textContent='正确： '+ok; $('.m03-bar i').style.width=(i/Q.length*100)+'%';
     }
     [].forEach.call(B,function(b){ b.addEventListener('click',function(){
       if(done) return; done=true; var q=Q[o[i]], v=+b.getAttribute('data-v');
-      if(v===q.p){ ok++; ex.className='m03-exp ok'; ex.innerHTML=':ik-ok: To‘g‘ri. '+q.e; } else { ex.className='m03-exp no'; ex.innerHTML=':ik-xato: Noto‘g‘ri. '+q.e; }
-      [].forEach.call(B,function(x){x.disabled=true;}); $('.m03-sc').textContent='To‘g‘ri: '+ok;
+      if(v===q.p){ ok++; ex.className='m03-exp ok'; ex.innerHTML=':ik-ok: 正确。 '+q.e; } else { ex.className='m03-exp no'; ex.innerHTML=':ik-xato: 错误。 '+q.e; }
+      [].forEach.call(B,function(x){x.disabled=true;}); $('.m03-sc').textContent='正确： '+ok;
     }); });
     nx.addEventListener('click',function(){ if(i>=Q.length){ i=0; ok=0; o.sort(function(){return Math.random()-.5;}); show(); return; } if(!done){ ex.className='m03-exp no'; ex.textContent='请先选择答案。'; return; } i++; show(); });
     show();
@@ -987,7 +987,7 @@ for qadam in range(1, 13):
   <h3>事件响应的阶段</h3>
   <p>攻击仍然可能发生。NIST 指南（SP 800-61）将事件响应周期划分为若干阶段。请将它们按正确顺序排列：</p>
   <div class="w-order" data-title="事件响应顺序" data-desc="拖动各阶段或点击 ↑ ↓ 按钮。"><script type="application/json">
-  ["准备：计划，团队，联系人列表，后备，练习","发现和分析：SIEM警报，事件确认和评估","封闭：将受感染的服务器与网络隔离","消灭：清除恶意软件和后门","恢复：从清洁的备份恢复并加强监控","事件后分析：结论，流程和保护改进"]
+  ["准备：预案、团队、联系人清单、备份、演练","识别与分析：SIEM告警，确认并评估事件","遏制（containment）：把受感染的服务器从网络中隔离","根除（eradication）：清除恶意软件和后门","恢复（recovery）：从干净备份还原并加强监控","事后分析：总结结论，改进流程与防护"]
   </script></div>
 
   <h3>走进 SOC：并行检查数百万事件</h3>
@@ -1041,13 +1041,13 @@ for qadam in range(1, 13):
       c.fillStyle='#E6F4EF'; c.fillText('S('+n+') = '+S(n,s).toFixed(2)+'x', Math.min(cx+8,R-110), Math.max(cy-8,T+10));
       c.fillStyle='#A6C3BA'; c.fillText('kesik chiziq: ideal S = N', L+6, T+12);
       var tp=T1/S(n,s);
-      out.textContent='Tezlanish S = '+S(n,s).toFixed(2)+'x   |   vaqt: '+fmt(tp)+' (ketma-ket: '+fmt(T1)+')\nSamaradorlik E = S/N = '+(S(n,s)/n*100).toFixed(0)+'%   |   nazariy chegara 1/(1-p) = '+(s>0?(1/s).toFixed(1)+'x':'cheksiz');
+      out.textContent='加速比 S = '+S(n,s).toFixed(2)+'x   |   vaqt: '+fmt(tp)+' (ketma-ket: '+fmt(T1)+')\n效率 E = S/N = '+(S(n,s)/n*100).toFixed(0)+'%   |   nazariy chegara 1/(1-p) = '+(s>0?(1/s).toFixed(1)+'x':'cheksiz');
     }
     function run(){
       if(anim) clearTimeout(anim);
-      var n=+nI.value, s=+sI.value/100, show=Math.min(n,16), html='<div class="m03-row"><span style="width:62px">ketma-ket</span><div class="m03-tr ser"><i></i></div></div>';
-      for(var i=0;i<show;i++) html+='<div class="m03-row"><span style="width:62px">ishchi '+(i+1)+'</span><div class="m03-tr"><i></i></div></div>';
-      if(n>show) html+='<div class="m03-row">… va yana '+(n-show)+' ta ishchi</div>';
+      var n=+nI.value, s=+sI.value/100, show=Math.min(n,16), html='<div class="m03-row"><span style="width:62px">串行</span><div class="m03-tr ser"><i></i></div></div>';
+      for(var i=0;i<show;i++) html+='<div class="m03-row"><span style="width:62px">工作进程 '+(i+1)+'</span><div class="m03-tr"><i></i></div></div>';
+      if(n>show) html+='<div class="m03-row">……还有 '+(n-show)+' 个工作单元</div>';
       wk.innerHTML=html;
       var ser=wk.querySelector('.m03-tr.ser i'), par=wk.querySelectorAll('.m03-tr:not(.ser) i');
       var total=s+(1-s)/n, dur=2600, t0=Date.now();
@@ -1105,7 +1105,7 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
   </script></div>
 
   <div class="w-match" data-title="攻击与最有效的防护"><script type="application/json">
-  [["管理员发送的 BEC 函数","通过独立道确认备件的更改"],["大量尝试使用破解的密码登录","限制 MFA 和登录尝试"],["通过未封锁的 SMB 传播的虫","封锁管理和网络细分"],["文件加密的勒索软件","试用线下/静态备份和恢复"],["使用假域名发送邮件","标签： SPF， DKIM 和 DMARC"],["通过查找字段进行 SQL 注入","参数化查询和 WAF"]]
+  [["冒充领导发来的“账户变更”邮件（BEC）","通过独立渠道确认账户变更"],["用泄露口令大量尝试登录","MFA与限制登录尝试次数"],["经未打补丁的SMB传播的蠕虫","补丁管理与网络分段"],["加密文件的勒索软件","离线/不可篡改备份并测试恢复"],["冒用域名发送邮件","SPF、DKIM、DMARC"],["通过搜索框进行SQL注入","参数化查询与WAF"]]
   </script></div>
 </section>
 
@@ -1137,30 +1137,30 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
     <div><span class="e">:ik-qalqon:</span><b>在SOC中心</b>数百万条日志以map-reduce方式并行分析，分析员只看到高风险告警。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"这种木马会在网络上自动复制.","a":false,"e":"这是一个虫的特征.这只木马是被用户在一个有用软件的伪装下运行的."},
-   {"s":"不需要恶意软件来进行BEC攻击.","a":true,"e":"只有社会工程和假或被盗邮箱."},
-   {"s":"p = 0,9 bo‘lsa, Amdal qonuni bo‘yicha maksimal tezlanish 10 marta.","a":true,"e":"1 / (1 − 0,9) = 10."},
-   {"s":"如果备份连接到网络，勒索软件就无法访问.","a":false,"e":"相反，网络上的备份通常是第一个被删除或加密的."},
-   {"s":"在 map-reduce 中，改变员工数量不应影响最终的结果.","a":true,"e":"图的阶段是独立的，而回合则完全整合了结果."}]
+  [{"s":"木马会通过网络自动复制自身。","a":false,"e":"这是蠕虫的特性。木马是伪装成有用程序、由用户亲自运行的。"},
+   {"s":"BEC攻击不一定需要恶意软件。","a":true,"e":"社会工程加上伪造或盗用的邮箱就足够了。"},
+   {"s":"当p = 0.9时，按阿姆达尔定律最大加速比为10倍。","a":true,"e":"1 / (1 − 0,9) = 10."},
+   {"s":"如果备份一直连在网络上，勒索软件就碰不到它。","a":false,"e":"恰恰相反，网络上的备份往往最先被删除或加密。"},
+   {"s":"在map-reduce中，改变工作单元数量不应改变最终结果。","a":true,"e":"各map阶段相互独立，reduce则把结果完整合并。"}]
   </script></div>
   <div class="w-match" data-title="恶意软件及其特征"><script type="application/json">
-  [["Ransomware","文件是加密的，付款要求"],["Spyware","键盘点击和屏幕记录不知情"],["Worm","网络流量急剧增加，受感染者数量呈指数级增长."],["Troyan","«Hisob-faktura.pdf.exe» ochilgach orqa eshik paydo bo‘ladi"],["Phishing","通过虚假登录页面收集密码"]]
+  [["Ransomware","文件被加密，出现勒索通知"],["Spyware","按键和屏幕被悄悄记录"],["Worm","网络流量激增，受感染数量呈指数增长"],["Troyan","打开“发票.pdf.exe”后出现后门"],["Phishing","通过假登录页面收集口令"]]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 3 结业测试"><script type="application/json">
-  [{"q":"电子商务和电子商务之间的正确关系是什么？","o":["电子商务 （e-business） 的交易部分","Ular sinonim","电子商务是电子商务的一部分","它们完全不相关"],"a":0,"e":"电子商务更广泛：内部流程，供应，人力资源等."},
-   {"q":"什么是风险的最简单表达？","o":["Ehtimollik × ta’sir","Zaifliklar soni","威胁数 + 漏洞数","防护设备的价格"],"a":0,"e":"风险是威胁发生的可能性和危害程度."},
-   {"q":"在URL中 <code>order_id</code> 改变一个客户的订单，然后看到另一个客户的订购是OWASP的哪个类别？","o":["A01 损坏的访问控制","A03 Injection","A02 Cryptographic Failures","A09 Logging Failures"],"a":0,"e":"服务器没有检查用户的 IDOR ."},
-   {"q":"哪些恶意软件可以在没有用户干预的情况下通过网络复制自己？","o":["Worm","Troyan","Spyware","Adware"],"a":0,"e":"是一种自我扩散的软件."},
-   {"q":"是什么是WannaCry （2017） 的主要漏洞？","o":["Windows SMBv1 漏洞 （MS17-010，EternalBlue） 已发现","Veb-brauzerdagi XSS","Wi-Fi WPA2 zaifligi","SQL in’ektsiya"],"a":0,"e":"通过SMBv1服务传播为虫."},
-   {"q":"什么是双重勒索？","o":["文件将被加密并威胁泄露盗窃数据","需要支付两次","关闭两种类型的病毒","两个计算机同时受感染"],"a":0,"e":"备份的恢复已经不够了，还有崩的危险."},
-   {"q":"我们使用哪些技术来阻止假域名邮件？","o":["标签： SPF， DKIM 和 DMARC","攻击，NAS，SAN","需要一个VLAN，STP和OSPF","图像： JPEG， PNG 和 GIF"],"a":0,"e":"他们检查发送服务器和邮件的签名."},
-   {"q":"p = 0,8 va N = 4 bo‘lsa, Amdal qonuni bo‘yicha tezlanish qancha?","o":["2,5","4","3,2","5"],"a":0,"e":"1 / (0,2 + 0,8/4) = 1 / 0,4 = 2,5."},
-   {"q":"在事件响应中，如何将受感染的服务器从网络中解锁？","o":["Cheklash (containment)","Tayyorgarlik","事故后分析","Aniqlash"],"a":0,"e":"止扩散的阶段是限制."},
-   {"q":"为什么网络鱼检查是很好的对比呢？","o":["每个邮件都会独立评估","邮件总是相同大小","关闭并行计算加密","一个核心总是慢"],"a":0,"e":"独立的任务 （令人尬地平行） 可以很容易地分配给员工."}]
+  [{"q":"电子业务与电子商务的正确关系是哪一个？","o":["电子商务是电子业务中的交易部分","它们是同义词","电子业务是电子商务中的一个部分","两者之间完全没有任何关系"],"a":0,"e":"电子业务范围更广：内部流程、供应、HR等。"},
+   {"q":"关于“风险”，最正确的简化表达是哪一个？","o":["可能性 × 影响","漏洞的数量","威胁数量 + 漏洞数量","防护工具的价格"],"a":0,"e":"风险综合了威胁发生的可能性与损失大小。"},
+   {"q":"修改URL中的 <code>order_id</code> 查看其他买家的订单，属于哪个OWASP类别？","o":["A01 Broken Access Control","A03 Injection","A02 Cryptographic Failures","A09 Logging Failures"],"a":0,"e":"服务器没有检查用户对该对象的权限（IDOR）。"},
+   {"q":"哪种恶意软件无需用户操作就能通过网络自我复制？","o":["Worm","Troyan","Spyware","Adware"],"a":0,"e":"蠕虫是能自我传播的程序。"},
+   {"q":"WannaCry（2017）主要利用哪个漏洞传播？","o":["Windows SMBv1漏洞（MS17-010，EternalBlue）","网页浏览器中的 XSS","Wi-Fi WPA2 zaifligi","SQL注入"],"a":0,"e":"它以蠕虫方式通过未打补丁的SMBv1服务传播。"},
+   {"q":"“双重勒索”（double extortion）是什么意思？","o":["加密文件，并以公开窃取的数据相威胁","赎金要求支付两次","两种不同的杀毒软件被关闭","两台计算机同时被感染"],"a":0,"e":"仅靠备份恢复已经不够——泄露风险依然存在。"},
+   {"q":"用哪些技术防范冒用域名发送邮件？","o":["SPF、DKIM、DMARC","RAID、NAS、SAN","VLAN、STP、OSPF","JPEG、PNG、GIF"],"a":0,"e":"它们验证发件服务器和邮件签名。"},
+   {"q":"若p = 0.8、N = 4，按阿姆达尔定律加速比是多少？","o":["2,5","4","3,2","5"],"a":0,"e":"1 / (0,2 + 0,8/4) = 1 / 0,4 = 2,5."},
+   {"q":"事件响应中，把受感染的服务器从网络断开属于哪个阶段？","o":["Cheklash (containment)","准备","事后分析","检测"],"a":0,"e":"阻止扩散就是遏制阶段。"},
+   {"q":"为什么检查邮件是否为钓鱼邮件的任务很适合并行？","o":["每封邮件的评估都与其他邮件无关","邮件的大小总是完全相同","并行计算会关闭加密功能","单个处理器核心总是很慢"],"a":0,"e":"相互独立的任务（embarrassingly parallel）很容易分配给各工作单元。"}]
   </script></div>
 </section>
 
@@ -1185,7 +1185,7 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
   <p>课程大纲中的自主学习题目（8 学时）：<b>“信息安全中的并行计算：IDS/IPS、SIEM 与网络监控”</b>。</p>
   <p>请结合本讲完成：针对你所分配题目中的电子商务对象，(1) 绘制架构图，并标出 IDS/IPS、WAF 和 SIEM 的位置；(2) 按 STRIDE 列出至少 6 个威胁，并编制风险登记册；(3) 说明 SIEM 如何并行处理日志（map-reduce、分块），并用 Amdahl 定律计算 1、4、16 个工作单元时的加速比（串行比例请自行论证）；(4) 针对 3 种主要攻击类型提出防护措施。</p>
   <div class="w-variant" data-title="个人作业：电子商务对象"><script type="application/json">
-  ["食品配送服务 （移动附件，快递员，餐厅柜）","在线书店 （B2C，电子和纸质书）","批发建筑材料平台 （B2B，合作伙伴办公室）","广告网站 （C2C，安全交易服务）","航空和铁路票汇集器","在线教育平台 （免费课程，证书）","当地市场 （有多卖家，自己的支付系统）","国家采购电子平台 （B2G）","连锁药店的在线订购系统","出租车和配送超级应用","家具制造商的经销商门户 （B2B）","电影和音乐会门票销售服务"]
+  ["外卖配送服务（手机应用、骑手、餐厅后台）","网上书店（B2C，电子书和纸质书）","建材批发平台（B2B，合作伙伴后台）","分类信息网站（C2C，“担保交易”服务）","机票与火车票聚合平台","在线学习平台（付费课程、证书）","本地电商平台（多商家，自有支付系统）","政府采购电子平台（B2G）","连锁药店的在线订购系统","打车与配送超级应用","家具厂商的经销商门户（B2B）","电影和演唱会售票服务"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1382,7 +1382,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1396,7 +1396,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1528,7 +1528,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

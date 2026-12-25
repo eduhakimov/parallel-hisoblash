@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"E-commerce","d":"The sale and purchase of goods and services through electronic networks, including cataloging, ordering, payment and delivery management."},
-   {"t":"Payment gateway","d":"A service that securely transfers card or wallet payments between a store and a bank/payment system."},
-   {"t":"Equator and issuer","d":"Ekvayer — do‘konga to‘lov qabul qilish xizmatini ko‘rsatuvchi bank; emitent — xaridorga karta chiqargan bank."},
-   {"t":"Tokenizatsiya","d":"Replacing the real card number (PAN) with a meaningless substitute token. Even if the token is removed, it cannot be used anywhere else."},
-   {"t":"3-D Secure","d":"Protocol of additional confirmation of the cardholder by the issuing bank (SMS-code, confirmation in the bank's attachment)."},
-   {"t":"PCI DSS","d":"The international security standard for organizations that work with card data (Payment Card Industry Data Security Standard)."},
-   {"t":"Karding (carding)","d":"Testing stolen card data with small amounts and using them for purchases."},
-   {"t":"Acquire the account (ATO)","d":"Account Takeover An attacker breaks into a customer's account and uses bonuses, saved cards, and personal information."},
-   {"t":"HMAC","d":"A message authentication code based on a private key and hash function. Verifies that the message has not been altered and is sent by the owner of the key."},
-   {"t":"The second key generating hash","d":"bcrypt, scrypt, Argon2, PBKDF2 are algorithms that deliberately make the password cache slow and (some of them) memory-intensive."}
+   {"t":"E-commerce","d":"Selling and buying goods and services over electronic networks, including managing the catalogue, orders, payment and delivery."},
+   {"t":"Payment gateway","d":"A service that securely passes card or wallet payments between a shop and the bank or payment system."},
+   {"t":"Acquirer and issuer","d":"The acquirer is the bank that lets a shop accept payments; the issuer is the bank that issued the card to the buyer."},
+   {"t":"Tokenizatsiya","d":"Replacing the real card number (PAN) with a meaningless substitute, a token. A leaked token cannot be used elsewhere."},
+   {"t":"3-D Secure","d":"A protocol by which the issuing bank additionally verifies the cardholder (SMS code, approval in the bank app)."},
+   {"t":"PCI DSS","d":"The international security standard for organisations that handle card data (Payment Card Industry Data Security Standard)."},
+   {"t":"Karding (carding)","d":"Testing stolen card data with small amounts and then using it for purchases."},
+   {"t":"Account takeover (ATO)","d":"Account Takeover — an attacker gets into a buyer's account and uses the bonuses, saved cards and personal data."},
+   {"t":"HMAC","d":"A message authentication code based on a secret key and a hash function. It confirms the message is unchanged and was sent by the key holder."},
+   {"t":"A “slow” key derivation hash","d":"bcrypt, scrypt, Argon2, PBKDF2 — algorithms that compute password hashes deliberately slowly and (some of them) with high memory use."}
   ]
   </script></div>
 </section>
@@ -712,9 +712,9 @@ code{color:var(--accent)}
     <tr><td>Monitoring</td><td>Logs, SIEM, anti-fraud system</td><td>Detecting anomalies in parallel in real time</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Quick check: Topic 6.1"><script type="application/json">
-  [{"s":"The bank that issued the card to a customer is called the issuer.","a":true,"e":"A bank that works with a store is an equator."},
-   {"s":"After tokenization, the store stores the actual card number in its database.","a":false,"e":"Instead, the store only stores the token which also narrows down the scope of PCI DSS."},
-   {"s":"Filtering bots and limiting the frequency of requests can be a function of the API layer.","a":true,"e":"Rate limiting is typically applied at the gateway or API level."}]
+  [{"s":"The bank that issued the card to the buyer is called the issuer.","a":true,"e":"The bank that works with the shop is the acquirer."},
+   {"s":"After tokenisation the shop keeps the real card number in its own database.","a":false,"e":"On the contrary, the shop keeps only the token, which also narrows the PCI DSS scope."},
+   {"s":"Bot filtering and request rate limiting can be a task of the API layer.","a":true,"e":"Rate limiting is usually applied at the gateway or API level."}]
   </script></div>
 </section>
 
@@ -736,9 +736,9 @@ code{color:var(--accent)}
   <div class="callout warn"><span class="ct">Parallelism is a double-edged sword</span><p>A race condition is the classic mistake of parallel programming. If the server does not perform the “is the balance sufficient?” check and the “deduct from the balance” operation atomically, 10 requests sent at the same time may all pass the check. This topic is directly linked to the independent work topic “Processes, threads and managing them. Synchronization methods” and is examined in a simulator in Practical class 6.</p></div>
 
   <div class="w-quiz" data-title="Match the threat to the situation"><script type="application/json">
-  [{"q":"Within an hour, there were 3,000 ransom attempts for 1,000 soums from different cards, most of which were rejected.","o":["Karding","Veb-skimming","Promo suiiste’moli","Ransomware"],"a":0,"e":"The carding symbol is used to test the viability of a card with small amounts."},
-   {"q":"On the store's checkout page, it was found that an analytics script had been changed and was sending the value of card fields to an unknown domain.","o":["Veb-skimming","Credential stuffing","DDoS","Narx manipulyatsiyasi"],"a":0,"e":"JS Magecart-style attack with malware embedded in the front layer."},
-   {"q":"Thousands of login attempts from different IPs, each with a different login, the success rate is small but not zero.","o":["Credential stuffing","Karding","Skalping","SQL in’ektsiya"],"a":0,"e":"Broken passwords are the result of reusing passwords that were already used on another site."}]
+  [{"q":"Within an hour there were 1000-soum payment attempts from 3000 different cards, most declined. What is this?","o":["Karding","Veb-skimming","Promo abuse","Ransomware"],"a":0,"e":"Checking with small amounts whether a card is “alive” is a sign of carding."},
+   {"q":"The analytics script on a shop's payment page was changed and is sending card field values to an unknown domain.","o":["Veb-skimming","Credential stuffing","DDoS","Narx manipulyatsiyasi"],"a":0,"e":"Malicious JS injected into the front layer — a Magecart-style attack."},
+   {"q":"Thousands of login attempts from different IPs, each with a different login; the success rate is small but not zero.","o":["Credential stuffing","Karding","Skalping","SQL injection"],"a":0,"e":"Leaked login-password pairs were reused on another site — the result of password reuse."}]
   </script></div>
 </section>
 
@@ -856,8 +856,8 @@ print("Imzo to‘g‘ri" if hmac.compare_digest(hisob, imzo) else "Imzo soxta")
     var GP=[1,2,4,8,16,32,64,128,256,512,1000,5000,10000];
     function hum(s){
       if(!isFinite(s)) return 'cheksiz';
-      var Y=365.25*86400; if(s<1) return '< 1 soniya'; if(s<60) return s.toFixed(0)+' soniya'; if(s<3600) return (s/60).toFixed(1)+' daqiqa'; if(s<86400) return (s/3600).toFixed(1)+' soat'; if(s<Y) return (s/86400).toFixed(1)+' kun';
-      var y=s/Y; if(y<1e3) return y.toFixed(1)+' yil'; if(y<1e6) return (y/1e3).toFixed(1)+' ming yil'; if(y<1e9) return (y/1e6).toFixed(1)+' mln yil'; if(y<1.38e10) return (y/1e9).toFixed(1)+' mlrd yil'; return 'far beyond the age of the universe (≈13.8 billion years)';
+      var Y=365.25*86400; if(s<1) return '< 1 second'; if(s<60) return s.toFixed(0)+' soniya'; if(s<3600) return (s/60).toFixed(1)+' daqiqa'; if(s<86400) return (s/3600).toFixed(1)+' soat'; if(s<Y) return (s/86400).toFixed(1)+' kun';
+      var y=s/Y; if(y<1e3) return y.toFixed(1)+' yil'; if(y<1e6) return (y/1e3).toFixed(1)+' thousand years'; if(y<1e9) return (y/1e6).toFixed(1)+' mln yil'; if(y<1.38e10) return (y/1e9).toFixed(1)+' mlrd yil'; return 'longer than the age of the universe (≈13.8 billion years)';
     }
     function sci(x){ if(x<1e6) return Math.round(x).toLocaleString('ru-RU'); var e=Math.floor(Math.log10(x)); return (x/Math.pow(10,e)).toFixed(2)+' × 10^'+e; }
     function upd(){
@@ -875,9 +875,9 @@ print("Imzo to‘g‘ri" if hmac.compare_digest(hisob, imzo) else "Imzo soxta")
   })();
   </script>
   <div class="w-trials" data-title="Experiment in the calculator"><script type="application/json">
-  [{"t":"Length or complexity?","task":"<p>MD5, 1 GPU. First compare 95 characters, 8 of length, then 26 characters (lower case), 12 of length.</p>","predict":{"q":"Which one lasted the longest?","o":["12 lower case letters","8 complex characters","Bir xil","Both in one second"],"a":0},"result":"26^12 ≈ 9,5 × 10^16 > 95^8 ≈ 6,6 × 10^15","why":"The number of variations grows exponentially in length. A long passphrase can be stronger than a short password."},
-   {"t":"GPU’larni ko‘paytirish","task":"<p>Increase the number of GPUs from 1 to 1000.</p>","predict":{"q":"How does time change?","o":["Reduces by about 1000 times","O‘zgarmaydi","2 marta kamayadi","Oshadi"],"a":0},"result":"Time is shortened by almost 1,000 times.","why":"Choosing a password embarrassingly parallel problem: there is almost no sequence, so p ≈ 1 in Amdal's law and the acceleration are linear."},
-   {"t":"Algoritmni almashtirish","task":"<p>62 characters, 8 lengths, 1000 GPU. Switch from MD5 to bcrypt-12.</p>","predict":{"q":"Nima bo‘ladi?","o":["The time is increased by more than ten million times","Nothing changes","Vaqt kamayadi","GPU cannot compute bcrypt at all"],"a":0},"result":"A few years instead of a few seconds (even with 1,000 GPUs!).","why":"The defender counts one hash once (during the login) 0.10.3 seconds unknown. The attacker has to count billions of times. Slow hash Asymmetry in favor of the defender."}]
+  [{"t":"Length or complexity?","task":"<p>MD5, 1 GPU. Compare “95 symbols, length 8” first, then “26 symbols (lowercase letters), length 12”.</p>","predict":{"q":"Which one holds out longer?","o":["12 lowercase letters","8 complex characters","The same","Both fall within a second"],"a":0},"result":"26^12 ≈ 9,5 × 10^16 > 95^8 ≈ 6,6 × 10^15","why":"The number of variants grows exponentially with length. A long passphrase can be stronger than a short “complex” password."},
+   {"t":"Adding more GPUs","task":"<p>62 symbols, length 8, MD5. Increase the number of GPUs from 1 to 1000.</p>","predict":{"q":"How does the time change?","o":["It falls about 1000 times","Does not change","It becomes 2 times shorter","It goes up"],"a":0},"result":"The time shrinks almost 1000 times.","why":"Password guessing is an “embarrassingly parallel” task: there is almost no serial part, so p ≈ 1 in Amdahl's law and the speedup is linear."},
+   {"t":"Switching the algorithm","task":"<p>62 symbols, length 8, 1000 GPUs. Switch from MD5 to bcrypt-12.</p>","predict":{"q":"What happens?","o":["The time grows more than ten million times","Nothing changes","The time becomes shorter","A GPU cannot compute bcrypt at all"],"a":0},"result":"Instead of a few seconds, a few years (even with 1000 GPUs!).","why":"The defender computes one hash once (at login), so 0.1–0.3 seconds goes unnoticed. The attacker must compute billions of times. A “slow hash” is an asymmetry favouring the defender."}]
   </script></div>
   <div class="w-py" id="py-3" data-tez data-title="Fast and slow hashes: let’s measure" data-desc="Python in the browser is slower, but the ratio is still visible. Try setting ITER to 5000 and 50000. Browser Python has no hashlib.pbkdf2_hmac, so we wrote PBKDF2 ourselves using HMAC (on a local computer hashlib.pbkdf2_hmac gives exactly the same result).">
   <script type="text/plain" class="kod">
@@ -956,7 +956,7 @@ print("Saqlanadigan yozuv: pbkdf2_sha256$" + str(ITER) + "$" + tuz.hex() + "$" +
     <tr><td>Decommissioning</td><td>Securely destroying data, revoking access</td><td>Deleting the customer database left on an old test server</td></tr>
   </tbody></table></div>
   <div class="w-order" data-title="Life cycle stages" data-desc="Put the steps in the correct order."><script type="application/json">
-  ["Determining security requirements","Threat modeling and safe design","Secure coding and code analysis","Safety tests (SAST, DAST, pentest) are performed to ensure that the","Secure deployment and configuration","Monitoring, patching and incident response","Exit the system safely and erase data"]
+  ["Define the security requirements","Threat modelling and secure design","Secure coding and code analysis","Security testing (SAST, DAST, pentest)","Secure deployment and configuration","Monitoring, patching and incident response","Securely decommissioning the system and destroying data"]
   </script></div>
   <div class="callout info"><span class="ct">Parallel analysis in operation</span><p>A large shop’s anti-fraud system must assess each payment within a few tens of milliseconds: device, IP, purchase history, velocity rules. Thousands of payments arrive at once — the scoring service runs in parallel in many copies, and the features are kept in a distributed cache. Here latency and throughput matter just as much as security.</p></div>
 </section>
@@ -988,27 +988,27 @@ print("Saqlanadigan yozuv: pbkdf2_sha256$" + str(ITER) + "$" + tuz.hex() + "$" +
     <div><span class="e">:ik-kod:</span><b>As a developer</b>Price on the server, signature verification, compare_digest, slow hashing — four habits close off hundreds of attacks.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"Tokenization makes it harder to shop with your missing token in another store.","a":true,"e":"A token is only meaningful for a specific store/context."},
-   {"s":"If the cost parameter of bcrypt increases by 1, the computation time is approximately doubled.","a":true,"e":"cost is the logarithm of the number of iterations in base 2."},
-   {"s":"A private key is not required to verify an HMAC signature.","a":false,"e":"Only the key owner can read and verify a signature."},
-   {"s":"Increasing the number of GPUs by 10 when selecting a password reduces time by about 10 times.","a":true,"e":"The position is almost completely parallel."},
-   {"s":"Security tests are performed only after the system is launched.","a":false,"e":"In Secure SDLC, testing is a mandatory step before deployment, and it's routinely repeated in exploitation."}]
+  [{"s":"Tokenisation makes it harder to buy from another shop with a leaked token.","a":true,"e":"A token is meaningful only for a particular shop or context."},
+   {"s":"If bcrypt's cost parameter goes up by 1, computation time roughly doubles.","a":true,"e":"cost is the base-2 logarithm of the number of iterations."},
+   {"s":"No secret key is needed to verify an HMAC signature.","a":false,"e":"Only the key holder can compute and verify the signature."},
+   {"s":"In password guessing, using 10 times more GPUs cuts the time about 10 times.","a":true,"e":"The task is almost fully parallel."},
+   {"s":"Security tests are carried out only after the system has gone live.","a":false,"e":"In a secure SDLC, testing is a mandatory stage before deployment and is repeated regularly in operation."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 6"><script type="application/json">
-  [{"q":"What is the name of a bank that accepts payments in stores?","o":["Ekvayer","Emitent","Protsessing markazi","Klirington"],"a":0,"e":"Issuer The bank that issued the buyer's card."},
-   {"q":"What is the main benefit of tokenization?","o":["The store doesn ' t save a valid card number","To‘lov tezlashadi","Komissiya kamayadi","Luhn checks are unnecessary"],"a":0,"e":"The consequences of a breach and the scope of PCI DSS are reduced."},
-   {"q":"3-D Secure is particularly effective against which threats?","o":["Online shopping with stolen card details (carding)","SQL in’ektsiya","DDoS","Crack the website and post a message"],"a":0,"e":"The issuer asks the cardholder directly for confirmation."},
-   {"q":"What is stolen in a web-skimming attack, and how?","o":["Card details entered on the payment page via JS","Backups on the server disk","Passwords for Wi-Fi","Bonuses by SMS"],"a":0,"e":"Magecart-style attacks add malicious scripts to the front layer."},
-   {"q":"Which construct is correct for verifying a webhook signature?","o":["hmac.compare_digest(hisoblangan, kelgan)","hisoblangan == kelgan.upper()","calculated in arrival","len(hisoblangan) == len(kelgan)"],"a":0,"e":"The constant time comparison prevents the team from attacking."},
-   {"q":"Why is password-setting so efficient on the GPU?","o":["Each candidate password is checked independently task completely parallel","GPU decrypts the password","GPU hash functions are reversed","Loads passwords from the Internet"],"a":0,"e":"There's almost no sequence, thousands of cores running at once."},
-   {"q":"What's the best choice for storing passwords?","o":["Argon2id, with a unique salt","MD5","SHA-256 tuzsiz","Base64 kodlash"],"a":0,"e":"A slower memory-intensive hash reduces the advantage of GPUs."},
-   {"q":"What is the number of 10-character passwords in a 62-character array?","o":["62^10","10^62","62 × 10","2^62"],"a":0,"e":"There are 62 possibilities in each position: 62^10 ≈ 8.4 × 10^17."},
-   {"q":"What is the vulnerability of using a promo code multiple times with concurrent requests?","o":["Race condition","XSS","CSRF","Clickjacking"],"a":0,"e":"Checking and updating is not atomic."},
-   {"q":"In Secure SDLC, which stage is the most common for threat modeling (STRIDE)?","o":["Loyihalash","Ekspluatatsiya","Chiqarish","Deployment"],"a":0,"e":"When designing an architecture, trust boundaries and threats are identified."}]
+  [{"q":"What is the bank that lets a shop accept payments called?","o":["Ekvayer","Emitent","Processing centre","Klirington"],"a":0,"e":"The issuer is the bank that issued the buyer's card."},
+   {"q":"What is the main benefit of tokenisation?","o":["The shop does not store the real card number","Payments become faster","The commission gets lower","The Luhn check becomes unnecessary"],"a":0,"e":"The consequences of a leak and the PCI DSS scope are reduced."},
+   {"q":"Which threat is 3-D Secure especially effective against?","o":["Online purchases with stolen card data (carding)","SQL injection","DDoS","Hacking a website to post a message"],"a":0,"e":"The issuer asks the cardholder directly for confirmation."},
+   {"q":"What is stolen in a web skimming attack, and how?","o":["Card data, via JS injected into the payment page","Backups, via the disk of the server","Passwords, via a Wi-Fi network","Bonus points, via SMS messages"],"a":0,"e":"Magecart-style attacks add a malicious script to the front layer."},
+   {"q":"Which construction is correct for verifying a webhook signature?","o":["hmac.compare_digest(hisoblangan, kelgan)","hisoblangan == kelgan.upper()","kelgan in hisoblangan","len(hisoblangan) == len(kelgan)"],"a":0,"e":"A constant-time comparison prevents a timing attack."},
+   {"q":"Why is password guessing so efficient on a GPU?","o":["Each candidate password is checked independently — the task is fully parallel","The GPU decrypts the password","Hash functions run in reverse on a GPU","The GPU downloads passwords from the Internet"],"a":0,"e":"There is almost no serial part; thousands of cores work at once."},
+   {"q":"Which is the most correct choice for storing passwords?","o":["Argon2id with a unique salt","MD5","SHA-256 tuzsiz","Base64 encoding"],"a":0,"e":"A slow, memory-hard hash reduces the GPU's advantage."},
+   {"q":"How many passwords of length 10 can be made from a set of 62 symbols?","o":["62^10","10^62","62 × 10","2^62"],"a":0,"e":"62 variants in each position: 62^10 ≈ 8.4 × 10^17."},
+   {"q":"What vulnerability is it when a promo code can be used several times by sending parallel requests at once?","o":["Race condition","XSS","CSRF","Clickjacking"],"a":0,"e":"The check and the update were not atomic."},
+   {"q":"In a secure SDLC, at which stage is threat modelling (STRIDE) mainly done?","o":["Loyihalash","Ekspluatatsiya","Release","Deployment"],"a":0,"e":"Trust boundaries and threats are identified while the architecture is being drawn."}]
   </script></div>
 </section>
 
@@ -1033,7 +1033,7 @@ print("Saqlanadigan yozuv: pbkdf2_sha256$" + str(ITER) + "$" + tuz.hex() + "$" +
   <p>Independent work topic from the course syllabus (10 hours): <b>“Using GPU and high-performance computing technologies in information security. Security, fault tolerance and modern cybersecurity issues in distributed systems”</b>.</p>
   <p>Complete this in connection with this lecture: for the e-commerce system in your variant, (1) choose a password policy and storage algorithm and, using the calculator from the lesson, show in a table the resistance against an attacker with 1, 100 and 10,000 GPUs; (2) explain why a GPU is efficient at password cracking, hashing and encryption tasks (SIMD, thousands of cores, independent tasks); (3) draw a diagram of the payment chain and describe how fault tolerance is ensured at each link (backup node, retried request, idempotency); (4) draw up a brief Secure SDLC plan.</p>
   <div class="w-variant" data-title="Individual assignment: an e-commerce system"><script type="application/json">
-  ["Online store of household appliances (cards and term payment)","Clothing marketplace (wholesaler, returns service)","Application for delivery of food (wallet and bonuses)","Digital content store (game keys, subscriptions)","Sales of air tickets (high value transactions)","Online order from the pharmacy (recipe data)","Platform of books and training courses","Concert tickets (restricted goods, risk of boots)","B2B shop of automotive parts","Delivery of flowers and gifts","Flash-sale sites for electronics","Wholesale platform of agricultural products"]
+  ["Online home appliance shop (cards and instalment payment)","Clothing marketplace (many sellers, returns service)","Food delivery app (wallet and bonuses)","Digital content shop (game keys, subscriptions)","Flight ticket sales (high-value transactions)","Online pharmacy orders (prescription data)","Books and training courses platform","Concert tickets (limited goods, risk of bots)","B2B car spare parts shop","Flower and gift delivery service","Electronics flash-sale sites","Wholesale platform for farm produce"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1376,7 +1376,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

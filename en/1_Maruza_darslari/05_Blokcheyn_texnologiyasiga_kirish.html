@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Blokcheyn (blockchain)","d":"A distributed ledger in which blocks are linked sequentially by a cryptographic hash, replicated across many nodes and updated by consensus."},
-   {"t":"Distributed ledger (DLT)","d":"A database of records stored synchronously on multiple independent nodes. Blockchain is a type of DLT."},
-   {"t":"Kriptografik xesh","d":"A one-way function (e.g., SHA-256 256 bits) that generates a fixed length fingerprint from arbitrary length data."},
-   {"t":"Block header:","d":"The version, the previous block hash, the Merkle root, the time stamp, the complexity and the nonce fields."},
-   {"t":"Merkle tree","d":"A binary tree that pairs its transaction hashes into a single root hash, so when one transaction changes, the root changes."},
-   {"t":"Nonce","d":"A one-time number. In PoW, the excavator keeps changing the nonce until the header hash meets the requirement."},
-   {"t":"Konsensus","d":"The rule for matching nodes that don't trust each other to a single state of the registry: PoW, PoS, PBFT and so on."},
-   {"t":"Proof of Work (PoW)","d":"Proof of work: the right to add a block is given to the node that performs the major computation (finds the copper hash)."},
-   {"t":"Mempool","d":"Transactions waiting to be confirmed are queue. Each node has its own mempool."},
-   {"t":"Smart contracts (smart contract)","d":"A program that is stored on a blockchain and automatically executes when a condition is met."}
+   {"t":"Blokcheyn (blockchain)","d":"A distributed ledger whose blocks are linked in sequence by cryptographic hashes, copied across many nodes and updated by consensus."},
+   {"t":"Distributed ledger (DLT)","d":"A database of records kept in sync on several independent nodes. A blockchain is one type of DLT."},
+   {"t":"Kriptografik xesh","d":"A one-way function that produces a fixed-length “fingerprint” from data of any length (for example, SHA-256 — 256 bits)."},
+   {"t":"Block header","d":"The part made up of the version, previous block hash, Merkle root, timestamp, difficulty and nonce fields. This is exactly what gets hashed."},
+   {"t":"Merkle tree","d":"A binary tree that hashes transaction hashes in pairs into a single root hash. If one transaction changes, the root changes."},
+   {"t":"Nonce","d":"A “number used once”. In PoW the miner keeps changing the nonce until the header hash meets the requirement."},
+   {"t":"Konsensus","d":"The rule by which nodes that do not trust each other agree on a single state of the ledger: PoW, PoS, PBFT and others."},
+   {"t":"Proof of Work (PoW)","d":"Proving work: the right to add a block goes to the node that has done heavy computation (found a suitable hash)."},
+   {"t":"Mempool","d":"The “queue” of transactions waiting for confirmation. Each node has its own mempool."},
+   {"t":"Smart contract","d":"A program stored on a blockchain that runs automatically when a condition is met. Ethereum popularised this idea."}
   ]
   </script></div>
 </section>
@@ -708,10 +708,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="Quick check: topic 5.1"><script type="application/json">
-  [{"s":"The idea of a hash table was proposed long before Bitcoin as a way to time-stamp documents.","a":true,"e":"The article on Bitcoin refers to their work."},
-   {"s":"Blockchain makes it physically impossible to change data.","a":false,"e":"You can change it, but it's going to be noticeable and it's going to take a lot of computation or leverage for the network to accept."},
-   {"s":"The double-spending problem comes from the ease with which digital data can be copied.","a":true,"e":"So the order of transactions should be uniform for everyone."},
-   {"s":"Ethereum went from Proof of Stake to Proof of Work in 2022.","a":false,"e":"Instead, it went from PoW to POS with The Merge."}]
+  [{"s":"The idea of a hash chain was proposed for timestamping documents long before Bitcoin.","a":true,"e":"Haber and Stornetta, 1991. The Bitcoin paper cites their work."},
+   {"s":"A blockchain makes changing data physically impossible.","a":false,"e":"It can be changed, but that gets noticed, and for the network to accept it would take enormous computation or stake."},
+   {"s":"The double-spending problem arises because digital data is easy to copy.","a":true,"e":"So the order of transactions must be the same for everyone."},
+   {"s":"In 2022 Ethereum moved from Proof of Stake to Proof of Work.","a":false,"e":"The other way round: “The Merge” moved it from PoW to PoS."}]
   </script></div>
 </section>
 
@@ -761,7 +761,7 @@ code{color:var(--accent)}
   <p>Parallelism is most evident at the network layer: when a new block arrives, every node checks the thousands of transaction signatures in it <b>independently of one another</b> — this task speeds up almost linearly with the number of cores. Clients such as Bitcoin Core also perform script and signature verification in several threads.</p>
 
   <div class="w-match" data-title="Situation and type of blockchain"><script type="application/json">
-  [["A cryptocurrency that anyone can mine","Ochiq (public)"],["10 banks register of mutual settlements","Konsorsium"],["Internal audit journal of one plant","Xususiy (private)"],["The doctor's notes are closed, and his notebook is open.","Gibrid"]]
+  [["A cryptocurrency that anyone can mine","Public"],["A settlement ledger among 10 banks","Konsorsium"],["The internal audit log of one factory","Xususiy (private)"],["Medical records kept private, their hashes on a public network","Gibrid"]]
   </script></div>
 </section>
 
@@ -843,7 +843,7 @@ for i, data in enumerate(bloklar, 1):
     function R(x,n){return (x>>>n)|(x<<(32-n))}
     function sha(s){var m=new TextEncoder().encode(s),l=m.length,n=((l+72)>>6)<<6,B=new Uint8Array(n);B.set(m);B[l]=128;var dv=new DataView(B.buffer);dv.setUint32(n-4,(l*8)>>>0);dv.setUint32(n-8,Math.floor(l/536870912));var H=HH.slice(),W=new Array(64);for(var o=0;o<n;o+=64){for(var t=0;t<16;t++)W[t]=dv.getUint32(o+t*4);for(t=16;t<64;t++){var x=W[t-15],y=W[t-2];W[t]=(W[t-16]+(R(x,7)^R(x,18)^(x>>>3))+W[t-7]+(R(y,17)^R(y,19)^(y>>>10)))|0}var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];for(t=0;t<64;t++){var T1=(h+(R(e,6)^R(e,11)^R(e,25))+((e&f)^(~e&g))+KK[t]+W[t])|0,T2=((R(a,2)^R(a,13)^R(a,22))+((a&b)^(a&c)^(b&c)))|0;h=g;g=f;f=e;e=(d+T1)|0;d=c;c=b;b=a;a=(T1+T2)|0}H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}return H.map(function(v){return ('00000000'+(v>>>0).toString(16)).slice(-8)}).join('')}
     window.m05sha=sha;
-    var ASL=['Genesis: An Andijan blockchain club was opened','Ali -> Vali: 5 tanga','Vali -> Gul: 2 tanga','Gul -> Ali: 1 tanga'];
+    var ASL=['Genesis: the Andijan blockchain club opened','Ali -> Vali: 5 tanga','Vali -> Gul: 2 tanga','Gul -> Ali: 1 tanga'];
     var B=[], urinish=0, D='000', ORIG='';
     function hb(i){var p=i?B[i-1].hash:'0'.repeat(64);B[i].prev=p;B[i].hash=sha(i+p+B[i].data+B[i].nonce);}
     function mine(i){var n=0;hb(i);var p=B[i].prev;while(true){var h=sha(i+p+B[i].data+n);urinish++;if(h.indexOf(D)===0){B[i].nonce=n;B[i].hash=h;return n+1}n++}}
@@ -852,7 +852,7 @@ for i, data in enumerate(bloklar, 1):
     function ok(i){return B[i].hash.indexOf(D)===0}
     function render(){
       var row=w.querySelector('.m05-row');
-      row.innerHTML=B.map(function(b,i){return '<div class="m05-b" data-i="'+i+'"><h5>Blok #'+i+'</h5><label>Ma’lumot</label><textarea data-i="'+i+'"></textarea><label>Oldingi xesh</label><div class="m05-v m05-p"></div><label>Nonce</label><div class="m05-v m05-n"></div><label>Xesh</label><div class="m05-v m05-h"></div><button type="button" class="btn sm m05-mine" data-i="'+i+'" style="margin-top:8px">Qazish</button></div>'}).join('');
+      row.innerHTML=B.map(function(b,i){return '<div class="m05-b" data-i="'+i+'"><h5>Blok #'+i+'</h5><label>Data</label><textarea data-i="'+i+'"></textarea><label>Oldingi xesh</label><div class="m05-v m05-p"></div><label>Nonce</label><div class="m05-v m05-n"></div><label>Xesh</label><div class="m05-v m05-h"></div><button type="button" class="btn sm m05-mine" data-i="'+i+'" style="margin-top:8px">Mine</button></div>'}).join('');
       row.querySelectorAll('textarea').forEach(function(t){t.value=B[+t.getAttribute('data-i')].data});
       upd();
     }
@@ -861,10 +861,10 @@ for i, data in enumerate(bloklar, 1):
       w.querySelectorAll('.m05-b').forEach(function(el){var i=+el.getAttribute('data-i'),b=B[i],good=ok(i)&&(buz<0);if(!ok(i)&&buz<0)buz=i;el.classList.toggle('bad',!good);
         el.querySelector('.m05-p').textContent=b.prev.slice(0,20)+'…';el.querySelector('.m05-n').textContent=b.nonce;var h=el.querySelector('.m05-h');h.textContent=b.hash.slice(0,24)+'…';h.classList.toggle('bad',!ok(i));});
       var last=B[B.length-1].hash, log='';
-      if(buz<0&&last===ORIG) log='The last hash is: '+last.slice(0,16)+'…\nTugun B va tugun C nusxalari bilan mos: ha (3 tugundan 3 tasi kelishgan).';
-      else if(buz<0) log='Your chain is self-contained (last hash: '+last.slice(0,16)+'…), lekin tugun B va tugun C dagi nusxa boshqa.\nKo‘pchilik (2 tugun) asl tarixni saqlaydi — sizning versiyangiz rad etiladi. Yolg‘iz o‘zgartirish yetarli emas: tarmoq ko‘pchiligini «yengish» kerak.';
-      else log='Zanjir #'+buz+'-blokdan boshlab BUZILGAN: shu blok va undan keyingi barcha bloklar rad etiladi.\nTugun B va tugun C nusxasidagi oxirgi xesh boshqa — tarmoq sizning versiyangizni qabul qilmaydi.';
-      log+='\nSiz bajargan qazish urinishlari (SHA-256 hisoblari): '+urinish.toLocaleString('ru-RU');
+      if(buz<0&&last===ORIG) log='The chain is valid. Last hash: '+last.slice(0,16)+'…\nMatches the copies on node B and node C: yes (3 of 3 nodes agree).';
+      else if(buz<0) log='Your chain is valid on its own (last hash: '+last.slice(0,16)+'…), but the copy on node B and node C differs.\nThe majority (2 nodes) keeps the original history, so your version is rejected. Changing alone is not enough: you must “beat” the network majority.';
+      else log='Chain #'+buz+'is where the chain BREAKS: that block and all later ones are rejected.\nThe last hash on the node B and node C copies differs, so the network will not accept your version.';
+      log+='\nMining attempts you made (SHA-256 computations): '+urinish.toLocaleString('ru-RU');
       w.querySelector('.m05-log').textContent=log;
     }
     w.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA'){B[+e.target.getAttribute('data-i')].data=e.target.value;upd();}});
@@ -887,7 +887,7 @@ for i, data in enumerate(bloklar, 1):
     <li><div class="st-title">Acceptance and confirmations</div><p>Nodes verify the block and append it to the end of the chain. Each subsequent block is one more “confirmation”. For large amounts people usually wait for several confirmations.</p></li>
   </ol>
   <div class="w-order" data-title="Put the path of a transaction in order"><script type="application/json">
-  ["The wallet signs the transaction with a private key","Transaction is distributed on a P2P network","Tugun checks signature and balance, then adds to mempool","The excavator selects transactions and calculates the Merkle root","The excavator finds a matching nonce and distributes the block","Tugun checks the block and adds it to the chain"]
+  ["The wallet signs the transaction with the private key","The transaction spreads through the P2P network","Nodes check the signature and balance and add it to the mempool","The miner picks transactions and computes the Merkle root","The miner finds a suitable nonce and broadcasts the block","Nodes verify the block and add it to the chain"]
   </script></div>
 
   <h3>Merkle tree</h3>
@@ -978,18 +978,18 @@ for i in range(1, n + 1):
       var d=q('.m05-d').value, W=+q('.m05-W').value, z=+q('.m05-z').value, s=+q('.m05-s').value, pre='0'.repeat(z), n=0, h;
       while(true){h=sha(d+n); if(h.indexOf(pre)===0) break; n++; if(n>3000000) break;}
       var win=n%W, rounds=Math.floor(n/W)+1, html='';
-      for(var i=0;i<W;i++){var done=Math.floor(n/W)+(i<=win?1:0);html+='<div class="m05-w'+(i===win?' win':'')+'"><span>ishchi '+(i+1)+'</span><div class="m05-tr"><div class="m05-fl" data-p="'+(done/rounds*100)+'"></div></div><span>'+done+' xesh</span></div>';}
+      for(var i=0;i<W;i++){var done=Math.floor(n/W)+(i<=win?1:0);html+='<div class="m05-w'+(i===win?' win':'')+'"><span>worker '+(i+1)+'</span><div class="m05-tr"><div class="m05-fl" data-p="'+(done/rounds*100)+'"></div></div><span>'+done+' xesh</span></div>';}
       q('.m05-ws').innerHTML=html;
       requestAnimationFrame(function(){setTimeout(function(){w.querySelectorAll('.m05-fl').forEach(function(f){f.style.transition='width 1.2s linear';f.style.width=f.getAttribute('data-p')+'%';});},30);});
       var amd=1/(s+(1-s)/W);
-      q('.m05-out').textContent='Topilgan nonce: '+n+'   xesh: '+h.slice(0,20)+'…\nG‘olib: ishchi '+(win+1)+' (nonce mod W = '+win+')\nKetma-ket izlash: '+(n+1)+' qadam   |   Parallel: '+rounds+' qadam (har qadamda W ta xesh bir vaqtda)\nIdeal tezlanish ≈ '+((n+1)/rounds).toFixed(2)+' marta   |   Amdal bo‘yicha (s = '+(s*100)+' %): '+amd.toFixed(2)+' marta\nJami bajarilgan ish o‘zgarmadi — ish taqsimlandi, vaqt qisqardi.';
+      q('.m05-out').textContent='Nonce found: '+n+'   xesh: '+h.slice(0,20)+'…\nWinner: worker '+(win+1)+' (nonce mod W = '+win+')\nSequential search: '+(n+1)+' steps   |   Parallel: '+rounds+' steps (W hashes at once per step)\nIdeal speedup ≈ '+((n+1)/rounds).toFixed(2)+' times   |   by Amdahl (s = '+(s*100)+' %): '+amd.toFixed(2)+' times\nThe total work did not change: it was shared out, so the time got shorter.';
     });
   })();
   </script>
   <div class="w-trials" data-title="Experiment in the race"><script type="application/json">
-  [{"t":"Doubling the number of employees","task":"<p>«blok-7», 3 ta nol, s = 0 %. W = 4 va W = 8 bilan ishga tushiring.</p>","predict":{"q":"How does the number of parallel steps change?","o":["Reduces by about half","O‘zgarmaydi","Doubles","Nolga tushadi"],"a":0},"result":"It goes from 2,480 steps to about 1,240 steps.","why":"Nonce search independent attempts, so the work is divided proportionally to the number of workers."},
-   {"t":"Sequential part effect","task":"<p>W = 16, s = 25 % ni tanlang.</p>","predict":{"q":"What is the exponential acceleration?","o":["3,4 marta atrofida","16 marta","25 marta","1 marta"],"a":0},"result":"1 / (0,25 + 0,75/16) ≈ 3,37 marta.","why":"Ketma-ket qism (blok shabloni, tarqatish) parallellashmaydi va tezlanishni 1/s = 4 marta bilan cheklaydi."},
-   {"t":"Murakkablikni oshirish","task":"<p>Multiply the number of zeros by 3 to 4.</p>","predict":{"q":"How does the average number of attempts change?","o":["It ' s about 16 times .","2 baravar oshadi","O‘zgarmaydi","4 baravar kamayadi"],"a":0},"result":"Each additional hex reduces the probability of zero by 16.","why":"Bitta hex belgisi 16 ta qiymat oladi; «0» chiqish ehtimoli 1/16."}]
+  [{"t":"Doubling the workers","task":"<p>“block-7”, 3 zeros, s = 0 %. Run with W = 4 and W = 8.</p>","predict":{"q":"How does the number of parallel steps change?","o":["It roughly halves","Does not change","Doubles","It drops to zero"],"a":0},"result":"It falls from 2480 steps to about 1240.","why":"Nonce search consists of independent attempts, so the work is divided in proportion to the number of workers."},
+   {"t":"Effect of the serial part","task":"<p>W = 16, s = 25 % ni tanlang.</p>","predict":{"q":"What will the speedup be by Amdahl?","o":["About 3.4 times","16 times","25 times","1 marta"],"a":0},"result":"1 / (0.25 + 0.75/16) ≈ 3.37 times.","why":"The serial part (block template, broadcasting) does not parallelise and limits the speedup to 1/s = 4 times."},
+   {"t":"Raising the difficulty","task":"<p>Increase the number of zeros from 3 to 4.</p>","predict":{"q":"How much does the average number of attempts change?","o":["It grows about 16 times","It grows 2 times","Does not change","It falls 4 times"],"a":0},"result":"Each extra hex zero lowers the probability 16 times.","why":"One hex digit takes 16 values; the chance of getting “0” is 1/16."}]
   </script></div>
   <div class="callout tip"><span class="ct">GPU and ASIC</span><p>The history of Bitcoin mining is the evolution of parallel computing itself: first ordinary CPUs, then GPUs with thousands of cores, then FPGAs and finally specialised ASIC chips that compute nothing but SHA-256. The same GPU parallelism is also used for guessing passwords — that is why deliberately “slow” hash functions, bcrypt or Argon2, are used to store passwords (they make each attempt expensive and, by requiring memory, reduce the GPU's advantage).</p></div>
 
@@ -1077,27 +1077,27 @@ print(f"{P:.4f}")
     <li>Main threats: 51 %, double spending, Sybil, eclipse, smart contract bugs, key theft.</li>
   </ol></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"The Merkle root is dependent on all transactions in the block.","a":true,"e":"When one transaction changes, all of its hashes from the root to the leaf change."},
-   {"s":"On a private blockchain, the 51% attack is the primary threat.","a":false,"e":"Xususiy tarmoqda asosiy xavf — insayder va markaziy administrator; tugunlar bitta tashkilotniki."},
-   {"s":"In Bitcoin, the complexity is reset every 2016 blocks.","a":true,"e":"The goal is to maintain a block time of 10 minutes on average."},
-   {"s":"Pseudonymity is the same as anonymity.","a":false,"e":"Manzillar ochiq tranzaksiya grafida kuzatiladi; shaxsni aniqlash mumkin."},
-   {"s":"Dividing the nonce search by W reduces the total number of hashes performed.","a":false,"e":"All of the work stays the same, except it's done in parallel and time is reduced."}]
+  [{"s":"The Merkle root depends on all the transactions in the block.","a":true,"e":"If one transaction changes, all hashes from its leaf up to the root change."},
+   {"s":"In a private blockchain, the 51 % attack is considered the main threat.","a":false,"e":"In a private network the main risk is an insider or the central administrator; the nodes belong to one organisation."},
+   {"s":"In Bitcoin the difficulty is readjusted every 2016 blocks.","a":true,"e":"The goal is to keep the average block time at 10 minutes."},
+   {"s":"Pseudonymity is the same as anonymity.","a":false,"e":"Addresses can be traced in the public transaction graph; a person can be identified."},
+   {"s":"Splitting the nonce search among W workers reduces the total number of hashes computed.","a":false,"e":"The total work stays the same; it is just done in parallel, so the time shrinks."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 5"><script type="application/json">
-  [{"q":"What is the area that connects blockchains to a chain?","o":["Previous block hash","Nonce","Timestamp","Version"],"a":0,"e":"Each header keeps the previous block's hash."},
-   {"q":"In what year was the Bitcoin article published?","o":["2008","2009","1991","2015"],"a":0,"e":"The article was written in 2008, the genesis block on January 3, 2009."},
-   {"q":"What is the most typical consensus family for a consortium blockchain?","o":["BFT protocols such as PBFT","Faqat PoW","Konsensus yo‘q","Open by voting head count only"],"a":0,"e":"The logons are known and identified, which is why BFT protocols are effective."},
-   {"q":"If there are 5 transactions in the Merkle tree, how many pairs will be hashed on the first level (as per Bitcoin's rule)?","o":["3 ta","2 ta","5 ta","4 ta"],"a":0,"e":"5 odd repeats the last one: 6 elements, 3 pairs."},
-   {"q":"What is the use of open blockchains against a Sybil attack?","o":["Measure the volume by computing power or margin","Counting the number of logs","Voting by IP Address","Parol"],"a":0,"e":"It's cheap to unlock fake nodes, but expensive in computing power or leverage."},
-   {"q":"What is the approximate maximum Amdal acceleration per 1,000 workers if the sequential part in mining is 10%?","o":["10 martadan oshmaydi","1000 marta","100 marta","Cheksiz"],"a":0,"e":"S = 1/(0,1 + 0,9/1000) ≈ 9,9."},
-   {"q":"What was the main vulnerability in The DAO Incident (2016)?","o":["Code of the smart contract (reentrancy)","SHA-256 algoritmi","Bitcoin tarmog‘i","51 % hujum"],"a":0,"e":"It wasn't the registry that was broken, it was the logic of the contract."},
-   {"q":"What's the problem with Oracle?","o":["The blockchain cannot guarantee the accuracy of incoming data","Quantum computer threat","Slow excavation of blocks","Kalitlar yo‘qolishi"],"a":0,"e":"The lie in the introduction remains a constant lie."},
-   {"q":"Hujumchi quvvati q = 0,1 bo‘lsa, tasdiqlar soni oshishi bilan uning yetib olish ehtimoli…","o":["eksponensial kamayadi","o‘zgarmaydi","chiziqli oshadi","1 ga intiladi"],"a":0,"e":"According to Nakamoto &lt; The probability decreases exponentially with respect to z."},
-   {"q":"Why is verifying signatures good for parallelism?","o":["Each transaction signature is checked independently of the others","Signatures are linked","Signature checking sequential part","Works only on GPUs"],"a":0,"e":"Independent tasks Parallels in the data."}]
+  [{"q":"Which field links the blocks of a blockchain into a chain?","o":["Previous block hash","Nonce","Timestamp","Version"],"a":0,"e":"Each header stores the hash of the previous block."},
+   {"q":"In which year was the Bitcoin paper published?","o":["2008","2009","1991","2015"],"a":0,"e":"The paper appeared in 2008, the genesis block on 3 January 2009."},
+   {"q":"Which consensus family is most typical of a consortium blockchain?","o":["BFT protocols such as PBFT","Only PoW","There is no consensus","Only head-count voting in an open network"],"a":0,"e":"The nodes are known and identified, so BFT protocols are efficient."},
+   {"q":"With 5 transactions in a Merkle tree, how many pairs are hashed at the first level (by the Bitcoin rule)?","o":["3 ta","2 ta","5 ta","4 ta"],"a":0,"e":"5 is odd, so the last one is repeated: 6 items, 3 pairs."},
+   {"q":"What do open blockchains use against a Sybil attack?","o":["Weighing votes by computing power or stake","Counting the number of nodes","Voting by IP address","Parol"],"a":0,"e":"Creating fake nodes is cheap, but computing power or stake is expensive."},
+   {"q":"If the serial part of mining is 10 %, roughly what is the maximum speedup by Amdahl with 1000 workers?","o":["No more than 10 times","1000 times","100 times","Cheksiz"],"a":0,"e":"S = 1/(0,1 + 0,9/1000) ≈ 9,9."},
+   {"q":"The DAO incident (2016) was mainly a vulnerability of what?","o":["The smart contract code (reentrancy)","SHA-256 algoritmi","The Bitcoin network","51 % hujum"],"a":0,"e":"It was not the ledger but the contract logic that was broken."},
+   {"q":"What is the “oracle problem”?","o":["A blockchain cannot guarantee that data coming from the outside world is true","The threat of quantum computers","Blocks being mined slowly","Loss of keys"],"a":0,"e":"A lie at the input remains an immutable lie."},
+   {"q":"If the attacker's power is q = 0.1, then as confirmations grow, the chance of catching up…","o":["falls exponentially","It does not change","grows linearly","tends to 1"],"a":0,"e":"By Nakamoto's calculation, if q &lt; p, the probability falls exponentially in z."},
+   {"q":"Why does signature verification parallelise well?","o":["Each transaction signature is verified independently of the others","The signatures depend on one another","Signature checking is the serial part","It works only on a GPU"],"a":0,"e":"Independent tasks — data parallelism."}]
   </script></div>
 </section>
 
@@ -1122,7 +1122,7 @@ print(f"{P:.4f}")
   <p>Independent work topic from the course syllabus (6 hours): <b>“Distributed computing systems, their architecture and operating principles”</b>.</p>
   <p>Complete this in connection with this lecture: analyze a blockchain solution in the field given in your variant as a distributed system: (1) the type of blockchain and the grounds for choosing it; (2) the nodes, their roles and number, the network topology (diagram); (3) the consensus mechanism and which failures/attacks it withstands; (4) which computations are parallelized (signature verification, Merkle, mining/validation) and an Amdahl estimate; (5) a reasoned answer to the question “is a blockchain needed?”. Run the hash chain and Merkle programs from the lesson with the data of your variant.</p>
   <div class="w-variant" data-title="Individual assignment: a blockchain application area"><script type="application/json">
-  ["Register of verification of diplomas and certificates of the University","Supply chain from cotton production to export","Monitoring of drug batches in the pharmacy network","Register of changes in ownership of real estate","Consortium for cross-border interbank payments","System for guaranteeing the integrity of SIEM logs","Electronic voting (election of the student council)","Storing the history of driving distance (probeg)","Journal of access to medical records between hospitals","Transparency of public procurement tenders","Intellectual property (music, design) author time stamp","Trading of excess energy from solar panels in the energy system"]
+  ["A registry for verifying university diplomas and certificates","A supply chain from cotton growing to export","Tracking drug batches in a pharmacy chain","A registry of real estate ownership changes","A consortium for cross-border interbank payments","A system guaranteeing the integrity of SIEM logs","Electronic voting (student council elections)","Keeping a car's mileage history","An access log for medical records shared between hospitals","Transparency of public procurement tenders","Authorship timestamps for intellectual property (music, design)","Trading surplus solar panel power in an energy system"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1466,7 +1466,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

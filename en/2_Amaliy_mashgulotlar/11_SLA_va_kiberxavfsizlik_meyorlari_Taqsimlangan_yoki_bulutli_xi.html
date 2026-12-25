@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Error budget","d":"SLO allows error reserve: ≈43 minutes per month at 99.9% SLO. When the budget runs out, sustainability is emphasized instead of new changes (SRE practice)."},
-   {"t":"Persentil (p95, p99)","d":"95% (99%) of the measurements do not exceed this value. A fairer ratio than average for latency."},
-   {"t":"Compensation (service credit)","d":"A portion of the payment that is returned to the customer when an SLO is not met."},
-   {"t":"Response and resolution time","d":"Javob — provayder insidentni qabul qilib, ishga kirishgan vaqt; hal qilish — xizmat tiklangan vaqt. Muhimlik darajasiga (P1–P4) bog‘liq."},
-   {"t":"Scheduled Tasks window","d":"A pre-announced maintenance time is often excluded from availability. The SLA should include its maximum duration and the announcement date."},
-   {"t":"Synthetic monitoring (hectare) of the","d":"An observer that regularly sends artificial requests to the service from different locations."},
-   {"t":"The data residency","d":"The requirement of which country servers the data is stored and processed in."},
-   {"t":"Shared responsibility","d":"A model that defines what the provider (physical security, hypervisor) protects in the cloud and what the client (accounts, data, configuration) protects."}
+   {"t":"Error budget","d":"The “failure allowance” permitted by the SLO: at a 99.9% SLO, ≈ 43 minutes a month. Once the budget is spent, the focus shifts to stability instead of new changes (SRE practice)."},
+   {"t":"Persentil (p95, p99)","d":"95% (99%) of measurements do not exceed this value. A fairer indicator of latency than the average."},
+   {"t":"Compensation (service credit)","d":"The share of the fee returned to the customer when the SLO is missed. Usually the provider's only financial liability."},
+   {"t":"Response and resolution time","d":"Response is when the provider accepts the incident and starts work; resolution is when the service is restored. Depends on the severity level (P1–P4)."},
+   {"t":"Scheduled maintenance window","d":"Maintenance time announced in advance — often excluded from the availability calculation. The SLA must state its maximum length and notice period."},
+   {"t":"Synthetic monitoring (probe)","d":"A monitor that regularly sends artificial requests to the service from different regions. It measures availability as the user sees it."},
+   {"t":"Data residency","d":"A requirement about which country's servers store and process the data."},
+   {"t":"Shared responsibility","d":"A model defining what the provider protects in the cloud (physical security, hypervisor) and what the customer protects (accounts, data, configuration)."}
   ]
   </script></div>
 </section>
@@ -675,10 +675,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">Regulatory basis</span><p>The security clauses of an SLA do not appear out of nowhere: the Law “On Cybersecurity” (2022) sets obligations to respond to incidents and to protect critical information infrastructure, and the Law “On Personal Data” sets requirements on data protection and storage location; ISO/IEC 20000-1 describes the SLA management process, while ISO/IEC 27001, 27017 and 27018 describe the controls to demand from a cloud provider. An SLA is the contract that turns these requirements into concrete numbers.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"If planned work is not restricted by the SLA, a provider can designate any outage as planned.","a":true,"e":"Therefore, the maximum window duration, time and date of announcement will be recorded."},
-   {"s":"The average of the three regions' p95 values is global p95.","a":false,"e":"Percentiles cannot be averaged You need to combine raw data or histograms (Task 3)."},
-   {"s":"Compensation typically fully covers the loss of a business.","a":false,"e":"Often, it's just a fraction of the monthly fee, so you have to reduce risk with insurance and backup providers and architecture."},
-   {"s":"RPO = 15 daqiqa bo‘lsa, zaxira kamida har 15 daqiqada olinishi kerak.","a":true,"e":"Otherwise, the worst-case loss is greater than RPO."}]
+  [{"s":"If the SLA does not limit scheduled maintenance, the provider can label any outage as “planned”.","a":true,"e":"That is why the window's maximum length, time and notice period are written down."},
+   {"s":"The average of the p95 values of three regions equals the global p95.","a":false,"e":"Percentiles cannot be averaged — combine the raw data or histograms (task 3)."},
+   {"s":"Compensation usually covers the business loss in full.","a":false,"e":"Often it is only a part of the monthly fee. So the risk must also be reduced with insurance, a backup provider and architecture."},
+   {"s":"If RPO = 15 minutes, a backup must be taken at least every 15 minutes.","a":true,"e":"Otherwise the worst-case loss exceeds the RPO."}]
   </script></div>
 </section>
 
@@ -702,7 +702,7 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="w-order" data-title="Stages of preparing an SLA" data-desc="Put the steps in logical order.">
   <script type="application/json">
-  ["Identify the service and its importance to business","Selecting SLI from a user perspective","Agreeing SLO values and measurement methods","Writing security, incident and recovery items","Establishment of compensation, exemptions and reporting procedures","Sign and review regularly"]
+  ["Define the service and its importance to the business","Choose SLIs from the user's point of view","Agree on the SLO values and how they are measured","Write the security, incident and recovery clauses","Set out compensation, exclusions and reporting procedure","Sign and review regularly"]
   </script></div>
   <div class="w-py" id="py-1" data-title="1. Checking SLA completeness" data-stdin="tavsif mavjudlik unumdorlik qollab kompensatsiya istisnolar hisobot" data-rows="12" data-desc="Input: one line with the codes of the sections present in the document (separated by spaces). Compare them with the mandatory list of 12 codes in the order of Table 11.2. Print «To‘liqlik: k/12», then «Yetishmaydi: kod» for each missing one (in table order); if all are present, «SLA to‘liq».">
   <script type="text/plain" class="kod">
@@ -767,8 +767,8 @@ print(f"Xato byudjeti: {byudjet:.1f} daqiqa, sarflandi: {uzilish}")
 print("SLO bajarildi" if A >= slo else "SLO buzildi")
   </script></div>
   <div class="w-trials" data-title="Experiment: the effect of exclusions"><script type="application/json">
-  [{"t":"If disconnection is set to scheduled","task":"<p>In test 1, change the row down 25 to outline 25.</p>","predict":{"q":"How will the outcome of SLO change?","o":["A broken SLO will be converted to completed","O‘zgarmaydi","Mavjudlik pasayadi","Error budget increases and SLO breaks"],"a":0},"result":"The break lasts 30 minutes 43 minutes of the budget.","why":"The definition of exceptions is the most contentious area in an SLA: the right to designate a disconnection as planned should be limited (advance announcement, maximum duration, night-only window)."},
-   {"t":"31 kunlik oy","task":"<p>See test 3: 31 days, SLO 99.95%, with 22 minutes of downtime.</p>","predict":{"q":"Natija?","o":["A lot of work done Budget 22.3 minutes","Buzildi","Byudjet 43 daqiqa","Mavjudlik 100 %"],"a":0},"result":"99.951 % is 0.3 minutes above the limit.","why":"The budget depends on the length of the month, which is why an SLA specifies a reporting period (calendar month or 30-day rolling window)."}]
+  [{"t":"When an outage is labeled “planned”","task":"<p>In test 1, change the line «uzilish 25» to «reja 25».</p>","predict":{"q":"How will the SLO result change?","o":["A missed SLO becomes “met”","Does not change","Availability drops","The error budget grows and the SLO is breached"],"a":0},"result":"The outage remains 30 minutes — within the 43-minute budget.","why":"The definition of exclusions is the most disputed part of an SLA: the right to label an outage “planned” must be limited (advance notice, maximum length, night window only)."},
+   {"t":"A 31-day month","task":"<p>See test 3: 31 days, SLO 99.95%, a 22-minute outage.</p>","predict":{"q":"Natija?","o":["Barely met — the budget is 22.3 minutes","Buzildi","Error budget of 43 minutes","Availability 100%"],"a":0},"result":"99.951% — 0.3 minutes above the limit.","why":"The budget depends on the month's length. So the SLA states the reporting period exactly (calendar month or a rolling 30-day window)."}]
   </script></div>
 
   <h3>Latency: combining distributed measurements correctly</h3>
@@ -941,43 +941,43 @@ print("RTO:", "bajarildi" if tiklash <= rto else "buzildi")
     function build(){
       var o={};['xizmat','prov','slo','hudud','p95','zax','rpo','rto','p1','xabar','shifr','joy','yamoq','audit'].forEach(function(k){o[k]=v(k)});
       var slo=+o.slo, ogoh=[], ball=0, jami=8;
-      if(slo>=99.95&&+o.hudud<2) ogoh.push('With one area '+slo+' % support is unrealistic: a region-wide outage would cause the service to stop completely.');
-      if(+o.zax>+o.rpo) ogoh.push('Zaxira oralig‘i ('+o.zax+' daq.) RPO ('+o.rpo+' RPO greater than 1 min.) is not executed.');
-      if(o.xabar==='yoq') ogoh.push('There is no deadline to report a data breach.'); else if(+o.xabar>24) ogoh.push('Sizish haqida '+o.xabar+' soatda xabar — insidentga javob uchun juda kech; ko‘p tashkilotlar 24 soatgacha talab qiladi.');
-      if(o.shifr==='yoq') ogoh.push('No encryption is required.'); else if(o.shifr==='yolda') ogoh.push('Stored data is not encrypted Data is available if backup or disk is stolen.');
-      if(o.joy==='xorij') ogoh.push('Personal data abroad Check the requirements of the Law on personal data (the requirement to store in the territory of the republic).'); else if(o.joy==='yoq') ogoh.push('No data location specified.');
-      if(o.yamoq==='yoq'||+o.yamoq>72) ogoh.push('There is no deadline or too long to patch critical vulnerabilities.');
-      if(o.audit==='yoq') ogoh.push('The client has no audit authority the provider\'s promises cannot be audited.');
-      if(o.p95==='no') ogoh.push('There is no latency SLO.');
+      if(slo>=99.95&&+o.hudud<2) ogoh.push('With a single region, guaranteeing '+slo+' % is not realistic: a region-wide failure stops the service completely. At least 2 regions are needed.');
+      if(+o.zax>+o.rpo) ogoh.push('The backup interval ('+o.zax+' daq.) RPO ('+o.rpo+' min) is longer than the RPO — the RPO will not be met.');
+      if(o.xabar==='yoq') ogoh.push('There is no deadline for reporting a data breach.'); else if(+o.xabar>24) ogoh.push('Breach notice within '+o.xabar+' hours is far too late for incident response; many organizations require no more than 24 hours.');
+      if(o.shifr==='yoq') ogoh.push('There is no encryption requirement.'); else if(o.shifr==='yolda') ogoh.push('Data at rest is not encrypted — if a backup or disk is stolen, the data is exposed.');
+      if(o.joy==='xorij') ogoh.push('Personal data is abroad — check the requirements of the Law “On Personal Data” (the requirement to store it on the territory of the republic).'); else if(o.joy==='yoq') ogoh.push('The data location is not specified.');
+      if(o.yamoq==='yoq'||+o.yamoq>72) ogoh.push('There is no deadline for patching critical vulnerabilities, or it is far too long.');
+      if(o.audit==='yoq') ogoh.push('The customer has no right to audit — the provider\'s promises cannot be verified.');
+      if(o.p95==='no') ogoh.push('There is no performance (latency) SLO.');
       ball=jami-Math.min(jami,ogoh.length);
-      var shifrM={toliq:'Ma’lumotlar uzatishda TLS 1.2+ (tavsiya TLS 1.3), saqlanganda AES-256 bilan shifrlanadi; kalitlar Mijoz boshqaradigan KMS da saqlanadi.',provayder:'Ma’lumotlar uzatishda TLS 1.2+, saqlanganda AES-256 bilan shifrlanadi; kalitlarni Provayder boshqaradi, kirishlar jurnalga yoziladi.',yolda:'Ma’lumotlar uzatishda TLS 1.2+ bilan shifrlanadi.',yoq:'[ko‘rsatilmagan]'};
-      var joyM={uz:'Information centers on the territory of the Republic of Uzbekistan',xorij:'in the foreign data center',yoq:'[ko‘rsatilmagan]'};
-      var d='XIZMAT KO‘RSATISH DARAJASI TO‘G‘RISIDAGI KELISHUV (SLA)\n'+
-      'Xizmat: '+o.xizmat+'\nProvayder: '+o.prov+'\nMijoz: Andijon davlat universiteti\n\n'+
-      '1.Description of the service. '+o.hudud+' ta hududda joylashtirish, ishlatish va monitoring qilish.\n'+
-      '2 Availability Monthly availability ≥ '+slo+' % (30 kunlik oyda ≤ '+ruxsat(slo)+' daqiqa uzilish). Kamida 3 hududdan mustaqil sintetik monitoring bilan o‘lchanadi.\n'+
-      '3. Unumdorlik. '+(o.p95==='no'?'[ko‘rsatilmagan]':'Page response time p95 ≤ '+o.p95+' ms.')+'\n'+
-      '4. Qo‘llab-quvvatlash. 24/7, telefon va tiket tizimi orqali.\n'+
-      '5 . Security incidents. response to P1 ≤ '+o.p1+' daqiqa. '+(o.xabar==='yoq'?'The data breach message is [not shown].':'If a personal data breach is detected , the Client will be notified '+o.xabar+' text message within an hour.')+' P1 dan keyin 5 ish kunida RCA hisoboti.\n'+
-      '6.Back up and restore. '+o.zax+' daqiqada; RPO ≤ '+o.rpo+' daqiqa, RTO ≤ '+o.rto+' soat; tiklash sinovi har chorakda.\n'+
-      '7. Ma’lumotlarni himoyalash. '+shifrM[o.shifr]+'\n'+
-      '8. Joylashuv. Ma’lumotlar '+joyM[o.joy]+' saqlanadi; shartnoma tugagach 30 kunda qaytariladi va o‘chiriladi.\n'+
-      '9. Zaifliklar. '+(o.yamoq==='yoq'?'[ko‘rsatilmagan]':'CVSS ≥ 9,0 zaifliklar '+o.yamoq+' It patches itself in hours.')+'\n'+
-      '10. Audit. '+(o.audit==='ha'?'Mijoz yiliga bir marta audit o‘tkazish huquqiga ega; Provayder amaldagi ISO/IEC 27001 sertifikatini taqdim etadi.':'[ko‘rsatilmagan]')+'\n'+
-      '11. Kompensatsiya. 99,0–'+slo+' %: 10 %; 95,0–99,0 %: 25 %; 95 % dan past: oylik to‘lovning 100 %.\n'+
-      '12. Istisnolar. Rejalashtirilgan ishlar oyiga ≤ 4 soat, 01:00–05:00 da, 72 soat oldin e’lon; imtihon sessiyasida taqiqlanadi.\n'+
-      '13. Hisobot. Har oy 5-sanagacha SLI hisoboti; har chorakda xizmat ko‘rsatish sifati yig‘ilishi.';
+      var shifrM={toliq:'Data is encrypted with TLS 1.2+ in transit (TLS 1.3 recommended) and with AES-256 at rest; the keys are kept in a KMS managed by the Customer.',provayder:'Data is encrypted with TLS 1.2+ in transit and with AES-256 at rest; the Provider manages the keys and access is logged.',yolda:'Data is encrypted with TLS 1.2+ in transit.',yoq:'[ko‘rsatilmagan]'};
+      var joyM={uz:'in data centers on the territory of the Republic of Uzbekistan',xorij:'in a foreign data center',yoq:'[ko‘rsatilmagan]'};
+      var d='SERVICE LEVEL AGREEMENT (SLA)\n'+
+      'Service: '+o.xizmat+'\nProvayder: '+o.prov+'\nClient: Andijan State University\n\n'+
+      '1. Service description. The platform is deployed, operated and monitored in '+o.hudud+' region(s).\n'+
+      '2. Availability. Monthly availability ≥ '+slo+' % (in a 30-day month ≤ '+ruxsat(slo)+' minutes of downtime). Measured by independent synthetic monitoring from at least 3 regions.\n'+
+      '3. Performance. '+(o.p95==='no'?'[ko‘rsatilmagan]':'Page response time p95 ≤ '+o.p95+' ms.')+'\n'+
+      '4. Support. 24/7, by phone and through a ticket system.\n'+
+      '5. Security incidents. Response to P1 ≤ '+o.p1+' daqiqa. '+(o.xabar==='yoq'?'Data breach notification: [not specified].':'If a personal data breach is found, the Customer is notified in writing within '+o.xabar+' hours.')+' After a P1, an RCA report within 5 business days.\n'+
+      '6. Backup and recovery. A backup every '+o.zax+' daqiqada; RPO ≤ '+o.rpo+' daqiqa, RTO ≤ '+o.rto+' hours; a recovery test every quarter.\n'+
+      '7. Data protection. '+shifrM[o.shifr]+'\n'+
+      '8. Location. Data is stored '+joyM[o.joy]+' ; when the contract ends it is returned and deleted within 30 days.\n'+
+      '9. Vulnerabilities. '+(o.yamoq==='yoq'?'[ko‘rsatilmagan]':'Vulnerabilities with CVSS ≥ 9.0 are patched within '+o.yamoq+' hours.')+'\n'+
+      '10. Audit. '+(o.audit==='ha'?'The Customer may audit once a year; the Provider presents a valid ISO/IEC 27001 certificate.':'[ko‘rsatilmagan]')+'\n'+
+      '11. Kompensatsiya. 99,0–'+slo+' %: 10%; 95.0–99.0%: 25%; below 95%: 100% of the monthly fee.\n'+
+      '12. Exclusions. Scheduled maintenance ≤ 4 hours a month, 01:00–05:00, announced 72 hours ahead; prohibited during exam sessions.\n'+
+      '13. Reporting. An SLI report by the 5th of each month; a service quality meeting every quarter.';
       w.querySelector('.a11-doc').textContent=d;
       w.querySelector('.a11-m div').style.width=(ball/jami*100)+'%';
       var we=w.querySelector('.a11-w'); we.className='a11-w '+(ogoh.length?'bad':'ok');
-      we.textContent='Izchillik: '+ball+'/'+jami+'\n'+(ogoh.length?ogoh.map(function(x){return '! '+x}).join('\n'):'✓ No conflicts found. Now check each item by asking "who is measuring and how?"');
+      we.textContent='Consistency: '+ball+'/'+jami+'\n'+(ogoh.length?ogoh.map(function(x){return '! '+x}).join('\n'):'✓ No contradictions found. Now check every clause with the question “who measures it and how?”.');
     }
     w.addEventListener('input',build); w.addEventListener('change',build); build();
   })();
   </script>
   <div class="w-trials" data-title="Experiment in the builder"><script type="application/json">
-  [{"t":"To‘rtta to‘qqiz","task":"<p>Increase the SLO to 99.99%, keeping the number of regions at 1.</p>","predict":{"q":"What does the designer say?","o":["This is not realistic with one region Warning","Hammasi joyida","Kompensatsiya 0 bo‘ladi","Hujjat yaratilmaydi"],"a":0},"result":"Ogohlantirish chiqadi; ruxsat etilgan uzilish oyiga ≈ 4,3 daqiqa.","why":"One area common point of failure (electric, network, natural disaster). High availability requires a distributed architecture (1 − (1 − a) n in paper 7)."},
-   {"t":"Backup and RPO","task":"<p>Make the backup time 60 minutes, and the RPO time 15 minutes.</p>","predict":{"q":"Muammo bormi?","o":["Yes In the worst case , 60 minutes of data is lost","Yo‘q","RTO only breaks","Automatically corrects the document"],"a":0},"result":"RPO not executed warning.","why":"The promise (RPO) must match the technical capability (reserve frequency) Calculation in Task 6."}]
+  [{"t":"Four nines","task":"<p>Raise the SLO to 99.99% and leave the number of regions at 1.</p>","predict":{"q":"What will the builder say?","o":["It is not realistic with one region — a warning","Everything is fine","The compensation becomes 0","No document is created"],"a":0},"result":"A warning appears; the allowed downtime is ≈ 4.3 minutes a month.","why":"One region is a single point of failure (power, network, natural disaster). High availability requires a distributed architecture (1 − (1 − a)ⁿ from Lecture 7)."},
+   {"t":"Backups and RPO","task":"<p>Set the backup interval to 60 minutes and the RPO to 15 minutes.</p>","predict":{"q":"Is there a problem?","o":["Yes — in the worst case 60 minutes of data is lost","No","Only the RTO is broken","The document fixes it automatically"],"a":0},"result":"The warning “RPO will not be met”.","why":"The promise (RPO) must match the technical capability (backup frequency) — the calculation from task 6."}]
   </script></div>
   <h3>Finalising the sample SLA</h3>
   <ul class="checklist">
@@ -1044,11 +1044,11 @@ print(f"Global mavjudlik: {A:.2f} %")
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"99.9% error budget of an SLO in a 30-day month (no planned work)?","o":["43,2 daqiqa","8,76 soat","4,3 daqiqa","432 daqiqa"],"a":0,"e":"43 200 × 0,001 = 43,2."},
-   {"q":"How do we calculate the global p95 of these three regions?","o":["Combine all the measurements and recalculate","Getting the mean of three p95s","Getting the smallest p95","Medianalarni qo‘shish"],"a":0,"e":"Percentages are not linear."},
-   {"q":"The backup is updated every hour, RPO 15 minutes.","o":["RPO may be broken","RPO bajariladi","RTO buziladi","Does not say anything"],"a":0,"e":"In the worst case scenario, 60 minutes of data is lost."},
-   {"q":"Which section of the SLA determines when to report a security incident?","o":["Incident response section","Unumdorlik","Kompensatsiya","Tavsif"],"a":0,"e":"Priority levels, response times, resolution times and reporting times."},
-   {"q":"How many probes in a five-sonded monitor are 0, which is the global disconnect?","o":["Kamida 3 ta","Kamida 1 ta","Faqat 5 tasi","Kamida 2 ta"],"a":0,"e":"Yarmidan ko‘pi: 3·2 &gt; 5."}]
+  [{"q":"The error budget of a 99.9% SLO in a 30-day month (without scheduled maintenance)?","o":["43.2 minutes","8.76 hours","4,3 daqiqa","432 daqiqa"],"a":0,"e":"43 200 × 0,001 = 43,2."},
+   {"q":"How should the global p95 of three regions be computed?","o":["Combine all measurements and recompute","Take the average of the three p95 values","Take the smallest p95","Add up the medians"],"a":0,"e":"Percentiles are not linear."},
+   {"q":"A backup is taken every hour and the RPO is 15 minutes. Conclusion?","o":["The RPO can be violated","The RPO is met","The RTO is violated","It tells us nothing"],"a":0,"e":"In the worst case 60 minutes of data is lost."},
+   {"q":"Which section of an SLA sets the deadline for reporting security incidents?","o":["The incident response section","Unumdorlik","Kompensatsiya","Tavsif"],"a":0,"e":"Severity levels and the deadlines for response, resolution and notification."},
+   {"q":"In monitoring with 5 probes, how many must report “0” to count as a global outage?","o":["At least 3","At least 1","All 5 only","At least 2"],"a":0,"e":"More than half: 3·2 &gt; 5."}]
   </script></div>
 </section>
 
@@ -1071,7 +1071,7 @@ print(f"Global mavjudlik: {A:.2f} %")
   <p>Independent work topic from the course syllabus (8 hours): <b>“Application of cluster, grid and cloud computing technologies in information security”</b>.</p>
   <p>Complete the following in connection with this practical for the cloud or cluster service in your variant: (1) the service architecture (regions, replicas, division of responsibility) and the realistic SLOs that follow from it; (2) a sample 13-clause SLA built with the SLA builder — all warnings resolved or justified; (3) the measurement method for each SLO and a sample monthly report produced with the programs from Tasks 2–4; (4) run the Boss level program with K = 5 probes and 60 minutes of data you have made up yourself, and show the advantage of the majority rule.</p>
   <div class="w-variant" data-title="Individual assignment: a cloud or cluster service"><script type="application/json">
-  ["University distance education platform (LMS)","Online exam and proctoring service","Hospital electronic medical card cloud","Cluster for processing of bank cards","Backend of the portal of state services","SIEM service in the cloud for SOC","Save the video archive in the cloud","Electronic document circulation SaaS system","Lease of scientific computing cluster (HPC)","Online store and payment gateway","The IoT sensor data platform","The Backup-as-a-Service service is"]
+  ["University distance learning platform (LMS)","Online exam and proctoring service","Electronic medical records cloud for hospitals","Bank card processing cluster","Backend of a government services portal","Cloud SIEM service for a SOC","Storing a video surveillance archive in the cloud","Electronic document management SaaS system","Rental of a scientific computing cluster (HPC)","Online store and payment gateway","IoT sensor data platform","Backup-as-a-Service"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1414,7 +1414,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

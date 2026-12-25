@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"The state machine","d":"A model that determines which states an object (order) can be in and from which state it can go to."},
-   {"t":"Race condition","d":"The resulting error depends on the order in which parallel streams are executed, for example, tekshir → yaz can be replaced by another stream."},
-   {"t":"Kritik seksiya","d":"A piece of code that only one stream needs to execute at a time (read-check-write balance)."},
-   {"t":"Mutex (qulf)","d":"A synchronization device that allows only one flow to enter a critical section: it is received at entry, released at exit."},
-   {"t":"Atomar amal","d":"Bo‘linmas amal: yoki to‘liq bajariladi, yoki umuman bajarilmaydi; o‘rtasiga boshqa amal kira olmaydi."},
-   {"t":"Idempotentlik kaliti","d":"A unique identifier for the query. A repeated request with the same key does not create a new payment, but returns the previous result."},
-   {"t":"Tuz (salt)","d":"Har bir foydalanuvchi uchun tasodifiy qiymat; parol xeshiga qo‘shiladi va bir xil parollar bir xil xesh berishiga yo‘l qo‘ymaydi."},
-   {"t":"Velocity rule","d":"An anti-fraud rule that leaves a suspicious mark when there are too many transactions from one card or device in a short period of time."}
+   {"t":"State machine","d":"A model that defines which states an object (an order) can be in and which state can move to which."},
+   {"t":"Race condition","d":"A bug where the result depends on the order in which parallel threads act. For example, another thread slips in between “check → write”."},
+   {"t":"Kritik seksiya","d":"A piece of code that only one thread at a time may run (read-check-write of a balance)."},
+   {"t":"Mutex (lock)","d":"A synchronization tool that lets only one thread into the critical section: acquired on entry, released on exit."},
+   {"t":"Atomar amal","d":"An indivisible operation: it runs either completely or not at all; no other operation can get in the middle."},
+   {"t":"Idempotency key","d":"A unique identifier of a request. A repeated request with the same key creates no new payment and returns the earlier result."},
+   {"t":"Tuz (salt)","d":"A random value for each user; it is added to the password hash and keeps identical passwords from giving identical hashes."},
+   {"t":"Velocity rule","d":"An anti-fraud rule that raises a flag when there are too many operations from one card or device in a short time."}
   ]
   </script></div>
 </section>
@@ -673,10 +673,10 @@ code{color:var(--accent)}
     <tr><td>Fake payment notification</td><td>HMAC signature</td><td>Signature check at the Boss level</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"If two parallel queries read the same balance and both write it, one of them may \"miss\" the change.","a":true,"e":"This is the classic look of a lost update race state."},
-   {"s":"The frontend protects against race mode entirely by turning off the button after it is pressed.","a":false,"e":"Hujumchi so‘rovlarni to‘g‘ridan-to‘g‘ri API’ga parallel yuboradi; himoya serverda bo‘lishi shart."},
-   {"s":"Salt has to be kept secret, otherwise it's useless.","a":false,"e":"Tuz xesh yonida ochiq saqlanadi; uning vazifasi — har bir parol uchun alohida hisoblashni majburlash va tayyor jadvallardan (rainbow tables) himoyalash."},
-   {"s":"The idempotent key avoids double-charging when the network breaks down and the client resends a request.","a":true,"e":"The server sees the key and returns the previous result."}]
+  [{"s":"If two parallel requests read one balance and both write it, the change made by one can get “lost”.","a":true,"e":"This is a “lost update” — the classic form of a race condition."},
+   {"s":"Disabling the button after it is clicked (frontend) fully protects against a race condition.","a":false,"e":"An attacker sends parallel requests straight to the API; the protection must be on the server."},
+   {"s":"The salt must be kept secret, otherwise it is useless.","a":false,"e":"The salt is stored openly next to the hash; its job is to force a separate computation for every password and to defend against precomputed tables (rainbow tables)."},
+   {"s":"An idempotency key prevents a double payment when the network drops and the client resends the request.","a":true,"e":"The server sees the key and returns the earlier result."}]
   </script></div>
 </section>
 
@@ -694,7 +694,7 @@ code{color:var(--accent)}
 
   <h3>Independent tasks</h3>
   <div class="w-order" data-title="1. Secure checkout order" data-desc="Put the stages of the purchase process in BozorGo into the correct order."><script type="application/json">
-  ["The buyer logs in (password + MFA on the new device)","The basket is generated on the server, prices are taken from the database","The order is stored with an idempotent key in the created state","The buyer is redirected to the payment provider ' s page (the card does not go into the store)","The issuer authenticates the buyer through 3-D Secure","Provider sends notification signed by HMAC, store verifies signature","The order automatically goes to the told state and the assignment goes to the warehouse"]
+  ["The buyer logs in (password + MFA on a new device)","The cart is built on the server, prices are taken from the database","The order is saved in the “yaratildi” state with an idempotency key","The buyer is redirected to the payment provider's page (the card never reaches the store)","The issuer confirms the buyer through 3-D Secure","The provider sends an HMAC-signed notification and the store verifies the signature","The order moves atomically to the “tolandi” state and a task goes to the warehouse"]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="2. Order state validator" data-stdin="yaratildi tolandi yuborildi yetkazildi" data-rows="16" data-desc="A sequence of states is entered on one line. If the first state is not “yaratildi”, print “Xato: boshlanish yaratildi emas”. For the first forbidden transition print “Xato: a -> b”. If everything is correct, print “To‘g‘ri”.">
@@ -747,10 +747,10 @@ else:
 
   <h3>Independent tasks</h3>
   <div class="w-quiz" data-title="3. Which threat does the log entry indicate?"><script type="application/json">
-  [{"q":"4,000 different login attempts from the same IP in 10 minutes, 0.5% success rate.","o":["Credential stuffing","Karding","Veb-skimming","Narx manipulyatsiyasi"],"a":0,"e":"Checking the list of logins and passwords you have broken."},
-   {"q":"Buyurtma so‘rovida <code>quantity=-3</code> va jami summa manfiy chiqqan.","o":["Failure to verify the input (price/quantity manipulation)","DDoS","Phishing","Spyware"],"a":0,"e":"The quantity and price should be checked only on the server, with limits."},
-   {"q":"A user is awarded a first purchase bonus 5 times in 0.2 seconds.","o":["Race condition","Karding","SQL in’ektsiya","Ransomware"],"a":0,"e":"Parallel queries passed received a bonus? checks at the same time."},
-   {"q":"It was accessed from a new country, at night, on a new device, without asking for MFA.","o":["Suspicion of account ownership (ATO)","Normal holat","Karding","DDoS"],"a":0,"e":"Bir nechta anomaliya birgalikda — ATO belgisi; MFA majburiy bo‘lishi kerak edi."}]
+  [{"q":"4,000 login attempts with different usernames from one IP in 10 minutes, 0.5% successful.","o":["Credential stuffing","Karding","Veb-skimming","Narx manipulyatsiyasi"],"a":0,"e":"A list of leaked logins and passwords is being tried."},
+   {"q":"An order request has <code>quantity=-3</code> and the total came out negative.","o":["No input validation (price/quantity manipulation)","DDoS","Phishing","Spyware"],"a":0,"e":"Quantity and price must be checked, with limits, only on the server."},
+   {"q":"One user was given the “first purchase” bonus 5 times within 0.2 seconds.","o":["Race condition","Karding","SQL injection","Ransomware"],"a":0,"e":"Parallel requests passed the “bonus already received?” check at the same moment."},
+   {"q":"The admin panel was accessed from a new country, at night, from a new device, without an MFA prompt.","o":["Suspected account takeover (ATO)","Normal case","Karding","DDoS"],"a":0,"e":"Several anomalies together are a sign of ATO; MFA should have been mandatory."}]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="4. Carding: the velocity rule" data-stdin="6\n10 8600*1111 1000\n30 8600*1111 1000\n65 8600*1111 1000\n5 9860*2222 500\n100 9860*2222 500\n170 9860*2222 500" data-rows="18" data-desc="n and n lines “t karta summa” (t is in seconds, may be unordered). If on some card 3 consecutive operations fit within 60 seconds (latest − earliest ≤ 60), print “KARDING SHUBHASI: karta” (cards in alphabetical order). If there is no such card, print “Toza”.">
@@ -891,24 +891,24 @@ print("Kirish ruxsat etildi" if hmac.compare_digest(hisob, xesh) else "Parol not
       upd(); var r=$('.a06-res'); r.className='a06-res'; r.textContent='Press the “Step” button: each press performs one action of one thread.';
     }
     function add(i,t,c){ [].forEach.call(w.querySelectorAll('.a06-ev.cur'),function(x){x.classList.remove('cur');}); var d=document.createElement('div'); d.className='a06-ev cur '+(c||''); d.textContent=t; cols[i].appendChild(d); }
-    function upd(){ $('.a06-b').textContent=bal; var l=$('.a06-lock'); l.textContent='qulf: '+(lockOwner<0?'bo‘sh':'T'+(lockOwner+1)); l.className='a06-lock'+(lockOwner<0?'':' on'); $('.a06-cnt').textContent='muvaffaqiyatli yechishlar: '+okN; }
+    function upd(){ $('.a06-b').textContent=bal; var l=$('.a06-lock'); l.textContent='lock: '+(lockOwner<0?'empty':'T'+(lockOwner+1)); l.className='a06-lock'+(lockOwner<0?'':' on'); $('.a06-cnt').textContent='successful withdrawals: '+okN; }
     function step(){
       if(pos>=ev.length) return false; var e=ev[pos++], i=e[0], L=local[i];
       switch(e[1]){
         case 'read': L.r=bal; add(i,'SELECT balans → '+L.r); break;
-        case 'check': L.pass=L.r>=X; add(i,'tekshir: '+L.r+' >= 70000 ? '+(L.pass?'ha':'yo‘q'),L.pass?'':'no'); break;
-        case 'write': if(L.pass){ bal=L.r-X; okN++; add(i,'UPDATE balans = '+L.r+' − 70000 = '+bal,'ok'); } else add(i,'rejection: not enough funds','no'); break;
-        case 'lock': lockOwner=i; add(i,'qulfni oldi','ok'); break;
-        case 'wait': add(i,'qulf band (T'+(lockOwner+1)+') — kutmoqda…','wt'); break;
-        case 'unlock': lockOwner=-1; add(i,'qulfni bo‘shatdi'); break;
+        case 'check': L.pass=L.r>=X; add(i,'tekshir: '+L.r+' >= 70000 ? '+(L.pass?'ha':'no'),L.pass?'':'no'); break;
+        case 'write': if(L.pass){ bal=L.r-X; okN++; add(i,'UPDATE balans = '+L.r+' − 70000 = '+bal,'ok'); } else add(i,'declined: insufficient funds','no'); break;
+        case 'lock': lockOwner=i; add(i,'acquired the lock','ok'); break;
+        case 'wait': add(i,'lock is busy (T'+(lockOwner+1)+') — waiting…','wt'); break;
+        case 'unlock': lockOwner=-1; add(i,'released the lock'); break;
         case 'atomic': if(bal>=X){ bal-=X; okN++; add(i,'UPDATE … WHERE balans>=70000 → 1 qator, balans '+bal,'ok'); } else add(i,'UPDATE … WHERE balans>=70000 → 0 qator (rad)','no'); break;
       }
       upd(); if(pos>=ev.length) fin(); return true;
     }
     function fin(){
       var r=$('.a06-res'), yech=okN*X, ozg=100000-bal;
-      if(yech!==ozg){ r.className='a06-res bad'; r.innerHTML=':ik-xato: Poyga holati! Mijozga '+okN+' times successful , and total '+yech+' sum of goods/services delivered, but the balance is only '+ozg+' Streams read the old value and lost each other\'s records.'; }
-      else { r.className='a06-res good'; r.innerHTML=':ik-ok: To‘g‘ri: '+okN+' and balance sheet '+bal+'. '+(+$('.a06-mode').value===1?'The lock made the critical section consecutive correct, but the flows were delayed (reduced parallelism).':'Atomic Action combined checking and writing into a single, undivided process the lock is provided by the database itself.'); }
+      if(yech!==ozg){ r.className='a06-res bad'; r.innerHTML=':ik-xato: Race condition! To the customer '+okN+' times “successful” was reported and in total '+yech+' soum of goods/services were handed out, but the balance fell by only '+ozg+' soum. The threads read the old value and “lost” each other\'s writes (lost update).'; }
+      else { r.className='a06-res good'; r.innerHTML=':ik-ok: Correct: '+okN+' withdrawals, balance '+bal+'. '+(+$('.a06-mode').value===1?'The lock made the critical section serial — correct, but threads had to wait (less parallelism).':'The atomic operation merged check and write into one indivisible step — the database provided the lock itself.'); }
     }
     $('.a06-step').addEventListener('click',step);
     $('.a06-all').addEventListener('click',function(){ while(step()){} });
@@ -918,9 +918,9 @@ print("Kirish ruxsat etildi" if hmac.compare_digest(hisob, xesh) else "Parol not
   })();
   </script>
   <div class="w-trials" data-title="Make a prediction in the simulator"><script type="application/json">
-  [{"t":"Unlocked, 3 requests","task":"<p>Mode 1, 3 parallel queries, From the beginning to the end.</p>","predict":{"q":"How many solutions are \"successful\"?","o":["3","1","0","2"],"a":0},"result":"3 customers receive 210,000 soums of service, and the balance is 30,000.","why":"All three streams check after 100,000 readings none of them will see the other's post."},
-   {"t":"Mutex","task":"<p>Mode two, four questions.</p>","predict":{"q":"Yakuniy balans?","o":["30000","-180000","100000","0"],"a":0},"result":"30 000 — faqat T1 muvaffaqiyatli.","why":"Qulf kritik seksiyani (o‘qi-tekshir-yoz) bir vaqtda faqat bitta oqimga beradi. Narxi — boshqa oqimlarning kutishi; taqsimlangan tizimda esa qulf o‘zi ham taqsimlangan bo‘lishi kerak (masalan, baza qatoridagi qulf)."},
-   {"t":"Atomar amal","task":"<p>Mode 3. Why isn't there a separate step?</p>","predict":{"q":"Who's going to secure the deal?","o":["Database: conditional UPDATE is executed without splitting","Brauzer","None The result is random","Tarmoq"],"a":0},"result":"The base locks at the row level, and does both conditioning and typing.","why":"«Tekshir va yoz»ni bitta atomar so‘rovga birlashtirish — e-tijoratdagi eng sodda va ishonchli usul: <code>UPDATE hamyon SET balans = balans - 70000 WHERE id = 7 AND balans &gt;= 70000</code>; 0 qator o‘zgarsa — rad."}]
+  [{"t":"No lock, 3 requests","task":"<p>Mode 1, 3 parallel requests, “To the end”.</p>","predict":{"q":"How many withdrawals will be “successful”?","o":["3","1","0","2"],"a":0},"result":"3: the customer gets services worth 210,000 soum, while the balance is 30,000.","why":"All three threads check after they have read 100,000 — none of them sees another's write."},
+   {"t":"Mutex","task":"<p>Mode 2, 4 requests.</p>","predict":{"q":"Final balance?","o":["30000","-180000","100000","0"],"a":0},"result":"30,000 — only T1 succeeds.","why":"The lock gives the critical section (read-check-write) to only one thread at a time. The price is that other threads wait; in a distributed system the lock itself must also be distributed (e.g., a lock on a database row)."},
+   {"t":"Atomar amal","task":"<p>Mode 3. Why is there no separate “lock” step here?</p>","predict":{"q":"Who ensures consistency?","o":["The database: a conditional UPDATE runs indivisibly","Browser","No one — the result is random","Network"],"a":0},"result":"The database locks at row level and performs the condition check and the write together.","why":"Merging “check and write” into one atomic query is the simplest and most reliable method in e-commerce: <code>UPDATE hamyon SET balans = balans - 70000 WHERE id = 7 AND balans &gt;= 70000</code>; if 0 rows change, decline."}]
   </script></div>
 
   <h3>Worked task 3. Idempotency key</h3>
@@ -995,7 +995,7 @@ for (nom, v), j in zip(choralar, javob):
   </script></div>
 
   <div class="w-match" data-title="8. A measure and the vulnerability it closes"><script type="application/json">
-  [["Atomar UPDATE … WHERE balans &gt;= summa","Resolve twice with parallel queries"],["The idempotent key is UNIQUE","Recurring fee for network outage"],["Verification of the HMAC signature","False payment notice"],["The status machine is on the server","Sending an unpaid order"],["Tezlik qoidasi","Testing card numbers with small payments"],["PBKDF2/Argon2 with salt","Select the password hashes you break on the GPU"]]
+  [["Atomar UPDATE … WHERE balans &gt;= summa","Double withdrawal through parallel requests"],["Idempotency key (UNIQUE)","Repeat payment after a network drop"],["HMAC signature check","Fake “paid” notification"],["State machine on the server","Shipping an unpaid order"],["Velocity rule","Testing card numbers with small payments"],["Salted PBKDF2/Argon2","Cracking leaked password hashes on a GPU"]]
   </script></div>
 </section>
 
@@ -1061,11 +1061,11 @@ print("Balans:", B)
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Which transition is not allowed in the MarketGo state machine and is a sign of fraud?","o":["yaratildi → yuborildi","yaratildi → tolandi","tolandi → bekor","yetkazildi → qaytarildi"],"a":0,"e":"To‘lovsiz jo‘natish."},
-   {"q":"What's the simplest, most reliable way to eliminate a race condition?","o":["Combine checking and writing into a single atomic conditional UPDATE","Turn the button off for 2 seconds","Running queries faster","Loglarni ko‘paytirish"],"a":0,"e":"Base performs the operation indivisibly."},
-   {"q":"How much does a Mutex lock cost?","o":["Waiting for flows Decreasing parallelism","Ma’lumot yo‘qoladi","Balance becomes negative","Xavfsizlik pasayadi"],"a":0,"e":"The critical section is executed sequentially (the Amdal sequence increases)."},
-   {"q":"What is the main function of salt?","o":["Protection from different hashes and tables for the same passwords","Parolni shifrlash","Confidentialize as password cannot be checked without knowing the salt","Xeshni qisqartirish"],"a":0,"e":"The salt is kept open, but requires separate accounting for each entry."},
-   {"q":"Where should the idempotent key be checked in a multi-server system?","o":["With a unique (UNIQUE) restriction in the general store","Each server has its own memory","Mijoz brauzerida","No need to check"],"a":0,"e":"Otherwise, different servers won't detect duplicates."}]
+  [{"q":"Which transition is not allowed in the BozorGo state machine and signals fraud?","o":["yaratildi → yuborildi","yaratildi → tolandi","tolandi → bekor","yetkazildi → qaytarildi"],"a":0,"e":"Shipping without payment."},
+   {"q":"What is the simplest reliable way to eliminate a race condition?","o":["Combine check and write into one atomic conditional UPDATE","Disable the button for 2 seconds","Run the requests faster","Write more logs"],"a":0,"e":"The database performs the operation indivisibly."},
+   {"q":"What is the price of a mutex lock?","o":["Threads wait, so parallelism drops","Data gets lost","The balance goes negative","Security gets weaker"],"a":0,"e":"The critical section runs serially (the serial part in Amdahl's law grows)."},
+   {"q":"What is the main job of a salt?","o":["Different hashes for identical passwords and protection from precomputed tables","Encrypting the password","Being kept secret, so a password cannot be checked without knowing the salt","Making the hash shorter"],"a":0,"e":"A salt is stored openly, but it forces a separate computation for every record."},
+   {"q":"Where should an idempotency key be checked in a multi-server system?","o":["With a unique (UNIQUE) constraint in the shared storage","In each server's own memory","Mijoz brauzerida","No check is needed"],"a":0,"e":"Otherwise different servers will not notice the repeat."}]
   </script></div>
 </section>
 
@@ -1088,7 +1088,7 @@ print("Balans:", B)
   <p>Independent study topic from the course syllabus (6 hours): <b>“Processes, threads and managing them. Synchronization methods”</b>.</p>
   <p>Complete it in connection with this practical class: (1) briefly write the difference between a process and a thread and the concepts of critical section, mutex, semaphore and atomic operation; (2) on your own computer, reproduce a race condition with Python’s <code>threading</code> module: have several threads withdraw money from a shared balance in the order “read → wait (<code>time.sleep</code>) → write” and record the result; then fix it with <code>threading.Lock</code> and comment on the difference (browser Python does not run real threads, so do this on a local computer); (3) for an e-commerce function in your variant, describe how a race condition arises and how to eliminate it (lock, atomic SQL, idempotency).</p>
   <div class="w-variant" data-title="Individual task: a function at risk of a race condition"><script type="application/json">
-  ["Withdrawal from the wallet (two payments at once)","Apply a one-time promo code","Sale of the last item in stock","Reserving a single seat in the cinema","Giving a bonus for the first purchase","Distribution of the coupon limit (1000 units)","Converting bonus points to cash","Selling the last seat in Aviareys","Calculation of referral reward","Enrollment for limited places","Use the gift card balance","Sale of goods worth 1 soum (100 pieces) in flash sale"]
+  ["Withdrawing money from a wallet (two payments at once)","Applying a one-time promo code","Selling the last item in stock","Booking one seat in a cinema hall","Granting the “first purchase” bonus","Handing out a limited set of coupons (1,000)","Exchanging bonus points for money","Selling the last seat on a flight","Calculating a referral reward","Enrolling in a course with limited places","Using the balance of a gift card","Selling an item for 1 soum in a flash sale (100 units)"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1319,7 +1319,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1430,7 +1430,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Kiberxavfsizlik (cybersecurity)","d":"The practice of protecting computer systems, networks, programs and data from digital attacks: a set of technical, organizational and legal measures."},
-   {"t":"CIA triadasi","d":"The three main characteristics of information security are: <b>C from</b>confidentiality secrecy <b>I to</b>ntegrity the whole, <b>The</b>availability availability ."},
-   {"t":"Parallel hisoblash","d":"Accelerating the execution of a single task by running it on multiple computing devices (core, processor, GPU stream) at once."},
-   {"t":"Distributed system","d":"A network is a collection of independent computers that communicate with each other, but appear to the user as one system."},
-   {"t":"Tugun (node)","d":"Each node is a separate computer, server or container in a distributed system that can be disabled separately."},
-   {"t":"Tezlanish (speedup)","d":"<code>S(N) = T(1) / T(N)</code> — bitta protsessordagi vaqtning N ta protsessordagi vaqtga nisbati."},
-   {"t":"Amdahl qonuni","d":"<code>S = 1 / ((1−p) + p/N)</code>: dasturning ketma-ket qismi (1−p) tezlanishning yuqori chegarasini belgilaydi: <code>S ≤ 1/(1−p)</code>."},
-   {"t":"The attack surface","d":"All the points where an attacker could try to access a system: ports, APIs, users, nodes, communication channels."},
-   {"t":"The threat, the vulnerability, the danger","d":"Tahdid — zarar yetkazishi mumkin bo‘lgan hodisa; zaiflik — undan foydalanish mumkin bo‘lgan kamchilik; xavf (risk) — ehtimollik × ta’sir."},
-   {"t":"SIEM / SOC","d":"SIEM — xavfsizlik hodisalarini yig‘ib, korrelyatsiya qiluvchi tizim; SOC — kiberxavfsizlik monitoringi markazi (jamoa + jarayon + vositalar)."}
+   {"t":"Cybersecurity","d":"The practice of protecting computer systems, networks, programs and data from digital attacks: a set of technical, organisational and legal measures."},
+   {"t":"CIA triadasi","d":"The three core properties of information security: <b>C</b>onfidentiality — secrecy, <b>I</b>ntegrity — data stays intact, <b>A</b>vailability — access when needed."},
+   {"t":"Parallel computing","d":"Speeding up a single task by running it on several computing devices (cores, processors, GPU threads) at the same time."},
+   {"t":"Distributed system","d":"A set of independent computers connected by a network that work by exchanging messages and appear to the user as a single system."},
+   {"t":"Tugun (node)","d":"A single computer, server or container in a distributed system. Each node can fail independently."},
+   {"t":"Speedup","d":"<code>S(N) = T(1) / T(N)</code> — the ratio of the time on one processor to the time on N processors."},
+   {"t":"Amdahl qonuni","d":"<code>S = 1 / ((1−p) + p/N)</code>: the serial part of a program (1−p) sets the upper limit of speedup: <code>S ≤ 1/(1−p)</code>."},
+   {"t":"Attack surface","d":"All the points through which an attacker may try to get into a system: ports, APIs, users, nodes, communication channels."},
+   {"t":"Threat, vulnerability, risk","d":"A threat is an event that may cause harm; a vulnerability is a weakness that can be used by it; risk = likelihood × impact."},
+   {"t":"SIEM / SOC","d":"SIEM — a system that collects and correlates security events; SOC — a security operations centre (team + processes + tools)."}
   ]
   </script></div>
 </section>
@@ -680,9 +680,9 @@ code{color:var(--accent)}
       <g font-family="JetBrains Mono, monospace" text-anchor="middle">
         <circle cx="320" cy="22" r="10" fill="#22E3A0"/><text x="320" y="62" fill="#22E3A0" font-size="16" font-weight="700">Confidentiality (C)</text>
         <text x="320" y="82" fill="#A6C3BA" font-size="12">only authorised parties can read it</text>
-        <circle cx="80" cy="232" r="10" fill="#38BDF8"/><text x="150" y="212" fill="#38BDF8" font-size="16" font-weight="700">Yaxlitlik (I)</text>
+        <circle cx="80" cy="232" r="10" fill="#38BDF8"/><text x="150" y="212" fill="#38BDF8" font-size="16" font-weight="700">Integrity (I)</text>
         <text x="150" y="250" fill="#A6C3BA" font-size="12">it is not changed without permission</text>
-        <circle cx="560" cy="232" r="10" fill="#FBBF24"/><text x="490" y="212" fill="#FBBF24" font-size="16" font-weight="700">Mavjudlik (A)</text>
+        <circle cx="560" cy="232" r="10" fill="#FBBF24"/><text x="490" y="212" fill="#FBBF24" font-size="16" font-weight="700">Availability (A)</text>
         <text x="490" y="250" fill="#A6C3BA" font-size="12">it works when needed</text>
         <text x="320" y="160" fill="#E6F4EF" font-size="14">+ authenticity, non-repudiation,</text>
         <text x="320" y="180" fill="#E6F4EF" font-size="14">accountability</text>
@@ -725,14 +725,14 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">In Uzbekistan</span><p>In our country, relations in this field are regulated by the <b>Law “On Cybersecurity”</b> (2022). The law defines the subjects of cybersecurity, the protection of critical information infrastructure facilities, response to cyber incidents and the tasks of the authorised state bodies. We will return to this topic in detail in Lecture 7.</p></div>
 
   <div class="w-match" data-title="Situation → which property was violated?"><script type="application/json">
-  [["Rival company reads staff salaries","Confidentiality (C)"],["Online store not open for 6 hours due to botnet attack","Mavjudlik (A)"],["The attacker changed the exam score from 56 to 86","Yaxlitlik (I)"],["Fake domain created to look like a bank site","Autentiklik"],["Ransomware encrypted files and deleted backup","Availability (A) Files exist but cannot be used"]]
+  [["A rival company read the employees' salary table","Confidentiality (C)"],["An online shop was down for 6 hours because of a botnet attack","Availability (A)"],["An attacker changed an exam grade from 56 to 86","Integrity (I)"],["A fake domain was made to look like a bank's website","Autentiklik"],["Ransomware encrypted the files and deleted the backup","Availability (A) — the files are there but cannot be used"]]
   </script></div>
 
   <div class="w-tf" data-title="Quick check: Topic 1.1"><script type="application/json">
-  [{"s":"When data is encrypted, its integrity is automatically guaranteed.","a":false,"e":"Encryption is primarily a form of privacy. Even if bytes of encrypted text are altered, MAC/HMAC or Authenticated Encryption (AES-GCM) is required to detect this."},
-   {"s":"A DDoS attack is basically an attack on availability.","a":true,"e":"The goal is to make the service overloaded with requests and unworkable for real users."},
-   {"s":"According to the Kerkhoff principle, secrecy of an encryption algorithm is a prerequisite for security.","a":false,"e":"On the contrary: an algorithm can be open, and security should rely solely on the secrecy of a key."},
-   {"s":"In a Zero Trust approach, the request from an internal network is also examined.","a":true,"e":"«Perimetr ichida — xavfsiz» degan taxmin rad etiladi; har bir so‘rov autentifikatsiya va avtorizatsiyadan o‘tadi."}]
+  [{"s":"If data is encrypted, its integrity is automatically guaranteed as well.","a":false,"e":"Encryption mainly provides confidentiality. To detect changed ciphertext bytes you need MAC/HMAC or authenticated encryption (AES-GCM)."},
+   {"s":"A DDoS attack mainly strikes at availability.","a":true,"e":"Its aim is to flood a service with requests so that it stops working for real users."},
+   {"s":"According to Kerckhoffs's principle, keeping the encryption algorithm secret is the main condition of security.","a":false,"e":"On the contrary: the algorithm may be public; security must rest only on the secrecy of the key."},
+   {"s":"In the Zero Trust approach, even a request from the internal network is checked.","a":true,"e":"The assumption “inside the perimeter means safe” is rejected; every request goes through authentication and authorisation."}]
   </script></div>
 </section>
 
@@ -875,9 +875,9 @@ S_G(N) = (1 − p) + p · N                           <span class="tc"># Gustafs
       w.querySelector('.m01-pv').textContent=Math.round(p*100)+'%'; w.querySelector('.m01-nv').textContent=n;
       w.querySelector('.m01-t').textContent=f(100/s,2)+' s'; w.querySelector('.m01-s').textContent=f(s,2)+'×';
       var ef=100*s/n; w.querySelector('.m01-e').textContent=(ef<10?ef.toFixed(1).replace('.',','):Math.round(ef))+'%'; w.querySelector('.m01-mx').textContent=p>=1?'∞ (ideal)':f(1/(1-p),1)+'×';
-      var html='<div class="m01-lane"><span>ketma-ket</span><div class="m01-bar ser"><i></i></div></div>', show=Math.min(n,16);
-      for(var i=0;i<show;i++) html+='<div class="m01-lane"><span>ishchi '+(i+1)+'</span><div class="m01-bar"><i></i></div></div>';
-      lanes.innerHTML=html; msg.textContent=n>16?'The screen shows 16 workers, counting '+n+' ta uchun.':'';
+      var html='<div class="m01-lane"><span>sequential</span><div class="m01-bar ser"><i></i></div></div>', show=Math.min(n,16);
+      for(var i=0;i<show;i++) html+='<div class="m01-lane"><span>worker '+(i+1)+'</span><div class="m01-bar"><i></i></div></div>';
+      lanes.innerHTML=html; msg.textContent=n>16?'The screen shows 16 workers; the calculation is for '+n+' of them.':'';
       draw();
     }
     function run(){
@@ -888,7 +888,7 @@ S_G(N) = (1 − p) + p · N                           <span class="tc"># Gustafs
       function step(ts){ if(t0===null) t0=ts; var x=Math.min(1,(ts-t0)/dur);
         ser.style.width=(Math.min(1,fs>0?x/fs:1)*100)+'%';
         var px=fs>=1?0:Math.max(0,(x-fs)/(1-fs)); for(var i=0;i<par.length;i++) par[i].style.width=(px*100)+'%';
-        if(x<1) requestAnimationFrame(step); else { busy=false; msg.textContent='Tayyor: '+f(100*tot,2)+' s (1 to 100 seconds per core). The fraction of time '+Math.round(fs*100)+'% ini egalladi.'; }
+        if(x<1) requestAnimationFrame(step); else { busy=false; msg.textContent='Done: '+f(100*tot,2)+' s (100 s on 1 core). The serial part took up '+Math.round(fs*100)+'% of the time.'; }
       }
       requestAnimationFrame(step);
     }
@@ -927,10 +927,10 @@ print(f"S = {s:.2f}, E = {e:.1f}%")
   </script></div>
 
   <div class="w-tf" data-title="Quick check: Topic 1.2"><script type="application/json">
-  [{"s":"Applying the same hash function to thousands of passwords on a GPU is compatible with SIMD.","a":true,"e":"A single sequence of commands is applied to multiple data elements at the same time."},
-   {"s":"In a distributed system, all nodes have an exact common clock.","a":false,"e":"Global soat yo‘q — har tugunning soati biroz farq qiladi; NTP/PTP va mantiqiy soatlar ishlatiladi."},
-   {"s":"Amdahl qonuniga ko‘ra p = 0,9 bo‘lsa, maksimal tezlanish 10 marta.","a":true,"e":"S_max = 1/(1−0,9) = 10."},
-   {"s":"Gustafson's law assumes that the amount of matter is constant.","a":false,"e":"This is the Amdahl hypothesis, which states that as more processors are used, the amount of matter increases."}]
+  [{"s":"Applying the same hash function to thousands of passwords on a GPU matches the SIMD (SIMT on GPU) style.","a":true,"e":"One sequence of instructions is applied to many data elements at once."},
+   {"s":"In a distributed system, all nodes share an exact common clock.","a":false,"e":"There is no global clock: each node's clock differs a little; NTP/PTP and logical clocks are used."},
+   {"s":"By Amdahl's law, if p = 0.9, the maximum speedup is 10 times.","a":true,"e":"S_max = 1/(1−0,9) = 10."},
+   {"s":"Gustafson's law assumes that the problem size stays fixed.","a":false,"e":"That is Amdahl's assumption. Gustafson assumes the problem size grows as processors are added."}]
   </script></div>
 </section>
 
@@ -1010,22 +1010,22 @@ print(f"S = {s:.2f}, E = {e:.1f}%")
     function sci(x){ if(x<1e6) return Math.round(x).toLocaleString('ru-RU'); var e=Math.floor(Math.log10(x)); return (x/Math.pow(10,e)).toFixed(2).replace('.',',')+'·10^'+e; }
     function vaqt(s){
       var Y=365.25*86400;
-      if(s<1) return 'less than one second';
+      if(s<1) return 'less than a second';
       if(s<60) return Math.round(s)+' soniya';
       if(s<3600) return Math.round(s/60)+' daqiqa';
       if(s<86400) return (s/3600).toFixed(1).replace('.',',')+' soat';
       if(s<Y) return Math.round(s/86400)+' kun';
       if(s<1e3*Y) return Math.round(s/Y)+' yil';
       if(s<1.38e10*Y) return sci(s/Y)+' yil';
-      return sci(s/Y)+' years (more than the age of the universe)';
+      return sci(s/Y)+' years (longer than the age of the universe)';
     }
     function upd(){
       var a=+A.value, l=+L.value, r=+H.value, g=Math.pow(2,+G.value);
       w.querySelector('.m01-lv').textContent=l; w.querySelector('.m01-gv').textContent=g;
       var key=Math.pow(a,l), worst=key/(r*g), bits=l*Math.log2(a);
-      out.textContent='Kalit maydoni A^L = '+a+'^'+l+' ≈ '+sci(key)+'  ('+bits.toFixed(1).replace('.',',')+' bit entropiya)\n'+
-        'Umumiy tezlik R·G = '+sci(r*g)+' xesh/s\n'+
-        'Worst case: '+vaqt(worst)+'\nO‘rtacha (yarmi): '+vaqt(worst/2);
+      out.textContent='Kalit maydoni A^L = '+a+'^'+l+' ≈ '+sci(key)+'  ('+bits.toFixed(1).replace('.',',')+' bits of entropy)\n'+
+        'Total rate R·G = '+sci(r*g)+' xesh/s\n'+
+        'Worst case: '+vaqt(worst)+'\nAverage (half): '+vaqt(worst/2);
       var Y=365.25*86400, lv=Math.max(0,Math.min(1,(Math.log10(worst+1)-0)/Math.log10(100*Y)));
       bar.style.width=(lv*100)+'%'; bar.style.background=worst<86400?'#FB7185':(worst<Y?'#FBBF24':'#22E3A0');
     }
@@ -1034,9 +1034,9 @@ print(f"S = {s:.2f}, E = {e:.1f}%")
   </script>
 
   <div class="w-trials" data-title="Make a prediction, then check it with the calculator"><script type="application/json">
-  [{"t":"Increase GPU by 2","task":"<p>harf+raqam, L = 10, SHA-256. GPU sonini 1 dan 2 ga oshiring.</p>","predict":{"q":"How does the average time change?","o":["2 marta kamayadi","62 marta kamayadi","o‘zgarmaydi","4 marta kamayadi"],"a":0},"result":"Time is exactly halved.","why":"Parol tanlash deyarli to‘liq parallellashadi (p ≈ 1), shuning uchun tezlanish chiziqli: S(N) ≈ N."},
-   {"t":"Add 1 character to the password","task":"<p>Now increase the length from 10 to 11 without changing the number of GPUs.</p>","predict":{"q":"How many times does time go up?","o":["62 marta","2 marta","11 marta","10% ga"],"a":0},"result":"Time has gone up 62 times.","why":"Key Area A^L: Adding one character increases the options by an exponent of A. One character from a defender is equal to 62 times more GPUs than an attacker!"},
-   {"t":"From fast to slow hash","task":"<p>L = 8, harf+raqam, 4096 GPU. Algoritmni «tez xesh»dan «bcrypt»ga almashtiring.</p>","predict":{"q":"How does the worst-case time change?","o":["Less than one second to more than one year","Deyarli o‘zgarmaydi","Doubles in size","Kamayadi"],"a":0},"result":"It went from ≈ 0.5 seconds to ≈ 1.7 years (worst case).","why":"bcrypt is intentionally slow (cost parameter) each attempt costs 10^8 times the cost.","more":"That's why you should never use MD5/SHA-256 to crack passwords: bcrypt, scrypt or Argon2id + a unique salt."}]
+  [{"t":"Doubling the GPUs","task":"<p>letters+digits, L = 10, SHA-256. Increase the number of GPUs from 1 to 2.</p>","predict":{"q":"How does the average time change?","o":["It becomes 2 times shorter","It becomes 62 times shorter","It does not change","It becomes 4 times shorter"],"a":0},"result":"The time fell exactly by half.","why":"Password guessing parallelises almost completely (p ≈ 1), so the speedup is linear: S(N) ≈ N."},
+   {"t":"Adding 1 character to the password","task":"<p>Now keep the number of GPUs and increase the length from 10 to 11.</p>","predict":{"q":"How many times does the time grow?","o":["62 times","2 marta","11 times","10% ga"],"a":0},"result":"The time grew 62 times.","why":"The key space is A^L: one more character multiplies the variants by A. One character for the defender equals 62 times more GPUs for the attacker!"},
+   {"t":"From a fast hash to a slow hash","task":"<p>L = 8, letters+digits, 4096 GPUs. Switch the algorithm from “fast hash” to “bcrypt”.</p>","predict":{"q":"How does the worst-case time change?","o":["From under a second to over a year","It hardly changes at all","It grows twofold","It becomes shorter"],"a":0},"result":"It went from ≈ 0.5 seconds to ≈ 1.7 years (worst case).","why":"bcrypt is deliberately slow (the cost parameter): every attempt becomes 10^8 times more expensive. Parallel hardware cannot make up this difference.","more":"So never hash passwords “bare” with MD5/SHA-256: use bcrypt, scrypt or Argon2id plus a unique salt."}]
   </script></div>
 
   <div class="w-py" id="py-3" data-title="Task: key space and attack time" data-desc="Input: alphabet size A, length L, speed of one GPU R (hashes/s), number of GPUs G — each on a separate line. Output: line 1 «Variantlar: X» (an integer), line 2 «Eng yomon holat: Y kun» (Y with 2 decimal places)." data-stdin="26\n8\n1000000000\n4">
@@ -1094,7 +1094,7 @@ print(f"Eng yomon holat: {kun:.2f} kun")
 
   <p>Incident response also follows a strict order. Put the stages of the SANS model in the correct order:</p>
   <div class="w-order" data-title="Stages of incident response (SANS)" data-desc="Put the stages in the correct order by dragging them or using the ↑ ↓ buttons."><script type="application/json">
-  ["Preparation: plan, team and tools","Identification: Is the event real, and what is its scale?","Containment: isolate the affected nodes","Eradication: Remove the malware and access","Recovery: restore from backup, start under supervision","Lessons learned: reporting and process improvement"]
+  ["Preparation: plan, team, tools","Identification: is the incident real, and how large is it?","Containment: isolate the affected nodes","Eradication: remove the malware and the way in","Recovery: restore from backup and restart under monitoring","Lessons learned: write a report and improve the process"]
   </script></div>
 
   <h3>The defender's parallel weapon: analysing logs with map-reduce</h3>
@@ -1183,27 +1183,27 @@ else:
     <div><span class="e">:ik-oyin:</span><b>Online game server</b>DDoS on holidays is an attack on availability; the defence is filtering traffic at many points.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"The Mirai botnet is an example of a distributed DDoS attack.","a":true,"e":"Multiple infected IoT devices sent traffic to the target simultaneously."},
-   {"s":"NotPetya was a classic ransomware that provided full file recovery for a fee.","a":false,"e":"It's a ransomware-like attack, but it was a data wipe that made the data unrecoverable."},
-   {"s":"Increasing the password length by 1 character increases the attack time times the size of the alphabet.","a":true,"e":"A^(L+1) = A · A^L."},
-   {"s":"Amdahl's law says that if the sequence is equal to 0, then the acceleration is N.","a":true,"e":"p = 1 da S = 1/(0 + 1/N) = N — ideal chiziqli tezlanish."},
-   {"s":"In the 3-2-1 backup rule, 1 means one shared server.","a":false,"e":"1 means that at least one copy is stored elsewhere (offline or isolated)."}]
+  [{"s":"The Mirai botnet is an example of a distributed DDoS attack.","a":true,"e":"Many infected IoT devices sent traffic to the target at the same time."},
+   {"s":"NotPetya was classic ransomware that fully restored the files after payment.","a":false,"e":"It was disguised as ransomware but was a wiper that destroyed data beyond recovery."},
+   {"s":"Making a password 1 character longer multiplies the attack time by the size of the alphabet.","a":true,"e":"A^(L+1) = A · A^L."},
+   {"s":"By Amdahl's law, if the serial part is 0, the speedup equals N.","a":true,"e":"With p = 1, S = 1/(0 + 1/N) = N — ideal linear speedup."},
+   {"s":"In the 3-2-1 backup rule, the 1 means one shared server.","a":false,"e":"The “1” means at least one copy is kept elsewhere (offline or isolated)."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 1"><script type="application/json">
-  [{"q":"What does I in the CIA triad stand for?","o":["Yaxlitlik (Integrity)","Identifikatsiya","Infratuzilma","Izolyatsiya"],"a":0,"e":"C is Confidentiality, I is Integrity, and A is Availability."},
-   {"q":"The test value was changed without permission. What feature is broken?","o":["Yaxlitlik","Maxfiylik","Mavjudlik","Masshtablanuvchanlik"],"a":0,"e":"Data integrity is the accuracy and consistency of data."},
-   {"q":"What's the main difference between a distributed system and a parallel one?","o":["Tugun are independent, coordinate only via network messages and can fail separately.","It has only one processor","It cannot run without shared memory","It has a global clock , of course ."],"a":0,"e":"Messaging, the absence of a global clock and partial failures are all signs of a distributed system."},
-   {"q":"p = 0,8; N = 4. Amdahl bo‘yicha tezlanish taxminan qancha?","o":["2,5","4","3,2","1,25"],"a":0,"e":"S = 1/(0,2 + 0,8/4) = 1/0,4 = 2,5."},
-   {"q":"p = 0,98 bo‘lsa, cheksiz protsessorda maksimal tezlanish:","o":["50","98","100","Cheksiz"],"a":0,"e":"1/(1−0,98) = 50."},
-   {"q":"Testing thousands of candidate passwords on a GPU with the same hash function is close to what class in Flynn's classification?","o":["SIMD","SISD","MISD","Hech biri"],"a":0,"e":"A single instruction stream multiple data elements (SIMT on a GPU)."},
-   {"q":"What's the best approach for storing passwords?","o":["Argon2id or bcrypt + rare salt","MD5","SHA-256 tuzsiz","Open text but encrypted disk"],"a":0,"e":"A slow, memory-intensive cache makes parallel selection dramatically more expensive."},
-   {"q":"How did WannaCry spread mainly in 2017?","o":["Windows SMBv1 vulnerability (EternalBlue) is used to automatically connect to the network","USB flash drives only","Only by SMS","By updating the bank application"],"a":0,"e":"Qurt kabi o‘zi tarqaluvchi ransomware; yamoq hujumdan oldin chiqarilgan edi."},
-   {"q":"The essence of the Zero Trust Principle is that:","o":["Every request is checked, even if it's from an internal network","Fully trust the internal network","External firewall only","Password not used at all"],"a":0,"e":"Never trust, always verify"},
-   {"q":"In SOC, what does the reduce step do when mapping logs with map-reduce?","o":["Combines partial results of workers","Split the logs into chunks","Encrypts every entry","Tarmoqni bloklaydi"],"a":0,"e":"Map is a parallel computation in chunks, reduce is the resulting collection."}]
+  [{"q":"What does the letter “I” in the CIA triad stand for?","o":["Integrity","Identifikatsiya","Infratuzilma","Izolyatsiya"],"a":0,"e":"C — Confidentiality, I — Integrity, A — Availability."},
+   {"q":"An exam grade was changed without permission. Which property was violated?","o":["Yaxlitlik","Confidentiality","Mavjudlik","Masshtablanuvchanlik"],"a":0,"e":"Data being correct and unaltered is integrity."},
+   {"q":"What is the main difference between a distributed system and a parallel one?","o":["Nodes are independent, coordinate only by network messages and can fail separately","It contains only a single processor","It cannot work without shared memory","It always has a global clock"],"a":0,"e":"Message passing, no global clock and partial failures are the marks of a distributed system."},
+   {"q":"p = 0.8; N = 4. Roughly what is the speedup by Amdahl?","o":["2,5","4","3,2","1,25"],"a":0,"e":"S = 1/(0,2 + 0,8/4) = 1/0,4 = 2,5."},
+   {"q":"If p = 0.98, the maximum speedup with unlimited processors is:","o":["50","98","100","Cheksiz"],"a":0,"e":"1/(1−0,98) = 50."},
+   {"q":"Which class of Flynn's taxonomy is closest to checking thousands of candidate passwords with one hash function on a GPU?","o":["SIMD","SISD","MISD","Hech biri"],"a":0,"e":"One instruction stream — many data elements (SIMT on GPU)."},
+   {"q":"Which approach to storing passwords is correct?","o":["Argon2id or bcrypt + a unique salt","MD5","SHA-256 tuzsiz","In plain text, but on an encrypted disk"],"a":0,"e":"A slow, memory-hard hash makes parallel guessing far more expensive."},
+   {"q":"How did WannaCry mainly spread in 2017?","o":["By itself across networks through the Windows SMBv1 flaw (EternalBlue)","Only through USB flash drives","Only through SMS messages","Through a banking app update"],"a":0,"e":"Worm-like self-spreading ransomware; the patch had been released before the attack."},
+   {"q":"The essence of the Zero Trust principle:","o":["Every request is verified, even if it comes from the internal network","The internal network is fully trusted","An external firewall alone is enough","Passwords are not used at all"],"a":0,"e":"“Never trust, always verify”."},
+   {"q":"What does the “reduce” stage do when a SOC analyses logs with map-reduce?","o":["Combines the workers' partial results","Splits the logs into separate chunks","Encrypts every single log record","Tarmoqni bloklaydi"],"a":0,"e":"Map is parallel computation on chunks, reduce is gathering the results."}]
   </script></div>
 </section>
 
@@ -1232,7 +1232,7 @@ else:
     <li>Present the result in a 1-page report: a diagram, a table and a conclusion (beyond which N is adding processors useless?).</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Check 1 million password hashes by dictionary (sequentially write the results to a single file)","Calculate the number of requests for each IP from a 10 GB web server log","Verification of 5000 images to LSB steganography (each image is independent)","Checking network traffic with IDS signatures in 8 streams","Antivirus: searching the database by calculating SHA-256 hash of 200,000 files","Search for Proof-of-Work nonce on the blockchain","Encrypting a large file in AES-CTR mode (block independent)","Encrypting a large file in AES-CBC mode (why is parallelism so bad?)","Check 1 million emails on a mail server with spam/phishing filters","Selectively correlate 24-hour events over time in SIEM","Scan the entire / 16 network to open ports (protector audit)","Checking the integrity of backups by hashing (1000 archives)"]
+  ["Checking 1 million password hashes against a dictionary (writing results to one file is serial)","Counting requests per IP in a 10 GB web server log","Checking 5000 images for LSB steganography (each image is independent)","Checking network traffic against IDS signatures, split into 8 streams","Antivirus: computing SHA-256 hashes of 200,000 files and looking them up in a database","Searching for a Proof-of-Work nonce in a blockchain","Encrypting a large file in AES-CTR mode (blocks are independent)","Encrypting a large file in AES-CBC mode (why does it parallelise poorly?)","Running 1 million emails on a mail server through a spam/phishing filter","Sorting 24 hours of events by time and correlating them in a SIEM","Scanning a whole /16 network for open ports (a defender's audit)","Checking the integrity of backups with hashes (1000 archives)"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1576,7 +1576,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

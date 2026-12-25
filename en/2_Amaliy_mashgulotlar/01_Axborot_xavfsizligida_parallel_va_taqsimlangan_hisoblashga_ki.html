@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Master worker","d":"One node (master) distributes the work into chunks and collects results, while the others (worker) count the chunks."},
-   {"t":"Chunk or partition","d":"The piece of data given to the worker: rows of log files, range of candidate passwords, set of images."},
-   {"t":"Message passing","d":"The logs do not have shared memory, only network messages: send / receive, scatter / gather."},
-   {"t":"Heart rate (heartbeat) is","d":"The node sends a text message to the user saying \"I'm here\" on a regular basis."},
-   {"t":"Delay and permeability","d":"α — har bir xabarning boshlang‘ich kechikishi (latency), β — kanal o‘tkazuvchanligi. Uzatish vaqti T = α + m/β."},
-   {"t":"Yuklamani muvozanatlash","d":"Distribute the work among your employees so that no one has to do too much when everyone else is done."},
-   {"t":"HMAC","d":"Kalitli xesh: <code>HMAC(K, xabar)</code>. Faqat kalit egasi to‘g‘ri teg hosil qila oladi — xabar yaxlitligi va manbasi tekshiriladi."},
-   {"t":"MITM (man in the middle)","d":"An attacker can access the channel between two nodes and read or modify messages."}
+   {"t":"Master–worker","d":"One node (the master) splits the job into chunks, hands them out and collects the results; the others (workers) compute the chunks."},
+   {"t":"Chunk (partition)","d":"The portion of data given to a worker: lines of a log file, a range of candidate passwords, a set of images."},
+   {"t":"Message passing","d":"Nodes coordinate without shared memory, only by network messages: send / receive, scatter / gather."},
+   {"t":"Heartbeat","d":"A node regularly sends a short “I'm alive” message. If it does not arrive in time, the node is considered failed."},
+   {"t":"Latency and bandwidth","d":"α is the startup delay of each message (latency), β is the channel bandwidth. Transfer time T = α + m/β."},
+   {"t":"Yuklamani muvozanatlash","d":"Distributing work among workers so that none keeps working long after the others have finished."},
+   {"t":"HMAC","d":"Keyed hash: <code>HMAC(K, message)</code>. Only the key holder can create a correct tag, so message integrity and origin are verified."},
+   {"t":"MITM (man in the middle)","d":"An attacker gets into the channel between two nodes and reads or changes the messages."}
   ]
   </script></div>
 </section>
@@ -675,10 +675,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">About Python in the browser</span><p>The Python on this page (Pyodide) cannot start real threads and processes. So we <b>simulate</b> parallelism: the logic of the workers is exactly as on a cluster, only executed one after another. Instructions for running real parallel code on your computer are given in section 1.4.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"If the acceleration is 3.2 at 4 identical knots, it's 80% efficient.","a":true,"e":"E = S/N = 3,2/4 = 0,8."},
-   {"s":"In a distributed system, nodes share information through shared RAM.","a":false,"e":"Tugun is a separate computer: only via network messages."},
-   {"s":"In small messages, the transmission time is largely determined by α (delay).","a":true,"e":"When m/β is small, T ≈ α. So instead of sending many smaller messages, it's useful to send fewer larger ones."},
-   {"s":"An attacker who doesn't know the key can also assume that an HMAC tag is valid.","a":false,"e":"HMAC depends on a private key: it is currently not possible to create a valid tag without the key."}]
+  [{"s":"If the speedup on 4 identical nodes is 3.2, the efficiency is 80%.","a":true,"e":"E = S/N = 3,2/4 = 0,8."},
+   {"s":"In a distributed system, nodes exchange data through shared RAM.","a":false,"e":"Nodes are separate computers: only through network messages."},
+   {"s":"For small messages, transfer time is determined mainly by α (latency).","a":true,"e":"If m/β is small, T ≈ α. So it pays to send fewer large messages instead of many tiny ones."},
+   {"s":"An attacker who does not know the key can also compute a correct HMAC tag.","a":false,"e":"HMAC depends on a secret key: making a correct tag without it is practically impossible."}]
   </script></div>
 </section>
 
@@ -745,7 +745,7 @@ print("k+ yadroli tugunlar:", sum(1 for _, y in tugunlar if y >= k))
   </script></div>
 
   <div class="w-match" data-title="Component → real tool"><script type="application/json">
-  [["Rejalashtiruvchi","Slurm, Kubernetes"],["Communication layer","MPI, gRPC and Kafka"],["Distributed storage","HDFS, Ceph"],["Identifikatsiya","Certificates from Kerberos and PKI"],["Monitoring","Prometheus, SIEM"]]
+  [["Rejalashtiruvchi","Slurm, Kubernetes"],["Communication layer","MPI, gRPC, Kafka"],["Distributed storage","HDFS, Ceph"],["Identifikatsiya","Kerberos, PKI certificates"],["Monitoring","Prometheus, SIEM"]]
   </script></div>
 </section>
 
@@ -873,7 +873,7 @@ print(f"Jami: {bitta * k:.2f} ms")
       for(var i=0;i<4;i++){ var k=st.wk[i]; if(k.busy===-1 && !k.dead && st.queue.length){
         var c=null; for(var q=0;q<st.queue.length;q++){ if(!(st.suspect[i] && (cH.checked||cT.checked))){ c=q; break; } }
         if(c===null) continue; var ch=st.queue.splice(c,1)[0];
-        k.busy=ch; k.sent=st.t; send(-1,i,'task',ch,0); L('t='+st.t+'  bo‘lak '+(ch+1)+' → ishchi '+(i+1)); }
+        k.busy=ch; k.sent=st.t; send(-1,i,'task',ch,0); L('t='+st.t+'  chunk '+(ch+1)+' → worker '+(i+1)); }
       }
     }
     function step(){
@@ -882,15 +882,15 @@ print(f"Jami: {bitta * k:.2f} ms")
       for(var j=st.msgs.length-1;j>=0;j--){ var m=st.msgs[j]; m.p+=1/22;
         var onW2=(m.from===1||m.to===1);
         if(onW2 && m.p>0.45 && !m.seen){ m.seen=true;
-          if(cT.checked) S('t='+st.t+' TLS yozuvi: '+tag(m.chunk*77+m.val+st.t)+tag(st.t*31)+'… (o‘qib bo‘lmaydi)');
-          else S('t='+st.t+' '+(m.kind==='task'?'VAZIFA bo‘lak='+(m.chunk+1):'NATIJA bo‘lak='+(m.chunk+1)+' shubhali='+m.val)+(cH.checked?' hmac='+m.tag:''));
-          if(cM.checked && m.kind==='res'){ m.tampered=true; m.val=0; S('   the attacker has changed the result to 0!'); }
+          if(cT.checked) S('t='+st.t+' TLS record: '+tag(m.chunk*77+m.val+st.t)+tag(st.t*31)+'… (unreadable)');
+          else S('t='+st.t+' '+(m.kind==='task'?'TASK chunk='+(m.chunk+1):'RESULT chunk='+(m.chunk+1)+' shubhali='+m.val)+(cH.checked?' hmac='+m.tag:''));
+          if(cM.checked && m.kind==='res'){ m.tampered=true; m.val=0; S('   ↳ the attacker replaced the result with 0!'); }
         }
         if(m.p>=1){ st.msgs.splice(j,1); arrive(m); }
       }
       for(var i=0;i<4;i++){ var k=st.wk[i];
         if(k.busy>=0 && !k.dead && k.until && st.t>=k.until){ var ch=k.busy; k.until=0; send(i,-1,'res',ch,TRUE[ch]); k.busy=-2; }
-        if(k.busy>=0 && st.t-k.sent>SPEED[i]+44+40 && !st.done[k.busy]){ L('t='+st.t+'  ishchi '+(i+1)+' did not respond (no heartbeat) → marked dead, fragment '+(k.busy+1)+' qayta navbatga'); st.queue.push(k.busy); k.busy=-3; k.dead=true; }
+        if(k.busy>=0 && st.t-k.sent>SPEED[i]+44+40 && !st.done[k.busy]){ L('t='+st.t+'  ishchi '+(i+1)+' did not respond (no heartbeat) → marked dead, chunk '+(k.busy+1)+' back to the queue'); st.queue.push(k.busy); k.busy=-3; k.dead=true; }
       }
       dispatch();
       if(!st.fin && Object.keys(st.done).length===8){ st.fin=true; finish(); }
@@ -899,17 +899,17 @@ print(f"Jami: {bitta * k:.2f} ms")
       if(m.kind==='task'){ var k=st.wk[m.to]; if(k.dead) return; k.until=st.t+SPEED[m.to]; return; }
       var k2=st.wk[m.from]; k2.busy=-1;
       if(m.tampered && (cH.checked||cT.checked)){
-        L('t='+st.t+'  ✗ ishchi '+(m.from+1)+' natijasi '+(cT.checked?'from TLS integrity checking':'HMAC tekshiruvidan')+' did not pass → rejected, fragment '+(m.chunk+1)+' qayta navbatga');
+        L('t='+st.t+'  ✗ worker '+(m.from+1)+' result '+(cT.checked?'TLS integrity check':'HMAC tekshiruvidan')+' failed → rejected, chunk '+(m.chunk+1)+' back to the queue');
         st.suspect[m.from]=true; st.queue.push(m.chunk); return;
       }
       if(st.done[m.chunk]) return;
-      st.done[m.chunk]=m.val; st.total+=m.val; L('t='+st.t+'  ✓ bo‘lak '+(m.chunk+1)+' natijasi: '+m.val+' (ishchi '+(m.from+1)+')');
+      st.done[m.chunk]=m.val; st.total+=m.val; L('t='+st.t+'  ✓ chunk '+(m.chunk+1)+' result: '+m.val+' (worker '+(m.from+1)+')');
     }
     function finish(){
       var real=TRUE.reduce(function(a,b){return a+b;},0);
       var ok=st.total===real;
       res.style.border='1px solid '+(ok?'#34D399':'#FB7185');
-      res.textContent=(ok?'✓ To‘g‘ri: ':'✗ Noto‘g‘ri: ')+'jami shubhali yozuvlar = '+st.total+' (haqiqiy: '+real+'), vaqt = '+st.t+' takt. '+(ok?'':'The attacker spoofed the score and the master didn\'t notice Attack traces are hidden!');
+      res.textContent=(ok?'✓ Correct: ':'✗ Wrong: ')+'total suspicious records = '+st.total+' (actual: '+real+'), vaqt = '+st.t+' cycles. '+(ok?'':'The attacker corrupted a result and the master did not notice — the traces of the attack are hidden!');
     }
     function node(p,label,col,dead){ cx.fillStyle=dead?'rgba(251,113,133,.15)':'rgba(34,227,160,.12)'; cx.strokeStyle=dead?'#FB7185':col; cx.lineWidth=2; cx.beginPath(); cx.roundRect?cx.roundRect(p.x-48,p.y-20,96,40,10):cx.rect(p.x-48,p.y-20,96,40); cx.fill(); cx.stroke(); cx.fillStyle=dead?'#FB7185':col; cx.font='600 12px JetBrains Mono, monospace'; cx.textAlign='center'; cx.fillText(label,p.x,p.y+4); }
     function draw(){
@@ -923,11 +923,11 @@ print(f"Jami: {bitta * k:.2f} ms")
         cx.fillStyle=m.kind==='task'?'#38BDF8':(m.tampered?'#FB7185':'#22E3A0'); cx.beginPath(); cx.arc(x,y,6,0,7); cx.fill();
         if(cT.checked){ cx.strokeStyle='#FBBF24'; cx.lineWidth=1.5; cx.stroke(); } });
       cx.fillStyle='#6B8880'; cx.font='11px JetBrains Mono, monospace'; cx.textAlign='left';
-      cx.fillText('takt: '+(st?st.t:0)+'   navbatda: '+(st?st.queue.length:8)+'   tayyor: '+(st?Object.keys(st.done).length:0)+'/8',12,292);
-      cx.fillText('● the task ● the outcome ● the violation',12,18);
+      cx.fillText('cycle: '+(st?st.t:0)+'   in queue: '+(st?st.queue.length:8)+'   done: '+(st?Object.keys(st.done).length:0)+'/8',12,292);
+      cx.fillText('● task  ● result  ● corrupted',12,18);
     }
     function loop(){ step(); draw(); if(!st.fin && st.t<2000) raf=requestAnimationFrame(loop); else raf=null; }
-    w.querySelector('.a01-go').addEventListener('click',function(){ reset(); L('Work started: 8 units, 4 workers'+(cH.checked?', HMAC yoqilgan':'')+(cT.checked?', TLS yoqilgan':'')); dispatch(); raf=requestAnimationFrame(loop); });
+    w.querySelector('.a01-go').addEventListener('click',function(){ reset(); L('Work started: 8 chunks, 4 workers'+(cH.checked?', HMAC on':'')+(cT.checked?', TLS on':'')); dispatch(); raf=requestAnimationFrame(loop); });
     w.querySelector('.a01-rs').addEventListener('click',reset);
     [cF,cM,cH,cT].forEach(function(c){ c.addEventListener('change',function(){ if(!raf) draw(); }); });
     reset();
@@ -967,9 +967,9 @@ mpiexec -n 4 python mpi_log.py</pre></div>
   <div class="callout warn"><span class="ct">Attention</span><p>The speedup in the result may turn out much smaller than P: copying data to the processes (serialization) also takes time. This is the Amdahl effect in practice — measure it and put it in your report.</p></div>
 
   <div class="w-trials" data-title="Try it in the simulator: predict first"><script type="application/json">
-  [{"t":"Ishchi 3 o‘chadi","task":"<p>Just turn on and run \"Worker 3 leaves work\".</p>","predict":{"q":"What will be the end result?","o":["True, but later","Noto‘g‘ri","Tizim to‘xtaydi","Tezroq"],"a":0},"result":"The result is, of course, more time.","why":"The master redistributed the part after a timeout. The power of a distributed system is partial failure resilience."},
-   {"t":"MITM, himoyasiz","task":"<p>Just turn on the MITM.</p>","predict":{"q":"Does the Master sense a disturbance?","o":["No, the negative sum is accepted","Ha, darhol","Ishchi 2 o‘chadi","Double the result"],"a":0},"result":"Fewer than the real attacker left their mark.","why":"There's no merit test: the master believes any number that comes up."},
-   {"t":"MITM + HMAC","task":"<p>Turn on MITM and HMAC.</p>","predict":{"q":"What does the sniffer see?","o":["Open text + hmac tag is used","Encrypted entries only","Hech narsa","Faqat vazifalar"],"a":0},"result":"The data will still be visible, but the corrupted result will be rejected.","why":"HMAC authenticates integrity and source, not privacy. Privacy requires encryption (TLS)."}]
+  [{"t":"Worker 3 goes down","task":"<p>Switch on only “Worker 3 fails” and run.</p>","predict":{"q":"What will the final result be?","o":["Correct, but later","Wrong","The system stops","Faster"],"a":0},"result":"The result is correct, the time grew.","why":"After the timeout the master handed the chunk out again. The strength of a distributed system is tolerating partial failure."},
+   {"t":"MITM, unprotected","task":"<p>Switch on only MITM.</p>","predict":{"q":"Does the master notice the corruption?","o":["No, a wrong total is accepted","Yes, immediately","Worker 2 goes down","The result doubles"],"a":0},"result":"The total is lower than the true one — the attacker “hid” their traces.","why":"There is no integrity check: the master trusts whatever number arrives."},
+   {"t":"MITM + HMAC","task":"<p>Switch on MITM and HMAC.</p>","predict":{"q":"What is visible in the sniffer?","o":["Plain text + hmac tag","Only encrypted records","Nothing","Only the tasks"],"a":0},"result":"The data is still visible in the clear, but the corrupted result is rejected.","why":"HMAC confirms integrity and origin, not confidentiality. Confidentiality needs encryption (TLS)."}]
   </script></div>
 
   <h3>Independent tasks (1.4)</h3>
@@ -1103,7 +1103,7 @@ print(f"Mavjudlik: {tirik * 100 // n}%")
   </script></div>
 
   <div class="w-order" data-title="Procedure for securely adding a node" data-desc="Arrange the steps for securely adding a new worker node to the cluster."><script type="application/json">
-  ["Update the entire OS and apply safe configuration defaults","Issuing a Personal Key and Certificate (PKI) for the whole","Authenticate to the master using mTLS","Assign the least privileged role (only its own section)","Connect the monitoring agent and check heartbeat","Comparing the result of a test task with another node"]
+  ["Update the node's OS and apply a secure configuration baseline","Issue a private key and certificate (PKI) for the node","Connect to the master over mTLS and authenticate","Assign the least privileged role (only its own chunk)","Connect the monitoring agent and check the heartbeat","Compare a test task result with another node's result"]
   </script></div>
 </section>
 
@@ -1156,11 +1156,11 @@ print(f"Qayta hisoblash kerak: {len(rad)} ta bo‘lak")
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"If we distribute 13 elements to 4 workers in blocks, the block sizes are:","o":["4, 3, 3, 3","3, 3, 3, 4","4, 4, 4, 1","3, 3, 3, 3"],"a":0,"e":"divmod(13, 4) = (3, 1): birinchi ishchi 4 ta, qolganlari 3 tadan."},
-   {"q":"α = 1 ms, β = 100 MB/s, m = 50 MB. Uzatish vaqti:","o":["501 ms","51 ms","0,5 ms","5001 ms"],"a":0,"e":"1 + 50/100·1000 = 501 ms."},
-   {"q":"In the MITM + HMAC mode in the simulator, which feature is still broken?","o":["Confidentiality","Yaxlitlik","Mavjudlik","Hech biri"],"a":0,"e":"HMAC provides integrity, but messages need TLS for open confidentiality."},
-   {"q":"What is the primary function of heartbeat?","o":["Availability (detection and recovery)","Confidentiality","Autentiklik","Non-repudiation"],"a":0,"e":"It's about identifying a total failure and redistributing the work."},
-   {"q":"A worker with a corrupted but valid certificate sent a false result.","o":["Recalculation of the result at another independent worker","TLS","HMAC","Heartbeat"],"a":0,"e":"If the worker himself is infected, a duct shield will not help Re-testing (T7) is required."}]
+  [{"q":"If 13 items are block-distributed among 4 workers, the chunk sizes are:","o":["4, 3, 3, 3","3, 3, 3, 4","4, 4, 4, 1","3, 3, 3, 3"],"a":0,"e":"divmod(13, 4) = (3, 1): the first worker gets 4, the others 3 each."},
+   {"q":"α = 1 ms, β = 100 MB/s, m = 50 MB. Transfer time:","o":["501 ms","51 ms","0,5 ms","5001 ms"],"a":0,"e":"1 + 50/100·1000 = 501 ms."},
+   {"q":"In the simulator's MITM + HMAC mode, which property is still violated?","o":["Confidentiality","Yaxlitlik","Mavjudlik","Hech biri"],"a":0,"e":"HMAC gives integrity, but the messages are in the clear — confidentiality needs TLS."},
+   {"q":"Which property does the heartbeat mechanism mainly serve?","o":["Availability (failure detection and recovery)","Confidentiality","Autentiklik","Non-repudiation"],"a":0,"e":"To detect that a node has failed and reassign its task."},
+   {"q":"A compromised worker with a valid certificate sent a false result. Which measure helps?","o":["Recompute on another independent worker and compare","TLS","HMAC","Heartbeat"],"a":0,"e":"If the worker itself is compromised, channel protection does not help — repeated verification (T7) is needed."}]
   </script></div>
 </section>
 
@@ -1187,7 +1187,7 @@ print(f"Qayta hisoblash kerak: {len(rad)} ta bo‘lak")
     <li>Formulate at least 6 verifiable security requirements for the system (like Table 1.4).</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Cluster of log analysis for the HEMIS system of the University (3 workers)","Fraud detection service of the bank: verification of transactions in real time","City video surveillance system: cameras → computing nodes → the center","Cluster of processing orders for the day of online store discounts","Antivirus firmware for checking files in the cloud","Provider DDoS traffic filtering nodes","Password audit on the GPU cluster (checking for company passwords to be robust)","Medical center: distributed storage of patient data","Email gateway: cluster of spam and phishing filters","Cryptocurrency exchange: order book and wallet services","Davlat portali (my.gov.uz kabi): autentifikatsiya va xizmatlar tugunlari","Scientific computing cluster (Slurm): perform the tasks of students"]
+  ["Log analysis cluster for a university HEMIS system (3 workers)","A bank's fraud detection service: checking transactions in real time","City video surveillance system: cameras → compute nodes → centre","An online shop's order processing cluster for a sale day","An antivirus company's cloud file scanning farm","A provider's nodes for filtering DDoS traffic","Password audit on a GPU cluster (testing the strength of company passwords)","Medical centre: distributed storage of patient data","Email gateway: a cluster of spam and phishing filters","Cryptocurrency exchange: order book and wallet services","Government portal (like my.gov.uz): authentication and service nodes","Scientific computing cluster (Slurm): running students' jobs"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1531,7 +1531,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

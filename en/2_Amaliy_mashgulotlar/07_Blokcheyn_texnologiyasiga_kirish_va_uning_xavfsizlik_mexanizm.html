@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Tugun (node)","d":"A computer that runs a blockchain application, maintains a copy of the ledger and verifies blocks."},
-   {"t":"Murakkablik (difficulty)","d":"Blok xeshi qanchalik «kichik» bo‘lishi kerakligi. Darsimizda: xesh boshidagi hex nollar soni d; o‘rtacha 16^d urinish kerak."},
-   {"t":"Qazish (mining)","d":"The process of modifying a bunch until the title hash satisfies the complexity condition."},
-   {"t":"Validator","d":"A program or node that checks the hash, signature, link and rules before accepting a block (a participant in PoS who has placed bets)."},
-   {"t":"Ajralish (fork)","d":"When two different blocks are mined at the same time, a chain splits in half and the consensus rule decides which network stays."},
-   {"t":"Maximum chain rule","d":"The logs choose the chain with the most total work (the sum of its complexity) to be true It's not the number of blocks that matters, but the work."},
-   {"t":"Kvorum","d":"Qaror qabul qilish uchun zarur minimal ovozlar soni. PBFT da n = 3f + 1 tugun uchun 2f + 1."},
-   {"t":"Garov (stake)","d":"PoS da validator qo‘ygan mablag‘. Tanlanish ehtimoli garovga mutanosib; qoidabuzarlikda garov kesiladi (slashing)."}
+   {"t":"Tugun (node)","d":"A computer running the blockchain software that keeps a copy of the ledger and verifies blocks."},
+   {"t":"Difficulty","d":"How “small” a block hash must be. In our lesson: the number d of leading hex zeros in the hash; on average 16^d attempts are needed."},
+   {"t":"Mining","d":"Repeatedly hashing the header while changing the nonce until the header hash meets the difficulty condition."},
+   {"t":"Validator","d":"A program or node that checks the hash, signature, linkage and rules before accepting a block (in PoS, a participant who has put up a stake)."},
+   {"t":"Fork","d":"Two different blocks are mined at once and the chain splits in two. The consensus rule decides which branch survives."},
+   {"t":"Heaviest chain rule","d":"Nodes treat as valid the chain with the most total work (sum of difficulty) spent on it — work matters, not the number of blocks."},
+   {"t":"Kvorum","d":"The minimum number of votes needed to make a decision. In PBFT it is 2f + 1 for n = 3f + 1 nodes."},
+   {"t":"Garov (stake)","d":"The funds a validator puts up in PoS. The chance of being chosen is proportional to the stake; for violations the stake is cut (slashing)."}
   ]
   </script></div>
 </section>
@@ -683,10 +683,10 @@ code{color:var(--accent)}
     <tr><td>Parallel mining</td><td>T(K) ≈ T(1)/K (on average), Amdahl: S = 1/(s + (1 − s)/K)</td><td>K = 8, s = 0.05 → 5.9 times</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"d = 2 bo‘lganda o‘rtacha 256 ta urinish kerak.","a":true,"e":"16² = 256."},
-   {"s":"The larger of the two chains is always chosen.","a":false,"e":"The total is chosen as the amount of work: there are fewer, but heavier blocks, and many more, but lighter blocks may outweigh them."},
-   {"s":"n = 4 tugunli PBFT tarmog‘i 1 ta Vizantiya tuguniga chidaydi.","a":true,"e":"⌊(4 − 1)/3⌋ = 1."},
-   {"s":"A digital signature is a proof of who sent the transaction on the blockchain.","a":true,"e":"A signature is created only by the private key owner and verified with a public key."}]
+  [{"s":"When d = 2, 256 attempts are needed on average.","a":true,"e":"16² = 256."},
+   {"s":"Of two chains, the one with more blocks is always chosen.","a":false,"e":"The one with more total work is chosen: a few “heavy” blocks can beat many “light” ones."},
+   {"s":"A PBFT network of n = 4 nodes tolerates 1 Byzantine node.","a":true,"e":"⌊(4 − 1)/3⌋ = 1."},
+   {"s":"A digital signature proves who sent a transaction on the blockchain.","a":true,"e":"A signature can only be created by the holder of the private key and is verified with the public key."}]
   </script></div>
 </section>
 
@@ -720,8 +720,8 @@ matn = <span class="ts">f"{indeks}|{oldingi}|{malumot}|{nonce}"</span>
 xesh = hashlib.sha256(matn.encode()).hexdigest()   <span class="tc"># 64 ta hex belgi = 256 bit</span></pre>
 
   <div class="w-trials" data-title="Test cases: predict"><script type="application/json">
-  [{"t":"Nonce and hash","task":"<p>Change the nonce from 0 to 1 in task 1 below.</p>","predict":{"q":"How much does hash change?","o":["A completely different, unpredictable value","Last character only","1 ga oshadi","O‘zgarmaydi"],"a":0},"result":"The cache will be completely refreshed.","why":"The shift effect: a single bit change in the input changes about half of the bits in the output."},
-   {"t":"Complexity and time","task":"<p>In task 2, increase d from 2 to 4.</p>","predict":{"q":"How many times does it take to dig?","o":["256 marta","2 marta","4 marta","16 marta"],"a":0},"result":"The average number of attempts goes from 256 to 65,536.","why":"16⁴ / 16² = 256."}]
+  [{"t":"Nonce and hash","task":"<p>In task 1 below, change the nonce from 0 to 1.</p>","predict":{"q":"How much will the hash change?","o":["A completely different, unpredictable value","Only the last character","It increases by 1","Does not change"],"a":0},"result":"The hash is completely renewed.","why":"Avalanche effect: changing one input bit changes about half of the output bits. So the nonce cannot be picked “cleverly” — you can only try them one by one."},
+   {"t":"Difficulty and time","task":"<p>In task 2, raise d from 2 to 4.</p>","predict":{"q":"About how many times longer will mining take?","o":["256 times","2 marta","4 times","16 times"],"a":0},"result":"The average number of attempts grows from 256 to 65,536.","why":"16⁴ / 16² = 256."}]
   </script></div>
 
   <h3>Independent tasks</h3>
@@ -849,9 +849,9 @@ if not xato:
   </script></div>
   <div class="callout tip"><span class="ct">Analysis</span><p>The validator’s four tests model four different attackers: the “lazy” one (changed only the data), the “half-finished” one (recomputed the hash but did not mine), the “hard-working but lonely” one (re-mined one block but not the tail), and an honest chain. Each corresponds to a row in the table.</p></div>
   <div class="w-quiz" data-title="5. Which check catches it?"><script type="application/json">
-  [{"q":"The attacker changed the sum in block 2 and recalculated the hash, but didn't dig.","o":["ERROR 2 Complexity not performed","ERROR 2 hash is not compatible","ERROR 3 Chain is broken","ZANJIR YAROQLI"],"a":0,"e":"The hash is now calculated correctly, but it doesn't start with zeros."},
-   {"q":"The attacker completely re-excavated block two, and didn't touch block three.","o":["ERROR 3 Chain is broken","ERROR 2 hash is not compatible","ZANJIR YAROQLI","ERROR 2 Complexity not performed"],"a":0,"e":"The old hash field of block 3 preserves the old block 2 hash."},
-   {"q":"The block data is unchanged, but the nonce area has been changed.","o":["ERROR i hash is not compatible","ZANJIR YAROQLI","ERROR Chain is broken","Hech narsa"],"a":0,"e":"Nonce is also part of the hash row."}]
+  [{"q":"An attacker changed the amount in block 2 and recomputed the hash, but did not mine. What will the validator say?","o":["XATO 2 murakkablik bajarilmagan","XATO 2 xesh mos emas","XATO 3 zanjir uzilgan","THE CHAIN IS VALID"],"a":0,"e":"The hash is now computed correctly, but it does not start with zeros."},
+   {"q":"The attacker fully re-mined block 2 and did not touch block 3. What will the validator say?","o":["XATO 3 zanjir uzilgan","XATO 2 xesh mos emas","THE CHAIN IS VALID","XATO 2 murakkablik bajarilmagan"],"a":0,"e":"The “previous hash” field of block 3 still holds the hash of the old block 2."},
+   {"q":"The block data is unchanged, but the nonce field was altered. The result?","o":["XATO i xesh mos emas","THE CHAIN IS VALID","XATO i zanjir uzilgan","Nothing"],"a":0,"e":"The nonce is also part of the string being hashed."}]
   </script></div>
 </section>
 
@@ -923,8 +923,8 @@ if not xato:
       }
       var emp=win/N, th=nak(qq,z);
       function bar(lbl,v,c){return '<div>'+lbl+'</div><div class="a07-tr"><div class="a07-fl" style="width:'+(v*100).toFixed(1)+'%;background:'+c+'"></div></div><div>'+(v*100).toFixed(2)+' %</div>'}
-      q('.a07-res').innerHTML='<div class="a07-bars">'+bar('Monte-Karlo',emp,'var(--warn)')+bar('Nakamoto bahosi',th,'var(--accent)')+'</div><div class="a07-race">'+sample.s.slice(0,120).map(function(x){return '<span style="background:'+(x?'var(--bad)':'var(--ok)')+'" title="'+(x?'hujumchi bloki':'halol blok')+'"></span>'}).join('')+'</div>';
-      q('.a07-o1').textContent='q = '+(qq*100)+' %, z = '+z+': hujumchi '+N+' poygadan '+win+' tasida yetib oldi.\nBirinchi poyga ('+(sample.ok?'hujumchi yutdi':'the legitimate network has lost')+'): yashil — halol blok, qizil — hujumchi bloki.\nEslatma: Nakamoto hujumchi bloklarini Puasson taqsimoti bilan taxminlagan; aniq jarayon (simulyatsiya) biroz yuqoriroq ehtimol berishi mumkin.';
+      q('.a07-res').innerHTML='<div class="a07-bars">'+bar('Monte-Karlo',emp,'var(--warn)')+bar('Nakamoto’s estimate',th,'var(--accent)')+'</div><div class="a07-race">'+sample.s.slice(0,120).map(function(x){return '<span style="background:'+(x?'var(--bad)':'var(--ok)')+'" title="'+(x?'attacker’s block':'honest block')+'"></span>'}).join('')+'</div>';
+      q('.a07-o1').textContent='q = '+(qq*100)+' %, z = '+z+': hujumchi '+N+' races, of which '+win+' of them caught up.\nFirst race ('+(sample.ok?'hujumchi yutdi':'the honest network won')+'): green — honest block, red — attacker\'s block.\nNote: Nakamoto approximated the attacker\'s blocks with a Poisson distribution; the exact process (simulation) may give a slightly higher probability.';
     });
     var faulty={};
     function drawB(){
@@ -933,14 +933,14 @@ if not xato:
         for(var j=i+1;j<n;j++){var b=-Math.PI/2+2*Math.PI*j/n;h+='<line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+(cx+R*Math.cos(b)).toFixed(1)+'" y2="'+(cy+R*Math.sin(b)).toFixed(1)+'" stroke="#22E3A0" stroke-opacity=".12"/>';}}
       for(i=0;i<n;i++){var a2=-Math.PI/2+2*Math.PI*i/n, x2=cx+R*Math.cos(a2), y2=cy+R*Math.sin(a2), f=!!faulty[i];
         h+='<g data-i="'+i+'"><circle cx="'+x2.toFixed(1)+'" cy="'+y2.toFixed(1)+'" r="17" fill="'+(f?'#FB718533':'#22E3A022')+'" stroke="'+(f?'#FB7185':'#22E3A0')+'" stroke-width="2"/><text x="'+x2.toFixed(1)+'" y="'+(y2+4).toFixed(1)+'" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="'+(f?'#FB7185':'#22E3A0')+'">'+(f?'B':'')+(i+1)+'</text></g>';}
-      h+='<text x="150" y="155" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#A7B4BC">tugunni bosing</text>';
+      h+='<text x="150" y="155" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#A7B4BC">click a node</text>';
       sv.innerHTML=h;
       var f=0;for(i=0;i<n;i++)if(faulty[i])f++;
       var fm=Math.floor((n-1)/3), Q=2*fm+1, inter=2*Q-n-f, live=n-f;
       q('.a07-o2').textContent='n = '+n+', Vizantiya tugunlari f = '+f+'\nf_max = ⌊(n − 1)/3⌋ = '+fm+', kvorum Q = 2·f_max + 1 = '+Q+'\n'+
-        'Xavfsizlik (safety): ikki kvorum kesishmasidagi halol tugunlar ≥ 2Q − n − f = '+inter+(inter>=1?' ≥ 1':' < 1')+' → '+(inter>=1?'✓ No double decision is accepted':'Liars can tell the two groups differently ha, confirming both blocks')+'\n'+
-        'Jonlilik (liveness): halol tugunlar n − f = '+live+(live>=Q?' ≥ ':' < ')+'Q = '+Q+' → '+(live>=Q?'✓ the system can accept new blocks':'No quorum, the system crashes')+'\n'+
-        (f>fm?'Xulosa: f > f_max — PBFT kafolatlari endi amal qilmaydi.':'Conclusion: f ≤ f_max PBFT is safe to run.');
+        'Safety: honest nodes in the intersection of two quorums ≥ 2Q − n − f = '+inter+(inter>=1?' ≥ 1':' < 1')+' → '+(inter>=1?'✓ two different decisions are not accepted':'✗ liars can tell two groups different “yes” answers and get two different blocks confirmed')+'\n'+
+        'Liveness: honest nodes n − f = '+live+(live>=Q?' ≥ ':' < ')+'Q = '+Q+' → '+(live>=Q?'✓ the system can accept new blocks':'✗ no quorum forms, the system stops')+'\n'+
+        (f>fm?'Xulosa: f > f_max — PBFT kafolatlari endi amal qilmaydi.':'Conclusion: f ≤ f_max — PBFT runs safely.');
     }
     q('.a07-sv').addEventListener('click',function(e){var g=e.target.closest('g[data-i]');if(!g)return;var i=+g.getAttribute('data-i');faulty[i]=!faulty[i];drawB();});
     q('.a07-n').addEventListener('change',function(){faulty={};drawB();});
@@ -949,9 +949,9 @@ if not xato:
   })();
   </script>
   <div class="w-trials" data-title="Make a prediction in the lab"><script type="application/json">
-  [{"t":"Tasdiqlar ko‘paysa","task":"<p>1-panel: q = 25 %. Avval z = 1, keyin z = 6 bilan ishga tushiring.</p>","predict":{"q":"How will the success of the attack change?","o":["Decreases sharply (from tens of percent to a few percent)","Deyarli o‘zgarmaydi","Oshadi","Exactly equal to zero"],"a":0},"result":"z = 1 da taxminan har ikkinchi poyga, z = 6 da esa bir necha foiz (Nakamoto bahosi ≈ 5 %).","why":"When an attacker is behind by z blocks, the probability of him catching up decreases to (q/p) ^z."},
-   {"t":"q yarimga yaqinlashsa","task":"<p>q = 45 %, z = 10.</p>","predict":{"q":"Natija?","o":["Attacks are often successful despite multiple confirmations","The attack is almost impossible","Aniq 50 %","0 %"],"a":0},"result":"Ehtimol 60–70 % atrofida.","why":"q/p = 0,82 — 1 ga yaqin, shuning uchun ortda qolish deyarli «unutiladi». Taqsimlanganlik yo‘qolsa, tasdiqlar ham yordam bermaydi."},
-   {"t":"Uchinchi yolg‘onchi","task":"<p>2-panel: n = 7. Ikki tugunni, keyin uchinchisini Vizantiya qiling.</p>","predict":{"q":"When is the security breach?","o":["3-tugun qo‘shilganda","1-tugundayoq","Hech qachon","When there are only 7"],"a":0},"result":"f = 3 &gt; f_max = 2 — xavfsizlik va jonlilik buziladi.","why":"n = 7 uchun 2Q − n − f = 10 − 7 − 3 = 0: kvorumlar kesishmasida birorta ham halol tugun kafolatlanmaydi."}]
+  [{"t":"If confirmations increase","task":"<p>Panel 1: q = 25%. Run it first with z = 1, then with z = 6.</p>","predict":{"q":"How does the attack success change?","o":["It drops sharply (from tens of percent to a few)","It hardly changes at all","It goes up","It becomes exactly zero"],"a":0},"result":"About every second race at z = 1, but a few percent at z = 6 (Nakamoto's estimate ≈ 5%).","why":"Once the attacker is z blocks behind, the chance of catching up falls like (q/p)^z."},
+   {"t":"q yarimga yaqinlashsa","task":"<p>q = 45 %, z = 10.</p>","predict":{"q":"Natija?","o":["The attack often succeeds despite many confirmations","The attack is almost impossible","Exactly 50 %","0 %"],"a":0},"result":"The probability is around 60–70 %.","why":"q/p = 0.82 is close to 1, so being behind is almost “forgotten”. If decentralization is lost, confirmations do not help either."},
+   {"t":"The third liar","task":"<p>Panel 2: n = 7. Make two nodes Byzantine, then a third one.</p>","predict":{"q":"When is safety broken?","o":["When the 3rd node is added","1-tugundayoq","Never","Only when there are 7 of them"],"a":0},"result":"f = 3 &gt; f_max = 2 — safety and liveness are broken.","why":"For n = 7, 2Q − n − f = 10 − 7 − 3 = 0: not a single honest node is guaranteed in the quorum intersection."}]
   </script></div>
 
   <div class="w-py" id="py-5" data-title="6. Choosing the heaviest chain" data-stdin="2\nhalol 2 2 2 2 2\nhujumchi 3 3" data-rows="12" data-desc="Input: number of forks k, then k lines “nom d1 d2 …” (the difficulty of each block). Block work is 16^d. For each fork print “nom: m blok, ish=W”, and at the end “Tanlandi: nom” (the most work; on a tie, the name that comes first alphabetically).">
@@ -1074,9 +1074,9 @@ else:
     print("Baho: PAST")
   </script></div>
   <div class="w-quiz" data-title="10. Improvement measures"><script type="application/json">
-  [{"q":"What's the most critical flaw in your transcript?","o":["Transactions are not signed False entry may be added","Block excavated daily","SHA-256 ishlatiladi","There are 4 nodes"],"a":0,"e":"If it is not possible to prove who added the inscription, then integrity is meaningless: the false inscription remains unchanged."},
-   {"q":"Which consensus is best suited for a particular consortium of participants?","o":["PBFT","Ochiq PoW","Konsensussiz","Raft only (although Byzantine failures are expected)"],"a":0,"e":"There are no known knots, no deterministic finiteness, and no energy expenditure."},
-   {"q":"What should be written in the registry?","o":["Hash of the diploma file and signature of the university","Full personal information of the student","PDF file of the degree","Talaba paroli"],"a":0,"e":"Xesh tekshirishga yetarli va shaxsiy ma’lumotni oshkor qilmaydi; blokcheyndan ma’lumotni o‘chirib bo‘lmaydi."}]
+  [{"q":"Which flaw is the most critical in a diploma registry?","o":["Transactions are not signed, so fake records can be added","A block is mined every day","SHA-256 is used","There are 4 nodes"],"a":0,"e":"If you cannot prove who added a record, integrity is meaningless: a fake record stays “immutable”."},
+   {"q":"Which consensus suits a consortium with known participants better?","o":["PBFT","Ochiq PoW","Konsensussiz","Raft only (even if Byzantine faults are expected)"],"a":0,"e":"Known nodes, deterministic finality, no energy cost."},
+   {"q":"What should be written to the registry?","o":["The hash of the diploma file and the university's signature","The student's full personal data","The PDF file of the diploma","Student’s password"],"a":0,"e":"A hash is enough for verification and reveals no personal data; data cannot be deleted from a blockchain."}]
   </script></div>
 </section>
 
@@ -1147,11 +1147,11 @@ else:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"d = 3 da bitta xeshning mos kelish ehtimoli?","o":["1/4096","1/3","1/256","1/65536"],"a":0,"e":"16⁻³ = 1/4096."},
-   {"q":"What is the correct order of validator checks?","o":["Recalculating hash → complexity → previous hash binding","Only the previous cache","Complexity → signature → not at all","Only the number of blocks"],"a":0,"e":"Each check captures the attacker's next stealth move."},
-   {"q":"Which chain do the nodes choose to separate from?","o":["The total number of jobs in the chain","Always use the highest block chain","Forever the first to see","Tasodifiyni"],"a":0,"e":"The chain rule is the hardest."},
+  [{"q":"With d = 3, what is the chance that a single hash qualifies?","o":["1/4096","1/3","1/256","1/65536"],"a":0,"e":"16⁻³ = 1/4096."},
+   {"q":"What is the correct order of validator checks?","o":["Hash recomputation → difficulty → link to the previous hash","Only the previous hash","Difficulty → signature → nothing","Only the number of blocks"],"a":0,"e":"Each check catches the attacker's next “concealment” step."},
+   {"q":"Which chain do nodes choose in a fork?","o":["The chain with the most total work","Always the chain with the most blocks","The first one seen, forever","Tasodifiyni"],"a":0,"e":"The heaviest chain rule."},
    {"q":"n = 13 tugunli PBFT nechta Vizantiya tuguniga chidaydi?","o":["4","3","6","13"],"a":0,"e":"⌊12/3⌋ = 4, kvorum 9."},
-   {"q":"What is the mean acceleration of a Nonce interval over K?","o":["≈ K","Always greater than explicit K","1","K²"],"a":0,"e":"In a particular experiment, there may be more or less luck due to ≈ K on average."}]
+   {"q":"What is the average speedup when the nonce range is split among K workers?","o":["≈ K","Always strictly more than K","1","K²"],"a":0,"e":"A single run may give more or less by luck, but on average ≈ K."}]
   </script></div>
 </section>
 
@@ -1174,7 +1174,7 @@ else:
   <p>Independent study topic from the course syllabus (6 hours): <b>“Developing parallel algorithms and methods for parallelising problems”</b>.</p>
   <p>Complete it in connection with this practical class: for the blockchain application in your variant (1) a node diagram and a (justified) choice of consensus; (2) combine the programs of tasks 3 and 4 from the lesson, build a 5-block chain with your own data and show 3 kinds of tampering in the validator; (3) draw up a parallelisation scheme for chain verification or mining: splitting method (in turns or ranges), communication (stopping once found), load balance, Amdahl estimate; (4) fill in an assessment sheet like Table 7.5.</p>
   <div class="w-variant" data-title="Individual task: a blockchain application"><script type="application/json">
-  ["Register of diplomas from universities (5 universities)","Follow-up of batches of the drug (manufacturer, warehouse, pharmacy)","Cotton cluster supply chain","History of the distance travelled by car (STO and UTI)","Interbank clearing consortium","Integrity of SIEM logs (three SOCs)","Elections of student councils","Real estate cadastral records","Copyrighted time stamps (music studios)","P2P trading of electricity (mahalla solar panels)","Register of results of laboratory tests (clinics)","Tender offers for public procurement"]
+  ["University diploma registry (5 universities)","Tracking drug batches (manufacturer, warehouse, pharmacy)","Supply chain of a cotton cluster","Vehicle mileage history (service stations and traffic police)","Interbank clearing consortium","Integrity of SIEM logs (3 SOCs)","Student council elections","Real estate cadastre records","Copyright timestamps (music studios)","P2P electricity trading (neighborhood solar panels)","Registry of laboratory test results (clinics)","Public procurement tender bids"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1406,7 +1406,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1517,7 +1517,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

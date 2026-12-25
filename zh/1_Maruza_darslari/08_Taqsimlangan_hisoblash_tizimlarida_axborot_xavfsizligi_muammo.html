@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "pth", "title": "分布式计算系统中的信息安全：问题与难题", "lead": "保护一台服务器，就像锁上一扇门。而分布式系统是一栋有数百扇门窗、房间之间不停“对话”的大楼：节点通过网络交换消息，数据副本分布在各处，没有统一时钟，任何节点随时可能宕机或说谎。本课中你将借助模拟器和浏览器中的Python分析分布式计算系统特有的安全问题——CIA三要素、法定人数与拜占庭错误、身份认证、会话、访问控制和安全通信。", "duration": "2 个学时（80 分钟）", "goals": ["给出分布式计算系统的定义，并解释其特性（透明性、可扩展性、部分故障、没有全局时钟）如何影响安全", "通过复制、法定人数（R + W > N）和拜占庭界限（n ≥ 3f + 1）分析机密性、完整性和可用性问题", "计算 k-of-n 复制系统的可用性并估算年停机时间", "利用哈希树（默克尔树）思想并行比较副本，找出不一致的数据块", "识别身份认证、会话、访问控制和安全通信方面的问题（令牌被盗、重放、横向移动、分布式限流）并选择对策", "阐释零信任、机密计算、同态加密、后量子密码学等前沿方向的本质"], "plan": ["分布式计算系统的概念、特点与主要安全要求", "分布式计算系统中保障机密性、完整性和可用性的问题", "与身份认证、会话管理、访问控制和安全通信相关的问题", "分布式、云及其他现代计算环境中信息安全保障的发展方向"], "file": "08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "pth", "title": "分布式计算系统中的信息安全：问题与难题", "lead": "保护一台服务器，就像锁上一扇门。而分布式系统是一栋有数百扇门窗、房间之间不停“对话”的大楼：节点通过网络交换消息，数据副本分布在各处，没有统一时钟，任何节点随时可能宕机或说谎。本课中你将借助模拟器和浏览器中的Python分析分布式计算系统特有的安全问题——CIA三要素、法定人数与拜占庭错误、身份认证、会话、访问控制和安全通信。", "duration": "2课时（80分钟）", "goals": ["给出分布式计算系统的定义，并解释其特性（透明性、可扩展性、部分故障、没有全局时钟）如何影响安全", "通过复制、法定人数（R + W > N）和拜占庭界限（n ≥ 3f + 1）分析机密性、完整性和可用性问题", "计算 k-of-n 复制系统的可用性并估算年停机时间", "利用哈希树（默克尔树）思想并行比较副本，找出不一致的数据块", "识别身份认证、会话、访问控制和安全通信方面的问题（令牌被盗、重放、横向移动、分布式限流）并选择对策", "阐释零信任、机密计算、同态加密、后量子密码学等前沿方向的本质"], "plan": ["分布式计算系统的概念、特点与主要安全要求", "分布式计算系统中保障机密性、完整性和可用性的问题", "与身份认证、会话管理、访问控制和安全通信相关的问题", "分布式、云及其他现代计算环境中信息安全保障的发展方向"], "file": "08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"分布系统 （distributed system）","d":"一组独立的计算机 （节点） 在网络上只交换信息，对用户来说看起来像一个单一的系统 （Tanenbaum定义）."},
-   {"t":"Tugun (node)","d":"分布式系统的单独计算元素：服务器，容器，虚拟机或设备."},
-   {"t":"Replika (replica)","d":"在另一个节点上复制数据或服务. 这增加了可用性和速度，但也扩大了攻击范围."},
-   {"t":"Kvorum (quorum)","d":"Amal muvaffaqiyatli hisoblanishi uchun javob berishi shart bo‘lgan replikalar soni. R + W > N bo‘lsa, o‘qish albatta eng so‘nggi yozuvni ko‘radi."},
-   {"t":"拜占庭错误","d":"团结不仅会被关掉，还会产生错误的，反向的或有害的回应 （如一个破碎的节点或者攻击者控制的一个节点）.需要n ≥ 3f + 1个节点才能抵御."},
-   {"t":"CAP teoremasi","d":"Tarmoq bo‘linganda (Partition) tizim izchillik (Consistency) va mavjudlikdan (Availability) faqat bittasini to‘liq saqlay oladi (Brewer, 2000; Gilbert va Lynch isboti, 2002)."},
-   {"t":"Sessiya (session)","d":"存储用户身份的机制：cookie，会话标识符或代码."},
-   {"t":"Token (JWT)","d":"已签署的索赔数据库 （谁，什么角色，为谁，到什么时候） 每个服务都可以在不需要访问中央数据库的情况下对其进行检查."},
-   {"t":"mTLS （相互的 TLS）","d":"双向TLS：不仅服务器，客户端也通过证书来证明自己. 这是微服务之间的通信的基本保护."},
-   {"t":"没有信任 （zero trust）","d":"没有人自动信任，总是检查原则：网络上存在并不是信任的原因 （NIST SP 800-207， 2020）."}
+   {"t":"分布式系统（distributed system）","d":"仅靠网络交换消息协作、在用户看来像一个统一一致系统的一组独立计算机（节点）（Tanenbaum的定义）。"},
+   {"t":"Tugun (node)","d":"分布式系统中的单个计算单元：服务器、容器、虚拟机或设备。"},
+   {"t":"Replika (replica)","d":"数据或服务在另一节点上的副本。它提高可用性和速度，但也扩大了攻击面。"},
+   {"t":"Kvorum (quorum)","d":"操作要算成功必须响应的副本数。若R + W > N，读操作一定能看到最新写入。"},
+   {"t":"拜占庭错误（Byzantine fault）","d":"节点不是简单地停机，而是给出错误、矛盾或恶意的回应（损坏或被攻击者控制的节点）。要容忍它需要n ≥ 3f + 1个节点。"},
+   {"t":"CAP teoremasi","d":"发生网络分区（Partition）时，系统只能在一致性（Consistency）和可用性（Availability）中完整保住一个（Brewer，2000；Gilbert与Lynch证明，2002）。"},
+   {"t":"Sessiya (session)","d":"身份认证后在多个请求之间保存用户状态的机制：cookie、会话标识符或令牌。"},
+   {"t":"Token (JWT)","d":"经过签名的一组声明（是谁、什么角色、面向谁、有效期到何时）。各服务无需访问中心数据库即可验证（RFC 7519）。"},
+   {"t":"mTLS（mutual TLS）","d":"双向TLS：不仅服务器，客户端也用证书证明身份。这是微服务间通信的主要防护手段。"},
+   {"t":"零信任（Zero Trust）","d":"“不自动信任任何人，始终验证”的原则：身处网络内部并不是信任的理由（NIST SP 800-207，2020）。"}
   ]
   </script></div>
 </section>
@@ -739,10 +739,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">与并行计算的联系</span><p>分布式不仅是问题，也是防护的武器。每天收集数 TB 日志的 SIEM 无法在一台服务器上分析它们——日志被分片，在数十个节点上<b>并行</b>处理（map-reduce）。与此同时，攻击者也在利用并行：僵尸网络从数千个节点同时破解口令。因此防护也必须具备“同等规模”。</p></div>
 
   <div class="w-tf" data-title="快速检测：主题 8.1"><script type="application/json">
-  [{"s":"分布系统的节点通常具有共享内存和共享时钟.","a":false,"e":"相反，这些节点是独立的，只能交换信息，并且它们的时钟有所不同. 共同存储 （SMP） 是平行系统的特征."},
-   {"s":"透明度对用户来说是很方便的，但也可能使安全控制变得更为复杂.","a":true,"e":"如果数据被隐藏在哪个副本和国家， 控制谁能访问它也会变得更加困难."},
-   {"s":"网络安全是分布式计算的一个错误假设.","a":true,"e":"这是八个错误假设中的第四个. 结果是，我们不加密内部流量."},
-   {"s":"不同节点的时钟不需要对应，因为会计要求.","a":false,"e":"如果时钟不同，记录中的事件序列将无法重建，并会干扰调查."}]
+  [{"s":"分布式系统的节点通常有共享内存和公共时钟。","a":false,"e":"恰恰相反：节点彼此独立，只交换消息，时钟略有偏差。共享内存是并行（SMP）系统的特点。"},
+   {"s":"透明性方便了用户，但可能使安全管控更复杂。","a":true,"e":"如果看不到数据在哪个副本、哪个国家，控制谁能访问它也会变难。"},
+   {"s":"“网络是安全的”是分布式计算的错误假设之一。","a":true,"e":"八大错误假设中的第四个。由此产生的错误是不对内部流量加密。"},
+   {"s":"就可追责要求而言，各节点时钟是否同步并不重要。","a":false,"e":"时钟不一致就无法从日志还原事件顺序，调查会陷入混乱。"}]
   </script></div>
 </section>
 
@@ -811,32 +811,32 @@ code{color:var(--accent)}
     var w=document.getElementById('m08-kv'); if(!w) return;
     var N=5, W=3, R=3, nodes=[], ver=0, log=[];
     function q(s){return w.querySelector(s);}
-    function reset(){ nodes=[]; for(var i=0;i<N;i++) nodes.push({s:'ok',v:0,val:'x=0',sig:true}); ver=0; log=['Boshlang‘ich holat: barcha replikalarda x=0 (versiya 0).']; draw(); }
+    function reset(){ nodes=[]; for(var i=0;i<N;i++) nodes.push({s:'ok',v:0,val:'x=0',sig:true}); ver=0; log=['初始状态：所有副本x=0（版本0）。']; draw(); }
     function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
     function up(){ var r=[]; nodes.forEach(function(n,i){ if(n.s!=='down') r.push(i); }); return r; }
     function byzN(){ return nodes.filter(function(n){return n.s==='byz';}).length; }
     function draw(){
       q('.m08-vn').textContent=N; q('.m08-vw').textContent=W; q('.m08-vr').textContent=R;
       q('.m08-sw').max=N; q('.m08-sr').max=N;
-      var h=''; nodes.forEach(function(n,i){ var lab=n.s==='ok'?'sog‘':n.s==='down'?'o‘chgan':'Vizantiya';
+      var h=''; nodes.forEach(function(n,i){ var lab=n.s==='ok'?'正常':n.s==='down'?'已宕机':'Vizantiya';
         h+='<button type="button" class="m08-n '+n.s+'" data-i="'+i+'">R'+(i+1)+'<small>'+lab+'</small><small>v'+n.v+': '+n.val+'</small></button>'; });
       q('.m08-nodes').innerHTML=h;
       var u=up().length, f=byzN(), st='';
-      st+='<div>'+(R+W>N?'<span style="color:var(--ok)">R+W='+(R+W)+' &gt; N='+N+'</span><br>阅读查看了最后一条记录':'<span style="color:var(--warn)">R+W='+(R+W)+' ≤ N='+N+'</span><br>已过时可以读取')+'</div>';
-      st+='<div>Ishlayotgan: '+u+'/'+N+'<br>'+(u>=W?'<span style="color:var(--ok)">yozish mumkin</span>':'<span style="color:var(--bad)">停止写入 （没有）</span>')+'</div>';
-      st+='<div>Vizantiya tugunlari f='+f+'<br>'+(N>=3*f+1?'<span style="color:var(--ok)">N ≥ 3f+1  BFT 可以达成共识</span>':'<span style="color:var(--bad)">N &lt; 3f+1 没有BFT保证</span>')+'</div>';
+      st+='<div>'+(R+W>N?'<span style="color:var(--ok)">R+W='+(R+W)+' &gt; N='+N+'</span><br>读操作能看到最新写入':'<span style="color:var(--warn)">R+W='+(R+W)+' ≤ N='+N+'</span><br>可能读到过期数据')+'</div>';
+      st+='<div>运行中： '+u+'/'+N+'<br>'+(u>=W?'<span style="color:var(--ok)">可以写入</span>':'<span style="color:var(--bad)">写入停止（不可用）</span>')+'</div>';
+      st+='<div>Vizantiya tugunlari f='+f+'<br>'+(N>=3*f+1?'<span style="color:var(--ok)">N ≥ 3f+1——可实现BFT共识</span>':'<span style="color:var(--bad)">N &lt; 3f+1——没有BFT保证</span>')+'</div>';
       q('.m08-st').innerHTML=st;
       q('.m08-log').textContent=log.slice(-12).join('\n');
     }
     function write(){
-      var u=up(); if(u.length<W){ log.push('已检查的记录： '+u.length+' tugun ishlayapti, W='+W+' kerak.'); draw(); return; }
+      var u=up(); if(u.length<W){ log.push('写入被拒绝： '+u.length+' tugun ishlayapti, W='+W+' （必需值）。'); draw(); return; }
       ver++; var tg=shuffle(u).slice(0,W), nm=[];
       tg.forEach(function(i){ var n=nodes[i]; if(n.s==='byz'){ n.v=ver; n.val='x=???'; n.sig=false; } else { n.v=ver; n.val='x='+ver*10; n.sig=true; } nm.push('R'+(i+1)); });
-      log.push('YOZISH v'+ver+' (x='+ver*10+') tasdiqladi: '+nm.join(', '));
+      log.push('写入 v'+ver+' (x='+ver*10+')，已确认的副本： '+nm.join(', '));
       draw(); flash(tg);
     }
     function readOnce(silent){
-      var u=up(); if(u.length<R){ if(!silent) log.push('O‘QISH RAD ETILDI: R='+R+' 我需要答案.'); return 'rad'; }
+      var u=up(); if(u.length<R){ if(!silent) log.push('读取被拒绝：R='+R+' 个响应才能完成。'); return 'rad'; }
       var tg=shuffle(u).slice(0,R), sig=q('.m08-sig').checked, best=null, nm=[];
       tg.forEach(function(i){ var n=nodes[i], resp;
         if(n.s==='byz') resp={v:ver+50,val:'x=SOXTA',sig:false}; else resp={v:n.v,val:n.val,sig:n.sig};
@@ -848,15 +848,15 @@ code{color:var(--accent)}
       else if(best.val==='x=SOXTA') nat='soxta';
       else if(best.v<ver) nat='eski';
       else nat='togri';
-      if(!silent){ log.push('O‘QISH '+nm.join(', ')+' → '+(best?best.val+' (v'+best.v+')':'hech narsa')+'  ['+(nat==='togri'?'TO‘G‘RI':nat==='eski'?'ESKIRGAN':'SOXTA!')+']'); flash(tg); }
+      if(!silent){ log.push('读取 '+nm.join(', ')+' → '+(best?best.val+' (v'+best.v+')':'什么都没改')+'  ['+(nat==='togri'?'正确':nat==='eski'?'ESKIRGAN':'伪造！')+']'); flash(tg); }
       return nat;
     }
     function flash(tg){ draw(); tg.forEach(function(i){ var b=w.querySelector('[data-i="'+i+'"]'); if(b) b.classList.add('hit'); }); }
     q('.m08-nodes').addEventListener('click',function(e){ var b=e.target.closest('.m08-n'); if(!b) return; var n=nodes[+b.getAttribute('data-i')];
-      n.s=n.s==='ok'?'down':n.s==='down'?'byz':'ok'; if(n.s==='ok'){ n.val=n.sig?n.val:'x=???'; } log.push('R'+(+b.getAttribute('data-i')+1)+' holati: '+n.s); draw(); });
+      n.s=n.s==='ok'?'down':n.s==='down'?'byz':'ok'; if(n.s==='ok'){ n.val=n.sig?n.val:'x=???'; } log.push('R'+(+b.getAttribute('data-i')+1)+' 的状态： '+n.s); draw(); });
     q('.m08-w').onclick=write;
     q('.m08-r').onclick=function(){ readOnce(false); draw(); };
-    q('.m08-r10').onclick=function(){ var c={togri:0,eski:0,soxta:0,rad:0}; for(var k=0;k<20;k++) c[readOnce(true)]++; log.push('20 个读数： 正确 '+c.togri+', eskirgan '+c.eski+', soxta '+c.soxta+', rad '+c.rad); draw(); };
+    q('.m08-r10').onclick=function(){ var c={togri:0,eski:0,soxta:0,rad:0}; for(var k=0;k<20;k++) c[readOnce(true)]++; log.push('20次读取：正确 '+c.togri+', eskirgan '+c.eski+'，伪造 '+c.soxta+', rad '+c.rad); draw(); };
     q('.m08-z').onclick=reset;
     q('.m08-sn').oninput=function(){ N=+this.value; if(W>N) W=N; if(R>N) R=N; q('.m08-sw').value=W; q('.m08-sr').value=R; reset(); };
     q('.m08-sw').oninput=function(){ W=+this.value; draw(); };
@@ -866,10 +866,10 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-trials" data-title="用模拟器做实验"><script type="application/json">
-  [{"t":"Kvorum yetmasa","task":"<p>N = 5, W = 1, R = 1. Uch marta «Yozish», so‘ng «20 marta o‘qish»ni bosing.</p>","predict":{"q":"Nima kuzatiladi?","o":["多读数返回过时值","所有的读数正确","拒绝记录","所有读数为假"],"a":0},"result":"通常会有20多个.","why":"R + W = 2 ≤ 5: o‘qilgan tugun so‘nggi yozuvni olmagan bo‘lishi ehtimoli katta. Ma’lumot «yo‘qolmagan», lekin izchillik buzilgan — bank balansida bu ikki marta pul yechishga olib kelishi mumkin."},
-   {"t":"如果满足配额条件","task":"<p>Endi W = 3, R = 3 qiling, «Yozish» va «20 marta o‘qish».</p>","predict":{"q":"已过期的读数？","o":["0","Taxminan yarmi","Hammasi","Faqat 1–2 ta"],"a":0},"result":"所有的读数都是正确的.","why":"3 + 3 = 6 &gt; 5: har qanday 3 ta o‘qilgan tugun 3 ta yozilgan tugun bilan kamida bittada kesishadi, eng katta versiya esa so‘nggisi."},
-   {"t":"Yolg‘onchi tugun","task":"<p>将 R2 按下两次，将其转换为 Byzantine 状态. 开启签名检查. 写字，然后 阅读 20 次.</p>","predict":{"q":"Nima bo‘ladi?","o":["每次 R2 读取 SOXTA 的值","什么都不会改变","拒绝记录","只有过时值"],"a":0},"result":"许多SOXTA结果.","why":"拜占庭节点的版本数量很大，并且由\"最新版本获胜\"规则来选择. 只有针对崩错误的定量会被确定."},
-   {"t":"签名可以帮助","task":"<p>在同一个情况下，启动\"签名验证 （HMAC） \"并重复阅读20次.</p>","predict":{"q":"Soxta o‘qishlar?","o":["0 ga tushadi","O‘zgarmaydi","Ko‘payadi","所有被拒绝"],"a":0},"result":"结果会消失在左边.","why":"Yozuvni faqat kalitga ega yozuvchi imzolaydi; buzilgan replika to‘g‘ri imzo yasay olmaydi, shuning uchun uning javobi tashlanadi. Kriptografik yaxlitlik + kvorum birgalikda ishlaydi. Ba’zan bitta-ikkita ESKIRGAN natija chiqishi mumkin: tashlangan javob kvorumni amalda kichraytiradi — shuning uchun BFT tizimlarda kvorumlar kattaroq olinadi (masalan, 3f + 1 tugundan 2f + 1 ta javob). (Bu yerda yozuvchi ishonchli deb faraz qilingan; to‘liq BFT protokollar yozuvchini ham tekshiradi.)"}]
+  [{"t":"如果达不到法定数量","task":"<p>N = 5，W = 1，R = 1。按三次“写入”，再按“读取20次”。</p>","predict":{"q":"会观察到什么？","o":["多次读取返回过期值","所有读取都正确","写入被拒绝","所有读取都是伪造值"],"a":0},"result":"通常20次中多数是过期值。","why":"R + W = 2 ≤ 5：被读到的节点很可能没有收到最新写入。数据并未“丢失”，但一致性被破坏——在银行余额场景下可能导致重复取款。"},
+   {"t":"当满足仲裁条件时","task":"<p>现在设W = 3、R = 3，然后按“写入”和“读取20次”。</p>","predict":{"q":"过期读取有多少次？","o":["0","大约一半","全部","仅1到2次"],"a":0},"result":"所有读取都正确。","why":"3 + 3 = 6 &gt; 5：任意3个被读节点与3个被写节点至少有一个重合，而最大版本号就是最新版本。"},
+   {"t":"说谎的节点","task":"<p>点击R2两次使其进入拜占庭状态。签名校验关闭。先“写入”，再“读取20次”。</p>","predict":{"q":"会发生什么？","o":["只要读到R2，就是伪造值胜出","什么都不会改变","写入被拒绝","只会出现过期值"],"a":0},"result":"出现大量伪造结果。","why":"拜占庭节点“声称”自己有极大的版本号，“最新版本胜出”的规则就选中了它。仲裁机制只针对崩溃（crash）故障设计。"},
+   {"t":"签名来帮忙","task":"<p>保持同样状态，开启“签名校验（HMAC）”，再次“读取20次”。</p>","predict":{"q":"伪造读取呢？","o":["降到0","保持不变","反而增加","全部被拒绝"],"a":0},"result":"伪造结果消失。","why":"只有持有密钥的写入方能给记录签名；被攻破的副本伪造不出有效签名，因此其回应会被丢弃。密码学完整性与仲裁协同发挥作用。偶尔可能出现一两个过期结果：丢弃回应实际上缩小了仲裁规模，所以BFT系统采用更大的仲裁数（例如3f + 1个节点中需2f + 1个回应）。（这里假设写入方是可信的；完整的BFT协议还会校验写入方。）"}]
   </script></div>
 
   <h3>计算可用性：k-of-n 系统</h3>
@@ -1027,14 +1027,14 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
   <script>
   (function(){
     var w=document.getElementById('m08-ss'); if(!w) return;
-    var C=[['mfa','两步验证 （FAM）'],['qisqa','短期代币 （15 分钟） + 刷新转换'],['mtls','在服务之间使用mTLS'],['bog','将代币绑定到客户端密钥 （DPoP）'],['aud','每个服务的审计/范围调查'],['jti','一次性标识符 （jti/nonce） 缓存'],['http','HttpOnly + 安全cookie，CSP'],['rev','中央取消清单']];
+    var C=[['mfa','MFA（两步验证）'],['qisqa','短期令牌（15分钟）+ refresh轮换'],['mtls','服务之间启用mTLS'],['bog','把令牌绑定到客户端密钥（DPoP）'],['aud','每个服务都校验aud/scope'],['jti','一次性标识符（jti/nonce）缓存'],['http','HttpOnly + Secure cookie，CSP'],['rev','集中式吊销（revocation）列表']];
     var A=[
-      ['通过 XSS 窃取代币',['http','bog'],['qisqa','rev']],
-      ['使用破解的密码进行登录 （credential stuffing）',['mfa'],[]],
-      ['重复发送已截获的请求',['jti','bog'],['qisqa']],
-      ['内部网络 MITM （服务间）',['mtls'],[]],
-      ['在另一个服务中使用服务令牌',['aud'],['bog']],
-      ['解雇员工的代币仍然有效',['rev'],['qisqa']]
+      ['通过XSS窃取令牌',['http','bog'],['qisqa','rev']],
+      ['用泄露口令登录（credential stuffing）',['mfa'],[]],
+      ['重发截获的请求（replay）',['jti','bog'],['qisqa']],
+      ['内网中的MITM（服务之间）',['mtls'],[]],
+      ['把一个服务的令牌用到另一个服务',['aud'],['bog']],
+      ['离职员工的令牌仍然有效',['rev'],['qisqa']]
     ];
     var on={};
     w.querySelector('.m08-c').innerHTML=C.map(function(c){return '<label><input type="checkbox" data-k="'+c[0]+'">'+c[1]+'</label>';}).join('');
@@ -1046,15 +1046,15 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
         var s=bl?['BLOKLANDI','var(--ok)']:ym?['YUMSHATILDI','var(--warn)']:['OCHIQ','var(--bad)'];
         if(bl) b++; else if(ym) q++; else o++;
         return '<tr><td>'+a[0]+'</td><td><span class="m08-b" style="color:'+s[1]+';border:1px solid '+s[1]+'">'+s[0]+'</span></td></tr>'; }).join('');
-      w.querySelector('.m08-sum').textContent='Bloklandi: '+b+'  ·  yumshatildi: '+q+'  ·  ochiq: '+o+'  ·  yoqilgan choralar: '+n+'/8'+(o===0&&q===0?'  所有攻击都关闭了！':'');
+      w.querySelector('.m08-sum').textContent='Bloklandi: '+b+'  ·  yumshatildi: '+q+'  ·  ochiq: '+o+'  ·  已启用的措施： '+n+'/8'+(o===0&&q===0?'  ——所有攻击都已封堵！':'');
     }
     draw();
   })();
   </script>
   <div class="w-quiz" data-title="分析情境"><script type="application/json">
-  [{"q":"Buyurtma服务获取了用户代币，并通过其授权的服务帐户向Ombor服务请求其他用户信息.这是一个问题吗？","o":["混的代表 （confused deputy）  入境管制问题","Replay hujumi","DDoS","Steganografiya"],"a":0,"e":"服务在用户名下滥用了其权限.解决方案是将用户的环境 （代币交换，范围） 到底传输并检查每个阶段."},
-   {"q":"两个服务器的时间差异为7分钟，Kerberos正在拒绝门票.","o":["时间同步失效 超过允许差距","Parol noto‘g‘ri","证书已过期","DNS xatosi"],"a":0,"e":"Kerberos replay himoyasi uchun vaqt belgilaridan foydalanadi; odatiy ruxsat etilgan farq — 5 daqiqa. Yechim — NTP orqali sinxronlash."},
-   {"q":"微服务间的通信在内部网络上是未加密的.这是一个错误假设吗？","o":["«Tarmoq xavfsiz»","延迟为零","«Topologiya o‘zgarmaydi»","不限的传输容量"],"a":0,"e":"如果一个攻击者能够通过这个边界来窃听未加密的内部流量， 解决方案是mTLS."}]
+  [{"q":"“订单”服务拿到用户令牌后，又用自己权限过大的服务账户向“仓库”服务请求了其他用户的数据。这是什么问题？","o":["混淆代理（confused deputy）——访问控制问题","Replay hujumi","DDoS","Steganografiya"],"a":0,"e":"服务以用户名义错误地使用了自己的权限。解决办法是把用户上下文（令牌交换、scope）一直传递到底，并在每一环校验。"},
+   {"q":"两台服务器时钟相差7分钟，Kerberos票据被拒绝。原因是什么？","o":["时间同步失效——偏差超过了允许范围","口令输入错误","证书已经过期","DNS xatosi"],"a":0,"e":"Kerberos用时间戳防重放；通常允许的偏差是5分钟。解决办法是通过NTP同步。"},
+   {"q":"微服务之间的内网流量没有加密。这里起作用的是哪个错误假设？","o":["“网络是安全的”","“延迟为零”","“拓扑不会变化”","“带宽是无限的”"],"a":0,"e":"攻击者一旦越过边界，就能随意监听未加密的内部流量。解决办法是mTLS。"}]
   </script></div>
 </section>
 
@@ -1076,11 +1076,11 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
   <div class="callout info"><span class="ct">乌兹别克斯坦背景</span><p>《网络安全法》（2022年）规定了一般性要求，例如保护网络安全主体和关键信息基础设施、响应网络安全事件。在设计云服务和分布式服务时，此类法律要求（以及个人数据方面的法律）要与技术要求一并考虑——该主题已在第7讲详细讨论，并在第9讲联邦云中继续。</p></div>
 
   <div class="w-match" data-title="问题 → 前沿解决方案"><script type="application/json">
-  [["攻击者通过VPN入侵，让所有人都可以自由访问服务器.","零信任和微细分"],["云管理员可以查看客户端存储中的数据","机密计算 （TEE）"],["两家银行将在不透露客户的情况下寻找共同的欺诈者","安全的多边计算 （MPC）"],["需要对加密的医疗数据进行统计","Gomomorf shifrlash"],["未来的量子计算机可以打开今天记录的流量","后量子加密 （ML-KEM）"],["我们不知道哪个系统是图书馆的漏洞.","供应链和SBOM监管"]]
+  [["攻击者经VPN进入内网，畅通无阻地访问了所有服务器","零信任与微分段"],["云管理员可能看到客户在内存中的数据","机密计算（TEE飞地）"],["两家银行想在不泄露客户信息的前提下找出共同的欺诈者","安全多方计算（MPC）"],["需要在加密的医疗数据上做统计","同态加密"],["未来的量子计算机可能解开今天被录下的流量","后量子密码（ML-KEM）"],["我们不知道哪些系统含有某个库的漏洞","SBOM与供应链管控"]]
   </script></div>
 
   <div class="w-order" data-title="在零信任下如何检查一个请求？" data-desc="将步骤按从请求到达到授予权限的顺序排列。"><script type="application/json">
-  ["输入请求 （用户 + 设备 + 资源）","确认身份 （SSO + MFA）","检查设备状态 （，EDR）","决策是基于环境的 （角色，时间，地点，风险程度）","只有必要的资源，只能在短时间内获取","在会话期间，行为被监视和登录"]
+  ["请求到达（用户 + 设备 + 资源）","确认身份（SSO + MFA）","检查设备状态（补丁、EDR）","策略引擎按上下文做出决定（角色、时间、地点、风险等级）","只对必要资源授予短期访问权限","会话期间监控行为并记录日志"]
   </script></div>
 </section>
 
@@ -1113,27 +1113,27 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
     <div><span class="e">:ik-bulut:</span><b>云服务</b>数据在三个不同的可用区复制——即使一个数据中心失火，服务仍照常运行。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"N = 5, W = 2, R = 3 bo‘lsa, o‘qish albatta so‘nggi yozuvni ko‘radi.","a":false,"e":"R + W = 5 = N, shart R + W &gt; N bajarilmaydi — kesishmaslik mumkin."},
-   {"s":"七个节点的BFT系统可以承受两次拜占庭式灭亡.","a":true,"e":"3 × 2 + 1 = 7."},
-   {"s":"签名的代币可以在任何服务上进行验证，而无需访问中央数据库.","a":true,"e":"只需用公钥或共享密码验证签名和期限，就可以更好地扩展代币."},
-   {"s":"在同一数据中心的3个副本完全符合独立故障假设.","a":false,"e":"一般电力，电网或火灾将它们一起灭."},
-   {"s":"对于后量子算法，NIST标准将于2024年发布.","a":true,"e":"FIPS 203 （ML-KEM），FIPS 204 （ML-DSA），FIPS 205 （SLH-DSA）  2024 年 8 月"}]
+  [{"s":"若N = 5、W = 2、R = 3，读操作一定能看到最新写入。","a":false,"e":"R + W = 5 = N，不满足条件 R + W &gt; N——可能没有交集。"},
+   {"s":"7节点的BFT系统能容忍2个拜占庭节点。","a":true,"e":"3 × 2 + 1 = 7."},
+   {"s":"签名令牌可在各服务中验证，无需访问中心数据库。","a":true,"e":"用公钥或共享密钥验证签名和有效期就够了——因此令牌扩展性好。"},
+   {"s":"同一数据中心的3个副本完全满足故障相互独立的假设。","a":false,"e":"共用的供电、网络或一场火灾会让它们一起停机——故障是相关的。"},
+   {"s":"NIST的后量子算法标准于2024年发布。","a":true,"e":"FIPS 203（ML-KEM）、FIPS 204（ML-DSA）、FIPS 205（SLH-DSA）——2024年8月。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 8 结业测试"><script type="application/json">
-  [{"q":"什么是分布式系统与并行 （共存） 系统的区别？","o":["团队只能交换消息，没有共享的内存和时间","最多的处理器数量","仅在 Linux 上运行","没有图形界面"],"a":0,"e":"分布式系统是通信模式，独立的节点."},
-   {"q":"N = 3 replikada qaysi kvorum sozlamasi bitta tugun o‘chganda ham yozish va izchil o‘qishni saqlaydi?","o":["W = 2, R = 2","W = 3, R = 1","W = 1, R = 1","W = 1, R = 2"],"a":0,"e":"2 + 2 &gt; 如果我把3个结掉，剩下2个."},
-   {"q":"f = 1 Vizantiya tuguniga bardosh berish uchun kamida nechta tugun kerak?","o":["4","3","2","5"],"a":0,"e":"n ≥ 3f + 1 = 4."},
-   {"q":"Har bir tugun p = 0,99 mavjudlikka ega. 3 tadan kamida 2 tasi kerak bo‘lsa, tizim mavjudligi taxminan qancha?","o":["99,97%","99%","98,01%","97,03%"],"a":0,"e":"3 · 0,99² · 0,01 + 0,99³ ≈ 0,9997."},
-   {"q":"根据CAP定理，当网络被分割时，系统必须做出什么选择？","o":["一个连续性或存在的","需要加密或签名","在 TCP 或 UDP","隐私或整合性"],"a":0,"e":"在分区时，C和A不能完全存储在一起."},
-   {"q":"登录服务在4个节点内使用本地计时器，限制5次.攻击者最多可以尝试多少次？","o":["20","5","4","9"],"a":0,"e":"Har tugunda 5 tadan: 4 × 5 = 20."},
-   {"q":"为什么时间同步在 Kerberos 中很重要？","o":["检查门票的时间标记以防止重播攻击","密码将根据时间进行加密","为了提高网络速度","为了运行 DNS"],"a":0,"e":"如果时间差超过了允许的，则会被拒绝."},
-   {"q":"检查一个服务的代币，以防止其在另一个服务中被使用？","o":["检查 aud （audience） 字段","检查令牌长度","记录 IP 地址","Sahifani yangilash"],"a":0,"e":"每个服务都只能获得自己预定的代币."},
-   {"q":"哈希树在对比复制品时会提供什么？","o":["仅检索和发送不同的块","Ma’lumotni shifrlashni","减少海数量","Parolni tiklashni"],"a":0,"e":"Ildizlar mos bo‘lsa — hech narsa yuborilmaydi; farq bo‘lsa — faqat farqli bloklar."},
-   {"q":"在数据处理过程中，在硬件封装中保护线路？","o":["机密计算 （TEE）","Gomomorf shifrlash","SBOM","Rate limiting"],"a":0,"e":"像英特尔SGX，AMD SEV这样的TEE也提供了来自供应商的内存保护."}]
+  [{"q":"分布式系统区别于并行（共享内存）系统的主要特征是什么？","o":["节点只交换消息，没有共享内存和公共时钟","处理器数量很多","只能在Linux上运行","没有图形界面"],"a":0,"e":"分布式系统就是消息传递模型加独立节点。"},
+   {"q":"N = 3个副本时，哪种仲裁设置在一个节点宕机后仍能写入并一致读取？","o":["W = 2, R = 2","W = 3, R = 1","W = 1, R = 1","W = 1, R = 2"],"a":0,"e":"2 + 2 &gt; 3，且即使一个节点宕机仍剩2个。"},
+   {"q":"要容忍f = 1个拜占庭节点，至少需要多少个节点？","o":["4","3","2","5"],"a":0,"e":"n ≥ 3f + 1 = 4."},
+   {"q":"每个节点可用性p = 0.99。若3个中至少需要2个，系统可用性大约是多少？","o":["99,97%","99%","98,01%","97,03%"],"a":0,"e":"3 · 0,99² · 0,01 + 0,99³ ≈ 0,9997."},
+   {"q":"根据CAP定理，网络分区时系统必须选择什么？","o":["一致性或可用性二者之一","加密或签名二者之一","TCP或UDP二者之一","保密性或完整性二者之一"],"a":0,"e":"发生分区时，无法同时完整保住C和A。"},
+   {"q":"登录服务在4个节点上各用本地计数器限制“5次尝试”。攻击者最多能尝试几次？","o":["20","5","4","9"],"a":0,"e":"每个节点5次：4 × 5 = 20。"},
+   {"q":"为什么时间同步对Kerberos很重要？","o":["通过检查票据时间戳来防重放攻击","口令按时间进行加密","为了提高网络速度","为了让DNS正常工作"],"a":0,"e":"时钟偏差超过允许值时，票据会被拒绝。"},
+   {"q":"哪项校验能防止发给某服务的令牌被用到另一个服务？","o":["校验aud（audience）字段","校验令牌长度","记录IP地址","刷新页面"],"a":0,"e":"每个服务只接受发给自己的令牌。"},
+   {"q":"比较副本时，哈希树（Merkle）能带来什么？","o":["只需找出并传送有差异的数据块","对数据本身进行加密","减少节点的数量","重置密码"],"a":0,"e":"根一致就什么都不传；不一致只传有差异的块。"},
+   {"q":"哪种技术方向能在硬件飞地中保护处理过程中的数据？","o":["机密计算（TEE）","同态加密","SBOM","Rate limiting"],"a":0,"e":"Intel SGX、AMD SEV等TEE甚至能防范服务商读取内存。"}]
   </script></div>
 </section>
 
@@ -1165,7 +1165,7 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
     <li><b>GPU/HPC 部分：</b>你系统中的口令是如何哈希的？请用自己的话解释：对拥有 GPU 的攻击者来说，快速哈希（SHA-256）与慢哈希（bcrypt/Argon2）有何区别（没有来源时不要引用具体速度数字）。</li>
   </ol>
   <div class="w-variant" data-title="个人作业：分布式系统"><script type="application/json">
-  ["大学电子杂志 （3个分支机构的服务器）","城市公共汽车在线监控系统","银行的移动应用程序和微服务","在线市场 （卖家和买家）","远程医疗平台 （医生护士视频通讯）","公共事业缴费门户","物流公司的仓库管理系统","在线游戏服务器网络","出租车服务","电子图书馆和库","智能家居设备云平台","国家服务门户网站的认证服务"]
+  ["大学电子成绩册（服务器分布在3个分校）","城市公交在线追踪系统","银行的手机应用与微服务","网上交易平台（卖家与买家）","远程医疗平台（医患视频通话）","公共事业缴费门户","物流公司的仓储管理系统","网络游戏服务器群","叫车服务","数字图书馆与资源库","智能家居设备云平台","政务服务门户的身份认证服务"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1363,7 +1363,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1377,7 +1377,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1509,7 +1509,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Taqsimlangan tizim","d":"Tarmoq orqali xabar almashuvchi va foydalanuvchiga yagona tizim bo‘lib ko‘rinadigan mustaqil kompyuterlar (tugunlar) to‘plami."},
-   {"t":"Nol ishonch (Zero Trust)","d":"Tarmoqdagi joylashuvi tufayli hech bir tugun yoki foydalanuvchiga avtomatik ishonilmaydi: har so‘rov alohida autentifikatsiya va avtorizatsiya qilinadi (NIST SP 800-207)."},
-   {"t":"MAC / HMAC","d":"Xabarni autentifikatsiya qilish kodi: umumiy maxfiy kalit bilan hisoblanadi va xabar yo‘lda o‘zgartirilmaganini hamda kalit egasidan kelganini isbotlaydi."},
-   {"t":"mTLS (o‘zaro TLS)","d":"Ikkala tomon ham sertifikat ko‘rsatadigan TLS. Mikroservislar orasidagi aloqada xizmatlarning bir-birini autentifikatsiya qilishi uchun ishlatiladi."},
-   {"t":"Qayta yuborish hujumi (replay)","d":"Ushlab olingan haqiqiy xabarni keyinroq qayta yuborish. Nonce, vaqt belgisi va ketma-ketlik raqamlari bilan to‘xtatiladi."},
-   {"t":"SLA","d":"Service Level Agreement — xizmat ko‘rsatuvchi va mijoz o‘rtasidagi xizmat sifati ko‘rsatkichlari, javobgarlik va kompensatsiyalar bo‘yicha rasmiy kelishuv."},
-   {"t":"Mavjudlik (availability)","d":"Xizmat ishlab turgan vaqt ulushi: A = ishlagan vaqt / umumiy vaqt yoki A = MTBF / (MTBF + MTTR)."},
-   {"t":"RTO / RPO","d":"RTO — nosozlikdan keyin xizmat tiklanishi kerak bo‘lgan maksimal vaqt; RPO — yo‘qotilishi mumkin bo‘lgan ma’lumotning maksimal «yoshi» (oxirgi zaxiradan beri)."},
-   {"t":"MTTR / MTBF","d":"MTTR — tiklashning o‘rtacha vaqti; MTBF — nosozliklar orasidagi o‘rtacha vaqt."},
-   {"t":"ISMS","d":"Axborot xavfsizligini boshqarish tizimi: siyosat, risklarni baholash, nazorat choralari va doimiy takomillashtirish (ISO/IEC 27001)."}
+   {"t":"Distributed system","d":"A set of independent computers (nodes) that exchange messages over a network and appear to the user as a single system."},
+   {"t":"Nol ishonch (Zero Trust)","d":"No node or user is trusted automatically because of its location in the network: every request is authenticated and authorised separately (NIST SP 800-207)."},
+   {"t":"MAC / HMAC","d":"Message authentication code: computed with a shared secret key, it proves the message was not changed on the way and came from the key holder."},
+   {"t":"mTLS (mutual TLS)","d":"TLS in which both sides present a certificate. It is used between microservices so that services authenticate each other."},
+   {"t":"Replay attack","d":"Sending a captured genuine message again later. Nonces, timestamps and sequence numbers stop it."},
+   {"t":"SLA","d":"Service Level Agreement — a formal agreement between provider and customer on service quality indicators, liability and compensation."},
+   {"t":"Availability","d":"The share of time a service is up: A = uptime / total time, or A = MTBF / (MTBF + MTTR)."},
+   {"t":"RTO / RPO","d":"RTO is the maximum time within which a service must be restored after a failure; RPO is the maximum “age” of data that may be lost (since the last backup)."},
+   {"t":"MTTR / MTBF","d":"MTTR is the mean time to repair; MTBF is the mean time between failures."},
+   {"t":"ISMS","d":"An information security management system: policy, risk assessment, controls and continual improvement (ISO/IEC 27001)."}
   ]
   </script></div>
 </section>
@@ -675,7 +675,7 @@ code{color:var(--accent)}
   <table><thead><tr><th>Requirement</th><th>Meaning in a distributed system</th><th>Typical mechanism</th></tr></thead><tbody>
     <tr><td>Confidentiality (confidentiality)</td><td>A message is hidden from outsiders both in transit between nodes and at rest</td><td>TLS 1.3, disk encryption, KMS</td></tr>
     <tr><td>Integrity</td><td>The message or replica has not been altered in transit or at rest</td><td>HMAC, AEAD, digital signature, hash chain</td></tr>
-    <tr><td>Mavjudlik (availability)</td><td>The service works even if some nodes fail</td><td>Replication, load balancing, DDoS protection</td></tr>
+    <tr><td>Availability</td><td>The service works even if some nodes fail</td><td>Replication, load balancing, DDoS protection</td></tr>
     <tr><td>Authentication</td><td>Every node, service and user is the entity it claims to be</td><td>mTLS certificates, Kerberos, OAuth 2.0 / OIDC tokens</td></tr>
     <tr><td>Authorization</td><td>Permission is checked separately for every request</td><td>RBAC/ABAC, policy engine, least privilege</td></tr>
     <tr><td>Accountability and non-repudiation</td><td>It can be proven who did what</td><td>Centralized, immutable audit logs, digital signatures</td></tr>
@@ -695,10 +695,10 @@ code{color:var(--accent)}
   <p>The paradox is that to protect a distributed system, the protection itself must also be distributed. Every node produces logs; a single server cannot keep up with analyzing them sequentially. That is why SIEM and distributed IDS work on <b>map-reduce</b> logic: logs are partitioned by key (for example, IP or user), the parts are analyzed in parallel, and the results are correlated. The independent work topic “Parallel computing in information security: IDS/IPS, SIEM and network monitoring” is exactly about this.</p>
 
   <div class="w-tf" data-title="Quick check: Topic 7.1"><script type="application/json">
-  [{"s":"Zero Trust modelida ichki tarmoqdagi so‘rovlar avtomatik ishonchli hisoblanadi.","a":false,"e":"Aksincha: joylashuv ishonch manbai emas, har so‘rov tekshiriladi."},
-   {"s":"3 ta Vizantiya tuguniga chidash uchun kamida 10 ta tugun kerak.","a":true,"e":"n ≥ 3f + 1 = 3·3 + 1 = 10."},
-   {"s":"Taqsimlangan tizimda tugun javob bermasa, uning o‘chganini har doim aniq bilish mumkin.","a":false,"e":"Sekinlik, tarmoq uzilishi va o‘chish tashqaridan bir xil ko‘rinadi."},
-   {"s":"Loglarni kalit bo‘yicha bo‘laklab parallel tahlil qilish SIEM’ni masshtablashning asosiy usuli.","a":true,"e":"Map-reduce: bo‘laklash, parallel tahlil, birlashtirish."}]
+  [{"s":"In the Zero Trust model, requests inside the internal network are automatically considered trusted.","a":false,"e":"On the contrary: location is no source of trust, every request is checked."},
+   {"s":"At least 10 nodes are needed to tolerate 3 Byzantine nodes.","a":true,"e":"n ≥ 3f + 1 = 3·3 + 1 = 10."},
+   {"s":"In a distributed system, if a node does not respond, you can always know for sure that it is down.","a":false,"e":"Slowness, a network break and a crash look the same from outside."},
+   {"s":"Partitioning logs by key and analysing them in parallel is the main way to scale a SIEM.","a":true,"e":"Map-reduce: partitioning, parallel analysis, combining."}]
   </script></div>
 </section>
 
@@ -771,54 +771,54 @@ code{color:var(--accent)}
       var pos=msg.indexOf('sum=')+4;
       if(r==='ochiq'){
         A='Yuborildi (ochiq):\n'+msg; var got=msg;
-        M='Hujumchi ko‘radi:\n'+msg+'\n\nMaxfiylik: YO‘Q';
-        if(h==='ozgart'){got=msg.replace('sum=100000','sum=900000');M+='\nO‘zgartirdi → '+got;}
+        M='The attacker sees:\n'+msg+'\n\nConfidentiality: NO';
+        if(h==='ozgart'){got=msg.replace('sum=100000','sum=900000');M+='\nChanged → '+got;}
         Bt='B qabul qildi:\n'+got+(h==='replay'?'\n(ikki marta)':'');
-        if(h==='ozgart'){ok=false;why='Summa 900 000 ga o‘zgardi va B buni sezmadi: yaxlitlik himoyasi yo‘q.';}
-        else if(h==='replay'){ok=false;why='To‘lov ikki marta bajarildi: takrorni aniqlash mexanizmi yo‘q.';}
-        else {ok=false;why='Xabar o‘zgarmadi, lekin hujumchi karta raqami va summani o‘qidi: maxfiylik buzildi.';}
+        if(h==='ozgart'){ok=false;why='The amount changed to 900,000 and B did not notice: there is no integrity protection.';}
+        else if(h==='replay'){ok=false;why='The payment was executed twice: there is no mechanism for detecting repeats.';}
+        else {ok=false;why='The message was not changed, but the attacker read the card number and amount: confidentiality was violated.';}
       } else if(r==='xor'){
         var p=enc(msg), k=ks(p.length), c=xor(p,k);
         A='Ochiq matn:\n'+msg+'\nShifrmatn (hex):\n'+hex(c);
-        M='Hujumchi ko‘radi:\n'+hex(c)+'\n\nMaxfiylik: BOR';
-        if(h==='ozgart'){var d=('1'.charCodeAt(0))^('9'.charCodeAt(0)); c=c.slice(); c[pos]^=d; M+='\nBir baytni XOR qildi: c['+pos+'] ^= 0x'+d.toString(16)+'\n(«1» ⊕ «9» farqi; kalitni bilish shart emas!)';}
+        M='The attacker sees:\n'+hex(c)+'\n\nConfidentiality: YES';
+        if(h==='ozgart'){var d=('1'.charCodeAt(0))^('9'.charCodeAt(0)); c=c.slice(); c[pos]^=d; M+='\nBir baytni XOR qildi: c['+pos+'] ^= 0x'+d.toString(16)+'\n(the “1” ⊕ “9” difference; no need to know the key!)';}
         var got=dec(xor(c,k));
         Bt='B shifrni ochdi:\n'+got+(h==='replay'?'\n(ikki marta)':'');
-        if(h==='ozgart'){ok=false;why='Bit almashtirish (bit-flipping) hujumi: shifrlash MACsiz yaxlitlikni kafolatlamaydi. B «sum=900000» ni haqiqiy deb qabul qildi.';}
-        else if(h==='replay'){ok=false;why='Shifrlangan xabarni ham qayta yuborish mumkin: B uni ikkinchi marta bajardi.';}
-        else why='Hujumchi faqat tasodifiy ko‘rinadigan baytlarni ko‘rdi — maxfiylik saqlandi.';
+        if(h==='ozgart'){ok=false;why='Bit-flipping attack: encryption without a MAC does not guarantee integrity. B accepted “sum=900000” as genuine.';}
+        else if(h==='replay'){ok=false;why='An encrypted message can be resent too: B executed it a second time.';}
+        else why='The attacker saw only random-looking bytes — confidentiality was preserved.';
       } else if(r==='hmac'){
         var mac=hmac(KEY,msg), got=msg;
         A='Xabar:\n'+msg+'\nHMAC:\n'+mac;
-        M='Hujumchi ko‘radi:\n'+msg+'\nMAC: '+mac.slice(0,24)+'…\n\nMaxfiylik: YO‘Q';
-        if(h==='ozgart'){got=msg.replace('sum=100000','sum=900000');M+='\nO‘zgartirdi → sum=900000\n(MAC ni qayta hisoblay olmaydi — kalit yo‘q)';}
+        M='The attacker sees:\n'+msg+'\nMAC: '+mac.slice(0,24)+'…\n\nConfidentiality: NO';
+        if(h==='ozgart'){got=msg.replace('sum=100000','sum=900000');M+='\nChanged → sum=900000\n(cannot recompute the MAC — no key)';}
         var chk=hmac(KEY,got);
-        Bt='B hisobladi:\n'+chk+'\nKelgan MAC bilan mos: '+(chk===mac?'HA':'YO‘Q');
-        if(h==='ozgart'){ok=true;why='B o‘zgartirishni aniqladi va xabarni rad etdi: yaxlitlik himoyalangan. Lekin xabarni hujumchi o‘qidi.';}
-        else if(h==='replay'){ok=false;why='Qayta yuborilgan xabarning MAC i to‘g‘ri — B uni yana bajardi! HMAC o‘zi takrordan himoya qilmaydi: nonce, vaqt belgisi yoki ketma-ketlik raqamini tekshirish kerak.';}
-        else {ok=false;why='Xabar o‘zgarmadi va autentifikatsiya qilindi, lekin ochiq matn — maxfiylik yo‘q.';}
+        Bt='B computed:\n'+chk+'\nMatches the received MAC: '+(chk===mac?'HA':'NO');
+        if(h==='ozgart'){ok=true;why='B detected the change and rejected the message: integrity is protected. But the attacker read the message.';}
+        else if(h==='replay'){ok=false;why='The MAC of a resent message is correct, so B executed it again! HMAC alone does not stop repeats: a nonce, timestamp or sequence number must be checked.';}
+        else {ok=false;why='The message was unchanged and authenticated, but it is plain text — no confidentiality.';}
       } else {
         var p2=enc(msg), k2=ks(p2.length), c2=xor(p2,k2), tag=hmac(KEY,'17|'+hex(c2));
         A='Shifrmatn:\n'+hex(c2).slice(0,48)+'…\nTeg (MAC): '+tag.slice(0,24)+'…\nseq = 17';
-        M='Hujumchi ko‘radi:\nshifrmatn + teg\n\nMaxfiylik: BOR';
-        if(h==='ozgart'){c2=c2.slice();c2[pos]^=('1'.charCodeAt(0))^('9'.charCodeAt(0));M+='\nBaytni o‘zgartirdi';}
+        M='The attacker sees:\nciphertext + tag\n\nConfidentiality: YES';
+        if(h==='ozgart'){c2=c2.slice();c2[pos]^=('1'.charCodeAt(0))^('9'.charCodeAt(0));M+='\nChanged a byte';}
         var tag2=hmac(KEY,'17|'+hex(c2));
-        Bt='B tegni tekshirdi: '+(tag2===tag?'mos':'MOS EMAS');
-        if(h==='ozgart'){Bt+='\nXabar rad etildi, ulanish uziladi';ok=true;why='Teg (MAC) mos kelmadi — shifrni ochishga ham urinilmadi. AEAD aynan shunday ishlaydi.';}
-        else if(h==='replay'){Bt+='\nseq=17 allaqachon qabul qilingan → RAD';ok=true;why='Teg to‘g‘ri, lekin ketma-ketlik raqami takrorlandi — replay aniqlandi.';}
-        else {Bt+='\nOchildi: '+msg;ok=true;why='Maxfiylik, yaxlitlik va takrordan himoya — uchalasi bor.';}
+        Bt='B tegni tekshirdi: '+(tag2===tag?'mos':'NO MATCH');
+        if(h==='ozgart'){Bt+='\nMessage rejected, the connection is closed';ok=true;why='The tag (MAC) did not match — decryption was not even attempted. That is exactly how AEAD works.';}
+        else if(h==='replay'){Bt+='\nseq=17 allaqachon qabul qilingan → RAD';ok=true;why='The tag is correct, but the sequence number repeated — replay detected.';}
+        else {Bt+='\nOchildi: '+msg;ok=true;why='Confidentiality, integrity and replay protection — all three are in place.';}
       }
       w.querySelector('.m07-a').innerHTML='<b>Tugun A</b>'; w.querySelector('.m07-a').appendChild(document.createTextNode(A));
       w.querySelector('.m07-m').innerHTML='<b>Hujumchi M</b>'; w.querySelector('.m07-m').appendChild(document.createTextNode(M));
       w.querySelector('.m07-b').innerHTML='<b>Tugun B</b>'; w.querySelector('.m07-b').appendChild(document.createTextNode(Bt));
-      var v=w.querySelector('.m07-v'); v.className='m07-v '+(ok?'ok':'bad'); v.textContent=(ok?'✓ Himoya ishladi. ':'✗ Hujum muvaffaqiyatli. ')+why;
+      var v=w.querySelector('.m07-v'); v.className='m07-v '+(ok?'ok':'bad'); v.textContent=(ok?'✓ The protection worked. ':'✗ Hujum muvaffaqiyatli. ')+why;
     });
   })();
   </script>
   <div class="w-trials" data-title="Make a prediction in the lab"><script type="application/json">
-  [{"t":"Shifr bor, MAC yo‘q","task":"<p>«Shifrlash, MACsiz» + «Summani o‘zgartirish» ni tanlang.</p>","predict":{"q":"B o‘zgarishni sezadimi?","o":["Yo‘q, 900000 ni qabul qiladi","Ha, shifr ochilmaydi","Ha, xabar buziladi va o‘qib bo‘lmaydi","Hujumchi kalitsiz hech narsa qilolmaydi"],"a":0},"result":"B «sum=900000» ni oladi.","why":"Oqimli shifrda shifrmatn biti o‘zgarsa, ochiq matnning aynan o‘sha biti o‘zgaradi. Ochiq matn tuzilmasini bilgan hujumchi kalitsiz ham «nishonga» tegadi."},
-   {"t":"HMAC va replay","task":"<p>«HMAC» + «Qayta yuborish» ni tanlang.</p>","predict":{"q":"Natija?","o":["B to‘lovni ikkinchi marta bajaradi","B rad etadi, chunki MAC xato","Hujumchi MAC ni o‘zgartirishi kerak","Xabar shifrlanadi"],"a":0},"result":"MAC to‘g‘ri — xabar qabul qilinadi.","why":"MAC xabar mazmunini tasdiqlaydi, uning «yangiligini» emas. Takrordan himoya uchun nonce, vaqt oynasi yoki ketma-ketlik raqami kerak."},
-   {"t":"TLS uslubi","task":"<p>«TLS uslubi» + istalgan hujum.</p>","predict":{"q":"Qaysi hujum o‘tadi?","o":["Hech biri","Listen only","Faqat replay","Faqat o‘zgartirish"],"a":0},"result":"Uchala hujum ham to‘xtatildi.","why":"AEAD maxfiylik va yaxlitlikni, ketma-ketlik raqami esa takrorni to‘sadi. TLS 1.3 aynan shu kombinatsiyani beradi."}]
+  [{"t":"Encryption yes, MAC no","task":"<p>Choose “Encryption, no MAC” + “Change the amount”.</p>","predict":{"q":"Will B notice the change?","o":["No, it accepts 900000","Yes, the cipher cannot be broken","Yes, the message is corrupted and unreadable","The attacker can do nothing without the key"],"a":0},"result":"B receives “sum=900000”.","why":"In a stream cipher, flipping a ciphertext bit flips that very bit of the plaintext. An attacker who knows the plaintext structure hits the “target” without the key."},
+   {"t":"HMAC and replay","task":"<p>Choose “HMAC” + “Resend”.</p>","predict":{"q":"Natija?","o":["B executes the payment a second time","B rejects it because the MAC is wrong","The attacker has to change the MAC","The message gets encrypted"],"a":0},"result":"The MAC is correct, so the message is accepted.","why":"A MAC confirms the message content, not its “freshness”. Replay protection needs a nonce, a time window or a sequence number."},
+   {"t":"TLS style","task":"<p>“TLS style” + any attack.</p>","predict":{"q":"Which attack gets through?","o":["Hech biri","Listen only","Only replay","Only modification"],"a":0},"result":"All three attacks were stopped.","why":"AEAD gives confidentiality and integrity, and the sequence number blocks repeats. TLS 1.3 provides exactly this combination."}]
   </script></div>
 
   <h3>TLS 1.3 and mTLS</h3>
@@ -934,8 +934,8 @@ for i in range(1, n + 1):
   <script>
   (function(){
     var w=document.getElementById('m07-sla'); if(!w) return;
-    var T=[['Veb (frontend)',1,'99.5'],['Ilova (API)',1,'99.5'],['Baza (DB)',1,'99.9']];
-    w.querySelector('.m07-g').innerHTML=T.map(function(t,i){return '<div class="m07-t"><b>'+t[0]+'</b><label>Replikalar <select data-i="'+i+'" data-k="n"><option>1</option><option>2</option><option>3</option></select></label><label>Bitta replika <select data-i="'+i+'" data-k="a"><option value="99">99 %</option><option value="99.5">99,5 %</option><option value="99.9">99,9 %</option></select></label></div>'}).join('');
+    var T=[['Veb (frontend)',1,'99.5'],['Application (API)',1,'99.5'],['Baza (DB)',1,'99.9']];
+    w.querySelector('.m07-g').innerHTML=T.map(function(t,i){return '<div class="m07-t"><b>'+t[0]+'</b><label>Replicas <select data-i="'+i+'" data-k="n"><option>1</option><option>2</option><option>3</option></select></label><label>Bitta replika <select data-i="'+i+'" data-k="a"><option value="99">99 %</option><option value="99.5">99,5 %</option><option value="99.9">99,9 %</option></select></label></div>'}).join('');
     w.querySelectorAll('select[data-i]').forEach(function(s){var t=T[+s.getAttribute('data-i')];s.value=s.getAttribute('data-k')==='n'?String(t[1]):t[2];});
     function fmt(h){if(h>=24)return (h/24).toFixed(2)+' kun';if(h>=1)return h.toFixed(2)+' soat';if(h*60>=1)return (h*60).toFixed(1)+' daqiqa';return (h*3600).toFixed(0)+' soniya'}
     function calc(){
@@ -944,8 +944,8 @@ for i in range(1, n + 1):
       var slo=+w.querySelector('.m07-slo').value, down=(1-A)*8760;
       var o=w.querySelector('.m07-o');
       o.innerHTML='<span class="m07-big"></span>\n';
-      o.querySelector('.m07-big').textContent='Tizim: '+(A*100).toFixed(4)+' %';
-      o.appendChild(document.createTextNode(lines.join('\n')+'\nYillik kutilgan to‘xtash: '+fmt(down)+'\nSLO '+slo+' % ruxsat beradi: '+fmt((1-slo/100)*8760)+'\n'+(A*100>=slo?'✓ Arxitektura SLO ni qondiradi (nosozliklar mustaqil bo‘lsa).':'✗ SLO bajarilmaydi: eng zaif qatlamga replika qo‘shing.')));
+      o.querySelector('.m07-big').textContent='System: '+(A*100).toFixed(4)+' %';
+      o.appendChild(document.createTextNode(lines.join('\n')+'\nExpected downtime per year: '+fmt(down)+'\nSLO '+slo+' % allows: '+fmt((1-slo/100)*8760)+'\n'+(A*100>=slo?'✓ The architecture meets the SLO (if failures are independent).':'✗ SLO not met: add a replica to the weakest layer.')));
     }
     w.addEventListener('change',calc); calc();
   })();
@@ -1032,10 +1032,10 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
   </figure>
   <p>The documents most needed for a distributed system: information security policy, access control policy, cryptography and key standard, incident response plan (IRP), business continuity and disaster recovery plans (BCP/DRP), acceptable use policy (AUP), NDA and data processing agreement (DPA) with suppliers, and the SLA.</p>
   <div class="w-match" data-title="The document and its purpose"><script type="application/json">
-  [["Insidentga javob berish rejasi (IRP)","Hujum aniqlanganda kim, nima va qaysi tartibda qiladi"],["BCP / DRP","Katta nosozlikdan keyin xizmatni RTO/RPO doirasida tiklash"],["ISO/IEC 27001","ISMS ga sertifikatlanadigan talablar"],["NIST CSF 2.0","Govern–Identify–Protect–Detect–Respond–Recover freymvorki"],["DPA","Provayder shaxsga doir ma’lumotni qanday qayta ishlashi bo‘yicha kelishuv"],["«Kiberxavfsizlik to‘g‘risida»gi Qonun","Milliy darajada kiberxavfsizlik subyektlari va muhim infratuzilma himoyasi"]]
+  [["Incident response plan (IRP)","Who does what, and in what order, when an attack is detected"],["BCP / DRP","Restoring the service within RTO/RPO after a major failure"],["ISO/IEC 27001","Certifiable requirements for an ISMS"],["NIST CSF 2.0","Govern–Identify–Protect–Detect–Respond–Recover freymvorki"],["DPA","Agreement on how the provider processes personal data"],["The Law “On Cybersecurity”","Cybersecurity actors and protection of critical infrastructure at national level"]]
   </script></div>
   <div class="w-order" data-title="Arrange the documents from general to specific"><script type="application/json">
-  ["Axborot xavfsizligi siyosati","Parollar va MFA standarti","Foydalanuvchi hisobini bloklash protsedurasi","Admin uchun «MFA ni yoqish» qadam-baqadam yo‘riqnomasi"]
+  ["Information security policy","Password and MFA standard","Foydalanuvchi hisobini bloklash protsedurasi","A step-by-step “turn on MFA” guide for administrators"]
   </script></div>
 </section>
 
@@ -1067,27 +1067,27 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
     <div><span class="e">:ik-server:</span><b>Microservices</b>A service mesh wraps all inter-service traffic in mTLS and manages access policies centrally.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"HMAC inkor etmaslikni (non-repudiation) ta’minlaydi.","a":false,"e":"Kalit ikkala tomonda — kim yaratganini uchinchi tomonga isbotlab bo‘lmaydi. Buning uchun raqamli imzo kerak."},
-   {"s":"Ikkita 99 % li mustaqil replika birgalikda 99,99 % mavjudlik beradi.","a":true,"e":"1 − 0,01² = 0,9999."},
-   {"s":"SLO — bu shartnomaning o‘zi.","a":false,"e":"SLO — maqsadli qiymat; SLA — SLO lar va javobgarlik yozilgan shartnoma."},
-   {"s":"NIST CSF 2.0 da «Govern» funksiyasi qo‘shilgan.","a":true,"e":"2024-yilgi 2.0 versiyada boshqaruv (Govern) oltinchi funksiya sifatida qo‘shildi."},
-   {"s":"TLS 1.3 da ECDHE oldinga maxfiylikni ta’minlaydi.","a":true,"e":"Har sessiya uchun efemer kalit: server kaliti keyin o‘g‘irlansa ham eski trafik ochilmaydi."}]
+  [{"s":"HMAC provides non-repudiation.","a":false,"e":"Both sides hold the key, so you cannot prove to a third party who created it. That requires a digital signature."},
+   {"s":"Two independent replicas at 99 % each give 99.99 % availability together.","a":true,"e":"1 − 0,01² = 0,9999."},
+   {"s":"The SLO is the contract itself.","a":false,"e":"An SLO is a target value; an SLA is the contract that sets out SLOs and liability."},
+   {"s":"NIST CSF 2.0 added the “Govern” function.","a":true,"e":"In the 2024 version 2.0, Govern was added as the sixth function."},
+   {"s":"In TLS 1.3, ECDHE provides forward secrecy.","a":true,"e":"An ephemeral key for each session: even if the server key is stolen later, old traffic cannot be decrypted."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 7"><script type="application/json">
-  [{"q":"Vizantiya nosozligining oddiy to‘xtash nosozligidan farqi?","o":["Tugun turli tugunlarga turlicha noto‘g‘ri ma’lumot berishi mumkin","Tugun shunchaki javob bermaydi","Faqat disk buziladi","Faqat tarmoq sekinlashadi"],"a":0,"e":"Vizantiya tuguni o‘zini noto‘g‘ri va izchilsiz tutadi."},
-   {"q":"Oqimli shifrlashda MAC bo‘lmasa, qaysi hujum mumkin?","o":["Bit almashtirish orqali ochiq matnni maqsadli o‘zgartirish","Kalitni darhol tiklash","Shifrni tezroq ochish","Hech qaysi"],"a":0,"e":"Shifrmatn biti o‘zgarsa, ochiq matnning o‘sha biti o‘zgaradi."},
-   {"q":"Qaysi mexanizm inkor etmaslikni ta’minlaydi?","o":["Raqamli imzo","HMAC","SHA-256 xesh","CRC32"],"a":0,"e":"Faqat imzo egasining shaxsiy kaliti bilan yaratiladi."},
-   {"q":"99,95 % mavjudlik yiliga qancha to‘xtashga ruxsat beradi?","o":["Taxminan 4,38 soat","8.76 hours","52.6 minutes","43.8 hours"],"a":0,"e":"0,0005 × 8760 = 4,38 soat."},
-   {"q":"MTBF = 500 soat, MTTR = 5 soat. Mavjudlik taxminan?","o":["99,0 %","99,9 %","95 %","99,5 %"],"a":0,"e":"500 / 505 ≈ 0,990."},
-   {"q":"RPO nimani bildiradi?","o":["Yo‘qotilishi mumkin bo‘lgan ma’lumotning maksimal vaqt oralig‘i","Tiklashning maksimal vaqti","Nosozliklar orasidagi o‘rtacha vaqt","Javob berish vaqti"],"a":0,"e":"RPO — «qancha ma’lumotni yo‘qotishga rozimiz», RTO — «qancha vaqt to‘xtashga rozimiz»."},
-   {"q":"OLA bu…","o":["Tashkilot ichidagi bo‘limlar o‘rtasidagi kelishuv","Tashqi yetkazib beruvchi bilan shartnoma","Mijoz bilan SLA","ISO standarti"],"a":0,"e":"Operational Level Agreement — ichki kelishuv; tashqi — UC."},
-   {"q":"Takroriy xabar 10 replikali xizmatda nima uchun o‘tib ketishi mumkin?","o":["Ko‘rilgan nonce’lar har replikada alohida saqlansa","TLS ishlatilsa","Soatlar sinxron bo‘lsa","HMAC ishlatilsa"],"a":0,"e":"Takrorni aniqlash holati umumiy bo‘lishi kerak."},
-   {"q":"ISO/IEC 27001:2022 A ilovasida nechta nazorat chorasi bor?","o":["93","114","14","200"],"a":0,"e":"2022 versiyada 93 ta chora 4 mavzuga guruhlangan (2013 versiyada 114 ta edi)."},
-   {"q":"Zero Trust tamoyiliga mos keladigan amal?","o":["Har bir servislararo so‘rovni mTLS va token bilan tekshirish","Ichki tarmoqni to‘liq ishonchli deb hisoblash","Faqat perimetr xavfsizlik devori","Barcha servislarga bitta umumiy parol"],"a":0,"e":"Joylashuvdan qat’i nazar har so‘rov tekshiriladi."}]
+  [{"q":"How does a Byzantine fault differ from a simple crash fault?","o":["A node can give different wrong data to different nodes","The node simply does not respond","Only the disk gets damaged","Only the network slows down"],"a":0,"e":"A Byzantine node behaves incorrectly and inconsistently."},
+   {"q":"If a stream cipher has no MAC, which attack is possible?","o":["Targeted change of the plaintext by flipping bits","Restoring the key immediately","Decrypting the cipher faster","None of them"],"a":0,"e":"Changing a ciphertext bit changes the same bit of the plaintext."},
+   {"q":"Which mechanism provides non-repudiation?","o":["Digital signature","HMAC","SHA-256 xesh","CRC32"],"a":0,"e":"It is created only with the signer's private key."},
+   {"q":"How much downtime per year does 99.95 % availability allow?","o":["About 4.38 hours","8.76 hours","52.6 minutes","43.8 hours"],"a":0,"e":"0,0005 × 8760 = 4,38 soat."},
+   {"q":"MTBF = 500 hours, MTTR = 5 hours. Availability is roughly?","o":["99,0 %","99,9 %","95 %","99,5 %"],"a":0,"e":"500 / 505 ≈ 0,990."},
+   {"q":"What does RPO mean?","o":["The maximum time span of data that may be lost","The maximum time for recovery","The mean time between failures","The response time"],"a":0,"e":"RPO is “how much data we agree to lose”, RTO is “how long we agree to be down”."},
+   {"q":"OLA bu…","o":["An agreement between departments within an organisation","A contract with an external supplier","An SLA with the customer","ISO standard"],"a":0,"e":"Operational Level Agreement — ichki kelishuv; tashqi — UC."},
+   {"q":"Why might a repeated message get through in a service with 10 replicas?","o":["If each replica stores the seen nonces separately","If TLS is used","If the clocks are synchronised","If HMAC is used"],"a":0,"e":"The replay detection state must be shared."},
+   {"q":"How many controls are there in Annex A of ISO/IEC 27001:2022?","o":["93","114","14","200"],"a":0,"e":"In the 2022 version, 93 controls are grouped into 4 themes (there were 114 in 2013)."},
+   {"q":"Which action follows the Zero Trust principle?","o":["Verify every service-to-service request with mTLS and a token","Treat the internal network as fully trusted","Only a perimeter firewall","One shared password for all services"],"a":0,"e":"Every request is checked regardless of location."}]
   </script></div>
 </section>
 
@@ -1112,7 +1112,7 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
   <p>Independent work topic from the course syllabus (10 hours): <b>“Using GPU and high-performance computing technologies in information security. Security, fault tolerance and modern cybersecurity issues in distributed systems”</b>.</p>
   <p>Do this in connection with this lecture: for the distributed service of your variant (1) an architecture diagram and trust boundaries; (2) a confidentiality/integrity/replay-protection mechanism for each communication channel (a table); (3) fault tolerance: the number of replicas, zones and the availability calculated with the program from task 4; (4) the security clauses of the service SLA (at least 6 measurable clauses); (5) briefly justify why the speed of GPU password cracking requires storing passwords with bcrypt/Argon2.</p>
   <div class="w-variant" data-title="Individual assignment: a distributed service"><script type="application/json">
-  ["Universitet masofaviy ta’lim platformasi (LMS)","Shahar avtobuslari onlayn chipta va kuzatuv tizimi","Klinikalar tarmog‘ining elektron tibbiy karta xizmati","Onlayn to‘lov shlyuzi (savdo nuqtalari uchun API)","Bank mobil ilovasining mikroservisli backend’i","Davlat xizmatlari portaliga ulangan ariza qabul qilish tizimi","Logistika kompaniyasining yuk kuzatuv platformasi","Taksi chaqirish xizmati (haydovchi va yo‘lovchi ilovalari)","Elektron kutubxona va ilmiy maqolalar repozitoriysi","Aqlli uy qurilmalari (IoT) boshqaruv buluti","Videokuzatuv kameralari arxivini saqlash xizmati","Onlayn imtihon va proktoring tizimi"]
+  ["University distance learning platform (LMS)","Online ticketing and tracking system for city buses","Electronic medical record service of a clinic network","Online payment gateway (API for points of sale)","Microservice backend of a bank's mobile app","Application intake system connected to the government services portal","A logistics company's cargo tracking platform","Taxi service (driver and passenger apps)","Digital library and research paper repository","Management cloud for smart home (IoT) devices","Storage service for surveillance camera archives","Online exam and proctoring system"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1456,7 +1456,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

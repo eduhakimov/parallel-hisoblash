@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"Пиксель и канал","d":"Каждый пиксель в цветном изображении составляет 3 байта: R, G, B (иногда 4-й A прозрачность)."},
-   {"t":"Bit-maska","d":"Число битов , которое нужно выделить: <code>x &amp; 1</code> ЛСБ, <code>x &amp; 0b11111110</code> (254) Снижение КПД до нуля."},
-   {"t":"k-LSB","d":"Написание к меньшим битам для каждого байта увеличивает емкость в k раз, а также деформацию."},
-   {"t":"Uzunlik sarlavhasi","d":"Сообщение предшествует его длина (например, 16 или 32 бита) получатель знает, где остановиться."},
-   {"t":"Kalitli tartib","d":"Выбор пикселей по псевдослучайной пермутации, полученной из ключа: сообщение проносится по картинке."},
-   {"t":"MSE / PSNR","d":"O‘rtacha kvadratik xato va cho‘qqi signal–shovqin nisbati: <code>PSNR = 10·log10(255²/MSE)</code> dB."},
-   {"t":"bpp","d":"Биты на пиксель количество скрытых битов на пиксель. 1-LSB, RGB: максимум 3 bpp."},
-   {"t":"Yashirish samaradorligi","d":"Эффективность встраивания: количество скрытых битов / число измененных байтов. ≈ 2 для случайного сообщения на простом LSB"}
+   {"t":"Пиксель и канал","d":"В цветном изображении каждый пиксель — 3 байта: R, G, B (иногда 4-й A — прозрачность). Каждый байт 0–255."},
+   {"t":"Bit-maska","d":"Для выделения битов: <code>x &amp; 1</code> — это LSB, <code>x &amp; 0b11111110</code> (254) — обнуление LSB."},
+   {"t":"k-LSB","d":"Запись в k младших битов каждого байта: ёмкость растёт в k раз, искажение тоже увеличивается."},
+   {"t":"Заголовок длины","d":"Длина сообщения, записываемая перед ним (например, 16 или 32 бита), чтобы получатель знал, где остановиться."},
+   {"t":"Порядок по ключу","d":"Выбор пикселей по псевдослучайной перестановке, полученной из ключа: сообщение рассеивается по всему изображению."},
+   {"t":"MSE / PSNR","d":"Среднеквадратичная ошибка и пиковое отношение сигнал/шум: <code>PSNR = 10·log10(255²/MSE)</code> дБ."},
+   {"t":"bpp","d":"Bits per pixel — число спрятанных битов на один пиксель. 1-LSB, RGB: максимум 3 bpp."},
+   {"t":"Эффективность сокрытия","d":"Embedding efficiency: число спрятанных битов / число изменённых байтов. Для обычного LSB со случайным сообщением ≈ 2."}
   ]
   </script></div>
 </section>
@@ -681,10 +681,10 @@ code{color:var(--accent)}
     <tr><td>GIF</td><td>палитра (≤ 256 цветов)</td><td>изменение индекса пикселя может резко изменить цвет — палитру нужно отсортировать</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"<code>201 &amp; 1</code> ning qiymati 1.","a":true,"e":"201 нечетное число LSB 1."},
-   {"s":"Если мы сохраним стего-изображение в JPEG, сообщение LSB сохранится.","a":false,"e":"JPEG потеряет сжатие: значение пикселей изменяется, сообщение LSB ломается."},
-   {"s":"Размер файла не изменится, если записывать LSB в BMP.","a":true,"e":"BMP не сжатый: количество байтов одинаковое, только значения меняются."},
-   {"s":"До 115 200 байт можно скрыть в изображении RGB 640 × 480 с помощью 1-LSB (без заголовка).","a":true,"e":"640·480·3 = 921 600 bit = 115 200 bayt."}]
+  [{"s":"Значение <code>201 &amp; 1</code> равно 1.","a":true,"e":"201 — нечётное число, LSB равен 1."},
+   {"s":"Если сохранить стегоизображение в JPEG, LSB-сообщение сохранится.","a":false,"e":"JPEG сжимает с потерями: значения пикселей меняются, LSB-сообщение разрушается."},
+   {"s":"При записи LSB в BMP-файл размер файла не меняется.","a":true,"e":"BMP не сжат: число байтов то же, меняются только значения."},
+   {"s":"В RGB-изображении 640×480 методом 1-LSB можно спрятать до 115 200 байт (без заголовка).","a":true,"e":"640·480·3 = 921 600 bit = 115 200 bayt."}]
   </script></div>
 </section>
 
@@ -729,9 +729,9 @@ print(baytlar, "o'zgardi:", ozgardi)
   </script></div>
 
   <div class="w-trials" data-title="Сделайте прогноз"><script type="application/json">
-  [{"t":"Записать 0 в четное значение","task":"<p>x = 200, b = 0: <code>(200 &amp; 254) | 0</code></p>","predict":{"q":"Natija?","o":["200","199","201","0"],"a":0},"result":"200","why":"200 пар LSB уже 0, ничего не меняется."},
-   {"t":"255 ga 0 yozish","task":"<p>x = 255, b = 0</p>","predict":{"q":"Natija?","o":["254","256","0","255"],"a":0},"result":"254","why":"Обмен LSB никогда не выходит за пределы 0255: только ниже 1."},
-   {"t":"2-LSB","task":"<p>x = 154 (10011010), k = 2, v = 1 (01): <code>((154 &gt;&gt; 2) &lt;&lt; 2) | 1</code></p>","predict":{"q":"Natija?","o":["153","155","154","157"],"a":0},"result":"153","why":"154 &gt;&gt; 2 = 38, 38 &lt;&lt; 2 = 152, 152 | 1 = 153. Farq −1, lekin k = 2 da farq ±3 gacha bo‘lishi mumkin."}]
+  [{"t":"Запись 0 в чётное значение","task":"<p>x = 200, b = 0: <code>(200 &amp; 254) | 0</code></p>","predict":{"q":"Natija?","o":["200","199","201","0"],"a":0},"result":"200","why":"200 чётное — LSB уже 0, ничего не меняется."},
+   {"t":"Запись 0 в 255","task":"<p>x = 255, b = 0</p>","predict":{"q":"Natija?","o":["254","256","0","255"],"a":0},"result":"254","why":"Замена LSB никогда не выходит за пределы 0–255: лишь на 1 вниз."},
+   {"t":"2-LSB","task":"<p>x = 154 (10011010), k = 2, v = 1 (01): <code>((154 &gt;&gt; 2) &lt;&lt; 2) | 1</code></p>","predict":{"q":"Natija?","o":["153","155","154","157"],"a":0},"result":"153","why":"154 &gt;&gt; 2 = 38, 38 &lt;&lt; 2 = 152, 152 | 1 = 153. Разность −1, но при k = 2 она может достигать ±3."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="1. Битовые операции" data-desc="В первой строке n, затем n строк «x b» (x — 0..255, b — 0 или 1). Для каждой выведите «x -> y (xxxxxxxx -> yyyyyyyy)», где y = (x &amp; 254) | b; двоичное представление — 8 разрядов. В конце — «O‘zgardi: k/n»." data-stdin="3\n154 1\n87 1\n255 0">
@@ -824,7 +824,7 @@ print(f"O‘zgardi: {ozg}/{n}")
       if(anim) cancelAnimationFrame(anim);
       var k=+q('.a03-k').value, mode=q('.a03-mode').value, key=q('.a03-key').value, msg=enc(q('.a03-msg').value);
       var NPOS=W*H*3, capBits=NPOS*k, need=32+msg.length*8;
-      if(need>capBits){ st.textContent='Ошибка: сообщение больше емкости. '+Math.floor((capBits-32)/8)+' bayt, xabar: '+msg.length+' bayt.'; return; }
+      if(need>capBits){ st.textContent='Ошибка: сообщение больше ёмкости. Ёмкость: '+Math.floor((capBits-32)/8)+' байт, сообщение: '+msg.length+' байт.'; return; }
       var bits=[], L=msg.length; for(var b=31;b>=0;b--) bits.push((L>>>b)&1);
       for(var i=0;i<msg.length;i++) for(var t=7;t>=0;t--) bits.push((msg[i]>>t)&1);
       while(bits.length%k) bits.push(0);
@@ -836,15 +836,15 @@ print(f"O‘zgardi: {ozg}/{n}")
       lupa.innerHTML=rows.map(function(r){ var bo=r[3].toString(2).padStart(8,'0'), ba=r[4].toString(2).padStart(8,'0');
         return '<tr><td>'+(r[0]+1)+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+' ('+bo.slice(0,8-r[5])+'<b>'+bo.slice(8-r[5])+'</b>)</td><td>'+r[4]+' ('+ba.slice(0,8-r[5])+'<b>'+ba.slice(8-r[5])+'</b>)</td><td>'+ba.slice(8-r[5])+'</td></tr>'; }).join('');
       var psnr=mse>0?(10*Math.log10(65025/mse)).toFixed(2)+' dB':'∞';
-      st.textContent='Заголовок 32 бит + сообщение '+msg.length+' bayt = '+(32+msg.length*8)+' bit\n'+
-        'Sig‘im: '+capBits+' bit ('+Math.floor(capBits/8)+' bayt), ishlatildi '+(100*bits.length/capBits).toFixed(2)+'%, bpp = '+(bits.length/(W*H)).toFixed(4)+'\n'+
-        'O‘zgargan baytlar: '+ch+' / '+Math.ceil(bits.length/k)+' pozitsiya;  samaradorlik = '+(ch?(bits.length/ch).toFixed(2):'∞')+' bit/o‘zgarish\n'+
-        'MSE = '+mse.toFixed(5)+'   PSNR = '+psnr+'\nPNG hajmi hisoblanmoqda…';
+      st.textContent='Заголовок 32 бита + сообщение '+msg.length+' bayt = '+(32+msg.length*8)+' bit\n'+
+        'Ёмкость: '+capBits+' bit ('+Math.floor(capBits/8)+' байт), использовано '+(100*bits.length/capBits).toFixed(2)+'%, bpp = '+(bits.length/(W*H)).toFixed(4)+'\n'+
+        'Изменено байтов: '+ch+' / '+Math.ceil(bits.length/k)+' позиций;  эффективность = '+(ch?(bits.length/ch).toFixed(2):'∞')+' бит/изменение\n'+
+        'MSE = '+mse.toFixed(5)+'   PSNR = '+psnr+'\nВычисляется размер PNG…';
       pngSizes(); animate(+q('.a03-p').value);
     }
     function pngSizes(){
       if(!c1.toBlob) return; var tmp=document.createElement('canvas'); tmp.width=W; tmp.height=H; tmp.getContext('2d').putImageData(stego,0,0);
-      c1.toBlob(function(b1){ tmp.toBlob(function(b2){ st.textContent=st.textContent.replace(/PNG hajmi.*$/,'Размер PNG: оригинальный '+(b1.size/1024).toFixed(1)+' KB → stego '+(b2.size/1024).toFixed(1)+' KB ('+(b2.size>=b1.size?'+':'')+((b2.size/b1.size-1)*100).toFixed(1)+'%). Размер BMP неизменен: '+(54+(Math.floor((24*W+31)/32)*4)*H)+' bayt'); },'image/png'); },'image/png');
+      c1.toBlob(function(b1){ tmp.toBlob(function(b2){ st.textContent=st.textContent.replace(/(Вычисляется размер|Размер) PNG.*$/,'Размер PNG: исходный '+(b1.size/1024).toFixed(1)+' KB → stego '+(b2.size/1024).toFixed(1)+' KB ('+(b2.size>=b1.size?'+':'')+((b2.size/b1.size-1)*100).toFixed(1)+'%). Размер BMP не меняется: '+(54+(Math.floor((24*W+31)/32)*4)*H)+' bayt'); },'image/png'); },'image/png');
     }
     function animate(P){
       var t0=null, dur=900;
@@ -853,7 +853,7 @@ print(f"O‘zgardi: {ozg}/{n}")
           for(var y=r0;y<r1;y++){ var src=y<lim?base:cover.data; for(var x=0;x<W*4;x++) img.data[y*W*4+x]=src[y*W*4+x]; } }
         x2.putImageData(img,0,0); x2.strokeStyle='rgba(34,227,160,.9)'; x2.lineWidth=1;
         for(var k2=1;k2<P;k2++){ var yy=Math.floor(k2*H/P)+.5; x2.beginPath(); x2.moveTo(0,yy); x2.lineTo(W,yy); x2.stroke(); }
-        x2.fillStyle='#22E3A0'; x2.font='bold 10px монопространство'; for(var k3=0;k3<P;k3++) x2.fillText('ishchi '+(k3+1),4,Math.floor(k3*H/P)+11);
+        x2.fillStyle='#22E3A0'; x2.font='bold 10px monospace'; for(var k3=0;k3<P;k3++) x2.fillText('ishchi '+(k3+1),4,Math.floor(k3*H/P)+11);
         if(f<1) anim=requestAnimationFrame(fr); else { anim=null; render(); } }
       anim=requestAnimationFrame(fr);
     }
@@ -864,25 +864,25 @@ print(f"O‘zgardi: {ozg}/{n}")
       for(var i=0;i<s.length;i+=4){ for(var c=0;c<3;c++) o[i+c]= v==='diff'? Math.min(255,Math.abs(s[i+c]-cover.data[i+c])*amp) : (s[i+c]&1)*255; o[i+3]=255; }
       return o;
     }
-    function render(){ if(!cover) return; x2.putImageData(new ImageData(new Uint8ClampedArray(view()),W,H),0,0); q('.a03-l2').textContent={stego:'STEGO',diff:'FARQ (kuchaytirilgan)',lsb:'LSB TEKISLIK'}[q('.a03-view').value]; }
+    function render(){ if(!cover) return; x2.putImageData(new ImageData(new Uint8ClampedArray(view()),W,H),0,0); q('.a03-l2').textContent={stego:'STEGO',diff:'РАЗНОСТЬ (усилена)',lsb:'LSB TEKISLIK'}[q('.a03-view').value]; }
     function extract(){
       var src=(stego||cover).data, k=+q('.a03-k').value, mode=q('.a03-mode').value, key=q('.a03-key').value, mask=(1<<k)-1;
       var NPOS=W*H*3, ord=order(NPOS,mode,key), bits=[], g=0;
       function more(n){ while(bits.length<n && g<NPOS){ var v=src[pidx(ord[g++])]&mask; for(var u=k-1;u>=0;u--) bits.push((v>>u)&1); } }
       more(32); var L=0; for(var i=0;i<32;i++) L=L*2+bits[i];
-      if(L<0||32+L*8>NPOS*k){ st.textContent='Невозможно открыть: длина по заголовку '+L+' байт больше емкости . Ключ, k или последовательность недействительны, или сообщение отсутствует в изображении.'; return; }
+      if(L<0||32+L*8>NPOS*k){ st.textContent='Извлечь не удалось: длина по заголовку '+L+' байт — больше ёмкости. Неверен ключ, k или порядок, либо в изображении нет сообщения.'; return; }
       more(32+L*8); var out=new Uint8Array(L); for(var b=0;b<L;b++){ var v2=0; for(var t=0;t<8;t++) v2=v2*2+bits[32+b*8+t]; out[b]=v2; }
       var txt=new TextDecoder('utf-8',{fatal:false}).decode(out);
-      st.textContent='Sarlavha: '+L+' bayt (k='+k+', '+(mode==='key'?'kalit: '+key:'ketma-ket')+')\nOchib olindi:\n'+txt;
+      st.textContent='Заголовок: '+L+' bayt (k='+k+', '+(mode==='key'?'kalit: '+key:'ketma-ket')+')\nOchib olindi:\n'+txt;
     }
     q('.a03-file').addEventListener('change',function(e){ var f=e.target.files&&e.target.files[0]; if(!f) return; var rd=new FileReader();
       rd.onload=function(){ var im=new Image(); im.onload=function(){ var sc=Math.min(1,320/im.width,220/im.height); W=Math.max(8,Math.round(im.width*sc)); H=Math.max(8,Math.round(im.height*sc));
         c1.width=c2.width=W; c1.height=c2.height=H; x1.drawImage(im,0,0,W,H); cover=x1.getImageData(0,0,W,H); for(var i=3;i<cover.data.length;i+=4) cover.data[i]=255; x1.putImageData(cover,0,0); stego=null; render();
-        st.textContent='Rasm yuklandi: '+W+'×'+H+' (sahifada kichraytirildi). Sig‘im 1-LSB: '+Math.floor((W*H*3-32)/8)+' bayt.'; }; im.src=rd.result; };
+        st.textContent='Картинка загружена: '+W+'×'+H+' (уменьшено на странице). Ёмкость 1-LSB: '+Math.floor((W*H*3-32)/8)+' байт.'; }; im.src=rd.result; };
       rd.readAsDataURL(f); });
     q('.a03-go').addEventListener('click',embed); q('.a03-ex').addEventListener('click',extract);
     q('.a03-view').addEventListener('change',render);
-    q('.a03-dl').addEventListener('click',function(){ if(!stego){ st.textContent='Avval yashiring.'; return; } var t=document.createElement('canvas'); t.width=W; t.height=H; t.getContext('2d').putImageData(stego,0,0);
+    q('.a03-dl').addEventListener('click',function(){ if(!stego){ st.textContent='Сначала спрячьте.'; return; } var t=document.createElement('canvas'); t.width=W; t.height=H; t.getContext('2d').putImageData(stego,0,0);
       t.toBlob(function(b){ var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='stego.png'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500); },'image/png'); });
     genCover();
   })();
@@ -1116,11 +1116,11 @@ else:
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"x = 77, b = 0. LSB almashtirishdan keyin:","o":["76","77","78","0"],"a":0,"e":"77 toq → (77 &amp; 254) = 76."},
-   {"q":"Теоретическая емкость (байты) для изображения 800x600 RGB с 2-LSB:","o":["360 000","180 000","720 000","1 440 000"],"a":0,"e":"800·600·3·2 = 2 880 000 bit = 360 000 bayt."},
-   {"q":"Почему файл stego PNG часто больше оригинала?","o":["Случайные биты в LSB плохо сжимаются при DEFLATE","Изменить заголовок PNG","Увеличение размера изображения","Добавить альфа- канал"],"a":0,"e":"Сжатие зависит от законов, в то время как шифрованные биты не имеют законов."},
-   {"q":"k = 2, to‘liq tasodifiy yuklamada kutiladigan PSNR:","o":["≈ 44 dB","≈ 51 dB","≈ 32 dB","≈ 20 dB"],"a":0,"e":"MSE = (16−1)/6 = 2,5 → PSNR ≈ 44,2 dB."},
-   {"q":"Почему сотрудникам не нужны замки, когда они получают рисунки?","o":["Каждый рабочий записывает в непрерывный байтовый диапазон","GIL решает все","Синхронизация браузера","ЛСБ атомное действие"],"a":0,"e":"Нет общего места записи не возникает состояния гонки."}]
+  [{"q":"x = 77, b = 0. После замены LSB:","o":["76","77","78","0"],"a":0,"e":"77 toq → (77 &amp; 254) = 76."},
+   {"q":"Теоретическая «сырая» ёмкость RGB-изображения 800×600 при 2-LSB (байт):","o":["360 000","180 000","720 000","1 440 000"],"a":0,"e":"800·600·3·2 = 2 880 000 bit = 360 000 bayt."},
+   {"q":"Почему стего-PNG часто больше оригинала?","o":["Случайные биты в LSB плохо сжимаются DEFLATE","Меняется заголовок PNG","Растут размеры картинки","Добавляется альфа-канал"],"a":0,"e":"Сжатие опирается на закономерности, а в шифрованных битах их нет."},
+   {"q":"Ожидаемый PSNR при k = 2 и полной случайной нагрузке:","o":["≈ 44 dB","≈ 51 dB","≈ 32 dB","≈ 20 dB"],"a":0,"e":"MSE = (16−1)/6 = 2,5 → PSNR ≈ 44,2 dB."},
+   {"q":"Почему при раздаче полос изображения исполнителям не нужна блокировка (lock)?","o":["Каждый исполнитель пишет в свой непересекающийся диапазон байтов","GIL решает все проблемы","Браузер сам всё синхронизирует","LSB — атомарная операция"],"a":0,"e":"Общего места записи нет — состояние гонки не возникает."}]
   </script></div>
 </section>
 
@@ -1147,7 +1147,7 @@ else:
     <li>Создайте стегоизображения по своему варианту и приведите в таблице ёмкость, PSNR, размер файла и время.</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["1-LSB, последовательность 512×512 рисунков, 1/4/8 потока","2-LSB, последовательность 1024×768 рисунков, сравнение потоков и процессов","1-LSB, kalitli tartib (random.Random), 4 jarayon","3-LSB, только синий канал, 800×600 изображений","Серая картинка (1 канал), 1-LSB, сопоставление емкости с RGB","Зашифровать текстовый файл с помощью AES, а затем скрыть его 1-LSB","Матричное кодирование Hamming (7,4): сравнение эффективности с простыми LSB","Запись метода адаптации (± 1) ЛСБ и сравнение ПСРН с заменой ЛСБ","Разделить одну большую картинку на 16 фрагментов, обрабатывая каждую отдельно.","Запись 1-LSB в образцы аудио файлов WAV (модуль wave)","Отправить Stego PNG в Telegram как изображение и файл , чтобы проверить результат","Производитель-потребитель (очередная) модель: один поток читает, N - пишет"]
+  ["1-LSB, последовательно, изображение 512×512, 1/4/8 потоков","2-LSB, последовательно, изображение 1024×768, сравнение потоков и процессов","1-LSB, порядок по ключу (random.Random), 4 процесса","3-LSB, только синий канал, изображение 800×600","Изображение в градациях серого (1 канал), 1-LSB, сравнить ёмкость с RGB","Сначала зашифровать текстовый файл AES, затем скрыть методом 1-LSB","Матричное кодирование Хэмминга (7,4): сравнить эффективность с обычным LSB","Реализовать метод LSB matching (±1) и сравнить PSNR с заменой LSB","Разделить большое изображение на 16 плиток и обрабатывать каждую в отдельном процессе","Записать 1-LSB в отсчёты аудиофайла WAV (модуль wave)","Отправить стего-PNG в Telegram как «фото» и как «файл» и проверить результат","Модель «производитель–потребитель» (очередь): один поток читает, N потоков пишут"]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1491,7 +1491,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

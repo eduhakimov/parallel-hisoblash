@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "pth", "title": "基于安全多目标优化的资源分配。提出联邦云环境中的资源分配问题。确定资源分配中优化安全、成本、性能和服务质量的标准。基于多目标优化制定最优资源分配模型。按安全和效率指标对所得结果进行比较", "lead": "今天你是联邦代理（broker）的优化工程师。你将把五个工作负载（银行数据库、诊所系统、网店、保险CRM和数据分析）分配给四家服务商的问题写成数学模型，确定安全、成本、性能和服务质量准则，用帕累托前沿、ε约束法和TOPSIS求解，再按超体积和安全指标比较结果。在Boss关卡中，你将把搜索分到多个“岛屿”上，衡量并行随机搜索能找到多好的前沿。", "duration": "2 个学时（80 分钟）", "goals": ["用决策变量、约束条件和目标函数表述联邦云中的资源分配问题", "确定并归一化安全、成本、性能和服务质量等指标", "编写程序，对给定的分配方案检查约束并计算各项指标", "用 ε-约束法和 TOPSIS 法从前沿中选择方案", "用超体积指标比较解集", "把搜索划分为并行的“岛”，并合并各岛的局部前沿"], "plan": ["基于安全多目标优化的资源分配", "表述联邦云环境中的资源分配问题", "确定资源分配中优化安全、成本、性能和服务质量的指标", "基于多目标优化建立资源最优分配模型", "从安全与效率指标两方面比较所得结果"], "file": "14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "pth", "title": "基于安全多目标优化的资源分配。提出联邦云环境中的资源分配问题。确定资源分配中优化安全、成本、性能和服务质量的标准。基于多目标优化制定最优资源分配模型。按安全和效率指标对所得结果进行比较", "lead": "今天你是联邦代理（broker）的优化工程师。你将把五个工作负载（银行数据库、诊所系统、网店、保险CRM和数据分析）分配给四家服务商的问题写成数学模型，确定安全、成本、性能和服务质量准则，用帕累托前沿、ε约束法和TOPSIS求解，再按超体积和安全指标比较结果。在Boss关卡中，你将把搜索分到多个“岛屿”上，衡量并行随机搜索能找到多好的前沿。", "duration": "2课时（80分钟）", "goals": ["用决策变量、约束条件和目标函数表述联邦云中的资源分配问题", "确定并归一化安全、成本、性能和服务质量等指标", "编写程序，对给定的分配方案检查约束并计算各项指标", "用 ε-约束法和 TOPSIS 法从前沿中选择方案", "用超体积指标比较解集", "把搜索划分为并行的“岛”，并合并各岛的局部前沿"], "plan": ["基于安全多目标优化的资源分配", "表述联邦云环境中的资源分配问题", "确定资源分配中优化安全、成本、性能和服务质量的指标", "基于多目标优化建立资源最优分配模型", "从安全与效率指标两方面比较所得结果"], "file": "14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Qaror o‘zgaruvchisi","d":"优化的结果是选择的值：xj  j-工作负载所在的提供商."},
-   {"t":"Maqsad funksiyasi","d":"一个最小化或最大化的指标：价格，风险，延迟，可用性."},
-   {"t":"Qat’iy cheklov","d":"任何解决方案都必须满足以下条件：信任度，居住地，容量，利益关."},
-   {"t":"Min-max normallashtirish","d":"f̂ = (f − f_min) / (f_max − f_min): turli birlikdagi mezonlarni [0; 1] oralig‘iga keltirish."},
-   {"t":"ε-cheklov usuli","d":"一个标准是最小化，其余的则是限制：让风险≤ ε，使成本最小化."},
-   {"t":"TOPSIS","d":"选择最接近理想解决方案和最远的最佳解决方案 （Hwang and Yoon， 1981）."},
-   {"t":"Gipervolyum (hypervolume)","d":"面部和选择的支柱 （坏） 点之间的占优势区域的大小.越大，面就更好了."},
-   {"t":"岛屿模型","d":"将搜索分为多个独立的群体，并将它们与不同的处理器同时运行."}
+   {"t":"决策变量","d":"优化中要选择的值：xⱼ表示第j项负载部署到哪个服务商。"},
+   {"t":"目标函数","d":"要最小化或最大化的指标：价格、风险、延迟、可用性。"},
+   {"t":"硬约束","d":"任何方案都必须满足的条件：信任等级、数据驻留、容量、利益隔离墙。"},
+   {"t":"最小-最大归一化","d":"f̂ = (f − f_min) / (f_max − f_min)：把不同量纲的指标归一到[0; 1]区间。"},
+   {"t":"ε-约束法","d":"只最小化一个指标，其余指标设上限：“在风险 ≤ ε的前提下使价格最小”。"},
+   {"t":"TOPSIS","d":"选择离理想解最近、离最差解最远的方案的方法（Hwang和Yoon，1981）。"},
+   {"t":"Gipervolyum (hypervolume)","d":"前沿与选定的（较差）参考点之间被支配区域的大小。越大，前沿越好。"},
+   {"t":"岛屿模型（island model）","d":"把搜索分成多个独立种群（岛屿），在不同处理器上并行进行。"}
   ]
   </script></div>
 </section>
@@ -674,10 +674,10 @@ code{color:var(--accent)}
     <tr><td>超体积（2D）</td><td>HV = Σ (x<sub>i+1</sub> − xᵢ) · (r<sub>y</sub> − yᵢ)</td><td>前沿按 x 排序，x<sub>k+1</sub> = r<sub>x</sub></td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"(narx 170, xavf 30) yechim (narx 170, xavf 30) yechimni dominatsiya qiladi.","a":false,"e":"相同的解决方案不能互相支配，至少需要一个明显的改进."},
-   {"s":"在没有规范化的重量总和中，价格在百万索姆将比延迟在ms更为严重.","a":true,"e":"大数量标准决定了结果，所以它被规范化."},
-   {"s":"TOPSIS da C = 1 yechim ideal nuqtaning o‘zi.","a":true,"e":"d⁺ = 0 bo‘lsa, C = 1."},
-   {"s":"越小的超量，就越好.","a":false,"e":"相反，从前线的基点越远，主导范围就越好."}]
+  [{"s":"方案（价格170，风险30）支配方案（价格170，风险30）。","a":false,"e":"相同的方案互不支配——至少需要一项严格更优。"},
+   {"s":"不做归一化的加权和中，以百万苏姆计的价格会比以ms计的延迟“更重”。","a":true,"e":"数值大的指标会主导结果——所以要归一化。"},
+   {"s":"在TOPSIS中，C = 1的方案就是理想点本身。","a":true,"e":"当d⁺ = 0时，C = 1。"},
+   {"s":"超体积越小，前沿越好。","a":false,"e":"正相反：前沿从参考点起支配的区域越大越好。"}]
   </script></div>
 </section>
 
@@ -712,7 +712,7 @@ code{color:var(--accent)}
 
   <h3>自主任务</h3>
   <div class="w-match" data-title="1. 模型要素与示例"><script type="application/json">
-  [["Qaror o‘zgaruvchisi","x₃ = P2 — do‘kon global bulutga joylashadi"],["严格限制 （居民身份）","诊所只在P1或P3"],["强制限制 （压力）","在P3的总负载不超过6"],["严格限制 （BrewerNash）","银行和保险在不同提供商"],["目标功能 （安全性）","Σ 负担 · （6 − 信任） + 共置罚款"],["目标函数 （动力）","平均载荷延迟 （ms）"]]
+  [["决策变量","x₃ = P2——网店部署在全球云上"],["硬约束（数据驻留）","诊所只能在P1或P3上"],["硬约束（容量）","P3上的总负载不超过6"],["硬约束（Brewer–Nash）","银行与保险分属不同服务商"],["目标函数（安全性）","Σ 负载 · (6 − 信任度) + 同址部署惩罚"],["目标函数（性能）","按负载加权的平均延迟（ms）"]]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="2. 检查并评价分配方案" data-stdin="P3 P1 P1 P1 P4" data-rows="30" data-desc="输入：一行 5 个提供商（分别对应银行、诊所、商店、保险、分析）。按以下顺序输出违规项：对每个工作负载输出 «ISHONCH: nom» 和 «REZIDENTLIK: nom»；对每个提供商（P1..P4），超出容量时输出 «SIG‘IM: Pk (yuk/sig‘im)»；对每一对输出 «DEVOR: nom1 va nom2»。若有违规，最后输出 «Taqsimot yaroqsiz»。否则输出 «Narx: N»、«Xavf: X»、«Kechikish: K ms»（1 位小数）。">
@@ -813,9 +813,9 @@ print("Eng yaxshi:", eng[0])
   </script></div>
 
   <div class="w-quiz" data-title="4. 正确归类指标"><script type="application/json">
-  [{"q":"银行数据仅提供给ISO/IEC 27001认证的服务商.","o":["qat’iy cheklov","minimallashtiriladigan mezon","maksimallashtiriladigan mezon","ahamiyatsiz"],"a":0,"e":"解决方案是无用的."},
-   {"q":"什么是SLA存在的标准 （99.5%，99.9%，99.95%）？","o":["实现最大化 （或最小化的-存在）","Minimallashtiriladigan","总是限制","Mezon emas"],"a":0,"e":"用减小符号或 （100 − A） 来表示最小化."},
-   {"q":"迁移的数量属于哪个组？","o":["成本和安全性 （每一次移动传输风险）","Faqat unumdorlik","Faqat QoS","Hech qaysi"],"a":0,"e":"移动是货币和跨供应商的风险 （13实践）."}]
+  [{"q":"“银行数据只能放在持有ISO/IEC 27001认证的服务商处”——这是……","o":["硬约束","需最小化的指标","需最大化的指标","ahamiyatsiz"],"a":0,"e":"不满足则方案无效。"},
+   {"q":"SLA可用性（99.5%、99.9%、99.95%）是哪类指标？","o":["需最大化（或最小化−可用性）","Minimallashtiriladigan","总是约束","不是指标"],"a":0,"e":"要转成最小化问题，可取负号或用(100 − A)。"},
+   {"q":"迁移次数属于哪一类？","o":["成本与安全（每次迁移都有传输风险）","只属于性能","只属于QoS","都不是"],"a":0,"e":"迁移既花钱，又有服务商之间传输的风险（实践课13）。"}]
   </script></div>
 </section>
 
@@ -857,8 +857,8 @@ print("Eng yaxshi:", eng[0])
     var PN=['P1','P2','P3','P4'], P=[[3,10,8,7,'UZ'],[5,16,45,10,'XO'],[4,22,5,6,'UZ'],[4,14,25,6,'XO']];
     var W=[['银行',3,4,true,'moliya'],['Klinika',2,3,true,'tibbiyot'],['商店',3,2,false,'savdo'],['保险公司',2,3,false,'moliya'],['Analitika',2,2,false,'ilm']];
     function check(x){ var b=[], load=[0,0,0,0];
-      W.forEach(function(t,j){ var p=P[x[j]]; if(p[0]<t[2]) b.push('ISHONCH: '+t[0]); if(t[3]&&p[4]!=='UZ') b.push('REZIDENTLIK: '+t[0]); load[x[j]]+=t[1]; });
-      load.forEach(function(l,i){ if(l>P[i][3]) b.push('SIG‘IM: '+PN[i]+' ('+l+'/'+P[i][3]+')'); });
+      W.forEach(function(t,j){ var p=P[x[j]]; if(p[0]<t[2]) b.push('ISHONCH: '+t[0]); if(t[3]&&p[4]!=='UZ') b.push('数据驻留： '+t[0]); load[x[j]]+=t[1]; });
+      load.forEach(function(l,i){ if(l>P[i][3]) b.push('容量： '+PN[i]+' ('+l+'/'+P[i][3]+')'); });
       for(var a=0;a<5;a++) for(var c=a+1;c<5;c++) if(W[a][4]===W[c][4]&&x[a]===x[c]) b.push('DEVOR: '+W[a][0]+' va '+W[c][0]);
       return b; }
     function f(x){ var n=0,r=0,k=0,s=0,j2=0; W.forEach(function(t,j){ var p=P[x[j]]; n+=t[1]*p[1]; r+=t[1]*(6-p[0]); k+=t[1]*p[2]; s+=t[1]; });
@@ -885,24 +885,24 @@ print("Eng yaxshi:", eng[0])
       var h='<g font-family="JetBrains Mono, monospace" font-size="10" fill="#A6C3BA"><line x1="45" y1="290" x2="410" y2="290" stroke="#3B5560"/><line x1="45" y1="290" x2="45" y2="18" stroke="#3B5560"/>';
       for(var g=X0;g<=X1;g+=20) h+='<text x="'+sx(g)+'" y="304" text-anchor="middle">'+g+'</text>';
       for(var q=Y0;q<=Y1;q+=7) h+='<text x="40" y="'+(sy(q)+3)+'" text-anchor="end">'+q+'</text>';
-      h+='<text x="228" y="318" text-anchor="middle">价格 （千万苏姆/月） →</text><text x="12" y="150" transform="rotate(-90 12 150)" text-anchor="middle">危险 →</text></g>';
+      h+='<text x="228" y="318" text-anchor="middle">价格（百万苏姆/月） →</text><text x="12" y="150" transform="rotate(-90 12 150)" text-anchor="middle">风险 →</text></g>';
       var fp=ALL.filter(function(s){return s.front;}).map(function(s){return s.v;}).sort(function(a,c){return a[0]-c[0];});
       var d=''; fp.forEach(function(p,i){ d+=(i?' L':'M')+sx(p[0])+' '+sy(p[1]); }); h+='<path d="'+d+'" fill="none" stroke="#22E3A0" stroke-dasharray="4 3"/>';
       ALL.forEach(function(s){ h+='<circle cx="'+sx(s.v[0])+'" cy="'+sy(s.v[1])+'" r="'+(s.front?5:4)+'" fill="'+(s.front?'#22E3A0':'#5B7380')+'" fill-opacity=".8"/>'; });
       if(!b.length) h+='<circle cx="'+sx(v[0])+'" cy="'+sy(v[1])+'" r="10" fill="none" stroke="#FBBF24" stroke-width="2.5"/>';
       w.querySelector('.a14-svg').innerHTML=h;
-      if(b.length) t='Yaroqsiz taqsimot:\n  '+b.join('\n  ');
+      if(b.length) t='无效的分配：\n  '+b.join('\n  ');
       else { var me=ALL.filter(function(s){return s.x.join()===cur.join();})[0], dl=ALL.filter(function(s){return dom(s.v,v);});
-        t='Narx: '+v[0]+' mln so‘m/oy\nXavf: '+v[1]+'\nKechikish: '+v[2]+' ms\n'+(me.front?'价值最佳 （成本风险）':'Dominatsiya qilinadi: '+dl.length+' ta yechim yaxshiroq.\nMasalan: '+dl[0].x.map(function(i){return PN[i];}).join(' ')+' → '+dl[0].v[0]+' / '+dl[0].v[1]); }
-      w.querySelector('.a14-out').textContent=t+'\n\nRuxsat etilgan: '+ALL.length+' / 1024 · frontda: '+ALL.filter(function(s){return s.front;}).length;
+        t='Narx: '+v[0]+' 百万苏姆/月\n风险： '+v[1]+'\n延迟： '+v[2]+' ms\n'+(me.front?'帕累托最优（价格–风险）✓':'被支配： '+dl.length+' 个方案更优。\n例如： '+dl[0].x.map(function(i){return PN[i];}).join(' ')+' → '+dl[0].v[0]+' / '+dl[0].v[1]); }
+      w.querySelector('.a14-out').textContent=t+'\n\n可行方案数： '+ALL.length+' / 1024 · frontda: '+ALL.filter(function(s){return s.front;}).length;
     }
     draw();
   })();
   </script>
   <div class="w-trials" data-title="在优化器中动手试验"><script type="application/json">
-  [{"t":"有多少限制呢？","task":"<p>在面板底部阅读\"允许\".</p>","predict":{"q":"在 1024 个选项中，有多少选项能通过所有限制？","o":["69 ta","1024 ta","512 ta","5 ta"],"a":0},"result":"69 ta (taxminan 7%).","why":"安全限制极大地缩小了搜索范围：银行只能进入P3 （信任4和UZ），诊所 P1或P3，容量和墙壁也会进行额外的过.所以在现实问题上，首先是限制，然后是优化."},
-   {"t":"Arzondan xavfsizgacha","task":"<p>点击\"最便宜\"，然后点击\"最安全\".</p>","predict":{"q":"如果把风险从37降到23，那么每月的额外费用是多少？","o":["30 mln so‘m","5 mln so‘m","100 mln so‘m","Hech qancha"],"a":0},"result":"164 → 194 百万苏姆：每月 +30 万苏姆，风险为-14 分.","why":"这是一个给领导的基本数字：每一个危险点平均价值200万苏姆.在整个战线上，这个价格是不一样的：一些步骤中的一分风险为100万苏姆，而另一些则为600万苏姆 （例如，182 → 188）.找到最便宜的步骤是分析师的主要任务."},
-   {"t":"TOPSIS tanlovi","task":"<p>点击\"TOPSIS\"，然后在图表上找到结果.</p>","predict":{"q":"托普西斯的解决方案是否会在成本和风险方面发挥作用？","o":["没有  他是根据第三个标准 （延迟） 被选中的","是，始终如此","U yaroqsiz yechim","它和最便宜的方法相同."],"a":0},"result":"TOPIS： P3 P1 P3 P1 P4 → 价格 200，风险 32，延迟 9.3 ms 价格危机线外.","why":"托普西斯 （TOPSIS） 已经考虑了三个标准，包括滞后. 在3个标准中，这个解决方案看起来是帕雷托最佳的，而在2个标准图中，它似乎被主导着. 提示：请始终明确地记录您根据哪些标准构建前线."}]
+  [{"t":"约束会“吃掉”多少？","task":"<p>查看面板底部的“可行”数量。</p>","predict":{"q":"1024个方案中有多少个通过全部约束？","o":["69 ta","1024 ta","512 ta","5 ta"],"a":0},"result":"69个（约7%）。","why":"安全约束大幅缩小了搜索空间：银行只能放在P3（信任度4且位于UZ），诊所只能在P1或P3，容量和隔离墙又进一步过滤。所以实际问题中总是先处理约束，再做优化。"},
+   {"t":"从最便宜到最安全","task":"<p>点击“最便宜”按钮，再点击“最安全”按钮。</p>","predict":{"q":"把风险从37降到23，每月需要增加多少费用？","o":["3000万苏姆","500万苏姆","1亿苏姆","一点也不会"],"a":0},"result":"164 → 194百万苏姆：每月+3000万苏姆，风险−14分。","why":"这是向管理层汇报的核心数字：“每1分风险平均约值200万苏姆”。沿着前沿这一价格并不一致：有些步骤中1分风险值100万苏姆，有些值600万（如182 → 188）。找出最“划算”的步骤是分析员的主要任务。"},
+   {"t":"TOPSIS tanlovi","task":"<p>点击“TOPSIS”并在图上找到结果。</p>","predict":{"q":"TOPSIS的解在价格–风险前沿上吗？","o":["不在——它是靠第三个指标（延迟）选中的","是，始终如此","它是无效方案","它与最便宜的方案相同"],"a":0},"result":"TOPSIS：P3 P1 P3 P1 P4 → 价格200，风险32，延迟9.3 ms——位于价格–风险前沿之外。","why":"TOPSIS考虑了全部三个指标（包括延迟）。按3个指标，该解是帕累托最优的，但在2个指标的图上看起来却被支配。启示：务必写明前沿是按哪些指标构建的。"}]
   </script></div>
 
   <h3>自主任务</h3>
@@ -1058,7 +1058,7 @@ print("Yaxshiroq: A" if ha > hb else "Yaxshiroq: B" if hb > ha else "Teng")
   <div class="callout warn"><span class="ct">注意</span><p>超体积取决于参考点：对所有参与比较的集合必须取<b>同一个</b>参考点，且要比任何解都略差。用不同参考点得到的 HV 值不能相互比较。</p></div>
 
   <div class="w-match" data-title="8. 指标 → 它衡量什么"><script type="application/json">
-  [["价格 （千万苏姆/月）","效率：财务成本"],["Xavf balli","安全性：提供商信任和共享"],["O‘rtacha kechikish","用户体验：生产力"],["Gipervolyum","全面的质量：近距离和覆盖范围"],["面点数","提交给决策者的各种和解"],["获准人数占比","限制有多严格"]]
+  [["价格（百万苏姆/月）","效益：财务成本"],["Xavf balli","安全性：服务商信任度与同址部署"],["平均延迟","性能：用户体验"],["Gipervolyum","整个前沿的质量：接近度与覆盖度兼顾"],["前沿点数量","提供给决策者的权衡方案多样性"],["可行方案占比","约束有多严格"]]
   </script></div>
 </section>
 
@@ -1167,11 +1167,11 @@ print(f"Gipervolyum: {hv(G) if G else 0} / {hv(H)}")
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"价格从164上升到176，风险从37下降到29 这一交易的\"成本\"是多少？","o":["1,5 mln so‘m","12 mln so‘m","8 mln so‘m","0,67 mln so‘m"],"a":0,"e":"12 / 8 = 1,5 mln so‘m/ball."},
-   {"q":"ε-cheklov usulida ε = 22 bo‘lsa va hech bir ruxsat etilgan yechim xavfi 22 dan kichik bo‘lmasa?","o":["没有解决方案  ε 需要软化或新的措施","最便宜的解决方案","危险自动设置为22","忽略限制"],"a":0,"e":"目前的服务提供商无法满足需求."},
-   {"q":"在 TOPSIS 中，C 值在哪里？","o":["[0; 1]","[−1; 1]","[0; ∞)","Faqat 0 yoki 1"],"a":0,"e":"C = d⁻ / (d⁺ + d⁻)."},
-   {"q":"为了比较两个算法阵线，在超级卷中必须有什么相同的东西？","o":["Tayanch nuqta","Nuqtalar soni","Algoritm tezligi","Rang"],"a":0,"e":"不同的基点HV是不可比较的."},
-   {"q":"在岛屿模式下，我们要做些什么才能获得全球领先地位？","o":["局部阵线的组合被认为是前线","选择最多点的岛","获取本地阵线的平均值","获取第一个岛屿结果"],"a":0,"e":"减少：结合 → 前线."}]
+  [{"q":"价格从164升到176，风险从37降到29。这一权衡中每1分风险的“价格”是多少？","o":["150万苏姆","1200万苏姆","800万苏姆","67万苏姆"],"a":0,"e":"12 / 8 = 150万苏姆/分。"},
+   {"q":"在ε约束法中，如果ε = 22而没有任何可行方案的风险小于22，会怎样？","o":["无解——需放宽ε或采取新措施","得到最便宜的方案","风险自动变为22","忽略约束"],"a":0,"e":"现有服务商无法满足该要求。"},
+   {"q":"TOPSIS中C值处于什么范围？","o":["[0; 1]","[−1; 1]","[0; ∞)","只能是0或1"],"a":0,"e":"C = d⁻ / (d⁺ + d⁻)."},
+   {"q":"用超体积比较两种算法的前沿时，什么必须相同？","o":["参考点","点的数量","算法速度","颜色"],"a":0,"e":"参考点不同的HV值不可比较。"},
+   {"q":"在岛屿模型中，如何得到全局前沿？","o":["对各局部前沿的并集求前沿","选点数最多的岛","对局部前沿取平均","取第一个岛的结果"],"a":0,"e":"Reduce：并集 → 前沿。"}]
   </script></div>
 </section>
 
@@ -1194,7 +1194,7 @@ print(f"Gipervolyum: {hv(G) if G else 0} / {hv(H)}")
   <p>课程大纲中的自主学习题目（6 学时）：<b>“并行算法的设计与问题并行化方法”</b>。</p>
   <p>请结合本次实践完成：（1）针对你所选题目中的场景建立模型，至少 5 个工作负载、3–4 个提供商（约束、3 项指标）；（2）用穷举法求出前沿，并按表 14.5 的形式比较 ε-约束法和 TOPSIS 的解；（3）<b>并行化部分：</b>从分解（decomposition）、通信（传递局部前沿）、负载均衡和串行部分（reduce）几个角度，比较划分搜索空间的两种方法（按索引区间划分，按岛/随机样本划分）；用阿姆达尔定律估算 K = 2、4、8 时的预期加速比，并在自己的电脑上用 <code>multiprocessing.Pool</code> 运行 Boss level 程序，测量实际耗时。</p>
   <div class="w-variant" data-title="个人作业：分配场景"><script type="application/json">
-  ["三家银行分支机构系统 + 支付 шлюз + 分析","医院网络：EHR，实验室，远程医学，备用","大学：LMS，考试系统，科研集群，图书馆，邮政","在线商店：展示，支付，仓库，推，日志","国家门户网站：身份验证，申请，档案，统计","后勤：跟踪，路由，客户办公室，发票","电信：计费，CRM，SMS шлюз，网络监控","保险：保单，索赔，欺诈分析，客户门户","媒体：视频存储，转码，CDN，订阅","能源：SCADA报告，计费，预测，客户门户","培训平台：视频课程，测试，付款和分析","智慧城市：摄像机档案，交通，停车费和调度"]
+  ["银行三个分行的系统 + 支付网关 + 数据分析","医院网络：EHR、检验、远程医疗、备份","大学：LMS、考试系统、科研集群、图书馆、邮件","网店：商品展示、支付、仓储、推荐、日志","政务门户：身份认证、诉求、档案、统计","物流：追踪、路径规划、客户中心、发票","电信：计费、CRM、短信网关、网络监控","保险：保单、理赔、欺诈分析、客户门户","媒体：视频存储、转码、CDN、订阅","能源：SCADA报表、计费、预测、客户门户","教育平台：视频课程、测验、支付、数据分析","智慧城市：摄像头档案、交通、停车缴费、调度"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1391,7 +1391,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1405,7 +1405,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1537,7 +1537,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

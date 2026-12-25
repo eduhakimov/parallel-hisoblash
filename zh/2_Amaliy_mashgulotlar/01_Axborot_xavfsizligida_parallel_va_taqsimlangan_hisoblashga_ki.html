@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "amaliy", "num": 1, "prog": "pth", "title": "信息安全中的并行与分布式计算入门。确定并行与分布式计算环境的主要组成部分。研究分布式系统各节点之间的数据交换和计算过程。搭建简单的分布式计算环境并观察其运行。确定系统中可能出现的基本安全要求", "lead": "今天你是一个小型SOC集群的“架构师”：组建由主节点和工作节点构成的分布式环境，在其中分工完成日志分析和密码哈希搜索，观察节点间的消息，“关掉”一个节点，在链路上放置MITM攻击者并观察HMAC如何抓住它。最后为系统列出一份安全需求清单。", "duration": "2 个学时（80 分钟）", "goals": ["识别并行与分布式环境的组件（节点、网络、存储、调度器、监控）并在示意图中标出", "编写 master–worker 模型中数据分块与结果汇总的算法", "用 α + m/β 模型计算消息传输时间", "在模拟器中观察分布式计算，分析故障和攻击的后果", "用 HMAC 检查来自各节点结果的完整性", "为简单的分布式系统制定基于 CIA 的安全要求"], "plan": ["信息安全中的并行与分布式计算导论", "识别并行与分布式计算环境的主要组件", "研究分布式系统节点之间的数据交换与计算过程", "搭建简单的分布式计算环境并观察其运行", "确定系统中可能出现的主要安全要求"], "file": "01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "amaliy", "num": 1, "prog": "pth", "title": "信息安全中的并行与分布式计算入门。确定并行与分布式计算环境的主要组成部分。研究分布式系统各节点之间的数据交换和计算过程。搭建简单的分布式计算环境并观察其运行。确定系统中可能出现的基本安全要求", "lead": "今天你是一个小型SOC集群的“架构师”：组建由主节点和工作节点构成的分布式环境，在其中分工完成日志分析和密码哈希搜索，观察节点间的消息，“关掉”一个节点，在链路上放置MITM攻击者并观察HMAC如何抓住它。最后为系统列出一份安全需求清单。", "duration": "2课时（80分钟）", "goals": ["识别并行与分布式环境的组件（节点、网络、存储、调度器、监控）并在示意图中标出", "编写 master–worker 模型中数据分块与结果汇总的算法", "用 α + m/β 模型计算消息传输时间", "在模拟器中观察分布式计算，分析故障和攻击的后果", "用 HMAC 检查来自各节点结果的完整性", "为简单的分布式系统制定基于 CIA 的安全要求"], "plan": ["信息安全中的并行与分布式计算导论", "识别并行与分布式计算环境的主要组件", "研究分布式系统节点之间的数据交换与计算过程", "搭建简单的分布式计算环境并观察其运行", "确定系统中可能出现的主要安全要求"], "file": "01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"主工 （管理员）","d":"一个节点 （master） 将工作分成几块，并收集结果，而另一个节点 （worker） 会计算这些碎片."},
-   {"t":"分区 （chunk， partition）","d":"提供给员工的一些数据：日志文件行，候选密码范围，图像集."},
-   {"t":"消息传递","d":"连接器没有共存，只能与网络消息协调：发送/接收，散布/收集."},
-   {"t":"心跳 （心跳）","d":"节点会发出\"我在！\"的短信.如果它没有到达，则被认为是失效的."},
-   {"t":"延迟和传递性","d":"α — har bir xabarning boshlang‘ich kechikishi (latency), β — kanal o‘tkazuvchanligi. Uzatish vaqti T = α + m/β."},
-   {"t":"Yuklamani muvozanatlash","d":"在员工之间分配工作，这样就没有人会在别人完成后长时间工作."},
-   {"t":"HMAC","d":"Kalitli xesh: <code>HMAC(K, xabar)</code>. Faqat kalit egasi to‘g‘ri teg hosil qila oladi — xabar yaxlitligi va manbasi tekshiriladi."},
-   {"t":"中间的人 （MITM）","d":"攻击者可以进入两个节点之间的通道，读取或修改消息."}
+   {"t":"Master–worker（主从模式）","d":"一个节点（master）把工作分块下发并收集结果，其余节点（worker）计算各个数据块。"},
+   {"t":"数据块（chunk、partition）","d":"分配给工作单元的一部分数据：日志文件的若干行、一段候选口令范围、一组图片。"},
+   {"t":"消息传递（message passing）","d":"节点之间没有共享内存，只靠网络消息协调：send / receive、scatter / gather。"},
+   {"t":"心跳（heartbeat）","d":"节点定期发送一条简短的“我还活着”消息。若未按时到达，就认定该节点已故障。"},
+   {"t":"延迟与带宽","d":"α是每条消息的启动延迟（latency），β是信道带宽。传输时间 T = α + m/β。"},
+   {"t":"Yuklamani muvozanatlash","d":"在工作单元之间合理分配任务，使任何单元都不会在其他单元完成后还长时间忙碌。"},
+   {"t":"HMAC","d":"带密钥的哈希：<code>HMAC(K, 消息)</code>。只有密钥持有者能生成正确的标签——从而校验消息的完整性和来源。"},
+   {"t":"MITM（中间人）","d":"攻击者插入两个节点之间的信道，读取或篡改消息。"}
   ]
   </script></div>
 </section>
@@ -675,10 +675,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">关于浏览器中的 Python</span><p>本页面的 Python（Pyodide）无法启动真正的线程和进程。因此我们对并行进行<b>模拟</b>：工作节点的逻辑与集群上完全一致，只是依次执行。在你的计算机上运行真正并行代码的说明见1.4节。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"如果四个相同的节点加速度为3.2 时，效率是80%.","a":true,"e":"E = S/N = 3,2/4 = 0,8."},
-   {"s":"在分布式系统中，节点通过共享的RAM来交换信息.","a":false,"e":"突是单独的计算机，只能通过网络消息传输."},
-   {"s":"在小消息中，传输时间主要由α （延迟） 决定.","a":true,"e":"所以，如果m/β小，T ≈ α.因此，发送更少的信息是有用的，而不是多个细节信息."},
-   {"s":"攻击者可能会认为HMAC标签是正确的，即使他们不知道密钥.","a":false,"e":"HMAC 是依赖私钥的：没有密码，无法创建有效标签."}]
+  [{"s":"若4个相同节点上的加速比为3.2，则效率为80%。","a":true,"e":"E = S/N = 3,2/4 = 0,8."},
+   {"s":"在分布式系统中，节点通过共享RAM交换数据。","a":false,"e":"节点是彼此独立的计算机：只能通过网络消息。"},
+   {"s":"消息很小时，传输时间主要由α（延迟）决定。","a":true,"e":"当m/β很小时，T ≈ α。因此与其发送大量小消息，不如少发几条大消息。"},
+   {"s":"不知道密钥的攻击者也能算出正确的HMAC标签。","a":false,"e":"HMAC依赖密钥：没有密钥实际上无法伪造正确的标签。"}]
   </script></div>
 </section>
 
@@ -745,7 +745,7 @@ print("k+ yadroli tugunlar:", sum(1 for _, y in tugunlar if y >= k))
   </script></div>
 
   <div class="w-match" data-title="组件 → 实际工具"><script type="application/json">
-  [["Rejalashtiruvchi","Slurm, Kubernetes"],["通信层","MPI，gRPC，卡夫卡"],["分布式存储","HDFS, Ceph"],["Identifikatsiya","Kerberos 和 PKI 的证书"],["Monitoring","Prometheus, SIEM"]]
+  [["Rejalashtiruvchi","Slurm, Kubernetes"],["通信层","MPI、gRPC、Kafka"],["分布式存储","HDFS, Ceph"],["Identifikatsiya","Kerberos、PKI证书"],["Monitoring","Prometheus, SIEM"]]
   </script></div>
 </section>
 
@@ -873,7 +873,7 @@ print(f"Jami: {bitta * k:.2f} ms")
       for(var i=0;i<4;i++){ var k=st.wk[i]; if(k.busy===-1 && !k.dead && st.queue.length){
         var c=null; for(var q=0;q<st.queue.length;q++){ if(!(st.suspect[i] && (cH.checked||cT.checked))){ c=q; break; } }
         if(c===null) continue; var ch=st.queue.splice(c,1)[0];
-        k.busy=ch; k.sent=st.t; send(-1,i,'task',ch,0); L('t='+st.t+'  bo‘lak '+(ch+1)+' → ishchi '+(i+1)); }
+        k.busy=ch; k.sent=st.t; send(-1,i,'task',ch,0); L('t='+st.t+'  数据块 '+(ch+1)+' → 工作进程 '+(i+1)); }
       }
     }
     function step(){
@@ -882,15 +882,15 @@ print(f"Jami: {bitta * k:.2f} ms")
       for(var j=st.msgs.length-1;j>=0;j--){ var m=st.msgs[j]; m.p+=1/22;
         var onW2=(m.from===1||m.to===1);
         if(onW2 && m.p>0.45 && !m.seen){ m.seen=true;
-          if(cT.checked) S('t='+st.t+' TLS yozuvi: '+tag(m.chunk*77+m.val+st.t)+tag(st.t*31)+'… (o‘qib bo‘lmaydi)');
-          else S('t='+st.t+' '+(m.kind==='task'?'VAZIFA bo‘lak='+(m.chunk+1):'NATIJA bo‘lak='+(m.chunk+1)+' shubhali='+m.val)+(cH.checked?' hmac='+m.tag:''));
-          if(cM.checked && m.kind==='res'){ m.tampered=true; m.val=0; S('   攻击者将结果换成0！'); }
+          if(cT.checked) S('t='+st.t+' TLS 记录： '+tag(m.chunk*77+m.val+st.t)+tag(st.t*31)+'……（无法读取）');
+          else S('t='+st.t+' '+(m.kind==='task'?'任务 数据块='+(m.chunk+1):'结果 数据块='+(m.chunk+1)+' shubhali='+m.val)+(cH.checked?' hmac='+m.tag:''));
+          if(cM.checked && m.kind==='res'){ m.tampered=true; m.val=0; S('   ↳ 攻击者把结果替换成了0！'); }
         }
         if(m.p>=1){ st.msgs.splice(j,1); arrive(m); }
       }
       for(var i=0;i<4;i++){ var k=st.wk[i];
         if(k.busy>=0 && !k.dead && k.until && st.t>=k.until){ var ch=k.busy; k.until=0; send(i,-1,'res',ch,TRUE[ch]); k.busy=-2; }
-        if(k.busy>=0 && st.t-k.sent>SPEED[i]+44+40 && !st.done[k.busy]){ L('t='+st.t+'  ishchi '+(i+1)+' 没有响应 （无心跳） → 被标记为死亡，碎片 '+(k.busy+1)+' qayta navbatga'); st.queue.push(k.busy); k.busy=-3; k.dead=true; }
+        if(k.busy>=0 && st.t-k.sent>SPEED[i]+44+40 && !st.done[k.busy]){ L('t='+st.t+'  ishchi '+(i+1)+' 无响应（没有heartbeat）→ 标记为已宕机，数据块 '+(k.busy+1)+' 重新排队'); st.queue.push(k.busy); k.busy=-3; k.dead=true; }
       }
       dispatch();
       if(!st.fin && Object.keys(st.done).length===8){ st.fin=true; finish(); }
@@ -899,35 +899,35 @@ print(f"Jami: {bitta * k:.2f} ms")
       if(m.kind==='task'){ var k=st.wk[m.to]; if(k.dead) return; k.until=st.t+SPEED[m.to]; return; }
       var k2=st.wk[m.from]; k2.busy=-1;
       if(m.tampered && (cH.checked||cT.checked)){
-        L('t='+st.t+'  ✗ ishchi '+(m.from+1)+' natijasi '+(cT.checked?'从TLS完整性检查':'HMAC tekshiruvidan')+' 没有通过 → 被拒绝， 分类 '+(m.chunk+1)+' qayta navbatga');
+        L('t='+st.t+'  ✗ 工作进程 '+(m.from+1)+' 的结果 '+(cT.checked?'TLS完整性校验':'HMAC tekshiruvidan')+' 未通过 → 拒收，数据块 '+(m.chunk+1)+' 重新排队');
         st.suspect[m.from]=true; st.queue.push(m.chunk); return;
       }
       if(st.done[m.chunk]) return;
-      st.done[m.chunk]=m.val; st.total+=m.val; L('t='+st.t+'  ✓ bo‘lak '+(m.chunk+1)+' natijasi: '+m.val+' (ishchi '+(m.from+1)+')');
+      st.done[m.chunk]=m.val; st.total+=m.val; L('t='+st.t+'  ✓ 数据块 '+(m.chunk+1)+' 的结果： '+m.val+' （工作进程 '+(m.from+1)+')');
     }
     function finish(){
       var real=TRUE.reduce(function(a,b){return a+b;},0);
       var ok=st.total===real;
       res.style.border='1px solid '+(ok?'#34D399':'#FB7185');
-      res.textContent=(ok?'✓ To‘g‘ri: ':'✗ Noto‘g‘ri: ')+'jami shubhali yozuvlar = '+st.total+' (haqiqiy: '+real+'), vaqt = '+st.t+' takt. '+(ok?'':'攻击者破坏了分数，主体没有意识到.');
+      res.textContent=(ok?'✓ 正确： ':'✗ 错误： ')+'可疑记录总数 = '+st.total+' （实际： '+real+'), vaqt = '+st.t+' 个时钟周期。 '+(ok?'':'攻击者破坏了结果而master毫无察觉——攻击痕迹被掩盖了！');
     }
-    function node(p,label,col,dead){ cx.fillStyle=dead?'rgba(251,113,133,.15)':'rgba(34,227,160,.12)'; cx.strokeStyle=dead?'#FB7185':col; cx.lineWidth=2; cx.beginPath(); cx.roundRect?cx.roundRect(p.x-48,p.y-20,96,40,10):cx.rect(p.x-48,p.y-20,96,40); cx.fill(); cx.stroke(); cx.fillStyle=dead?'#FB7185':col; cx.font='600 12px JetBrains 单元格，一个空间'; cx.textAlign='center'; cx.fillText(label,p.x,p.y+4); }
+    function node(p,label,col,dead){ cx.fillStyle=dead?'rgba(251,113,133,.15)':'rgba(34,227,160,.12)'; cx.strokeStyle=dead?'#FB7185':col; cx.lineWidth=2; cx.beginPath(); cx.roundRect?cx.roundRect(p.x-48,p.y-20,96,40,10):cx.rect(p.x-48,p.y-20,96,40); cx.fill(); cx.stroke(); cx.fillStyle=dead?'#FB7185':col; cx.font='600 12px JetBrains Mono, monospace'; cx.textAlign='center'; cx.fillText(label,p.x,p.y+4); }
     function draw(){
       cx.clearRect(0,0,cv.width,cv.height);
       for(var i=0;i<4;i++){ cx.strokeStyle=(i===1&&cM.checked)?'rgba(251,113,133,.6)':'rgba(255,255,255,.18)'; cx.setLineDash(cT.checked?[]:[5,4]); cx.lineWidth=cT.checked?2.5:1.5; cx.beginPath(); cx.moveTo(M.x+48,M.y); cx.lineTo(WK[i].x-48,WK[i].y); cx.stroke(); }
       cx.setLineDash([]);
       node(M,'MASTER','#38BDF8',false);
       for(var j=0;j<4;j++){ var k=st?st.wk[j]:{}; node(WK[j],'ishchi '+(j+1)+(k.busy>=0&&k.until?' …':''),'#22E3A0',k.dead); }
-      if(cM.checked){ cx.fillStyle='#FB7185'; cx.font='700 12px JetBrains 单元格，一个空间'; cx.textAlign='center'; cx.fillText('MITM',ATT.x,ATT.y-8); cx.beginPath(); cx.arc(ATT.x,ATT.y+4,7,0,7); cx.fill(); }
+      if(cM.checked){ cx.fillStyle='#FB7185'; cx.font='700 12px JetBrains Mono, monospace'; cx.textAlign='center'; cx.fillText('MITM',ATT.x,ATT.y-8); cx.beginPath(); cx.arc(ATT.x,ATT.y+4,7,0,7); cx.fill(); }
       if(st) st.msgs.forEach(function(m){ var a=pos(m.from), b=pos(m.to), ax=m.from<0?a.x+48:a.x-48, bx=m.to<0?b.x+48:b.x-48, x=ax+(bx-ax)*m.p, y=a.y+(b.y-a.y)*m.p;
         cx.fillStyle=m.kind==='task'?'#38BDF8':(m.tampered?'#FB7185':'#22E3A0'); cx.beginPath(); cx.arc(x,y,6,0,7); cx.fill();
         if(cT.checked){ cx.strokeStyle='#FBBF24'; cx.lineWidth=1.5; cx.stroke(); } });
       cx.fillStyle='#6B8880'; cx.font='11px JetBrains Mono, monospace'; cx.textAlign='left';
-      cx.fillText('takt: '+(st?st.t:0)+'   navbatda: '+(st?st.queue.length:8)+'   tayyor: '+(st?Object.keys(st.done).length:0)+'/8',12,292);
-      cx.fillText('● 任务 ● 结果 ● 失效',12,18);
+      cx.fillText('时钟周期： '+(st?st.t:0)+'   队列中： '+(st?st.queue.length:8)+'   已完成： '+(st?Object.keys(st.done).length:0)+'/8',12,292);
+      cx.fillText('● 任务  ● 结果  ● 已损坏',12,18);
     }
     function loop(){ step(); draw(); if(!st.fin && st.t<2000) raf=requestAnimationFrame(loop); else raf=null; }
-    w.querySelector('.a01-go').addEventListener('click',function(){ reset(); L('工作开始：8个工厂，4名工人'+(cH.checked?', HMAC yoqilgan':'')+(cT.checked?', TLS yoqilgan':'')); dispatch(); raf=requestAnimationFrame(loop); });
+    w.querySelector('.a01-go').addEventListener('click',function(){ reset(); L('开始处理：8个数据块，4个工作单元'+(cH.checked?'，HMAC已开启':'')+(cT.checked?'，TLS已开启':'')); dispatch(); raf=requestAnimationFrame(loop); });
     w.querySelector('.a01-rs').addEventListener('click',reset);
     [cF,cM,cH,cT].forEach(function(c){ c.addEventListener('change',function(){ if(!raf) draw(); }); });
     reset();
@@ -967,9 +967,9 @@ mpiexec -n 4 python mpi_log.py</pre></div>
   <div class="callout warn"><span class="ct">注意</span><p>结果中的加速比可能远小于 P：把数据复制到各进程（序列化）同样要花时间。这就是实践中的阿姆达尔效应——请测量并写进报告。</p></div>
 
   <div class="w-trials" data-title="在模拟器中尝试：先预测"><script type="application/json">
-  [{"t":"Ishchi 3 o‘chadi","task":"<p>只有启动\"员工3下班\".</p>","predict":{"q":"结果会是什么？","o":["是的，但稍后","Noto‘g‘ri","Tizim to‘xtaydi","Tezroq"],"a":0},"result":"结果是，时间增加了.","why":"主机在等待时间过去了后重新分配了该块. 分布系统的强度是  对部分故障的承受能力."},
-   {"t":"MITM, himoyasiz","task":"<p>只需要打开MITM.</p>","predict":{"q":"主人是否会感觉到这种破坏？","o":["没有，错误的总和被接受","Ha, darhol","Ishchi 2 o‘chadi","结果是两倍"],"a":0},"result":"实际上，攻击者几乎没有留下任何痕迹.","why":"没有优秀度检查：主任可以随意接受任何数字."},
-   {"t":"MITM + HMAC","task":"<p>启动MITM和HMAC.</p>","predict":{"q":"嗅探器可以看到什么？","o":["打开文本 + hmac标签","只有加密的记录","Hech narsa","Faqat vazifalar"],"a":0},"result":"数据仍然可见，但结果被丢弃了.","why":"HMAC 验证的是完整性和源，而不是隐私. 隐私需要加密 （TLS）."}]
+  [{"t":"工作单元3宕机","task":"<p>只开启“工作单元3故障”后运行。</p>","predict":{"q":"最终结果会怎样？","o":["正确，但更晚","结果错误","系统停止","更快"],"a":0},"result":"结果正确，用时增加。","why":"超时后master重新分发了该数据块。分布式系统的优势就在于能容忍部分故障。"},
+   {"t":"MITM，无防护","task":"<p>只开启MITM。</p>","predict":{"q":"master能发现数据被破坏吗？","o":["不能，错误的总数被接受","是的，立即","工作单元2宕机","结果翻了一倍"],"a":0},"result":"总数比真实值小——攻击者“藏起了”自己的痕迹。","why":"没有完整性校验：收到什么数字，master就信什么。"},
+   {"t":"MITM + HMAC","task":"<p>开启MITM和HMAC。</p>","predict":{"q":"嗅探器中能看到什么？","o":["明文 + hmac标签","只有加密记录","什么都没有","只有任务"],"a":0},"result":"数据仍以明文可见，但被篡改的结果会被拒收。","why":"HMAC证实完整性和来源，不保证保密性。保密需要加密（TLS）。"}]
   </script></div>
 
   <h3>自主练习（1.4）</h3>
@@ -1103,7 +1103,7 @@ print(f"Mavjudlik: {tirik * 100 // n}%")
   </script></div>
 
   <div class="w-order" data-title="安全添加节点的流程" data-desc="请将安全地向集群添加新工作节点的步骤按顺序排列。"><script type="application/json">
-  ["更新整个操作系统并使用安全设置默认","发行个人密钥和证书 （PKI）","通过mTLS连接主并进行身份验证","赋予最少特权角色 （仅限自己的部分）","连接监控代理并检查心跳","测试任务结果与其他节点的结果进行比较"]
+  ["更新节点操作系统并应用安全配置基线","为节点签发私钥和证书（PKI）","通过mTLS连接master并完成身份认证","授予最小权限角色（只能访问自己的数据块）","接入监控代理并检查heartbeat","把测试任务结果与另一节点的结果对比"]
   </script></div>
 </section>
 
@@ -1156,11 +1156,11 @@ print(f"Qayta hisoblash kerak: {len(rad)} ta bo‘lak")
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"如果我们把13个元素分为4个工作区块，那么这个区块的尺寸是：","o":["4, 3, 3, 3","3, 3, 3, 4","4, 4, 4, 1","3, 3, 3, 3"],"a":0,"e":"divmod(13, 4) = (3, 1): birinchi ishchi 4 ta, qolganlari 3 tadan."},
-   {"q":"α = 1 ms, β = 100 MB/s, m = 50 MB. Uzatish vaqti:","o":["501 ms","51 ms","0,5 ms","5001 ms"],"a":0,"e":"1 + 50/100·1000 = 501 ms."},
-   {"q":"在模拟器中，在MITM+HMAC模式下，哪个特性仍然被破坏？","o":["机密性","Yaxlitlik","Mavjudlik","Hech biri"],"a":0,"e":"虽然HMAC提供了完整性，但通讯需要TLS才能实现开放保密."},
-   {"q":"什么是心跳机制的主要功能？","o":["可用性 （故障检测和恢复）","机密性","Autentiklik","不可否认性"],"a":0,"e":"让他们重新分配任务."},
-   {"q":"有正确证书的受损员工发送了假分. 如何解决这个问题？","o":["在另一个独立工作者重新计算结果","TLS","HMAC","Heartbeat"],"a":0,"e":"如果工人本身受到了感染，道保护将无效. 需要重新检查 （T7）."}]
+  [{"q":"把13个元素按块分给4个工作单元，各块大小为：","o":["4, 3, 3, 3","3, 3, 3, 4","4, 4, 4, 1","3, 3, 3, 3"],"a":0,"e":"divmod(13, 4) = (3, 1)：第一个工作单元4个，其余各3个。"},
+   {"q":"α = 1 ms，β = 100 MB/s，m = 50 MB。传输时间：","o":["501 ms","51 ms","0,5 ms","5001 ms"],"a":0,"e":"1 + 50/100·1000 = 501 ms."},
+   {"q":"在模拟器的MITM + HMAC模式下，哪一属性仍然被破坏？","o":["机密性","Yaxlitlik","Mavjudlik","Hech biri"],"a":0,"e":"HMAC提供完整性，但消息仍是明文——保密需要TLS。"},
+   {"q":"heartbeat机制主要服务于哪一属性？","o":["可用性（故障检测与恢复）","机密性","Autentiklik","不可否认性"],"a":0,"e":"用于发现节点故障并重新分配任务。"},
+   {"q":"一个已被入侵但证书合法的工作单元发来了虚假结果。哪项措施有效？","o":["在另一个独立的工作单元上重算并比对","TLS","HMAC","Heartbeat"],"a":0,"e":"若工作单元本身已被入侵，信道保护无济于事——需要重复校验（T7）。"}]
   </script></div>
 </section>
 
@@ -1187,7 +1187,7 @@ print(f"Qayta hisoblash kerak: {len(rad)} ta bo‘lak")
     <li>为系统制定至少6条可验证的安全要求（仿照表1.4）。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["大学HEMIS系统的日志分析集群 （3名工作人员）","银行欺诈侦测服务：实时检查交易","城市视频监控系统：摄像头 → 数算节点 → 中心","在线商店折扣日订单处理集群","在云端检查文件的 Antivirus 工具","提供商的DDoS流量过节点","在GPU集群中进行密码审计 （检查公司密码的稳定性）","医疗中心：分布式存储患者数据","电子邮件门户：垃圾邮件和网络鱼过器集群","加密货币交易所：订单簿和钱包服务","Davlat portali (my.gov.uz kabi): autentifikatsiya va xizmatlar tugunlari","科学计算集群 （Slurm）： 执行学生任务"]
+  ["大学HEMIS系统的日志分析集群（3个工作单元）","银行反欺诈服务：实时检查交易","城市视频监控系统：摄像头 → 计算节点 → 中心","网店大促日的订单处理集群","杀毒公司的云端文件扫描集群","运营商的DDoS流量清洗节点","在GPU集群上做口令审计（检验公司口令强度）","医疗中心：患者数据的分布式存储","电子邮件网关：垃圾邮件与钓鱼过滤集群","加密货币交易所：订单簿与钱包服务","政务门户（类似my.gov.uz）：认证与服务节点","科学计算集群（Slurm）：运行学生作业"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1385,7 +1385,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1399,7 +1399,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1531,7 +1531,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

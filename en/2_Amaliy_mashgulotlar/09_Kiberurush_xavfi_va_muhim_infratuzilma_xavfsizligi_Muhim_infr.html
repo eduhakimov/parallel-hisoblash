@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"SCADA","d":"Supervisory Control and Data Acquisition A system that collects data from distributed objects (pump stations, substations) and controls them centrally."},
-   {"t":"PLC / RTU","d":"A programmable logic controller and a remote terminal device read the sensors, directly controlling pumps, valves, connectors."},
-   {"t":"HMI","d":"Human-Machine Interface A screen (panel or program) where the operator sees and gives commands ."},
-   {"t":"Historian","d":"Jarayon ko‘rsatkichlarini vaqt bo‘yicha saqlovchi baza; ko‘pincha IT tizimlari OT ma’lumotini aynan undan oladi."},
-   {"t":"Purdue modeli","d":"The reference model that divides the industrial network into levels: 0 sensors, 1 controllers, 2 control (HMI/SCADA), 3 object operations, DMZ, 4 5 corporate IT."},
-   {"t":"Modbus","d":"An old protocol that is common in industry: read (function 3) and write (6, 16) registers, which do not have authentication or encryption in their original form."},
-   {"t":"IT / OT DMZ","d":"The buffer zone between the corporate network and the technological network: they don't communicate directly, but only through intermediary servers in the DMZ."},
-   {"t":"Zones and conductors","d":"The approach in the IEC 62443 series of standards: network security requirements are divided into identical zones, with communication between them only via controlled conduits."}
+   {"t":"SCADA","d":"Supervisory Control and Data Acquisition — a system that collects data from distributed sites (pumping stations, substations) and controls them from a center."},
+   {"t":"PLC / RTU","d":"A programmable logic controller and remote terminal unit — reads sensors and directly controls pumps, valves and breakers."},
+   {"t":"HMI","d":"Human-Machine Interface — the screen (panel or program) where an operator watches the process and gives commands."},
+   {"t":"Historian","d":"A database that stores process values over time; IT systems often take OT data exactly from it."},
+   {"t":"Purdue model","d":"A reference model that splits an industrial network into levels: 0 — sensors, 1 — controllers, 2 — supervision (HMI/SCADA), 3 — site operations, DMZ, 4–5 — corporate IT."},
+   {"t":"Modbus","d":"An old protocol widely used in industry: reading (function 3) and writing (6, 16) registers. In its original form it has no authentication or encryption."},
+   {"t":"IT/OT DMZ","d":"A buffer zone between the corporate and the process network: they exchange data not directly, only through intermediate servers in the DMZ."},
+   {"t":"Zones and conduits","d":"The approach of the IEC 62443 standard series: the network is split into zones with uniform security requirements, and they communicate only through controlled conduits."}
   ]
   </script></div>
 </section>
@@ -675,10 +675,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">Legal basis</span><p>Uzbekistan’s 2022 Law “On Cybersecurity” defines the concept of <b>critical information infrastructure facilities</b> and the requirements for protecting them. “TozaSuv” in the practical class is a hypothetical study object; for real facilities the requirements of the authorised body and industry standards apply.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"Running an antivirus scanner on the OT network at any time is not a problem.","a":false,"e":"Og‘ir skanerlash eski HMI yoki SCADA serverini sekinlashtirib, jarayonga ta’sir qilishi mumkin; OT’da o‘zgarishlar rejali va sinovdan o‘tgan holda kiritiladi."},
-   {"s":"The historian often acts as a data bridge between IT and OT.","a":true,"e":"So it's usually placed in the DMZ as a replica."},
-   {"s":"The modbus in its original form does not authenticate who the command comes from.","a":true,"e":"Any node that enters the network can write to the registry so segmentation and monitoring are necessary."},
-   {"s":"When an IT network is infected with ransomware, the OT is always automatically compromised.","a":false,"e":"Yaxshi segmentatsiyada OT ishlashda davom etadi; lekin ishonch yo‘qligi sababli operator uni ehtiyotan to‘xtatishi mumkin (Colonial Pipeline)."}]
+  [{"s":"Running an antivirus scanner in an OT network at any time causes no problems.","a":false,"e":"Heavy scanning can slow an old HMI or SCADA server and affect the process; in OT, changes are made in a planned and tested way."},
+   {"s":"A historian often serves as the data bridge between IT and OT.","a":true,"e":"That is why it is usually placed in the DMZ as a replica."},
+   {"s":"In its original form Modbus does not authenticate who sent a command.","a":true,"e":"Any node that gets into the network can write to a register, so segmentation and monitoring are essential."},
+   {"s":"If the IT network is infected with ransomware, OT is always infected automatically.","a":false,"e":"With good segmentation OT keeps running; but an operator may stop it as a precaution for lack of trust (Colonial Pipeline)."}]
   </script></div>
 </section>
 
@@ -709,11 +709,11 @@ code{color:var(--accent)}
 
   <h3>Independent tasks</h3>
   <div class="w-match" data-title="1. A device and its role"><script type="application/json">
-  [["PLC","Controller for turning the pump on and off according to pressure gauge"],["RTU","A device that transmits data from a remote station via radio / modem"],["HMI","Screen where the operator sees the process and gives commands"],["SCADA serveri","Collects data from all stations and provides central control"],["Historian","It keeps the pressure, the level, the flow rate for years."],["Engineer station (EWS)","Computer to change and load PLC program"]]
+  [["PLC","A controller that switches a pump on and off according to a pressure sensor"],["RTU","A device that transmits data from a remote station by radio/modem"],["HMI","The screen where an operator watches the process and gives commands"],["SCADA serveri","Collects data from all stations and provides central supervision"],["Historian","Stores pressure, level and flow readings for years"],["Engineering workstation (EWS)","A computer for changing and downloading the PLC program"]]
   </script></div>
 
   <div class="w-order" data-title="2. Purdue levels (from bottom to top)" data-desc="Order the levels from the physical process to the Internet."><script type="application/json">
-  ["0 valves and actuators (pump, valve)","1 PLC and RTU","2 SCADA and HMI","3 historian, engineer station","3.5 — IT/OT DMZ","45 Corporate IT and Internet"]
+  ["0 — sensors and actuators (pump, valve)","1 — PLC and RTU","2 — SCADA and HMI","3 — historian, engineering workstation","3.5 — IT/OT DMZ","4–5 — corporate IT and the Internet"]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. OT inventory: devices visible from the Internet" data-stdin="5\nPLC-1 1 yoq\nHMI-1 2 ha\nHistorian 3 yoq\nBilling 4 ha\nEWS 3 ha" data-rows="16" data-desc="n and n lines “nom daraja internet” (daraja 0–5, internet: ha/yoq). For every device at level 3 or below (OT) that is visible from the Internet, print in input order “XAVF: nom (daraja d) Internetdan ko‘rinadi”. At the end print “OT qurilmalar: x, IT qurilmalar: y”.">
@@ -757,10 +757,10 @@ print(f"OT qurilmalar: {ot}, IT qurilmalar: {it}")
 
   <h3>Independent tasks</h3>
   <div class="w-quiz" data-title="4. Scenario and the main way in"><script type="application/json">
-  [{"q":"Muhandis uyidan olib kelgan fleshkada PLC dasturining «yangilangan» versiyasi bor edi; EWS’ga ulangach, kontroller mantiqi o‘zgardi.","o":["Delivered by the receiving carrier (Stuxnet style)","Credential stuffing","DDoS","Veb-skimming"],"a":0,"e":"USB control, only signed/checked applications need to be downloaded."},
-   {"q":"The computers in the billing department were encrypted, the OT was isolated, but management decided to shut down the pumps.","o":["Emergency shutdown due to ransomware on your computer","Direct attack on the OT","Insayder sabotaji","Tabiiy ofat"],"a":0,"e":"Colonial Pipeline scenario: the damage is from lack of trust and a broken system of payments."},
-   {"q":"Simultaneously, the RTUs of 12 stations stopped responding and a loud noise was detected on the radio channel.","o":["Effect on communication channel (total)","Phishing","SQL in’ektsiya","Spyware"],"a":0,"e":"Distributed objects depend on the communication channel backup channel and need to be manually controlled."},
-   {"q":"The dismissed operator's account was not deleted, and he logged into the HMI remotely.","o":["Insider threats and weaknesses in account management","Worm","DDoS","Ta’minot zanjiri"],"a":0,"e":"The lifecycle of accounts is mandatory."}]
+  [{"q":"A flash drive an engineer brought from home held an “updated” version of the PLC program; after it was plugged into the EWS, the controller logic changed.","o":["Delivery via removable media (Stuxnet style)","Credential stuffing","DDoS","Veb-skimming"],"a":0,"e":"USB control is needed, and only signed/verified programs may be downloaded."},
+   {"q":"Computers in the billing department were encrypted; OT is isolated, but management decided to stop the pumps.","o":["Precautionary OT shutdown due to ransomware in IT","A direct attack on OT","Insayder sabotaji","Natural disaster"],"a":0,"e":"The Colonial Pipeline scenario: the damage comes from lack of trust and a non-working billing system."},
+   {"q":"The RTUs of 12 stations stopped responding at once, and strong noise was detected on the radio channel.","o":["An impact on the communication channel (jamming)","Phishing","SQL injection","Spyware"],"a":0,"e":"Distributed sites depend on the communication channel, so a backup channel and manual control are needed."},
+   {"q":"The account of a dismissed operator was not deleted, and he logged into the HMI remotely.","o":["Insider threat and weak account management","Worm","DDoS","Supply chain"],"a":0,"e":"An account life cycle process (hiring/leaving) is mandatory."}]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="5. Dangerous commands in Modbus logs" data-stdin="10.0.2.10 10.0.2.11\n20 80\n5\n08:00 10.0.2.10 3 0\n08:01 10.0.2.10 6 55\n08:02 10.0.9.99 6 60\n08:03 10.0.2.11 16 95\n08:04 10.0.9.99 3 0" data-rows="20" data-desc="Line 1 holds the sources allowed to write, line 2 the safe value range “min max”, line 3 n, then n lines “vaqt manba funksiya qiymat”. Only write commands (function 6 or 16) are checked: if the source is not allowed, print “BEGONA YOZISH: vaqt manba”, otherwise, if the value is outside the range, “XAVFLI QIYMAT: vaqt manba qiymat”. At the end print “Ogohlantirishlar: k”.">
@@ -831,8 +831,8 @@ else:
         print(f"Natija: uzilish {T - X:.1f} soat")
   </script></div>
   <div class="w-trials" data-title="Predict"><script type="application/json">
-  [{"t":"Tiklashni tezlashtirish","task":"<p>We reduced T from 24 to 12 hours in the default case (parallel recovery from offline backup).</p>","predict":{"q":"How long is the break?","o":["2 soat","12 soat","0","14 soat"],"a":0},"result":"12 − 10 = 2 soat","why":"The recovery time (RTO) and the reservoir work together: doubling the speed of recovery reduces downtime by a factor of 7."},
-   {"t":"Manually controlled exercise","task":"<p>Muntazam mashqlar tufayli qo‘lda boshqarish unumdorligi 40% dan 70% ga oshdi (T = 24).</p>","predict":{"q":"Natija?","o":["20 hours of backup, 4 hours of downtime","Uzilish yo‘q","Uzilish 14 soat","Zaxira cheksiz"],"a":0},"result":"The deficit is 300, the reserve is 20 hours, and there's a four-hour outage.","why":"A non-technical measure (people and process) drastically reduces the impact of a digital attack. Ukraine has restored power supply through manual control as of 2015."}]
+  [{"t":"Speeding up recovery","task":"<p>In the sample case we cut T from 24 to 12 hours (parallel recovery from an offline backup).</p>","predict":{"q":"How long will the outage be?","o":["2 hours","12 soat","0","14 soat"],"a":0},"result":"12 − 10 = 2 soat","why":"Recovery time (RTO) and the reserve (reservoir) work together: recovering twice as fast cut the outage 7 times."},
+   {"t":"Manual control drill","task":"<p>Thanks to regular drills, manual control productivity rose from 40% to 70% (T = 24).</p>","predict":{"q":"Natija?","o":["The reserve lasts 20 hours, the outage is 4 hours","There is no outage","The outage is 14 hours","The reserve is unlimited"],"a":0},"result":"Shortfall 300, reserve lasts 20 hours, outage 4 hours.","why":"A non-technical measure (people and process) sharply reduces the consequences of a digital attack. In Ukraine in 2015, too, power was restored through manual control."}]
   </script></div>
 
   <div class="table-wrap"><div class="cap">Table 9.3. Attack types and their impact on infrastructure</div>
@@ -904,31 +904,31 @@ else:
     function $(c){return w.querySelector(c);}
     var COST={ph:2,mfa:1,seg:3,usb:1,ids:3,bak:2,man:1}, tm=[];
     function D(){ var o={}; [].forEach.call(w.querySelectorAll('[data-d]'),function(x){o[x.getAttribute('data-d')]=x.checked;}); return o; }
-    function cost(){ var d=D(),s=0; for(var k in d) if(d[k]) s+=COST[k]; $('.a09-cost').textContent='The cost of the selected measures: '+s+' / 13 birlik'; }
+    function cost(){ var d=D(),s=0; for(var k in d) if(d[k]) s+=COST[k]; $('.a09-cost').textContent='Cost of the selected measures: '+s+' / 13 units'; }
     function plan(sc,d){
       var P=[], it=0, ot=0, otReached=false;
       function st(t,stop,why){ P.push([t,stop,why]); return stop; }
       if(sc===0){
-        if(st('Delivery: a letter to the billing agent with an invoice attachment',d.ph,d.ph?'The employee forwarded the email to security, and EDR blocked the app.':'The app is opened, the malware is launched.')) return [P,0,0];
-        st('Moving sideways: Spread across the IT network',false,'Administrator account data has been stolen.');
-        it=d.bak?12:72; st('Impact (IT): billing and mail encrypted',false,d.bak?'Oflayn zaxiradan '+it+' You can do it in an hour.':'Backup is encrypted Restore '+it+' soat+.');
-        if(st('Attempt to switch to IT → OT',d.seg,d.seg?'DMZ va xavfsizlik devori OT’ga yo‘l bermadi; OT ishlashda davom etmoqda.':'Flat network: SCADA servers are also encrypted.')){ ot=0; }
+        if(st('Delivery: an email with an “invoice” attachment to a billing employee',d.ph,d.ph?'The employee forwarded the email to the security team, and EDR blocked the attachment.':'The attachment was opened and the malware ran.')) return [P,0,0];
+        st('Lateral movement: spreading across the IT network',false,'Administrator credentials were stolen.');
+        it=d.bak?12:72; st('Impact (IT): billing and email were encrypted',false,d.bak?'From an offline backup, recovery is possible in '+it+' hours.':'Backups are encrypted too — recovery takes '+it+' soat+.');
+        if(st('Attempt to cross from IT to OT',d.seg,d.seg?'The DMZ and firewall did not let it into OT; OT keeps running.':'Flat network: the SCADA servers were encrypted too.')){ ot=0; }
         else { otReached=true; }
       } else if(sc===1){
-        if(st('Login: VPN contractor with your password',d.mfa,d.mfa?'Requested MFA The attacker was unable to log in.':'No MFA VPN session is opened.')) return [P,0,0];
-        if(st('Moving to the side: VPN → SCADA network',d.seg,d.seg?'VPN faqat DMZ’dagi jump-serverga ulanadi; SCADA’ga yo‘l yo‘q.':'The VPN will output directly to the OT network.')) return [P,0,0];
+        if(st('Initial access: a contractor\'s VPN with a leaked password',d.mfa,d.mfa?'MFA was requested — the attacker could not get in.':'No MFA — a VPN session was opened.')) return [P,0,0];
+        if(st('Lateral movement: VPN → SCADA network',d.seg,d.seg?'The VPN connects only to a jump server in the DMZ; there is no path to SCADA.':'The VPN leads straight into the OT network.')) return [P,0,0];
         otReached=true;
       } else {
-        if(st('Delivery: Fleshka is connected to the engineer station',d.usb,d.usb?'Unauthorized USB is blocked, file sent for verification.':'File moved to EWS.')) return [P,0,0];
+        if(st('Delivery: a flash drive was plugged into the engineering workstation',d.usb,d.usb?'The unauthorized USB was blocked and the file was sent for checking.':'The file was copied to the EWS.')) return [P,0,0];
         otReached=true;
       }
       if(otReached){
         var det=d.ids;
-        st('Ta’sir (OT): '+(sc===0?'SCADA/HMI is encrypted Operators Blind':'PLC setpoint/logic changed'),det, det?'OT IDS detected unusual commands, SOC terminated the session, and PLC values were restored.':'No anomaly detected The process is uncontrolled.');
+        st('Impact (OT): '+(sc===0?'SCADA/HMI encrypted — operators are “blind”':'PLC setpoints/logic were changed'),det, det?'The OT IDS detected unusual commands, the SOC cut the session and the PLC values were restored.':'No anomaly was noticed — the process is unmonitored.');
         if(det) ot=d.man?0:2; else ot=d.man?(d.bak?6:10):(d.bak?24:48);
-        st('Recover',!!(d.man||d.bak), (d.man?'Operators switched to manual control. ':'There is no manual control plan. ')+(d.bak?'PLC/SCADA configurations are restored from the offline copy.':'Configurations are being recreated manually.'));
+        st('Recover',!!(d.man||d.bak), (d.man?'The operators switched to manual control. ':'There is no manual control plan. ')+(d.bak?'PLC/SCADA configurations were restored from an offline copy.':'The configurations are being recreated by hand.'));
       }
-      if(sc===0 && d.seg && !otReached){ ot=d.man?0:8; st('Decision: Should I discontinue the AT for safety reasons?',d.man,d.man?'The OT is isolated, the computation is done manually You don\'t have to stop.':'No trust, no manual accounting plan Leadership '+ot+' hourly pump stops (Colonial Pipeline scenario).'); }
+      if(sc===0 && d.seg && !otReached){ ot=d.man?0:8; st('Decision: stop OT as a precaution?',d.man,d.man?'OT is running in isolation and billing is done by hand — no need to stop.':'No trust in the systems and no manual billing plan — management halted the pumps for '+ot+' hours as a precaution (the Colonial Pipeline scenario).'); }
       return [P,it,ot];
     }
     function run(){
@@ -937,7 +937,7 @@ else:
       box.innerHTML=P.map(function(p,i){ return '<div class="a09-st '+(p[1]?'stop':'pass')+'"><b>'+(i+1)+'. '+p[0]+'</b><br>'+(p[1]?':ik-ok: ':':ik-ogoh: ')+p[2]+'</div>'; }).join('');
       var S=box.querySelectorAll('.a09-st'); ['.a09-m1','.a09-m2','.a09-m3'].forEach(function(c){ $(c).textContent='…'; });
       [].forEach.call(S,function(s,i){ tm.push(setTimeout(function(){ s.classList.add('on'); },400*i+100)); });
-      tm.push(setTimeout(function(){ $('.a09-m1').textContent=r[1]?r[1]+' soat':'yo‘q'; $('.a09-m2').textContent=r[2]?r[2]+' soat':'yo‘q'; $('.a09-m3').textContent=r[2]?'≈120 ming kishi':'yo‘q'; },400*S.length+150));
+      tm.push(setTimeout(function(){ $('.a09-m1').textContent=r[1]?r[1]+' soat':'no'; $('.a09-m2').textContent=r[2]?r[2]+' soat':'no'; $('.a09-m3').textContent=r[2]?'≈120 thousand people':'no'; },400*S.length+150));
     }
     [].forEach.call(w.querySelectorAll('[data-d]'),function(x){ x.addEventListener('change',cost); });
     $('.a09-run').addEventListener('click',run); $('.a09-sc').addEventListener('change',run);
@@ -945,8 +945,8 @@ else:
   })();
   </script>
   <div class="w-trials" data-title="Experiment in the simulator"><script type="application/json">
-  [{"t":"Minimal byudjet","task":"<p>There are only four units. Try to find a set that doesn't make all three scenarios in the OT.</p>","predict":{"q":"Which set is better?","o":["MFA + USB controls and phishing exercises","OT IDS only","Offline backup only","Segmentation only + MFA"],"a":0},"result":"MFA (1) + USB (1) + phishing/EDR (2) = 4 birlik: uchala ssenariy ham birinchi bosqichda to‘xtaydi.","why":"These early, low-cost measures will break the kill chain from the beginning, but they're a layer: if an employee clicks anyway, then you need to have other layers (segmentation, monitoring, backups)."},
-   {"t":"Segmentatsiyasiz ransomware","task":"<p>Scenario 1: only offline backup and manual controls are enabled.</p>","predict":{"q":"Will there be a water outage?","o":["Yes, but only briefly (a few hours)","Yo‘q","48 soat","IT is not affected"],"a":0},"result":"The OS is also damaged, but the manual override and disconnection with backup are reduced by a few hours.","why":"Recovery measures reduce damage, but they don't stop the attack."}]
+  [{"t":"Minimal budget","task":"<p>You have only 4 units. Try to find a set that keeps all three scenarios from reaching OT.</p>","predict":{"q":"Which set is better?","o":["MFA + USB control + phishing drills","OT IDS only","Offline backup only","Segmentation + MFA only"],"a":0},"result":"MFA (1) + USB (1) + phishing/EDR (2) = 4 units: all three scenarios are stopped at the first stage.","why":"Cheap early-stage measures break the Kill Chain right at the start. But they are “one layer”: if an employee clicks anyway, the next layers (segmentation, monitoring, backup) are needed."},
+   {"t":"Ransomware without segmentation","task":"<p>Scenario 1: only offline backup and manual control are enabled.</p>","predict":{"q":"Will the water supply be interrupted?","o":["Yes, but briefly (a few hours)","No","48 soat","IT is not infected either"],"a":0},"result":"OT is infected too, but manual control and the backup shorten the outage to a few hours.","why":"Corrective measures reduce damage but do not stop the attack. The best result is preventive, detective and corrective measures together."}]
   </script></div>
 
   <h3>Comprehensive plan of measures</h3>
@@ -961,7 +961,7 @@ else:
     <tr><td>Recover</td><td>Offline backups (including PLC programs), manual operation drills</td><td>Recover</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="7. Measure → the Kill Chain stage it breaks"><script type="application/json">
-  [["Phishing exercises and email filter","Yetkazish"],["MFA for remote access","Entry (initial acquisition)"],["IT/OT segmentation and DMZ","Lateral movement"],["OT IDS and SOC monitoring","Early detection"],["Offline backup and manual management","Recover"],["USB nazorati","Delivery by Receivable Carrier"]]
+  [["Phishing drills and a mail filter","Yetkazish"],["MFA for remote access","Entry (initial access)"],["IT/OT segmentation and DMZ","Lateral movement"],["OT IDS and SOC monitoring","Early detection of impact"],["Offline backup and manual control","Recover"],["USB control","Delivery via removable media"]]
   </script></div>
 </section>
 
@@ -1032,11 +1032,11 @@ else:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"In the Purdue model, what is the location of the SCADA server and operator HMI?","o":["2-daraja","0-daraja","4-daraja","3.5 (DMZ)"],"a":0,"e":"Nazorat darajasi."},
-   {"q":"Which function codes in the modbus mean write to register?","o":["6 va 16","3 va 4","1 va 2","22 va 80"],"a":0,"e":"6 — bitta registr, 16 — bir nechta registrga yozish; 3 — o‘qish."},
-   {"q":"D = 800 m³/soat, qo‘lda boshqarish 50%, zaxira 2000 m³. Zaxira necha soatga yetadi?","o":["5 soat","2,5 soat","10 soat","4 soat"],"a":0,"e":"Taqchillik 400; 2000 / 400 = 5."},
-   {"q":"What's the best pair to restrict access through a contractor VPN?","o":["MFA and connect to jump-server in DMZ only","Longer password and antivirus","Move VPN to channel faster","Loglarni o‘chirish"],"a":0,"e":"Both entry and sideways movement are restricted."},
-   {"q":"What's the reason you can analyze sensor data in parallel across stations?","o":["Each station data is processed independently of the others","Stations send the same value","The median is not parallel","Reduce step is optional"],"a":0,"e":"Mustaqil bo‘laklar — map bosqichi; umumiy xulosa — reduce."}]
+  [{"q":"At which level of the Purdue model are the SCADA server and operator HMI?","o":["2-daraja","0-daraja","4-daraja","3.5 (DMZ)"],"a":0,"e":"Level of control."},
+   {"q":"Which Modbus function codes mean writing to a register?","o":["6 and 16","3 and 4","1 and 2","22 and 80"],"a":0,"e":"6 writes a single register, 16 writes several registers; 3 reads."},
+   {"q":"D = 800 m³/h, manual control 50%, reserve 2000 m³. For how many hours will the reserve last?","o":["5 soat","2,5 soat","10 soat","4 soat"],"a":0,"e":"Shortfall 400; 2000 / 400 = 5."},
+   {"q":"Which pair best restricts access through a contractor's VPN?","o":["MFA and connecting only to a jump server in the DMZ","A longer password and antivirus","Moving the VPN to a faster channel","Deleting the logs"],"a":0,"e":"Both the entry and lateral movement are restricted."},
+   {"q":"Why can sensor data be analyzed in parallel station by station?","o":["Each station's data is processed independently of the others","The stations send identical values","A median cannot be computed in parallel","The reduce stage is not required"],"a":0,"e":"Independent chunks are the map stage; the overall conclusion is reduce."}]
   </script></div>
 </section>
 
@@ -1059,7 +1059,7 @@ else:
   <p>Independent study topic from the course syllabus (8 hours): <b>“Data exchange and resource allocation in distributed systems”</b>.</p>
   <p>Complete it in connection with this practical class: for the critical infrastructure facility in your variant (1) place the assets by the Purdue model and describe how the distributed facilities (stations, substations) exchange data with the centre (protocols, channels, polling frequency); (2) analyse three attack scenarios using the Kill Chain; (3) calculate the impact of ransomware with reserves and manual operation; (4) propose how to allocate computing resources for parallel analysis of the sensor stream (dividing stations among workers, load balance, what happens if a worker fails); (5) draw up a plan of measures by NIST CSF.</p>
   <div class="w-variant" data-title="Individual task: a critical infrastructure facility"><script type="application/json">
-  ["Provincial electricity distribution enterprise (substations and dispatchers)","Urban heat supply (boilers and heating networks)","Magistral gas pipeline compressor stations","Metro (signaling and train control system)","Central control of railway stations and tracks","Airport (passenger systems and baggage line)","Provincial multidisciplinary hospital (medical equipment and information system)","Operator of mobile communication (base stations and core network)","Wastewater treatment plant","Gidroelektr stansiyasi","Grain elevator and flour mill (automated lines)","Bank processing center and ATM network"]
+  ["Regional power distribution company (substations and dispatch)","City district heating (boiler houses and heating networks)","Compressor stations of a trunk gas pipeline","Metro (signalling and train control system)","Centralized control of a railway station and its switches","Airport (passenger systems and baggage line)","Regional multidisciplinary hospital (medical devices and information system)","Mobile operator (base stations and core network)","Wastewater treatment plant","Gidroelektr stansiyasi","Grain elevator and flour mill (automated lines)","Bank processing center and ATM network"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1403,7 +1403,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

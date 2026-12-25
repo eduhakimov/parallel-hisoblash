@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"Masterworker (руководитель)","d":"Один узел (мастер) распределяет работу по частям и собирает результаты, остальные (работник) подсчитывают части."},
-   {"t":"Часть (chunk, partition)","d":"Часть данных, передаваемая работнику: строки файлов журналов, диапазон кандидатов паролей, набор изображений."},
-   {"t":"Передача сообщений","d":"Туги не имеют общей памяти, а скоординируются только с сетевыми сообщениями: send / receive, scatter / gather."},
-   {"t":"Сердечный ритм","d":"Тугун регулярно отправляет сообщение \"Я здесь\". Если не приходит в назначенное время, то считается, что он выключен."},
-   {"t":"Задержка и проницаемость","d":"α — har bir xabarning boshlang‘ich kechikishi (latency), β — kanal o‘tkazuvchanligi. Uzatish vaqti T = α + m/β."},
-   {"t":"Yuklamani muvozanatlash","d":"Распределение работы между работниками таким образом, чтобы никто не работал слишком много, когда другие заканчивают."},
-   {"t":"HMAC","d":"Kalitli xesh: <code>HMAC(K, xabar)</code>. Faqat kalit egasi to‘g‘ri teg hosil qila oladi — xabar yaxlitligi va manbasi tekshiriladi."},
-   {"t":"MITM (человек в середине)","d":"Злоумышленник может проникнуть в канал между двумя узлами, прочитать или изменить сообщения."}
+   {"t":"Master–worker (ведущий–исполнитель)","d":"Один узел (master) делит работу на фрагменты, раздаёт их и собирает результаты, остальные (worker) обрабатывают фрагменты."},
+   {"t":"Фрагмент (chunk, partition)","d":"Порция данных, выдаваемая исполнителю: строки лог-файла, диапазон паролей-кандидатов, набор изображений."},
+   {"t":"Обмен сообщениями (message passing)","d":"Узлы согласуются без общей памяти, только сетевыми сообщениями: send / receive, scatter / gather."},
+   {"t":"Сердцебиение (heartbeat)","d":"Узел регулярно отправляет короткое сообщение «я жив». Если оно не приходит в срок, узел считается вышедшим из строя."},
+   {"t":"Задержка и пропускная способность","d":"α — начальная задержка каждого сообщения (latency), β — пропускная способность канала. Время передачи T = α + m/β."},
+   {"t":"Yuklamani muvozanatlash","d":"Такое распределение работы между исполнителями, чтобы никто не работал долго после того, как остальные закончили."},
+   {"t":"HMAC","d":"Хеш с ключом: <code>HMAC(K, сообщение)</code>. Верный тег может создать только владелец ключа — проверяются целостность и источник сообщения."},
+   {"t":"MITM (человек посередине)","d":"Злоумышленник внедряется в канал между двумя узлами и читает или изменяет сообщения."}
   ]
   </script></div>
 </section>
@@ -675,10 +675,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">О Python в браузере</span><p>Python на этой странице (Pyodide) не может запускать настоящие потоки и процессы. Поэтому параллелизм мы <b>симулируем</b>: логика рабочих точно такая же, как на кластере, только выполняется по очереди. Инструкция по запуску настоящего параллельного кода на вашем компьютере дана в пункте 1.4.</p></div>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
-  [{"s":"Если ускорение в 4 одинаковых узла равняется 3,2, эффективность составляет 80%.","a":true,"e":"E = S/N = 3,2/4 = 0,8."},
-   {"s":"В распределенной системе узлы обмениваются данными через общую оперативную память.","a":false,"e":"Туганы - это отдельные компьютеры: только через сетевые сообщения."},
-   {"s":"В небольших сообщениях время передачи в основном определяется α (задержка).","a":true,"e":"Если m/β меньше, T ≈ α. Поэтому полезно отправлять меньшее количество больших сообщений вместо большего количества мелких."},
-   {"s":"Тег HMAC может считаться правильным даже для злоумышленника, который не знает ключа.","a":false,"e":"HMAC зависит от секретного ключа: создание действительного тега без ключа в настоящее время невозможно."}]
+  [{"s":"Если на 4 одинаковых узлах ускорение 3,2, то эффективность равна 80%.","a":true,"e":"E = S/N = 3,2/4 = 0,8."},
+   {"s":"В распределённой системе узлы обмениваются данными через общую RAM.","a":false,"e":"Узлы — отдельные компьютеры: только через сетевые сообщения."},
+   {"s":"Для малых сообщений время передачи определяется в основном α (задержкой).","a":true,"e":"Если m/β мало, то T ≈ α. Поэтому вместо множества мелких сообщений выгоднее отправлять меньше крупных."},
+   {"s":"Злоумышленник, не знающий ключа, тоже может правильно вычислить тег HMAC.","a":false,"e":"HMAC зависит от секретного ключа: без него создать верный тег практически невозможно."}]
   </script></div>
 </section>
 
@@ -745,7 +745,7 @@ print("k+ yadroli tugunlar:", sum(1 for _, y in tugunlar if y >= k))
   </script></div>
 
   <div class="w-match" data-title="Компонент → реальный инструмент"><script type="application/json">
-  [["Rejalashtiruvchi","Slurm, Kubernetes"],["Слой связи","MPI, gRPC, Кафка"],["Распределённое хранение","HDFS, Ceph"],["Identifikatsiya","Сертификаты Kerberos, PKI"],["Monitoring","Prometheus, SIEM"]]
+  [["Rejalashtiruvchi","Slurm, Kubernetes"],["Слой связи","MPI, gRPC, Kafka"],["Распределённое хранение","HDFS, Ceph"],["Identifikatsiya","Kerberos, сертификаты PKI"],["Monitoring","Prometheus, SIEM"]]
   </script></div>
 </section>
 
@@ -873,7 +873,7 @@ print(f"Jami: {bitta * k:.2f} ms")
       for(var i=0;i<4;i++){ var k=st.wk[i]; if(k.busy===-1 && !k.dead && st.queue.length){
         var c=null; for(var q=0;q<st.queue.length;q++){ if(!(st.suspect[i] && (cH.checked||cT.checked))){ c=q; break; } }
         if(c===null) continue; var ch=st.queue.splice(c,1)[0];
-        k.busy=ch; k.sent=st.t; send(-1,i,'task',ch,0); L('t='+st.t+'  bo‘lak '+(ch+1)+' → ishchi '+(i+1)); }
+        k.busy=ch; k.sent=st.t; send(-1,i,'task',ch,0); L('t='+st.t+'  фрагмент '+(ch+1)+' → исполнитель '+(i+1)); }
       }
     }
     function step(){
@@ -882,15 +882,15 @@ print(f"Jami: {bitta * k:.2f} ms")
       for(var j=st.msgs.length-1;j>=0;j--){ var m=st.msgs[j]; m.p+=1/22;
         var onW2=(m.from===1||m.to===1);
         if(onW2 && m.p>0.45 && !m.seen){ m.seen=true;
-          if(cT.checked) S('t='+st.t+' TLS yozuvi: '+tag(m.chunk*77+m.val+st.t)+tag(st.t*31)+'… (o‘qib bo‘lmaydi)');
-          else S('t='+st.t+' '+(m.kind==='task'?'VAZIFA bo‘lak='+(m.chunk+1):'NATIJA bo‘lak='+(m.chunk+1)+' shubhali='+m.val)+(cH.checked?' hmac='+m.tag:''));
-          if(cM.checked && m.kind==='res'){ m.tampered=true; m.val=0; S('   нападающий заменял результат на 0!'); }
+          if(cT.checked) S('t='+st.t+' TLS-запись: '+tag(m.chunk*77+m.val+st.t)+tag(st.t*31)+'… (не прочитать)');
+          else S('t='+st.t+' '+(m.kind==='task'?'ЗАДАНИЕ фрагмент='+(m.chunk+1):'РЕЗУЛЬТАТ фрагмент='+(m.chunk+1)+' shubhali='+m.val)+(cH.checked?' hmac='+m.tag:''));
+          if(cM.checked && m.kind==='res'){ m.tampered=true; m.val=0; S('   ↳ злоумышленник заменил результат на 0!'); }
         }
         if(m.p>=1){ st.msgs.splice(j,1); arrive(m); }
       }
       for(var i=0;i<4;i++){ var k=st.wk[i];
         if(k.busy>=0 && !k.dead && k.until && st.t>=k.until){ var ch=k.busy; k.until=0; send(i,-1,'res',ch,TRUE[ch]); k.busy=-2; }
-        if(k.busy>=0 && st.t-k.sent>SPEED[i]+44+40 && !st.done[k.busy]){ L('t='+st.t+'  ishchi '+(i+1)+' не ответил (нет сердечного ритма) → отмечен как мертвый, фрагмент '+(k.busy+1)+' qayta navbatga'); st.queue.push(k.busy); k.busy=-3; k.dead=true; }
+        if(k.busy>=0 && st.t-k.sent>SPEED[i]+44+40 && !st.done[k.busy]){ L('t='+st.t+'  ishchi '+(i+1)+' не отвечает (нет heartbeat) → помечен мёртвым, фрагмент '+(k.busy+1)+' снова в очередь'); st.queue.push(k.busy); k.busy=-3; k.dead=true; }
       }
       dispatch();
       if(!st.fin && Object.keys(st.done).length===8){ st.fin=true; finish(); }
@@ -899,35 +899,35 @@ print(f"Jami: {bitta * k:.2f} ms")
       if(m.kind==='task'){ var k=st.wk[m.to]; if(k.dead) return; k.until=st.t+SPEED[m.to]; return; }
       var k2=st.wk[m.from]; k2.busy=-1;
       if(m.tampered && (cH.checked||cT.checked)){
-        L('t='+st.t+'  ✗ ishchi '+(m.from+1)+' natijasi '+(cT.checked?'Из проверки целостности TLS':'HMAC tekshiruvidan')+' не прошел → отклонен, фрагмент '+(m.chunk+1)+' qayta navbatga');
+        L('t='+st.t+'  ✗ исполнитель '+(m.from+1)+' — результат '+(cT.checked?'Проверка целостности TLS':'HMAC tekshiruvidan')+' не пройдена → отклонено, фрагмент '+(m.chunk+1)+' снова в очередь');
         st.suspect[m.from]=true; st.queue.push(m.chunk); return;
       }
       if(st.done[m.chunk]) return;
-      st.done[m.chunk]=m.val; st.total+=m.val; L('t='+st.t+'  ✓ bo‘lak '+(m.chunk+1)+' natijasi: '+m.val+' (ishchi '+(m.from+1)+')');
+      st.done[m.chunk]=m.val; st.total+=m.val; L('t='+st.t+'  ✓ фрагмент '+(m.chunk+1)+' — результат: '+m.val+' (исполнитель '+(m.from+1)+')');
     }
     function finish(){
       var real=TRUE.reduce(function(a,b){return a+b;},0);
       var ok=st.total===real;
       res.style.border='1px solid '+(ok?'#34D399':'#FB7185');
-      res.textContent=(ok?'✓ To‘g‘ri: ':'✗ Noto‘g‘ri: ')+'jami shubhali yozuvlar = '+st.total+' (haqiqiy: '+real+'), vaqt = '+st.t+' takt. '+(ok?'':'Нападающий изменил результат и мастер этого не заметил Отпечатки атаки скрыты!');
+      res.textContent=(ok?'✓ Верно: ':'✗ Неверно: ')+'всего подозрительных записей = '+st.total+' (реально: '+real+'), vaqt = '+st.t+' тактов. '+(ok?'':'Злоумышленник исказил результат, а master этого не заметил — следы атаки скрыты!');
     }
-    function node(p,label,col,dead){ cx.fillStyle=dead?'rgba(251,113,133,.15)':'rgba(34,227,160,.12)'; cx.strokeStyle=dead?'#FB7185':col; cx.lineWidth=2; cx.beginPath(); cx.roundRect?cx.roundRect(p.x-48,p.y-20,96,40,10):cx.rect(p.x-48,p.y-20,96,40); cx.fill(); cx.stroke(); cx.fillStyle=dead?'#FB7185':col; cx.font='600 12px JetBrains Моно, монопространство'; cx.textAlign='center'; cx.fillText(label,p.x,p.y+4); }
+    function node(p,label,col,dead){ cx.fillStyle=dead?'rgba(251,113,133,.15)':'rgba(34,227,160,.12)'; cx.strokeStyle=dead?'#FB7185':col; cx.lineWidth=2; cx.beginPath(); cx.roundRect?cx.roundRect(p.x-48,p.y-20,96,40,10):cx.rect(p.x-48,p.y-20,96,40); cx.fill(); cx.stroke(); cx.fillStyle=dead?'#FB7185':col; cx.font='600 12px JetBrains Mono, monospace'; cx.textAlign='center'; cx.fillText(label,p.x,p.y+4); }
     function draw(){
       cx.clearRect(0,0,cv.width,cv.height);
       for(var i=0;i<4;i++){ cx.strokeStyle=(i===1&&cM.checked)?'rgba(251,113,133,.6)':'rgba(255,255,255,.18)'; cx.setLineDash(cT.checked?[]:[5,4]); cx.lineWidth=cT.checked?2.5:1.5; cx.beginPath(); cx.moveTo(M.x+48,M.y); cx.lineTo(WK[i].x-48,WK[i].y); cx.stroke(); }
       cx.setLineDash([]);
       node(M,'MASTER','#38BDF8',false);
       for(var j=0;j<4;j++){ var k=st?st.wk[j]:{}; node(WK[j],'ishchi '+(j+1)+(k.busy>=0&&k.until?' …':''),'#22E3A0',k.dead); }
-      if(cM.checked){ cx.fillStyle='#FB7185'; cx.font='700 12px JetBrains Моно, монопространство'; cx.textAlign='center'; cx.fillText('MITM',ATT.x,ATT.y-8); cx.beginPath(); cx.arc(ATT.x,ATT.y+4,7,0,7); cx.fill(); }
+      if(cM.checked){ cx.fillStyle='#FB7185'; cx.font='700 12px JetBrains Mono, monospace'; cx.textAlign='center'; cx.fillText('MITM',ATT.x,ATT.y-8); cx.beginPath(); cx.arc(ATT.x,ATT.y+4,7,0,7); cx.fill(); }
       if(st) st.msgs.forEach(function(m){ var a=pos(m.from), b=pos(m.to), ax=m.from<0?a.x+48:a.x-48, bx=m.to<0?b.x+48:b.x-48, x=ax+(bx-ax)*m.p, y=a.y+(b.y-a.y)*m.p;
         cx.fillStyle=m.kind==='task'?'#38BDF8':(m.tampered?'#FB7185':'#22E3A0'); cx.beginPath(); cx.arc(x,y,6,0,7); cx.fill();
         if(cT.checked){ cx.strokeStyle='#FBBF24'; cx.lineWidth=1.5; cx.stroke(); } });
       cx.fillStyle='#6B8880'; cx.font='11px JetBrains Mono, monospace'; cx.textAlign='left';
-      cx.fillText('takt: '+(st?st.t:0)+'   navbatda: '+(st?st.queue.length:8)+'   tayyor: '+(st?Object.keys(st.done).length:0)+'/8',12,292);
-      cx.fillText('● Задача ● Результат ● Нарушение',12,18);
+      cx.fillText('такт: '+(st?st.t:0)+'   в очереди: '+(st?st.queue.length:8)+'   готово: '+(st?Object.keys(st.done).length:0)+'/8',12,292);
+      cx.fillText('● задание  ● результат  ● искажено',12,18);
     }
     function loop(){ step(); draw(); if(!st.fin && st.t<2000) raf=requestAnimationFrame(loop); else raf=null; }
-    w.querySelector('.a01-go').addEventListener('click',function(){ reset(); L('Начата работа: 8 блоков, 4 рабочих'+(cH.checked?', HMAC yoqilgan':'')+(cT.checked?', TLS yoqilgan':'')); dispatch(); raf=requestAnimationFrame(loop); });
+    w.querySelector('.a01-go').addEventListener('click',function(){ reset(); L('Работа начата: 8 фрагментов, 4 исполнителя'+(cH.checked?', HMAC включён':'')+(cT.checked?', TLS включён':'')); dispatch(); raf=requestAnimationFrame(loop); });
     w.querySelector('.a01-rs').addEventListener('click',reset);
     [cF,cM,cH,cT].forEach(function(c){ c.addEventListener('change',function(){ if(!raf) draw(); }); });
     reset();
@@ -967,9 +967,9 @@ mpiexec -n 4 python mpi_log.py</pre></div>
   <div class="callout warn"><span class="ct">Внимание</span><p>Ускорение в результате может оказаться намного меньше P: копирование данных в процессы (сериализация) тоже занимает время. Это эффект Амдала на практике — измерьте и запишите в отчёт.</p></div>
 
   <div class="w-trials" data-title="Проверьте в симуляторе: сначала прогноз"><script type="application/json">
-  [{"t":"Ishchi 3 o‘chadi","task":"<p>Включите и запустите только \"Работник 3 увольняется\".</p>","predict":{"q":"Каков будет конечный результат?","o":["Верно, но позже","Noto‘g‘ri","Tizim to‘xtaydi","Tezroq"],"a":0},"result":"В результате, конечно же, у нас появилось больше времени.","why":"Мастер перераспределил блок по истечении тайм-аута. Сила распределенной системы выдерживание частичных сбоев."},
-   {"t":"MITM, himoyasiz","task":"<p>Включите только MITM.</p>","predict":{"q":"Заметит ли Мастер нарушение?","o":["Нет, принимается неправильное суммирование","Ha, darhol","Ishchi 2 o‘chadi","Результат удвоен"],"a":0},"result":"Меньше всего нападающий оставил свой след.","why":"Никаких проверок качества: мастер доверяет любому числу."},
-   {"t":"MITM + HMAC","task":"<p>Включите MITM и HMAC.</p>","predict":{"q":"Что видит Снифер?","o":["Открытый текст + hmac тег","Только зашифрованные записи","Hech narsa","Faqat vazifalar"],"a":0},"result":"Данные будут по-прежнему открыты, но искаженный результат будет отклонен.","why":"HMAC подтверждает целостность и источник, а не конфиденциальность."}]
+  [{"t":"Отказ исполнителя 3","task":"<p>Включите только «Исполнитель 3 выходит из строя» и запустите.</p>","predict":{"q":"Каким будет итоговый результат?","o":["Верным, но позже","Неверным","Система встанет","Быстрее"],"a":0},"result":"Результат верный, время увеличилось.","why":"По истечении тайм-аута master заново выдал фрагмент. Сила распределённой системы — устойчивость к частичным отказам."},
+   {"t":"MITM без защиты","task":"<p>Включите только MITM.</p>","predict":{"q":"Заметит ли master искажение?","o":["Нет, примет неверный итог","Да, сразу","Отключится исполнитель 2","Результат удвоится"],"a":0},"result":"Итог меньше настоящего — злоумышленник «спрятал» свои следы.","why":"Проверки целостности нет: master верит любому пришедшему числу."},
+   {"t":"MITM + HMAC","task":"<p>Включите MITM и HMAC.</p>","predict":{"q":"Что видно в сниффере?","o":["Открытый текст + тег hmac","Только зашифрованные записи","Ничего","Только задания"],"a":0},"result":"Данные по-прежнему видны открыто, но искажённый результат отклоняется.","why":"HMAC подтверждает целостность и источник, но не конфиденциальность. Для неё нужно шифрование (TLS)."}]
   </script></div>
 
   <h3>Самостоятельные задания (1.4)</h3>
@@ -1103,7 +1103,7 @@ print(f"Mavjudlik: {tirik * 100 // n}%")
   </script></div>
 
   <div class="w-order" data-title="Порядок безопасного добавления узла" data-desc="Расположите по порядку шаги безопасного добавления нового рабочего узла в кластер."><script type="application/json">
-  ["Обновление всей ОС и использование безопасных настроек по умолчанию","Выпуск персонального ключа и сертификата (PKI) для тумана","Подключение к мастеру через mTLS для аутентификации","Присвоение наименее привилегированной роли (только собственная часть)","Подключить агент мониторинга и проверить сердцебиение","Сравнение результата задачи испытания с результатом другого узла"]
+  ["Обновить ОС узла и применить эталон безопасной конфигурации","Выпустить для узла закрытый ключ и сертификат (PKI)","Подключиться к master по mTLS и пройти аутентификацию","Дать роль с минимальными привилегиями (только свой фрагмент)","Подключить агент мониторинга и проверить heartbeat","Сравнить результат тестового задания с результатом другого узла"]
   </script></div>
 </section>
 
@@ -1156,11 +1156,11 @@ print(f"Qayta hisoblash kerak: {len(rad)} ta bo‘lak")
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Если мы распределим 13 элементов по 4 рабочим блокам, то получим следующие размеры кусков:","o":["4, 3, 3, 3","3, 3, 3, 4","4, 4, 4, 1","3, 3, 3, 3"],"a":0,"e":"divmod(13, 4) = (3, 1): birinchi ishchi 4 ta, qolganlari 3 tadan."},
-   {"q":"α = 1 ms, β = 100 MB/s, m = 50 MB. Uzatish vaqti:","o":["501 ms","51 ms","0,5 ms","5001 ms"],"a":0,"e":"1 + 50/100·1000 = 501 ms."},
-   {"q":"Какая особенность в симуляторе, находящаяся в режиме MITM + HMAC, все еще нарушена?","o":["Конфиденциальность","Yaxlitlik","Mavjudlik","Hech biri"],"a":0,"e":"HMAC обеспечивает целостность, но сообщениям нужен TLS для открытой конфиденциальности."},
-   {"q":"Какую функцию выполняет сердечный ритм?","o":["Наличие (обнаружение и восстановление)","Конфиденциальность","Autentiklik","Неотказуемость"],"a":0,"e":"Чтобы определить, что не работает и перераспределить задачу."},
-   {"q":"Сотрудник с поврежденным, но правильным сертификатом отправил поддельный результат.","o":["Перерасчет результата у другого самостоятельного работника","TLS","HMAC","Heartbeat"],"a":0,"e":"Если заражен сам работник, защита каналов не поможет требуется повторная проверка (T7)."}]
+  [{"q":"Если 13 элементов распределить блоками на 4 исполнителей, размеры фрагментов:","o":["4, 3, 3, 3","3, 3, 3, 4","4, 4, 4, 1","3, 3, 3, 3"],"a":0,"e":"divmod(13, 4) = (3, 1): первому исполнителю 4, остальным по 3."},
+   {"q":"α = 1 мс, β = 100 МБ/с, m = 50 МБ. Время передачи:","o":["501 ms","51 ms","0,5 ms","5001 ms"],"a":0,"e":"1 + 50/100·1000 = 501 ms."},
+   {"q":"Какое свойство в режиме MITM + HMAC симулятора всё ещё нарушено?","o":["Конфиденциальность","Yaxlitlik","Mavjudlik","Hech biri"],"a":0,"e":"HMAC даёт целостность, но сообщения открыты — для конфиденциальности нужен TLS."},
+   {"q":"Какому свойству в основном служит механизм heartbeat?","o":["Доступность (обнаружение отказа и восстановление)","Конфиденциальность","Autentiklik","Неотказуемость"],"a":0,"e":"Чтобы обнаружить отказ узла и заново распределить задачу."},
+   {"q":"Заражённый исполнитель с настоящим сертификатом прислал ложный результат. Какая мера поможет?","o":["Пересчитать на другом независимом исполнителе и сравнить","TLS","HMAC","Heartbeat"],"a":0,"e":"Если заражён сам исполнитель, защита канала не поможет — нужна повторная проверка (T7)."}]
   </script></div>
 </section>
 
@@ -1187,7 +1187,7 @@ print(f"Qayta hisoblash kerak: {len(rad)} ta bo‘lak")
     <li>Сформулируйте для системы не менее 6 проверяемых требований безопасности (как в таблице 1.4).</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание"><script type="application/json">
-  ["Кластер анализа лога для системы HEMIS Университета (3 работника)","Служба выявления мошенничества банка: проверка транзакций в реальном времени","Система видеонаблюдения города: камеры → вычислительные узлы → центр","Кластер по обработке заказов на День скидок онлайн-магазина","Ферма проверки файлов в облаке от Antivirus","Провайдерские узлы фильтрации трафика DDoS","Аудит паролей в кластере GPU (проверка устойчивости корпоративных паролей)","Медицинский центр: распределенное хранение данных пациента","Шлюз электронной почты: кластер фильтров спама и фишинга","Криптовалютная биржа: книга заказов и услуги кошелька","Davlat portali (my.gov.uz kabi): autentifikatsiya va xizmatlar tugunlari","Научно-вычислительный кластер (Slurm): выполнение задач студентов"]
+  ["Кластер анализа логов для системы HEMIS университета (3 исполнителя)","Служба выявления мошенничества банка: проверка транзакций в реальном времени","Городская система видеонаблюдения: камеры → вычислительные узлы → центр","Кластер обработки заказов интернет-магазина в день распродаж","Ферма облачной проверки файлов антивирусной компании","Узлы провайдера для фильтрации DDoS-трафика","Аудит паролей на GPU-кластере (проверка стойкости паролей компании)","Медицинский центр: распределённое хранение данных пациентов","Почтовый шлюз: кластер фильтров спама и фишинга","Криптовалютная биржа: книга заявок и сервисы кошельков","Государственный портал (вроде my.gov.uz): узлы аутентификации и услуг","Кластер научных вычислений (Slurm): выполнение задач студентов"]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1531,7 +1531,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

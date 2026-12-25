@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "pth", "title": "区块链技术入门", "lead": "同一本账簿同时在一千台计算机上记录，而要改动其中一个数字需要超过全世界一半的算力——这就是区块链。本讲你将学习区块链如何诞生、有哪些类型和层次、区块与交易如何连接成哈希链，以及这项技术能抵御哪些攻击、又对哪些攻击脆弱。每一步你都会在模拟器中看到并行与分布式计算如何工作。", "duration": "2 个学时（80 分钟）", "goals": ["给区块链下定义，并解释它从 1991 年时间戳构想到 Bitcoin 和 Ethereum 的发展阶段", "从特性和应用场景两方面比较公有链、私有链、联盟链和混合链", "解释区块头字段、Merkle 根和交易的生命周期，并用 Python 构建哈希链", "计算 Proof of Work 挖矿如何通过在工作单元之间划分 nonce 范围实现并行化，以及 Amdahl 定律给出的上限", "评估 51 % 攻击、双重支付、Sybil 攻击和智能合约漏洞等威胁，并用中本聪公式计算攻击成功的概率", "批判性地评估区块链的实际应用领域与前景（扩容、量子威胁、能源）"], "plan": ["区块链技术的概念、起源与发展历史", "区块链的主要特性、类型与体系结构", "区块、交易与分布式账本的工作机制", "区块链技术的安全特性、应用领域与发展前景"], "file": "05_Blokcheyn_texnologiyasiga_kirish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "pth", "title": "区块链技术入门", "lead": "同一本账簿同时在一千台计算机上记录，而要改动其中一个数字需要超过全世界一半的算力——这就是区块链。本讲你将学习区块链如何诞生、有哪些类型和层次、区块与交易如何连接成哈希链，以及这项技术能抵御哪些攻击、又对哪些攻击脆弱。每一步你都会在模拟器中看到并行与分布式计算如何工作。", "duration": "2课时（80分钟）", "goals": ["给区块链下定义，并解释它从 1991 年时间戳构想到 Bitcoin 和 Ethereum 的发展阶段", "从特性和应用场景两方面比较公有链、私有链、联盟链和混合链", "解释区块头字段、Merkle 根和交易的生命周期，并用 Python 构建哈希链", "计算 Proof of Work 挖矿如何通过在工作单元之间划分 nonce 范围实现并行化，以及 Amdahl 定律给出的上限", "评估 51 % 攻击、双重支付、Sybil 攻击和智能合约漏洞等威胁，并用中本聪公式计算攻击成功的概率", "批判性地评估区块链的实际应用领域与前景（扩容、量子威胁、能源）"], "plan": ["区块链技术的概念、起源与发展历史", "区块链的主要特性、类型与体系结构", "区块、交易与分布式账本的工作机制", "区块链技术的安全特性、应用领域与发展前景"], "file": "05_Blokcheyn_texnologiyasiga_kirish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"Blokcheyn (blockchain)","d":"区块是通过加密哈希连接的分布式目录，在多个节点上复制并由共识更新."},
-   {"t":"分布式目录 （DLT）","d":"区块链是一种DLT，它是对多个独立的节点进行同步存储的记录库."},
-   {"t":"Kriptografik xesh","d":"从任意长度的数据中生成固定的长度指纹的一边函数 （例如，SHA-256  256位）."},
-   {"t":"区块标题","d":"版本，前面的区块，默克尔根，时间符号，复杂度和nonsense字段. 这就是被除的部分."},
-   {"t":"Merkle 树","d":"一个二元树，它可以将两个交易散列连接到一个根的散列中. 改变一个交易就会改变根."},
-   {"t":"Nonce","d":"一次性数. 在 PoW 中，挖掘者会不断地更改 nonce 直到 header hash 满足了需求."},
-   {"t":"Konsensus","d":"不信任的节点在一个统一的注册表状态下达成协议： PoW，PoS，PBFT等."},
-   {"t":"工作证明 （PoW）","d":"工作证明：加块权限授予了完成大计算 （发现子哈希） 的键."},
-   {"t":"Mempool","d":"交易正在等待确认. 每个节点都有自己的 mempool."},
-   {"t":"智能合约 （smart contract） 的使用","d":"它可以存储在区块链上，并在满足条件时自动启动.以太坊推广了这个想法."}
+   {"t":"Blokcheyn (blockchain)","d":"一种分布式账本：区块通过密码学哈希依次链接，在众多节点上复制，并经共识更新。"},
+   {"t":"分布式账本（DLT）","d":"在多个独立节点上同步保存的记录数据库。区块链是DLT的一种。"},
+   {"t":"Kriptografik xesh","d":"从任意长度数据生成固定长度“指纹”的单向函数（如SHA-256——256位）。"},
+   {"t":"区块头（header）","d":"由版本、前一区块哈希、Merkle根、时间戳、难度和nonce字段组成的部分。被哈希的正是它。"},
+   {"t":"Merkle 树","d":"把交易哈希两两哈希、汇成一个根哈希的二叉树。任一交易改变，根就改变。"},
+   {"t":"Nonce","d":"“只使用一次的数”。在PoW中，矿工不断改变nonce，直到区块头哈希满足要求。"},
+   {"t":"Konsensus","d":"互不信任的节点就账本唯一状态达成一致的规则：PoW、PoS、PBFT等。"},
+   {"t":"工作量证明（Proof of Work，PoW）","d":"证明自己做了工作：添加区块的权利归属于完成大量计算（找到合适哈希）的节点。"},
+   {"t":"Mempool","d":"等待确认的交易“队列”。每个节点都有自己的mempool。"},
+   {"t":"智能合约（smart contract）","d":"存放在区块链上、条件满足时自动执行的程序。Ethereum使这一思想广为普及。"}
   ]
   </script></div>
 </section>
@@ -708,10 +708,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="快速检查：主题5.1"><script type="application/json">
-  [{"s":"在比特币出现之前，人们开始使用哈希链来记录时间.","a":true,"e":"哈伯和Stornetta在1991年发表了一篇关于比特币的文章."},
-   {"s":"区块链使得数据无法被物理地改变.","a":false,"e":"这种改变是可以的，但是它会被发现，需要大量计算或投资才能让网络接受."},
-   {"s":"问题在于，数字数据很容易被复制.","a":true,"e":"因此，交易的顺序应该是相同的."},
-   {"s":"在2022年，以太坊将从权益证明 （Proof of Stake） 转变为工作证明 （Proof of Work）.","a":false,"e":"相反，它从PoW转变为POS."}]
+  [{"s":"哈希链的思想早在Bitcoin之前很久就已提出，用于给文档加盖时间戳。","a":true,"e":"Haber和Stornetta，1991年。Bitcoin论文引用了他们的工作。"},
+   {"s":"区块链使修改数据在物理上成为不可能。","a":false,"e":"可以修改，但会被发现；要让网络接受，需要极大的算力或抵押。"},
+   {"s":"双重支付问题源于数字数据极易复制。","a":true,"e":"因此交易顺序必须对所有人一致。"},
+   {"s":"2022年Ethereum从Proof of Stake转向了Proof of Work。","a":false,"e":"恰恰相反：“The Merge”使其从PoW转为PoS。"}]
   </script></div>
 </section>
 
@@ -761,7 +761,7 @@ code{color:var(--accent)}
   <p>并行性在网络层表现得最明显：新区块到达时，每个节点会对其中数千个交易签名<b>彼此独立地</b>进行验证——这项任务的速度随核心数量几乎线性提升。Bitcoin Core 这样的客户端也用多个线程执行脚本和签名验证。</p>
 
   <div class="w-match" data-title="场景与区块链类型"><script type="application/json">
-  [["任何人都可以挖掘的加密货币","Ochiq (public)"],["10家银行的互换账目","Konsorsium"],["一个工厂的内部审计期刊","Xususiy (private)"],["医生记录是封闭的，他们的表格是开放的.","Gibrid"]]
+  [["任何人都能当矿工的加密货币","公开（public）"],["10家银行之间的结算账本","Konsorsium"],["一家工厂的内部审计日志","Xususiy (private)"],["医生记录不公开，其哈希值放在公共网络上","Gibrid"]]
   </script></div>
 </section>
 
@@ -843,7 +843,7 @@ for i, data in enumerate(bloklar, 1):
     function R(x,n){return (x>>>n)|(x<<(32-n))}
     function sha(s){var m=new TextEncoder().encode(s),l=m.length,n=((l+72)>>6)<<6,B=new Uint8Array(n);B.set(m);B[l]=128;var dv=new DataView(B.buffer);dv.setUint32(n-4,(l*8)>>>0);dv.setUint32(n-8,Math.floor(l/536870912));var H=HH.slice(),W=new Array(64);for(var o=0;o<n;o+=64){for(var t=0;t<16;t++)W[t]=dv.getUint32(o+t*4);for(t=16;t<64;t++){var x=W[t-15],y=W[t-2];W[t]=(W[t-16]+(R(x,7)^R(x,18)^(x>>>3))+W[t-7]+(R(y,17)^R(y,19)^(y>>>10)))|0}var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];for(t=0;t<64;t++){var T1=(h+(R(e,6)^R(e,11)^R(e,25))+((e&f)^(~e&g))+KK[t]+W[t])|0,T2=((R(a,2)^R(a,13)^R(a,22))+((a&b)^(a&c)^(b&c)))|0;h=g;g=f;f=e;e=(d+T1)|0;d=c;c=b;b=a;a=(T1+T2)|0}H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}return H.map(function(v){return ('00000000'+(v>>>0).toString(16)).slice(-8)}).join('')}
     window.m05sha=sha;
-    var ASL=['创始人：安迪日区块链俱乐部成立','Ali -> Vali: 5 tanga','Vali -> Gul: 2 tanga','Gul -> Ali: 1 tanga'];
+    var ASL=['创世区块：安集延区块链俱乐部成立','Ali -> Vali: 5 tanga','Vali -> Gul: 2 tanga','Gul -> Ali: 1 tanga'];
     var B=[], urinish=0, D='000', ORIG='';
     function hb(i){var p=i?B[i-1].hash:'0'.repeat(64);B[i].prev=p;B[i].hash=sha(i+p+B[i].data+B[i].nonce);}
     function mine(i){var n=0;hb(i);var p=B[i].prev;while(true){var h=sha(i+p+B[i].data+n);urinish++;if(h.indexOf(D)===0){B[i].nonce=n;B[i].hash=h;return n+1}n++}}
@@ -852,7 +852,7 @@ for i, data in enumerate(bloklar, 1):
     function ok(i){return B[i].hash.indexOf(D)===0}
     function render(){
       var row=w.querySelector('.m05-row');
-      row.innerHTML=B.map(function(b,i){return '<div class="m05-b" data-i="'+i+'"><h5>Blok #'+i+'</h5><label>Ma’lumot</label><textarea data-i="'+i+'"></textarea><label>Oldingi xesh</label><div class="m05-v m05-p"></div><label>Nonce</label><div class="m05-v m05-n"></div><label>Xesh</label><div class="m05-v m05-h"></div><button type="button" class="btn sm m05-mine" data-i="'+i+'" style="margin-top:8px">Qazish</button></div>'}).join('');
+      row.innerHTML=B.map(function(b,i){return '<div class="m05-b" data-i="'+i+'"><h5>Blok #'+i+'</h5><label>数据</label><textarea data-i="'+i+'"></textarea><label>Oldingi xesh</label><div class="m05-v m05-p"></div><label>Nonce</label><div class="m05-v m05-n"></div><label>Xesh</label><div class="m05-v m05-h"></div><button type="button" class="btn sm m05-mine" data-i="'+i+'" style="margin-top:8px">挖矿</button></div>'}).join('');
       row.querySelectorAll('textarea').forEach(function(t){t.value=B[+t.getAttribute('data-i')].data});
       upd();
     }
@@ -861,10 +861,10 @@ for i, data in enumerate(bloklar, 1):
       w.querySelectorAll('.m05-b').forEach(function(el){var i=+el.getAttribute('data-i'),b=B[i],good=ok(i)&&(buz<0);if(!ok(i)&&buz<0)buz=i;el.classList.toggle('bad',!good);
         el.querySelector('.m05-p').textContent=b.prev.slice(0,20)+'…';el.querySelector('.m05-n').textContent=b.nonce;var h=el.querySelector('.m05-h');h.textContent=b.hash.slice(0,24)+'…';h.classList.toggle('bad',!ok(i));});
       var last=B[B.length-1].hash, log='';
-      if(buz<0&&last===ORIG) log='链条是可以用的.最后的哈希为： '+last.slice(0,16)+'…\nTugun B va tugun C nusxalari bilan mos: ha (3 tugundan 3 tasi kelishgan).';
-      else if(buz<0) log='您的链条是自行生成的 （最后一个哈希： '+last.slice(0,16)+'…), lekin tugun B va tugun C dagi nusxa boshqa.\nKo‘pchilik (2 tugun) asl tarixni saqlaydi — sizning versiyangiz rad etiladi. Yolg‘iz o‘zgartirish yetarli emas: tarmoq ko‘pchiligini «yengish» kerak.';
-      else log='Zanjir #'+buz+'-blokdan boshlab BUZILGAN: shu blok va undan keyingi barcha bloklar rad etiladi.\nTugun B va tugun C nusxasidagi oxirgi xesh boshqa — tarmoq sizning versiyangizni qabul qilmaydi.';
-      log+='\nSiz bajargan qazish urinishlari (SHA-256 hisoblari): '+urinish.toLocaleString('ru-RU');
+      if(buz<0&&last===ORIG) log='链有效。最后的哈希： '+last.slice(0,16)+'…\n与节点B和节点C的副本一致：是（3个节点中3个达成一致）。';
+      else if(buz<0) log='您的链本身是有效的（最后的哈希： '+last.slice(0,16)+'…），但节点B和节点C上的副本不同。\n多数节点（2个）保存着原始历史——您的版本会被拒绝。单独修改是不够的：必须“战胜”网络中的多数。';
+      else log='链 #'+buz+'号区块起链已损坏：该区块及其后的所有区块都被拒绝。\n节点B和节点C副本上的最后哈希不同——网络不会接受您的版本。';
+      log+='\n您进行的挖矿尝试次数（SHA-256计算）： '+urinish.toLocaleString('ru-RU');
       w.querySelector('.m05-log').textContent=log;
     }
     w.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA'){B[+e.target.getAttribute('data-i')].data=e.target.value;upd();}});
@@ -887,7 +887,7 @@ for i, data in enumerate(bloklar, 1):
     <li><div class="st-title">接受与确认</div><p>节点验证区块后将其添加到链的末端。之后每增加一个区块，就多一次“确认”（confirmation）。对大额交易通常要等待若干次确认。</p></li>
   </ol>
   <div class="w-order" data-title="将交易的流转步骤排序"><script type="application/json">
-  ["钱包使用私钥签署交易","交易在 P2P 网络上传播","团队检查签名和资产负债表并添加到mempool","挖掘者选择交易，然后计算默克尔根","挖掘器找到一个合适的块并将其分发","子检查块并将其加入链"]
+  ["钱包用私钥对交易签名","交易在P2P网络中传播","节点验证签名和余额后将其放入mempool","矿工挑选交易并计算Merkle根","矿工找到合适的nonce并广播区块","节点验证区块并将其接入链中"]
   </script></div>
 
   <h3>Merkle 树</h3>
@@ -978,18 +978,18 @@ for i in range(1, n + 1):
       var d=q('.m05-d').value, W=+q('.m05-W').value, z=+q('.m05-z').value, s=+q('.m05-s').value, pre='0'.repeat(z), n=0, h;
       while(true){h=sha(d+n); if(h.indexOf(pre)===0) break; n++; if(n>3000000) break;}
       var win=n%W, rounds=Math.floor(n/W)+1, html='';
-      for(var i=0;i<W;i++){var done=Math.floor(n/W)+(i<=win?1:0);html+='<div class="m05-w'+(i===win?' win':'')+'"><span>ishchi '+(i+1)+'</span><div class="m05-tr"><div class="m05-fl" data-p="'+(done/rounds*100)+'"></div></div><span>'+done+' xesh</span></div>';}
+      for(var i=0;i<W;i++){var done=Math.floor(n/W)+(i<=win?1:0);html+='<div class="m05-w'+(i===win?' win':'')+'"><span>工作进程 '+(i+1)+'</span><div class="m05-tr"><div class="m05-fl" data-p="'+(done/rounds*100)+'"></div></div><span>'+done+' xesh</span></div>';}
       q('.m05-ws').innerHTML=html;
       requestAnimationFrame(function(){setTimeout(function(){w.querySelectorAll('.m05-fl').forEach(function(f){f.style.transition='width 1.2s linear';f.style.width=f.getAttribute('data-p')+'%';});},30);});
       var amd=1/(s+(1-s)/W);
-      q('.m05-out').textContent='Topilgan nonce: '+n+'   xesh: '+h.slice(0,20)+'…\nG‘olib: ishchi '+(win+1)+' (nonce mod W = '+win+')\nKetma-ket izlash: '+(n+1)+' qadam   |   Parallel: '+rounds+' qadam (har qadamda W ta xesh bir vaqtda)\nIdeal tezlanish ≈ '+((n+1)/rounds).toFixed(2)+' marta   |   Amdal bo‘yicha (s = '+(s*100)+' %): '+amd.toFixed(2)+' marta\nJami bajarilgan ish o‘zgarmadi — ish taqsimlandi, vaqt qisqardi.';
+      q('.m05-out').textContent='找到的nonce： '+n+'   xesh: '+h.slice(0,20)+'…\n胜出者：工作单元 '+(win+1)+' (nonce mod W = '+win+')\n串行搜索： '+(n+1)+' 步   |   并行： '+rounds+' 步（每步同时计算W个哈希）\n理想加速比 ≈ '+((n+1)/rounds).toFixed(2)+' 倍   |   按阿姆达尔定律（s = '+(s*100)+' %): '+amd.toFixed(2)+' 倍\n完成的总工作量没有变化——工作被分摊，时间缩短了。';
     });
   })();
   </script>
   <div class="w-trials" data-title="竞赛实验"><script type="application/json">
-  [{"t":"工作人员增加一倍","task":"<p>«blok-7», 3 ta nol, s = 0 %. W = 4 va W = 8 bilan ishga tushiring.</p>","predict":{"q":"如何改变并行步数？","o":["大约减小一倍","O‘zgarmaydi","增加一倍","Nolga tushadi"],"a":0},"result":"从2480步降至1240步左右.","why":"寻找nonce是独立的尝试，因此工作将按员工数量分配."},
-   {"t":"连续部分效果","task":"<p>W = 16, s = 25 % ni tanlang.</p>","predict":{"q":"那么，我们将用什么方法加速度呢？","o":["3,4 marta atrofida","16 marta","25 marta","1 marta"],"a":0},"result":"1 / (0,25 + 0,75/16) ≈ 3,37 marta.","why":"Ketma-ket qism (blok shabloni, tarqatish) parallellashmaydi va tezlanishni 1/s = 4 marta bilan cheklaydi."},
-   {"t":"Murakkablikni oshirish","task":"<p>让我们把零数增加到3个.</p>","predict":{"q":"平均尝试数的变化是多少？","o":["增长了大约16倍","2 baravar oshadi","O‘zgarmaydi","4 baravar kamayadi"],"a":0},"result":"每一个额外的减小了0的可能性16倍.","why":"Bitta hex belgisi 16 ta qiymat oladi; «0» chiqish ehtimoli 1/16."}]
+  [{"t":"把工作单元增加一倍","task":"<p>“区块-7”，3个零，s = 0 %。分别用W = 4和W = 8运行。</p>","predict":{"q":"并行步数会怎样变化？","o":["大约减少一半","保持不变","增加一倍","降为零"],"a":0},"result":"从2480步降到接近1240步。","why":"寻找nonce是相互独立的尝试，因此工作按工作单元数量成比例分配。"},
+   {"t":"串行部分的影响","task":"<p>W = 16, s = 25 % ni tanlang.</p>","predict":{"q":"按阿姆达尔定律，加速比会是怎样的？","o":["约 3.4 倍","16 倍","25 倍","1 marta"],"a":0},"result":"1 / (0.25 + 0.75/16) ≈ 3.37 倍。","why":"串行部分（区块模板、广播）无法并行，把加速比限制在1/s = 4倍。"},
+   {"t":"提高难度","task":"<p>把零的个数从3增加到4。</p>","predict":{"q":"平均尝试次数会变化多少？","o":["大约增加到16倍","增加到2倍","保持不变","减少到四分之一"],"a":0},"result":"每多一个十六进制零，概率就降为十六分之一。","why":"一个十六进制位有16种取值；出现“0”的概率为1/16。"}]
   </script></div>
   <div class="callout tip"><span class="ct">GPU 与 ASIC</span><p>Bitcoin 挖矿史本身就是并行计算的演进史：起初用普通 CPU，后来用拥有数千核心的 GPU，再到 FPGA，最后是只计算 SHA-256 的专用 ASIC 芯片。同样的 GPU 并行能力也被用于破解口令——因此存储口令时要使用刻意“缓慢”的哈希函数 bcrypt 或 Argon2（它们让每次尝试代价高昂，并通过占用内存削弱 GPU 的优势）。</p></div>
 
@@ -1077,27 +1077,27 @@ print(f"{P:.4f}")
     <li>主要威胁：51 %、双重支付、Sybil、eclipse、智能合约漏洞、密钥被盗。</li>
   </ol></div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"默克尔根取决于区块中的所有交易.","a":true,"e":"当一个交易被改变时，从它的根到叶子的所有哈希都会发生变化."},
-   {"s":"在私有区块链中，51%的攻击是主要威胁.","a":false,"e":"Xususiy tarmoqda asosiy xavf — insayder va markaziy administrator; tugunlar bitta tashkilotniki."},
-   {"s":"在比特币中，复杂度每 2016 个区块就会被重新设置.","a":true,"e":"目标是保持平均10分钟的区块时间."},
-   {"s":"匿名和伪名是一样的.","a":false,"e":"Manzillar ochiq tranzaksiya grafida kuzatiladi; shaxsni aniqlash mumkin."},
-   {"s":"将nonce查找除以W的运算符可以减少总执行hash数.","a":false,"e":"所有的工作都不变，只是同时进行，时间缩短."}]
+  [{"s":"Merkle根取决于区块中的全部交易。","a":true,"e":"任一交易改变，从其叶子到根的所有哈希都会改变。"},
+   {"s":"在私有区块链中，51 %攻击被视为主要威胁。","a":false,"e":"私有网络中的主要风险是内部人员和中心管理员；节点都属于同一组织。"},
+   {"s":"Bitcoin每2016个区块重新调整一次难度。","a":true,"e":"目的是让平均出块时间保持在10分钟。"},
+   {"s":"假名性与匿名性是一回事。","a":false,"e":"地址可以在公开的交易图谱中追踪；能够识别出本人。"},
+   {"s":"把nonce搜索分给W个工作单元，会减少需要计算的哈希总数。","a":false,"e":"总工作量不变，只是并行执行，时间缩短。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="第5讲总测验"><script type="application/json">
-  [{"q":"区块链的连接区域是什么？","o":["前一区块哈希","Nonce","时间戳","版本"],"a":0,"e":"每个标题都保留了前一个块的哈希."},
-   {"q":"比特币的文章发表在哪一年？","o":["2008","2009","1991","2015"],"a":0,"e":"这篇文章是2008年，基因组是在2009年1月3日."},
-   {"q":"对于一个集团区块链来说，最典型的共识家族是什么？","o":["像PBFT这样的BFT协议","Faqat PoW","Konsensus yo‘q","只有按投票人数打开"],"a":0,"e":"结核已被识别，因此BFT协议是有效的."},
-   {"q":"如果木头上有5个交易，那么在第一层 （比特币规则） 中会有多少对被？","o":["3 ta","2 ta","5 ta","4 ta"],"a":0,"e":"5个奇数最后一个重复： 6个元素， 3对."},
-   {"q":"开放式区块链的反Sybil攻击是什么？","o":["用计算功率或押注来测量声音","计数鱼的数量","根据IP地址进行投票","Parol"],"a":0,"e":"解开虚假节点是便宜的，但计算能力或抵押成本却很高."},
-   {"q":"如果挖掘过程中的连续部分是10%，那么1000个工人的最大 Amdal 加速度大约是多少？","o":["10 martadan oshmaydi","1000 marta","100 marta","Cheksiz"],"a":0,"e":"S = 1/(0,1 + 0,9/1000) ≈ 9,9."},
-   {"q":"2016年\"DAO事件\"主要是什么漏洞？","o":["智能合约代码 （reentrancy）","SHA-256 algoritmi","Bitcoin tarmog‘i","51 % hujum"],"a":0,"e":"违反了合同的逻辑，而不是登记册."},
-   {"q":"Oracle 的问题是什么？","o":["区块链不能保证外部数据的准确性","量子计算机威胁","缓慢挖掘块","Kalitlar yo‘qolishi"],"a":0,"e":"假冒的谎言是不变的谎言."},
-   {"q":"Hujumchi quvvati q = 0,1 bo‘lsa, tasdiqlar soni oshishi bilan uning yetib olish ehtimoli…","o":["eksponensial kamayadi","o‘zgarmaydi","chiziqli oshadi","1 ga intiladi"],"a":0,"e":"根据Nakamoto的计算 &lt; 这就是为什么我们说，如果p是z，那么它可能会指数级下降."},
-   {"q":"为什么签名验证是很好的平行？","o":["每个交易签名都会独立地被检查","签名相关","签名检查连续部分","只有在 GPU 上运行"],"a":0,"e":"独立任务数据并行性."}]
+  [{"q":"哪个字段把区块链的区块链接成链？","o":["前一区块哈希","Nonce","时间戳","版本"],"a":0,"e":"每个区块头都保存前一区块的哈希。"},
+   {"q":"Bitcoin论文发表于哪一年？","o":["2008","2009","1991","2015"],"a":0,"e":"论文发表于2008年，创世区块产生于2009年1月3日。"},
+   {"q":"联盟区块链最典型的共识类型是哪一种？","o":["PBFT一类的BFT协议","只用PoW","没有共识机制","只在开放网络中按人头投票"],"a":0,"e":"节点是已知且经过身份确认的，因此BFT协议很高效。"},
+   {"q":"Merkle树中有5笔交易时，按Bitcoin规则，第一层要哈希几对？","o":["3 ta","2 ta","5 ta","4 ta"],"a":0,"e":"5是奇数——最后一个重复一次：6个元素，3对。"},
+   {"q":"公有链用什么抵御女巫（Sybil）攻击？","o":["以算力或抵押衡量投票权","清点节点数量","按IP地址投票","Parol"],"a":0,"e":"开设假节点很便宜，而算力或抵押很昂贵。"},
+   {"q":"若挖矿的串行部分占10 %，按阿姆达尔定律，1000个工作单元的最大加速比大约是多少？","o":["不超过10倍","1000 倍","100 倍","Cheksiz"],"a":0,"e":"S = 1/(0,1 + 0,9/1000) ≈ 9,9."},
+   {"q":"The DAO事件（2016）主要是哪里的漏洞？","o":["智能合约代码（reentrancy，重入）","SHA-256 algoritmi","Bitcoin网络","51 % hujum"],"a":0,"e":"出问题的不是账本，而是合约逻辑。"},
+   {"q":"什么是“预言机问题”？","o":["区块链无法保证来自外部世界的数据是正确的","量子计算机带来的威胁","区块挖掘缓慢","密钥丢失"],"a":0,"e":"输入时的谎言会成为无法更改的谎言。"},
+   {"q":"若攻击者算力q = 0.1，随着确认数增加，其追上的概率……","o":["呈指数下降","保持不变","呈线性上升","趋近于1"],"a":0,"e":"按中本聪的计算，当q &lt; p时，该概率随z指数下降。"},
+   {"q":"为什么签名验证很适合并行？","o":["每笔交易的签名都独立于其他签名进行验证","各个签名相互依赖","签名验证属于串行部分","只能在GPU上运行"],"a":0,"e":"相互独立的任务——数据并行。"}]
   </script></div>
 </section>
 
@@ -1122,7 +1122,7 @@ print(f"{P:.4f}")
   <p>课程大纲中的自主学习主题（6学时）：<b>“分布式计算系统、其体系结构与工作原理”</b>。</p>
   <p>请结合本讲完成：把你所分配题目领域中的区块链方案作为分布式系统进行分析：（1）区块链类型及选择依据；（2）节点、节点的角色和数量、网络拓扑（示意图）；（3）共识机制及其能抵御哪些故障/攻击；（4）哪些计算可以并行化（签名验证、Merkle、挖矿/验证）以及阿姆达尔估算；（5）对“是否需要区块链？”给出有依据的回答。用你题目的数据运行课上的哈希链和 Merkle 程序。</p>
   <div class="w-variant" data-title="个人作业：区块链应用领域"><script type="application/json">
-  ["检查大学文凭和证书的注册表","从种植到出口的供应链","药房网络中药品批发的监控","房地产所有权变更目录","银行间跨境支付联盟","保证SIEM日志完整性的系统","电子投票 （学生会选举）","存储汽车行驶距离 （probeg） 的历史","医院间的医学记录入口期刊","国家采购招标的透明度","知识产权 （音乐，设计） 作者时间标志","在能源系统中销售太阳能电池板的剩余能量"]
+  ["高校毕业证和证书核验登记系统","从棉花种植到出口的供应链","连锁药房中的药品批次追踪","不动产所有权变更登记","银行间跨境支付联盟","保证SIEM日志完整性的系统","电子投票（学生会选举）","保存汽车行驶里程记录","医院之间病历访问日志","政府采购招标透明化","知识产权（音乐、设计）的著作权时间戳","在能源系统中交易太阳能板的富余电力"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1320,7 +1320,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1334,7 +1334,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1466,7 +1466,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

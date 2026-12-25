@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Aktivlar inventari","d":"A list of all information, systems, services and keys that are valuable to the organization with their owners, locations, and CIA requirements."},
-   {"t":"Aktiv kritikligi","d":"Aktivning maxfiylik, yaxlitlik va mavjudlik buzilishidagi zarar darajasi (masalan, 1–3 shkalada); ustuvorlikni belgilaydi."},
-   {"t":"CVSS","d":"Zaifliklar og‘irligini 0–10 ballda baholash umumiy tizimi: 0,1–3,9 past, 4,0–6,9 o‘rta, 7,0–8,9 yuqori, 9,0–10,0 kritik (v3.1)."},
-   {"t":"Defense in depth","d":"Multiple layers of protection that complement each other: if one is defeated, the other holds."},
-   {"t":"Qamrov matritsasi","d":"A table of threats x functions (prevention, detection, response/recovery): the measures that perform this task in each cell."},
-   {"t":"MTTD / MTTR","d":"Mean Time To Detect — hodisani aniqlashgacha o‘rtacha vaqt; Mean Time To Respond/Recover — aniqlangandan bartaraf etilgunga qadar o‘rtacha vaqt."},
-   {"t":"ROSI","d":"Return on Security Investment: (ALE decrease − cost of action) / cost of action. Positive is the return on investment."},
-   {"t":"PDCA","d":"Plan Execute Review Cycle of refinement: the security model is not a one-time document, it's an ongoing process."}
+   {"t":"Asset inventory","d":"A list of all data, systems, services and keys of value to the organization, with their owner, location and CIA requirements."},
+   {"t":"Aktiv kritikligi","d":"The degree of damage if the asset's confidentiality, integrity or availability is violated (e.g., on a 1–3 scale); it sets priority."},
+   {"t":"CVSS","d":"A common system for scoring vulnerability severity from 0 to 10: 0.1–3.9 low, 4.0–6.9 medium, 7.0–8.9 high, 9.0–10.0 critical (v3.1)."},
+   {"t":"Defense in depth","d":"Several protection layers that complement each other: if one is defeated, the next one catches."},
+   {"t":"Qamrov matritsasi","d":"A table of threats × functions (prevention, detection, response/recovery): each cell lists the measures that do that job."},
+   {"t":"MTTD / MTTR","d":"Mean Time To Detect — the average time until an incident is detected; Mean Time To Respond/Recover — the average time from detection to resolution."},
+   {"t":"ROSI","d":"Return on Security Investment: (ALE reduction − cost of the measure) / cost of the measure. If positive, the investment pays off."},
+   {"t":"PDCA","d":"The Plan – Do – Check – Act cycle: a security model is not a one-time document but a continuous process."}
   ]
   </script></div>
 </section>
@@ -690,10 +690,10 @@ code{color:var(--accent)}
     <tr><td>ROSI</td><td>(ALE<sub>before</sub> − ALE<sub>after</sub> − cost) / cost</td><td>(200 − 50 − 60) / 60 = 1,5</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"Three independent layers, each with a 50% probability of stopping an attack, allow the attack to pass at 12.5%.","a":true,"e":"0,5³ = 0,125."},
-   {"s":"A weakness of CVSS 7.5 is always corrected after a weakness of CVSS 9.0.","a":false,"e":"Critical and exploitable assets are also taken into account: a 7.5 on the critical asset may be ahead of a 9.0 on a less important server."},
-   {"s":"As the MTTD decreases, so does an attacker's latency in the system.","a":true,"e":"Faster detection means less damage."},
-   {"s":"When the ROSI is negative, the measure does not justify itself economically.","a":true,"e":"But if the law requires it, it's still enforced."}]
+  [{"s":"An attack gets through three independent layers, each stopping it with 50% probability, with 12.5% probability.","a":true,"e":"0,5³ = 0,125."},
+   {"s":"A vulnerability with CVSS 7.5 is always fixed after one with CVSS 9.0.","a":false,"e":"Asset criticality and active exploitation also count: 7.5 on a critical asset may come before 9.0 on a minor server."},
+   {"s":"If MTTD drops, the time an attacker stays unnoticed in the system gets shorter.","a":true,"e":"Faster detection means less damage."},
+   {"s":"If ROSI is negative, the measure is not economically justified.","a":true,"e":"But if the law requires it, it is implemented anyway."}]
   </script></div>
 </section>
 
@@ -747,7 +747,7 @@ print("Kritik aktivlar:", k)
   </script></div>
 
   <div class="w-match" data-title="2. Asset → the foremost requirement"><script type="application/json">
-  [["Base of accounts (replicas)","Capacity: quorum writing, transactions, avoiding double counting"],["HSM’dagi kalitlar","Confidentiality: the key will never leave the HSM open"],["Transaction queue","Non-repetition and order: idempotent key, signed messages"],["API shlyuz","Availability and authentication: rate limit, anti-DDoS, token checking"],["SIEM loglari","Ability: append-only , hash chain"],["Xodimlar noutbuklari","EDR, disk encryption and MFA"]]
+  [["Account database (replicas)","Integrity: quorum writes, transactions, preventing double withdrawal"],["Keys in the HSM","Confidentiality: a key never leaves the HSM in the clear"],["Transaction queue","No replay and correct order: idempotency key, signed messages"],["API shlyuz","Availability and authentication: rate limit, anti-DDoS, token check"],["SIEM loglari","Integrity: append-only, hash chain"],["Employee laptops","EDR, disk encryption, MFA"]]
   </script></div>
 </section>
 
@@ -806,9 +806,9 @@ print("Darhol tuzatish:", d)
   <div class="callout note"><span class="ct">Discussion</span><p>CVE-A (9.8 — CRITICAL) is not first in the list: it is on the marketing website (criticality 1). CVE-B (7.5), however, is in the accounts database. In practice one more factor is added to prioritisation: whether the vulnerability is being actively exploited right now (for example, whether it is in CISA’s “Known Exploited Vulnerabilities” catalogue) — such vulnerabilities are fixed first.</p></div>
 
   <div class="w-quiz" data-title="4. STRIDE category"><script type="application/json">
-  [{"q":"The attacker intercepted the next payment message and resent it 10 times.","o":["Tampering (privacy) repeated message","Spoofing","Information disclosure","Elevation of privilege"],"a":0,"e":"Xabarlar oqimining yaxlitligi buzildi; yechim — idempotentlik kaliti va imzo."},
-   {"q":"The administrator has changed the client balance and is denying it, no logs.","o":["Repudiation","Denial of service","Spoofing","Tampering emas"],"a":0,"e":"No accounting append-only audit log is required."},
-   {"q":"A common user has changed the role field in an API request to access admin functions.","o":["Elevation of privilege","Repudiation","DoS","Information disclosure"],"a":0,"e":"The authorization is not verified on the server side."}]
+  [{"q":"An attacker intercepted a payment message and resent it 10 times.","o":["Tampering (integrity) — replayed message","Spoofing","Information disclosure","Elevation of privilege"],"a":0,"e":"The integrity of the message stream was broken; the fix is an idempotency key and a signature."},
+   {"q":"An administrator changed a customer's balance and denies it, and there are no logs.","o":["Repudiation","Denial of service","Spoofing","Not tampering"],"a":0,"e":"There is no accountability — an append-only audit log is needed."},
+   {"q":"An ordinary user changed the role field in an API request and got into admin functions.","o":["Elevation of privilege","Repudiation","DoS","Information disclosure"],"a":0,"e":"Authorization was not checked on the server side."}]
   </script></div>
 </section>
 
@@ -843,20 +843,20 @@ print("Darhol tuzatish:", d)
   <script>
   (function(){
     var w=document.getElementById('a15-mdl'); if(!w) return;
-    var T=[['Phishing → takeover of account',20],['Credential stuffing',16],['Ichki MITM',10],['Ransomware',15],['DDoS',16],['Insayder sizdirishi',10],['API IDOR',12],['Ta’minot zanjiri',12]];
+    var T=[['Phishing → account takeover',20],['Credential stuffing',16],['Internal MITM',10],['Ransomware',15],['DDoS',16],['Insayder sizdirishi',10],['API IDOR',12],['Supply chain',12]];
     var C=[
-      ['Autentifikatsiya','mfa','SSO + MFA (both total and service accounts)',3,{0:'O',1:'O'}],
-      ['Autentifikatsiya','rate','Global rate limit + protection against bots',2,{1:'O',4:'O'}],
-      ['Avtorizatsiya','abac','ABAC + verification by the object owner',3,{6:'O',5:'O'}],
-      ['Avtorizatsiya','pam','PAM: record of admin sessions',4,{5:'A',3:'O'}],
-      ['Shifrlash','kms','Encrypt while saving + HSM/KMS',4,{5:'O'}],
-      ['Xavfsiz aloqa','mtls','TLS 1.3 + mTLS (service mesh)',3,{2:'O'}],
-      ['Xavfsiz aloqa','seg','Mikro-segmentatsiya',4,{3:'O',2:'O'}],
-      ['Xavfsiz aloqa','cdn','CDN / anti-DDoS',3,{4:'O'}],
+      ['Autentifikatsiya','mfa','SSO + MFA (everyone, service accounts too)',3,{0:'O',1:'O'}],
+      ['Autentifikatsiya','rate','Global rate limit + bot protection',2,{1:'O',4:'O'}],
+      ['Avtorizatsiya','abac','ABAC + object owner check',3,{6:'O',5:'O'}],
+      ['Avtorizatsiya','pam','PAM: recording of admin sessions',4,{5:'A',3:'O'}],
+      ['Encryption','kms','Encryption at rest + HSM/KMS',4,{5:'O'}],
+      ['Secure communication','mtls','TLS 1.3 + mTLS (service mesh)',3,{2:'O'}],
+      ['Secure communication','seg','Mikro-segmentatsiya',4,{3:'O',2:'O'}],
+      ['Secure communication','cdn','CDN / anti-DDoS',3,{4:'O'}],
       ['Monitoring','siem','Distributed SIEM correlation',5,{0:'A',1:'A',3:'A',5:'A',6:'A'}],
       ['Monitoring','ids','Distributed network IDS',4,{2:'A',4:'A',6:'A'}],
       ['Monitoring','edr','Serverlarda EDR',4,{3:'A',0:'A',7:'A'}],
-      ['Monitoring','sbom','SBOM + is an association scanner',2,{7:'O'}],
+      ['Monitoring','sbom','SBOM + dependency scanner',2,{7:'O'}],
       ['Monitoring','ir','Offline backup + incident response plan',3,{3:'J',4:'J',7:'J',0:'J'}]
     ];
     var on={}, last='';
@@ -871,16 +871,16 @@ print("Darhol tuzatish:", d)
       var raw=0,res=0,full=true;
       w.querySelector('.a15-t').innerHTML=T.map(function(t,i){ var k=cnt[i], r=t[1]*(k.O?0.4:1)*(k.A?0.7:1)*(k.J?0.8:1); raw+=t[1]; res+=r; if(!k.O||!k.A) full=false;
         return '<tr><td>'+t[0]+'</td><td>'+t[1]+'</td><td>'+cell(k.O,'O')+'</td><td>'+cell(k.A,'A')+'</td><td>'+cell(k.J,'J')+'</td><td>'+r.toFixed(1)+'</td></tr>'; }).join('');
-      var s='Narx: '+cost+' / '+B+' mln so‘m'+(cost>B?'  — BYUDJETDAN OSHDI!':'')+'\nXom xavf: '+raw+'  →  qoldiq xavf: '+res.toFixed(1)+'  (kamayish '+Math.round((raw-res)/raw*100)+'%)\nModel: '+(full?'FULL There is prevention and detection of every threat':'not complete red close cells');
-      if(full && cost<=B) s+='\n:ik-kubok: Byudjet ichida to‘liq model! Endi qoldiq xavfni yana kamaytirib ko‘ring.';
+      var s='Narx: '+cost+' / '+B+' million soum'+(cost>B?'  — OVER BUDGET!':'')+'\nXom xavf: '+raw+'  →  qoldiq xavf: '+res.toFixed(1)+'  (reduction '+Math.round((raw-res)/raw*100)+'%)\nModel: '+(full?'COMPLETE — every threat has prevention and detection':'incomplete — close the red “–” cells');
+      if(full && cost<=B) s+='\n:ik-kubok: A complete model within budget! Now try to reduce the residual risk further.';
       w.querySelector('.a15-sum').textContent=s;
     }
     draw();
   })();
   </script>
   <div class="w-trials" data-title="Experiment in the builder"><script type="application/json">
-  [{"t":"Avoid only","task":"<p>Enable only the measures provided by O: MFA, rate limit, ABAC, KMS, mTLS, segmentation, CDN, SBOM.</p>","predict":{"q":"Model to‘liqmi?","o":["None No threat has been detected","Yes All threats are resolved","Yes, but over budget","DDoS only open"],"a":0},"result":"Not entirely: Column A is all red.","why":"Oldini olish 100% bo‘lmaydi; o‘tib ketgan hujum sezilmasa, hujumchi haftalab tizimda qoladi. Monitoring (SIEM, IDS, EDR) — modelning majburiy qatlami."},
-   {"t":"Minimal full model","task":"<p>Budget 25.Find the cheapest package that is O and A for each threat.</p>","predict":{"q":"What's the approximate composition?","o":["It is also possible to use MFA, ABAC, mTLS, CDN, SBOM, PAM + SIEM, IDS, EDR","Faqat SIEM","MFA and KMS only","All 13 measures"],"a":0},"result":"Masalan: MFA 3 + ABAC 3 + PAM 4 + mTLS 3 + CDN 3 + SBOM 2 + SIEM 5 + IDS 4 + EDR 4 = 31. Eng arzon to‘liq variant ham 27 turadi: segmentatsiya (4) mTLS va PAM o‘rnini, rate limit (2) esa CDN o‘rnini bosadi. Har ikkisi ham 25 ga sig‘maydi!","why":"You can't assemble a complete model in Budget 25 this is the multi-purpose problem of Action 14: either increase the budget, or agree with management which threats to accept as residual risk (risk appetite). The cheaper option also has a cost: one measure (segmentation) closes two threats if it is defeated, both threats are opened. Check each substitution in the matrix and residual risk column."}]
+  [{"t":"Prevention only","task":"<p>Enable only the measures that give O: MFA, rate limit, ABAC, KMS, mTLS, segmentation, CDN, SBOM.</p>","predict":{"q":"Is the model complete?","o":["No — no threat has any detection","Yes — every threat is prevented","Yes, but over budget","Only DDoS is open"],"a":0},"result":"Incomplete: column A is entirely red.","why":"Prevention is never 100%; if a successful attack goes unnoticed, the attacker stays in the system for weeks. Monitoring (SIEM, IDS, EDR) is a mandatory layer of the model."},
+   {"t":"Minimal complete model","task":"<p>Budget 25. Find the cheapest set that gives O and A for every threat.</p>","predict":{"q":"What is its approximate composition?","o":["MFA, ABAC, mTLS, CDN, SBOM, PAM + SIEM, IDS, EDR","SIEM only","MFA and KMS only","All 13 measures"],"a":0},"result":"For example: MFA 3 + ABAC 3 + PAM 4 + mTLS 3 + CDN 3 + SBOM 2 + SIEM 5 + IDS 4 + EDR 4 = 31. Even the cheapest complete variant costs 27: segmentation (4) replaces mTLS and PAM, and rate limit (2) replaces CDN. Neither fits into 25!","why":"A complete model cannot be built with a budget of 25 — this is the multi-objective problem of practical class 14 itself: either raise the budget or agree with management which threat's residual risk to accept (risk appetite). The cheaper variant has its own price: one measure (segmentation) covers two threats, so if it is defeated, both open up. Check every swap in the matrix and the residual risk column."}]
   </script></div>
 
   <h3>Independent tasks</h3>
@@ -962,7 +962,7 @@ print("Model to‘liq" if kam == 0 else f"Model to‘liq emas: {kam} ta kamchili
     <tr><td>Residual risk reduction and ROSI</td><td>Economic efficiency</td><td>ROSI &gt; 0</td></tr>
   </tbody></table></div>
   <div class="w-order" data-title="The improvement cycle (PDCA)" data-desc="Put the stages of improving the model in order."><script type="application/json">
-  ["Planning: identifying assets, risks and targeted KPIs","Performance: Implementation of measures and connection of monitoring","Tekshirish: MTTD, MTTR, qamrov, qoldiq xavfni o‘lchash; pentest va mashg‘ulotlar","Refinement: change of measures on deficiencies and update of model"]
+  ["Planning: defining assets, risks and target KPIs","Doing: implementing the measures and connecting monitoring","Check: measure MTTD, MTTR, coverage and residual risk; pentests and drills","Improve: change the measures according to the gaps and update the model"]
   </script></div>
 
   <h3>Independent tasks</h3>
@@ -1114,11 +1114,11 @@ if not topildi:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What is the minimum requirement for each threat (in this case) to be considered a complete complex model ?","o":["At least one preventive and one detection measure","Preventive action only","Faqat zaxira","At least 5 measures"],"a":0,"e":"O va A — majburiy; J — kuchli tavsiya."},
-   {"q":"CVSS 9.8 on the marketing site (critical 1) and CVSS 7.5 on the database of accounts (critical 3). Which one comes first in this model?","o":["Hisoblar bazasidagi (7,5 × 3 = 22,5)","Marketing saytidagi (9,8)","Bir vaqtda","Hech qaysi"],"a":0,"e":"The priority is CVSS × critical."},
-   {"q":"p = 0,8 va p = 0,5 bo‘lgan ikki mustaqil qatlamdan hujum o‘tish ehtimoli?","o":["10%","40%","65%","30%"],"a":0,"e":"0,2 × 0,5 = 0,1."},
-   {"q":"Hodisa 08:00 da boshlandi, 09:30 da aniqlandi, 13:30 da bartaraf etildi. Bu hodisa uchun aniqlash va javob vaqtlari?","o":["90 minutes and 4 hours","4 hours and 90 minutes","5,5 soat va 0","30 minutes and 4 hours"],"a":0,"e":"Aniqlash = 09:30 − 08:00; javob = 13:30 − 09:30."},
-   {"q":"Why is reduce required to detect a chain of attack in distributed SIEM?","o":["Chain steps are in different node logs","Encrypts Reduce logs","To make the tubes work faster","Shart emas"],"a":0,"e":"Only the consolidated view shows the entire chain."}]
+  [{"q":"In this practical class, what is the minimum per threat for the integrated model to count as complete?","o":["At least one preventive and one detective measure","A preventive measure only","A backup only","At least 5 measures"],"a":0,"e":"O and A are mandatory; J is strongly recommended."},
+   {"q":"CVSS 9.8 on a marketing site (criticality 1) and CVSS 7.5 on the account database (criticality 3). Which comes first in this model?","o":["The one in the account database (7.5 × 3 = 22.5)","Marketing saytidagi (9,8)","At the same time","None of them"],"a":0,"e":"Priority is CVSS × criticality."},
+   {"q":"The probability that an attack gets through two independent layers with p = 0.8 and p = 0.5?","o":["10%","40%","65%","30%"],"a":0,"e":"0,2 × 0,5 = 0,1."},
+   {"q":"An incident began at 08:00, was detected at 09:30 and resolved at 13:30. The detection and response times for it?","o":["90 minutes and 4 hours","4 hours and 90 minutes","5.5 hours and 0","30 minutes and 4 hours"],"a":0,"e":"Detection = 09:30 − 08:00; response = 13:30 − 09:30."},
+   {"q":"Why is reduce required to detect an attack chain in a distributed SIEM?","o":["The stages of the chain are in the logs of different nodes","Reduce encrypts the logs","So that the nodes run faster","It is not required"],"a":0,"e":"Only the combined view shows the whole chain."}]
   </script></div>
 </section>
 
@@ -1141,7 +1141,7 @@ if not topildi:
   <p>Independent study topic from the course syllabus (8 hours): <b>“Parallel computing in information security: IDS/IPS, SIEM and network monitoring”</b>.</p>
   <p>Complete the following as your final project, for the distributed system in your variant: (1) an asset inventory and criticality classification; (2) a list of STRIDE-based threats and of vulnerabilities prioritised by CVSS × criticality; (3) a five-layer model (authentication, authorization, encryption, communication, monitoring) and a coverage matrix; (4) MTTD, MTTR and ROSI targets; (5) <b>monitoring part:</b> justify where you will place the IDS/IPS and SIEM nodes, how you will split the log stream and process it in parallel (partitioning by key, stream processing, correlation rules) and how throughput will grow as the number of nodes increases (using Amdahl’s or Gustafson’s law). Adapt the Boss level program to your own scenario.</p>
   <div class="w-variant" data-title="Individual assignment: the final project system"><script type="application/json">
-  ["Mobile banking and its microservices","Unified medical system of the city hospital network","University: LMS, exam, academic cluster and library","Electronic commerce marketplace","Unified portal of state services","Taxi and delivery platform","Telecom operator billing and network monitoring","Energy company (billing, smart meters and SCADA reporting)","Logistics and customs electronic system","Online training and certification platform","Airline reservation and check-in system","Smart city video surveillance and transport system"]
+  ["A mobile bank and its microservices","A unified medical system for a city hospital network","University: LMS, exams, research cluster, library","E-commerce marketplace","Unified government services portal","Taxi and delivery platform","Telecom operator billing and network monitoring","Energy company (billing, smart meters, SCADA reports)","Electronic logistics and customs system","Online education and certification platform","Airline booking and check-in system","Smart city video surveillance and transport system"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1484,7 +1484,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

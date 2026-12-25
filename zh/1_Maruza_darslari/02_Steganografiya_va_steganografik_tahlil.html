@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/02_Steganografiya_va_steganografik_tahlil.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/02_Steganografiya_va_steganografik_tahlil.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/02_Steganografiya_va_steganografik_tahlil.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/02_Steganografiya_va_steganografik_tahlil.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/02_Steganografiya_va_steganografik_tahlil.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M02", "kind": "maruza", "num": 2, "prog": "pth", "title": "隐写术与隐写分析", "lead": "上传到Instagram的一张普通风景照里，可能藏着一整份文件——肉眼完全看不出来。密码学隐藏消息的<b>内容</b>，而隐写术隐藏消息的<b>存在</b>。本课中你将学习在数字图像、音频、文本和网络协议中隐藏数据的方法，揭露它们的隐写分析（视觉攻击、卡方检验、RS分析、机器学习）以及对数百万文件的并行检查。", "duration": "2 个学时（80 分钟）", "goals": ["区分隐写术与密码学和数字水印，并用 Simmons 的“囚徒问题”模型加以解释", "比较 LSB 替换、LSB 匹配、DCT（JPEG）以及其他载体（音频、文本、网络）中的隐藏方法", "分析图像的位平面，通过视觉攻击发现 LSB 嵌入", "解释针对值对（PoV）的卡方攻击、RS 分析以及 SRM+分类器方法的思想", "从容量（bpp）、MSE、PSNR 和可检测性等指标评估隐写系统", "设计对大规模图像集进行并行隐写分析的方案"], "plan": ["隐写术的概念、目标与信息隐藏的基本原则", "在数字图像及其他数字对象中隐藏数据的方法", "隐写分析的概念、任务与隐藏数据检测方法", "隐写系统的安全性与效率，以及隐写分析对信息安全的意义"], "file": "02_Steganografiya_va_steganografik_tahlil.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M02", "kind": "maruza", "num": 2, "prog": "pth", "title": "隐写术与隐写分析", "lead": "上传到Instagram的一张普通风景照里，可能藏着一整份文件——肉眼完全看不出来。密码学隐藏消息的<b>内容</b>，而隐写术隐藏消息的<b>存在</b>。本课中你将学习在数字图像、音频、文本和网络协议中隐藏数据的方法，揭露它们的隐写分析（视觉攻击、卡方检验、RS分析、机器学习）以及对数百万文件的并行检查。", "duration": "2课时（80分钟）", "goals": ["区分隐写术与密码学和数字水印，并用 Simmons 的“囚徒问题”模型加以解释", "比较 LSB 替换、LSB 匹配、DCT（JPEG）以及其他载体（音频、文本、网络）中的隐藏方法", "分析图像的位平面，通过视觉攻击发现 LSB 嵌入", "解释针对值对（PoV）的卡方攻击、RS 分析以及 SRM+分类器方法的思想", "从容量（bpp）、MSE、PSNR 和可检测性等指标评估隐写系统", "设计对大规模图像集进行并行隐写分析的方案"], "plan": ["隐写术的概念、目标与信息隐藏的基本原则", "在数字图像及其他数字对象中隐藏数据的方法", "隐写分析的概念、任务与隐藏数据检测方法", "隐写系统的安全性与效率，以及隐写分析对信息安全的意义"], "file": "02_Steganografiya_va_steganografik_tahlil.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"Steganografiya","d":"希腊语\"隐藏文字\"：将信息隐藏在一个不引人注目的物体中， <b>已有 的</b> 秘密的艺术和科学."},
-   {"t":"Konteyner (cover)","d":"隐藏消息的原始内容包括图像，音频，视频，文本和网络包."},
-   {"t":"Stego-obyekt","d":"这是一个隐藏信息的容器. 它的外观必须与原来的容器保持一致."},
-   {"t":"Stego-kalit","d":"用于隐藏和打开的秘密参数：例如，定义像素选择顺序的伪巧合生成器初始值."},
-   {"t":"最小显著位 （LSB）","d":"Sonning eng kichik (eng o‘ngdagi) biti. 154 = 10011010₂, LSB = 0. Uni o‘zgartirish qiymatni ±1 ga o‘zgartiradi."},
-   {"t":"位平面","d":"一个黑白图像，由图像中的所有 p-bit 构成. 7 平面 （） 是基本形状，而 0 平面 （LSB） 则类似于噪音."},
-   {"t":"Steganaliz","d":"检测一个物体是否包含隐藏的信息，如果可能的话，评估或揭示其大小."},
-   {"t":"Sig‘im (capacity)","d":"容器可以隐藏的数据量.对于图像来说，通常是bpp  比特/像素."},
-   {"t":"PSNR","d":"Peak Signal-to-Noise Ratio: <code>10·log10(255² / MSE)</code> dB. Qanchalik katta bo‘lsa, stego-rasm aslga shunchalik yaqin."},
-   {"t":"盲目的分析","d":"根据统计学特征和训练有素的分类器来识别隐藏算法."}
+   {"t":"Steganografiya","d":"源自希腊语“隐蔽书写”：把消息藏进另一个不引人怀疑的对象中，使其<b>存在</b>本身保密的技艺与科学。"},
+   {"t":"Konteyner (cover)","d":"用来藏入消息的原始对象：图像、音频、视频、文本、网络数据包。"},
+   {"t":"Stego-obyekt","d":"内部嵌有隐藏消息的载体。它的外观应当与原始载体没有区别。"},
+   {"t":"Stego-kalit","d":"用于嵌入和提取的秘密参数：例如决定像素选取顺序的伪随机数生成器的种子。"},
+   {"t":"LSB（最低有效位，Least Significant Bit）","d":"数的最低位（最右边的位）。154 = 10011010₂，LSB = 0。改动它会使数值变化±1。"},
+   {"t":"位平面（bit plane）","d":"由图像所有像素的第k位组成的黑白图像。第7平面是主体轮廓，第0平面（LSB）近似噪声。"},
+   {"t":"Steganaliz","d":"检测对象中是否藏有秘密消息，并在可能时估计其大小或将其提取出来。"},
+   {"t":"容量（capacity）","d":"载体中可以隐藏的数据量。图像常用bpp——每像素比特数来表示。"},
+   {"t":"PSNR","d":"峰值信噪比（Peak Signal-to-Noise Ratio）：<code>10·log10(255² / MSE)</code> dB。数值越大，载密图像越接近原图。"},
+   {"t":"盲（blind）隐写分析","d":"不知道具体嵌入算法，依靠通用统计特征和训练好的分类器进行检测。"}
   ]
   </script></div>
 </section>
@@ -717,10 +717,10 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">实用规则</span><p>在专业系统中，消息是<b>先加密、再隐藏</b>的。加密后的数据看起来像随机比特——这使 LSB 位更难与自然噪声区分，而且即使消息被发现也无法读取。</p></div>
 
   <div class="w-tf" data-title="快速检测：主题 2.1"><script type="application/json">
-  [{"s":"隐形文字的目的是使信息内容在没有密钥的情况下无法阅读.","a":false,"e":"这就是密码学的目的，它隐藏了信息的存在."},
-   {"s":"在西蒙斯模型中，守护者可以监视道并阻止可疑邮件.","a":true,"e":"因此，监管者应该把它看得很简单."},
-   {"s":"增加密度通常也会提高检测的可能性.","a":true,"e":"更多的比特变化，就会带来更大的统计痕迹."},
-   {"s":"根据Kerkhofs原则，一个石角图算法必须保密.","a":false,"e":"Algoritm ochiq deb hisoblanadi; xavfsizlik kalitga tayanadi."}]
+  [{"s":"隐写术的目的是让消息内容在没有密钥时无法读取。","a":false,"e":"那是密码学的目的。隐写术隐藏的是消息的存在。"},
+   {"s":"在西蒙斯模型中，看守监视信道，并可能扣下可疑的信件。","a":true,"e":"因此隐写系统在看守眼中必须显得“平常”。"},
+   {"s":"提高容量通常也会提高被发现的概率。","a":true,"e":"改动的位越多，统计痕迹就越明显。"},
+   {"s":"按照柯克霍夫原则，隐写算法必须保密。","a":false,"e":"算法应视为公开的；安全性依赖于密钥。"}]
   </script></div>
 </section>
 
@@ -808,12 +808,12 @@ stego  = (154 &amp; 0b11111110) | 1 = 1001101<b>1</b>₂ = 155     <span class="
     })();
     function bitsOf(bytes){ var a=[]; for(var i=0;i<bytes.length;i++) for(var k=7;k>=0;k--) a.push((bytes[i]>>k)&1); return a; }
     function enc(s){ return (window.TextEncoder? new TextEncoder().encode(s) : Uint8Array.from(unescape(encodeURIComponent(s)).split('').map(function(c){return c.charCodeAt(0);}))); }
-    function dec(b){ try{ return window.TextDecoder? new TextDecoder('utf-8',{fatal:false}).decode(b) : decodeURIComponent(escape(String.fromCharCode.apply(null,b))); }catch(e){ return '(dekodlab bo‘lmadi)'; } }
+    function dec(b){ try{ return window.TextDecoder? new TextDecoder('utf-8',{fatal:false}).decode(b) : decodeURIComponent(escape(String.fromCharCode.apply(null,b))); }catch(e){ return '（无法解码）'; } }
     var CAPB=NPX*3;
     function embed(){
       var msg=enc(w.querySelector('.m02-msg').value), fill=+R.value/100, maxBytes=Math.floor(CAPB/8)-4;
       var target=Math.max(msg.length, Math.floor(fill*maxBytes));
-      if(msg.length>maxBytes){ st.textContent='错误：文本容量大于 （'+maxBytes+' bayt).'; return; }
+      if(msg.length>maxBytes){ st.textContent='错误：文本超过了容量（'+maxBytes+' bayt).'; return; }
       var data=new Uint8Array(target); data.set(msg); for(var j=msg.length;j<target;j++) data[j]=Math.floor(rnd()*256);
       var hdr=[(msg.length>>>24)&255,(msg.length>>>16)&255,(msg.length>>>8)&255,msg.length&255];
       var bits=bitsOf(hdr).concat(bitsOf(data));
@@ -821,19 +821,19 @@ stego  = (154 &amp; 0b11111110) | 1 = 1001101<b>1</b>₂ = 155     <span class="
       for(var p=0;p<NPX && k<bits.length;p++) for(var c=0;c<3 && k<bits.length;c++){ var i=p*4+c, v=(stego[i]&254)|bits[k++]; if(v!==stego[i]) ch++; stego[i]=v; }
       var mse=0; for(var p2=0;p2<NPX;p2++) for(var c2=0;c2<3;c2++){ var d=stego[p2*4+c2]-cover[p2*4+c2]; mse+=d*d; } mse/=NPX*3;
       var psnr=mse>0?10*Math.log10(65025/mse):Infinity;
-      st.textContent='Yashirildi: '+msg.length+' bayt matn + '+(target-msg.length)+' bayt tasodifiy yuklama\n'+
-        'Ishlatilgan bitlar: '+bits.length+' / '+CAPB+' ('+(100*bits.length/CAPB).toFixed(1)+'%), bpp = '+(bits.length/NPX).toFixed(3)+'\n'+
-        'O‘zgargan baytlar: '+ch+' ('+(100*ch/Math.max(1,bits.length)).toFixed(1)+'% yozilgan bitlardan)\n'+
+      st.textContent='Yashirildi: '+msg.length+' 字节文本 + '+(target-msg.length)+' 字节随机载荷\n'+
+        '已用位数： '+bits.length+' / '+CAPB+' ('+(100*bits.length/CAPB).toFixed(1)+'%), bpp = '+(bits.length/NPX).toFixed(3)+'\n'+
+        '已改变的字节： '+ch+' ('+(100*ch/Math.max(1,bits.length)).toFixed(1)+'%，相对于写入位数)\n'+
         'MSE = '+mse.toFixed(4)+'   PSNR = '+(isFinite(psnr)?psnr.toFixed(2)+' dB':'∞');
       setView(view==='cover'?'stego':view);
     }
     function extract(){
-      if(!stego){ st.textContent='Avval yashiring.'; return; }
+      if(!stego){ st.textContent='请先隐藏信息。'; return; }
       var bits=[]; for(var p=0;p<NPX && bits.length<32;p++) for(var c=0;c<3 && bits.length<32;c++) bits.push(stego[p*4+c]&1);
       var len=0; for(var i=0;i<32;i++) len=len*2+bits[i]; var need=32+len*8, all=[];
       for(var p3=0;p3<NPX && all.length<need;p3++) for(var c3=0;c3<3 && all.length<need;c3++) all.push(stego[p3*4+c3]&1);
       var out=new Uint8Array(len); for(var b=0;b<len;b++){ var v=0; for(var k=0;k<8;k++) v=v*2+all[32+b*8+k]; out[b]=v; }
-      st.textContent='Sarlavha: uzunlik = '+len+' bayt\nOchib olingan matn:\n'+dec(out);
+      st.textContent='头部：长度 = '+len+' 字节\n提取出的文本：\n'+dec(out);
     }
     function lgam(x){ var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.001208650973866179,-5395239384953e-18], y=x, t=x+5.5; t-=(x+.5)*Math.log(t); var s=1.000000000190015; for(var j=0;j<6;j++) s+=c[j]/++y; return -t+Math.log(2.5066282746310005*s/x); }
     function gammp(a,x){ if(x<=0) return 0; var gl=lgam(a);
@@ -847,34 +847,34 @@ stego  = (154 &amp; 0b11111110) | 1 = 1001101<b>1</b>₂ = 155     <span class="
     function setView(v){
       view=v; [].forEach.call(w.querySelectorAll('.m02-views button'),function(b){ b.classList.toggle('on',b.getAttribute('data-v')===v); });
       var img=stego||cover, o;
-      if(v==='cover'){ o=new ImageData(new Uint8ClampedArray(cover),W,H); cx.putImageData(o,0,0); cap.textContent='原始容器 （cover）'; }
-      else if(v==='stego'){ o=new ImageData(new Uint8ClampedArray(img),W,H); cx.putImageData(o,0,0); cap.textContent=stego?'假象画：用眼睛找到它与原版的差异.':'显示原始图像，尚未隐藏.'; }
-      else if(v==='p0'){ cx.putImageData(plane(img,0),0,0); cap.textContent='0位 （LSB） 平面：写入的区域变成了杂乱的噪音.'; }
-      else if(v==='p7'){ cx.putImageData(plane(img,7),0,0); cap.textContent='7位平面 （MSB）：图像的基本形状.'; }
-      else if(v==='diff'){ o=cx.createImageData(W,H); for(var i=0;i<NPX*4;i+=4){ for(var c=0;c<3;c++) o.data[i+c]=Math.abs(img[i+c]-cover[i+c])*255; o.data[i+3]=255; } cx.putImageData(o,0,0); cap.textContent='差异×255：白点变化的字节.'; }
+      if(v==='cover'){ o=new ImageData(new Uint8ClampedArray(cover),W,H); cx.putImageData(o,0,0); cap.textContent='原始载体（cover）。'; }
+      else if(v==='stego'){ o=new ImageData(new Uint8ClampedArray(img),W,H); cx.putImageData(o,0,0); cap.textContent=stego?'载密图像：试着用肉眼找出它与原图的区别。':'尚未嵌入内容——当前显示的是原始图像。'; }
+      else if(v==='p0'){ cx.putImageData(plane(img,0),0,0); cap.textContent='第0位（LSB）平面：写入区域变成杂乱的噪声。'; }
+      else if(v==='p7'){ cx.putImageData(plane(img,7),0,0); cap.textContent='第7位（MSB）平面：图像的主体轮廓。'; }
+      else if(v==='diff'){ o=cx.createImageData(W,H); for(var i=0;i<NPX*4;i+=4){ for(var c=0;c<3;c++) o.data[i+c]=Math.abs(img[i+c]-cover[i+c])*255; o.data[i+3]=255; } cx.putImageData(o,0,0); cap.textContent='差异×255：白点即发生改变的字节。'; }
       else if(v==='chi'){ drawChi(img); }
       else if(v==='hist'){ drawHist(img); }
     }
     function axes(t){ cx.fillStyle='#05080F'; cx.fillRect(0,0,W,H); cx.strokeStyle='rgba(255,255,255,.15)'; cx.strokeRect(24,8,W-30,H-30); cx.fillStyle='#A6C3BA'; cx.font='9px monospace'; cx.fillText(t,28,18); }
     function drawChi(img){
-      axes('p值 （y） 图像检查的部分 % （x）');
+      axes('p值（y）——图像中已检测部分的百分比（x）');
       cx.strokeStyle='#22E3A0'; cx.lineWidth=1.6; cx.beginPath();
       for(var s=1;s<=30;s++){ var n=Math.round(NPX*s/30), p=chiP(img,n), X=24+(W-30)*s/30, Y=8+(H-30)*(1-p); if(s===1) cx.moveTo(X,Y); else cx.lineTo(X,Y); }
       cx.stroke(); cx.fillStyle='#6B8880'; cx.fillText('1',14,14); cx.fillText('0',14,H-22); cx.fillText('0%',22,H-10); cx.fillText('100%',W-30,H-10);
-      cap.textContent='Westfeld–Pfitzmann: p ≈ 1 — juftliklar tekislangan (LSB yozilgan), p ≈ 0 — toza. Butun rasm: p = '+chiP(img,NPX).toFixed(4);
+      cap.textContent='Westfeld–Pfitzmann：p ≈ 1——数值对被拉平（LSB已写入），p ≈ 0——干净。整幅图像：p = '+chiP(img,NPX).toFixed(4);
     }
     function drawHist(img){
       var h=new Array(256).fill(0); for(var p=0;p<NPX;p++) for(var c=0;c<3;c++) h[img[p*4+c]]++;
       var a=60,b=124, mx=1; for(var i=a;i<b;i++) mx=Math.max(mx,h[i]);
-      axes('histogramma, qiymatlar '+a+'–'+(b-1)+' (juft — yashil, toq — sariq)');
+      axes('直方图，数值 '+a+'–'+(b-1)+' （偶数为绿色，奇数为黄色）');
       var bw=(W-30)/(b-a); for(var j=a;j<b;j++){ var hh=(H-34)*h[j]/mx; cx.fillStyle=j%2?'#FBBF24':'#22E3A0'; cx.fillRect(24+(j-a)*bw,H-22-hh,Math.max(1,bw-1),hh); }
-      cap.textContent='Toza rasmda qo‘shni juftliklar (2k, 2k+1) balandligi keskin farq qiladi; LSB to‘liq yozilganda ular tenglashadi.';
+      cap.textContent='干净图像中相邻数值对（2k, 2k+1）的柱高差别很大；LSB写满后两者趋于相等。';
     }
     [].forEach.call(w.querySelectorAll('.m02-views button'),function(b){ b.addEventListener('click',function(){ setView(b.getAttribute('data-v')); }); });
     R.addEventListener('input',function(){ w.querySelector('.m02-rv').textContent=R.value+'%'; });
     w.querySelector('.m02-emb').addEventListener('click',embed);
     w.querySelector('.m02-ext').addEventListener('click',extract);
-    w.querySelector('.m02-rst').addEventListener('click',function(){ stego=null; st.textContent='恢复了原来的状态.'; setView('cover'); });
+    w.querySelector('.m02-rst').addEventListener('click',function(){ stego=null; st.textContent='已恢复原始状态。'; setView('cover'); });
     setView('cover');
   })();
   </script>
@@ -1006,7 +1006,7 @@ else:
   <p>现代实践是：从图像中提取大量统计特征——例如 <b>SRM</b>（Spatial Rich Model，Fridrich 和 Kodovský，2012）基于残差（residual）滤波器计算数万个特征。然后训练集成分类器或卷积神经网络（例如 SRNet 一类的架构）来区分干净图像和载密图像。这需要巨大的计算量——<b>并行计算和 GPU 计算</b>正是在这里发挥决定性作用。</p>
 
   <div class="w-match" data-title="方法 → 其思想"><script type="application/json">
-  [["Vizual hujum","可视化 LSB 位平衡"],["Xi-kvadrat (PoV)","(2k, 2k+1) juftliklarining tekislanishi"],["RS tahlil","在F1和F−1旋转中，度组的R/S比"],["SRM + klassifikator","多余符号和机器学习 （盲目分析）"],["文件结构分析","文件末尾后的多余字节和元数据"]]
+  [["视觉攻击","用肉眼查看LSB位平面"],["卡方检验（PoV）","（2k, 2k+1）数值对趋于相等"],["RS 分析","F₁和F₋₁翻转下R/S平滑度分组的比例"],["SRM + klassifikator","大量残差特征与机器学习（盲隐写分析）"],["文件结构分析","文件末尾之后的多余字节与元数据"]]
   </script></div>
 </section>
 
@@ -1026,9 +1026,9 @@ else:
   <p>一个重要的理论结果是<b>平方根定律</b>（square root law）：如果载体的统计特性并非完全已知，那么在含 n 个元素的载体中可以安全隐藏的数据量大致与 <code>√n</code> 成正比增长，而不是与 n 成正比。也就是说，在大图像中按“线性”比例藏入更多数据会降低安全性。</p>
 
   <div class="w-trials" data-title="请预测"><script type="application/json">
-  [{"t":"完整的LSB记录的PSNR","task":"<p>每个字节的 LSB 记录了一个随机位 （100% 的负载）. 大约一半变化，每一个 ±1 .</p>","predict":{"q":"现在，我们可以问一下PSNR是多少？","o":["≈ 51 dB","≈ 20 dB","≈ 3 dB","∞"],"a":0},"result":"MSE ≈ 0,5 → PSNR = 10·log10(65025/0,5) ≈ 51,1 dB","why":"错误很小：眼睛看不到差异，但统计测试 （xi-square， RS） 可以轻松地发现这样的记录.","more":"因此，PSNR是质量的指标，而不是安全的指标！"},
-   {"t":"如果使用2个LSB","task":"<p>每个字节的两个小位被写进来，以增加容量.</p>","predict":{"q":"Nima bo‘ladi?","o":["度增加2倍，PSNR降低，更容易被发现","只有容量增加","PSNR oshadi","什么都不会改变"],"a":0},"result":"度增加了6bpp，变化为±3.","why":"三角函数：容量无感觉性安全性."},
-   {"t":"加密的消息和一个平方","task":"<p>信息先用AES加密，然后用LSB对整个图像进行编码.</p>","predict":{"q":"现在我们来看一下X2攻击的结果.","o":["p ≈ 1 — baribir payqaladi","p ≈ 0 — payqalmaydi","Test ishlamaydi","Xabar o‘qiladi"],"a":0},"result":"p ≈ 1：发现隐藏的事实，但不读取内容.","why":"加密使得比特变得随机，并将这些对等起来. 加密提供了隐私，而不是隐藏性."}]
+  [{"t":"LSB写满时的PSNR","task":"<p>每个字节的LSB都写入一个随机位（负载100%）。约一半字节发生变化，每个变化±1。</p>","predict":{"q":"PSNR大约是多少？","o":["≈ 51 dB","≈ 20 dB","≈ 3 dB","∞"],"a":0},"result":"MSE ≈ 0,5 → PSNR = 10·log10(65025/0,5) ≈ 51,1 dB","why":"误差极小：肉眼看不出区别，但统计检验（卡方、RS）很容易发现这种写入。","more":"可见，PSNR衡量的是质量，而不是安全性！"},
+   {"t":"如果使用2个LSB","task":"<p>为提高容量，数据写入每个字节的最低两位。</p>","predict":{"q":"会发生什么？","o":["容量翻倍，PSNR下降，更易被发现","只有容量增加，其他方面不变","PSNR上升，并且更难被发现","什么都不会改变"],"a":0},"result":"容量为6 bpp，改动幅度最大±3，MSE增大。","why":"三角权衡：容量 ↔ 不可感知性 ↔ 安全性。"},
+   {"t":"加密消息与卡方检验","task":"<p>消息先用AES加密，再用LSB方法写满整幅图像。</p>","predict":{"q":"卡方攻击的结果如何？","o":["p ≈ 1——仍然会被发现","p ≈ 0 — payqalmaydi","测试失效","消息内容会被读出"],"a":0},"result":"p ≈ 1：能检测出存在隐藏，但读不出内容。","why":"加密使比特呈随机性——恰恰让数值对趋于相等。加密提供保密性，而不是隐蔽性。"}]
   </script></div>
 
   <h3>对信息安全的意义</h3>
@@ -1089,27 +1089,27 @@ print(f"Parallel ulush p = {p:.5f}, Amdahl chegarasi = {1/(1-p):.0f}x")
     <div><span class="e">:ik-server:</span><b>企业 DLP</b>自动检查外发邮件中的图片和文档。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"在LSB交换中，155可以变成156.","a":false,"e":"155是奇数，只能跌到154，或者不变. 偶数 （154，155） 在内."},
-   {"s":"在x2攻击中，当p值接近1时，图像被认为是干净的.","a":false,"e":"相反，如果 p ≈ 1  是平面对角的偶数，那么 LSB 的写作概率更高."},
-   {"s":"RS分析还可以评估 LSB 的负载量.","a":true,"e":"通过R组和C组的曲线，我们可以估计负载分量."},
-   {"s":"盲目测量需要知道精确的隐藏算法.","a":false,"e":"盲 （通用） 渐进分析依赖于共同的标志和训练有素的分类器."},
-   {"s":"在24位图像中，最大容量为3bpp.","a":true,"e":"每个像素有3个字节 （R，G，B），每一个1位."}]
+  [{"s":"做LSB替换时，数值155可能变成156。","a":false,"e":"155是奇数：只能降为154或保持不变，始终在数值对（154, 155）之内。"},
+   {"s":"在卡方攻击中，p值接近1说明图像是干净的。","a":false,"e":"恰恰相反：p ≈ 1说明数值对已被拉平，很可能写入了LSB。"},
+   {"s":"RS分析还可以估计LSB负载的大小。","a":true,"e":"根据R组和S组的曲线推算负载比例。"},
+   {"s":"盲隐写分析要求知道具体的嵌入算法。","a":false,"e":"盲（通用）隐写分析依靠通用特征和训练好的分类器。"},
+   {"s":"在24位图像中，1-LSB方法的最大容量为3 bpp。","a":true,"e":"每个像素有3个字节（R、G、B），每个字节取1位。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 2 结业测试"><script type="application/json">
-  [{"q":"石版画的目的是什么？","o":["隐藏消息的存在","Xabarni siqish","将消息内容加密","快速发送消息"],"a":0,"e":"隐藏内容是密码学的功能."},
-   {"q":"像素值为200，写入位是1. LSB换算后的值：","o":["201","200","199","202"],"a":0,"e":"200 = …0₂ → (200 &amp; 254) | 1 = 201."},
-   {"q":"像素值为77，输入位数为0.","o":["76","77","78","0"],"a":0,"e":"77 个奇数 → LSB 换成 76."},
-   {"q":"Westfeldt-Pfitzmann的二次攻击是基于什么符号？","o":["(2k, 2k+1) juftliklari chastotalarining tenglashishi","图片大小调整","Fayl nomi","EXIF ma’lumotlari"],"a":0,"e":"只有在对中进行LSB交换."},
-   {"q":"在西蒙斯的\"囚犯问题\"中，谁是温迪？","o":["频道监控器 （分析）","Xabar yuboruvchi","Kalit generatori","Konteyner"],"a":0,"e":"警卫拦截了这封可疑的邮件."},
-   {"q":"为什么普通的像素 LSB 方法不适合 JPEG？","o":["重新压缩将会丢失 LSB 的变化","没有像素的JPEG","仅使用JPEG","容量太大了"],"a":0,"e":"JPEG DCT koeffitsiyentlarini kvantlaydi; LSB «shovqin» yo‘qoladi."},
-   {"q":"MSE = 0,5 bo‘lsa, PSNR taxminan:","o":["51 dB","25 dB","5 dB","100 dB"],"a":0,"e":"10·log10(65025/0,5) ≈ 51,1 dB."},
-   {"q":"盲 （通用） 稳定分析的基本概念是：","o":["多种统计符号 + 机器学习分类","仅使用眼睛查看","仅检查文件大小","选择一个密钥"],"a":0,"e":"像是SRS标志和组合分类器，或者CNN."},
-   {"q":"根据二次根法则，安全隐藏的容量增加了多少？","o":["√n ga proporsional","n ga proporsional","n² ga proporsional","O‘smaydi"],"a":0,"e":"所以把太多的藏在一个大容器里是危险的."},
-   {"q":"为什么对两百万张图片进行平行分析是很好的？","o":["每个图像的解析不依赖于其他图像 （p ≈ 1）","Rasmlar kichik","GPU 压缩图像","没有x-square序列"],"a":0,"e":"这是一个令人尬的平行问题：数据分解."}]
+  [{"q":"隐写术的主要目的是什么？","o":["隐藏消息的存在","对消息进行压缩","对消息内容加密","更快地传送消息"],"a":0,"e":"隐藏内容是密码学的任务。"},
+   {"q":"像素值为200，要写入的位是1。LSB替换后的值为：","o":["201","200","199","202"],"a":0,"e":"200 = …0₂ → (200 &amp; 254) | 1 = 201."},
+   {"q":"像素值为77，要写入的位是0。结果为：","o":["76","77","78","0"],"a":0,"e":"77是奇数 → 把LSB换成0得到76。"},
+   {"q":"Westfeld–Pfitzmann卡方攻击依据的是什么特征？","o":["数值对（2k, 2k+1）的频数趋于相等","图像尺寸发生变化","文件名","图像的EXIF元数据"],"a":0,"e":"LSB替换只在数值对内部互换。"},
+   {"q":"在西蒙斯的“囚徒问题”中，Wendy是谁？","o":["监视信道的看守（隐写分析者）","Xabar yuboruvchi","密钥生成器","Konteyner"],"a":0,"e":"看守会扣下可疑的信件。"},
+   {"q":"为什么简单的像素LSB方法不适用于JPEG？","o":["重新压缩时LSB的改动会丢失","JPEG中根本没有像素","JPEG只支持黑白图像","容量过大"],"a":0,"e":"JPEG会对DCT系数做量化，LSB“噪声”随之丢失。"},
+   {"q":"若MSE = 0.5，PSNR大约为：","o":["51 dB","25 dB","5 dB","100 dB"],"a":0,"e":"10·log10(65025/0,5) ≈ 51,1 dB."},
+   {"q":"盲（通用）隐写分析的基本思路是：","o":["大量统计特征 + 机器学习分类器","只用肉眼观察","只检查文件大小","逐个尝试密钥"],"a":0,"e":"例如SRM特征配合集成分类器，或使用CNN。"},
+   {"q":"按照平方根定律，安全隐藏量随载体大小n如何增长？","o":["√n ga proporsional","n ga proporsional","n² ga proporsional","不增长"],"a":0,"e":"因此在大载体中按“线性”比例多藏是危险的。"},
+   {"q":"为什么对200万张图像做隐写分析很适合并行？","o":["每张图像的分析互不依赖（p ≈ 1）","图像很小","GPU会压缩图像","卡方不是串行计算的"],"a":0,"e":"易并行（embarrassingly parallel）问题：按数据分解。"}]
   </script></div>
 </section>
 
@@ -1138,7 +1138,7 @@ print(f"Parallel ulush p = {p:.5f}, Amdahl chegarasi = {1/(1-p):.0f}x")
     <li>在模拟器中将载荷分别设为 10%、50%、100%，把 PSNR 和卡方 p 值记入表格并得出结论。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["通过 xi-square测试验证 10000 张 PNG 图像 （每个图片独立）","将一个大 8K 图像划分为边框并行执行 LSB 隐藏","将 1 小时的 WAV 音频文件分成片段并行计算 LSB 数据","企业邮门实时检查输出图片的传送器","在 GPU 计算 SRM 符号并在 CPU 执行分类 （输送机）","平行分析视频流中的每个","在DNS日志中使用map-reduce查找隐藏的道符号","数字犯罪学：检查 500 000 个被扣押磁盘上的文件的文件尾附录","在文本文件中多流查找隐藏的 Unicode 字符","比较同一个图像的不同版本 （如 Telegram，Instagram）","随机地隐藏LSB （按钥匙） 并在多个工作者中执行","创建一个Stego图像库： 5个不同的上传 × 2000张图片，并行生成"]
+  ["用卡方检验检查10000张PNG图片（每张相互独立）","把一张大的8K图像切成图块（tile），并行进行LSB隐写","把1小时的WAV音频文件切成片段，并行计算LSB统计量","在企业邮件网关上实时检查外发图片的流水线","在GPU上计算SRM特征、在CPU上做分类（流水线）","对视频流的每一帧并行做隐写分析","用map-reduce在DNS日志中查找隐蔽通道（隧道）的迹象","数字取证：检查扣押磁盘中的50万个文件，查找文件末尾的附加数据","多线程查找文本文档中的不可见Unicode字符","比较同一图片的不同版本（经Telegram、Instagram压缩后）","按随机顺序（基于密钥）做LSB隐写，并由多个工作单元执行","建立载密图像库：5种负载 × 2000张图片，并行生成"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1336,7 +1336,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1350,7 +1350,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1482,7 +1482,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

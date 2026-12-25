@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">Сначала попробуйте сами вспомнить значение термина, а затем нажмите на карточку и проверьте себя.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"Taqsimlangan tizim","d":"Tarmoq orqali xabar almashuvchi va foydalanuvchiga yagona tizim bo‘lib ko‘rinadigan mustaqil kompyuterlar (tugunlar) to‘plami."},
-   {"t":"Nol ishonch (Zero Trust)","d":"Tarmoqdagi joylashuvi tufayli hech bir tugun yoki foydalanuvchiga avtomatik ishonilmaydi: har so‘rov alohida autentifikatsiya va avtorizatsiya qilinadi (NIST SP 800-207)."},
-   {"t":"MAC / HMAC","d":"Xabarni autentifikatsiya qilish kodi: umumiy maxfiy kalit bilan hisoblanadi va xabar yo‘lda o‘zgartirilmaganini hamda kalit egasidan kelganini isbotlaydi."},
-   {"t":"mTLS (o‘zaro TLS)","d":"Ikkala tomon ham sertifikat ko‘rsatadigan TLS. Mikroservislar orasidagi aloqada xizmatlarning bir-birini autentifikatsiya qilishi uchun ishlatiladi."},
-   {"t":"Qayta yuborish hujumi (replay)","d":"Ushlab olingan haqiqiy xabarni keyinroq qayta yuborish. Nonce, vaqt belgisi va ketma-ketlik raqamlari bilan to‘xtatiladi."},
-   {"t":"SLA","d":"Service Level Agreement — xizmat ko‘rsatuvchi va mijoz o‘rtasidagi xizmat sifati ko‘rsatkichlari, javobgarlik va kompensatsiyalar bo‘yicha rasmiy kelishuv."},
-   {"t":"Mavjudlik (availability)","d":"Xizmat ishlab turgan vaqt ulushi: A = ishlagan vaqt / umumiy vaqt yoki A = MTBF / (MTBF + MTTR)."},
-   {"t":"RTO / RPO","d":"RTO — nosozlikdan keyin xizmat tiklanishi kerak bo‘lgan maksimal vaqt; RPO — yo‘qotilishi mumkin bo‘lgan ma’lumotning maksimal «yoshi» (oxirgi zaxiradan beri)."},
-   {"t":"MTTR / MTBF","d":"MTTR — tiklashning o‘rtacha vaqti; MTBF — nosozliklar orasidagi o‘rtacha vaqt."},
-   {"t":"ISMS","d":"Axborot xavfsizligini boshqarish tizimi: siyosat, risklarni baholash, nazorat choralari va doimiy takomillashtirish (ISO/IEC 27001)."}
+   {"t":"Распределённая система","d":"Набор независимых компьютеров (узлов), обменивающихся сообщениями по сети и выглядящих для пользователя как единая система."},
+   {"t":"Nol ishonch (Zero Trust)","d":"Ни один узел или пользователь не получает доверия автоматически из-за расположения в сети: каждый запрос отдельно аутентифицируется и авторизуется (NIST SP 800-207)."},
+   {"t":"MAC / HMAC","d":"Код аутентификации сообщения: вычисляется общим секретным ключом и доказывает, что сообщение не изменено в пути и пришло от владельца ключа."},
+   {"t":"mTLS (взаимный TLS)","d":"TLS, при котором сертификат предъявляют обе стороны. Используется между микросервисами, чтобы сервисы аутентифицировали друг друга."},
+   {"t":"Атака повторного воспроизведения (replay)","d":"Повторная отправка перехваченного настоящего сообщения позже. Останавливается с помощью nonce, меток времени и порядковых номеров."},
+   {"t":"SLA","d":"Service Level Agreement — формальное соглашение поставщика услуги и клиента о показателях качества, ответственности и компенсациях."},
+   {"t":"Доступность (availability)","d":"Доля времени, когда сервис работает: A = время работы / общее время или A = MTBF / (MTBF + MTTR)."},
+   {"t":"RTO / RPO","d":"RTO — максимальное время, за которое сервис должен восстановиться после сбоя; RPO — максимальный «возраст» данных, которые можно потерять (с последней копии)."},
+   {"t":"MTTR / MTBF","d":"MTTR — среднее время восстановления; MTBF — среднее время между отказами."},
+   {"t":"ISMS","d":"Система управления информационной безопасностью: политика, оценка рисков, меры контроля и постоянное улучшение (ISO/IEC 27001)."}
   ]
   </script></div>
 </section>
@@ -675,7 +675,7 @@ code{color:var(--accent)}
   <table><thead><tr><th>Требование</th><th>Значение в распределённой системе</th><th>Типичный механизм</th></tr></thead><tbody>
     <tr><td>Конфиденциальность (confidentiality)</td><td>Сообщение закрыто от посторонних и в пути между узлами, и при хранении</td><td>TLS 1.3, шифрование дисков, KMS</td></tr>
     <tr><td>Целостность (integrity)</td><td>Сообщение или реплика не изменены в пути/при хранении</td><td>HMAC, AEAD, цифровая подпись, цепочка хешей</td></tr>
-    <tr><td>Mavjudlik (availability)</td><td>Сервис работает, даже если некоторые узлы выходят из строя</td><td>Репликация, балансировка нагрузки, защита от DDoS</td></tr>
+    <tr><td>Доступность (availability)</td><td>Сервис работает, даже если некоторые узлы выходят из строя</td><td>Репликация, балансировка нагрузки, защита от DDoS</td></tr>
     <tr><td>Аутентификация</td><td>Каждый узел, сервис и пользователь — тот, за кого себя выдаёт</td><td>Сертификаты mTLS, Kerberos, токены OAuth 2.0 / OIDC</td></tr>
     <tr><td>Авторизация</td><td>Разрешение проверяется отдельно для каждого запроса</td><td>RBAC/ABAC, движок политик, минимальные привилегии</td></tr>
     <tr><td>Подотчётность и неотказуемость</td><td>Можно доказать, кто что сделал</td><td>Централизованные неизменяемые журналы аудита, цифровая подпись</td></tr>
@@ -695,10 +695,10 @@ code{color:var(--accent)}
   <p>Парадокс в том, что для защиты распределённой системы сама защита тоже должна быть распределённой. Каждый узел порождает логи; один сервер не успевает анализировать их последовательно. Поэтому SIEM и распределённые IDS работают по логике <b>map-reduce</b>: логи разбиваются по ключу (например, по IP или пользователю), части анализируются параллельно, результаты коррелируются. Тема самостоятельной работы «Параллельные вычисления в информационной безопасности: IDS/IPS, SIEM и мониторинг сети» как раз об этом.</p>
 
   <div class="w-tf" data-title="Быстрая проверка: тема 7.1"><script type="application/json">
-  [{"s":"Zero Trust modelida ichki tarmoqdagi so‘rovlar avtomatik ishonchli hisoblanadi.","a":false,"e":"Aksincha: joylashuv ishonch manbai emas, har so‘rov tekshiriladi."},
-   {"s":"3 ta Vizantiya tuguniga chidash uchun kamida 10 ta tugun kerak.","a":true,"e":"n ≥ 3f + 1 = 3·3 + 1 = 10."},
-   {"s":"Taqsimlangan tizimda tugun javob bermasa, uning o‘chganini har doim aniq bilish mumkin.","a":false,"e":"Sekinlik, tarmoq uzilishi va o‘chish tashqaridan bir xil ko‘rinadi."},
-   {"s":"Loglarni kalit bo‘yicha bo‘laklab parallel tahlil qilish SIEM’ni masshtablashning asosiy usuli.","a":true,"e":"Map-reduce: bo‘laklash, parallel tahlil, birlashtirish."}]
+  [{"s":"В модели Zero Trust запросы во внутренней сети автоматически считаются доверенными.","a":false,"e":"Наоборот: расположение не даёт доверия, проверяется каждый запрос."},
+   {"s":"Чтобы выдержать 3 византийских узла, нужно минимум 10 узлов.","a":true,"e":"n ≥ 3f + 1 = 3·3 + 1 = 10."},
+   {"s":"В распределённой системе, если узел не отвечает, всегда можно точно узнать, что он выключился.","a":false,"e":"Медлительность, обрыв сети и отключение снаружи выглядят одинаково."},
+   {"s":"Разбиение логов по ключу и их параллельный анализ — основной способ масштабирования SIEM.","a":true,"e":"Map-reduce: разбиение, параллельный анализ, объединение."}]
   </script></div>
 </section>
 
@@ -771,54 +771,54 @@ code{color:var(--accent)}
       var pos=msg.indexOf('sum=')+4;
       if(r==='ochiq'){
         A='Yuborildi (ochiq):\n'+msg; var got=msg;
-        M='Hujumchi ko‘radi:\n'+msg+'\n\nMaxfiylik: YO‘Q';
-        if(h==='ozgart'){got=msg.replace('sum=100000','sum=900000');M+='\nO‘zgartirdi → '+got;}
+        M='Злоумышленник видит:\n'+msg+'\n\nКонфиденциальность: НЕТ';
+        if(h==='ozgart'){got=msg.replace('sum=100000','sum=900000');M+='\nИзменил → '+got;}
         Bt='B qabul qildi:\n'+got+(h==='replay'?'\n(ikki marta)':'');
-        if(h==='ozgart'){ok=false;why='Summa 900 000 ga o‘zgardi va B buni sezmadi: yaxlitlik himoyasi yo‘q.';}
-        else if(h==='replay'){ok=false;why='To‘lov ikki marta bajarildi: takrorni aniqlash mexanizmi yo‘q.';}
-        else {ok=false;why='Xabar o‘zgarmadi, lekin hujumchi karta raqami va summani o‘qidi: maxfiylik buzildi.';}
+        if(h==='ozgart'){ok=false;why='Сумма изменилась на 900 000, а B этого не заметил: защиты целостности нет.';}
+        else if(h==='replay'){ok=false;why='Платёж выполнен дважды: нет механизма обнаружения повторов.';}
+        else {ok=false;why='Сообщение не изменилось, но злоумышленник прочитал номер карты и сумму: конфиденциальность нарушена.';}
       } else if(r==='xor'){
         var p=enc(msg), k=ks(p.length), c=xor(p,k);
         A='Ochiq matn:\n'+msg+'\nShifrmatn (hex):\n'+hex(c);
-        M='Hujumchi ko‘radi:\n'+hex(c)+'\n\nMaxfiylik: BOR';
-        if(h==='ozgart'){var d=('1'.charCodeAt(0))^('9'.charCodeAt(0)); c=c.slice(); c[pos]^=d; M+='\nBir baytni XOR qildi: c['+pos+'] ^= 0x'+d.toString(16)+'\n(«1» ⊕ «9» farqi; kalitni bilish shart emas!)';}
+        M='Злоумышленник видит:\n'+hex(c)+'\n\nКонфиденциальность: ЕСТЬ';
+        if(h==='ozgart'){var d=('1'.charCodeAt(0))^('9'.charCodeAt(0)); c=c.slice(); c[pos]^=d; M+='\nBir baytni XOR qildi: c['+pos+'] ^= 0x'+d.toString(16)+'\n(разность «1» ⊕ «9»; знать ключ не нужно!)';}
         var got=dec(xor(c,k));
         Bt='B shifrni ochdi:\n'+got+(h==='replay'?'\n(ikki marta)':'');
-        if(h==='ozgart'){ok=false;why='Bit almashtirish (bit-flipping) hujumi: shifrlash MACsiz yaxlitlikni kafolatlamaydi. B «sum=900000» ni haqiqiy deb qabul qildi.';}
-        else if(h==='replay'){ok=false;why='Shifrlangan xabarni ham qayta yuborish mumkin: B uni ikkinchi marta bajardi.';}
-        else why='Hujumchi faqat tasodifiy ko‘rinadigan baytlarni ko‘rdi — maxfiylik saqlandi.';
+        if(h==='ozgart'){ok=false;why='Атака с инверсией битов (bit-flipping): шифрование без MAC не гарантирует целостности. B принял «sum=900000» за подлинное.';}
+        else if(h==='replay'){ok=false;why='Зашифрованное сообщение тоже можно отправить повторно: B выполнил его второй раз.';}
+        else why='Злоумышленник увидел лишь случайные на вид байты — конфиденциальность сохранена.';
       } else if(r==='hmac'){
         var mac=hmac(KEY,msg), got=msg;
         A='Xabar:\n'+msg+'\nHMAC:\n'+mac;
-        M='Hujumchi ko‘radi:\n'+msg+'\nMAC: '+mac.slice(0,24)+'…\n\nMaxfiylik: YO‘Q';
-        if(h==='ozgart'){got=msg.replace('sum=100000','sum=900000');M+='\nO‘zgartirdi → sum=900000\n(MAC ni qayta hisoblay olmaydi — kalit yo‘q)';}
+        M='Злоумышленник видит:\n'+msg+'\nMAC: '+mac.slice(0,24)+'…\n\nКонфиденциальность: НЕТ';
+        if(h==='ozgart'){got=msg.replace('sum=100000','sum=900000');M+='\nИзменил → sum=900000\n(пересчитать MAC не может — нет ключа)';}
         var chk=hmac(KEY,got);
-        Bt='B hisobladi:\n'+chk+'\nKelgan MAC bilan mos: '+(chk===mac?'HA':'YO‘Q');
-        if(h==='ozgart'){ok=true;why='B o‘zgartirishni aniqladi va xabarni rad etdi: yaxlitlik himoyalangan. Lekin xabarni hujumchi o‘qidi.';}
-        else if(h==='replay'){ok=false;why='Qayta yuborilgan xabarning MAC i to‘g‘ri — B uni yana bajardi! HMAC o‘zi takrordan himoya qilmaydi: nonce, vaqt belgisi yoki ketma-ketlik raqamini tekshirish kerak.';}
-        else {ok=false;why='Xabar o‘zgarmadi va autentifikatsiya qilindi, lekin ochiq matn — maxfiylik yo‘q.';}
+        Bt='B вычислил:\n'+chk+'\nСовпадает с полученным MAC: '+(chk===mac?'HA':'НЕТ');
+        if(h==='ozgart'){ok=true;why='B обнаружил изменение и отклонил сообщение: целостность защищена. Но злоумышленник его прочитал.';}
+        else if(h==='replay'){ok=false;why='MAC повторно отправленного сообщения верен — B выполнил его снова! Сам HMAC не защищает от повтора: нужно проверять nonce, метку времени или порядковый номер.';}
+        else {ok=false;why='Сообщение не изменено и аутентифицировано, но это открытый текст — конфиденциальности нет.';}
       } else {
         var p2=enc(msg), k2=ks(p2.length), c2=xor(p2,k2), tag=hmac(KEY,'17|'+hex(c2));
         A='Shifrmatn:\n'+hex(c2).slice(0,48)+'…\nTeg (MAC): '+tag.slice(0,24)+'…\nseq = 17';
-        M='Hujumchi ko‘radi:\nshifrmatn + teg\n\nMaxfiylik: BOR';
-        if(h==='ozgart'){c2=c2.slice();c2[pos]^=('1'.charCodeAt(0))^('9'.charCodeAt(0));M+='\nBaytni o‘zgartirdi';}
+        M='Злоумышленник видит:\nшифртекст + тег\n\nКонфиденциальность: ЕСТЬ';
+        if(h==='ozgart'){c2=c2.slice();c2[pos]^=('1'.charCodeAt(0))^('9'.charCodeAt(0));M+='\nИзменил байт';}
         var tag2=hmac(KEY,'17|'+hex(c2));
-        Bt='B tegni tekshirdi: '+(tag2===tag?'mos':'MOS EMAS');
-        if(h==='ozgart'){Bt+='\nXabar rad etildi, ulanish uziladi';ok=true;why='Teg (MAC) mos kelmadi — shifrni ochishga ham urinilmadi. AEAD aynan shunday ishlaydi.';}
-        else if(h==='replay'){Bt+='\nseq=17 allaqachon qabul qilingan → RAD';ok=true;why='Teg to‘g‘ri, lekin ketma-ketlik raqami takrorlandi — replay aniqlandi.';}
-        else {Bt+='\nOchildi: '+msg;ok=true;why='Maxfiylik, yaxlitlik va takrordan himoya — uchalasi bor.';}
+        Bt='B tegni tekshirdi: '+(tag2===tag?'mos':'НЕ СОВПАДАЕТ');
+        if(h==='ozgart'){Bt+='\nСообщение отклонено, соединение разрывается';ok=true;why='Тег (MAC) не совпал — расшифровать даже не пытались. Именно так работает AEAD.';}
+        else if(h==='replay'){Bt+='\nseq=17 allaqachon qabul qilingan → RAD';ok=true;why='Тег верен, но порядковый номер повторился — обнаружен replay.';}
+        else {Bt+='\nOchildi: '+msg;ok=true;why='Конфиденциальность, целостность и защита от повтора — есть все три.';}
       }
       w.querySelector('.m07-a').innerHTML='<b>Tugun A</b>'; w.querySelector('.m07-a').appendChild(document.createTextNode(A));
       w.querySelector('.m07-m').innerHTML='<b>Hujumchi M</b>'; w.querySelector('.m07-m').appendChild(document.createTextNode(M));
       w.querySelector('.m07-b').innerHTML='<b>Tugun B</b>'; w.querySelector('.m07-b').appendChild(document.createTextNode(Bt));
-      var v=w.querySelector('.m07-v'); v.className='m07-v '+(ok?'ok':'bad'); v.textContent=(ok?'✓ Himoya ishladi. ':'✗ Hujum muvaffaqiyatli. ')+why;
+      var v=w.querySelector('.m07-v'); v.className='m07-v '+(ok?'ok':'bad'); v.textContent=(ok?'✓ Защита сработала. ':'✗ Hujum muvaffaqiyatli. ')+why;
     });
   })();
   </script>
   <div class="w-trials" data-title="Сделайте прогноз в лаборатории"><script type="application/json">
-  [{"t":"Shifr bor, MAC yo‘q","task":"<p>«Shifrlash, MACsiz» + «Summani o‘zgartirish» ni tanlang.</p>","predict":{"q":"B o‘zgarishni sezadimi?","o":["Yo‘q, 900000 ni qabul qiladi","Ha, shifr ochilmaydi","Ha, xabar buziladi va o‘qib bo‘lmaydi","Hujumchi kalitsiz hech narsa qilolmaydi"],"a":0},"result":"B «sum=900000» ni oladi.","why":"Oqimli shifrda shifrmatn biti o‘zgarsa, ochiq matnning aynan o‘sha biti o‘zgaradi. Ochiq matn tuzilmasini bilgan hujumchi kalitsiz ham «nishonga» tegadi."},
-   {"t":"HMAC va replay","task":"<p>«HMAC» + «Qayta yuborish» ni tanlang.</p>","predict":{"q":"Natija?","o":["B to‘lovni ikkinchi marta bajaradi","B rad etadi, chunki MAC xato","Hujumchi MAC ni o‘zgartirishi kerak","Xabar shifrlanadi"],"a":0},"result":"MAC to‘g‘ri — xabar qabul qilinadi.","why":"MAC xabar mazmunini tasdiqlaydi, uning «yangiligini» emas. Takrordan himoya uchun nonce, vaqt oynasi yoki ketma-ketlik raqami kerak."},
-   {"t":"TLS uslubi","task":"<p>«TLS uslubi» + istalgan hujum.</p>","predict":{"q":"Qaysi hujum o‘tadi?","o":["Hech biri","Только прослушивание","Faqat replay","Faqat o‘zgartirish"],"a":0},"result":"Uchala hujum ham to‘xtatildi.","why":"AEAD maxfiylik va yaxlitlikni, ketma-ketlik raqami esa takrorni to‘sadi. TLS 1.3 aynan shu kombinatsiyani beradi."}]
+  [{"t":"Шифр есть, MAC нет","task":"<p>Выберите «Шифрование без MAC» + «Изменить сумму».</p>","predict":{"q":"Заметит ли B изменение?","o":["Нет, он примет 900000","Да, шифр не вскрыть","Да, сообщение испортится и не прочтётся","Без ключа злоумышленник бессилен"],"a":0},"result":"B получает «sum=900000».","why":"В поточном шифре изменение бита шифртекста меняет тот же самый бит открытого текста. Зная структуру текста, атакующий попадает «в цель» и без ключа."},
+   {"t":"HMAC и replay","task":"<p>Выберите «HMAC» + «Отправить повторно».</p>","predict":{"q":"Natija?","o":["B выполнит платёж во второй раз","B отклонит, так как MAC неверен","Атакующему нужно изменить MAC","Сообщение будет зашифровано"],"a":0},"result":"MAC верен — сообщение принимается.","why":"MAC подтверждает содержимое сообщения, а не его «свежесть». От повтора защищают nonce, временное окно или порядковый номер."},
+   {"t":"Стиль TLS","task":"<p>«Стиль TLS» + любая атака.</p>","predict":{"q":"Какая атака пройдёт?","o":["Hech biri","Только прослушивание","Только replay","Только изменение"],"a":0},"result":"Все три атаки остановлены.","why":"AEAD даёт конфиденциальность и целостность, а порядковый номер не пропускает повторы. TLS 1.3 даёт именно это сочетание."}]
   </script></div>
 
   <h3>TLS 1.3 и mTLS</h3>
@@ -934,8 +934,8 @@ for i in range(1, n + 1):
   <script>
   (function(){
     var w=document.getElementById('m07-sla'); if(!w) return;
-    var T=[['Veb (frontend)',1,'99.5'],['Ilova (API)',1,'99.5'],['Baza (DB)',1,'99.9']];
-    w.querySelector('.m07-g').innerHTML=T.map(function(t,i){return '<div class="m07-t"><b>'+t[0]+'</b><label>Replikalar <select data-i="'+i+'" data-k="n"><option>1</option><option>2</option><option>3</option></select></label><label>Bitta replika <select data-i="'+i+'" data-k="a"><option value="99">99 %</option><option value="99.5">99,5 %</option><option value="99.9">99,9 %</option></select></label></div>'}).join('');
+    var T=[['Veb (frontend)',1,'99.5'],['Приложение (API)',1,'99.5'],['Baza (DB)',1,'99.9']];
+    w.querySelector('.m07-g').innerHTML=T.map(function(t,i){return '<div class="m07-t"><b>'+t[0]+'</b><label>Реплики <select data-i="'+i+'" data-k="n"><option>1</option><option>2</option><option>3</option></select></label><label>Bitta replika <select data-i="'+i+'" data-k="a"><option value="99">99 %</option><option value="99.5">99,5 %</option><option value="99.9">99,9 %</option></select></label></div>'}).join('');
     w.querySelectorAll('select[data-i]').forEach(function(s){var t=T[+s.getAttribute('data-i')];s.value=s.getAttribute('data-k')==='n'?String(t[1]):t[2];});
     function fmt(h){if(h>=24)return (h/24).toFixed(2)+' kun';if(h>=1)return h.toFixed(2)+' soat';if(h*60>=1)return (h*60).toFixed(1)+' daqiqa';return (h*3600).toFixed(0)+' soniya'}
     function calc(){
@@ -944,8 +944,8 @@ for i in range(1, n + 1):
       var slo=+w.querySelector('.m07-slo').value, down=(1-A)*8760;
       var o=w.querySelector('.m07-o');
       o.innerHTML='<span class="m07-big"></span>\n';
-      o.querySelector('.m07-big').textContent='Tizim: '+(A*100).toFixed(4)+' %';
-      o.appendChild(document.createTextNode(lines.join('\n')+'\nYillik kutilgan to‘xtash: '+fmt(down)+'\nSLO '+slo+' % ruxsat beradi: '+fmt((1-slo/100)*8760)+'\n'+(A*100>=slo?'✓ Arxitektura SLO ni qondiradi (nosozliklar mustaqil bo‘lsa).':'✗ SLO bajarilmaydi: eng zaif qatlamga replika qo‘shing.')));
+      o.querySelector('.m07-big').textContent='Система: '+(A*100).toFixed(4)+' %';
+      o.appendChild(document.createTextNode(lines.join('\n')+'\nОжидаемый простой в год: '+fmt(down)+'\nSLO '+slo+' % допускает: '+fmt((1-slo/100)*8760)+'\n'+(A*100>=slo?'✓ Архитектура удовлетворяет SLO (если отказы независимы).':'✗ SLO не выполняется: добавьте реплику в самый слабый слой.')));
     }
     w.addEventListener('change',calc); calc();
   })();
@@ -1032,10 +1032,10 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
   </figure>
   <p>Чаще всего распределённой системе нужны: политика информационной безопасности, политика управления доступом, стандарт криптографии и ключей, план реагирования на инциденты (IRP), планы непрерывности бизнеса и восстановления (BCP/DRP), правила допустимого использования (AUP), NDA и соглашение об обработке данных (DPA) с поставщиками, а также SLA.</p>
   <div class="w-match" data-title="Документ и его назначение"><script type="application/json">
-  [["Insidentga javob berish rejasi (IRP)","Hujum aniqlanganda kim, nima va qaysi tartibda qiladi"],["BCP / DRP","Katta nosozlikdan keyin xizmatni RTO/RPO doirasida tiklash"],["ISO/IEC 27001","ISMS ga sertifikatlanadigan talablar"],["NIST CSF 2.0","Govern–Identify–Protect–Detect–Respond–Recover freymvorki"],["DPA","Provayder shaxsga doir ma’lumotni qanday qayta ishlashi bo‘yicha kelishuv"],["«Kiberxavfsizlik to‘g‘risida»gi Qonun","Milliy darajada kiberxavfsizlik subyektlari va muhim infratuzilma himoyasi"]]
+  [["План реагирования на инциденты (IRP)","Кто, что и в каком порядке делает при обнаружении атаки"],["BCP / DRP","Восстановление сервиса в рамках RTO/RPO после крупного сбоя"],["ISO/IEC 27001","Сертифицируемые требования к ISMS"],["NIST CSF 2.0","Govern–Identify–Protect–Detect–Respond–Recover freymvorki"],["DPA","Соглашение о том, как провайдер обрабатывает персональные данные"],["Закон «О кибербезопасности»","Субъекты кибербезопасности и защита критической инфраструктуры на национальном уровне"]]
   </script></div>
   <div class="w-order" data-title="Расположите документы от общего к конкретному"><script type="application/json">
-  ["Axborot xavfsizligi siyosati","Parollar va MFA standarti","Foydalanuvchi hisobini bloklash protsedurasi","Admin uchun «MFA ni yoqish» qadam-baqadam yo‘riqnomasi"]
+  ["Политика информационной безопасности","Стандарт по паролям и MFA","Foydalanuvchi hisobini bloklash protsedurasi","Пошаговая инструкция «включить MFA» для администратора"]
   </script></div>
 </section>
 
@@ -1067,27 +1067,27 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
     <div><span class="e">:ik-server:</span><b>Микросервисы</b>Service mesh оборачивает весь межсервисный трафик в mTLS и централизованно управляет политиками доступа.</div>
   </div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
-  [{"s":"HMAC inkor etmaslikni (non-repudiation) ta’minlaydi.","a":false,"e":"Kalit ikkala tomonda — kim yaratganini uchinchi tomonga isbotlab bo‘lmaydi. Buning uchun raqamli imzo kerak."},
-   {"s":"Ikkita 99 % li mustaqil replika birgalikda 99,99 % mavjudlik beradi.","a":true,"e":"1 − 0,01² = 0,9999."},
-   {"s":"SLO — bu shartnomaning o‘zi.","a":false,"e":"SLO — maqsadli qiymat; SLA — SLO lar va javobgarlik yozilgan shartnoma."},
-   {"s":"NIST CSF 2.0 da «Govern» funksiyasi qo‘shilgan.","a":true,"e":"2024-yilgi 2.0 versiyada boshqaruv (Govern) oltinchi funksiya sifatida qo‘shildi."},
-   {"s":"TLS 1.3 da ECDHE oldinga maxfiylikni ta’minlaydi.","a":true,"e":"Har sessiya uchun efemer kalit: server kaliti keyin o‘g‘irlansa ham eski trafik ochilmaydi."}]
+  [{"s":"HMAC обеспечивает неотказуемость (non-repudiation).","a":false,"e":"Ключ есть у обеих сторон — третьему лицу не доказать, кто создал сообщение. Для этого нужна цифровая подпись."},
+   {"s":"Две независимые реплики по 99 % вместе дают доступность 99,99 %.","a":true,"e":"1 − 0,01² = 0,9999."},
+   {"s":"SLO — это и есть сам договор.","a":false,"e":"SLO — целевое значение; SLA — договор, в котором записаны SLO и ответственность."},
+   {"s":"В NIST CSF 2.0 добавлена функция «Govern».","a":true,"e":"В версии 2.0 (2024 год) управление (Govern) добавлено как шестая функция."},
+   {"s":"В TLS 1.3 ECDHE обеспечивает прямую секретность.","a":true,"e":"Эфемерный ключ на каждую сессию: даже если ключ сервера потом украдут, старый трафик не раскроется."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 7"><script type="application/json">
-  [{"q":"Vizantiya nosozligining oddiy to‘xtash nosozligidan farqi?","o":["Tugun turli tugunlarga turlicha noto‘g‘ri ma’lumot berishi mumkin","Tugun shunchaki javob bermaydi","Faqat disk buziladi","Faqat tarmoq sekinlashadi"],"a":0,"e":"Vizantiya tuguni o‘zini noto‘g‘ri va izchilsiz tutadi."},
-   {"q":"Oqimli shifrlashda MAC bo‘lmasa, qaysi hujum mumkin?","o":["Bit almashtirish orqali ochiq matnni maqsadli o‘zgartirish","Kalitni darhol tiklash","Shifrni tezroq ochish","Hech qaysi"],"a":0,"e":"Shifrmatn biti o‘zgarsa, ochiq matnning o‘sha biti o‘zgaradi."},
-   {"q":"Qaysi mexanizm inkor etmaslikni ta’minlaydi?","o":["Raqamli imzo","HMAC","SHA-256 xesh","CRC32"],"a":0,"e":"Faqat imzo egasining shaxsiy kaliti bilan yaratiladi."},
-   {"q":"99,95 % mavjudlik yiliga qancha to‘xtashga ruxsat beradi?","o":["Taxminan 4,38 soat","8,76 часа","52,6 минуты","43,8 часа"],"a":0,"e":"0,0005 × 8760 = 4,38 soat."},
-   {"q":"MTBF = 500 soat, MTTR = 5 soat. Mavjudlik taxminan?","o":["99,0 %","99,9 %","95 %","99,5 %"],"a":0,"e":"500 / 505 ≈ 0,990."},
-   {"q":"RPO nimani bildiradi?","o":["Yo‘qotilishi mumkin bo‘lgan ma’lumotning maksimal vaqt oralig‘i","Tiklashning maksimal vaqti","Nosozliklar orasidagi o‘rtacha vaqt","Javob berish vaqti"],"a":0,"e":"RPO — «qancha ma’lumotni yo‘qotishga rozimiz», RTO — «qancha vaqt to‘xtashga rozimiz»."},
-   {"q":"OLA bu…","o":["Tashkilot ichidagi bo‘limlar o‘rtasidagi kelishuv","Tashqi yetkazib beruvchi bilan shartnoma","Mijoz bilan SLA","ISO standarti"],"a":0,"e":"Operational Level Agreement — ichki kelishuv; tashqi — UC."},
-   {"q":"Takroriy xabar 10 replikali xizmatda nima uchun o‘tib ketishi mumkin?","o":["Ko‘rilgan nonce’lar har replikada alohida saqlansa","TLS ishlatilsa","Soatlar sinxron bo‘lsa","HMAC ishlatilsa"],"a":0,"e":"Takrorni aniqlash holati umumiy bo‘lishi kerak."},
-   {"q":"ISO/IEC 27001:2022 A ilovasida nechta nazorat chorasi bor?","o":["93","114","14","200"],"a":0,"e":"2022 versiyada 93 ta chora 4 mavzuga guruhlangan (2013 versiyada 114 ta edi)."},
-   {"q":"Zero Trust tamoyiliga mos keladigan amal?","o":["Har bir servislararo so‘rovni mTLS va token bilan tekshirish","Ichki tarmoqni to‘liq ishonchli deb hisoblash","Faqat perimetr xavfsizlik devori","Barcha servislarga bitta umumiy parol"],"a":0,"e":"Joylashuvdan qat’i nazar har so‘rov tekshiriladi."}]
+  [{"q":"Чем византийский отказ отличается от обычного отказа-остановки?","o":["Узел может давать разным узлам разные неверные данные","Узел просто не отвечает","Портится только диск","Замедляется только сеть"],"a":0,"e":"Византийский узел ведёт себя неправильно и непоследовательно."},
+   {"q":"Если при поточном шифровании нет MAC, какая атака возможна?","o":["Целенаправленное изменение открытого текста инверсией битов","Немедленное восстановление ключа","Более быстрое вскрытие шифра","Ни один"],"a":0,"e":"Если изменить бит шифртекста, изменится тот же бит открытого текста."},
+   {"q":"Какой механизм обеспечивает неотказуемость?","o":["Цифровая подпись","HMAC","SHA-256 xesh","CRC32"],"a":0,"e":"Создаётся только закрытым ключом владельца подписи."},
+   {"q":"Какой простой в год допускает доступность 99,95 %?","o":["Примерно 4,38 часа","8,76 часа","52,6 минуты","43,8 часа"],"a":0,"e":"0,0005 × 8760 = 4,38 soat."},
+   {"q":"MTBF = 500 часов, MTTR = 5 часов. Доступность примерно?","o":["99,0 %","99,9 %","95 %","99,5 %"],"a":0,"e":"500 / 505 ≈ 0,990."},
+   {"q":"Что означает RPO?","o":["Максимальный интервал данных, которые можно потерять","Максимальное время восстановления","Среднее время между отказами","Время реагирования"],"a":0,"e":"RPO — «сколько данных мы согласны потерять», RTO — «сколько времени мы согласны простаивать»."},
+   {"q":"OLA bu…","o":["Соглашение между отделами внутри организации","Договор с внешним поставщиком","SLA с клиентом","Стандарт ISO"],"a":0,"e":"Operational Level Agreement — ichki kelishuv; tashqi — UC."},
+   {"q":"Почему в сервисе с 10 репликами повторное сообщение может пройти?","o":["Если каждая реплика хранит увиденные nonce отдельно","Если используется TLS","Если часы синхронизированы","Если используется HMAC"],"a":0,"e":"Состояние для обнаружения повторов должно быть общим."},
+   {"q":"Сколько мер контроля в приложении A стандарта ISO/IEC 27001:2022?","o":["93","114","14","200"],"a":0,"e":"В версии 2022 года 93 меры сгруппированы в 4 темы (в версии 2013 года их было 114)."},
+   {"q":"Какое действие соответствует принципу Zero Trust?","o":["Проверять каждый межсервисный запрос с помощью mTLS и токена","Считать внутреннюю сеть полностью доверенной","Только файрвол на периметре","Один общий пароль для всех сервисов"],"a":0,"e":"Каждый запрос проверяется независимо от расположения."}]
   </script></div>
 </section>
 
@@ -1112,7 +1112,7 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
   <p>Тема самостоятельной работы по программе дисциплины (10 часов): <b>«Использование GPU и технологий высокопроизводительных вычислений в информационной безопасности. Безопасность, отказоустойчивость и современные вопросы кибербезопасности в распределённых системах»</b>.</p>
   <p>Выполните в связи с этой лекцией: для распределённого сервиса вашего варианта (1) схема архитектуры и границы доверия; (2) механизм конфиденциальности/целостности/защиты от повтора для каждого канала связи (таблица); (3) отказоустойчивость: число реплик, зоны и доступность, рассчитанная программой из задания 4; (4) пункты SLA сервиса по безопасности (не менее 6 измеримых пунктов); (5) кратко обоснуйте, почему скорость подбора паролей на GPU требует хранить пароли с помощью bcrypt/Argon2.</p>
   <div class="w-variant" data-title="Индивидуальное задание: распределённый сервис"><script type="application/json">
-  ["Universitet masofaviy ta’lim platformasi (LMS)","Shahar avtobuslari onlayn chipta va kuzatuv tizimi","Klinikalar tarmog‘ining elektron tibbiy karta xizmati","Onlayn to‘lov shlyuzi (savdo nuqtalari uchun API)","Bank mobil ilovasining mikroservisli backend’i","Davlat xizmatlari portaliga ulangan ariza qabul qilish tizimi","Logistika kompaniyasining yuk kuzatuv platformasi","Taksi chaqirish xizmati (haydovchi va yo‘lovchi ilovalari)","Elektron kutubxona va ilmiy maqolalar repozitoriysi","Aqlli uy qurilmalari (IoT) boshqaruv buluti","Videokuzatuv kameralari arxivini saqlash xizmati","Onlayn imtihon va proktoring tizimi"]
+  ["Платформа дистанционного обучения университета (LMS)","Система онлайн-билетов и отслеживания городских автобусов","Сервис электронных медкарт сети клиник","Платёжный онлайн-шлюз (API для торговых точек)","Микросервисный бэкенд мобильного приложения банка","Система приёма заявлений, подключённая к порталу госуслуг","Платформа отслеживания грузов логистической компании","Сервис вызова такси (приложения водителя и пассажира)","Электронная библиотека и репозиторий научных статей","Облако управления устройствами умного дома (IoT)","Сервис хранения архивов камер видеонаблюдения","Система онлайн-экзаменов и прокторинга"]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценки</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1456,7 +1456,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

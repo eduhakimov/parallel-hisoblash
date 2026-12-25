@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Steganografiya","d":"Greek hidden inscription: concealing a message inside another, less suspicious object so that it can be seen by others. <b>the existence of</b> The art and science of keeping secrets."},
-   {"t":"Konteyner (cover)","d":"The original object that the message is hiding: image, audio, video, text, network packet."},
-   {"t":"Stego-obyekt","d":"A container with a hidden message inside. It should look no different from the original container."},
-   {"t":"Stego-kalit","d":"A secret parameter used to hide and uncover: for example, the initial value of a pseudo-random generator that determines the order in which pixels are selected."},
-   {"t":"The least significant bit (LSB)","d":"Sonning eng kichik (eng o‘ngdagi) biti. 154 = 10011010₂, LSB = 0. Uni o‘zgartirish qiymatni ±1 ga o‘zgartiradi."},
-   {"t":"Bit plane","d":"A black-and-white image composed of k-bits at all pixels in the image. 7-plane basic shape, 0-plane (LSB) similar to noise."},
-   {"t":"Steganaliz","d":"Determine if an object contains a hidden message, estimating its size or unlocking it when possible."},
-   {"t":"Sig‘im (capacity)","d":"The amount of data that can be stored in a container. bpp bits per pixel for an image."},
-   {"t":"PSNR","d":"Peak Signal-to-Noise Ratio: <code>10·log10(255² / MSE)</code> dB. Qanchalik katta bo‘lsa, stego-rasm aslga shunchalik yaqin."},
-   {"t":"Blind steganalizing","d":"Identify based on common statistical features and a trained classifier, without knowing the exact hiding algorithm."}
+   {"t":"Steganografiya","d":"Greek for “covered writing”: the art and science of hiding a message inside another, unsuspicious object so that its very <b>existence</b> stays secret."},
+   {"t":"Konteyner (cover)","d":"The original object in which a message is hidden: an image, audio, video, text or network packet."},
+   {"t":"Stego-obyekt","d":"A container with a hidden message inside. It must look no different from the original container."},
+   {"t":"Stego-kalit","d":"A secret parameter used to hide and extract: for example, the seed of a pseudorandom generator that sets the order in which pixels are chosen."},
+   {"t":"LSB (Least Significant Bit)","d":"The smallest (rightmost) bit of a number. 154 = 10011010₂, LSB = 0. Changing it changes the value by ±1."},
+   {"t":"Bit plane","d":"A black-and-white picture built from bit k of all the image's pixels. Plane 7 is the main shape, plane 0 (LSB) looks like noise."},
+   {"t":"Steganaliz","d":"Detecting that an object holds a hidden message and, if possible, estimating its size or extracting it."},
+   {"t":"Capacity","d":"The amount of data that can be hidden in a container. For images it is often measured in bpp — bits per pixel."},
+   {"t":"PSNR","d":"Peak Signal-to-Noise Ratio: <code>10·log10(255² / MSE)</code> dB. The higher it is, the closer the stego image is to the original."},
+   {"t":"Blind steganalysis","d":"Detection based on general statistical features and a trained classifier, without knowing the exact hiding algorithm."}
   ]
   </script></div>
 </section>
@@ -717,10 +717,10 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">Practical rule</span><p>In professional systems the message is <b>encrypted first and then hidden</b>. Encrypted data looks like random bits — this makes it harder to distinguish the LSB bits from natural noise, and even if the message is found it cannot be read.</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 2.1"><script type="application/json">
-  [{"s":"The purpose of steganography is to make the contents of a message unreadable without a key.","a":false,"e":"That's the purpose of cryptography -- steganography hides the existence of a message."},
-   {"s":"In the Simmons model, a guard monitors the channel and can block suspicious email.","a":true,"e":"So the stego system has to look simple for the guard."},
-   {"s":"Increasing the density usually increases the probability of detection.","a":true,"e":"The more bits that change, the bigger the statistical footprint."},
-   {"s":"The steganographic algorithm must be kept secret according to the Kerkhoff principle.","a":false,"e":"Algoritm ochiq deb hisoblanadi; xavfsizlik kalitga tayanadi."}]
+  [{"s":"The aim of steganography is to make a message's content unreadable without a key.","a":false,"e":"That is the aim of cryptography. Steganography hides that the message exists."},
+   {"s":"In Simmons' model the warden watches the channel and may stop a suspicious letter.","a":true,"e":"So a stego system must look “ordinary” to the warden."},
+   {"s":"Increasing the capacity usually also increases the chance of detection.","a":true,"e":"More bits change, so the statistical trace becomes stronger."},
+   {"s":"By Kerckhoffs's principle, the steganographic algorithm must be kept secret.","a":false,"e":"The algorithm is assumed to be public; security rests on the key."}]
   </script></div>
 </section>
 
@@ -808,12 +808,12 @@ stego  = (154 &amp; 0b11111110) | 1 = 1001101<b>1</b>₂ = 155     <span class="
     })();
     function bitsOf(bytes){ var a=[]; for(var i=0;i<bytes.length;i++) for(var k=7;k>=0;k--) a.push((bytes[i]>>k)&1); return a; }
     function enc(s){ return (window.TextEncoder? new TextEncoder().encode(s) : Uint8Array.from(unescape(encodeURIComponent(s)).split('').map(function(c){return c.charCodeAt(0);}))); }
-    function dec(b){ try{ return window.TextDecoder? new TextDecoder('utf-8',{fatal:false}).decode(b) : decodeURIComponent(escape(String.fromCharCode.apply(null,b))); }catch(e){ return '(dekodlab bo‘lmadi)'; } }
+    function dec(b){ try{ return window.TextDecoder? new TextDecoder('utf-8',{fatal:false}).decode(b) : decodeURIComponent(escape(String.fromCharCode.apply(null,b))); }catch(e){ return '(could not be decoded)'; } }
     var CAPB=NPX*3;
     function embed(){
       var msg=enc(w.querySelector('.m02-msg').value), fill=+R.value/100, maxBytes=Math.floor(CAPB/8)-4;
       var target=Math.max(msg.length, Math.floor(fill*maxBytes));
-      if(msg.length>maxBytes){ st.textContent='Error: text is larger than capacity ('+maxBytes+' bayt).'; return; }
+      if(msg.length>maxBytes){ st.textContent='Error: the text is larger than the capacity ('+maxBytes+' bayt).'; return; }
       var data=new Uint8Array(target); data.set(msg); for(var j=msg.length;j<target;j++) data[j]=Math.floor(rnd()*256);
       var hdr=[(msg.length>>>24)&255,(msg.length>>>16)&255,(msg.length>>>8)&255,msg.length&255];
       var bits=bitsOf(hdr).concat(bitsOf(data));
@@ -821,19 +821,19 @@ stego  = (154 &amp; 0b11111110) | 1 = 1001101<b>1</b>₂ = 155     <span class="
       for(var p=0;p<NPX && k<bits.length;p++) for(var c=0;c<3 && k<bits.length;c++){ var i=p*4+c, v=(stego[i]&254)|bits[k++]; if(v!==stego[i]) ch++; stego[i]=v; }
       var mse=0; for(var p2=0;p2<NPX;p2++) for(var c2=0;c2<3;c2++){ var d=stego[p2*4+c2]-cover[p2*4+c2]; mse+=d*d; } mse/=NPX*3;
       var psnr=mse>0?10*Math.log10(65025/mse):Infinity;
-      st.textContent='Yashirildi: '+msg.length+' bayt matn + '+(target-msg.length)+' bayt tasodifiy yuklama\n'+
-        'Ishlatilgan bitlar: '+bits.length+' / '+CAPB+' ('+(100*bits.length/CAPB).toFixed(1)+'%), bpp = '+(bits.length/NPX).toFixed(3)+'\n'+
-        'O‘zgargan baytlar: '+ch+' ('+(100*ch/Math.max(1,bits.length)).toFixed(1)+'% yozilgan bitlardan)\n'+
+      st.textContent='Yashirildi: '+msg.length+' bytes of text + '+(target-msg.length)+' bytes of random payload\n'+
+        'Bits used: '+bits.length+' / '+CAPB+' ('+(100*bits.length/CAPB).toFixed(1)+'%), bpp = '+(bits.length/NPX).toFixed(3)+'\n'+
+        'Changed bytes: '+ch+' ('+(100*ch/Math.max(1,bits.length)).toFixed(1)+'% of the written bits)\n'+
         'MSE = '+mse.toFixed(4)+'   PSNR = '+(isFinite(psnr)?psnr.toFixed(2)+' dB':'∞');
       setView(view==='cover'?'stego':view);
     }
     function extract(){
-      if(!stego){ st.textContent='Avval yashiring.'; return; }
+      if(!stego){ st.textContent='Hide it first.'; return; }
       var bits=[]; for(var p=0;p<NPX && bits.length<32;p++) for(var c=0;c<3 && bits.length<32;c++) bits.push(stego[p*4+c]&1);
       var len=0; for(var i=0;i<32;i++) len=len*2+bits[i]; var need=32+len*8, all=[];
       for(var p3=0;p3<NPX && all.length<need;p3++) for(var c3=0;c3<3 && all.length<need;c3++) all.push(stego[p3*4+c3]&1);
       var out=new Uint8Array(len); for(var b=0;b<len;b++){ var v=0; for(var k=0;k<8;k++) v=v*2+all[32+b*8+k]; out[b]=v; }
-      st.textContent='Sarlavha: uzunlik = '+len+' bayt\nOchib olingan matn:\n'+dec(out);
+      st.textContent='Header: length = '+len+' bytes\nExtracted text:\n'+dec(out);
     }
     function lgam(x){ var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.001208650973866179,-5395239384953e-18], y=x, t=x+5.5; t-=(x+.5)*Math.log(t); var s=1.000000000190015; for(var j=0;j<6;j++) s+=c[j]/++y; return -t+Math.log(2.5066282746310005*s/x); }
     function gammp(a,x){ if(x<=0) return 0; var gl=lgam(a);
@@ -847,34 +847,34 @@ stego  = (154 &amp; 0b11111110) | 1 = 1001101<b>1</b>₂ = 155     <span class="
     function setView(v){
       view=v; [].forEach.call(w.querySelectorAll('.m02-views button'),function(b){ b.classList.toggle('on',b.getAttribute('data-v')===v); });
       var img=stego||cover, o;
-      if(v==='cover'){ o=new ImageData(new Uint8ClampedArray(cover),W,H); cx.putImageData(o,0,0); cap.textContent='The original container (cover).'; }
-      else if(v==='stego'){ o=new ImageData(new Uint8ClampedArray(img),W,H); cx.putImageData(o,0,0); cap.textContent=stego?'Stego-painting: visually identify the difference from the original.':'Displaying the original image not yet hidden.'; }
-      else if(v==='p0'){ cx.putImageData(plane(img,0),0,0); cap.textContent='0-bit (LSB) flatness: the written field becomes chaotic noise.'; }
-      else if(v==='p7'){ cx.putImageData(plane(img,7),0,0); cap.textContent='7-bit (MSB) flatness: the basic shape of an image.'; }
-      else if(v==='diff'){ o=cx.createImageData(W,H); for(var i=0;i<NPX*4;i+=4){ for(var c=0;c<3;c++) o.data[i+c]=Math.abs(img[i+c]-cover[i+c])*255; o.data[i+3]=255; } cx.putImageData(o,0,0); cap.textContent='Difference × 255: white dots changed bytes.'; }
+      if(v==='cover'){ o=new ImageData(new Uint8ClampedArray(cover),W,H); cx.putImageData(o,0,0); cap.textContent='Original container (cover).'; }
+      else if(v==='stego'){ o=new ImageData(new Uint8ClampedArray(img),W,H); cx.putImageData(o,0,0); cap.textContent=stego?'Stego image: try to spot a difference from the original with your eyes.':'Nothing hidden yet — the original image is shown.'; }
+      else if(v==='p0'){ cx.putImageData(plane(img,0),0,0); cap.textContent='Bit 0 (LSB) plane: the written area turns into random noise.'; }
+      else if(v==='p7'){ cx.putImageData(plane(img,7),0,0); cap.textContent='Bit 7 (MSB) plane: the main shape of the image.'; }
+      else if(v==='diff'){ o=cx.createImageData(W,H); for(var i=0;i<NPX*4;i+=4){ for(var c=0;c<3;c++) o.data[i+c]=Math.abs(img[i+c]-cover[i+c])*255; o.data[i+3]=255; } cx.putImageData(o,0,0); cap.textContent='Difference ×255: white dots are the changed bytes.'; }
       else if(v==='chi'){ drawChi(img); }
       else if(v==='hist'){ drawHist(img); }
     }
     function axes(t){ cx.fillStyle='#05080F'; cx.fillRect(0,0,W,H); cx.strokeStyle='rgba(255,255,255,.15)'; cx.strokeRect(24,8,W-30,H-30); cx.fillStyle='#A6C3BA'; cx.font='9px monospace'; cx.fillText(t,28,18); }
     function drawChi(img){
-      axes('p-value (y) % (x) of the image checked');
+      axes('p-value (y) against the tested part of the image, % (x)');
       cx.strokeStyle='#22E3A0'; cx.lineWidth=1.6; cx.beginPath();
       for(var s=1;s<=30;s++){ var n=Math.round(NPX*s/30), p=chiP(img,n), X=24+(W-30)*s/30, Y=8+(H-30)*(1-p); if(s===1) cx.moveTo(X,Y); else cx.lineTo(X,Y); }
       cx.stroke(); cx.fillStyle='#6B8880'; cx.fillText('1',14,14); cx.fillText('0',14,H-22); cx.fillText('0%',22,H-10); cx.fillText('100%',W-30,H-10);
-      cap.textContent='Westfeld–Pfitzmann: p ≈ 1 — juftliklar tekislangan (LSB yozilgan), p ≈ 0 — toza. Butun rasm: p = '+chiP(img,NPX).toFixed(4);
+      cap.textContent='Westfeld–Pfitzmann: p ≈ 1 — the pairs are levelled (LSB written), p ≈ 0 — clean. Whole image: p = '+chiP(img,NPX).toFixed(4);
     }
     function drawHist(img){
       var h=new Array(256).fill(0); for(var p=0;p<NPX;p++) for(var c=0;c<3;c++) h[img[p*4+c]]++;
       var a=60,b=124, mx=1; for(var i=a;i<b;i++) mx=Math.max(mx,h[i]);
-      axes('histogramma, qiymatlar '+a+'–'+(b-1)+' (juft — yashil, toq — sariq)');
+      axes('histogram, values '+a+'–'+(b-1)+' (even — green, odd — yellow)');
       var bw=(W-30)/(b-a); for(var j=a;j<b;j++){ var hh=(H-34)*h[j]/mx; cx.fillStyle=j%2?'#FBBF24':'#22E3A0'; cx.fillRect(24+(j-a)*bw,H-22-hh,Math.max(1,bw-1),hh); }
-      cap.textContent='Toza rasmda qo‘shni juftliklar (2k, 2k+1) balandligi keskin farq qiladi; LSB to‘liq yozilganda ular tenglashadi.';
+      cap.textContent='In a clean image the heights of neighbouring pairs (2k, 2k+1) differ sharply; with full LSB writing they become equal.';
     }
     [].forEach.call(w.querySelectorAll('.m02-views button'),function(b){ b.addEventListener('click',function(){ setView(b.getAttribute('data-v')); }); });
     R.addEventListener('input',function(){ w.querySelector('.m02-rv').textContent=R.value+'%'; });
     w.querySelector('.m02-emb').addEventListener('click',embed);
     w.querySelector('.m02-ext').addEventListener('click',extract);
-    w.querySelector('.m02-rst').addEventListener('click',function(){ stego=null; st.textContent='It\'s restored to its original state.'; setView('cover'); });
+    w.querySelector('.m02-rst').addEventListener('click',function(){ stego=null; st.textContent='The original state has been restored.'; setView('cover'); });
     setView('cover');
   })();
   </script>
@@ -1006,7 +1006,7 @@ else:
   <p>Modern practice: a great many statistical features are extracted from an image — for example, <b>SRM</b> (Spatial Rich Model, Fridrich and Kodovský, 2012) computes tens of thousands of features based on residual filters. Then an ensemble classifier or a convolutional neural network (for example, architectures such as SRNet) is trained to separate clean images from stego ones. This requires a very large amount of computation — this is exactly where <b>parallel and GPU computing</b> plays a decisive role.</p>
 
   <div class="w-match" data-title="Method → its idea"><script type="application/json">
-  [["Vizual hujum","Visual representation of LSB bit level"],["Xi-kvadrat (PoV)","(2k, 2k+1) juftliklarining tekislanishi"],["RS tahlil","Ratio of the smoothness groups in rotations F1 and F−1"],["SRM + klassifikator","Multiple residuals and machine learning (blind steganalysis)"],["Analysis of the file structure","Excess bytes and metadata after the end of a file"]]
+  [["Visual attack","Viewing the LSB bit plane by eye"],["Chi-square (PoV)","Levelling of the (2k, 2k+1) pairs"],["RS analysis","Ratio of R/S smoothness groups under F₁ and F₋₁ flipping"],["SRM + klassifikator","Many residual features and machine learning (blind steganalysis)"],["File structure analysis","Extra bytes after the end of the file and metadata"]]
   </script></div>
 </section>
 
@@ -1026,9 +1026,9 @@ else:
   <p>An important theoretical result is the <b>square root law</b>: if the cover statistics are not fully known, the amount of data that can be safely hidden in a cover of n elements grows roughly in proportion to <code>√n</code>, not to n. That is, hiding “linearly” more in a large image lowers security.</p>
 
   <div class="w-trials" data-title="Predict"><script type="application/json">
-  [{"t":"PSNR of the complete LSB record","task":"<p>A random bit (100% load) is written to the LSB of each byte.</p>","predict":{"q":"What's the approximate PSNR?","o":["≈ 51 dB","≈ 20 dB","≈ 3 dB","∞"],"a":0},"result":"MSE ≈ 0,5 → PSNR = 10·log10(65025/0,5) ≈ 51,1 dB","why":"The error is so small that the eye can't tell the difference, but statistical tests (xi-square, RS) find such an entry easily.","more":"So PSNR is a measure of quality, not safety!"},
-   {"t":"If 2 LSBs are used","task":"<p>It's written in two smaller bits per byte to increase the size.</p>","predict":{"q":"Nima bo‘ladi?","o":["Sigma increases by 2 times, PSNR decreases, detection becomes easier","Increases capacity only","PSNR oshadi","Nothing changes"],"a":0},"result":"The density increases by 6 bpp, the change to ±3, MSE.","why":"The triangle equation is capacity insensitivity safety."},
-   {"t":"Encrypted message and square","task":"<p>The message was first encrypted with AES and then written to the entire image in LCBS.</p>","predict":{"q":"What is the result of an x-square attack?","o":["p ≈ 1 — baribir payqaladi","p ≈ 0 — payqalmaydi","Test ishlamaydi","Xabar o‘qiladi"],"a":0},"result":"p ≈ 1: the fact of concealment is detected, but the content is not read.","why":"Encryption makes the bits random -- that is, it equates those pairs -- and encryption creates privacy, not anonymity."}]
+  [{"t":"PSNR of full LSB writing","task":"<p>A random bit was written into the LSB of every byte (100% load). About half change, each by ±1.</p>","predict":{"q":"Roughly what is the PSNR?","o":["≈ 51 dB","≈ 20 dB","≈ 3 dB","∞"],"a":0},"result":"MSE ≈ 0,5 → PSNR = 10·log10(65025/0,5) ≈ 51,1 dB","why":"The error is tiny: the eye sees no difference, but statistical tests (chi-square, RS) easily find such writing.","more":"So PSNR measures quality, not security!"},
+   {"t":"If 2 LSBs are used","task":"<p>To increase capacity, data is written into the two lowest bits of each byte.</p>","predict":{"q":"What happens?","o":["Capacity doubles, PSNR falls, detection gets easier","Only the capacity increases, nothing else","PSNR rises and detection gets harder","Nothing changes"],"a":0},"result":"Capacity is 6 bpp, the change is up to ±3, and MSE grows.","why":"A triangle of trade-offs: capacity ↔ imperceptibility ↔ security."},
+   {"t":"An encrypted message and chi-square","task":"<p>The message was first encrypted with AES and then written by LSB across the whole image.</p>","predict":{"q":"The result of a chi-square attack?","o":["p ≈ 1 — it is detected anyway","p ≈ 0 — payqalmaydi","The test does not work","The message gets read"],"a":0},"result":"p ≈ 1: the fact of hiding is detected, but the content is not read.","why":"Encryption makes the bits random, which is exactly what levels the pairs. Encryption gives confidentiality, not concealment."}]
   </script></div>
 
   <h3>Importance for information security</h3>
@@ -1089,27 +1089,27 @@ print(f"Parallel ulush p = {p:.5f}, Amdahl chegarasi = {1/(1-p):.0f}x")
     <div><span class="e">:ik-server:</span><b>Corporate DLP</b>Automatically checking images and documents in outgoing email.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"The value of 155 can be converted to 156 in the LSB swap.","a":false,"e":"155 odd: can only go to 154 or remain the same."},
-   {"s":"In a chi-squared attack, the image is considered clean if its p-value is close to 1.","a":false,"e":"Conversely: p ≈ 1 pairs are aligned, the probability of writing LSB is high."},
-   {"s":"The RS analysis also allows an estimation of the LSB load volume.","a":true,"e":"The load fraction is estimated from the curves of groups R and C."},
-   {"s":"Blind steganalysis requires knowledge of the exact hiding algorithm.","a":false,"e":"Blind (universal) steganalysis relies on common signs and a trained classifier."},
-   {"s":"The maximum capacity of a 24-bit image using the 1-LSB method is 3 bpp.","a":true,"e":"Each pixel is 3 bytes (R, G, B), 1 bit each."}]
+  [{"s":"With LSB replacement the value 155 can turn into 156.","a":false,"e":"155 is odd: it can only drop to 154 or stay the same. It remains within the pair (154, 155)."},
+   {"s":"In a chi-square attack, a p-value close to 1 means the image is judged clean.","a":false,"e":"On the contrary: p ≈ 1 means the pairs are levelled, so LSB writing is very likely."},
+   {"s":"RS analysis also makes it possible to estimate the size of the LSB load.","a":true,"e":"The share of the load is estimated from the curves of the R and S groups."},
+   {"s":"Blind steganalysis requires knowing the exact hiding algorithm.","a":false,"e":"Blind (universal) steganalysis relies on general features and a trained classifier."},
+   {"s":"In a 24-bit image the maximum capacity of the 1-LSB method is 3 bpp.","a":true,"e":"Each pixel has 3 bytes (R, G, B), 1 bit from each."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 2"><script type="application/json">
-  [{"q":"What is the purpose of steganography?","o":["Hide the existence of a message","Xabarni siqish","Encrypt the message content","Forward the message faster"],"a":0,"e":"Hiding content is a function of cryptography."},
-   {"q":"The pixel value is 200, the bit to be written is 1.","o":["201","200","199","202"],"a":0,"e":"200 = …0₂ → (200 &amp; 254) | 1 = 201."},
-   {"q":"The pixel value is 77, the bit to be written is 0.","o":["76","77","78","0"],"a":0,"e":"77 odd → LSB is replaced by 0 76."},
-   {"q":"Westfeldt-Pfitzman's chi-square attack is based on what character?","o":["(2k, 2k+1) juftliklari chastotalarining tenglashishi","Resize the image","Fayl nomi","EXIF ma’lumotlari"],"a":0,"e":"LSB swapping only swaps within a pair."},
-   {"q":"Who is Wendy in the Simmons Prisoners Affair?","o":["Channel guard (steganalitic)","Xabar yuboruvchi","Kalit generatori","Konteyner"],"a":0,"e":"The guard stops the suspicious e-mail."},
-   {"q":"Why is the simple pixel LSB method not suitable for JPEG?","o":["Loses changes in the LSB when compressed again","JPEG does not have pixels","JPEG only white-black","The capacity is too large"],"a":0,"e":"JPEG DCT koeffitsiyentlarini kvantlaydi; LSB «shovqin» yo‘qoladi."},
-   {"q":"MSE = 0,5 bo‘lsa, PSNR taxminan:","o":["51 dB","25 dB","5 dB","100 dB"],"a":0,"e":"10·log10(65025/0,5) ≈ 51,1 dB."},
-   {"q":"The basic idea of blind (universal) steganalysis is that","o":["Multiple statistical characters + machine learning classifier","Looking with eyes only","Verify file size only","Select a Key"],"a":0,"e":"For example, the SRM labels and ensemble classifier or CNN."},
-   {"q":"By the square root law, how much does the safe storage volume increase by the container size n?","o":["√n ga proporsional","n ga proporsional","n² ga proporsional","O‘smaydi"],"a":0,"e":"That's why it's dangerous to hide too much of a \"line\" in a large container."},
-   {"q":"Why is steganalysis of 2 million images a good parallel?","o":["Each image analysis is independent of the others (p ≈ 1)","Rasmlar kichik","The GPU compresses the images","Xi-square is not a sequence"],"a":0,"e":"The embarrassingly parallel problem is data decomposition."}]
+  [{"q":"What is the main aim of steganography?","o":["To hide that a message exists","To compress the message","To encrypt the message content","To send the message faster"],"a":0,"e":"Hiding the content is the job of cryptography."},
+   {"q":"The pixel value is 200, the bit to write is 1. The value after LSB replacement:","o":["201","200","199","202"],"a":0,"e":"200 = …0₂ → (200 &amp; 254) | 1 = 201."},
+   {"q":"The pixel value is 77, the bit to write is 0. The result:","o":["76","77","78","0"],"a":0,"e":"77 is odd → replacing the LSB with 0 gives 76."},
+   {"q":"Which feature does the Westfeld–Pfitzmann chi-square attack rely on?","o":["The frequencies of pairs (2k, 2k+1) becoming equal","A change in the dimensions of the image","File name","The image's EXIF metadata"],"a":0,"e":"LSB replacement swaps values only within a pair."},
+   {"q":"Who is Wendy in Simmons' “prisoners' problem”?","o":["The warden who watches the channel (the steganalyst)","Xabar yuboruvchi","Key generator","Konteyner"],"a":0,"e":"The warden stops a suspicious letter."},
+   {"q":"Why is the simple pixel LSB method unsuitable for JPEG?","o":["LSB changes are lost on recompression","JPEG images have no pixels at all","JPEG is only black and white","The capacity is far too large"],"a":0,"e":"JPEG quantises DCT coefficients, so the LSB “noise” is lost."},
+   {"q":"If MSE = 0.5, the PSNR is roughly:","o":["51 dB","25 dB","5 dB","100 dB"],"a":0,"e":"10·log10(65025/0,5) ≈ 51,1 dB."},
+   {"q":"The main idea of blind (universal) steganalysis:","o":["Many statistical features + a machine learning classifier","Only looking at it by eye","Only checking the file size","Trying out possible keys"],"a":0,"e":"For example, SRM features with an ensemble classifier, or a CNN."},
+   {"q":"By the square root law, how does the safe hiding volume grow with the container size n?","o":["√n ga proporsional","n ga proporsional","n² ga proporsional","It does not grow"],"a":0,"e":"So hiding “linearly” more in a large container is dangerous."},
+   {"q":"Why does steganalysis of 2 million images parallelise well?","o":["Analysing each image does not depend on the others (p ≈ 1)","The images are small","The GPU compresses the images","Chi-square is not computed serially"],"a":0,"e":"An embarrassingly parallel problem: data decomposition."}]
   </script></div>
 </section>
 
@@ -1138,7 +1138,7 @@ print(f"Parallel ulush p = {p:.5f}, Amdahl chegarasi = {1/(1-p):.0f}x")
     <li>In the simulator set the payload to 10%, 50% and 100%, record the PSNR and the chi-square p-value in a table and draw a conclusion.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Testing 10,000 PNG images with a chi-square test (each image is independent)","Performing a single large 8K image in tiles with parallel LSB masking","Compute the LSB statistics in parallel by dividing a 1-hour WAV audio file into chunks","Conveyor for real-time checking of outgoing images in the corporate mail slot","Calculating SRM characters on the GPU and performing classification on the CPU (conveyor)","Parallel steganalysis of each frame in the video stream","Search DNS logs for hidden tunnels with map-reduce","Digital forensics: checking 500,000 files on the seized disk for attachments","Multi-stream search for hidden Unicode characters in text documents","Comparing different versions of the same image (Telegram, Instagram after compression)","Hiding LSB in a random order (key-based) and performing it on many workers","Creating a database of stego-images: 5 different uploads × 2000 images, with parallel generation"]
+  ["Checking 10,000 PNG images with the chi-square test (each image is independent)","Splitting one large 8K image into tiles and doing LSB hiding in parallel","Splitting a 1-hour WAV audio file into chunks and computing LSB statistics in parallel","A pipeline that checks outgoing images in real time at a corporate mail gateway","Computing SRM features on the GPU and classifying on the CPU (pipeline)","Running steganalysis on every frame of a video stream in parallel","Searching DNS logs for signs of a covert channel (tunnel) with map-reduce","Digital forensics: checking 500,000 files on a seized disk for data appended after the end of file","Multithreaded search for invisible Unicode characters in text documents","Comparing versions of the same image (after Telegram and Instagram compression)","LSB hiding in random order (key-based) carried out by many workers","Building a stego image database: 5 load levels × 2000 images, generated in parallel"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1482,7 +1482,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

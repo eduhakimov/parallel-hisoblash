@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Identity Provider (IdP)","d":"A service that authenticates a user and provides an assertion (or token) of their identity."},
-   {"t":"SP / RP (service provider / trusted party)","d":"A system that serves the user by trusting IdP authentication: an LMS, a video platform, a compute cluster."},
-   {"t":"SAML 2.0","d":"The XML-based federated authentication standard (OASIS, 2005): IdP sends an assertion that is signed."},
-   {"t":"OpenID Connect (OIDC) is","d":"OAuth 2.0 ustiga qurilgan identifikatsiya qatlami: IdP imzolangan ID token (JWT) beradi. Mobil va veb ilovalarda keng tarqalgan."},
-   {"t":"Claims: iss, aud, exp and nonce","d":"iss — kim berdi; aud — kimga mo‘ljallangan; exp — qachongacha amal qiladi; nonce — bir martalik qiymat (qayta yuborishga qarshi)."},
-   {"t":"Attribute mapping","d":"Rules for converting attributes and groups sent by IdP into local roles in the service."},
-   {"t":"BYOK / HYOK","d":"Bring / Hold Your Own Key: The client creates the encryption key itself (BYOK) or stores it entirely on its own (HYOK) the provider cannot independently open data."},
-   {"t":"Tranzitiv ishonch","d":"If A trusts B, then in effect B will trust C. In the Federation, this is often an unplanned backdoor."}
+   {"t":"IdP (Identity Provider)","d":"A service that authenticates a user and issues a signed statement (assertion or token) about who they are."},
+   {"t":"SP / RP (service provider / relying party)","d":"A system that trusts the IdP's statement and serves the user: LMS, video platform, compute cluster."},
+   {"t":"SAML 2.0","d":"An XML-based federated authentication standard (OASIS, 2005): the IdP sends a signed “assertion”."},
+   {"t":"OpenID Connect (OIDC)","d":"An identity layer built on OAuth 2.0: the IdP issues a signed ID token (JWT). Common in mobile and web apps."},
+   {"t":"Claims: iss, aud, exp, nonce","d":"iss — who issued it; aud — for whom it is meant; exp — valid until when; nonce — a one-time value (against replay)."},
+   {"t":"Attribute mapping","d":"Rules that turn the attributes and groups sent by the IdP into local roles in the service. Wrong mapping opens the way to privilege escalation."},
+   {"t":"BYOK / HYOK","d":"Bring / Hold Your Own Key: the customer creates the encryption key (BYOK) or keeps it entirely (HYOK) — the provider cannot open the data on its own."},
+   {"t":"Tranzitiv ishonch","d":"If A trusts B and B trusts C, A ends up trusting C in practice too. In a federation this is often an unplanned hidden path."}
   ]
   </script></div>
 </section>
@@ -680,10 +680,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout warn"><span class="ct">A real case</span><p>In an attack technique known as “Golden SAML”, the attacker steals the IdP’s token-signing key and fabricates a fake assertion in the name of any user — and every service in the federation accepts it as genuine. The use of this technique was noted in the investigation of the 2020 SolarWinds supply chain attack. The conclusion: the IdP signing key is the most valuable asset of a federation and must be kept in an HSM.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"If the token signature is correct, it's not necessary to verify iss and aud.","a":false,"e":"A signature confirms who signed it, to whom it is addressed and not whether we believe in it."},
-   {"s":"nonce is used against a replay attack.","a":true,"e":"A nonce that has been used once is not accepted a second time."},
-   {"s":"In the HYOK model, a provider cannot independently access customer data.","a":true,"e":"The key stays with the client the provider only stores encrypted data."},
-   {"s":"If A trusts B and B trusts C, it never leads to A trusting C.","a":false,"e":"Transient trust is a hidden path that's common in federations."}]
+  [{"s":"If the token signature is valid, iss and aud need not be checked.","a":false,"e":"A signature confirms “who signed”, not “for whom it is meant” or “whether we trust them”."},
+   {"s":"A nonce is used against replay attacks.","a":true,"e":"A nonce that has been used once is not accepted a second time."},
+   {"s":"In the HYOK model the provider cannot open customer data on its own.","a":true,"e":"The key stays with the customer — the provider stores only encrypted data."},
+   {"s":"If IdP A trusts B and B trusts C, this never leads to A trusting C.","a":false,"e":"Transitive trust is a hidden path common in federations."}]
   </script></div>
 </section>
 
@@ -720,10 +720,10 @@ code{color:var(--accent)}
 
   <h3>Independent tasks</h3>
   <div class="w-match" data-title="1. Component and its security task"><script type="application/json">
-  [["EduFed IdP","Authenticates the user (MFA) and returns a signed token"],["Federatsiya metama’lumotlari","Confidently exchanges public keys and addresses of IPs and SPs"],["Broker","Yukni provayderlarga taqsimlaydi; uning xizmat hisobi eng kam huquq bilan cheklanishi kerak"],["HSM / client KMS","Stores encryption and signature keys in hardware protection (BYOK/HYOK)"],["Provayderlararo kanal","Transmission is encrypted with TLS/IPsec, verified by a hash manifest"],["Federatsiya SIEM’i","Correlates all provider and IdP logs in a single time scale"]]
+  [["EduFed IdP","Authenticates the user (MFA) and issues a signed token"],["Federation metadata","Securely exchanges the public keys and addresses of the IdP and SPs"],["Broker","Distributes load among providers; its service account must be limited to least privilege"],["HSM / customer KMS","Keeps encryption and signing keys under hardware protection (BYOK/HYOK)"],["Inter-provider link","Data transfer — encrypted with TLS/IPsec and verified with a hash manifest"],["Federation SIEM","Correlates the logs of all providers and IdPs on a single timeline"]]
   </script></div>
   <div class="w-order" data-title="2. OIDC authorization code flow" data-desc="A student signs in to the video platform in P2 with an EduFed account. Put the steps in order."><script type="application/json">
-  ["The student opens the P2 video platform it routes to IdP (with client_id, redirect_uri, state, nonce)","Student passes the MFA at EduFed IdP","IdP returns a one-time authorization code to P2 through the browser","The P2 server sends the code directly to IdP's token address and receives an ID token","Verifies that the P2 ID is a token: signature, iss, aud, exp, nonce","Map attributes to a local role and log in"]
+  ["A student opens the P2 video platform, which redirects to the IdP (with client_id, redirect_uri, state, nonce)","The student passes login + MFA at the EduFed IdP","The IdP returns a one-time authorization code to P2 through the browser","The P2 server sends the code straight to the IdP's token endpoint and gets an ID token","P2 verifies the ID token: signature, iss, aud, exp, nonce","P2 maps attributes to a local role and opens a session"]
   </script></div>
 </section>
 
@@ -848,38 +848,38 @@ print(f"Ruxsat: {r}, taqiq: {t}")
   <script>
   (function(){
     var w=document.getElementById('a13-fed'); if(!w) return;
-    var CK=[['sig','imzo (alg = RS256, kalit IdP metama’lumotidan)'],['iss','iss list of trusted IPPs'],['aud','aud = video-p2'],['exp','exp — muddat (±60 s)'],['nonce','nonce one-time']];
+    var CK=[['sig','signature (alg = RS256, key from the IdP metadata)'],['iss','iss — list of trusted IdPs'],['aud','aud = video-p2'],['exp','exp — expiry (±60 s)'],['nonce','nonce — one-time']];
     var T=[
-      ['Haqiqiy token',null,{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'student',exp:'hozir + 10 daq',nonce:'n-7f3a'}],
-      ['Muddati o‘tgan','exp',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'student',exp:'hozir − 3 soat',nonce:'n-11b2'}],
-      ['For other service','aud',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'lms-p1',sub:'talaba-1042',role:'student',exp:'hozir + 10 daq',nonce:'n-91c0'}],
-      ['Begona IdP','iss',{alg:'RS256',iss:'https://idp.hujumchi.example',aud:'video-p2',sub:'admin',role:'admin',exp:'hozir + 1 soat',nonce:'n-0001'}],
-      ['Rol o‘zgartirilgan','sig',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'admin (!)',exp:'hozir + 10 daq',nonce:'n-55de',izoh:'signature for the old role'}],
-      ['Unsigned (alg: none)','sig',{alg:'none',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'oqituvchi-7',role:'teacher',exp:'hozir + 1 soat',nonce:'n-a0a0'}],
-      ['Qayta yuborilgan','nonce',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'student',exp:'hozir + 8 daq',nonce:'n-7f3a (ishlatilgan)'}]
+      ['Genuine token',null,{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'student',exp:'now + 10 min',nonce:'n-7f3a'}],
+      ['Expired','exp',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'student',exp:'now − 3 hours',nonce:'n-11b2'}],
+      ['For another service','aud',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'lms-p1',sub:'talaba-1042',role:'student',exp:'now + 10 min',nonce:'n-91c0'}],
+      ['Foreign IdP','iss',{alg:'RS256',iss:'https://idp.hujumchi.example',aud:'video-p2',sub:'admin',role:'admin',exp:'now + 1 hour',nonce:'n-0001'}],
+      ['Role altered','sig',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'admin (!)',exp:'now + 10 min',nonce:'n-55de',izoh:'signature is for the old role'}],
+      ['Unsigned (alg: none)','sig',{alg:'none',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'oqituvchi-7',role:'teacher',exp:'now + 1 hour',nonce:'n-a0a0'}],
+      ['Replayed','nonce',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'student',exp:'now + 8 min',nonce:'n-7f3a (used)'}]
     ];
     var on={}, sel=0;
-    w.querySelector('.a13-c').innerHTML='<p style="margin:0 0 4px;font-size:.85rem;color:var(--text-2)">Bajariladigan tekshiruvlar:</p>'+CK.map(function(c){return '<label><input type="checkbox" data-k="'+c[0]+'">'+c[1]+'</label>';}).join('');
+    w.querySelector('.a13-c').innerHTML='<p style="margin:0 0 4px;font-size:.85rem;color:var(--text-2)">Checks to perform:</p>'+CK.map(function(c){return '<label><input type="checkbox" data-k="'+c[0]+'">'+c[1]+'</label>';}).join('');
     w.querySelector('.a13-c').addEventListener('change',function(e){ on[e.target.getAttribute('data-k')]=e.target.checked; draw(); });
     w.querySelector('.a13-t').addEventListener('click',function(e){ var tr=e.target.closest('tr'); if(!tr) return; sel=+tr.getAttribute('data-i'); draw(); });
     function draw(){
       var togri=0, xavf=0;
       w.querySelector('.a13-t').innerHTML=T.map(function(t,i){
         var qabul=!(t[1] && on[t[1]]), yaxshi=(t[1]===null)===qabul, b;
-        if(yaxshi){ togri++; b=['to‘g‘ri','var(--ok)']; } else if(qabul){ xavf++; b=['RISK: false receipt','var(--bad)']; } else b=['ortiqcha rad','var(--warn)'];
+        if(yaxshi){ togri++; b=['correct','var(--ok)']; } else if(qabul){ xavf++; b=['DANGER: fake accepted','var(--bad)']; } else b=['false rejection','var(--warn)'];
         return '<tr data-i="'+i+'" class="'+(i===sel?'sel':'')+'"><td>'+(i+1)+'. '+t[0]+'</td><td>'+(qabul?'QABUL':'RAD')+'</td><td><span class="a13-b" style="color:'+b[1]+';border:1px solid '+b[1]+'">'+b[0]+'</span></td></tr>'; }).join('');
       var t=T[sel], c=t[2], s='// '+(sel+1)+'. '+t[0]+'\n{\n';
       Object.keys(c).forEach(function(k,j,a){ s+='  "'+k+'": "'+c[k]+'"'+(j<a.length-1?',':'')+'\n'; }); s+='}';
-      s+='\n// '+(t[1]?'Bu hujumni «'+t[1]+'» tekshiruvi ushlaydi':'Must pass all checks');
+      s+='\n// '+(t[1]?'Bu hujumni «'+t[1]+'” check catches it':'Must pass all checks');
       w.querySelector('.a13-jwt').textContent=s;
-      w.querySelector('.a13-sum').textContent='To‘g‘ri qarorlar: '+togri+'/7  ·  soxta token qabul qilindi: '+xavf+(togri===7?'  Service is ready for federation!':'');
+      w.querySelector('.a13-sum').textContent='Correct decisions: '+togri+'/7  ·  fake tokens accepted: '+xavf+(togri===7?'  — the service is ready for federation!':'');
     }
     draw();
   })();
   </script>
   <div class="w-trials" data-title="Experiment with the verifier"><script type="application/json">
-  [{"t":"Faqat imzo","task":"<p>Enable only the Symbo check.</p>","predict":{"q":"How many fake tokens will be accepted anyway?","o":["4 ta","0 ta","6 ta","1 ta"],"a":0},"result":"4 of them: expired, for another service, foreign IDPs, resubmitted.","why":"All of them have a valid signature signature token, which only confirms that the token has not been compromised. An anonymous IdP token is also correctly signed with its key: if the service blinds the key from the iss address in the token, this attack will work without iss verification."},
-   {"t":"Hammasi yoqilgan","task":"<p>Turn on the checkout.</p>","predict":{"q":"Will the real token be accepted?","o":["Yes 7/7 correct decision","No excess hardness","Only if the nonce is deleted","Only if the audio is deleted"],"a":0},"result":"7/7.","why":"Properly configured checks do not interfere with the legitimate user. Using ready-made, tested libraries and rigorously configuring them (list of expected alg, iss, aud) is important Writing a check manually is error prone."}]
+  [{"t":"Signature only","task":"<p>Enable only the “signature” check.</p>","predict":{"q":"How many fake tokens will still be accepted?","o":["4 ta","0 ta","6 ta","1 ta"],"a":0},"result":"4: expired, for another service, foreign IdP, replayed.","why":"All of them carry a genuine signature — a signature only confirms that “the token is intact”. A foreign IdP's token is also correctly signed with its own key: if a service blindly fetches the key from the iss address in the token, this attack works without an iss check."},
+   {"t":"All enabled","task":"<p>Enable all five checks.</p>","predict":{"q":"Is the genuine token accepted?","o":["Yes — 7/7 correct decisions","No — too strict","Only if nonce is disabled","Only if aud is disabled"],"a":0},"result":"7/7.","why":"Properly configured checks do not hinder a legitimate user. In practice it is important to use ready, tested libraries and configure them strictly (expected alg, iss, aud list): hand-written verification is error-prone."}]
   </script></div>
 
   <h3>Independent tasks</h3>
@@ -972,9 +972,9 @@ for _ in range(k):
 
   <h3>Independent tasks</h3>
   <div class="w-quiz" data-title="7. Where is the problem?"><script type="application/json">
-  [{"q":"The P3 partner trusts the ICP, and the ICP trusts the ICP of a foreign university.","o":["Unplanned transitive trust","DDoS","Replikatsiya xatosi","Kvorum buzilishi"],"a":0,"e":"An unauthorized user logged in through the trust chain."},
-   {"q":"P2 logs are already deleted (7 days stored) in the incident investigation, while P1 has 90 days.","o":["Inconsistency of inter-provider policies","Side channel attack","Token replay","Rezidentlik buzilishi"],"a":0,"e":"We need a federal minimum logging requirement."},
-   {"q":"A key for a brokerage account has been leaked to an open repository on GitHub.","o":["Ability to manage three-party provider resources","Delete only one video","No key is encrypted","Only the price increases"],"a":0,"e":"The broker has access to everything the minimum permissions and keys must be kept in a secret repository."}]
+  [{"q":"P3 trusts the IdP of a partner research center, and that IdP trusts a foreign university's IdP. A student of the foreign university got into the P3 cluster. What is this?","o":["Unplanned transitive trust","DDoS","Replication error","Kvorum buzilishi"],"a":0,"e":"A user whom nobody authorized got in through the chain of trust."},
+   {"q":"During an incident investigation the P2 logs are already deleted (kept 7 days), while P1 keeps 90 days. What problem is this?","o":["Inconsistent policies between providers","A side-channel attack","Token replay","A residency violation"],"a":0,"e":"A minimum log retention requirement is needed at federation level."},
+   {"q":"The broker service account's key ended up in a public GitHub repository. The most dangerous consequence?","o":["The ability to control the resources of all three providers","Only one video gets deleted","None — the key is encrypted","Only the price rises"],"a":0,"e":"The broker can get in everywhere — least privilege and keeping keys in a secret store are mandatory."}]
   </script></div>
 
   <div class="w-py" id="py-5" data-title="8. Hidden (transitive) trust paths" data-stdin="4\nP1 EduFed\nP3 EduFed\nP3 Ilm\nIlm Xorij" data-rows="18" data-desc="Input: m, then m lines «A B» — A trusts B directly. Compute the transitive closure (Warshall’s algorithm). Print the pairs that are not direct but are in the closure (A ≠ B) in alphabetical order in the form «BILVOSITA: A -&gt; B», and at the end «Yashirin yo‘llar: k».">
@@ -1101,11 +1101,11 @@ else:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Token to‘g‘ri imzolangan, lekin aud = lms-p1, xizmat esa video-p2. To‘g‘ri qaror?","o":["Rad etish","Accept Signature is correct","Accepting and lowering the role","Warning and acceptance"],"a":0,"e":"The token was issued for another service."},
-   {"q":"What's the main advantage of the HYOK model?","o":["Provider cannot independently open client data","The key is stored by the provider","No need for encryption","Narx kamayadi"],"a":0,"e":"The key remains under the client's control."},
-   {"q":"If the hash manifesto isn't signed, how can it be attacked?","o":["Replace the manifest with data","DDoS","Token replay","Yon kanal"],"a":0,"e":"The attacker writes new hashes."},
-   {"q":"A → B, B → C is a trust relationship. Which hidden path does the Warshall algorithm find?","o":["A → C","C → A","B → A","Hech qanday"],"a":0,"e":"The transitive closure adds A → C."},
-   {"q":"What is the role of a user who comes with an it-admins group from Partner IdP?","o":["By the rule written for this IdP + group only (otherwise rad)","Always admin","Always a student","Automatically depending on the group name"],"a":0,"e":"The mapping is tied to the IdP+group pair, default deny."}]
+  [{"q":"The token is correctly signed, but aud = lms-p1 while the service is video-p2. The right decision?","o":["Reject","Accept — the signature is valid","Accept and lower the role","Accept with a warning"],"a":0,"e":"The token was issued for another service."},
+   {"q":"The main advantage of the HYOK model?","o":["The provider cannot open customer data on its own","The key is stored by the provider","No encryption is needed","The price goes down"],"a":0,"e":"The key stays under the customer's control."},
+   {"q":"Which attack is possible if the hash manifest is not signed?","o":["Replacing the manifest together with the data","DDoS","Token replay","Side channel"],"a":0,"e":"The attacker writes in new hashes."},
+   {"q":"There are trust relations A → B and B → C. Which hidden path does Warshall's algorithm find?","o":["A → C","C → A","B → A","None"],"a":0,"e":"The transitive closure adds A → C."},
+   {"q":"What role should a user get who arrives from a partner IdP with the “it-admins” group?","o":["The one in the rule written for exactly this IdP + group (otherwise deny)","Always admin","Always student","Automatically, based on the group name"],"a":0,"e":"Mapping is tied to the IdP + group pair, default deny."}]
   </script></div>
 </section>
 
@@ -1128,7 +1128,7 @@ else:
   <p>Independent study topic from the course syllabus (8 hours): <b>“Data exchange and resource allocation in distributed systems”</b>.</p>
   <p>Complete the following in connection with this practical: (1) for the federation in your variant, draw a diagram of the components and the trust/data flows; (2) write a classification and transfer policy for at least 6 data flows and check it with the program from Task 4; (3) develop rules for token verification and attribute mapping; (4) compute the transitive closure of the trust graph and assess the hidden paths; (5) <b>data exchange part:</b> design a scheme for splitting a large transfer into K parallel streams (block size, manifest, resending damaged blocks, channel speed limit), run the Boss level program truly in parallel on your computer with <code>concurrent.futures</code> and measure the time for K = 1, 2, 4.</p>
   <div class="w-variant" data-title="Individual assignment: a federation"><script type="application/json">
-  ["Federation of medical institutions (hospitals, laboratories and insurance)","Interbank payment and exchange of KYC data","GPU-Cluster Federation of Universities and scientific centers","Portal of state services and departmental systems","Logistics: carriers, warehouses and customs","Urban transport: payment operator, cameras and dispatchers","E-commerce: marketplays, payment systems and delivery","Energy: producer, network operator and billing","Roaming and SMS-shutdown exchange of telecom operators","Education: schools, test centers, ministry analytics","Insurance companies and automobile services","Tourism: hotels, airlines and booking services"]
+  ["Federation of regional medical institutions (hospitals, laboratories, insurance)","Interbank exchange of payments and KYC data","GPU cluster federation of universities and research centers","Government services portal and agency systems","Logistics: carriers, warehouses and customs","City transport: payment operator, cameras, dispatch","E-commerce: marketplace, payment system, delivery","Energy: producer, grid operator, billing","Roaming and SMS gateway exchange between telecom operators","Education: schools, testing center, ministry analytics","Insurance companies and car service centers","Tourism: hotels, airlines, booking service"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1471,7 +1471,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">First recall the meaning of the term yourself, then tap the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Federated cloud (cloud federation)","d":"A consortium of multiple independent cloud providers that share resources, services and identities based on agreements and common interfaces."},
-   {"t":"The cloud broker","d":"An intermediary between the user and providers: selects, integrates, distributes, and manages services (a role in NIST SP 500-292)."},
-   {"t":"Multi-tenancy","d":"The ability of different organizations (tenants) to work together in isolation within the same physical infrastructure."},
-   {"t":"Residency of data","d":"Ma’lumot qaysi mamlakat hududida jismonan saqlanishi kerakligi haqidagi talab; yurisdiksiya — qaysi davlat qonunlari amal qilishi."},
-   {"t":"Federativ identifikatsiya","d":"Bir tashkilot identifikatsiya provayderi (IdP) bergan tasdiqni boshqa provayderlar qabul qilishi (SAML 2.0, OpenID Connect)."},
-   {"t":"Multi-purpose optimization (MOO)","d":"It's a matter of optimizing multiple, often conflicting goal functions (risk, cost, delay) simultaneously."},
-   {"t":"Pareto dominatsiyasi","d":"Solution A dominates solution B if A is not worse than B on all criteria and better in at least one."},
-   {"t":"Pareto fronti","d":"A set of solutions where no other solution dominates: to improve one criterion, you must make the others worse."},
-   {"t":"Scaling (weighted sum)","d":"Bir nechta mezonni normallashtirib, vaznlar bilan bitta raqamga keltirish: F = Σ wᵢ·fᵢ. Sodda, lekin frontning botiq qismini topa olmaydi."},
-   {"t":"BrewerNash model ( Chinese wall)","d":"Access control model (1989) that builds a wall between conflicting (competing) organizations ' data ."}
+   {"t":"Cloud federation","d":"A union of several independent cloud providers that share resources, services and identity on the basis of agreements and common interfaces."},
+   {"t":"Cloud broker","d":"An intermediary between users and providers that selects, combines, distributes and manages services (a role in NIST SP 500-292)."},
+   {"t":"Multi-tenancy","d":"Resources of different organisations (tenants) working side by side, isolated, on one physical infrastructure."},
+   {"t":"Data residency","d":"A requirement about which country's territory data must be physically stored in; jurisdiction is which state's laws apply."},
+   {"t":"Federativ identifikatsiya","d":"Other providers accepting an assertion issued by one organisation's identity provider (IdP) (SAML 2.0, OpenID Connect)."},
+   {"t":"Multi-objective optimisation (MOO)","d":"The problem of optimising several, often conflicting, objective functions at once (risk, price, latency)."},
+   {"t":"Pareto dominatsiyasi","d":"Solution A dominates B if A is no worse than B on all criteria and better on at least one."},
+   {"t":"Pareto fronti","d":"The set of solutions that no other solution dominates: to improve one criterion you must worsen another."},
+   {"t":"Scalarisation (weighted sum)","d":"Normalising several criteria and combining them into one number with weights: F = Σ wᵢ·fᵢ. Simple, but it cannot find the concave part of the front."},
+   {"t":"Brewer–Nash model (“Chinese Wall”)","d":"An access control model (1989) that puts a wall between the data of organisations with conflicting interests (competitors)."}
   ]
   </script></div>
 </section>
@@ -735,10 +735,10 @@ code{color:var(--accent)}
   <div class="callout warn"><span class="ct">Attention</span><p>Whatever the model, responsibility for <b>data and access rights</b> always stays with the customer. Most major leaks in public clouds arise not from a breach of the provider but from misconfiguration on the customer’s side (for example, a storage bucket left open to everyone).</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 9.1"><script type="application/json">
-  [{"s":"Multi-cloud and federated cloud are the same thing.","a":false,"e":"In a multi-cloud, the providers are independent; in a federation, they share resources and identities by agreement."},
-   {"s":"The broker is responsible for distributing the organization's load to providers and monitoring SLA compliance.","a":true,"e":"This is the role of a broker in NIST's cloud architecture."},
-   {"s":"In the SaaS model, it's also the provider's responsibility to configure data access permissions.","a":false,"e":"It's always up to the customer to control who sees what."},
-   {"s":"The federation reduces reliance on a single provider.","a":true,"e":"The ability to move the load to another provider reduces the risk of vendor lock-in."}]
+  [{"s":"Multi-cloud and a federated cloud are the same thing.","a":false,"e":"In multi-cloud the providers are independent; in a federation they share resources and identity under agreements."},
+   {"s":"A broker distributes an organisation's load among providers and monitors SLA compliance.","a":true,"e":"That is exactly the broker role in the NIST cloud architecture."},
+   {"s":"In the SaaS model, setting up data access rights is also the provider's responsibility.","a":false,"e":"Setting who can see what is always the customer's job."},
+   {"s":"Federation reduces dependence on a single provider.","a":true,"e":"Being able to move load to another provider lowers the risk of vendor lock-in."}]
   </script></div>
 </section>
 
@@ -797,9 +797,9 @@ print("Buzilishlar:", len(buz))
   </script></div>
 
   <div class="w-quiz" data-title="Which problem?"><script type="application/json">
-  [{"q":"Two competing payment organizations are running VMs on the same physical server.","o":["Side channel marketing and conflicts of interest","Price increase only","Kechikish ortishi","Data residency violation"],"a":0,"e":"Birga joylashish (co-residency) yon kanal hujumlari uchun shart-sharoit yaratadi; Brewer–Nash cheklovi buni taqiqlaydi."},
-   {"q":"The public clinic was transferred to a foreign provider because of the low cost of patient base.","o":["Violation of the jurisdiction and residency requirement","Side channel attack","DDoS","Vendor lock-in"],"a":0,"e":"There is a requirement for localization of personal data that's a hard limitation, not an optimization criterion."},
-   {"q":"All ISPs in the federation rely on one ISP.The ISP administrator account has been compromised. What's going on?","o":["The attacker has access to resources on all providers","Only one provider is affected","Nothing Each provider has a unique password","Email only not working"],"a":0,"e":"A federated ID all in one key: The IDP is the most valuable token, and it should be protected to the fullest."}]
+  [{"q":"Two competing payment organisations run in VMs on the same physical server. What is the main risk?","o":["Side-channel leakage and a conflict of interest","Only a rise in price","Higher latency","A breach of data residency"],"a":0,"e":"Co-residency creates the conditions for side-channel attacks; the Brewer–Nash restriction forbids it."},
+   {"q":"A state clinic's patient database was moved to a foreign provider because it was cheap. What is the main problem?","o":["Violation of jurisdiction and residency requirements","A side-channel attack","DDoS","Vendor lock-in"],"a":0,"e":"Personal data must be localised — this is a strict constraint, not an optimisation criterion."},
+   {"q":"All providers in the federation trust one IdP. The IdP administrator's account is compromised. The consequence?","o":["The attacker can access resources at all the providers","Only one provider is harmed","Nothing: each provider has its own password","Only email stops working"],"a":0,"e":"Federated identity means “everything on one key”: the IdP is the most valuable target and needs maximum protection."}]
   </script></div>
 </section>
 
@@ -852,7 +852,7 @@ print("Buzilishlar:", len(buz))
   (function(){
     var w=document.getElementById('m09-pf'); if(!w) return;
     var D=[[20,85,40],[28,60,55],[40,50,30],[50,30,70],[70,18,45],[95,10,25],[30,75,20],[35,70,35],[45,62,25],[52,55,15],[60,40,50],[65,48,22],[75,35,30],[80,25,60],[85,30,18],[90,22,40],[100,15,35],[55,65,28],[42,80,12],[25,92,30],[68,58,20],[98,28,15],[33,64,45],[78,20,55]];
-    var NM=['price (million soums)','xavf (ball)','kechikish (ms)'], sel=-1;
+    var NM=['price (million soum)','xavf (ball)','latency (ms)'], sel=-1;
     function q(s){return w.querySelector(s);}
     function dom(a,b,ix){ var le=true, lt=false; ix.forEach(function(k){ if(a[k]>b[k]) le=false; if(a[k]<b[k]) lt=true; }); return le&&lt; }
     function front(ix){ return D.map(function(p,i){ return !D.some(function(o){return dom(o,p,ix);}); }); }
@@ -873,15 +873,15 @@ print("Buzilishlar:", len(buz))
       if(fp.length>1){ var d='M'+sx(fp[0][X])+' '+sy(fp[0][Y]); for(var k=1;k<fp.length;k++){ d+=' L'+sx(fp[k][X])+' '+sy(fp[k-1][Y])+' L'+sx(fp[k][X])+' '+sy(fp[k][Y]); } h+='<path d="'+d+'" fill="none" stroke="#22E3A0" stroke-width="1.5" stroke-dasharray="5 3"/>'; }
       D.forEach(function(p,i){ var c=f[i]?'#22E3A0':'#5B7380', r=f[i]?7:5;
         if(sel>=0 && i!==sel && dom(p,D[sel],ix)) c='#FB7185';
-        h+='<circle cx="'+sx(p[X])+'" cy="'+sy(p[Y])+'" r="'+r+'" fill="'+c+'" fill-opacity=".85" stroke="'+(i===sel?'#FDE68A':'none')+'" stroke-width="2" data-i="'+i+'"><title>Reja '+(i+1)+'</title></circle>';
+        h+='<circle cx="'+sx(p[X])+'" cy="'+sy(p[Y])+'" r="'+r+'" fill="'+c+'" fill-opacity=".85" stroke="'+(i===sel?'#FDE68A':'none')+'" stroke-width="2" data-i="'+i+'"><title>Plan '+(i+1)+'</title></circle>';
         h+='<text x="'+(sx(p[X])+8)+'" y="'+(sy(p[Y])-6)+'" font-family="JetBrains Mono, monospace" font-size="9" fill="#7FA89C">'+(i+1)+'</text>'; });
       if(best>=0){ var bp=D[best]; h+='<circle cx="'+sx(bp[X])+'" cy="'+sy(bp[Y])+'" r="13" fill="none" stroke="#FBBF24" stroke-width="2.5"/>'; }
       q('.m09-plot').innerHTML=h;
       var fl=[]; f.forEach(function(v,i){ if(v) fl.push(i+1); });
       var c3=f3.filter(Boolean).length;
-      var t='Pareto fronti ('+NM[X].split(' ')[0]+(X!==Y?' – '+NM[Y].split(' ')[0]:'')+'): '+fl.length+' ta reja\n  '+fl.join(', ')+'\nVaznli yig‘indi tanlovi: Reja '+(best+1)+' ('+D[best].join(' / ')+')\n3 mezon bo‘yicha Pareto: '+c3+' ta reja';
+      var t='Pareto fronti ('+NM[X].split(' ')[0]+(X!==Y?' – '+NM[Y].split(' ')[0]:'')+'): '+fl.length+' plans\n  '+fl.join(', ')+'\nWeighted sum choice: Plan '+(best+1)+' ('+D[best].join(' / ')+')\nPareto by 3 criteria: '+c3+' plans';
       if(sel>=0){ var dl=[]; D.forEach(function(o,i){ if(dom(o,D[sel],ix)) dl.push(i+1); });
-        t+='\n\nReja '+(sel+1)+': narx '+D[sel][0]+', xavf '+D[sel][1]+', kechikish '+D[sel][2]+'\n'+(dl.length?'Dominating players (red): '+dl.join(', '):'No one is dominant Pareto-optimal'); }
+        t+='\n\nReja '+(sel+1)+': narx '+D[sel][0]+', xavf '+D[sel][1]+', latency '+D[sel][2]+'\n'+(dl.length?'Dominating plans (red): '+dl.join(', '):'No plan dominates it — Pareto-optimal'); }
       q('.m09-info').textContent=t;
     }
     q('.m09-plot').addEventListener('click',function(e){ var c=e.target.closest('circle[data-i]'); sel=c?+c.getAttribute('data-i'):-1; draw(); });
@@ -891,9 +891,9 @@ print("Buzilishlar:", len(buz))
   </script>
 
   <div class="w-trials" data-title="Experiment in the lab"><script type="application/json">
-  [{"t":"How many plans are there on the front?","task":"<p>Arrows: price risk, count the green dots.</p>","predict":{"q":"How many of these 24 plans are Pareto-optimal?","o":["6 ta","24 ta","1 ta","12 ta"],"a":0},"result":"6 ta: 1, 2, 3, 4, 5, 6.","why":"For each of the remaining 18 plans, there is another plan that's not so bad in terms of cost and risk."},
-   {"t":"Botiq nuqta","task":"<p>Slowly move the weight slider from 0 to 100, and write down which planes the yellow circle lands on.</p>","predict":{"q":"Will Plan 3 (cost 40, risk 50) ever be selected at all?","o":["No Even if he's on the front, the weighted sum will never pick him","Ha, vazn 0.5 da","Ha, vazn 1.0 da","Always selected"],"a":0},"result":"Plan 3 is never selected.","why":"Plan 3 Above the line joining Plans 2 and 4 , front of <b>and botik</b> Weight sum only finds points on the convex hull of a front, and such solutions require an ε-measurement method or evolutionary algorithms."},
-   {"t":"Uchinchi mezon","task":"<p>Change the y-axis to delay. The data shows a Pareto number for 3 criteria.</p>","predict":{"q":"As the number of parameters increases, the number of Pareto-optimal plans typically...","o":["ko‘payadi","kamayadi","o‘zgarmaydi","nolga tushadi"],"a":0},"result":"The number of Pareto schemes in criterion 3 is greater than the number in criterion 2.","why":"The more criteria there are, the harder it is to dominate a plan that loses in some way. In multi-criteria issues, the front becomes too large and additional methods (TOPSIS, priorities) are needed for selection."}]
+  [{"t":"How many plans are on the front?","task":"<p>Axes: price – risk. Count the green points.</p>","predict":{"q":"How many of the 24 plans are Pareto-optimal?","o":["6 ta","24 ta","1 ta","12 ta"],"a":0},"result":"6 ta: 1, 2, 3, 4, 5, 6.","why":"For each of the other 18 plans there is another one no worse in price or risk. The decision maker chooses from just 6 options — the analysis is 4 times simpler."},
+   {"t":"Concave point","task":"<p>Drag the weight slider slowly from 0 to 100 and note which plans the orange ring lands on.</p>","predict":{"q":"Is plan 3 (price 40, risk 50) ever chosen?","o":["No — although it is on the front, a weighted sum never picks it","Ha, vazn 0.5 da","Ha, vazn 1.0 da","It is always chosen"],"a":0},"result":"Plan 3 is never chosen.","why":"Plan 3 lies above the straight line joining plans 2 and 4, in the <b>concave</b> (unsupported) part of the front. A weighted sum finds only points on the convex hull of the front. Such solutions need the ε-constraint method or evolutionary algorithms."},
+   {"t":"A third criterion","task":"<p>Change the Y axis to “latency”. The data shows the Pareto count for 3 criteria.</p>","predict":{"q":"As the number of criteria grows, the number of Pareto-optimal plans usually…","o":["grows","kamayadi","It does not change","drops to zero"],"a":0},"result":"With 3 criteria there are more Pareto plans than with 2.","why":"The more criteria, the more plans “win” in some respect, so dominating gets harder. In many-criteria problems the front becomes very large and extra methods (TOPSIS, priorities) are needed to choose."}]
   </script></div>
 
   <h3>Map of methods</h3>
@@ -1033,7 +1033,7 @@ for narx, xavf, t in umumiy:
   <div class="callout note"><span class="ct">Reading the result</span><p>In all 5 front solutions the bank is in the “Private” cloud: it requires trust level 4 and its data must stay in Uzbekistan — only the private cloud satisfies this. The insurer (in the same conflict-of-interest class as the bank) is never on the same provider as the bank. In the first four steps of the front every extra 12 million soum of cost reduces the risk by 4 points, while in the last step 24 million soum gives only 2 points (diminishing returns) — this is exactly the “price of the trade-off” to show management. Also, worker 4’s chunk contains not a single admissible option: the chunks are equal in size but the useful work is not equal — this is the <b>load balancing</b> problem (solved by dynamic allocation or work stealing).</p></div>
 
   <div class="w-order" data-title="Order of the allocation process" data-desc="Arrange the broker’s process of placing organizations in order."><script type="application/json">
-  ["Gathering organization and provider data (load, requirements, trust, rate, jurisdiction)","Setting strict security restrictions (trust, residency, BrewerNash, capacity)","Determining and normalizing the objective functions (risk, cost, delay)","Perform the search (parallel sort or NSGA-II) and obtain a Pareto front","Choosing a solution from within the front with leadership priority (weights, ε-boundary, TOPSIS)","Joylashtirish, SLA va monitoring; o‘zgarishlarda qayta optimallashtirish"]
+  ["Collect data on the organisation and providers (load, requirements, trust, tariffs, jurisdiction)","Set strict security constraints (trust, residency, Brewer–Nash, capacity)","Define and normalise the objective functions (risk, price, latency)","Run the search (parallel sorting or NSGA-II) and obtain the Pareto front","Choose a solution from the front by management priorities (weights, ε-bound, TOPSIS)","Deployment, SLA and monitoring; re-optimise on changes"]
   </script></div>
 </section>
 
@@ -1065,27 +1065,27 @@ for narx, xavf, t in umumiy:
     <div><span class="e">:ik-bino:</span><b>Bank IT department</b>The customer database is in a local private cloud, the marketing site on a global CDN — constraints determine the allocation.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"(narx 10, xavf 5) yechimi (narx 10, xavf 7) ni dominatsiya qiladi.","a":true,"e":"The cost is the same, the risk is absolutely minimal."},
-   {"s":"(narx 10, xavf 5) va (narx 8, xavf 9) — biri ikkinchisini dominatsiya qiladi.","a":false,"e":"Each wins on the same scale Both can be in the front."},
-   {"s":"If you choose the weights correctly, your weight sum will find any point on the Pareto front.","a":false,"e":"Faqat qavariq qobiqdagi nuqtalarni; botiq qismdagilar hech qanday vaznda tanlanmaydi."},
-   {"s":"The data residency requirement is best expressed as a strict constraint on optimization.","a":true,"e":"A legitimate demand is not sold at price."},
-   {"s":"If we divide the search space by four, that could change the global front.","a":false,"e":"A front derived from a combination of local fronts is always the same as a global front."}]
+  [{"s":"The solution (price 10, risk 5) dominates (price 10, risk 7).","a":true,"e":"The price is equal and the risk strictly lower."},
+   {"s":"Of (price 10, risk 5) and (price 8, risk 9), one dominates the other.","a":false,"e":"Each wins on one criterion — both may be on the front."},
+   {"s":"With the right weights, a weighted sum finds any point of the Pareto front.","a":false,"e":"Only points on the convex hull; those in the concave part are not chosen with any weights."},
+   {"s":"It is right to express a data residency requirement as a strict constraint in optimisation.","a":true,"e":"A legal requirement is not “traded” for price."},
+   {"s":"If we split the search space among 4 workers, the global front may change.","a":false,"e":"The front of the union of local fronts is always the same as the global front."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 9"><script type="application/json">
-  [{"q":"What's the key difference between a federated cloud and a multi-cloud?","o":["Providers share resources and identities on a consensual basis","Use only one provider","Private servers only","Internetga ulanmaydi"],"a":0,"e":"In a multi-cloud, providers are independent, federated."},
-   {"q":"What is the role of NIST in selecting, connecting and distributing services within a cloud architecture?","o":["Broker","Auditor","Tashuvchi (carrier)","Iste’molchi"],"a":0,"e":"A cloud broker is a middleman."},
-   {"q":"What is the model for not hosting two competing banks on a single host?","o":["BrewerNash (from The Great Wall of China)","Bell–LaPadula","Biba","RBAC"],"a":0,"e":"Conflict of interest is a wall between classes."},
-   {"q":"A = (xavf 3, narx 7), B = (xavf 3, narx 9). Qaysi gap to‘g‘ri?","o":["A dominates B","B dominates A","Ular taqqoslanmaydi","Both dominated"],"a":0,"e":"A is better for the price, equal to risk."},
-   {"q":"What's the main flaw in the weighted sum method?","o":["Pareto cannot find solutions in the vertical portion of the front","Juda sekin","Only works with one criterion","Restrictions not supported"],"a":0,"e":"It just gives you the points in the concave shell."},
-   {"q":"The parameters are in different units (million soums, ms, points).","o":["Normallashtirish","Yaxlitlash","Saralash","Shifrlash"],"a":0,"e":"Otherwise, a large number of criteria will overwhelm the others."},
-   {"q":"How is the requirement to store personal information in a country expressed in an optimization model?","o":["As an absolute restriction","As a low-weight criterion","Not accounted for at all","Only added to price"],"a":0,"e":"The requirement of the law is not a criterion that can be broken."},
-   {"q":"The search area is divided into 8 workers.","o":["Combining local fronts and calculating their front","Getting one cheapest solution from each worker","Get the result of only 1 work","Getting the mean of local fronts"],"a":0,"e":"The united front equals the global front."},
-   {"q":"What are the different types of NSGA-II algorithms?","o":["Multipurpose evolutionary (genetic) algorithm","Simmetrik shifrlash","Konsensus protokoli","Xeshlash funksiyasi"],"a":0,"e":"It selects for the degree of dominance and diversity, as suggested by Deb et al. (2002)."},
-   {"q":"What's the main threat if the only IDP in the Federation breaks down?","o":["Open access to resources from all providers","Only the price increases","Delay only increases","None Provider independent"],"a":0,"e":"A federated trust binds everything to a single key."}]
+  [{"q":"What mainly distinguishes a federated cloud from multi-cloud?","o":["Providers share resources and identity under agreements","Only one single provider is used","There are only private servers","Not connected to the Internet"],"a":0,"e":"In multi-cloud the providers are independent; in a federation they are interconnected."},
+   {"q":"Which role in the NIST cloud architecture selects, combines and distributes services?","o":["Broker","Auditor","Tashuvchi (carrier)","Consumer"],"a":0,"e":"The cloud broker is the intermediary."},
+   {"q":"Which model is behind not placing two competing banks on the same host?","o":["Brewer–Nash (“Chinese Wall”)","Bell–LaPadula","Biba","RBAC"],"a":0,"e":"A wall between conflict-of-interest classes."},
+   {"q":"A = (risk 3, price 7), B = (risk 3, price 9). Which statement is true?","o":["A dominates B","B dominates A","They are not comparable","Both are dominated"],"a":0,"e":"Risk is equal, and A is better on price."},
+   {"q":"The main drawback of the weighted sum method?","o":["It cannot find solutions in the concave part of the Pareto front","Very slow","It works with only one criterion","Constraints cannot be applied"],"a":0,"e":"It gives only points on the convex hull."},
+   {"q":"The criteria are in different units (million soum, ms, points). What must be done before adding them?","o":["Normallashtirish","Rounding","Sorting","Encryption"],"a":0,"e":"Otherwise a criterion with large numbers overwhelms the others."},
+   {"q":"How is a requirement to keep personal data in the country expressed in an optimisation model?","o":["As a strict constraint","As a criterion with small weight","It is not considered at all","It is only added to the price"],"a":0,"e":"A legal requirement is not a criterion that may be violated."},
+   {"q":"The search space was split among 8 workers. How is the global Pareto front obtained correctly?","o":["Merge the local fronts and compute their front","Take one cheapest solution from each worker","Take only the result of worker 1","Take the average of the local fronts"],"a":0,"e":"The front of the union equals the global front."},
+   {"q":"What type of algorithm is NSGA-II?","o":["A multi-objective evolutionary (genetic) algorithm","Symmetric encryption","Konsensus protokoli","Hash function"],"a":0,"e":"Proposed by Deb and colleagues (2002); it sorts by dominance rank and diversity."},
+   {"q":"If the single IdP of a federation is compromised, what is the main risk?","o":["Access to resources at all the providers opens up","Only the price rises","Only the latency rises","Nothing: the providers are independent"],"a":0,"e":"Federated trust ties everything to one key."}]
   </script></div>
 </section>
 
@@ -1116,7 +1116,7 @@ for narx, xavf, t in umumiy:
     <li>Run the search with K = 1, 2, 4 workers: comment on the fact that the global front does not change and that the workers’ load is uneven.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: a federation scenario"><script type="application/json">
-  ["The network of regional hospitals (patient base, telemedicine, laboratory)","Three commercial banks and microfinance organizations","Consortium of universities (LMS, scientific computing cluster and library)","Logistics companies and customs portal","Online game studios (game servers, payments and analytics)","Smart city transport system (cameras, charging and dispatching)","Insurance companies and car dealerships","State services and notary offices","Online educational platforms and test center","Energy company (SCADA reports, billing and customer portal)","E-commerce marketplaces and sellers","Research institutes (including genomic data, GPU computing)"]
+  ["Regional hospital network (patient database, telemedicine, laboratory)","Three commercial banks and a microfinance organisation","University consortium (LMS, scientific computing cluster, library)","Logistics companies and the customs portal","Online game studios (game servers, payments, analytics)","City “smart transport” system (cameras, payment, dispatching)","Insurance companies and car dealerships","Government services and notary offices","Online learning platforms and a testing centre","Energy company (SCADA reports, billing, customer portal)","E-commerce marketplace and sellers","Research institutes (genomics data, GPU computing)"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1460,7 +1460,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

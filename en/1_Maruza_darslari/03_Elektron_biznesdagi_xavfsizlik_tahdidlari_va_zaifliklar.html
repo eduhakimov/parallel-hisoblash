@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"E-business","d":"The way an organization conducts business processes (sales, supply, finance, customer service, HR) through digital networks and information systems."},
-   {"t":"Zaiflik (vulnerability)","d":"System vulnerabilities: outdated software, incorrect configuration, weak password, unchecked input that an attacker could exploit."},
-   {"t":"Tahdid (threat)","d":"An event or source that could exploit a vulnerability to cause harm: an attacker, malware, insider, natural disaster."},
-   {"t":"Xavf (risk)","d":"Tahdid zaiflikdan foydalanish ehtimoli va bunda yetadigan zarar kattaligining birikmasi. Soddalashtirilgan baho: Risk = Ehtimollik × Ta’sir."},
-   {"t":"Phishing","d":"Phishing is the act of sending a fake email, SMS or website in the name of a trusted organization to steal passwords, credit card details or SMS codes."},
-   {"t":"Malware","d":"The common name for malicious software is virus, worm, trojan horse, ransomware, spyware, rootkit and so on."},
-   {"t":"Ransomware","d":"Malware that encrypts files (and often steals data) for a fee. Modern type is double extortion ."},
-   {"t":"Worm (chuvalchang)","d":"Malware that replicates itself over a network without user intervention. It often exploits an unpatched service vulnerability."},
-   {"t":"Trojan (also known as Trojan Horse)","d":"Malicious code in the guise of a utility: tekin game, account-factura, update. It does not self-replicate it is run by the user."},
-   {"t":"Amdal qonuni","d":"Parallel tezlanish chegarasi: S(N) = 1 / ((1 − p) + p/N), bu yerda p — parallellashadigan ulush, N — protsessorlar soni."}
+   {"t":"E-business","d":"An organisation running its business processes (sales, supply, finance, customer relations, HR) through digital networks and information systems. E-commerce is its sales part."},
+   {"t":"Vulnerability","d":"A weakness in a system: outdated software, a wrong setting, a weak password, unchecked input. An attacker can use it."},
+   {"t":"Tahdid (threat)","d":"An event or source that can cause harm by using a vulnerability: an attacker group, malware, an insider, a natural disaster."},
+   {"t":"Xavf (risk)","d":"The combination of the likelihood that a threat uses a vulnerability and the size of the resulting harm. A simplified estimate: Risk = Likelihood × Impact."},
+   {"t":"Phishing","d":"Tricking people out of a password, card data or SMS code with a fake email, SMS or website in the name of a trusted organisation. The targeted kind is spear phishing."},
+   {"t":"Malware","d":"The general name for malicious software: viruses, worms, trojans, ransomware, spyware, rootkits and others."},
+   {"t":"Ransomware","d":"Malware that encrypts files (often stealing data too) and demands payment. Its modern form is “double extortion”."},
+   {"t":"Worm (chuvalchang)","d":"Malware that copies itself across a network without any user action. It often exploits a flaw in an unpatched service."},
+   {"t":"Trojan (Trojan Horse)","d":"Malicious code disguised as useful software: a “free game”, an “invoice”, an “update”. It does not replicate itself; the user runs it."},
+   {"t":"Amdal qonuni","d":"The limit of parallel speedup: S(N) = 1 / ((1 − p) + p/N), where p is the parallelisable share and N is the number of processors."}
   ]
   </script></div>
 </section>
@@ -717,10 +717,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">Connection with parallel computing</span><p>Parallelism in e-business works both ways. <b>For the business</b>: many application servers process thousands of orders at once, and the SIEM analyses thousands of events per second in parallel on several nodes. <b>For the attacker</b>: thousands of devices in a botnet guess passwords simultaneously (credential stuffing) or “bury” a site under requests (DDoS). Security is a race over whose parallel resources are larger and used more cleverly.</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 3.1"><script type="application/json">
-  [{"s":"Any e-business is e-commerce.","a":false,"e":"Instead, e-commerce is the sales side of e-business -- for example, HR is e-business but not e-commerce."},
-   {"s":"The electronic filing of tax returns is an example of a B2G model.","a":true,"e":"The business is interacting electronically with the government."},
-   {"s":"Horizontal scaling Putting more RAM on a single server.","a":false,"e":"It's vertical scaling, and horizontal is multiplying the same number of servers to distribute the load between them."},
-   {"s":"The credential stuffing attack uses parallel computing.","a":true,"e":"The botnet tests thousands of compromised login-password pairs on nodes at the same time."}]
+  [{"s":"Any electronic business is e-commerce.","a":false,"e":"On the contrary: e-commerce is the sales part of e-business. For example, electronic staff management (an HR system) is e-business but not e-commerce."},
+   {"s":"Filing a tax report electronically is an example of the B2G model.","a":true,"e":"A business interacts electronically with a government body."},
+   {"s":"Horizontal scaling means adding more RAM to one server.","a":false,"e":"That is vertical scaling. Horizontal means adding identical servers and spreading the load among them."},
+   {"s":"A credential stuffing attack makes use of parallel computing.","a":true,"e":"A botnet tries leaked login-password pairs on thousands of nodes at once."}]
   </script></div>
 </section>
 
@@ -791,9 +791,9 @@ for r, nom in reyestr:
   <div class="callout warn"><span class="ct">Attention</span><p>Risk = likelihood × impact is a <b>simplified</b> qualitative estimate. In professional practice, CVSS scores for vulnerabilities, asset value and existing safeguards are also taken into account (they are covered in more depth in Lecture 7 and the practical classes).</p></div>
 
   <div class="w-quiz" data-title="STRIDE: find the threat"><script type="application/json">
-  [{"q":"Hujumchi to‘lov so‘rovidagi <code>amount=450000</code> ni <code>amount=450</code> ga o‘zgartirdi. STRIDE bo‘yicha bu qaysi toifa?","o":["Tampering","Spoofing","Repudiation","Denial of service"],"a":0,"e":"Data changed on the fly integrity breached."},
-   {"q":"The seller says, \"I didn't change this price\", and the system doesn't record who changed it when.","o":["Repudiation","Information disclosure","Elevation of privilege","Tampering"],"a":0,"e":"If there are no audit logs to prove the activity, it can be denied."},
-   {"q":"The customer database backup is kept open via a public link.","o":["A05 Security Misconfiguration","A03 Injection","A10 SSRF","A08 Integrity Failures"],"a":0,"e":"Storage is incorrectly configured classic misconfiguration."}]
+  [{"q":"An attacker changed <code>amount=450000</code> to <code>amount=450</code> in a payment request. Which STRIDE category is this?","o":["Tampering","Spoofing","Repudiation","Denial of service"],"a":0,"e":"The data was altered in transit — integrity was violated."},
+   {"q":"A seller says “I did not change this price”, but the system does not record who changed what and when. What problem is this?","o":["Repudiation","Information disclosure","Elevation of privilege","Tampering"],"a":0,"e":"Without audit logs that prove the action, it can be denied."},
+   {"q":"A backup of the customer database was left open through a public link. Which OWASP category?","o":["A05 Security Misconfiguration","A03 Injection","A10 SSRF","A08 Integrity Failures"],"a":0,"e":"A wrongly configured storage is a classic misconfiguration."}]
   </script></div>
 </section>
 
@@ -856,28 +856,28 @@ for r, nom in reyestr:
   (function(){
     var w=document.getElementById('m03-phish'); if(!w) return;
     var Q=[
-      {f:'SMS: + 998 9X XXX XX XX is not available .',t:'Payme: Your account has been temporarily suspended. If you don\'t confirm within 24 hours, your funds will be frozen.',l:'http://payme-uz.verify-account.top/login',p:1,e:'Qizil bayroqlar: oddiy raqamdan kelgan SMS, shoshiltirish («24 soat»), qo‘rqitish, domen payme.uz emas, https yo‘q.'},
-      {f:'Click (official short number)',t:'Payment: 45 000 soums Uzcard *4821 Balance: 312 400 soums The amount of the payment is not known.',l:'',p:0,e:'No links, no requests a simple transaction message. If you didn\'t make this payment, open the app and check it yourself.'},
-      {f:'Telegram: «Uzum Market | Sovg‘alar»',t:'Congratulations! You have won a prize of 1,000,000 soums. Enter the card number and SMS code to receive it.',l:'https://uzum-sovga.online/olish',p:1,e:'Qizil bayroqlar: siz qatnashmagan «yutuq», SMS-kod so‘ralmoqda (hech bir xizmat SMS-kodni so‘ramaydi!), domen uzum.uz emas.'},
-      {f:'buxgalteriya@hamkor-firma.uz',t:'Hello there. our account number has changed, please transfer today\'s payment to the new accessories. the manager is not on the phone, urgently.',l:'',p:1,e:'Classical BEC: change of the prop + urgency + restriction to check. <b>known phone number</b> and confirm via'},
-      {f:'noreply@github.com',t:'A new SSH key has been added to your account. If it\'s not you, please check your security settings.',l:'https://github.com/settings/keys',p:0,e:'The domain is valid, the link takes you to an official settings page, no password required. Ignore these useful warnings.'},
-      {f:'IT bo‘limi <it-support@company-helpdesk.co>',t:'Your inbox is full. Verify your corporate login and password within 30 minutes to maximize capacity.',l:'http://company-helpdesk.co/owa/auth',p:1,e:'Red flags: an external domain (not a corporate domain), asking for the password, time pressure. IT never asks for the password via email.'},
-      {f:'my.gov.uz',t:'Your application has been processed, and you can see the result in your personal account.',l:'https://my.gov.uz',p:0,e:'The official domain, https, doesn\'t require you to download anything or enter any code.'},
-      {f:'Kuryer xizmati',t:'Posilkangiz yetkazilmadi. Manzilni yangilash uchun ilovani o‘rnating: Yetkazish.apk',l:'https://dostavka-track.site/Yetkazish.apk',p:1,e:'Red flags: The .apk file is not from the official store it\'s an Android Trojan (which often steals SMS codes). Official apps are only available from Google Play / App Store.'}
+      {f:'SMS: +998 9X XXX XX XX',t:'Payme: Your account has been temporarily blocked. If you do not confirm within 24 hours, your funds will be frozen.',l:'http://payme-uz.verify-account.top/login',p:1,e:'Red flags: an SMS from an ordinary number, urgency (“24 hours”), intimidation, a domain that is not payme.uz, no https.'},
+      {f:'Click (official short number)',t:'Payment: 45,000 soum. Uzcard *4821. Balance: 312,400 soum.',l:'',p:0,e:'No link and nothing is requested: an ordinary transaction notice. If you did not make this payment, open the app yourself and check.'},
+      {f:'Telegram: “Uzum Market | Gifts”',t:'Congratulations! You have won a gift worth 1,000,000 soum. To receive it, enter your card number and the SMS code.',l:'https://uzum-sovga.online/olish',p:1,e:'Red flags: a “prize” from a draw you never entered, a request for the SMS code (no service ever asks for it!), a domain that is not uzum.uz.'},
+      {f:'buxgalteriya@hamkor-firma.uz',t:'Hello. Our bank account has changed, please send today\'s payment to the new details. The director can\'t take calls, it\'s urgent.',l:'',p:1,e:'Classic BEC: changed bank details + urgency + no chance to verify. Rule: confirm any change of details by <b>a known phone number</b>.'},
+      {f:'noreply@github.com',t:'A new SSH key was added to your account. If this was not you, check your security settings.',l:'https://github.com/settings/keys',p:0,e:'The domain is right, the link leads to the official settings page and no password is requested. Such alerts are useful — don\'t ignore them.'},
+      {f:'IT department <it-support@company-helpdesk.co>',t:'Your mailbox is full. To increase the quota, confirm your corporate login and password within 30 minutes.',l:'http://company-helpdesk.co/owa/auth',p:1,e:'Red flags: an external domain (not the company\'s), a password request, time pressure. An IT department never asks for a password by email.'},
+      {f:'my.gov.uz',t:'Your application has been reviewed. You can see the result in your personal account.',l:'https://my.gov.uz',p:0,e:'An official domain, https, nothing to download and no code to enter. Still, the safest way is to type the site address yourself.'},
+      {f:'Courier service',t:'Your parcel was not delivered. To update the address, install the app: Yetkazish.apk',l:'https://dostavka-track.site/Yetkazish.apk',p:1,e:'Red flags: an .apk file not from an official store means an Android trojan (often stealing SMS codes). Official apps come only from Google Play / App Store.'}
     ];
     var o=Q.map(function(_,i){return i;}).sort(function(){return Math.random()-.5;}), i=0, ok=0, done=false;
     function $(c){return w.querySelector(c);}
     var B=w.querySelectorAll('.m03-btns button'), ex=$('.m03-exp'), nx=$('.m03-next');
     function show(){
-      if(i>=Q.length){ $('.m03-from').textContent='Result'; $('.m03-txt').innerHTML='<b>'+ok+' / '+Q.length+'</b> to‘g‘ri. '+(ok>=7?':ik-kubok: Siz SOC tahlilchisi darajasidasiz! <span class="xp">+30 XP</span>':'Check for red flags again and try again.'); $('.m03-link').textContent=''; ex.textContent=''; ex.className='m03-exp'; nx.textContent='Qaytadan'; [].forEach.call(B,function(b){b.disabled=true;}); $('.m03-bar i').style.width='100%'; return; }
-      var q=Q[o[i]]; done=false; $('.m03-from').textContent=(i+1)+'/'+Q.length+' · '+q.f; $('.m03-txt').textContent=q.t; $('.m03-link').textContent=q.l?('Havola: '+q.l):'';
+      if(i>=Q.length){ $('.m03-from').textContent='Result'; $('.m03-txt').innerHTML='<b>'+ok+' / '+Q.length+'</b> correct. '+(ok>=7?':ik-kubok: You are at SOC analyst level! <span class="xp">+30 XP</span>':'Go over the red flags once more and try again.'); $('.m03-link').textContent=''; ex.textContent=''; ex.className='m03-exp'; nx.textContent='Start over'; [].forEach.call(B,function(b){b.disabled=true;}); $('.m03-bar i').style.width='100%'; return; }
+      var q=Q[o[i]]; done=false; $('.m03-from').textContent=(i+1)+'/'+Q.length+' · '+q.f; $('.m03-txt').textContent=q.t; $('.m03-link').textContent=q.l?('Link: '+q.l):'';
       ex.textContent=''; ex.className='m03-exp'; nx.textContent='Next'; [].forEach.call(B,function(b){b.disabled=false;});
-      $('.m03-sc').textContent='To‘g‘ri: '+ok; $('.m03-bar i').style.width=(i/Q.length*100)+'%';
+      $('.m03-sc').textContent='Correct: '+ok; $('.m03-bar i').style.width=(i/Q.length*100)+'%';
     }
     [].forEach.call(B,function(b){ b.addEventListener('click',function(){
       if(done) return; done=true; var q=Q[o[i]], v=+b.getAttribute('data-v');
-      if(v===q.p){ ok++; ex.className='m03-exp ok'; ex.innerHTML=':ik-ok: To‘g‘ri. '+q.e; } else { ex.className='m03-exp no'; ex.innerHTML=':ik-xato: Noto‘g‘ri. '+q.e; }
-      [].forEach.call(B,function(x){x.disabled=true;}); $('.m03-sc').textContent='To‘g‘ri: '+ok;
+      if(v===q.p){ ok++; ex.className='m03-exp ok'; ex.innerHTML=':ik-ok: Correct. '+q.e; } else { ex.className='m03-exp no'; ex.innerHTML=':ik-xato: Incorrect. '+q.e; }
+      [].forEach.call(B,function(x){x.disabled=true;}); $('.m03-sc').textContent='Correct: '+ok;
     }); });
     nx.addEventListener('click',function(){ if(i>=Q.length){ i=0; ok=0; o.sort(function(){return Math.random()-.5;}); show(); return; } if(!done){ ex.className='m03-exp no'; ex.textContent='Choose an answer first.'; return; } i++; show(); });
     show();
@@ -987,7 +987,7 @@ for qadam in range(1, 13):
   <h3>Stages of incident response</h3>
   <p>An attack may happen anyway. The NIST recommendations (SP 800-61) divide the incident response cycle into stages. Put them in the correct order:</p>
   <div class="w-order" data-title="Incident response order" data-desc="Drag the stages or press the ↑ ↓ buttons."><script type="application/json">
-  ["Preparedness: plan, team, contact list, reserves and exercises","Detection and analysis: SIEM warning, confirmation and assessment of the event","Containment: Isolate infected servers from the network","Eradication: clean up malware and backdoors","Recovery: clean backup recovery and enhanced monitoring","Post-event analysis: conclusions, process and improving the protection"]
+  ["Preparation: plan, team, contact list, backups, drills","Identification and analysis: a SIEM alert, confirming and assessing the incident","Containment: disconnect the affected servers from the network","Eradication: clean out malware and backdoors","Recovery: restore from a clean backup and tighten monitoring","Post-incident review: conclusions, improving processes and defences"]
   </script></div>
 
   <h3>Inside the SOC: checking millions of events in parallel</h3>
@@ -1041,13 +1041,13 @@ for qadam in range(1, 13):
       c.fillStyle='#E6F4EF'; c.fillText('S('+n+') = '+S(n,s).toFixed(2)+'x', Math.min(cx+8,R-110), Math.max(cy-8,T+10));
       c.fillStyle='#A6C3BA'; c.fillText('kesik chiziq: ideal S = N', L+6, T+12);
       var tp=T1/S(n,s);
-      out.textContent='Tezlanish S = '+S(n,s).toFixed(2)+'x   |   vaqt: '+fmt(tp)+' (ketma-ket: '+fmt(T1)+')\nSamaradorlik E = S/N = '+(S(n,s)/n*100).toFixed(0)+'%   |   nazariy chegara 1/(1-p) = '+(s>0?(1/s).toFixed(1)+'x':'cheksiz');
+      out.textContent='Speedup S = '+S(n,s).toFixed(2)+'x   |   vaqt: '+fmt(tp)+' (ketma-ket: '+fmt(T1)+')\nEfficiency E = S/N = '+(S(n,s)/n*100).toFixed(0)+'%   |   nazariy chegara 1/(1-p) = '+(s>0?(1/s).toFixed(1)+'x':'cheksiz');
     }
     function run(){
       if(anim) clearTimeout(anim);
-      var n=+nI.value, s=+sI.value/100, show=Math.min(n,16), html='<div class="m03-row"><span style="width:62px">ketma-ket</span><div class="m03-tr ser"><i></i></div></div>';
-      for(var i=0;i<show;i++) html+='<div class="m03-row"><span style="width:62px">ishchi '+(i+1)+'</span><div class="m03-tr"><i></i></div></div>';
-      if(n>show) html+='<div class="m03-row">… va yana '+(n-show)+' ta ishchi</div>';
+      var n=+nI.value, s=+sI.value/100, show=Math.min(n,16), html='<div class="m03-row"><span style="width:62px">sequential</span><div class="m03-tr ser"><i></i></div></div>';
+      for(var i=0;i<show;i++) html+='<div class="m03-row"><span style="width:62px">worker '+(i+1)+'</span><div class="m03-tr"><i></i></div></div>';
+      if(n>show) html+='<div class="m03-row">… and another '+(n-show)+' workers</div>';
       wk.innerHTML=html;
       var ser=wk.querySelector('.m03-tr.ser i'), par=wk.querySelectorAll('.m03-tr:not(.ser) i');
       var total=s+(1-s)/n, dur=2600, t0=Date.now();
@@ -1105,7 +1105,7 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
   </script></div>
 
   <div class="w-match" data-title="The attack and the most effective protection"><script type="application/json">
-  [["Letter from the leader Requisite changed (BEC)","Confirmation of changes to the accessory via independent channel"],["Massive login attempts with broken passwords","Restrict MFA and login attempts"],["Unpatched SMB worm","Block management and network segmentation"],["Ransomware that encrypts files","Offline/static backup and restore attempt"],["Sending emails from a fake domain","The SPF, DKIM and DMARC"],["SQL injection through the lookup field","Parameterized queries and WAF"]]
+  [["A “bank details changed” email in the director's name (BEC)","Confirm the change of details through an independent channel"],["Mass login attempts with leaked passwords","MFA and a limit on login attempts"],["A worm spreading through unpatched SMB","Patch management and network segmentation"],["Ransomware that encrypts files","Offline or immutable backups and tested restores"],["Sending emails in the name of a spoofed domain","SPF, DKIM, DMARC"],["SQL injection through the search field","Parameterised queries and a WAF"]]
   </script></div>
 </section>
 
@@ -1137,30 +1137,30 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
     <div><span class="e">:ik-qalqon:</span><b>In a SOC centre</b>Millions of log records are analysed in parallel in map-reduce style; the analyst sees only high-risk alerts.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"The Trojan replicates itself over the network automatically.","a":false,"e":"This is a feature of the worm. The Trojan is run by the user in the guise of a utility program."},
-   {"s":"A BEC attack doesn't have to be malware.","a":true,"e":"Social engineering and fake or hijacked mailboxes are enough."},
-   {"s":"p = 0,9 bo‘lsa, Amdal qonuni bo‘yicha maksimal tezlanish 10 marta.","a":true,"e":"1 / (1 − 0,9) = 10."},
-   {"s":"If the backup is permanently connected to a network, ransomware cannot access it.","a":false,"e":"Instead, backups on the network are often deleted or encrypted first."},
-   {"s":"Changing the number of workers in map-reduce shouldn't change the final result.","a":true,"e":"The map stages are independent, and the result is fully integrated into the grid."}]
+  [{"s":"A trojan replicates itself automatically over the network.","a":false,"e":"That is a property of a worm. A trojan is run by the user, disguised as a useful program."},
+   {"s":"A BEC attack does not require malware.","a":true,"e":"Social engineering and a fake or hijacked mailbox are enough."},
+   {"s":"If p = 0.9, the maximum speedup by Amdahl's law is 10 times.","a":true,"e":"1 / (1 − 0,9) = 10."},
+   {"s":"If a backup is permanently connected to the network, ransomware cannot reach it.","a":false,"e":"On the contrary, backups on the network are often the first to be deleted or encrypted."},
+   {"s":"In map-reduce, changing the number of workers must not change the final result.","a":true,"e":"The map stages are independent, and reduce combines all the results."}]
   </script></div>
   <div class="w-match" data-title="Malware and its sign"><script type="application/json">
-  [["Ransomware","The files are encrypted, the payment request"],["Spyware","Keyboard clicks and screen recordings are not detected"],["Worm","Network traffic increases dramatically, the number of infected people grows exponentially."],["Troyan","«Hisob-faktura.pdf.exe» ochilgach orqa eshik paydo bo‘ladi"],["Phishing","Collecting passwords through fake login page"]]
+  [["Ransomware","Files are encrypted, there is a ransom note"],["Spyware","Keystrokes and the screen are secretly recorded"],["Worm","Network traffic surges, the number of infected machines grows exponentially"],["Troyan","Opening “Invoice.pdf.exe” creates a backdoor"],["Phishing","Passwords are collected through a fake login page"]]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 3"><script type="application/json">
-  [{"q":"What is the correct relationship between e-business and e-commerce?","o":["E-commerce the trading part of e-business","Ular sinonim","E-business part of e-commerce","They are not related at all"],"a":0,"e":"E-business is broader: internal processes, logistics, HR and so on."},
-   {"q":"What's the simplest and most accurate way to express risk?","o":["Ehtimollik × ta’sir","Zaifliklar soni","Number of threats + number of vulnerabilities","Cost of protective equipment"],"a":0,"e":"Risk is the combination of the probability that a threat will occur and the magnitude of the damage."},
-   {"q":"In the URL <code>order_id</code> What OWASP category does changing the customer order to see another customer order fall into?","o":["A01 Broken access control is not working","A03 Injection","A02 Cryptographic Failures","A09 Logging Failures"],"a":0,"e":"The server has not verified the user ' s access to this object (IDOR)."},
-   {"q":"What malware replicates itself over a network without user intervention?","o":["Worm","Troyan","Spyware","Adware"],"a":0,"e":"A worm is a self-replicating program."},
-   {"q":"What is the most common vulnerability exploited by WannaCry (2017)?","o":["Windows SMBv1 vulnerability (MS17-010, EternalBlue) is also known as","Veb-brauzerdagi XSS","Wi-Fi WPA2 zaifligi","SQL in’ektsiya"],"a":0,"e":"The unlocked SMBv1 is distributed as a worm."},
-   {"q":"What is double extortion?","o":["Files are encrypted and threatened with disclosure of stolen data","Payment requested twice","Two types of antivirus are disabled","Two computers infected simultaneously"],"a":0,"e":"It's no longer enough to recover from the backup there is a risk of failure."},
-   {"q":"What technologies are used to combat spam?","o":["The SPF, DKIM and DMARC","RAID, NAS and SAN","This is a VLAN, STP, OSPF","JPEG, PNG or GIF"],"a":0,"e":"They check the sender's server and email signature."},
-   {"q":"p = 0,8 va N = 4 bo‘lsa, Amdal qonuni bo‘yicha tezlanish qancha?","o":["2,5","4","3,2","5"],"a":0,"e":"1 / (0,2 + 0,8/4) = 1 / 0,4 = 2,5."},
-   {"q":"What is the step in incident response to disconnect an infected server from the network?","o":["Cheklash (containment)","Tayyorgarlik","Analysis after the incident","Aniqlash"],"a":0,"e":"The stop-proliferation containment phase."},
-   {"q":"Why is it a good parallel to the task of checking email for phishing?","o":["Each letter is evaluated independently of the others","Letters are always the same size","Parallel computing will disable encryption","One core always slow"],"a":0,"e":"Independent tasks (embarrassingly parallel) are easily allocated to workers."}]
+  [{"q":"What is the correct relationship between e-business and e-commerce?","o":["E-commerce is the sales part of e-business","They are synonyms","E-business is one part of e-commerce","They are not related to each other at all"],"a":0,"e":"E-business is broader: internal processes, supply, HR and so on."},
+   {"q":"Which is the most correct simplified expression of “risk”?","o":["Likelihood × impact","The number of vulnerabilities","Number of threats + number of vulnerabilities","The price of the protection tools"],"a":0,"e":"Risk combines the likelihood of a threat occurring with the size of the harm."},
+   {"q":"Changing <code>order_id</code> in a URL to view another buyer's order belongs to which OWASP category?","o":["A01 Broken Access Control","A03 Injection","A02 Cryptographic Failures","A09 Logging Failures"],"a":0,"e":"The server did not check the user's right to this object (IDOR)."},
+   {"q":"Which malware replicates itself over the network without any user action?","o":["Worm","Troyan","Spyware","Adware"],"a":0,"e":"A worm is a self-spreading program."},
+   {"q":"Which vulnerability did WannaCry (2017) mainly exploit to spread?","o":["The Windows SMBv1 flaw (MS17-010, EternalBlue)","XSS in a web browser","Wi-Fi WPA2 zaifligi","SQL injection"],"a":0,"e":"It spread as a worm through the unpatched SMBv1 service."},
+   {"q":"What does “double extortion” mean?","o":["Files are encrypted and there is a threat to publish the stolen data","The payment is demanded twice","Two different antivirus programs are disabled","Two computers are infected at the same time"],"a":0,"e":"Restoring from backup is no longer enough — the risk of a leak remains."},
+   {"q":"Which technologies are used against sending emails from a spoofed domain?","o":["SPF, DKIM, DMARC","RAID, NAS, SAN","VLAN, STP, OSPF","JPEG, PNG, GIF"],"a":0,"e":"They verify the sending server and the message signature."},
+   {"q":"If p = 0.8 and N = 4, what is the speedup by Amdahl's law?","o":["2,5","4","3,2","5"],"a":0,"e":"1 / (0,2 + 0,8/4) = 1 / 0,4 = 2,5."},
+   {"q":"In incident response, disconnecting an infected server from the network is which stage?","o":["Cheklash (containment)","Preparation","Post-incident review","Detection"],"a":0,"e":"Stopping the spread is the containment stage."},
+   {"q":"Why does checking emails for phishing parallelise well?","o":["Each email is assessed independently of the others","Emails are always of exactly the same size","Parallel computing switches encryption off","A single processor core is always slow"],"a":0,"e":"Independent tasks (embarrassingly parallel) are easy to share among workers."}]
   </script></div>
 </section>
 
@@ -1185,7 +1185,7 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
   <p>Independent study topic from the course syllabus (8 hours): <b>“Parallel computing in information security: IDS/IPS, SIEM and network monitoring”</b>.</p>
   <p>Complete it in connection with this lecture: for the e-business in your variant, (1) draw an architecture diagram showing where the IDS/IPS, WAF and SIEM are placed; (2) compile at least 6 threats using STRIDE and a risk register; (3) explain how the SIEM processes logs in parallel (map-reduce, splitting into chunks) and calculate the speedup for 1, 4 and 16 workers using Amdahl's law (justify the sequential fraction yourself); (4) propose protection measures for the 3 main types of attack.</p>
   <div class="w-variant" data-title="Individual assignment: an e-business object"><script type="application/json">
-  ["Delivery of food (mobile app, couriers , restaurants)","Online book store (B2C, electronic and paper books)","Platform for wholesale building materials (B2B, partner cabinet)","Site of announcements (C2C, safe transaction service)","Air and railway ticket aggregator","Online educational platform (paid courses, certificates)","Local marketplace (multi-vendor, with its own payment system)","Electronic platform of state purchases (B2G)","Online ordering system of a pharmacy chain","Taxi and delivery super-app","Dealers portal of the furniture manufacturer (B2B)","Ticket sales service for cinema and concerts"]
+  ["Food delivery service (mobile app, couriers, restaurant accounts)","Online bookshop (B2C, e-books and printed books)","Wholesale building materials platform (B2B, partner accounts)","Classified ads site (C2C, “secure deal” service)","Flight and railway ticket aggregator","Online learning platform (paid courses, certificates)","Local marketplace (many sellers, its own payment system)","Electronic public procurement platform (B2G)","Online ordering system of a pharmacy chain","Taxi and delivery super app","A furniture maker's dealer portal (B2B)","Cinema and concert ticket sales service"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1528,7 +1528,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

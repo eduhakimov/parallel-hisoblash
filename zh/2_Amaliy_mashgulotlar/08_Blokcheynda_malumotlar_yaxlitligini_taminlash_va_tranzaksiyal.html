@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "pth", "title": "保障区块链中的数据完整性并分析交易。分析区块链中的区块和交易。使用加密哈希检查数据完整性。确定交易被修改时哈希值的变化。从实践角度评估区块链中数据的不可篡改性和交易完整性", "lead": "今天你是区块链审计员。你将分析区块中的交易，重新计算余额以抓住双重支付，通过交易标识符和Merkle证明检查完整性，亲眼看到改动一个字母后哈希值近一半的比特如何“翻转”，并只用几次比较就从数百万条记录中找出被篡改的交易。在Boss关卡中，你将用多个工作节点并行计算Merkle根。", "duration": "2 个学时（80 分钟）", "goals": ["按金额、手续费和余额分析区块中的交易，发现双重花费和重复交易", "用哈希重新计算交易标识（txid），找出被篡改的记录", "验证 Merkle 证明，无需下载整个区块即可证明交易在区块中", "在比特层面测量雪崩效应，解释哈希对改动的敏感性", "比较两棵 Merkle 树，在 log₂n 步内找到被改动的交易", "以哈希次数和时间估算破坏链的代价，并并行计算 Merkle 根"], "plan": ["保障区块链数据完整性与交易分析", "分析区块链中的区块和交易", "用密码学哈希检查数据完整性", "确定交易被修改时哈希值的变化", "从实践角度评估区块链中数据的不可篡改性和交易完整性"], "file": "08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "pth", "title": "保障区块链中的数据完整性并分析交易。分析区块链中的区块和交易。使用加密哈希检查数据完整性。确定交易被修改时哈希值的变化。从实践角度评估区块链中数据的不可篡改性和交易完整性", "lead": "今天你是区块链审计员。你将分析区块中的交易，重新计算余额以抓住双重支付，通过交易标识符和Merkle证明检查完整性，亲眼看到改动一个字母后哈希值近一半的比特如何“翻转”，并只用几次比较就从数百万条记录中找出被篡改的交易。在Boss关卡中，你将用多个工作节点并行计算Merkle根。", "duration": "2课时（80分钟）", "goals": ["按金额、手续费和余额分析区块中的交易，发现双重花费和重复交易", "用哈希重新计算交易标识（txid），找出被篡改的记录", "验证 Merkle 证明，无需下载整个区块即可证明交易在区块中", "在比特层面测量雪崩效应，解释哈希对改动的敏感性", "比较两棵 Merkle 树，在 log₂n 步内找到被改动的交易", "以哈希次数和时间估算破坏链的代价，并并行计算 Merkle 根"], "plan": ["保障区块链数据完整性与交易分析", "分析区块链中的区块和交易", "用密码学哈希检查数据完整性", "确定交易被修改时哈希值的变化", "从实践角度评估区块链中数据的不可篡改性和交易完整性"], "file": "08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"交易标识符 （txid）","d":"交易内容的哈希. 当内容发生变化时，数据也会发生变化因此它可以同时作为名称和完整性检查."},
-   {"t":"流动效果 （雪崩）","d":"一个输入位的变化大约改变了一半的输出位. 这是一个好的哈希函数标志."},
-   {"t":"To‘qnashuvga chidamlilik","d":"几乎不可能找到两个相同哈希的密码.对于SHA-256，总攻击需要大约2128次操作."},
-   {"t":"对第二个样本的耐受性","d":"不能找到与该消息相同的密码，而不是伪造交易."},
-   {"t":"默克尔的证明","d":"在从叶到根的路径上，这是相邻哈希列表. n 个交易中只有 log2n 的哈希."},
-   {"t":"SPV mijoz","d":"只有存储块标题的\"轻钱包\". 它通过默克尔证明来验证交易是否存在."},
-   {"t":"双重使用","d":"试图在两个交易中花费相同的资金.通过余额账单或已花费的退出表来确定."},
-   {"t":"Hamming masofasi","d":"两个相同长度的比特串所差异的位置数. 我们用它来测量流动效应."}
+   {"t":"交易标识符（txid）","d":"交易内容的哈希。内容一变，txid也随之改变——因此它既是名称，又起到完整性校验的作用。"},
+   {"t":"雪崩效应（avalanche）","d":"输入改变一位，输出约有一半的位发生变化。这是优秀哈希函数的标志。"},
+   {"t":"抗碰撞性","d":"实际上无法找到两个哈希相同的不同输入。对SHA-256的通用攻击约需2¹²⁸次运算。"},
+   {"t":"抗第二原像性","d":"无法找到与给定消息哈希相同的另一条消息——防止“凑”出伪造交易。"},
+   {"t":"默克尔证明（proof）","d":"从叶子到根路径上的兄弟哈希列表。n笔交易只需⌈log₂n⌉个哈希。"},
+   {"t":"SPV mijoz","d":"只保存区块头的“轻”钱包。通过默克尔证明验证交易是否存在。"},
+   {"t":"双重支付","d":"试图在两笔交易中花费同一笔资金。可通过余额或已花费输出列表发现。"},
+   {"t":"汉明距离","d":"两个等长比特串中不同位置的个数。我们用它来衡量雪崩效应。"}
   ]
   </script></div>
 </section>
@@ -680,10 +680,10 @@ code{color:var(--accent)}
     <tr><td>Merkle 证明步骤</td><td><code>L 兄弟节点</code>——兄弟节点在左：H(兄弟 + 当前)；<code>R 兄弟节点</code>——在右：H(当前 + 兄弟)</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"对于一个有1024个交易的区块，默克尔证明是10个哈希.","a":true,"e":"log₂1024 = 10."},
-   {"s":"如果两个交易交换，默克尔根就不变.","a":false,"e":"H(a+b) ≠ H(b+a): tartib ham himoyalangan."},
-   {"s":"由于 txid 是交易内容的哈希，如果它改变了内容，那么它将与旧的 txid 不相容.","a":true,"e":"因此，重复计算是最简单的整体检查."},
-   {"s":"根据哈希的变化，你可以知道哪些数据被改变了.","a":false,"e":"由于移动效应导致的哈希变化，这并没有告诉我们什么是位置.找到这个位置需要一个Merkel树."}]
+  [{"s":"包含1024笔交易的区块，其默克尔证明由10个哈希组成。","a":true,"e":"log₂1024 = 10."},
+   {"s":"如果两笔交易交换位置，默克尔根不会改变。","a":false,"e":"H(a+b) ≠ H(b+a)：顺序同样受到保护。"},
+   {"s":"由于txid是交易内容的哈希，内容一旦改变就与旧txid对不上。","a":true,"e":"所以重新计算txid是最简单的完整性校验。"},
+   {"s":"根据哈希的变化可以判断数据的哪一部分被改动了。","a":false,"e":"由于雪崩效应，哈希的变化无法说明任何“位置”信息。要定位改动，需要默克尔树。"}]
   </script></div>
 </section>
 
@@ -730,8 +730,8 @@ print("Eng katta:", eng[1], eng[0])
   </script></div>
 
   <div class="w-trials" data-title="测试运行：余额分析"><script type="application/json">
-  [{"t":"Tartib muhim","task":"<p>最初的资产负债表：王子200. 顺序是：t1 王子→王子300， t2 王子→子600.</p>","predict":{"q":"t2 qabul qilinadimi?","o":["没有，瓦里有500个.","Ha","Faqat qisman — 500","t1 bekor qilinadi"],"a":0},"result":"t2 rad etiladi: 200 + 300 = 500 &lt; 600.","why":"余额按交易顺序计算.如果顺序不同 （t2之前），结果也会是不同的，因此共识一致的顺序."},
-   {"t":"Takroriy txid","task":"<p>同样的t1第二次来了.</p>","predict":{"q":"该怎么做？","o":["放弃 这是重播或双重消费","如果资金足够","取消第一个","Summani ikkilantirish"],"a":0},"result":"RAD：重复的时间.","why":"每笔交易只能进行一次，而在以太坊中，这是由计算货币提供的."}]
+  [{"t":"顺序很重要","task":"<p>初始余额：Vali 200。依次执行：t1 Ali→Vali 300，t2 Vali→Gul 600。</p>","predict":{"q":"t2 qabul qilinadimi?","o":["不行，Vali只有500","Ha","只能部分执行——500","撤销t1"],"a":0},"result":"t2被拒绝：200 + 300 = 500 &lt; 600。","why":"余额按交易顺序计算。顺序不同（先执行t2）结果就不同——所以共识要对顺序达成一致。"},
+   {"t":"重复的 txid","task":"<p>同一个“t1”第二次到达。</p>","predict":{"q":"该怎么做？","o":["拒绝——这是重放，即双重支付","资金足够就接受","撤销第一笔","将金额翻倍"],"a":0},"result":"“拒绝：重复的txid”。","why":"一笔交易只执行一次。以太坊靠账户nonce来保证，比特币靠未花费输出（UTXO）来保证。"}]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="2. 余额验证器（双重花费）" data-stdin="3\nAli 1000\nVali 200\nGul 0\n5\nt1 Ali Vali 300\nt2 Vali Gul 600\nt3 Ali Gul 700\nt1 Ali Vali 300\nt4 Vali Gul 500" data-rows="18" data-desc="输入：m 以及 m 行“nom balans”；n 以及 n 行“txid kim kimga summa”。按顺序处理：txid 已被接受过则输出“txid RAD: takroriy txid”；付款方余额小于金额则输出“txid RAD: mablag‘ yetarli emas”；否则更新余额并输出“txid OK”。最后按名称字母顺序输出所有余额“nom balans”。">
@@ -885,7 +885,7 @@ print("ISBOT TO‘G‘RI" if h == ildiz else "ISBOT XATO")
       var a=w.querySelector('.a08-a').value,b=w.querySelector('.a08-b').value,ha=sha(a),hb=sha(b),ba=bits(ha),bb=bits(hb),d=0,h='';
       for(var i=0;i<256;i++){var x=ba[i]!==bb[i];if(x)d++;h+='<span'+(x?' class="d"':'')+'></span>';}
       w.querySelector('.a08-grid').innerHTML=h;
-      w.querySelector('.a08-o1').textContent='H(1) = '+ha+'\nH(2) = '+hb+'\nFarqli bitlar: '+d+' / 256 ('+(d/256*100).toFixed(1)+' %） 红格.理想哈希值的预期值是≈128 （50%）.';
+      w.querySelector('.a08-o1').textContent='H(1) = '+ha+'\nH(2) = '+hb+'\n不同的比特数： '+d+' / 256 ('+(d/256*100).toFixed(1)+' %）——红色格子。理想哈希的期望值 ≈ 128（50%）。';
     }
     w.querySelector('.a08-a').addEventListener('input',av); w.querySelector('.a08-b').addEventListener('input',av); av();
     var ASL=['Ali>Vali 100','Vali>Gul 20','Gul>Sami 75','Sami>Ali 10','Ali>Gul 5','Vali>Sami 40','Gul>Ali 60','Sami>Vali 15'];
@@ -902,14 +902,14 @@ print("ISBOT TO‘G‘RI" if h == ildiz else "ISBOT XATO")
         h+='<rect x="'+(cx-wd/2)+'" y="'+cy+'" width="'+wd+'" height="28" rx="6" fill="'+(bad?'#FB718533':'#22E3A022')+'" stroke="'+(bad?'#FB7185':'#22E3A0')+'"/><text x="'+cx+'" y="'+(cy+18)+'" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="'+(bad?'#FB7185':'#22E3A0')+'">'+(l===lv-1?'ildiz ':'')+T[l][i].slice(0,6)+'</text>';}}
       w.querySelector('.a08-sv').innerHTML=h;
       var changed=[];tx.forEach(function(t,i){if(t!==ASL[i])changed.push(i)});
-      w.querySelector('.a08-o2').textContent=(changed.length?'O‘zgargan tranzaksiyalar: '+changed.map(function(i){return 'tx'+i}).join(', ')+'\nQizargan tugunlar: '+ch+' ta (15 tadan). Har bir o‘zgargan barg uchun yo‘l: barg → … → ildiz = '+lv+' ta tugun.\nAuditor tepadan pastga tushib, faqat qizil tarmoq bo‘ylab yursa, o‘zgarishni '+(lv)+' qadamda topadi.':'这棵树是原来的.根： '+T[lv-1][0].slice(0,16)+'…\nIstalgan tranzaksiya maydonida bitta belgini o‘zgartiring.');
+      w.querySelector('.a08-o2').textContent=(changed.length?'被修改的交易： '+changed.map(function(i){return 'tx'+i}).join(', ')+'\n变红的节点： '+ch+' 个（共15个）。每个被改动叶子的路径：叶 → … → 根 = '+lv+' 个节点。\n审计员自上而下只沿红色分支查找，只需 '+(lv)+' 步即可找到改动。':'树处于初始状态。根： '+T[lv-1][0].slice(0,16)+'…\n请在任意交易字段中修改一个字符。');
     }
     w.querySelector('.a08-tx').addEventListener('input',mk); mk();
   })();
   </script>
   <div class="w-trials" data-title="在实验室中做出预测"><script type="application/json">
-  [{"t":"Bitta belgi","task":"<p>在第1部分，把100改成900，然后将第二个文本完全等同于第一个.</p>","predict":{"q":"这里有多少个不同的比特？","o":["≈ 128 和文本等于 0","Faqat 1–2 bit","Har doim 256","始终准确 128"],"a":0},"result":"Taxminan 120–140 bit; teng matnlarda 0.","why":"哈希是确定性的 （相同的输入 → 同样的输出），但对小变化有很大的看似随机的响应."},
-   {"t":"树上有多少个结？","task":"<p>在第二部分，只改变x5.</p>","predict":{"q":"有多少节点是红色的？","o":["4 个 （叶子 + 2 内部分 + 根）","15 ta","1 ta","8 ta"],"a":0},"result":"4 ta tugun.","why":"Faqat bargdan ildizgacha bo‘lgan yo‘l o‘zgaradi: log₂8 + 1 = 4. Qolgan 11 tugun o‘zgarmaydi — shuning uchun daraxtni qisman qayta hisoblash ham mumkin."}]
+  [{"t":"单个特征","task":"<p>在第1部分中查看把“100”改为“900”的情况，然后把第二段文本改得与第一段完全相同。</p>","predict":{"q":"不同的比特会有多少个？","o":["≈ 128，文本相同时为0","只有1–2个比特","总是256个","总是恰好128个"],"a":0},"result":"Taxminan 120–140 bit; teng matnlarda 0.","why":"哈希是确定性的（相同输入 → 相同输出），但对微小改动会给出看似随机的巨大变化。"},
+   {"t":"树中会有多少个节点变红？","task":"<p>在第2部分中只修改tx5。</p>","predict":{"q":"会有多少个节点变红？","o":["4个（叶子 + 2个内部节点 + 根）","15 ta","1 ta","8 ta"],"a":0},"result":"4个节点。","why":"只有从叶子到根的路径发生变化：log₂8 + 1 = 4。其余11个节点不变——因此也可以只对树做局部重算。"}]
   </script></div>
 
   <div class="w-py" id="py-5" data-title="5. 测量雪崩效应" data-stdin="Ali Vali 100\nAli Vali 900" data-rows="10" data-desc="输入两行文本。把两个 SHA-256 哈希转成整数（int(hex, 16)），做 XOR 并统计值为 1 的比特数。输出“Farqli bitlar: k”和“Ulush: p %”（1 位小数）。">
@@ -1085,11 +1085,11 @@ print("MOS" if parallel == ketma else "MOS EMAS")
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"在4096个交易区块中，默克尔的证明有多少位数？","o":["12","4096","64","2048"],"a":0,"e":"log₂4096 = 12."},
-   {"q":"在SHA-256中，每一个字符的变化平均会改变多少位？","o":["≈ 128","1","8","256"],"a":0,"e":"移动效应大约是半个."},
-   {"q":"如何将交易的资产负债平行化？","o":["结果取决于交易的顺序","缓冲速度太慢","不需要 Merkle 树","没有任何问题"],"a":0,"e":"一个账户的交易必须在同一员工身上连续完成."},
-   {"q":"如果一棵树的8个叶子都变了，那么有多少节点会改变？","o":["4","8","15","1"],"a":0,"e":"叶子，两个内结和根."},
-   {"q":"为什么一个低复杂度的私有区块链不变？","o":["挖回便宜  多个设备可以快速重写链","SHA-256 buzilgan","没有 Merkle 树","Tranzaksiyalar imzolangan"],"a":0,"e":"稳定性取决于攻击的价格."}]
+  [{"q":"在包含4096笔交易的区块中，默克尔证明由多少个哈希组成？","o":["12","4096","64","2048"],"a":0,"e":"log₂4096 = 12."},
+   {"q":"一个字符改变时，SHA-256平均有多少个比特发生变化？","o":["≈ 128","1","8","256"],"a":0,"e":"雪崩效应——大约一半。"},
+   {"q":"按交易并行化余额检查时，主要问题是什么？","o":["结果取决于交易顺序","哈希太慢","不需要默克尔树","没有任何问题"],"a":0,"e":"同一账户的交易必须由同一个工作进程按顺序执行。"},
+   {"q":"在有8个叶子的树中，改动一个叶子会使多少个节点改变？","o":["4","8","15","1"],"a":0,"e":"叶子、两个内部节点和根。"},
+   {"q":"为什么低难度的私有区块链并非“不可篡改”？","o":["重新挖矿成本低——几台设备就能迅速改写链","SHA-256已被攻破","没有默克尔树","交易都有签名"],"a":0,"e":"不可篡改性依赖于攻击成本。"}]
   </script></div>
 </section>
 
@@ -1112,7 +1112,7 @@ print("MOS" if parallel == ketma else "MOS EMAS")
   <p>课程大纲中的自主学习题目（8 学时）：<b>“海量安全数据的并行与分布式处理”</b>。</p>
   <p>请结合本次实践课完成：针对你所在变体的数据集，(1) 构造一个至少含 16 条记录的“区块”并计算其 txid；(2) 修改其中 2 条记录，用任务 3 和任务 6 的程序检测出来（扩展任务 6，使其能找出多处改动）；(3) 用 Boss 关卡程序在 K = 1、2、4、8 下计算 Merkle 根并测量时间（<code>time.perf_counter</code>）；(4) 为含一百万条记录的日志设计并行完整性审计方案：分块、工作单元、reduce、预期加速比。</p>
   <div class="w-variant" data-title="个人任务：数据集"><script type="application/json">
-  ["银行卡之间的转账","大学评价期刊 （科目，学生，分数）","仓库的进出口记录","防火墙日志 （源IP，端口，活动）","电子文件流通 （文件，签名者，日期）","药房的食谱记录","公交车票的付款","公用事业费 （账号，金额，月）","服务器登录日志 （用户，时间，结果）","交付订单","Kriptohamyon tranzaksiyalari","体育比赛结果记录"]
+  ["银行卡之间的转账","大学成绩登记册（课程、学生、分数）","仓库出入库记录","防火墙日志（源IP、端口、动作）","电子公文流转（文件、签署人、日期）","药店处方记录","公交车票支付","公用事业缴费（账号、金额、月份）","服务器登录日志（用户、时间、结果）","配送订单","Kriptohamyon tranzaksiyalari","体育比赛成绩记录表"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1309,7 +1309,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1323,7 +1323,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1344,7 +1344,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1455,7 +1455,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

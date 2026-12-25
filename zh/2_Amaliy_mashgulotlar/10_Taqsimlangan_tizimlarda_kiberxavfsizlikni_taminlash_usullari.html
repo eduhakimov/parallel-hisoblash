@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "pth", "title": "分布式系统中保障网络安全的方法。识别并分析分布式系统中现有的安全机制。组织身份认证（authentication）和授权（authorization）机制。保护系统节点之间的数据并应用安全通信方法。评估分布式系统的安全水平并制定改进措施", "lead": "今天你是虚构的大学支付与成绩平台“UniPay”的安全工程师。系统由微服务组成：API网关、身份认证、订单、支付、数据库和SIEM。先审计现有机制并并行分析日志，再评估密码抵御GPU攻击的强度、校验JWT令牌、编写RBAC/ABAC规则、检查证书链，并在Zero Trust模拟器中阻止攻击。在Boss关卡中，你将把密码审计分给多个工作节点并行完成。", "duration": "2 个学时（80 分钟）", "goals": ["按组件审计分布式系统现有的安全机制并找出不足", "把日志分块，用 map-reduce 方法并行搜索攻击迹象", "根据密码空间和 GPU 速度，计算快速与慢速哈希（PBKDF2、bcrypt、Argon2）的影响", "校验 JWT（HS256）令牌的签名和有效期，并编写基于 RBAC 和 ABAC 的授权规则", "验证 mTLS 证书链，并在模拟器中论证 Zero Trust 的各项措施能阻止哪种攻击", "用加权指标评估安全水平，并按优先级对改进措施排序"], "plan": ["分布式系统网络安全的保障方法", "识别并分析分布式系统中现有的安全机制", "建立身份认证和授权机制", "保护系统节点间的数据并采用安全通信方法", "评估分布式系统的安全水平并制定改进措施"], "file": "10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "pth", "title": "分布式系统中保障网络安全的方法。识别并分析分布式系统中现有的安全机制。组织身份认证（authentication）和授权（authorization）机制。保护系统节点之间的数据并应用安全通信方法。评估分布式系统的安全水平并制定改进措施", "lead": "今天你是虚构的大学支付与成绩平台“UniPay”的安全工程师。系统由微服务组成：API网关、身份认证、订单、支付、数据库和SIEM。先审计现有机制并并行分析日志，再评估密码抵御GPU攻击的强度、校验JWT令牌、编写RBAC/ABAC规则、检查证书链，并在Zero Trust模拟器中阻止攻击。在Boss关卡中，你将把密码审计分给多个工作节点并行完成。", "duration": "2课时（80分钟）", "goals": ["按组件审计分布式系统现有的安全机制并找出不足", "把日志分块，用 map-reduce 方法并行搜索攻击迹象", "根据密码空间和 GPU 速度，计算快速与慢速哈希（PBKDF2、bcrypt、Argon2）的影响", "校验 JWT（HS256）令牌的签名和有效期，并编写基于 RBAC 和 ABAC 的授权规则", "验证 mTLS 证书链，并在模拟器中论证 Zero Trust 的各项措施能阻止哪种攻击", "用加权指标评估安全水平，并按优先级对改进措施排序"], "plan": ["分布式系统网络安全的保障方法", "识别并分析分布式系统中现有的安全机制", "建立身份认证和授权机制", "保护系统节点间的数据并采用安全通信方法", "评估分布式系统的安全水平并制定改进措施"], "file": "10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Autentifikatsiya (AuthN)","d":"主体身份验证：密码，MFA，证书，Kerberos签证和代币."},
-   {"t":"Avtorizatsiya (AuthZ)","d":"是否有权执行此操作 （RBAC，ABAC）."},
-   {"t":"JWT","d":"JSON Web Token: «sarlavha.yuk.imzo» ko‘rinishidagi imzolangan token. Ichida foydalanuvchi, rol va amal qilish muddati (exp) bo‘ladi."},
-   {"t":"RBAC / ABAC","d":"基于角色 （角色 → 权限） 和基于属性 （时间，位置，设备等条件） 的访问管理."},
-   {"t":"KDF （PBKDF2，bcrypt，Argon2） 提供一个","d":"密码的缓慢和 （在Argon2中） 耗费内存的哈希函数使得选择GPU变得更加昂贵."},
-   {"t":"Tuz (salt)","d":"每个用户的随机附加值：相同的密码会产生不同的哈希，预先计算的表格不会工作."},
-   {"t":"Sertifikatlar zanjiri","d":"服务证书 → 中间CA → 可信的根CA. 每个节点都必须由后者签名."},
-   {"t":"Mikrosegmentatsiya","d":"将网络划分为小区域，只允许必要服务器之间的通信，从而阻止横向的移动."}
+   {"t":"Autentifikatsiya (AuthN)","d":"确认主体的身份：密码、MFA、证书、Kerberos票据、令牌。"},
+   {"t":"Avtorizatsiya (AuthZ)","d":"判断已认证的主体是否有权执行这一具体操作（RBAC、ABAC）。"},
+   {"t":"JWT","d":"JSON Web Token：形如“头部.载荷.签名”的签名令牌。其中包含用户、角色和有效期（exp）。"},
+   {"t":"RBAC / ABAC","d":"基于角色（角色 → 权限）和基于属性（时间、地点、设备等条件）的访问控制。"},
+   {"t":"KDF（PBKDF2、bcrypt、Argon2）","d":"把密码转换为有意放慢且（在Argon2中）消耗内存的哈希的函数——使GPU破解代价高昂。"},
+   {"t":"Tuz (salt)","d":"为每个用户附加的随机值：相同密码得到不同哈希，预计算表失效。"},
+   {"t":"证书链","d":"服务证书 → 中间CA → 受信任的根CA。每一环都必须由下一环签名。"},
+   {"t":"Mikrosegmentatsiya","d":"把网络划分成细小区域，只允许必要的服务对之间通信——可阻止横向移动。"}
   ]
   </script></div>
 </section>
@@ -675,10 +675,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout info"><span class="ct">关于 Kerberos 和 OAuth 的说明</span><p>在企业网络（Active Directory）中，经典的分布式身份认证是 <b>Kerberos</b>：用户只需从 KDC 领取一次票据（TGT），之后再领取服务票据访问各个服务——密码不会在网络上传输。在 Web 和移动领域则使用 <b>OAuth 2.0</b>（授权）以及构建在它之上的 <b>OpenID Connect</b>（身份）：授权服务器签发短期访问令牌，各服务对其进行校验。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"在 Kerberos 中，用户密码会发送给每个服务器.","a":false,"e":"服务器只能查看机票，而不是通过网络发送密码."},
-   {"s":"mTLS 验证了服务，但并没有决定它有权做什么.","a":true,"e":"这个授权函数需要一个 RBAC/ABAC 策略."},
-   {"s":"你只需要用SHA-256进行一次密码测试.","a":false,"e":"SHA-256 速度非常快，每 GPU 数十亿次. 它需要缓慢的 KDF 和盐."},
-   {"s":"默认否认 （default deny） 表示所有未被明确允许的内容都已被禁用.","a":true,"e":"最少权利原则的实践."}]
+  [{"s":"在Kerberos中，用户密码会发送给每一个服务。","a":false,"e":"恰恰相反：服务看到的是票据，密码不在网络上传输。"},
+   {"s":"mTLS能认证服务，但不决定它有权做什么。","a":true,"e":"这是授权的职责——需要RBAC/ABAC策略。"},
+   {"s":"用SHA-256对密码做一次哈希就够了。","a":false,"e":"SHA-256非常快——GPU每秒可尝试数十亿次。需要慢速KDF和盐值。"},
+   {"s":"默认拒绝（default deny）指一切未明确允许的行为均被禁止。","a":true,"e":"最小权限原则的实际体现。"}]
   </script></div>
 </section>
 
@@ -788,8 +788,8 @@ print(f"Yil: {yil:.3g}")
 print("Bardoshli" if yil >= 100 else "Zaif")
   </script></div>
   <div class="w-trials" data-title="解读结果"><script type="application/json">
-  [{"t":"8 个字符，快速哈希","task":"<p>测试1：62个字母，8个字符，8个GPU，每一个10个<sup>10</sup> 尝试/秒</p>","predict":{"q":"需要多长时间来考虑所有选项？","o":["不到一个小时","几年后","Asrlar","几天"],"a":0},"result":"≈2730秒，大约是45分钟.","why":"62⁸ ≈ 2,2·10¹⁴; 8·10¹⁰ urinish/s bilan bu bir soatga ham yetmaydi. Tez xesh + qisqa parol = zaif."},
-   {"t":"同一个密码，缓慢的哈希","task":"<p>3 测试：速度 10<sup>4</sup> 尝试/秒 （缓慢的KDF）</p>","predict":{"q":"结果会有什么不同？","o":["超过86年 100万倍慢","速度减慢一倍","O‘zgarmaydi","Tezroq bo‘ladi"],"a":0},"result":"≈ 86.5年 （但我们的极限是100年还是Zaif）.","why":"Har urinish qimmatlashsa, parallellik foydasi ham shuncha kamayadi. Lekin uzunroq parol (L = 12) fazoni yanada ko‘proq oshiradi — eng yaxshisi ikkalasi birga."}]
+  [{"t":"8个字符，快速哈希","task":"<p>测试1：62个字符的字母表，长度8，8块GPU，每块10<sup>10</sup>次尝试/s。</p>","predict":{"q":"穷举所有组合需要多长时间？","o":["不到一小时","好几年","Asrlar","好几天"],"a":0},"result":"≈ 2730秒——约45分钟。","why":"62⁸ ≈ 2.2·10¹⁴；以8·10¹⁰次/s的速度连一小时都用不到。快速哈希 + 短密码 = 弱。"},
+   {"t":"同一密码，慢速哈希","task":"<p>测试3：速度10<sup>4</sup>次尝试/s（慢速KDF）。</p>","predict":{"q":"结果会怎样变化？","o":["超过86年——慢一百万倍","慢一倍","保持不变","变得更快"],"a":0},"result":"≈ 86.5年（但我们的阈值是100年——仍判为“弱”）。","why":"每次尝试代价越高，并行带来的好处就越小。但更长的密码（L = 12）能更大幅度扩大空间——最好两者兼用。"}]
   </script></div>
 
   <h3>JWT：签名与有效期</h3>
@@ -908,45 +908,45 @@ for _ in range(q):
   <script>
   (function(){
     var w=document.getElementById('a10-zt'); if(!w) return;
-    var N={net:[40,40,'Internet'],gw:[150,40,'Gateway'],auth:[290,40,'Auth'],ord:[90,150,'Orders'],pay:[250,150,'Payments'],db:[170,250,'Baza'],siem:[360,250,'SIEM']};
+    var N={net:[40,40,'互联网'],gw:[150,40,'Gateway'],auth:[290,40,'Auth'],ord:[90,150,'Orders'],pay:[250,150,'Payments'],db:[170,250,'Baza'],siem:[360,250,'SIEM']};
     var E=[['net','gw'],['gw','auth'],['gw','ord'],['gw','pay'],['ord','pay'],['pay','db'],['ord','db'],['ord','siem'],['pay','siem'],['gw','siem']];
     var S=[
-      {n:'凭证填充：使用已删除的密码登录',p:['net','gw','auth'],stop:['mfa'],slow:['rate'],w:'MFA需要第二个因素：密码本身不够.限制只会减慢速度.'},
-      {n:'监听内部流量 （Orders → Payments）',p:['ord','pay'],stop:['mtls'],slow:[],w:'mTLS 将通道加密. 分段是不起作用的，因为该对被允许使用.'},
-      {n:'假服务：攻击者伪装为Payments',p:['gw','pay'],stop:['mtls'],slow:[],w:'在mTLS中无法连接到没有Payments证书的服务.'},
-      {n:'从已关闭的Orders向数据库进行横向移动',p:['ord','db'],stop:['seg'],slow:[],w:'订单 → 数据库未直接允许的配对. mTLS 不支持： Orders 有一个有效证书！'},
-      {n:'重新使用被盗代币',p:['net','gw','pay'],stop:['short'],slow:[],w:'代币是真实的，所以一个简单的代码检查将会发现它. 它很短时间，并且nonce会停止重复.'},
-      {n:'直接查询支付API',p:['ord','pay'],stop:['jwt'],slow:[],w:'如果每个服务都自行检查代币，那么来自的请求也会被认为是不可靠的.'},
-      {n:'Gateway’ga DDoS',p:['net','gw'],stop:[],slow:['rate'],w:'限制可以减轻负载，但大规模攻击需要CDN和提供商级别的过.'}
+      {n:'撞库：用泄露的密码登录',p:['net','gw','auth'],stop:['mfa'],slow:['rate'],w:'MFA要求第二因素——只有密码是不够的。限流只能放慢速度。'},
+      {n:'窃听内部流量（Orders → Payments）',p:['ord','pay'],stop:['mtls'],slow:[],w:'mTLS会加密信道。由于这一服务对是允许通信的，分段帮不上忙。'},
+      {n:'假冒服务：攻击者冒充Payments',p:['gw','pay'],stop:['mtls'],slow:[],w:'在mTLS下，没有Payments证书的服务无法连接。'},
+      {n:'从被攻陷的Orders横向移动到数据库',p:['ord','db'],stop:['seg'],slow:[],w:'Orders → 数据库直连并非允许的服务对。mTLS无济于事：Orders持有真实的证书！'},
+      {n:'重复使用被盗的令牌',p:['net','gw','pay'],stop:['short'],slow:[],w:'令牌是真的，所以普通的令牌校验会接受它。短有效期和nonce可以阻止重放。'},
+      {n:'不带令牌直接请求Payments API',p:['ord','pay'],stop:['jwt'],slow:[],w:'如果每个服务都自行校验令牌，“来自内部”的请求也不会被自动信任。'},
+      {n:'对网关的DDoS',p:['net','gw'],stop:[],slow:['rate'],w:'限流能减轻负载，但遇到大规模攻击还需要CDN和运营商层面的过滤。'}
     ];
     var sel=w.querySelector('.a10-s'); sel.innerHTML=S.map(function(s,i){return '<option value="'+i+'">'+(i+1)+'. '+s.n+'</option>'}).join('');
     function on(){var o={};w.querySelectorAll('.a10-c input:checked').forEach(function(c){o[c.value]=1});return o}
-    function res(s,o){var st=s.stop.some(function(c){return o[c]}),sl=s.slow.some(function(c){return o[c]});return st?'TO‘XTATILDI':(sl?'SEKINLASHTIRILDI':'MUVAFFAQIYATLI')}
+    function res(s,o){var st=s.stop.some(function(c){return o[c]}),sl=s.slow.some(function(c){return o[c]});return st?'已拦截':(sl?'SEKINLASHTIRILDI':'MUVAFFAQIYATLI')}
     function draw(path,col){
       var h='';E.forEach(function(e){var a=N[e[0]],b=N[e[1]],act=false;for(var i=0;i+1<(path||[]).length;i++){if((path[i]===e[0]&&path[i+1]===e[1])||(path[i]===e[1]&&path[i+1]===e[0]))act=true}
         h+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+(act?col:'#A7B4BC')+'" stroke-width="'+(act?4:1.5)+'" stroke-opacity="'+(act?1:.4)+'"/>'});
       Object.keys(N).forEach(function(k){var v=N[k],act=path&&path.indexOf(k)>=0;h+='<rect x="'+(v[0]-38)+'" y="'+(v[1]-15)+'" width="76" height="30" rx="8" fill="#0B1418" stroke="'+(act?col:'#22E3A0')+'" stroke-width="2"/><text x="'+v[0]+'" y="'+(v[1]+5)+'" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="'+(act?col:'#22E3A0')+'">'+v[2]+'</text>'});
       w.querySelector('.a10-sv').innerHTML=h;
     }
-    function col(r){return r==='TO‘XTATILDI'?'#22E3A0':(r==='SEKINLASHTIRILDI'?'#FBBF24':'#FB7185')}
+    function col(r){return r==='已拦截'?'#22E3A0':(r==='SEKINLASHTIRILDI'?'#FBBF24':'#FB7185')}
     w.querySelector('.a10-go').addEventListener('click',function(){
       var s=S[+sel.value],o=on(),r=res(s,o);draw(s.p,col(r));
-      var t='Ssenariy: '+s.n+'\nNatija: '+r+'\n'+s.w;
-      if(r!=='TO‘XTATILDI') t+='\n'+(o.siem?'SIEM：攻击标志相关联  SOC警告 （清晰，而不是停止）.':'没有SIEM：攻击甚至未被发现.');
+      var t='Ssenariy: '+s.n+'\n结果： '+r+'\n'+s.w;
+      if(r!=='已拦截') t+='\n'+(o.siem?'SIEM：攻击迹象已关联分析——已向SOC告警（只是检测，不是阻止）。':'没有SIEM：攻击甚至没有被发现。');
       w.querySelector('.a10-o').textContent=t;
     });
     w.querySelector('.a10-all').addEventListener('click',function(){
-      var o=on(),ball=0,t='';S.forEach(function(s,i){var r=res(s,o);if(r==='TO‘XTATILDI')ball+=2;else if(r==='SEKINLASHTIRILDI')ball+=1;t+=(i+1)+'. '+r+' — '+s.n+'\n'});
+      var o=on(),ball=0,t='';S.forEach(function(s,i){var r=res(s,o);if(r==='已拦截')ball+=2;else if(r==='SEKINLASHTIRILDI')ball+=1;t+=(i+1)+'. '+r+' — '+s.n+'\n'});
       draw(null,'#22E3A0');
-      w.querySelector('.a10-o').textContent=t+'Himoya bahosi: '+ball+' / '+(S.length*2)+(o.siem?' (+ SIEM: muvaffaqiyatli hujumlar aniqlanadi)':' (SIEM yo‘q: o‘tgan hujumlar ko‘rinmaydi)');
+      w.querySelector('.a10-o').textContent=t+'防护评分： '+ball+' / '+(S.length*2)+(o.siem?' （+ SIEM：成功的攻击能被发现）':' （没有SIEM：得手的攻击无人察觉）');
     });
     draw(null,'#22E3A0');
   })();
   </script>
   <div class="w-trials" data-title="在模拟器中先做预测"><script type="application/json">
-  [{"t":"mTLS和横向运动","task":"<p>只要启动mTLS，然后尝试第四种情景.</p>","predict":{"q":"Natija?","o":["Hujum muvaffaqiyatli","To‘xtatildi","Sekinlashtirildi","模拟器返回错误"],"a":0},"result":"Muvaffaqiyatli.","why":"这份被破坏的订单证书是正确的. mTLS 确认了\"谁在说话\"，而不是它是否可访问，这是一个细分和授权功能."},
-   {"t":"代币检查和被盗的代币","task":"<p>让每个服务器都启动代币检查，然后尝试第五种情景.</p>","predict":{"q":"Natija?","o":["成功的代币是有效的","To‘xtatildi","Sekinlashtirildi","自动取消令牌"],"a":0},"result":"Muvaffaqiyatli.","why":"如果签名和期限正确，代币就会被接受. 短期内，需要将nonce或token与设备连接 （例如mTLS）."},
-   {"t":"Barcha choralar","task":"<p>启动所有操作，然后点击\"全部场景\".</p>","predict":{"q":"如何获得最高分数？","o":["没有 仅对DDoS进行缓解","Ha, 14/14","没有，所有成功.","是的，由于SIEM"],"a":0},"result":"13 / 14.","why":"应用层措施无法完全阻止针对可用性的攻击——这是 SLA 以及与服务商协议的问题（第 7 讲，实践课 11）。"}]
+  [{"t":"mTLS与横向移动","task":"<p>只启用“mTLS”，测试情景4。</p>","predict":{"q":"Natija?","o":["Hujum muvaffaqiyatli","被拦截","Sekinlashtirildi","模拟器报错"],"a":0},"result":"Muvaffaqiyatli.","why":"被攻陷的Orders持有真实证书。mTLS确认的是“谁在说话”，而不是“它能否进入这里”——后者是分段和授权的职责。"},
+   {"t":"令牌校验与被盗令牌","task":"<p>启用“每个服务校验令牌”，测试情景5。</p>","predict":{"q":"Natija?","o":["攻击成功——令牌是真的","被拦截","Sekinlashtirildi","令牌自动失效"],"a":0},"result":"Muvaffaqiyatli.","why":"只要签名和有效期正确，令牌就会被接受。需要短有效期、nonce或将令牌绑定到设备（例如借助mTLS）。"},
+   {"t":"全部措施","task":"<p>启用全部措施，然后点击“全部情景”。</p>","predict":{"q":"能拿到满分吗？","o":["不能——DDoS只能被减缓","Ha, 14/14","不能，全部攻击都成功","能，多亏了SIEM"],"a":0},"result":"13 / 14.","why":"应用层措施无法完全阻止针对可用性的攻击——这是 SLA 以及与服务商协议的问题（第 7 讲，实践课 11）。"}]
   </script></div>
 
   <h3>验证 mTLS 证书链</h3>
@@ -1029,7 +1029,7 @@ for v, nom in sorted(yoqlar)[:3]:
   </script></div>
   <div class="w-order" data-title="为改进计划排序" data-desc="UniPay 合理的落实顺序（从见效快、成本低的措施到较复杂的措施）。">
   <script type="application/json">
-  ["所有管理员和用户的MFA","离线备份和恢复测试","中央日志和SIEM相关性规则","跨服务mTLS （通过服务网）","微细分和每个服务端的代币检查","定期进行透测试和再评估"]
+  ["为所有管理员和用户启用MFA","离线备份与恢复测试","集中日志与SIEM关联规则","服务间mTLS（通过service mesh）","微分段与每个服务校验令牌","定期渗透测试与复评"]
   </script></div>
 </section>
 
@@ -1103,11 +1103,11 @@ print("Topildi:", len(topildi), "/", u)
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"哪些措施可以阻止一个有效的服务器证书对数据库进行横向操作？","o":["Mikrosegmentatsiya","mTLS","MFA","Rate limiting"],"a":0,"e":"mTLS servisni tasdiqlaydi; ruxsat etilmagan juftlikni segmentatsiya to‘sadi."},
-   {"q":"JWT 检查的正确顺序是什么？","o":["签名 → 期限 → 角色","角色 → 期限 → 签名","Faqat muddat","只有读取载入"],"a":0,"e":"没有签名，内容是不可信的."},
-   {"q":"盐是什么？","o":["检查预先计算的表格和相同的密码","完全提升GPU速度","Phishingga","DDoS ga"],"a":0,"e":"Tuz har foydalanuvchi xeshini noyob qiladi; sekinlikni esa KDF beradi."},
-   {"q":"这就是ABAC和RBAC的区别.","o":["决策还取决于属性 （时间，位置，设备）","角色必须是完全不存在的","仅检查密码","根据静止权限"],"a":0,"e":"例如，只能在工作时确认付款."},
-   {"q":"在并行日志扫描器中，如何将片段分开而不会丢失连续攻击？","o":["按密钥 （IP 或用户）","Tasodifiy","只有时间，没有回报","每个行单独传输到服务器"],"a":0,"e":"一个源的记录会保留在一个工作人员手中，或者在回收时被关联."}]
+  [{"q":"哪项措施能阻止持有真实证书的被攻陷服务横向移动到数据库？","o":["Mikrosegmentatsiya","mTLS","MFA","Rate limiting"],"a":0,"e":"mTLS验证服务身份；不允许的服务对由分段来阻断。"},
+   {"q":"JWT校验的正确顺序是什么？","o":["签名 → 有效期 → 角色","角色 → 有效期 → 签名","只检查有效期","只读取载荷"],"a":0,"e":"没有签名的内容不可信任。"},
+   {"q":"密码哈希中的盐值（salt）是为了防范什么？","o":["预计算表和识别相同密码","完全抵消GPU的速度","Phishingga","DDoS ga"],"a":0,"e":"盐值让每个用户的哈希独一无二；慢速则由KDF提供。"},
+   {"q":"ABAC与RBAC有什么区别？","o":["决策还取决于属性（时间、地点、设备）","必须完全没有角色","只校验密码","默认允许"],"a":0,"e":"例如，只允许在工作时间内审批付款。"},
+   {"q":"并行日志扫描器应如何分块，才不会漏掉连续性攻击？","o":["按键（IP或用户）","Tasodifiy","只按时间，不做reduce","每行发给单独的服务器"],"a":0,"e":"同一来源的记录留在同一个工作进程中，或在reduce阶段做关联。"}]
   </script></div>
 </section>
 
@@ -1130,7 +1130,7 @@ print("Topildi:", len(topildi), "/", u)
   <p>课程大纲中的自主学习题目（8 学时）：<b>“信息安全中的并行计算：IDS/IPS、SIEM 与网络监控”</b>。</p>
   <p>请结合本次实践，针对你所选题目中的分布式系统完成：（1）服务与通道示意图，以及各自的 AuthN/AuthZ/通信机制表；（2）为任务 2 的日志扫描器增加至少 2 种新特征（如 XSS、连续 401），改为按 IP 分块，并比较结果；（3）IDS/IPS 和 SIEM 的部署示意图：传感器、队列、并行工作节点、关联分析、SOC；（4）用任务 7 的程序计算当前和目标安全水平，并写出 5 步改进计划。</p>
   <div class="w-variant" data-title="个人作业：分布式系统"><script type="application/json">
-  ["大学LMS和评分系统","银行移动应用微服务","城市视频监控网络","在线商店和仓库系统","临床网络的医疗卡服务","出租车平台","国家服务申请接收系统","物流和货物跟踪平台","智能家居 （IoT） 云平台","在线考试和检查系统","公共事业缴费门户","企业电子文件流通系统"]
+  ["大学LMS与成绩系统","银行手机应用的微服务","城市视频监控网络","网店与仓储系统","连锁诊所的病历服务","网约出租车平台","政务服务申请受理系统","物流与货物追踪平台","智能家居（IoT）云平台","在线考试与监考系统","公共事业缴费门户","企业电子公文流转系统"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1327,7 +1327,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1341,7 +1341,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1473,7 +1473,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

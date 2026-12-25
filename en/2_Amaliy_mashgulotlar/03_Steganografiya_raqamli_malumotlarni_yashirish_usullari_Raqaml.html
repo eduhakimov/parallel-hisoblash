@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Pixel and channel","d":"In a color image, each pixel is 3 bytes: R, G, B (sometimes 4th A transparency)."},
-   {"t":"Bit-maska","d":"The number of bits to be separated: <code>x &amp; 1</code> LSB, <code>x &amp; 0b11111110</code> (254) Zeroing the LSB."},
-   {"t":"k-LSB","d":"Writing each byte in k smaller bits means that the capacity increases by k, and so does the distortion."},
-   {"t":"Uzunlik sarlavhasi","d":"The message is pre-written with its length (for example, 16 or 32 bits) so the receiver knows where to stop."},
-   {"t":"Kalitli tartib","d":"Selecting pixels by the pseudo-random permutation generated from a key: message is sprayed across an image."},
-   {"t":"MSE / PSNR","d":"O‘rtacha kvadratik xato va cho‘qqi signal–shovqin nisbati: <code>PSNR = 10·log10(255²/MSE)</code> dB."},
-   {"t":"bpp","d":"Bits per pixel The number of bits that are hidden per pixel. 1-LSB, RGB: maximum 3 bpp"},
-   {"t":"Yashirish samaradorligi","d":"Embedding efficiency: number of hidden bits / number of modified bytes. ≈ 2 for a random message in an ordinary LSB"}
+   {"t":"Pixel and channel","d":"In a colour image each pixel is 3 bytes: R, G, B (sometimes a 4th, A, for transparency). Each byte is 0–255."},
+   {"t":"Bit-maska","d":"To isolate bits: <code>x &amp; 1</code> gives the LSB, <code>x &amp; 0b11111110</code> (254) sets the LSB to zero."},
+   {"t":"k-LSB","d":"Writing into the k lowest bits of each byte: capacity grows k times, and distortion grows too."},
+   {"t":"Length header","d":"The message length written before it (for example, 16 or 32 bits), so the receiver knows where to stop."},
+   {"t":"Keyed order","d":"Choosing pixels by a pseudorandom permutation derived from the key: the message is scattered across the image."},
+   {"t":"MSE / PSNR","d":"Mean squared error and peak signal-to-noise ratio: <code>PSNR = 10·log10(255²/MSE)</code> dB."},
+   {"t":"bpp","d":"Bits per pixel: the number of hidden bits per pixel. 1-LSB, RGB: at most 3 bpp."},
+   {"t":"Embedding efficiency","d":"Embedding efficiency: hidden bits / changed bytes. For plain LSB with a random message it is ≈ 2."}
   ]
   </script></div>
 </section>
@@ -681,10 +681,10 @@ code{color:var(--accent)}
     <tr><td>GIF</td><td>palette (≤ 256 colours)</td><td>changing a pixel index can change the colour drastically: the palette must be sorted</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"<code>201 &amp; 1</code> ning qiymati 1.","a":true,"e":"201 is an odd number LSB 1."},
-   {"s":"If we save the stego image as a JPEG, the LSB message will be saved.","a":false,"e":"JPEG lossy compression: pixel values are changed, and the LSB message is broken."},
-   {"s":"The file size does not change when LSB is written to a BMP file.","a":true,"e":"BMP is uncompressed: the number of bytes remains the same, only the values change."},
-   {"s":"A 640×480 RGB image can be hidden with 1-LSB by up to 115,200 bytes (without a caption).","a":true,"e":"640·480·3 = 921 600 bit = 115 200 bayt."}]
+  [{"s":"The value of <code>201 &amp; 1</code> is 1.","a":true,"e":"201 is odd, so its LSB is 1."},
+   {"s":"If a stego image is saved as JPEG, the LSB message survives.","a":false,"e":"JPEG is lossy: pixel values change and the LSB message is destroyed."},
+   {"s":"Writing LSB into a BMP file does not change the file size.","a":true,"e":"BMP is uncompressed: the byte count is the same, only the values change."},
+   {"s":"With 1-LSB a 640×480 RGB image can hide up to 115,200 bytes (without the header).","a":true,"e":"640·480·3 = 921 600 bit = 115 200 bayt."}]
   </script></div>
 </section>
 
@@ -729,9 +729,9 @@ print(baytlar, "o'zgardi:", ozgardi)
   </script></div>
 
   <div class="w-trials" data-title="Predict"><script type="application/json">
-  [{"t":"Write 0 to an even value","task":"<p>x = 200, b = 0: <code>(200 &amp; 254) | 0</code></p>","predict":{"q":"Natija?","o":["200","199","201","0"],"a":0},"result":"200","why":"200 pairs LSB is already 0, nothing changes."},
-   {"t":"255 ga 0 yozish","task":"<p>x = 255, b = 0</p>","predict":{"q":"Natija?","o":["254","256","0","255"],"a":0},"result":"254","why":"The LSB swap never goes beyond 0255: only down 1."},
-   {"t":"2-LSB","task":"<p>x = 154 (10011010), k = 2, v = 1 (01): <code>((154 &gt;&gt; 2) &lt;&lt; 2) | 1</code></p>","predict":{"q":"Natija?","o":["153","155","154","157"],"a":0},"result":"153","why":"154 &gt;&gt; 2 = 38, 38 &lt;&lt; 2 = 152, 152 | 1 = 153. Farq −1, lekin k = 2 da farq ±3 gacha bo‘lishi mumkin."}]
+  [{"t":"Writing 0 into an even value","task":"<p>x = 200, b = 0: <code>(200 &amp; 254) | 0</code></p>","predict":{"q":"Natija?","o":["200","199","201","0"],"a":0},"result":"200","why":"200 is even, its LSB is already 0, so nothing changes."},
+   {"t":"Writing 0 into 255","task":"<p>x = 255, b = 0</p>","predict":{"q":"Natija?","o":["254","256","0","255"],"a":0},"result":"254","why":"LSB replacement never goes outside 0–255: just 1 down."},
+   {"t":"2-LSB","task":"<p>x = 154 (10011010), k = 2, v = 1 (01): <code>((154 &gt;&gt; 2) &lt;&lt; 2) | 1</code></p>","predict":{"q":"Natija?","o":["153","155","154","157"],"a":0},"result":"153","why":"154 &gt;&gt; 2 = 38, 38 &lt;&lt; 2 = 152, 152 | 1 = 153. The difference is −1, but with k = 2 it can reach ±3."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="1. Bit operations" data-desc="The first line holds n, followed by n lines “x b” (x from 0..255, b is 0 or 1). For each one print “x -> y (xxxxxxxx -> yyyyyyyy)”, where y = (x &amp; 254) | b; the binary form has 8 digits. At the end print “O‘zgardi: k/n”." data-stdin="3\n154 1\n87 1\n255 0">
@@ -824,7 +824,7 @@ print(f"O‘zgardi: {ozg}/{n}")
       if(anim) cancelAnimationFrame(anim);
       var k=+q('.a03-k').value, mode=q('.a03-mode').value, key=q('.a03-key').value, msg=enc(q('.a03-msg').value);
       var NPOS=W*H*3, capBits=NPOS*k, need=32+msg.length*8;
-      if(need>capBits){ st.textContent='Error: message is too large. Capacity: '+Math.floor((capBits-32)/8)+' bayt, xabar: '+msg.length+' bayt.'; return; }
+      if(need>capBits){ st.textContent='Error: the message is larger than the capacity. Capacity: '+Math.floor((capBits-32)/8)+' bytes, message: '+msg.length+' bytes.'; return; }
       var bits=[], L=msg.length; for(var b=31;b>=0;b--) bits.push((L>>>b)&1);
       for(var i=0;i<msg.length;i++) for(var t=7;t>=0;t--) bits.push((msg[i]>>t)&1);
       while(bits.length%k) bits.push(0);
@@ -836,15 +836,15 @@ print(f"O‘zgardi: {ozg}/{n}")
       lupa.innerHTML=rows.map(function(r){ var bo=r[3].toString(2).padStart(8,'0'), ba=r[4].toString(2).padStart(8,'0');
         return '<tr><td>'+(r[0]+1)+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+' ('+bo.slice(0,8-r[5])+'<b>'+bo.slice(8-r[5])+'</b>)</td><td>'+r[4]+' ('+ba.slice(0,8-r[5])+'<b>'+ba.slice(8-r[5])+'</b>)</td><td>'+ba.slice(8-r[5])+'</td></tr>'; }).join('');
       var psnr=mse>0?(10*Math.log10(65025/mse)).toFixed(2)+' dB':'∞';
-      st.textContent='32 bit header + message '+msg.length+' bayt = '+(32+msg.length*8)+' bit\n'+
-        'Sig‘im: '+capBits+' bit ('+Math.floor(capBits/8)+' bayt), ishlatildi '+(100*bits.length/capBits).toFixed(2)+'%, bpp = '+(bits.length/(W*H)).toFixed(4)+'\n'+
-        'O‘zgargan baytlar: '+ch+' / '+Math.ceil(bits.length/k)+' pozitsiya;  samaradorlik = '+(ch?(bits.length/ch).toFixed(2):'∞')+' bit/o‘zgarish\n'+
-        'MSE = '+mse.toFixed(5)+'   PSNR = '+psnr+'\nPNG hajmi hisoblanmoqda…';
+      st.textContent='32-bit header + message '+msg.length+' bayt = '+(32+msg.length*8)+' bit\n'+
+        'Capacity: '+capBits+' bit ('+Math.floor(capBits/8)+' bytes), used '+(100*bits.length/capBits).toFixed(2)+'%, bpp = '+(bits.length/(W*H)).toFixed(4)+'\n'+
+        'Changed bytes: '+ch+' / '+Math.ceil(bits.length/k)+' positions;  efficiency = '+(ch?(bits.length/ch).toFixed(2):'∞')+' bits/change\n'+
+        'MSE = '+mse.toFixed(5)+'   PSNR = '+psnr+'\nComputing PNG size…';
       pngSizes(); animate(+q('.a03-p').value);
     }
     function pngSizes(){
       if(!c1.toBlob) return; var tmp=document.createElement('canvas'); tmp.width=W; tmp.height=H; tmp.getContext('2d').putImageData(stego,0,0);
-      c1.toBlob(function(b1){ tmp.toBlob(function(b2){ st.textContent=st.textContent.replace(/PNG hajmi.*$/,'PNG size: original '+(b1.size/1024).toFixed(1)+' KB → stego '+(b2.size/1024).toFixed(1)+' KB ('+(b2.size>=b1.size?'+':'')+((b2.size/b1.size-1)*100).toFixed(1)+'%). BMP size is fixed: '+(54+(Math.floor((24*W+31)/32)*4)*H)+' bayt'); },'image/png'); },'image/png');
+      c1.toBlob(function(b1){ tmp.toBlob(function(b2){ st.textContent=st.textContent.replace(/(Computing PNG|PNG size).*$/,'PNG size: original '+(b1.size/1024).toFixed(1)+' KB → stego '+(b2.size/1024).toFixed(1)+' KB ('+(b2.size>=b1.size?'+':'')+((b2.size/b1.size-1)*100).toFixed(1)+'%). BMP size does not change: '+(54+(Math.floor((24*W+31)/32)*4)*H)+' bayt'); },'image/png'); },'image/png');
     }
     function animate(P){
       var t0=null, dur=900;
@@ -853,7 +853,7 @@ print(f"O‘zgardi: {ozg}/{n}")
           for(var y=r0;y<r1;y++){ var src=y<lim?base:cover.data; for(var x=0;x<W*4;x++) img.data[y*W*4+x]=src[y*W*4+x]; } }
         x2.putImageData(img,0,0); x2.strokeStyle='rgba(34,227,160,.9)'; x2.lineWidth=1;
         for(var k2=1;k2<P;k2++){ var yy=Math.floor(k2*H/P)+.5; x2.beginPath(); x2.moveTo(0,yy); x2.lineTo(W,yy); x2.stroke(); }
-        x2.fillStyle='#22E3A0'; x2.font='bold is 10px monospace'; for(var k3=0;k3<P;k3++) x2.fillText('ishchi '+(k3+1),4,Math.floor(k3*H/P)+11);
+        x2.fillStyle='#22E3A0'; x2.font='bold 10px monospace'; for(var k3=0;k3<P;k3++) x2.fillText('ishchi '+(k3+1),4,Math.floor(k3*H/P)+11);
         if(f<1) anim=requestAnimationFrame(fr); else { anim=null; render(); } }
       anim=requestAnimationFrame(fr);
     }
@@ -864,25 +864,25 @@ print(f"O‘zgardi: {ozg}/{n}")
       for(var i=0;i<s.length;i+=4){ for(var c=0;c<3;c++) o[i+c]= v==='diff'? Math.min(255,Math.abs(s[i+c]-cover.data[i+c])*amp) : (s[i+c]&1)*255; o[i+3]=255; }
       return o;
     }
-    function render(){ if(!cover) return; x2.putImageData(new ImageData(new Uint8ClampedArray(view()),W,H),0,0); q('.a03-l2').textContent={stego:'STEGO',diff:'FARQ (kuchaytirilgan)',lsb:'LSB TEKISLIK'}[q('.a03-view').value]; }
+    function render(){ if(!cover) return; x2.putImageData(new ImageData(new Uint8ClampedArray(view()),W,H),0,0); q('.a03-l2').textContent={stego:'STEGO',diff:'DIFFERENCE (amplified)',lsb:'LSB TEKISLIK'}[q('.a03-view').value]; }
     function extract(){
       var src=(stego||cover).data, k=+q('.a03-k').value, mode=q('.a03-mode').value, key=q('.a03-key').value, mask=(1<<k)-1;
       var NPOS=W*H*3, ord=order(NPOS,mode,key), bits=[], g=0;
       function more(n){ while(bits.length<n && g<NPOS){ var v=src[pidx(ord[g++])]&mask; for(var u=k-1;u>=0;u--) bits.push((v>>u)&1); } }
       more(32); var L=0; for(var i=0;i<32;i++) L=L*2+bits[i];
-      if(L<0||32+L*8>NPOS*k){ st.textContent='Could not open: header length '+L+' The key, k, or order is incorrect, or the image doesn\'t have a message.'; return; }
+      if(L<0||32+L*8>NPOS*k){ st.textContent='Extraction failed: length according to the header is '+L+' bytes — larger than the capacity. The key, k or order is wrong, or the image holds no message.'; return; }
       more(32+L*8); var out=new Uint8Array(L); for(var b=0;b<L;b++){ var v2=0; for(var t=0;t<8;t++) v2=v2*2+bits[32+b*8+t]; out[b]=v2; }
       var txt=new TextDecoder('utf-8',{fatal:false}).decode(out);
-      st.textContent='Sarlavha: '+L+' bayt (k='+k+', '+(mode==='key'?'kalit: '+key:'ketma-ket')+')\nOchib olindi:\n'+txt;
+      st.textContent='Header: '+L+' bayt (k='+k+', '+(mode==='key'?'kalit: '+key:'ketma-ket')+')\nOchib olindi:\n'+txt;
     }
     q('.a03-file').addEventListener('change',function(e){ var f=e.target.files&&e.target.files[0]; if(!f) return; var rd=new FileReader();
       rd.onload=function(){ var im=new Image(); im.onload=function(){ var sc=Math.min(1,320/im.width,220/im.height); W=Math.max(8,Math.round(im.width*sc)); H=Math.max(8,Math.round(im.height*sc));
         c1.width=c2.width=W; c1.height=c2.height=H; x1.drawImage(im,0,0,W,H); cover=x1.getImageData(0,0,W,H); for(var i=3;i<cover.data.length;i+=4) cover.data[i]=255; x1.putImageData(cover,0,0); stego=null; render();
-        st.textContent='Rasm yuklandi: '+W+'×'+H+' (sahifada kichraytirildi). Sig‘im 1-LSB: '+Math.floor((W*H*3-32)/8)+' bayt.'; }; im.src=rd.result; };
+        st.textContent='Image loaded: '+W+'×'+H+' (scaled down on the page). 1-LSB capacity: '+Math.floor((W*H*3-32)/8)+' bytes.'; }; im.src=rd.result; };
       rd.readAsDataURL(f); });
     q('.a03-go').addEventListener('click',embed); q('.a03-ex').addEventListener('click',extract);
     q('.a03-view').addEventListener('change',render);
-    q('.a03-dl').addEventListener('click',function(){ if(!stego){ st.textContent='Avval yashiring.'; return; } var t=document.createElement('canvas'); t.width=W; t.height=H; t.getContext('2d').putImageData(stego,0,0);
+    q('.a03-dl').addEventListener('click',function(){ if(!stego){ st.textContent='Hide it first.'; return; } var t=document.createElement('canvas'); t.width=W; t.height=H; t.getContext('2d').putImageData(stego,0,0);
       t.toBlob(function(b){ var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='stego.png'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500); },'image/png'); });
     genCover();
   })();
@@ -1116,11 +1116,11 @@ else:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"x = 77, b = 0. LSB almashtirishdan keyin:","o":["76","77","78","0"],"a":0,"e":"77 toq → (77 &amp; 254) = 76."},
-   {"q":"Theoretical raw capacity (byte) with 2-LSB for 800×600 RGB:","o":["360 000","180 000","720 000","1 440 000"],"a":0,"e":"800·600·3·2 = 2 880 000 bit = 360 000 bayt."},
-   {"q":"Why is a stego PNG file often larger than the original?","o":["Random bits in LSB are compressed badly by DEFLATE","Changing the PNG header","Increase the image size","Adding an alpha channel"],"a":0,"e":"Compression is governed by rules, while encrypted bits have no rules."},
-   {"q":"k = 2, to‘liq tasodifiy yuklamada kutiladigan PSNR:","o":["≈ 44 dB","≈ 51 dB","≈ 32 dB","≈ 20 dB"],"a":0,"e":"MSE = (16−1)/6 = 2,5 → PSNR ≈ 44,2 dB."},
-   {"q":"Why don't workers need a lock when they are given their canvases?","o":["Each worker writes to a non-intersecting byte range","GIL solves everything","Browser synchronizes itself","LSB atomic action"],"a":0,"e":"There is no common entry point No race condition occurs."}]
+  [{"q":"x = 77, b = 0. After LSB replacement:","o":["76","77","78","0"],"a":0,"e":"77 toq → (77 &amp; 254) = 76."},
+   {"q":"Theoretical raw capacity (bytes) of an 800×600 RGB image with 2-LSB:","o":["360 000","180 000","720 000","1 440 000"],"a":0,"e":"800·600·3·2 = 2 880 000 bit = 360 000 bayt."},
+   {"q":"Why is a stego PNG file often larger than the original?","o":["Random bits in the LSBs compress poorly with DEFLATE","The PNG header changes","The image dimensions grow","An alpha channel is added"],"a":0,"e":"Compression relies on patterns, and encrypted bits have none."},
+   {"q":"The expected PSNR with k = 2 and a fully random load:","o":["≈ 44 dB","≈ 51 dB","≈ 32 dB","≈ 20 dB"],"a":0,"e":"MSE = (16−1)/6 = 2,5 → PSNR ≈ 44,2 dB."},
+   {"q":"Why is no lock needed when image strips are handed to workers?","o":["Each worker writes to its own non-overlapping byte range","The GIL solves everything","The browser synchronises by itself","LSB is an atomic operation"],"a":0,"e":"There is no shared write location, so no race condition arises."}]
   </script></div>
 </section>
 
@@ -1147,7 +1147,7 @@ else:
     <li>Create stego images for your variant and give capacity, PSNR, file size and time in a table.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["1-LSB, sequentially 512×512 images, 1/4/8 current","2-LSB, sequence, 1024×768 images, comparing flows and processes","1-LSB, kalitli tartib (random.Random), 4 jarayon","3-LSB, only blue channel, image 800×600","Gray image (1 channel), 1-LSB, comparing capacity with RGB","Hide a text file with AES encryption first and then 1-LSB","Hamming (7,4) matrix coding: comparison of efficiency with simple LSB","Writing the LSB adjustment method (± 1) and comparing PSNR with LSB replacement","Divide a large image into 16 tiles, processing each tile separately","Write 1-LSB to sample WAV audio files (wave module)","Send Stego PNG as a drawing and file in Telegram to check the result","Producer/Consumer model: one stream reads, N streams writes"]
+  ["1-LSB, sequential, 512×512 image, 1/4/8 threads","2-LSB, sequential, 1024×768 image, comparing threads and processes","1-LSB, keyed order (random.Random), 4 processes","3-LSB, blue channel only, 800×600 image","Grayscale image (1 channel), 1-LSB, compare capacity with RGB","Encrypt a text file with AES first, then hide it with 1-LSB","Hamming (7,4) matrix encoding: compare efficiency with plain LSB","Implement LSB matching (±1) and compare its PSNR with LSB replacement","Split one large image into 16 tiles and process each tile in a separate process","Write 1-LSB into the samples of a WAV audio file (wave module)","Send a stego PNG in Telegram as a “photo” and as a “file” and check the result","Producer–consumer (queue) model: one thread reads, N threads write"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1491,7 +1491,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

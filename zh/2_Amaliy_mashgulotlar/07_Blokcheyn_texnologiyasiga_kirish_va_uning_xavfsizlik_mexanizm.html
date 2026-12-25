@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "pth", "title": "区块链技术入门", "lead": "今天你是一个小型区块链网络的工程师。你将在Python中计算区块哈希，挖掘nonce构建区块链，编写检查链有效性的验证器，然后在共识实验室中测试51%攻击和拜占庭节点。最后评估一个真实场景——大学文凭登记册——的安全性，并在Boss关卡中把nonce范围分给多个工作节点，编写并行挖矿程序。", "duration": "2 个学时（80 分钟）", "goals": ["按“索引|前一哈希|数据|nonce”格式计算区块哈希，并用Proof of Work挖出区块", "构建区块链，并编写按哈希、难度和链接关系进行检查的验证器", "通过修改带来的影响分析区块、交易与哈希之间的关系", "计算最重链规则、PoS 验证者选择和 BFT 法定人数", "在模拟器中用蒙特卡洛方法测量 51% 攻击的成功概率，并与 Nakamoto 估计值比较", "编写把 nonce 范围分给各工作单元的并行挖矿程序，并分析加速比"], "plan": ["区块链技术及其安全机制入门", "学习简单区块链网络的结构和工作原理", "分析区块、交易与密码学哈希之间的关系", "学习共识机制在区块链安全中的作用", "通过实例评估区块链系统的主要安全特性"], "file": "07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "pth", "title": "区块链技术入门", "lead": "今天你是一个小型区块链网络的工程师。你将在Python中计算区块哈希，挖掘nonce构建区块链，编写检查链有效性的验证器，然后在共识实验室中测试51%攻击和拜占庭节点。最后评估一个真实场景——大学文凭登记册——的安全性，并在Boss关卡中把nonce范围分给多个工作节点，编写并行挖矿程序。", "duration": "2课时（80分钟）", "goals": ["按“索引|前一哈希|数据|nonce”格式计算区块哈希，并用Proof of Work挖出区块", "构建区块链，并编写按哈希、难度和链接关系进行检查的验证器", "通过修改带来的影响分析区块、交易与哈希之间的关系", "计算最重链规则、PoS 验证者选择和 BFT 法定人数", "在模拟器中用蒙特卡洛方法测量 51% 攻击的成功概率，并与 Nakamoto 估计值比较", "编写把 nonce 范围分给各工作单元的并行挖矿程序，并分析加速比"], "plan": ["区块链技术及其安全机制入门", "学习简单区块链网络的结构和工作原理", "分析区块、交易与密码学哈希之间的关系", "学习共识机制在区块链安全中的作用", "通过实例评估区块链系统的主要安全特性"], "file": "07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Tugun (node)","d":"计算机运行区块链程序，保存和检查区块的注册表副本."},
-   {"t":"Murakkablik (difficulty)","d":"Blok xeshi qanchalik «kichik» bo‘lishi kerakligi. Darsimizda: xesh boshidagi hex nollar soni d; o‘rtacha 16^d urinish kerak."},
-   {"t":"Qazish (mining)","d":"标题切片是指在满足复杂性条件之前，将一块饼进行调整和切割."},
-   {"t":"Validator","d":"在接受一个区块之前，检查哈希，签名，链接和规则的程序或节点 （在PoS中注的参与者）."},
-   {"t":"Ajralish (fork)","d":"两个不同的区块同时被挖掘出来，从而使得链条分成两部分. 达成共识的原则决定了哪个网络会留下来."},
-   {"t":"最重的链条规则","d":"子将使用最多工作 （复杂度总和） 的链接作为真值，而不是区块数量."},
-   {"t":"Kvorum","d":"Qaror qabul qilish uchun zarur minimal ovozlar soni. PBFT da n = 3f + 1 tugun uchun 2f + 1."},
-   {"t":"Garov (stake)","d":"PoS da validator qo‘ygan mablag‘. Tanlanish ehtimoli garovga mutanosib; qoidabuzarlikda garov kesiladi (slashing)."}
+   {"t":"Tugun (node)","d":"运行区块链程序、保存账本副本并验证区块的计算机。"},
+   {"t":"难度（difficulty）","d":"区块哈希必须多“小”。本课中指哈希开头十六进制零的个数d；平均需要尝试16^d次。"},
+   {"t":"挖矿","d":"不断修改nonce并计算区块头哈希，直到哈希满足难度条件的过程。"},
+   {"t":"Validator","d":"在接受区块前检查哈希、签名、链接和规则的程序或节点（在PoS中是缴纳质押的参与者）。"},
+   {"t":"分叉（fork）","d":"同时挖出两个不同的区块，链一分为二。共识规则决定保留哪条分支。"},
+   {"t":"最重链规则","d":"节点把累计工作量（难度之和）最大的链视为有效链——重要的是工作量，而不是区块数量。"},
+   {"t":"Kvorum","d":"作出决定所需的最少票数。在PBFT中，n = 3f + 1个节点需要2f + 1票。"},
+   {"t":"Garov (stake)","d":"PoS中验证者缴纳的资金。被选中的概率与质押额成正比；违规时质押会被罚没（slashing）。"}
   ]
   </script></div>
 </section>
@@ -683,10 +683,10 @@ code{color:var(--accent)}
     <tr><td>并行挖矿</td><td>T(K) ≈ T(1)/K（平均），Amdahl：S = 1/(s + (1 − s)/K)</td><td>K = 8，s = 0.05 → 5.9 倍</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"d = 2 bo‘lganda o‘rtacha 256 ta urinish kerak.","a":true,"e":"16² = 256."},
-   {"s":"总是从两个链中选择最大的块数.","a":false,"e":"总的来说，这是一项非常艰巨的工作：有很少的重块，但也有很多轻块，但是它们可能会超过."},
-   {"s":"n = 4 tugunli PBFT tarmog‘i 1 ta Vizantiya tuguniga chidaydi.","a":true,"e":"⌊(4 − 1)/3⌋ = 1."},
-   {"s":"数字签名是区块链上的交易的发送方.","a":true,"e":"签名只能由私钥持有者创建，并使用公钥进行验证."}]
+  [{"s":"当d = 2时，平均需要尝试256次。","a":true,"e":"16² = 256."},
+   {"s":"两条链中总是选择区块数更多的那条。","a":false,"e":"选择累计工作量更大的链：少量“重”区块可以胜过大量“轻”区块。"},
+   {"s":"n = 4个节点的PBFT网络可以容忍1个拜占庭节点。","a":true,"e":"⌊(4 − 1)/3⌋ = 1."},
+   {"s":"数字签名能证明区块链上的交易是谁发送的。","a":true,"e":"签名只能由私钥持有者生成，并用公钥验证。"}]
   </script></div>
 </section>
 
@@ -720,8 +720,8 @@ matn = <span class="ts">f"{indeks}|{oldingi}|{malumot}|{nonce}"</span>
 xesh = hashlib.sha256(matn.encode()).hexdigest()   <span class="tc"># 64 ta hex belgi = 256 bit</span></pre>
 
   <div class="w-trials" data-title="测试：请预测"><script type="application/json">
-  [{"t":"无符号和哈希值","task":"<p>在下面的任务1中，将nonce从0变为1.</p>","predict":{"q":"哈希可以改变多少？","o":["这是一个完全不同的，不可预测的值.","只有最后一个符号","1 ga oshadi","O‘zgarmaydi"],"a":0},"result":"完全更新了哈希.","why":"移动效应：输入位的变化会改变约一半的输出位，因此不能选择智能子，只需计算."},
-   {"t":"复杂性和时间","task":"<p>在第二个任务中，将d从2增加到4.</p>","predict":{"q":"挖掘时间大约会增加多少倍？","o":["256 marta","2 marta","4 marta","16 marta"],"a":0},"result":"平均尝试次数从256增加到65536次.","why":"16⁴ / 16² = 256."}]
+  [{"t":"Nonce与哈希","task":"<p>在下面的任务1中，把nonce从0改为1。</p>","predict":{"q":"哈希值会改变多少？","o":["变成完全不同、无法预测的值","只有最后一个字符改变","增加1","保持不变"],"a":0},"result":"哈希值完全改变。","why":"雪崩效应：输入改变一位，输出约有一半的位发生变化。因此无法“聪明地”选出nonce——只能逐个尝试。"},
+   {"t":"难度与时间","task":"<p>在任务2中把d从2提高到4。</p>","predict":{"q":"挖矿时间大约会增加多少倍？","o":["256 倍","2 marta","4 倍","16 倍"],"a":0},"result":"平均尝试次数从256增加到65 536。","why":"16⁴ / 16² = 256."}]
   </script></div>
 
   <h3>自主任务</h3>
@@ -849,9 +849,9 @@ if not xato:
   </script></div>
   <div class="callout tip"><span class="ct">分析</span><p>验证器的四个测试模拟了四种情形：“懒惰型”（只改数据）、“半成品型”（重算了哈希但没挖矿）、“勤快但孤军型”（重挖了一个区块但没挖后续链段），以及诚实链。每一种都对应表中的一行。</p></div>
   <div class="w-quiz" data-title="5. 哪项检查能发现？"><script type="application/json">
-  [{"q":"攻击者改变了第二块的数量，并重新计算了哈希值，但没有挖掘出来.验证器说什么？","o":["错误 2 不执行复杂度","错误 2 的哈希不匹配","错误 3链断了","ZANJIR YAROQLI"],"a":0,"e":"哈希现在是正确的，但不会从0开始."},
-   {"q":"攻击者完全重新挖掘了第二块，但没有碰到第三块.","o":["错误 3链断了","错误 2 的哈希不匹配","ZANJIR YAROQLI","错误 2 不执行复杂度"],"a":0,"e":"区块3的前一个哈希保留了旧区块2的哈希."},
-   {"q":"区块数据没有变化，但子字段已经改变了.结果？","o":["错误的缓冲不匹配","ZANJIR YAROQLI","错误链断了","Hech narsa"],"a":0,"e":"子也可以被切割."}]
+  [{"q":"攻击者修改了第2个区块中的金额并重新计算了哈希，但没有挖矿。验证器会给出什么结果？","o":["XATO 2 murakkablik bajarilmagan","XATO 2 xesh mos emas","XATO 3 zanjir uzilgan","区块链有效"],"a":0,"e":"哈希现在计算正确，但不是以零开头。"},
+   {"q":"攻击者完整地重新挖出了第2个区块，但没有改动第3个区块。验证器会给出什么结果？","o":["XATO 3 zanjir uzilgan","XATO 2 xesh mos emas","区块链有效","XATO 2 murakkablik bajarilmagan"],"a":0,"e":"第3个区块的“前一哈希”字段保存的仍是旧的第2个区块的哈希。"},
+   {"q":"区块数据没变，但nonce字段被改动了。结果是什么？","o":["XATO i xesh mos emas","区块链有效","XATO i zanjir uzilgan","什么都没有"],"a":0,"e":"nonce也包含在参与哈希的字符串中。"}]
   </script></div>
 </section>
 
@@ -923,8 +923,8 @@ if not xato:
       }
       var emp=win/N, th=nak(qq,z);
       function bar(lbl,v,c){return '<div>'+lbl+'</div><div class="a07-tr"><div class="a07-fl" style="width:'+(v*100).toFixed(1)+'%;background:'+c+'"></div></div><div>'+(v*100).toFixed(2)+' %</div>'}
-      q('.a07-res').innerHTML='<div class="a07-bars">'+bar('Monte-Karlo',emp,'var(--warn)')+bar('Nakamoto bahosi',th,'var(--accent)')+'</div><div class="a07-race">'+sample.s.slice(0,120).map(function(x){return '<span style="background:'+(x?'var(--bad)':'var(--ok)')+'" title="'+(x?'hujumchi bloki':'halol blok')+'"></span>'}).join('')+'</div>';
-      q('.a07-o1').textContent='q = '+(qq*100)+' %, z = '+z+': hujumchi '+N+' poygadan '+win+' tasida yetib oldi.\nBirinchi poyga ('+(sample.ok?'hujumchi yutdi':'诚信的网络被吞了')+'): yashil — halol blok, qizil — hujumchi bloki.\nEslatma: Nakamoto hujumchi bloklarini Puasson taqsimoti bilan taxminlagan; aniq jarayon (simulyatsiya) biroz yuqoriroq ehtimol berishi mumkin.';
+      q('.a07-res').innerHTML='<div class="a07-bars">'+bar('Monte-Karlo',emp,'var(--warn)')+bar('中本聪的估计',th,'var(--accent)')+'</div><div class="a07-race">'+sample.s.slice(0,120).map(function(x){return '<span style="background:'+(x?'var(--bad)':'var(--ok)')+'" title="'+(x?'攻击者的区块':'诚实区块')+'"></span>'}).join('')+'</div>';
+      q('.a07-o1').textContent='q = '+(qq*100)+' %, z = '+z+': hujumchi '+N+' 场竞赛中 '+win+' 次追上了。\n第一次竞赛（'+(sample.ok?'hujumchi yutdi':'诚实网络获胜')+'）：绿色——诚实区块，红色——攻击者区块。\n注：中本聪用泊松分布近似攻击者的出块；精确过程（模拟）可能给出略高的概率。';
     });
     var faulty={};
     function drawB(){
@@ -933,14 +933,14 @@ if not xato:
         for(var j=i+1;j<n;j++){var b=-Math.PI/2+2*Math.PI*j/n;h+='<line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+(cx+R*Math.cos(b)).toFixed(1)+'" y2="'+(cy+R*Math.sin(b)).toFixed(1)+'" stroke="#22E3A0" stroke-opacity=".12"/>';}}
       for(i=0;i<n;i++){var a2=-Math.PI/2+2*Math.PI*i/n, x2=cx+R*Math.cos(a2), y2=cy+R*Math.sin(a2), f=!!faulty[i];
         h+='<g data-i="'+i+'"><circle cx="'+x2.toFixed(1)+'" cy="'+y2.toFixed(1)+'" r="17" fill="'+(f?'#FB718533':'#22E3A022')+'" stroke="'+(f?'#FB7185':'#22E3A0')+'" stroke-width="2"/><text x="'+x2.toFixed(1)+'" y="'+(y2+4).toFixed(1)+'" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="'+(f?'#FB7185':'#22E3A0')+'">'+(f?'B':'')+(i+1)+'</text></g>';}
-      h+='<text x="150" y="155" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#A7B4BC">tugunni bosing</text>';
+      h+='<text x="150" y="155" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#A7B4BC">点击节点</text>';
       sv.innerHTML=h;
       var f=0;for(i=0;i<n;i++)if(faulty[i])f++;
       var fm=Math.floor((n-1)/3), Q=2*fm+1, inter=2*Q-n-f, live=n-f;
       q('.a07-o2').textContent='n = '+n+', Vizantiya tugunlari f = '+f+'\nf_max = ⌊(n − 1)/3⌋ = '+fm+', kvorum Q = 2·f_max + 1 = '+Q+'\n'+
-        'Xavfsizlik (safety): ikki kvorum kesishmasidagi halol tugunlar ≥ 2Q − n − f = '+inter+(inter>=1?' ≥ 1':' < 1')+' → '+(inter>=1?'✓ 不能做出双重决定':'说谎者可以向两组不同的人分别表示ha，证明两个不同的区块.')+'\n'+
-        'Jonlilik (liveness): halol tugunlar n − f = '+live+(live>=Q?' ≥ ':' < ')+'Q = '+Q+' → '+(live>=Q?'✓系统可以接收新的块':'不能达成配额，系统停机')+'\n'+
-        (f>fm?'Xulosa: f > f_max — PBFT kafolatlari endi amal qilmaydi.':'总结：f ≤ f_max  PBFT 的安全运行.');
+        '安全性（safety）：两个法定人数交集中的诚实节点 ≥ 2Q − n − f = '+inter+(inter>=1?' ≥ 1':' < 1')+' → '+(inter>=1?'✓ 不会通过两个不同的决定':'✗ 说谎者可以对两组节点分别说“同意”，使两个不同的区块都被确认')+'\n'+
+        '活性（liveness）：诚实节点 n − f = '+live+(live>=Q?' ≥ ':' < ')+'Q = '+Q+' → '+(live>=Q?'✓ 系统可以接受新区块':'✗ 无法达到法定人数，系统停止运行')+'\n'+
+        (f>fm?'Xulosa: f > f_max — PBFT kafolatlari endi amal qilmaydi.':'结论：f ≤ f_max——PBFT安全运行。');
     }
     q('.a07-sv').addEventListener('click',function(e){var g=e.target.closest('g[data-i]');if(!g)return;var i=+g.getAttribute('data-i');faulty[i]=!faulty[i];drawB();});
     q('.a07-n').addEventListener('change',function(){faulty={};drawB();});
@@ -949,9 +949,9 @@ if not xato:
   })();
   </script>
   <div class="w-trials" data-title="在实验室中做出预测"><script type="application/json">
-  [{"t":"Tasdiqlar ko‘paysa","task":"<p>1-panel: q = 25 %. Avval z = 1, keyin z = 6 bilan ishga tushiring.</p>","predict":{"q":"攻击的成功将会有什么不同？","o":["显著下降 （从几十% 到几个百分点）","Deyarli o‘zgarmaydi","Oshadi","绝对等于零"],"a":0},"result":"z = 1 da taxminan har ikkinchi poyga, z = 6 da esa bir necha foiz (Nakamoto bahosi ≈ 5 %).","why":"当攻击者落后z个街区时，其追赶的可能性会减少 （q/p） ^ z."},
-   {"t":"q yarimga yaqinlashsa","task":"<p>q = 45 %, z = 10.</p>","predict":{"q":"Natija?","o":["尽管经过多次验证 ，攻击往往是成功的","攻击几乎不可能","Aniq 50 %","0 %"],"a":0},"result":"Ehtimol 60–70 % atrofida.","why":"q/p = 0,82 — 1 ga yaqin, shuning uchun ortda qolish deyarli «unutiladi». Taqsimlanganlik yo‘qolsa, tasdiqlar ham yordam bermaydi."},
-   {"t":"Uchinchi yolg‘onchi","task":"<p>2-panel: n = 7. Ikki tugunni, keyin uchinchisini Vizantiya qiling.</p>","predict":{"q":"什么时候会有安全漏洞？","o":["3-tugun qo‘shilganda","1-tugundayoq","Hech qachon","只有7个"],"a":0},"result":"f = 3 &gt; f_max = 2 — xavfsizlik va jonlilik buziladi.","why":"n = 7 uchun 2Q − n − f = 10 − 7 − 3 = 0: kvorumlar kesishmasida birorta ham halol tugun kafolatlanmaydi."}]
+  [{"t":"当确认数增加时","task":"<p>面板1：q = 25%。先用z = 1运行，再用z = 6运行。</p>","predict":{"q":"攻击成功率会怎样变化？","o":["急剧下降（从百分之几十降到百分之几）","几乎没有变化","反而增加","恰好变为零"],"a":0},"result":"z = 1时大约每两场竞赛成功一次，z = 6时只有百分之几（中本聪的估计 ≈ 5%）。","why":"攻击者落后z个区块后，追上的概率按(q/p)^z递减。"},
+   {"t":"q yarimga yaqinlashsa","task":"<p>q = 45 %, z = 10.</p>","predict":{"q":"Natija?","o":["即使确认数很多，攻击仍经常成功","攻击几乎不可能成功","恰好 50 %","0 %"],"a":0},"result":"概率大约在 60–70 %。","why":"q/p = 0.82接近1，所以落后几乎会被“忘掉”。一旦失去去中心化，确认数也无济于事。"},
+   {"t":"第三个说谎者","task":"<p>面板2：n = 7。先把两个节点设为拜占庭节点，再设第三个。</p>","predict":{"q":"安全性何时被破坏？","o":["加入第3个时","1-tugundayoq","从不","只有当它们达到7个时"],"a":0},"result":"f = 3 &gt; f_max = 2——安全性和活性都被破坏。","why":"当n = 7时，2Q − n − f = 10 − 7 − 3 = 0：无法保证法定人数交集中有任何一个诚实节点。"}]
   </script></div>
 
   <div class="w-py" id="py-5" data-title="6. 选择最重链" data-stdin="2\nhalol 2 2 2 2 2\nhujumchi 3 3" data-rows="12" data-desc="输入：分叉数 k，接着是 k 行“nom d1 d2 …”（各区块的难度）。区块工作量为 16^d。对每个分叉输出“nom: m blok, ish=W”，最后输出“Tanlandi: nom”（工作量最大者；相等时取名称字母顺序靠前者）。">
@@ -1074,9 +1074,9 @@ else:
     print("Baho: PAST")
   </script></div>
   <div class="w-quiz" data-title="10. 改进措施"><script type="application/json">
-  [{"q":"毕业证书表中最关键的缺陷是什么？","o":["交易未签署 ，可以添加假记录","每天挖掘一个区块","SHA-256 ishlatiladi","有 4 个节点"],"a":0,"e":"如果不能证明谁添加了标记，那么完整性也就没有意义：假标志将会不变."},
-   {"q":"对于一个特定的财团，哪个共识是最合适的？","o":["PBFT","Ochiq PoW","Konsensussiz","仅限单架 （尽管预计会出现维桑蒂亚式故障）"],"a":0,"e":"没有特定的节点，有决定性的终极性，没有能量消耗."},
-   {"q":"我应该写些什么？","o":["毕业证档案的哈希和大学签名","学生的全部个人信息","学位的PDF文件","Talaba paroli"],"a":0,"e":"Xesh tekshirishga yetarli va shaxsiy ma’lumotni oshkor qilmaydi; blokcheyndan ma’lumotni o‘chirib bo‘lmaydi."}]
+  [{"q":"毕业证书登记链中最严重的缺陷是什么？","o":["交易没有签名——可以添加伪造记录","每天挖出一个区块","使用了SHA-256","有4个节点"],"a":0,"e":"如果无法证明记录是谁添加的，完整性也就毫无意义：伪造记录会变得“不可篡改”。"},
+   {"q":"对于参与者身份已知的联盟链，哪种共识更合适？","o":["PBFT","Ochiq PoW","Konsensussiz","只用Raft（即使预期存在拜占庭故障）"],"a":0,"e":"节点已知、确定性终局、不消耗能源。"},
+   {"q":"应当向登记链写入什么？","o":["毕业证文件的哈希和大学的签名","学生的全部个人信息","毕业证的PDF文件","学生密码"],"a":0,"e":"哈希足以完成核验且不泄露个人信息；区块链上的数据无法删除。"}]
   </script></div>
 </section>
 
@@ -1147,11 +1147,11 @@ else:
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"d = 3 da bitta xeshning mos kelish ehtimoli?","o":["1/4096","1/3","1/256","1/65536"],"a":0,"e":"16⁻³ = 1/4096."},
-   {"q":"正确的验证顺序是什么？","o":["复杂度 → 前一个值的哈希重算","仅使用前一个缓冲","复杂度 → 签名 → 没有","只有块数"],"a":0,"e":"每一次检查都会发现攻击者的下一个隐藏步骤."},
-   {"q":"在解脱过程中，节点会选择哪个链？","o":["最多个链的总值","始终使用最多块链","永远的第一眼","Tasodifiyni"],"a":0,"e":"这是一条最艰难的链路."},
+  [{"q":"当d = 3时，单个哈希符合条件的概率是多少？","o":["1/4096","1/3","1/256","1/65536"],"a":0,"e":"16⁻³ = 1/4096."},
+   {"q":"验证器检查的正确顺序是什么？","o":["重算哈希 → 难度 → 与前一哈希的链接","只检查前一哈希","难度 → 签名 → 无其他检查","只检查区块数量"],"a":0,"e":"每项检查都能截住攻击者下一步的“掩盖”动作。"},
+   {"q":"发生分叉时节点选择哪条链？","o":["累计工作量最大的链","永远选区块最多的链","永远选最先看到的链","Tasodifiyni"],"a":0,"e":"最重链规则。"},
    {"q":"n = 13 tugunli PBFT nechta Vizantiya tuguniga chidaydi?","o":["4","3","6","13"],"a":0,"e":"⌊12/3⌋ = 4, kvorum 9."},
-   {"q":"在K的Nonce区间中，平均加速度是多少？","o":["≈ K","总是大于显数K","1","K²"],"a":0,"e":"在特定的经验中，运气可能是多或少，平均约为K."}]
+   {"q":"把nonce范围分给K个工作进程时，平均加速比是多少？","o":["≈ K","总是严格大于K","1","K²"],"a":0,"e":"单次实验中可能因运气偏高或偏低，但平均 ≈ K。"}]
   </script></div>
 </section>
 
@@ -1174,7 +1174,7 @@ else:
   <p>课程大纲中的自主学习题目（6 学时）：<b>“并行算法的设计与问题并行化方法”</b>。</p>
   <p>请结合本次实践课完成：针对你所在变体的区块链应用，(1) 画出节点示意图并选择共识机制（说明理由）；(2) 合并课上任务 3 和任务 4 的程序，用自己的数据构建 5 个区块的链，并在验证器中展示 3 种篡改；(3) 为链验证或挖矿任务设计并行化方案：划分方式（轮流或区间）、通信（找到后停止）、负载均衡、Amdahl 估算；(4) 仿照表 7.5 填写评估表。</p>
   <div class="w-variant" data-title="个人任务：区块链应用"><script type="application/json">
-  ["大学文凭目录 （5所大学）","药物批发的跟踪 （制造商，仓库，药房）","棉花集团供应链","汽车行驶历史 （STO和YHBB）","银行间清算联盟","SIEM日志整体 （3个SOC）","学生委员会选举","房地产 кадастр记录","版权时间标志 （音乐工作室）","电力P2P交易 （社区太阳能板）","实验室分析结果 （诊所）","国家采购招标报价"]
+  ["大学毕业证登记链（5所大学）","药品批次追踪（生产商、仓库、药店）","棉花产业集群的供应链","汽车行驶里程记录（汽修站与交警部门）","银行间清算联盟","SIEM日志完整性（3个SOC）","学生会选举","不动产地籍记录","版权时间戳（音乐工作室）","电力P2P交易（社区太阳能板）","化验结果登记链（诊所）","政府采购投标书"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1371,7 +1371,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1385,7 +1385,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1406,7 +1406,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1517,7 +1517,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

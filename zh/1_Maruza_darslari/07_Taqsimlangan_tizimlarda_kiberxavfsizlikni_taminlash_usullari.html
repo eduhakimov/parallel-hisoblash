@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "pth", "title": "分布式系统中保障网络安全的方法、服务水平协议（SLA）及其他网络安全规范性文件", "lead": "一个银行应用的背后是数十个微服务、多个数据中心和一家云服务商。它们通过不可信的网络相互通信，任何一个都可能随时故障。本讲你将学习如何保护分布式系统、如何证明消息在途中未被篡改、如何与服务商签订“应运行多长时间、出故障由谁负责”的协议（SLA），以及规范这些工作的法律和标准。", "duration": "2 个学时（80 分钟）", "goals": ["解释分布式系统特有的安全需求与问题（部分故障、不可信网络、巨大的攻击面、拜占庭故障）", "区分哈希、MAC（HMAC）和数字签名，并解释TLS/mTLS如何保证消息的机密性、完整性和防重放", "在模拟器中测试MITM攻击，并证明加密并不保证完整性", "列举SLA的类型和组成部分，并把可用性百分比换算成年停机时间以及RTO/RPO、MTTR指标", "计算复制（并联冗余）如何提高系统可用性", "区分《网络安全法》、ISO/IEC 27001、NIST CSF等规范性文件以及内部安全文件的层级"], "plan": ["分布式系统中的网络安全概念、安全需求与主要问题", "分布式系统中的安全通信，保证消息完整性与机密性的方法", "服务级别协议（SLA）及其类型、组成部分和在安全中的作用", "规范网络安全的标准、法律要求及其他网络安全文件"], "file": "07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "pth", "title": "分布式系统中保障网络安全的方法、服务水平协议（SLA）及其他网络安全规范性文件", "lead": "一个银行应用的背后是数十个微服务、多个数据中心和一家云服务商。它们通过不可信的网络相互通信，任何一个都可能随时故障。本讲你将学习如何保护分布式系统、如何证明消息在途中未被篡改、如何与服务商签订“应运行多长时间、出故障由谁负责”的协议（SLA），以及规范这些工作的法律和标准。", "duration": "2课时（80分钟）", "goals": ["解释分布式系统特有的安全需求与问题（部分故障、不可信网络、巨大的攻击面、拜占庭故障）", "区分哈希、MAC（HMAC）和数字签名，并解释TLS/mTLS如何保证消息的机密性、完整性和防重放", "在模拟器中测试MITM攻击，并证明加密并不保证完整性", "列举SLA的类型和组成部分，并把可用性百分比换算成年停机时间以及RTO/RPO、MTTR指标", "计算复制（并联冗余）如何提高系统可用性", "区分《网络安全法》、ISO/IEC 27001、NIST CSF等规范性文件以及内部安全文件的层级"], "plan": ["分布式系统中的网络安全概念、安全需求与主要问题", "分布式系统中的安全通信，保证消息完整性与机密性的方法", "服务级别协议（SLA）及其类型、组成部分和在安全中的作用", "规范网络安全的标准、法律要求及其他网络安全文件"], "file": "07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"Taqsimlangan tizim","d":"Tarmoq orqali xabar almashuvchi va foydalanuvchiga yagona tizim bo‘lib ko‘rinadigan mustaqil kompyuterlar (tugunlar) to‘plami."},
-   {"t":"Nol ishonch (Zero Trust)","d":"Tarmoqdagi joylashuvi tufayli hech bir tugun yoki foydalanuvchiga avtomatik ishonilmaydi: har so‘rov alohida autentifikatsiya va avtorizatsiya qilinadi (NIST SP 800-207)."},
-   {"t":"MAC / HMAC","d":"Xabarni autentifikatsiya qilish kodi: umumiy maxfiy kalit bilan hisoblanadi va xabar yo‘lda o‘zgartirilmaganini hamda kalit egasidan kelganini isbotlaydi."},
-   {"t":"mTLS (o‘zaro TLS)","d":"Ikkala tomon ham sertifikat ko‘rsatadigan TLS. Mikroservislar orasidagi aloqada xizmatlarning bir-birini autentifikatsiya qilishi uchun ishlatiladi."},
-   {"t":"Qayta yuborish hujumi (replay)","d":"Ushlab olingan haqiqiy xabarni keyinroq qayta yuborish. Nonce, vaqt belgisi va ketma-ketlik raqamlari bilan to‘xtatiladi."},
-   {"t":"SLA","d":"Service Level Agreement — xizmat ko‘rsatuvchi va mijoz o‘rtasidagi xizmat sifati ko‘rsatkichlari, javobgarlik va kompensatsiyalar bo‘yicha rasmiy kelishuv."},
-   {"t":"Mavjudlik (availability)","d":"Xizmat ishlab turgan vaqt ulushi: A = ishlagan vaqt / umumiy vaqt yoki A = MTBF / (MTBF + MTTR)."},
-   {"t":"RTO / RPO","d":"RTO — nosozlikdan keyin xizmat tiklanishi kerak bo‘lgan maksimal vaqt; RPO — yo‘qotilishi mumkin bo‘lgan ma’lumotning maksimal «yoshi» (oxirgi zaxiradan beri)."},
-   {"t":"MTTR / MTBF","d":"MTTR — tiklashning o‘rtacha vaqti; MTBF — nosozliklar orasidagi o‘rtacha vaqt."},
-   {"t":"ISMS","d":"Axborot xavfsizligini boshqarish tizimi: siyosat, risklarni baholash, nazorat choralari va doimiy takomillashtirish (ISO/IEC 27001)."}
+   {"t":"分布式系统","d":"通过网络交换消息、在用户看来像一个统一系统的一组独立计算机（节点）。"},
+   {"t":"Nol ishonch (Zero Trust)","d":"任何节点或用户都不因其网络位置而被自动信任：每个请求都单独进行身份认证和授权（NIST SP 800-207）。"},
+   {"t":"MAC / HMAC","d":"消息认证码：用共享密钥计算，证明消息在途中未被篡改且来自密钥持有者。"},
+   {"t":"mTLS（双向TLS）","d":"通信双方都出示证书的TLS。用于微服务之间，让各服务相互认证身份。"},
+   {"t":"重放攻击（replay）","d":"把截获的真实消息稍后再次发送。可用nonce、时间戳和序列号阻止。"},
+   {"t":"SLA","d":"Service Level Agreement——服务提供方与客户就服务质量指标、责任和赔偿达成的正式协议。"},
+   {"t":"可用性（availability）","d":"服务正常运行时间所占比例：A = 运行时间 / 总时间，或 A = MTBF / (MTBF + MTTR)。"},
+   {"t":"RTO / RPO","d":"RTO是故障后服务必须恢复的最长时间；RPO是允许丢失数据的最大“时间跨度”（自上次备份起）。"},
+   {"t":"MTTR / MTBF","d":"MTTR是平均修复时间；MTBF是平均故障间隔时间。"},
+   {"t":"ISMS","d":"信息安全管理体系：方针、风险评估、控制措施和持续改进（ISO/IEC 27001）。"}
   ]
   </script></div>
 </section>
@@ -675,7 +675,7 @@ code{color:var(--accent)}
   <table><thead><tr><th>要求</th><th>在分布式系统中的含义</th><th>常用机制</th></tr></thead><tbody>
     <tr><td>机密性（confidentiality）</td><td>消息在节点间传输和存储时都不被外人窥见</td><td>TLS 1.3、磁盘加密、KMS</td></tr>
     <tr><td>完整性（integrity）</td><td>消息或副本在传输/存储过程中未被改动</td><td>HMAC、AEAD、数字签名、哈希链</td></tr>
-    <tr><td>Mavjudlik (availability)</td><td>即使部分节点失效，服务仍能运行</td><td>复制、负载均衡、DDoS 防护</td></tr>
+    <tr><td>可用性（availability）</td><td>即使部分节点失效，服务仍能运行</td><td>复制、负载均衡、DDoS 防护</td></tr>
     <tr><td>身份认证</td><td>每个节点、服务和用户确实是其声称的主体</td><td>mTLS 证书、Kerberos、OAuth 2.0 / OIDC 令牌</td></tr>
     <tr><td>授权</td><td>对每个请求单独检查权限</td><td>RBAC/ABAC、策略引擎、最小权限</td></tr>
     <tr><td>可追责性与不可否认性</td><td>能够证明谁做了什么</td><td>集中式不可篡改的审计日志、数字签名</td></tr>
@@ -695,10 +695,10 @@ code{color:var(--accent)}
   <p>矛盾之处在于：要保护分布式系统，防护本身也必须是分布式的。每个节点都在产生日志；一台服务器顺序分析根本忙不过来。因此 SIEM 和分布式 IDS 按 <b>map-reduce</b> 的思路工作：日志按键（如 IP 或用户）分片，各分片并行分析，再对结果做关联。自主学习主题“信息安全中的并行计算：IDS/IPS、SIEM 与网络监控”讲的正是这一点。</p>
 
   <div class="w-tf" data-title="快速检测：主题 7.1"><script type="application/json">
-  [{"s":"Zero Trust modelida ichki tarmoqdagi so‘rovlar avtomatik ishonchli hisoblanadi.","a":false,"e":"Aksincha: joylashuv ishonch manbai emas, har so‘rov tekshiriladi."},
-   {"s":"3 ta Vizantiya tuguniga chidash uchun kamida 10 ta tugun kerak.","a":true,"e":"n ≥ 3f + 1 = 3·3 + 1 = 10."},
-   {"s":"Taqsimlangan tizimda tugun javob bermasa, uning o‘chganini har doim aniq bilish mumkin.","a":false,"e":"Sekinlik, tarmoq uzilishi va o‘chish tashqaridan bir xil ko‘rinadi."},
-   {"s":"Loglarni kalit bo‘yicha bo‘laklab parallel tahlil qilish SIEM’ni masshtablashning asosiy usuli.","a":true,"e":"Map-reduce: bo‘laklash, parallel tahlil, birlashtirish."}]
+  [{"s":"在零信任模型中，内部网络中的请求自动被视为可信。","a":false,"e":"恰恰相反：所在位置不是信任依据，每个请求都要检查。"},
+   {"s":"要容忍3个拜占庭节点，至少需要10个节点。","a":true,"e":"n ≥ 3f + 1 = 3·3 + 1 = 10."},
+   {"s":"在分布式系统中，节点不响应时，总能准确判断它已经宕机。","a":false,"e":"响应缓慢、网络中断和宕机从外部看一模一样。"},
+   {"s":"按键把日志分区后并行分析，是扩展SIEM的主要方法。","a":true,"e":"Map-reduce：分区、并行分析、合并。"}]
   </script></div>
 </section>
 
@@ -771,54 +771,54 @@ code{color:var(--accent)}
       var pos=msg.indexOf('sum=')+4;
       if(r==='ochiq'){
         A='Yuborildi (ochiq):\n'+msg; var got=msg;
-        M='Hujumchi ko‘radi:\n'+msg+'\n\nMaxfiylik: YO‘Q';
-        if(h==='ozgart'){got=msg.replace('sum=100000','sum=900000');M+='\nO‘zgartirdi → '+got;}
+        M='攻击者看到：\n'+msg+'\n\n保密性：无';
+        if(h==='ozgart'){got=msg.replace('sum=100000','sum=900000');M+='\n篡改为 → '+got;}
         Bt='B qabul qildi:\n'+got+(h==='replay'?'\n(ikki marta)':'');
-        if(h==='ozgart'){ok=false;why='Summa 900 000 ga o‘zgardi va B buni sezmadi: yaxlitlik himoyasi yo‘q.';}
-        else if(h==='replay'){ok=false;why='To‘lov ikki marta bajarildi: takrorni aniqlash mexanizmi yo‘q.';}
-        else {ok=false;why='Xabar o‘zgarmadi, lekin hujumchi karta raqami va summani o‘qidi: maxfiylik buzildi.';}
+        if(h==='ozgart'){ok=false;why='金额被改成900 000而B毫无察觉：没有完整性保护。';}
+        else if(h==='replay'){ok=false;why='支付被执行了两次：没有识别重复的机制。';}
+        else {ok=false;why='消息没有被改动，但攻击者读到了卡号和金额：保密性遭到破坏。';}
       } else if(r==='xor'){
         var p=enc(msg), k=ks(p.length), c=xor(p,k);
         A='Ochiq matn:\n'+msg+'\nShifrmatn (hex):\n'+hex(c);
-        M='Hujumchi ko‘radi:\n'+hex(c)+'\n\nMaxfiylik: BOR';
-        if(h==='ozgart'){var d=('1'.charCodeAt(0))^('9'.charCodeAt(0)); c=c.slice(); c[pos]^=d; M+='\nBir baytni XOR qildi: c['+pos+'] ^= 0x'+d.toString(16)+'\n(«1» ⊕ «9» farqi; kalitni bilish shart emas!)';}
+        M='攻击者看到：\n'+hex(c)+'\n\n保密性：有';
+        if(h==='ozgart'){var d=('1'.charCodeAt(0))^('9'.charCodeAt(0)); c=c.slice(); c[pos]^=d; M+='\nBir baytni XOR qildi: c['+pos+'] ^= 0x'+d.toString(16)+'\n（“1” ⊕ “9”的差值；无需知道密钥！）';}
         var got=dec(xor(c,k));
         Bt='B shifrni ochdi:\n'+got+(h==='replay'?'\n(ikki marta)':'');
-        if(h==='ozgart'){ok=false;why='Bit almashtirish (bit-flipping) hujumi: shifrlash MACsiz yaxlitlikni kafolatlamaydi. B «sum=900000» ni haqiqiy deb qabul qildi.';}
-        else if(h==='replay'){ok=false;why='Shifrlangan xabarni ham qayta yuborish mumkin: B uni ikkinchi marta bajardi.';}
-        else why='Hujumchi faqat tasodifiy ko‘rinadigan baytlarni ko‘rdi — maxfiylik saqlandi.';
+        if(h==='ozgart'){ok=false;why='比特翻转（bit-flipping）攻击：没有MAC的加密不能保证完整性。B把“sum=900000”当成了真的。';}
+        else if(h==='replay'){ok=false;why='加密消息同样可以被重发：B把它执行了第二次。';}
+        else why='攻击者只看到貌似随机的字节——保密性得以保持。';
       } else if(r==='hmac'){
         var mac=hmac(KEY,msg), got=msg;
         A='Xabar:\n'+msg+'\nHMAC:\n'+mac;
-        M='Hujumchi ko‘radi:\n'+msg+'\nMAC: '+mac.slice(0,24)+'…\n\nMaxfiylik: YO‘Q';
-        if(h==='ozgart'){got=msg.replace('sum=100000','sum=900000');M+='\nO‘zgartirdi → sum=900000\n(MAC ni qayta hisoblay olmaydi — kalit yo‘q)';}
+        M='攻击者看到：\n'+msg+'\nMAC: '+mac.slice(0,24)+'…\n\n保密性：无';
+        if(h==='ozgart'){got=msg.replace('sum=100000','sum=900000');M+='\n篡改为 → sum=900000\n（无法重新计算MAC——没有密钥）';}
         var chk=hmac(KEY,got);
-        Bt='B hisobladi:\n'+chk+'\nKelgan MAC bilan mos: '+(chk===mac?'HA':'YO‘Q');
-        if(h==='ozgart'){ok=true;why='B o‘zgartirishni aniqladi va xabarni rad etdi: yaxlitlik himoyalangan. Lekin xabarni hujumchi o‘qidi.';}
-        else if(h==='replay'){ok=false;why='Qayta yuborilgan xabarning MAC i to‘g‘ri — B uni yana bajardi! HMAC o‘zi takrordan himoya qilmaydi: nonce, vaqt belgisi yoki ketma-ketlik raqamini tekshirish kerak.';}
-        else {ok=false;why='Xabar o‘zgarmadi va autentifikatsiya qilindi, lekin ochiq matn — maxfiylik yo‘q.';}
+        Bt='B计算得到：\n'+chk+'\n与收到的MAC一致： '+(chk===mac?'HA':'否');
+        if(h==='ozgart'){ok=true;why='B发现了篡改并拒收消息：完整性受到保护。但攻击者读到了消息内容。';}
+        else if(h==='replay'){ok=false;why='重发消息的MAC是正确的——B又执行了一次！HMAC本身不能防重放：必须检查nonce、时间戳或序列号。';}
+        else {ok=false;why='消息未被改动且通过了认证，但它是明文——没有保密性。';}
       } else {
         var p2=enc(msg), k2=ks(p2.length), c2=xor(p2,k2), tag=hmac(KEY,'17|'+hex(c2));
         A='Shifrmatn:\n'+hex(c2).slice(0,48)+'…\nTeg (MAC): '+tag.slice(0,24)+'…\nseq = 17';
-        M='Hujumchi ko‘radi:\nshifrmatn + teg\n\nMaxfiylik: BOR';
-        if(h==='ozgart'){c2=c2.slice();c2[pos]^=('1'.charCodeAt(0))^('9'.charCodeAt(0));M+='\nBaytni o‘zgartirdi';}
+        M='攻击者看到：\n密文 + 标签\n\n保密性：有';
+        if(h==='ozgart'){c2=c2.slice();c2[pos]^=('1'.charCodeAt(0))^('9'.charCodeAt(0));M+='\n改动了一个字节';}
         var tag2=hmac(KEY,'17|'+hex(c2));
-        Bt='B tegni tekshirdi: '+(tag2===tag?'mos':'MOS EMAS');
-        if(h==='ozgart'){Bt+='\nXabar rad etildi, ulanish uziladi';ok=true;why='Teg (MAC) mos kelmadi — shifrni ochishga ham urinilmadi. AEAD aynan shunday ishlaydi.';}
-        else if(h==='replay'){Bt+='\nseq=17 allaqachon qabul qilingan → RAD';ok=true;why='Teg to‘g‘ri, lekin ketma-ketlik raqami takrorlandi — replay aniqlandi.';}
-        else {Bt+='\nOchildi: '+msg;ok=true;why='Maxfiylik, yaxlitlik va takrordan himoya — uchalasi bor.';}
+        Bt='B tegni tekshirdi: '+(tag2===tag?'mos':'不一致');
+        if(h==='ozgart'){Bt+='\n消息被拒收，连接断开';ok=true;why='标签（MAC）不匹配——连解密都不尝试。AEAD正是这样工作的。';}
+        else if(h==='replay'){Bt+='\nseq=17 allaqachon qabul qilingan → RAD';ok=true;why='标签正确，但序列号重复——检测到重放。';}
+        else {Bt+='\nOchildi: '+msg;ok=true;why='保密性、完整性和防重放——三者齐备。';}
       }
       w.querySelector('.m07-a').innerHTML='<b>Tugun A</b>'; w.querySelector('.m07-a').appendChild(document.createTextNode(A));
       w.querySelector('.m07-m').innerHTML='<b>Hujumchi M</b>'; w.querySelector('.m07-m').appendChild(document.createTextNode(M));
       w.querySelector('.m07-b').innerHTML='<b>Tugun B</b>'; w.querySelector('.m07-b').appendChild(document.createTextNode(Bt));
-      var v=w.querySelector('.m07-v'); v.className='m07-v '+(ok?'ok':'bad'); v.textContent=(ok?'✓ Himoya ishladi. ':'✗ Hujum muvaffaqiyatli. ')+why;
+      var v=w.querySelector('.m07-v'); v.className='m07-v '+(ok?'ok':'bad'); v.textContent=(ok?'✓ 防护生效。 ':'✗ Hujum muvaffaqiyatli. ')+why;
     });
   })();
   </script>
   <div class="w-trials" data-title="在实验室中做出预测"><script type="application/json">
-  [{"t":"Shifr bor, MAC yo‘q","task":"<p>«Shifrlash, MACsiz» + «Summani o‘zgartirish» ni tanlang.</p>","predict":{"q":"B o‘zgarishni sezadimi?","o":["Yo‘q, 900000 ni qabul qiladi","Ha, shifr ochilmaydi","Ha, xabar buziladi va o‘qib bo‘lmaydi","Hujumchi kalitsiz hech narsa qilolmaydi"],"a":0},"result":"B «sum=900000» ni oladi.","why":"Oqimli shifrda shifrmatn biti o‘zgarsa, ochiq matnning aynan o‘sha biti o‘zgaradi. Ochiq matn tuzilmasini bilgan hujumchi kalitsiz ham «nishonga» tegadi."},
-   {"t":"HMAC va replay","task":"<p>«HMAC» + «Qayta yuborish» ni tanlang.</p>","predict":{"q":"Natija?","o":["B to‘lovni ikkinchi marta bajaradi","B rad etadi, chunki MAC xato","Hujumchi MAC ni o‘zgartirishi kerak","Xabar shifrlanadi"],"a":0},"result":"MAC to‘g‘ri — xabar qabul qilinadi.","why":"MAC xabar mazmunini tasdiqlaydi, uning «yangiligini» emas. Takrordan himoya uchun nonce, vaqt oynasi yoki ketma-ketlik raqami kerak."},
-   {"t":"TLS uslubi","task":"<p>«TLS uslubi» + istalgan hujum.</p>","predict":{"q":"Qaysi hujum o‘tadi?","o":["Hech biri","仅监听","Faqat replay","Faqat o‘zgartirish"],"a":0},"result":"Uchala hujum ham to‘xtatildi.","why":"AEAD maxfiylik va yaxlitlikni, ketma-ketlik raqami esa takrorni to‘sadi. TLS 1.3 aynan shu kombinatsiyani beradi."}]
+  [{"t":"有加密，无MAC","task":"<p>选择“加密、无MAC”+“篡改金额”。</p>","predict":{"q":"B能发现改动吗？","o":["不能，它会接受900000","是的，密文无法被破解","能，消息损坏后无法读取","没有密钥攻击者毫无办法"],"a":0},"result":"B收到的是“sum=900000”。","why":"在流密码中，密文某一位改变，明文的同一位就随之改变。知道明文结构的攻击者无需密钥也能命中“目标”。"},
+   {"t":"HMAC与重放","task":"<p>选择“HMAC”+“重发”。</p>","predict":{"q":"Natija?","o":["B会把支付再执行一次","B会因MAC错误而拒收","攻击者必须修改MAC","消息会被加密"],"a":0},"result":"MAC正确——消息被接受。","why":"MAC只证实消息内容，不证实其“新鲜性”。防重放需要nonce、时间窗口或序列号。"},
+   {"t":"TLS 方式","task":"<p>“TLS 方式”+ 任意攻击。</p>","predict":{"q":"哪种攻击能得逞？","o":["Hech biri","仅监听","只有重放","只有篡改"],"a":0},"result":"三种攻击全部被阻止。","why":"AEAD提供保密性和完整性，序列号则挡住重放。TLS 1.3提供的正是这一组合。"}]
   </script></div>
 
   <h3>TLS 1.3 与 mTLS</h3>
@@ -934,8 +934,8 @@ for i in range(1, n + 1):
   <script>
   (function(){
     var w=document.getElementById('m07-sla'); if(!w) return;
-    var T=[['Veb (frontend)',1,'99.5'],['Ilova (API)',1,'99.5'],['Baza (DB)',1,'99.9']];
-    w.querySelector('.m07-g').innerHTML=T.map(function(t,i){return '<div class="m07-t"><b>'+t[0]+'</b><label>Replikalar <select data-i="'+i+'" data-k="n"><option>1</option><option>2</option><option>3</option></select></label><label>Bitta replika <select data-i="'+i+'" data-k="a"><option value="99">99 %</option><option value="99.5">99,5 %</option><option value="99.9">99,9 %</option></select></label></div>'}).join('');
+    var T=[['Veb (frontend)',1,'99.5'],['应用程序（API）',1,'99.5'],['Baza (DB)',1,'99.9']];
+    w.querySelector('.m07-g').innerHTML=T.map(function(t,i){return '<div class="m07-t"><b>'+t[0]+'</b><label>副本 <select data-i="'+i+'" data-k="n"><option>1</option><option>2</option><option>3</option></select></label><label>Bitta replika <select data-i="'+i+'" data-k="a"><option value="99">99 %</option><option value="99.5">99,5 %</option><option value="99.9">99,9 %</option></select></label></div>'}).join('');
     w.querySelectorAll('select[data-i]').forEach(function(s){var t=T[+s.getAttribute('data-i')];s.value=s.getAttribute('data-k')==='n'?String(t[1]):t[2];});
     function fmt(h){if(h>=24)return (h/24).toFixed(2)+' kun';if(h>=1)return h.toFixed(2)+' soat';if(h*60>=1)return (h*60).toFixed(1)+' daqiqa';return (h*3600).toFixed(0)+' soniya'}
     function calc(){
@@ -944,8 +944,8 @@ for i in range(1, n + 1):
       var slo=+w.querySelector('.m07-slo').value, down=(1-A)*8760;
       var o=w.querySelector('.m07-o');
       o.innerHTML='<span class="m07-big"></span>\n';
-      o.querySelector('.m07-big').textContent='Tizim: '+(A*100).toFixed(4)+' %';
-      o.appendChild(document.createTextNode(lines.join('\n')+'\nYillik kutilgan to‘xtash: '+fmt(down)+'\nSLO '+slo+' % ruxsat beradi: '+fmt((1-slo/100)*8760)+'\n'+(A*100>=slo?'✓ Arxitektura SLO ni qondiradi (nosozliklar mustaqil bo‘lsa).':'✗ SLO bajarilmaydi: eng zaif qatlamga replika qo‘shing.')));
+      o.querySelector('.m07-big').textContent='系统： '+(A*100).toFixed(4)+' %';
+      o.appendChild(document.createTextNode(lines.join('\n')+'\n预计年停机时间： '+fmt(down)+'\nSLO '+slo+' %允许： '+fmt((1-slo/100)*8760)+'\n'+(A*100>=slo?'✓ 架构满足SLO（前提是故障相互独立）。':'✗ 未达到SLO：请给最薄弱的层增加副本。')));
     }
     w.addEventListener('change',calc); calc();
   })();
@@ -1032,10 +1032,10 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
   </figure>
   <p>分布式系统最常需要的文件有：信息安全策略、访问控制策略、密码与密钥标准、事件响应计划（IRP）、业务连续性与灾难恢复计划（BCP/DRP）、可接受使用政策（AUP）、与供应商签订的保密协议（NDA）和数据处理协议（DPA），以及 SLA。</p>
   <div class="w-match" data-title="文件及其作用"><script type="application/json">
-  [["Insidentga javob berish rejasi (IRP)","Hujum aniqlanganda kim, nima va qaysi tartibda qiladi"],["BCP / DRP","Katta nosozlikdan keyin xizmatni RTO/RPO doirasida tiklash"],["ISO/IEC 27001","ISMS ga sertifikatlanadigan talablar"],["NIST CSF 2.0","Govern–Identify–Protect–Detect–Respond–Recover freymvorki"],["DPA","Provayder shaxsga doir ma’lumotni qanday qayta ishlashi bo‘yicha kelishuv"],["«Kiberxavfsizlik to‘g‘risida»gi Qonun","Milliy darajada kiberxavfsizlik subyektlari va muhim infratuzilma himoyasi"]]
+  [["事件响应计划（IRP）","发现攻击时由谁、做什么、按什么顺序做"],["BCP / DRP","重大故障后在RTO/RPO范围内恢复服务"],["ISO/IEC 27001","可认证的ISMS要求"],["NIST CSF 2.0","Govern–Identify–Protect–Detect–Respond–Recover freymvorki"],["DPA","关于服务商如何处理个人数据的协议"],["《网络安全法》","国家层面的网络安全主体与关键基础设施保护"]]
   </script></div>
   <div class="w-order" data-title="将文件按从总体到具体的顺序排列"><script type="application/json">
-  ["Axborot xavfsizligi siyosati","Parollar va MFA standarti","Foydalanuvchi hisobini bloklash protsedurasi","Admin uchun «MFA ni yoqish» qadam-baqadam yo‘riqnomasi"]
+  ["信息安全策略","口令与MFA标准","Foydalanuvchi hisobini bloklash protsedurasi","面向管理员的“启用MFA”分步指南"]
   </script></div>
 </section>
 
@@ -1067,27 +1067,27 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
     <div><span class="e">:ik-server:</span><b>微服务</b>Service mesh用mTLS包裹所有服务间流量，并集中管理访问策略。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"HMAC inkor etmaslikni (non-repudiation) ta’minlaydi.","a":false,"e":"Kalit ikkala tomonda — kim yaratganini uchinchi tomonga isbotlab bo‘lmaydi. Buning uchun raqamli imzo kerak."},
-   {"s":"Ikkita 99 % li mustaqil replika birgalikda 99,99 % mavjudlik beradi.","a":true,"e":"1 − 0,01² = 0,9999."},
-   {"s":"SLO — bu shartnomaning o‘zi.","a":false,"e":"SLO — maqsadli qiymat; SLA — SLO lar va javobgarlik yozilgan shartnoma."},
-   {"s":"NIST CSF 2.0 da «Govern» funksiyasi qo‘shilgan.","a":true,"e":"2024-yilgi 2.0 versiyada boshqaruv (Govern) oltinchi funksiya sifatida qo‘shildi."},
-   {"s":"TLS 1.3 da ECDHE oldinga maxfiylikni ta’minlaydi.","a":true,"e":"Har sessiya uchun efemer kalit: server kaliti keyin o‘g‘irlansa ham eski trafik ochilmaydi."}]
+  [{"s":"HMAC能提供不可否认性（non-repudiation）。","a":false,"e":"双方都持有密钥——无法向第三方证明是谁生成的。这需要数字签名。"},
+   {"s":"两个各为99 %的独立副本合起来可提供99.99 %的可用性。","a":true,"e":"1 − 0,01² = 0,9999."},
+   {"s":"SLO就是合同本身。","a":false,"e":"SLO是目标值；SLA是写明SLO和责任的合同。"},
+   {"s":"NIST CSF 2.0增加了“Govern”功能。","a":true,"e":"2024年的2.0版把治理（Govern）作为第六项功能加入。"},
+   {"s":"TLS 1.3中的ECDHE提供前向保密。","a":true,"e":"每个会话使用临时密钥：即使服务器密钥日后被盗，旧流量也无法解开。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 7 结业测试"><script type="application/json">
-  [{"q":"Vizantiya nosozligining oddiy to‘xtash nosozligidan farqi?","o":["Tugun turli tugunlarga turlicha noto‘g‘ri ma’lumot berishi mumkin","Tugun shunchaki javob bermaydi","Faqat disk buziladi","Faqat tarmoq sekinlashadi"],"a":0,"e":"Vizantiya tuguni o‘zini noto‘g‘ri va izchilsiz tutadi."},
-   {"q":"Oqimli shifrlashda MAC bo‘lmasa, qaysi hujum mumkin?","o":["Bit almashtirish orqali ochiq matnni maqsadli o‘zgartirish","Kalitni darhol tiklash","Shifrni tezroq ochish","Hech qaysi"],"a":0,"e":"Shifrmatn biti o‘zgarsa, ochiq matnning o‘sha biti o‘zgaradi."},
-   {"q":"Qaysi mexanizm inkor etmaslikni ta’minlaydi?","o":["Raqamli imzo","HMAC","SHA-256 xesh","CRC32"],"a":0,"e":"Faqat imzo egasining shaxsiy kaliti bilan yaratiladi."},
-   {"q":"99,95 % mavjudlik yiliga qancha to‘xtashga ruxsat beradi?","o":["Taxminan 4,38 soat","8.76小时","52.6分钟","43.8小时"],"a":0,"e":"0,0005 × 8760 = 4,38 soat."},
-   {"q":"MTBF = 500 soat, MTTR = 5 soat. Mavjudlik taxminan?","o":["99,0 %","99,9 %","95 %","99,5 %"],"a":0,"e":"500 / 505 ≈ 0,990."},
-   {"q":"RPO nimani bildiradi?","o":["Yo‘qotilishi mumkin bo‘lgan ma’lumotning maksimal vaqt oralig‘i","Tiklashning maksimal vaqti","Nosozliklar orasidagi o‘rtacha vaqt","Javob berish vaqti"],"a":0,"e":"RPO — «qancha ma’lumotni yo‘qotishga rozimiz», RTO — «qancha vaqt to‘xtashga rozimiz»."},
-   {"q":"OLA bu…","o":["Tashkilot ichidagi bo‘limlar o‘rtasidagi kelishuv","Tashqi yetkazib beruvchi bilan shartnoma","Mijoz bilan SLA","ISO standarti"],"a":0,"e":"Operational Level Agreement — ichki kelishuv; tashqi — UC."},
-   {"q":"Takroriy xabar 10 replikali xizmatda nima uchun o‘tib ketishi mumkin?","o":["Ko‘rilgan nonce’lar har replikada alohida saqlansa","TLS ishlatilsa","Soatlar sinxron bo‘lsa","HMAC ishlatilsa"],"a":0,"e":"Takrorni aniqlash holati umumiy bo‘lishi kerak."},
-   {"q":"ISO/IEC 27001:2022 A ilovasida nechta nazorat chorasi bor?","o":["93","114","14","200"],"a":0,"e":"2022 versiyada 93 ta chora 4 mavzuga guruhlangan (2013 versiyada 114 ta edi)."},
-   {"q":"Zero Trust tamoyiliga mos keladigan amal?","o":["Har bir servislararo so‘rovni mTLS va token bilan tekshirish","Ichki tarmoqni to‘liq ishonchli deb hisoblash","Faqat perimetr xavfsizlik devori","Barcha servislarga bitta umumiy parol"],"a":0,"e":"Joylashuvdan qat’i nazar har so‘rov tekshiriladi."}]
+  [{"q":"拜占庭故障与普通的宕机故障有何区别？","o":["节点可能向不同节点给出不同的错误数据","节点只是没有响应","只是磁盘损坏","只是网络变慢"],"a":0,"e":"拜占庭节点的行为错误且前后不一。"},
+   {"q":"流加密若没有MAC，可能发生哪种攻击？","o":["通过翻转比特定向篡改明文","立即恢复密钥","更快地破解密码","都不是"],"a":0,"e":"密文某一位改变，明文的同一位也随之改变。"},
+   {"q":"哪种机制能提供不可否认性？","o":["数字签名","HMAC","SHA-256 xesh","CRC32"],"a":0,"e":"只能用签名者本人的私钥生成。"},
+   {"q":"99.95 %的可用性每年允许停机多久？","o":["约 4.38 小时","8.76小时","52.6分钟","43.8小时"],"a":0,"e":"0,0005 × 8760 = 4,38 soat."},
+   {"q":"MTBF = 500小时，MTTR = 5小时。可用性大约是？","o":["99,0 %","99,9 %","95 %","99,5 %"],"a":0,"e":"500 / 505 ≈ 0,990."},
+   {"q":"RPO表示什么？","o":["允许丢失数据的最大时间跨度","恢复所需的最长时间","故障之间的平均时间","响应时间"],"a":0,"e":"RPO是“能接受丢多少数据”，RTO是“能接受停多长时间”。"},
+   {"q":"OLA bu…","o":["组织内部各部门之间的协议","与外部供应商签订的合同","与客户签订的SLA","ISO 标准"],"a":0,"e":"Operational Level Agreement — ichki kelishuv; tashqi — UC."},
+   {"q":"为什么在有10个副本的服务中，重复消息可能蒙混过关？","o":["如果各副本分别保存已见过的nonce","如果使用 TLS","如果时钟是同步的","如果使用 HMAC"],"a":0,"e":"用于检测重放的状态必须共享。"},
+   {"q":"ISO/IEC 27001:2022 附录 A 中有多少项控制措施？","o":["93","114","14","200"],"a":0,"e":"2022版把93项控制措施归为4个主题（2013版有114项）。"},
+   {"q":"哪种做法符合 Zero Trust 原则？","o":["用mTLS和令牌核验每个服务间请求","把内部网络视为完全可信","只设边界防火墙","所有服务共用一个密码"],"a":0,"e":"无论位置如何，每个请求都要检查。"}]
   </script></div>
 </section>
 
@@ -1112,7 +1112,7 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
   <p>课程大纲中的自主学习主题（10学时）：<b>“GPU 与高性能计算技术在信息安全中的应用。分布式系统中的安全、容错与现代网络安全问题”</b>。</p>
   <p>与本文相关： （1） 架构图和可信度边界，用于您选择的分布式服务; （2） 每个通道的隐私/隐私/重复保护机制 （表格）; （3） 耐错性：对应数量，区域以及由任务 4 计算的可用性. （4） 服务SLA的安全条款 （至少有6个可测量条款）; （5） 为什么GPU的密码选择速度需要使用bcrypt/Argon2来存储密码.</p>
   <div class="w-variant" data-title="个人作业：分布式服务"><script type="application/json">
-  ["Universitet masofaviy ta’lim platformasi (LMS)","Shahar avtobuslari onlayn chipta va kuzatuv tizimi","Klinikalar tarmog‘ining elektron tibbiy karta xizmati","Onlayn to‘lov shlyuzi (savdo nuqtalari uchun API)","Bank mobil ilovasining mikroservisli backend’i","Davlat xizmatlari portaliga ulangan ariza qabul qilish tizimi","Logistika kompaniyasining yuk kuzatuv platformasi","Taksi chaqirish xizmati (haydovchi va yo‘lovchi ilovalari)","Elektron kutubxona va ilmiy maqolalar repozitoriysi","Aqlli uy qurilmalari (IoT) boshqaruv buluti","Videokuzatuv kameralari arxivini saqlash xizmati","Onlayn imtihon va proktoring tizimi"]
+  ["大学远程教学平台（LMS）","城市公交在线购票与追踪系统","连锁诊所的电子病历服务","在线支付网关（面向商户的API）","银行手机应用的微服务后端","接入政务服务门户的申请受理系统","物流公司的货物追踪平台","叫车服务（司机端和乘客端应用）","数字图书馆与学术论文库","智能家居设备（IoT）管理云","视频监控录像存储服务","在线考试与监考系统"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1310,7 +1310,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1324,7 +1324,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1456,7 +1456,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

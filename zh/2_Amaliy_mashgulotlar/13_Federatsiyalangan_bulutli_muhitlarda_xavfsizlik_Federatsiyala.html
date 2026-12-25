@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/13_Federatsiyalangan_bulutli_muhitlarda_xavfsizlik_Federatsiyala.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/13_Federatsiyalangan_bulutli_muhitlarda_xavfsizlik_Federatsiyala.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/13_Federatsiyalangan_bulutli_muhitlarda_xavfsizlik_Federatsiyala.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/13_Federatsiyalangan_bulutli_muhitlarda_xavfsizlik_Federatsiyala.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/13_Federatsiyalangan_bulutli_muhitlarda_xavfsizlik_Federatsiyala.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "pth", "title": "联邦云环境中的安全。学习联邦云环境的组成部分及其相互联系。分析多个云提供商之间资源和数据交换的安全性。学习联邦环境中的身份认证、授权和数据保护机制。识别并评估跨云协作中出现的安全问题", "lead": "今天你是虚构教育联盟“EduFed”的安全工程师，该联盟用统一身份把三家云服务商（本地数据中心、全球云和大学私有云）联合起来。你将绘制联盟组件和信任关系图，检查服务商之间的数据传输，在联邦令牌校验模拟器中抓出“伪造”令牌，并找出跨云协作中的隐藏信任路径。在Boss关卡中，你将用多个工作节点并行校验一次大型传输。", "duration": "2 个学时（80 分钟）", "goals": ["绘制联邦云各组成部分（IdP、服务提供方、代理、密钥管理、通信信道）及其信任关系图", "依据哈希清单和分级策略校验提供商之间的数据传输", "用程序实现对 SAML/OIDC 令牌的签名、iss、aud、exp、nonce 校验", "安全地把 IdP 组映射到本地角色，防止权限提升", "计算跨云信任关系的传递闭包，发现隐藏的信任路径", "将大规模传输分块，并行校验其完整性"], "plan": ["联邦云环境中的安全", "学习联邦云环境的组成部分及其相互关系", "分析多个云提供商之间资源与数据交换的安全性", "学习联邦环境中的身份认证、授权和数据保护机制", "识别并评估跨云协作中出现的安全问题"], "file": "13_Federatsiyalangan_bulutli_muhitlarda_xavfsizlik_Federatsiyala.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "pth", "title": "联邦云环境中的安全。学习联邦云环境的组成部分及其相互联系。分析多个云提供商之间资源和数据交换的安全性。学习联邦环境中的身份认证、授权和数据保护机制。识别并评估跨云协作中出现的安全问题", "lead": "今天你是虚构教育联盟“EduFed”的安全工程师，该联盟用统一身份把三家云服务商（本地数据中心、全球云和大学私有云）联合起来。你将绘制联盟组件和信任关系图，检查服务商之间的数据传输，在联邦令牌校验模拟器中抓出“伪造”令牌，并找出跨云协作中的隐藏信任路径。在Boss关卡中，你将用多个工作节点并行校验一次大型传输。", "duration": "2课时（80分钟）", "goals": ["绘制联邦云各组成部分（IdP、服务提供方、代理、密钥管理、通信信道）及其信任关系图", "依据哈希清单和分级策略校验提供商之间的数据传输", "用程序实现对 SAML/OIDC 令牌的签名、iss、aud、exp、nonce 校验", "安全地把 IdP 组映射到本地角色，防止权限提升", "计算跨云信任关系的传递闭包，发现隐藏的信任路径", "将大规模传输分块，并行校验其完整性"], "plan": ["联邦云环境中的安全", "学习联邦云环境的组成部分及其相互关系", "分析多个云提供商之间资源与数据交换的安全性", "学习联邦环境中的身份认证、授权和数据保护机制", "识别并评估跨云协作中出现的安全问题"], "file": "13_Federatsiyalangan_bulutli_muhitlarda_xavfsizlik_Federatsiyala.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"IdP （身份提供商）","d":"一个服务，可以通过用户身份验证提供一个认证 （或标记） 证明用户的身份."},
-   {"t":"SP / RP （服务提供商 / 信托方）","d":"基于 IdP 的用户服务系统：LMS，视频平台，计算集群."},
-   {"t":"SAML 2.0","d":"基于XML的联邦身份验证标准 （OASIS，2005）：IdP发送签名assertion."},
-   {"t":"OpenID连接 （OIDC）","d":"OAuth 2.0 ustiga qurilgan identifikatsiya qatlami: IdP imzolangan ID token (JWT) beradi. Mobil va veb ilovalarda keng tarqalgan."},
-   {"t":"索赔 （claims）： iss， aud， exp， nonce 这些","d":"iss — kim berdi; aud — kimga mo‘ljallangan; exp — qachongacha amal qiladi; nonce — bir martalik qiymat (qayta yuborishga qarshi)."},
-   {"t":"属性映射 （属性映射）","d":"将 IdP 发送的属性和组转换为服务中的本地角色. 错误映射会导致权限增加."},
-   {"t":"BYOK / HYOK","d":"带来/持有自己的密钥：客户端可以自行生成 （BYOK） 或完全保留 （HYOK） 的加密密钥，提供商无法独立打开数据."},
-   {"t":"Tranzitiv ishonch","d":"如果A信任B，那么B也会相信C. 在联邦中，这通常是未经规划的秘密路径."}
+   {"t":"IdP（Identity Provider）","d":"对用户进行认证并签发身份断言（assertion或令牌）的服务。"},
+   {"t":"SP / RP（服务提供方 / 依赖方）","d":"信任IdP断言并为用户提供服务的系统：LMS、视频平台、计算集群。"},
+   {"t":"SAML 2.0","d":"基于XML的联合认证标准（OASIS，2005）：IdP发送签名的“断言（assertion）”。"},
+   {"t":"OpenID Connect（OIDC）","d":"构建在OAuth 2.0之上的身份层：IdP签发带签名的ID令牌（JWT）。在移动和Web应用中很常见。"},
+   {"t":"声明（claims）：iss、aud、exp、nonce","d":"iss——签发者；aud——接收方；exp——有效期截止时间；nonce——一次性值（防重放）。"},
+   {"t":"属性映射（attribute mapping）","d":"把IdP发来的属性和组转换为服务本地角色的规则。映射错误会导致权限提升。"},
+   {"t":"BYOK / HYOK","d":"Bring / Hold Your Own Key：客户自行生成加密密钥（BYOK）或完全由自己保管（HYOK）——服务商无法自行解密数据。"},
+   {"t":"Tranzitiv ishonch","d":"若A信任B、B信任C，实际上A也会信任C。在联合身份中，这常是一条计划之外的隐藏路径。"}
   ]
   </script></div>
 </section>
@@ -680,10 +680,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout warn"><span class="ct">真实情况</span><p>在一种名为“Golden SAML”的攻击手法中，攻击者窃取 IdP 的令牌签名密钥，以任意用户的名义伪造断言——联邦中的所有服务都会把它当作真的。在 2020 年 SolarWinds 供应链攻击的调查中，就记录到了这一手法的使用。结论：IdP 签名密钥是联邦中最有价值的资产，必须保存在 HSM 中。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"如果代币的签名是正确的，则不需要验证 iss 和 aud.","a":false,"e":"签名是为了证明它的人，而不是我们是否信任."},
-   {"s":"这种方法可以用来抵御重播攻击.","a":true,"e":"一次使用的子是不接受第二次."},
-   {"s":"在HYOK模型中，提供商无法独立访问客户数据.","a":true,"e":"客户保留密钥，提供商仅存储加密的数据."},
-   {"s":"如果A信任B，而B相信C，这永远不会导致A信任C.","a":false,"e":"过渡信任是联合会中常见的隐藏路径."}]
+  [{"s":"只要令牌签名正确，就无需检查iss和aud。","a":false,"e":"签名只能确认“谁签的”，不能确认“发给谁”和“我们是否信任它”。"},
+   {"s":"nonce用于抵御重放（replay）攻击。","a":true,"e":"用过一次的nonce不会被第二次接受。"},
+   {"s":"在HYOK模式下，服务商无法自行解密客户数据。","a":true,"e":"密钥留在客户手中——服务商只保存加密后的数据。"},
+   {"s":"即使IdP A信任B、B又信任C，也绝不会导致A信任C。","a":false,"e":"传递信任是联合身份中常见的隐藏路径。"}]
   </script></div>
 </section>
 
@@ -720,10 +720,10 @@ code{color:var(--accent)}
 
   <h3>自主任务</h3>
   <div class="w-match" data-title="1. 组件及其安全任务"><script type="application/json">
-  [["EduFed IdP","提供用户身份验证 （MFA） 和签名代币"],["Federatsiya metama’lumotlari","可靠地交换 IDP 和 SP 的公钥和位置"],["Broker","Yukni provayderlarga taqsimlaydi; uning xizmat hisobi eng kam huquq bilan cheklanishi kerak"],["服务端 /客户端 KMS","在硬件保护下存储加密和签名钥匙 （BYOK/HYOK）"],["Provayderlararo kanal","数据传输使用TLS/IPsec加密，并通过哈希证明进行检查"],["Federatsiya SIEM’i","将所有提供商和IdP日志关联到一个单一的时间尺度"]]
+  [["EduFed IdP","对用户进行认证（MFA）并签发签名令牌"],["联合身份元数据","安全地交换IdP与SP的公钥和地址"],["Broker","在各服务商之间分配负载；其服务账户须限制为最小权限"],["HSM / 客户KMS","在硬件保护下保存加密与签名密钥（BYOK/HYOK）"],["运营商间链路","数据传输——用TLS/IPsec加密，并用哈希清单校验"],["联合SIEM","在统一时间轴上关联分析所有服务商与IdP的日志"]]
   </script></div>
   <div class="w-order" data-title="2. OIDC 授权码流程" data-desc="学生用 EduFed 账户登录 P2 上的视频平台。请把步骤按顺序排列。"><script type="application/json">
-  ["学生打开P2视频平台，将其转发到IP （使用client_id，redirect_uri，state，nonce）","学生在EduFed IdP进行登录 + MFA","IdP通过浏览器返回一次性授权码给 P2","P2服务器将代码直接发送到IdP的token地址并接收ID token","检查P2的ID代码：签名，iss，aud，exp，nonce","将P2属性映射到本地角色并登录"]
+  ["学生打开P2视频平台——它跳转到IdP（带client_id、redirect_uri、state、nonce）","学生在EduFed IdP完成登录 + MFA","IdP通过浏览器向P2返回一次性授权码","P2服务器把授权码直接发送到IdP的令牌端点，获取ID令牌","P2校验ID令牌：签名、iss、aud、exp、nonce","P2把属性映射为本地角色并建立会话"]
   </script></div>
 </section>
 
@@ -848,38 +848,38 @@ print(f"Ruxsat: {r}, taqiq: {t}")
   <script>
   (function(){
     var w=document.getElementById('a13-fed'); if(!w) return;
-    var CK=[['sig','imzo (alg = RS256, kalit IdP metama’lumotidan)'],['iss','iss 可靠的IdP列表'],['aud','aud = video-p2'],['exp','exp — muddat (±60 s)'],['nonce','nonce  一次性']];
+    var CK=[['sig','签名（alg = RS256，密钥来自IdP元数据）'],['iss','iss——受信任IdP列表'],['aud','aud = video-p2'],['exp','exp — 有效期（±60 s）'],['nonce','nonce——一次性']];
     var T=[
-      ['Haqiqiy token',null,{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'student',exp:'hozir + 10 daq',nonce:'n-7f3a'}],
-      ['Muddati o‘tgan','exp',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'student',exp:'hozir − 3 soat',nonce:'n-11b2'}],
-      ['其他服务','aud',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'lms-p1',sub:'talaba-1042',role:'student',exp:'hozir + 10 daq',nonce:'n-91c0'}],
-      ['Begona IdP','iss',{alg:'RS256',iss:'https://idp.hujumchi.example',aud:'video-p2',sub:'admin',role:'admin',exp:'hozir + 1 soat',nonce:'n-0001'}],
-      ['Rol o‘zgartirilgan','sig',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'admin (!)',exp:'hozir + 10 daq',nonce:'n-55de',izoh:'旧角色的签名'}],
-      ['没有签名','sig',{alg:'none',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'oqituvchi-7',role:'teacher',exp:'hozir + 1 soat',nonce:'n-a0a0'}],
-      ['Qayta yuborilgan','nonce',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'student',exp:'hozir + 8 daq',nonce:'n-7f3a (ishlatilgan)'}]
+      ['真实令牌',null,{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'student',exp:'当前时间 + 10 分钟',nonce:'n-7f3a'}],
+      ['已过期','exp',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'student',exp:'当前时间 − 3 小时',nonce:'n-11b2'}],
+      ['发给其他服务','aud',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'lms-p1',sub:'talaba-1042',role:'student',exp:'当前时间 + 10 分钟',nonce:'n-91c0'}],
+      ['外部 IdP','iss',{alg:'RS256',iss:'https://idp.hujumchi.example',aud:'video-p2',sub:'admin',role:'admin',exp:'当前时间 + 1 小时',nonce:'n-0001'}],
+      ['角色被篡改','sig',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'admin (!)',exp:'当前时间 + 10 分钟',nonce:'n-55de',izoh:'签名对应旧角色'}],
+      ['无签名（alg: none）','sig',{alg:'none',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'oqituvchi-7',role:'teacher',exp:'当前时间 + 1 小时',nonce:'n-a0a0'}],
+      ['重放','nonce',{alg:'RS256',iss:'https://idp.edufed.uz',aud:'video-p2',sub:'talaba-1042',role:'student',exp:'当前时间 + 8 分钟',nonce:'n-7f3a（已使用）'}]
     ];
     var on={}, sel=0;
-    w.querySelector('.a13-c').innerHTML='<p style="margin:0 0 4px;font-size:.85rem;color:var(--text-2)">Bajariladigan tekshiruvlar:</p>'+CK.map(function(c){return '<label><input type="checkbox" data-k="'+c[0]+'">'+c[1]+'</label>';}).join('');
+    w.querySelector('.a13-c').innerHTML='<p style="margin:0 0 4px;font-size:.85rem;color:var(--text-2)">将执行的检查：</p>'+CK.map(function(c){return '<label><input type="checkbox" data-k="'+c[0]+'">'+c[1]+'</label>';}).join('');
     w.querySelector('.a13-c').addEventListener('change',function(e){ on[e.target.getAttribute('data-k')]=e.target.checked; draw(); });
     w.querySelector('.a13-t').addEventListener('click',function(e){ var tr=e.target.closest('tr'); if(!tr) return; sel=+tr.getAttribute('data-i'); draw(); });
     function draw(){
       var togri=0, xavf=0;
       w.querySelector('.a13-t').innerHTML=T.map(function(t,i){
         var qabul=!(t[1] && on[t[1]]), yaxshi=(t[1]===null)===qabul, b;
-        if(yaxshi){ togri++; b=['to‘g‘ri','var(--ok)']; } else if(qabul){ xavf++; b=['风险：虚假接收','var(--bad)']; } else b=['ortiqcha rad','var(--warn)'];
+        if(yaxshi){ togri++; b=['正确','var(--ok)']; } else if(qabul){ xavf++; b=['危险：伪造令牌被接受','var(--bad)']; } else b=['误拒','var(--warn)'];
         return '<tr data-i="'+i+'" class="'+(i===sel?'sel':'')+'"><td>'+(i+1)+'. '+t[0]+'</td><td>'+(qabul?'QABUL':'RAD')+'</td><td><span class="a13-b" style="color:'+b[1]+';border:1px solid '+b[1]+'">'+b[0]+'</span></td></tr>'; }).join('');
       var t=T[sel], c=t[2], s='// '+(sel+1)+'. '+t[0]+'\n{\n';
       Object.keys(c).forEach(function(k,j,a){ s+='  "'+k+'": "'+c[k]+'"'+(j<a.length-1?',':'')+'\n'; }); s+='}';
-      s+='\n// '+(t[1]?'Bu hujumni «'+t[1]+'» tekshiruvi ushlaydi':'必须通过所有检查');
+      s+='\n// '+(t[1]?'Bu hujumni «'+t[1]+'”检查会拦截':'应通过全部检查');
       w.querySelector('.a13-jwt').textContent=s;
-      w.querySelector('.a13-sum').textContent='To‘g‘ri qarorlar: '+togri+'/7  ·  soxta token qabul qilindi: '+xavf+(togri===7?'  服务已经准备好了！':'');
+      w.querySelector('.a13-sum').textContent='正确判定数： '+togri+'/7  ·  被接受的伪造令牌： '+xavf+(togri===7?'  ——服务已可接入联合身份！':'');
     }
     draw();
   })();
   </script>
   <div class="w-trials" data-title="在校验器中动手试验"><script type="application/json">
-  [{"t":"Faqat imzo","task":"<p>仅启用\"SymboCheck\"功能</p>","predict":{"q":"假币有多少可以被接受？","o":["4 ta","0 ta","6 ta","1 ta"],"a":0},"result":"4个：过期，用于其他服务，异国IDP，重新发送.","why":"它们都有一个有效的签名，即签名证明了该令牌没有被破坏.陌生IdP令牌也正确地使用其密钥进行签名：如果服务从该令牌中的 iss 地址中盲目获取密钥，那么这次攻击将在不经过 iss 验证的情况下运行."},
-   {"t":"Hammasi yoqilgan","task":"<p>启动五分钟检查</p>","predict":{"q":"我们是否会接受真正的代币？","o":["是  7/7 正确的决定","没有过硬","只有当分母被删除时","只有在删除语音时"],"a":0},"result":"7/7.","why":"正确设置的检查不会妨碍合法用户. 使用现成，经过测试的库并对其进行严格配置 （预期 alg， iss， aud 列表） 是很重要的手写检查是有缺陷的."}]
+  [{"t":"只校验签名","task":"<p>只启用“签名”检查。</p>","predict":{"q":"仍会有多少个伪造令牌被接受？","o":["4 ta","0 ta","6 ta","1 ta"],"a":0},"result":"4个：过期的、发给其他服务的、陌生IdP的、重放的。","why":"它们都带有真实签名——签名只能证明“令牌未被改动”。陌生IdP的令牌也是用它自己的密钥正确签名的：如果服务盲目地从令牌中的iss地址获取密钥，不检查iss时这种攻击就能得手。"},
+   {"t":"全部启用","task":"<p>启用全部五项检查。</p>","predict":{"q":"真实令牌会被接受吗？","o":["会——7/7判定正确","不会——过于严格","只有关闭nonce才会","只有关闭aud才会"],"a":0},"result":"7/7.","why":"配置正确的检查不会妨碍合法用户。实践中重要的是使用现成、经过测试的库并严格配置（预期的alg、iss、aud列表）——手写校验容易出错。"}]
   </script></div>
 
   <h3>自主任务</h3>
@@ -972,9 +972,9 @@ for _ in range(k):
 
   <h3>自主任务</h3>
   <div class="w-quiz" data-title="7. 问题出在哪里？"><script type="application/json">
-  [{"q":"P3 合作伙伴信任 IDP，而 IDP 信任一个外国大学的 IDP. 一个外国大学的学生加入了P3 集群. 这到底是什么？","o":["无计划的传递性信任","DDoS","Replikatsiya xatosi","Kvorum buzilishi"],"a":0,"e":"一个未经授权的用户通过信任链登录."},
-   {"q":"在事件调查中，P2的日志已经被删除 （保存7天），而P1则是90天.这是什么问题？","o":["提供商之间的政策不一致","侧通道攻击","Token replay","Rezidentlik buzilishi"],"a":0,"e":"需要在联邦层面上进行最低限度的日志记录."},
-   {"q":"交易所账户的密钥被泄露到 GitHub 上的一个公开存储库. 最糟糕的是？","o":["能够管理三方提供商资源","只删除一个视频","没有密钥加密","只有价格上"],"a":0,"e":"经纪人可以访问任何地方必须将最小的权限和密钥保存在秘密存储库中."}]
+  [{"q":"P3信任合作科研中心的IdP，而该IdP信任一所外国大学的IdP。外国大学的学生进入了P3集群。这是什么？","o":["计划外的传递信任","DDoS","复制错误","Kvorum buzilishi"],"a":0,"e":"一个无人授权的用户通过信任链进入了系统。"},
+   {"q":"事件调查时P2的日志已被删除（保存7天），而P1保存90天。这是什么问题？","o":["服务商之间策略不一致","侧信道攻击","Token replay","违反数据驻留要求"],"a":0,"e":"需要在联合层面规定日志的最短保存期限。"},
+   {"q":"代理服务账户的密钥被泄露到GitHub公开仓库中。最危险的后果是什么？","o":["能够控制三家服务商的资源","只会删除一个视频","没有后果——密钥是加密的","只是价格上涨"],"a":0,"e":"代理能访问所有地方——必须实行最小权限，并把密钥存放在机密库中。"}]
   </script></div>
 
   <div class="w-py" id="py-5" data-title="8. 隐藏的（传递）信任路径" data-stdin="4\nP1 EduFed\nP3 EduFed\nP3 Ilm\nIlm Xorij" data-rows="18" data-desc="输入：m，然后是 m 行 «A B»——A 直接信任 B。计算传递闭包（Warshall 算法）。把不属于直接信任但出现在闭包中的组合（A ≠ B）按字母顺序以 «BILVOSITA: A -&gt; B» 的形式输出，最后输出 «Yashirin yo‘llar: k»。">
@@ -1101,11 +1101,11 @@ else:
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"Token to‘g‘ri imzolangan, lekin aud = lms-p1, xizmat esa video-p2. To‘g‘ri qaror?","o":["Rad etish","接受 签名正确","接受并降低角色","提醒并接收"],"a":0,"e":"代币已被发送给另一个服务."},
-   {"q":"如何使用HYOK模型？","o":["提供商无法独立打开客户端数据","存储在提供者","不需要加密","Narx kamayadi"],"a":0,"e":"客户可以控制钥匙."},
-   {"q":"如果没有签署哈希宣言，他们会如何攻击？","o":["与数据一起更换Manifesto","DDoS","Token replay","Yon kanal"],"a":0,"e":"攻击者将会写出新的哈希."},
-   {"q":"有一个信任关系：A → B，B → C. 华沙算法能找到哪个隐藏的路径？","o":["A → C","C → A","B → A","Hech qanday"],"a":0,"e":"一个过渡式的闭合加上A → C."},
-   {"q":"如果一个用户从合作伙伴 IdP 带来了 \"it-admins\" 这个组，那么他应该扮演什么角色呢？","o":["仅为此IdP + 组编写的规则 （否则拒绝）","总是管理","一直是学生","自动根据组名"],"a":0,"e":"映射取决于IdP+组对，默认 deny."}]
+  [{"q":"令牌签名正确，但aud = lms-p1，而服务是video-p2。正确的处理是？","o":["拒绝","接受——签名正确","接受并降低角色权限","发出警告后接受"],"a":0,"e":"该令牌是发给其他服务的。"},
+   {"q":"HYOK模式的主要优势是什么？","o":["服务商无法自行解密客户数据","密钥由服务商保存","无需加密","价格降低"],"a":0,"e":"密钥始终由客户掌控。"},
+   {"q":"如果哈希清单没有签名，可能发生什么攻击？","o":["连同数据把清单也一起替换","DDoS","Token replay","侧信道"],"a":0,"e":"攻击者会写入新的哈希值。"},
+   {"q":"存在信任关系A → B和B → C。Warshall算法会发现哪条隐藏路径？","o":["A → C","C → A","B → A","没有任何"],"a":0,"e":"传递闭包会加入A → C。"},
+   {"q":"带着“it-admins”组从合作方IdP进来的用户应获得什么角色？","o":["按专为该IdP + 组编写的规则确定（否则拒绝）","总是管理员","总是学生","根据组名自动决定"],"a":0,"e":"映射绑定到IdP + 组的组合，默认拒绝。"}]
   </script></div>
 </section>
 
@@ -1128,7 +1128,7 @@ else:
   <p>课程大纲中的自主学习题目（8 学时）：<b>“分布式系统中的数据交换与资源分配”</b>。</p>
   <p>请结合本次实践完成：（1）为你所选题目中的联邦绘制组件以及信任/数据流示意图；（2）为至少 6 条数据流编写分级和传输策略，并用任务 4 的程序检查；（3）制定令牌校验和属性映射规则；（4）计算信任图的传递闭包，评估隐藏路径；（5）<b>数据交换部分：</b>设计把大型传输拆成 K 个并行流的方案（块大小、清单、重传损坏块、信道速率限制），用 <code>concurrent.futures</code> 在自己的电脑上真正并行运行 Boss level 程序，并测量 K = 1、2、4 时的耗时。</p>
   <div class="w-variant" data-title="个人作业：联邦"><script type="application/json">
-  ["地区医疗机构联合会 （医院，实验室，保险）","银行间支付和个人信息交换","大学和科研中心GPU集群联合会","国家服务门户网站和机构系统","物流：运输商，仓库和海关","城市交通：收费操作员，摄像机，调度","电子商务：市场，支付系统，交货","能源：制造商，电网运营商","电信运营商的Roaming和SMS шлюз交流","教育：学校，测试中心，部分析","保险公司和汽车服务","旅游：酒店，航空公司，预订服务"]
+  ["州级医疗机构联合体（医院、实验室、保险）","银行间支付与KYC数据交换","大学与科研中心的GPU集群联合体","政务服务门户与各部门系统","物流：承运商、仓库与海关","城市交通：支付运营商、摄像头、调度","电子商务：电商平台、支付系统、配送","能源：发电商、电网运营商、计费","电信运营商之间的漫游与短信网关交换","教育：学校、考试中心、主管部门数据分析","保险公司与汽车维修点","旅游：酒店、航空公司、预订服务"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1325,7 +1325,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1339,7 +1339,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1471,7 +1471,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

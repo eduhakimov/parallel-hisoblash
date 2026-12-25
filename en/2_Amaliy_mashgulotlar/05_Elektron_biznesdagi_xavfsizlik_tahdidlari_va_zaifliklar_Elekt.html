@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Aktiv (asset)","d":"Anything that has value to the organization: customer base, website, payment integration, reputation, people."},
-   {"t":"Flow diagram of the data (DFD)","d":"It's a diagram of where data flows from, to and through what channels."},
-   {"t":"Trust boundary","d":"The boundaries of zones with different confidence levels are: Internet → DMZ → internal network."},
-   {"t":"SLE (single loss expectancy)","d":"Bitta hodisadan kutiladigan zarar: SLE = AV × EF (aktiv qiymati × zarar ulushi)."},
-   {"t":"Annualised Rate of Occurrence (ARO)","d":"The expected number of occurrences per year: 0.5 every two years."},
-   {"t":"ALE (Annualized Loss Expectancy)","d":"Yillik kutiladigan zarar: ALE = SLE × ARO. Himoya chorasi narxi bilan solishtiriladi."},
-   {"t":"The residual risk","d":"The remaining risk after the hedge is applied, which cannot be reduced to zero will either be accepted, insured or further reduced."},
-   {"t":"Map-reduce","d":"A model of breaking big data into pieces, mapping each piece in parallel and reducing the results."}
+   {"t":"Aktiv (asset)","d":"Anything of value to the organization: customer database, website, payment integration, reputation, staff."},
+   {"t":"Data flow diagram (DFD)","d":"A diagram showing where data flows from and to, and through which channel. The basis of threat modeling."},
+   {"t":"Trust boundary","d":"A boundary between zones with different trust levels: Internet → DMZ → internal network. Every flow crossing it must be checked."},
+   {"t":"SLE (Single Loss Expectancy)","d":"Expected loss from a single incident: SLE = AV × EF (asset value × exposure factor)."},
+   {"t":"ARO (Annualized Rate of Occurrence)","d":"Expected number of occurrences of an event per year: 0.5 means once in two years."},
+   {"t":"ALE (Annualized Loss Expectancy)","d":"Expected annual loss: ALE = SLE × ARO. It is compared with the cost of the safeguard."},
+   {"t":"Residual risk","d":"The risk left after safeguards are applied. It cannot be brought to zero — it is accepted, insured or reduced further."},
+   {"t":"Map-reduce","d":"A model that splits big data into chunks, processes each in parallel (map) and combines the results (reduce)."}
   ]
   </script></div>
 </section>
@@ -681,10 +681,10 @@ code{color:var(--accent)}
     <tr><td>1–3</td><td>LOW</td><td>Can be accepted</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"AV = 300 mln, EF = 50%, ARO = 2 bo‘lsa, ALE = 300 mln so‘m.","a":true,"e":"SLE = 150 mln; ALE = 150 × 2 = 300 mln."},
-   {"s":"If the cost of a measure is greater than the reduction in ALE, it's economically justified.","a":false,"e":"On the contrary: protection should not cost more than expected damage (with the exception of standard requirements)."},
-   {"s":"A stream that crosses a trust boundary needs to be encrypted and authenticated.","a":true,"e":"The flow across the boundary is where an attacker can mute or falsify."},
-   {"s":"If we double the number of recovery teams, the downtime always doubles.","a":false,"e":"Preparation time h is the sequential part and S/k is rounded to an integer An Amdal-like constraint."}]
+  [{"s":"If AV = 300 million, EF = 50% and ARO = 2, then ALE = 300 million soum.","a":true,"e":"SLE = 150 mln; ALE = 150 × 2 = 300 mln."},
+   {"s":"If a safeguard costs more than the reduction in ALE it brings, it is economically justified.","a":false,"e":"On the contrary: protection should not cost more than the expected loss (regulatory requirements are an exception)."},
+   {"s":"A flow crossing a trust boundary must be encrypted and authenticated.","a":true,"e":"A flow crossing the boundary is where an attacker can “eavesdrop” or “forge”."},
+   {"s":"If we double the number of recovery teams, downtime always drops exactly by half.","a":false,"e":"The preparation time h is a serial part and ⌈S/k⌉ is rounded to a whole number — a limit similar to Amdahl's law."}]
   </script></div>
 </section>
 
@@ -728,7 +728,7 @@ code{color:var(--accent)}
 
   <h3>Independent tasks</h3>
   <div class="w-match" data-title="1. A component and its role"><script type="application/json">
-  [["CDN","Distribute static files from nodes near the client and distribute DDoS load"],["API serveri","Performs order, cart and login logic"],["To‘lov provayderi","Receives card information and returns the token and result to the store"],["CRM","System of working with customers and order history"],["Zaxira ombori","Ransomware and backups for disaster recovery"],["SIEM","Collects logs of all components and correlates events"]]
+  [["CDN","Serves static files from nodes close to the buyer and spreads the DDoS load"],["API serveri","Runs the order, cart and login logic"],["Payment provider","Accepts card data and returns a token and the result to the store"],["CRM","The system that works with customers and order history"],["Zaxira ombori","Copies for recovery after ransomware or a failure"],["SIEM","Collects logs from all components and correlates events"]]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="2. Find the risky flows" data-stdin="4\nbrauzer api login ha\napi baza buyurtma yoq\napi tolov karta ha\ncrm baza mijoz yoq" data-rows="16" data-desc="The first line holds the number of flows n, followed by n lines: “source receiver data cipher” (shifr: ha/yoq). The zones are given in a dictionary. For each unencrypted flow that crosses zones (source and receiver are in different zones) print “XAVF: manba -> qabul (ma’lumot)”, and at the end “Jami xavfli oqim: k”.">
@@ -804,21 +804,21 @@ print("Jami xavfli oqim:", xavfli)
   (function(){
     var w=document.getElementById('a05-heat'); if(!w) return;
     var R=[
-      ['Phishing email to staff',5,4,'Phishing exercises + email filter','E',-2],
-      ['Credential stuffing (client accounts)',4,4,'MFA and attempt limitation','E',-3],
-      ['Ransomware (serverlar)',3,5,'Offline backup + recovery plan','T',-3],
-      ['An unpatched CMS plugin',4,5,'The process of controlling the seals','E',-3],
-      ['Change the value on request',3,4,'Calculate the price on the server','E',-2],
+      ['A phishing email to staff',5,4,'Phishing drills + mail filter','E',-2],
+      ['Credential stuffing (buyer accounts)',4,4,'MFA and limiting login attempts','E',-3],
+      ['Ransomware (servers)',3,5,'Offline backup + recovery plan','T',-3],
+      ['An unpatched CMS plugin',4,5,'Patch management process','E',-3],
+      ['Changing the price in the request',3,4,'Calculating the price on the server','E',-2],
       ['DDoS on the day of a sale',3,4,'CDN + rate limiting','T',-2],
-      ['Client database is not available (incorrect configuration)',2,5,'Configuration audit and encryption','T',-2],
-      ['Insider: employee copies the database',2,4,'Minimum rights + DLP + logs','E',-1]
+      ['Customer database leak (misconfiguration)',2,5,'Configuration audit + encryption','T',-2],
+      ['Insider: an employee copies the database',2,4,'Least privilege + DLP + logs','E',-1]
     ];
     var st=R.map(function(r){return {e:r[1],t:r[2],on:false};});
     function cls(v){ return v>=15?['KRITIK','#FB7185']:v>=8?['HIGH','#FBBF24']:v>=4?['MEDIUM','#38BDF8']:['LOW','#22E3A0']; }
     function res(i){ var s=st[i], e=s.e, t=s.t; if(s.on){ if(R[i][4]==='E') e=Math.max(1,e+R[i][5]); else t=Math.max(1,t+R[i][5]); } return [e,t]; }
     function opt(v){ var h=''; for(var k=1;k<=5;k++) h+='<option'+(k===v?' selected':'')+'>'+k+'</option>'; return h; }
     var tb=w.querySelector('.a05-tb');
-    tb.innerHTML=R.map(function(r,i){ return '<tr><td><span class="a05-n">'+(i+1)+'</span></td><td>'+r[0]+'</td><td><select data-i="'+i+'" data-k="e" aria-label="Ehtimollik">'+opt(r[1])+'</select></td><td><select data-i="'+i+'" data-k="t" aria-label="Ta’sir">'+opt(r[2])+'</select></td><td><label class="a05-ctl"><input type="checkbox" data-i="'+i+'">'+r[3]+' ('+r[4]+' '+r[5]+')</label></td><td class="a05-r" data-r="'+i+'"></td></tr>'; }).join('');
+    tb.innerHTML=R.map(function(r,i){ return '<tr><td><span class="a05-n">'+(i+1)+'</span></td><td>'+r[0]+'</td><td><select data-i="'+i+'" data-k="e" aria-label="Probability">'+opt(r[1])+'</select></td><td><select data-i="'+i+'" data-k="t" aria-label="Impact">'+opt(r[2])+'</select></td><td><label class="a05-ctl"><input type="checkbox" data-i="'+i+'">'+r[3]+' ('+r[4]+' '+r[5]+')</label></td><td class="a05-r" data-r="'+i+'"></td></tr>'; }).join('');
     tb.addEventListener('change',function(e){ var x=e.target, i=+x.getAttribute('data-i'); if(x.tagName==='SELECT') st[i][x.getAttribute('data-k')]=+x.value; else st[i].on=x.checked; draw(); });
     function draw(){
       var g=w.querySelector('.a05-grid'), h='', cells={}, sum0=0, sum1=0, kr0=0, kr1=0;
@@ -827,22 +827,22 @@ print("Jami xavfli oqim:", xavfli)
         var key=r[0]+'_'+r[1]; (cells[key]=cells[key]||[]).push(i+1); });
       for(var e=5;e>=1;e--){ h+='<div class="a05-ax">'+e+'</div>'; for(var t=1;t<=5;t++){ var c=cls(e*t)[1], k=e+'_'+t; h+='<div class="a05-c" style="background:'+c+'22;border:1px solid '+c+'55">'+(cells[k]||[]).map(function(n){return '<span class="a05-n">'+n+'</span>';}).join('')+'</div>'; } }
       h+='<div></div>'; for(var t2=1;t2<=5;t2++) h+='<div class="a05-ax">'+t2+'</div>'; g.innerHTML=h;
-      w.querySelector('.a05-sum').textContent='Total of the raw risks: '+sum0+' (kritik: '+kr0+') → the sum of residual risks: '+sum1+' (kritik: '+kr1+')\nKamayish: '+(sum0?Math.round((sum0-sum1)/sum0*100):0)+'%';
+      w.querySelector('.a05-sum').textContent='Total inherent risk: '+sum0+' (kritik: '+kr0+')   →   total residual risk: '+sum1+' (kritik: '+kr1+')\nReduction: '+(sum0?Math.round((sum0-sum1)/sum0*100):0)+'%';
     }
     draw();
   })();
   </script>
   <div class="w-trials" data-title="Experiment with the matrix"><script type="application/json">
-  [{"t":"Bitta chora","task":"<p>Enable only the MFA on line 2.</p>","predict":{"q":"How does the risk of credential stuffing change?","o":["16 → 4 (Right to center)","16 → 12","O‘zgarmaydi","16 → 0"],"a":0},"result":"E 4 → 1, risk 16 → 4.","why":"MFA dramatically reduces the likelihood that you'll be able to log in with your password, but the effect (what happens if an account is compromised) stays the same."},
-   {"t":"Ransomware","task":"<p>Turn on the option in row 3 (offline backup).</p>","predict":{"q":"Does the reserve decrease E or T?","o":["T is an attack, but the outcome is mitigated","E ni will be less of an attack","Ikkalasini","Hech birini"],"a":0},"result":"T 5 → 2, risk 15 → 6.","why":"The reserve does not stop the attack, it <b>to restore</b> Other measures (e.g., EDR, MFA) are needed to reduce the likelihood so protection is multi-layered."}]
+  [{"t":"One measure","task":"<p>Turn on only the control in row 2 (MFA).</p>","predict":{"q":"How does the credential stuffing risk change?","o":["16 → 4 (from HIGH/CRITICAL to MEDIUM)","16 → 12","Does not change","16 → 0"],"a":0},"result":"E 4 → 1, risk 16 → 4.","why":"MFA sharply lowers the chance of logging in with a leaked password, but the impact (what happens if the account is taken over) does not change. Risk never drops to zero."},
+   {"t":"Ransomware","task":"<p>Turn on the control in row 3 (offline backup).</p>","predict":{"q":"Does a backup reduce E or T?","o":["T — the attack happens, but its consequences are milder","E — there will be fewer attacks","Both of them","Neither one"],"a":0},"result":"T 5 → 2, risk 15 → 6.","why":"A backup does not stop an attack; it is a <b>recovery</b> measure. Lowering the probability takes other measures (patching, EDR, MFA), which is why defense is layered."}]
   </script></div>
 
   <h3>Independent tasks</h3>
   <div class="w-quiz" data-title="3. Determine the STRIDE category"><script type="application/json">
-  [{"q":"Xaridor pochtasiga do‘kon nomidan, lekin <code>savdoplus-uz.shop</code> domenidan «buyurtmangizni tasdiqlang» xati keldi.","o":["Spoofing","Tampering","Repudiation","Elevation of privilege"],"a":0,"e":"The store's name is a fake."},
-   {"q":"CRM’dagi oddiy operator so‘rovdagi <code>role=operator</code> ni <code>role=admin</code> ga o‘zgartirib, admin funksiyalariga kirdi.","o":["Elevation of privilege","Information disclosure","Denial of service","Spoofing"],"a":0,"e":"Permissions are not verified on the server side."},
-   {"q":"The backup files are available to everyone through a public link.","o":["Information disclosure","Tampering","Repudiation","Denial of service"],"a":0,"e":"Maxfiylik buzilishi."},
-   {"q":"The bot is slowing down the search engine with thousands of requests per second.","o":["Denial of service","Spoofing","Tampering","Repudiation"],"a":0,"e":"Mavjudlikka hujum."}]
+  [{"q":"A buyer got a “confirm your order” email in the store's name, but from the domain <code>savdoplus-uz.shop</code>.","o":["Spoofing","Tampering","Repudiation","Elevation of privilege"],"a":0,"e":"The store's name has been spoofed."},
+   {"q":"An ordinary CRM operator changed <code>role=operator</code> in a request to <code>role=admin</code> and got into the admin functions.","o":["Elevation of privilege","Information disclosure","Denial of service","Spoofing"],"a":0,"e":"Permissions were not checked on the server side."},
+   {"q":"Backup files were left open to everyone through a public link.","o":["Information disclosure","Tampering","Repudiation","Denial of service"],"a":0,"e":"Breach of confidentiality."},
+   {"q":"A bot is slowing down the search page with thousands of requests per second.","o":["Denial of service","Spoofing","Tampering","Repudiation"],"a":0,"e":"Mavjudlikka hujum."}]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="4. Risk register" data-stdin="3\nPhishing;5;4\nDDoS;3;4\nIDOR;2;3" data-rows="16" data-desc="n and n lines “nom;E;T” are entered. For each print “risk daraja nom”: in descending order of risk, ties in alphabetical order of names. Level: 15+ KRITIK, 8–14 YUQORI, 4–7 O‘RTA, 1–3 PAST. At the end print “Kritiklar: k”.">
@@ -890,8 +890,8 @@ print("Kritiklar:", kritik)
     <li><div class="st-title">Summary</div><p>Even with 12 teams it will not go below 7 hours: the sequential part (4 hours) and the time to restore one server set the limit. This is Amdahl’s law in a “real-life” form.</p></li>
   </ol>
   <div class="w-trials" data-title="Predict"><script type="application/json">
-  [{"t":"5 jamoa","task":"<p>S = 12, t = 3, h = 4, k = 5.</p>","predict":{"q":"To‘xtash vaqti?","o":["13 soat","11,2 soat","10 soat","7 soat"],"a":0},"result":"13 soat","why":"⌈12/5⌉ = 3 «to‘lqin»: 5 + 5 + 2 server. Oxirgi to‘lqinda 3 ta jamoa bo‘sh turadi. Butun songa yaxlitlash parallel samaradorlikni pasaytiradi (yuk muvozanati muammosi)."},
-   {"t":"Phishing kampaniyasi","task":"<p>Xodimlarga 400 ta phishing xati keldi; 10% havolani bosdi, bosganlarning 25% i parolini kiritdi.</p>","predict":{"q":"How many accounts were compromised?","o":["10","40","100","25"],"a":0},"result":"400 × 0,10 × 0,25 = 10 ta hisob","why":"Each step reduces like a vortex, but 10 accounts 10 potential entry points are mostly useless in MFA."}]
+  [{"t":"5 jamoa","task":"<p>S = 12, t = 3, h = 4, k = 5.</p>","predict":{"q":"Downtime?","o":["13 soat","11,2 soat","10 soat","7 soat"],"a":0},"result":"13 soat","why":"⌈12/5⌉ = 3 “waves”: 5 + 5 + 2 servers. In the last wave 3 teams stay idle. Rounding to a whole number lowers parallel efficiency (a load balancing problem)."},
+   {"t":"Phishing kampaniyasi","task":"<p>Staff received 400 phishing emails; 10% clicked the link, and 25% of those who clicked entered their password.</p>","predict":{"q":"How many sets of account credentials leaked?","o":["10","40","100","25"],"a":0},"result":"400 × 0.10 × 0.25 = 10 accounts","why":"Each stage narrows the number like a funnel, but 10 accounts are 10 potential entry points. With MFA, most of them become useless."}]
   </script></div>
 
   <h3>Independent tasks</h3>
@@ -983,7 +983,7 @@ print("Kamaytirildi:", kam)
   <div class="callout warn"><span class="ct">Caution: the greedy method is not always optimal</span><p>In test 3 the greedy method took Z (60). But X + Y for 50 million gives 55, which is less. With other data it can be the other way round: this is the “knapsack problem”, and an exact solution requires dynamic programming. Multi-objective optimisation is covered in more depth in Lecture 9 and Practical class 14.</p></div>
 
   <div class="w-match" data-title="8. Threat → the most suitable type of measure"><script type="application/json">
-  [["Employees click on a phishing link","Forwarding: training and mail filter"],["The attacker has been lurking in the network for weeks","Determining: SIEM and EDR monitoring"],["Serverlar shifrlandi","Recovery: recover from offline backup"],["Login with broken passwords","Former: MFA"],["Unknown who changed the price","Verifying: audit logs"],["A fire destroyed the data center","Restorer: a backup site in another region"]]
+  [["Staff click a phishing link","Preventive: training and a mail filter"],["An attacker has been moving unnoticed in the network for weeks","Detective: SIEM and EDR monitoring"],["The servers have been encrypted","Corrective: restore from an offline backup"],["Logins with leaked passwords","Preventive: MFA"],["It is unknown who changed the price","Detective: audit logs"],["A fire destroyed the data center","Corrective: a backup site in another region"]]
   </script></div>
 </section>
 
@@ -1069,11 +1069,11 @@ for s, ip in blok:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"In DFD, what is the first requirement for a flow to cross the confidence threshold?","o":["Encryption and authentication","Faster channel only","Nothing if the current is internal","Faqat loglash"],"a":0,"e":"At the border, an attacker can eavesdrop or spoof traffic."},
-   {"q":"AV = 200 mln, EF = 25%, ARO = 4. ALE = ?","o":["200 mln so‘m","50 mln so‘m","800 mln so‘m","12,5 mln so‘m"],"a":0,"e":"SLE = 50 mln; ALE = 50 × 4 = 200 mln."},
-   {"q":"What factor does offline reserve reduce in the risk formula?","o":["Ta’sirni","Ehtimollikni","Both equals","Hech birini"],"a":0,"e":"An attack will occur, but recovery is accelerated and the damage reduced."},
-   {"q":"h = 2, S = 10, t = 2, k = 3. To‘xtash vaqti?","o":["10 soat","8,7 soat","22 soat","6 soat"],"a":0,"e":"2 + ⌈10/3⌉ × 2 = 2 + 4 × 2 = 10."},
-   {"q":"Why is the reduce step necessary in map-reduce log analysis?","o":["To combine the same IP results from different workers","To delete the logs","To speed up the work","Shifrlash uchun"],"a":0,"e":"A single IP record can be broken down into multiple chunks."}]
+  [{"q":"What is required first of all for a flow crossing a trust boundary in a DFD?","o":["Encryption and authentication","Only a faster channel","Nothing, if the flow is internal","Only logging"],"a":0,"e":"At the boundary an attacker can eavesdrop on traffic or forge it."},
+   {"q":"AV = 200 mln, EF = 25%, ARO = 4. ALE = ?","o":["200 million soum","50 million soum","800 million soum","12.5 million soum"],"a":0,"e":"SLE = 50 mln; ALE = 50 × 4 = 200 mln."},
+   {"q":"Which factor in the risk formula does an offline backup reduce?","o":["The impact","Ehtimollikni","Both of them equally","Neither one"],"a":0,"e":"The attack still happens, but recovery gets faster and the damage smaller."},
+   {"q":"h = 2, S = 10, t = 2, k = 3. Downtime?","o":["10 soat","8,7 soat","22 soat","6 soat"],"a":0,"e":"2 + ⌈10/3⌉ × 2 = 2 + 4 × 2 = 10."},
+   {"q":"Why is the reduce stage needed in map-reduce log analysis?","o":["To combine the results for the same IP from different workers","To delete the logs","To speed up the workers","To encrypt"],"a":0,"e":"Records of one IP may end up in different chunks."}]
   </script></div>
 </section>
 
@@ -1096,7 +1096,7 @@ for s, ip in blok:
   <p>Independent study topic from the course syllabus (6 hours): <b>“Developing parallel algorithms and methods for parallelising problems”</b>.</p>
   <p>Complete it in connection with this practical class: for the e-business in your variant (1) draw a DFD and trust zones; (2) build a risk register with at least 8 STRIDE threats; (3) calculate SLE/ALE for the two most dangerous threats; (4) <b>parallelise</b> one security task (log analysis, email scanning, file integrity checking or recovery from backups): describe how the task is split into chunks (by data / by task), the sequential part, the expected speed-up (Amdahl) and load balancing problems; adapt the Boss level program to this task.</p>
   <div class="w-variant" data-title="Individual assignment: an e-business object"><script type="application/json">
-  ["Online store of a local clothing brand","Car rental service (online booking and payment)","Delivery app for a restaurant chain","Online queue and payment system of the private clinic","B2B portal of construction materials","The online platform for tutoring","Tour sales site of the tourist agency","Cabinet of dealers of the furniture factory","Electronic books and audiobooks store","The subscription system of the fitness club network","Export platform for agricultural products","Tracking system of the local courier service"]
+  ["Online store of a local clothing brand","Car rental service (online booking and payment)","Delivery app of a restaurant chain","Online appointment and payment system of a private clinic","B2B portal for construction materials","Online tutoring platform","Tour sales website of a travel agency","Dealer account area of a furniture factory","E-book and audiobook store","Membership system of a fitness club chain","Agricultural produce export platform","Tracking system of a local courier service"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1328,7 +1328,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1439,7 +1439,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

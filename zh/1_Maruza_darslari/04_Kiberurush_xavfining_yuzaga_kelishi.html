@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "pth", "title": "网络战风险的产生", "lead": "2015年12月，乌克兰多个州停电——原因不是风暴，而是远程侵入配电公司控制系统的攻击者。在数字世界里，不用坦克和导弹就能让一个国家的能源、银行和医院停摆。本讲我们将探讨什么是<b>网络战</b>、它因何产生、应从Stuxnet、WannaCry、NotPetya和Colonial Pipeline等真实案例中学到什么，以及国家和组织如何防御。你将在模拟器中亲手尝试阻止一个在网络中扩散的蠕虫。", "duration": "2 个学时（80 分钟）", "goals": ["区分网络战、网络犯罪、网络间谍活动和黑客行动主义，解释网络战的成因和特点", "按照 Cyber Kill Chain 的各阶段分析复杂攻击", "评估网络攻击对国家、组织和关键基础设施的影响，包括连锁（级联）后果", "讲述 Stuxnet、WannaCry、NotPetya、Colonial Pipeline 事件的基本事实与教训", "编写合并分布式传感器日志并识别 DDoS 来源的程序", "基于 NIST CSF 功能和国家层面措施，提出降低网络战风险的方案"], "plan": ["网络战的概念、成因与主要特点", "网络攻击对国家、组织和关键基础设施的影响", "勒索软件及其他网络攻击在网络战中的作用与真实案例", "降低网络战风险，完善国家和组织的网络安全措施"], "file": "04_Kiberurush_xavfining_yuzaga_kelishi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "pth", "title": "网络战风险的产生", "lead": "2015年12月，乌克兰多个州停电——原因不是风暴，而是远程侵入配电公司控制系统的攻击者。在数字世界里，不用坦克和导弹就能让一个国家的能源、银行和医院停摆。本讲我们将探讨什么是<b>网络战</b>、它因何产生、应从Stuxnet、WannaCry、NotPetya和Colonial Pipeline等真实案例中学到什么，以及国家和组织如何防御。你将在模拟器中亲手尝试阻止一个在网络中扩散的蠕虫。", "duration": "2课时（80分钟）", "goals": ["区分网络战、网络犯罪、网络间谍活动和黑客行动主义，解释网络战的成因和特点", "按照 Cyber Kill Chain 的各阶段分析复杂攻击", "评估网络攻击对国家、组织和关键基础设施的影响，包括连锁（级联）后果", "讲述 Stuxnet、WannaCry、NotPetya、Colonial Pipeline 事件的基本事实与教训", "编写合并分布式传感器日志并识别 DDoS 来源的程序", "基于 NIST CSF 功能和国家层面措施，提出降低网络战风险的方案"], "plan": ["网络战的概念、成因与主要特点", "网络攻击对国家、组织和关键基础设施的影响", "勒索软件及其他网络攻击在网络战中的作用与真实案例", "降低网络战风险，完善国家和组织的网络安全措施"], "file": "04_Kiberurush_xavfining_yuzaga_kelishi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"网络战争","d":"网络攻击是指国家或代表其行动的团体通过政治或军事目的对另一个国家进行破坏. 在国际法律中，还没有一致的定义."},
-   {"t":"高级持续威胁","d":"这是一个复杂而长期的威胁：一支资金充足的小组可以在目标网络中隐藏几个月，并实现其目的."},
-   {"t":"关键基础设施","d":"这些系统的失效会严重影响国家安全，经济和人民生活：能源，水资源，交通，通讯，医疗保健，金融."},
-   {"t":"运营技术 （OT）","d":"控制物理过程的技术：SCADA，PLC （可编程逻辑控制器），HMI."},
-   {"t":"Atributsiya","d":"找出攻击者是网络战争中最困难的问题之一，因为技术痕迹可能被伪造."},
-   {"t":"Wiper","d":"恶意软件可以将数据删除到无法恢复的状态.有时它会伪装成勒索软件."},
-   {"t":"供应链攻击","d":"不是直接访问一个项目，而是通过它信任的供应商 （软件更新，服务提供商） 进行访问."},
-   {"t":"DDoS","d":"分布式拒绝服务：数千个受感染的设备 （botnet） 可以同时发送请求，从而导致服务失效."},
-   {"t":"Cyber Kill Chain","d":"洛克希德·马丁模型：情报 → 装备 → 交付 → 使用 → 安装 → 控制道 （C2） → 实现目标."},
-   {"t":"Gibrid urush","d":"军事，经济，信息 （错误信息） 和网络手段的联合使用."}
+   {"t":"网络战（cyber warfare）","d":"国家或代表国家行动的团体，为政治或军事目的，通过网络攻击损害他国。国际法上尚未就统一而严格的定义达成一致。"},
+   {"t":"APT（高级持续性威胁，Advanced Persistent Threat）","d":"复杂而长期的威胁：资金充足的团伙在目标网络中潜伏数月，最终达成目的。"},
+   {"t":"关键基础设施","d":"一旦失效会严重影响国家安全、经济和民生的系统：能源、供水、交通、通信、医疗、金融。"},
+   {"t":"OT（运营技术，Operational Technology）","d":"控制物理过程的技术：SCADA、PLC（可编程逻辑控制器）、HMI。IT处理数据，OT控制过程。"},
+   {"t":"Atributsiya","d":"确定攻击是谁实施的。由于技术痕迹可能被伪造，这是网络战中最棘手的问题之一。"},
+   {"t":"Wiper","d":"使数据无法恢复的破坏性恶意软件。有时伪装成勒索软件。"},
+   {"t":"供应链攻击","d":"不直接攻击目标，而是通过其信任的供应方（软件更新、服务商）侵入。"},
+   {"t":"DDoS","d":"分布式拒绝服务：成千上万台受感染设备（僵尸网络）同时发送请求，使服务瘫痪。"},
+   {"t":"Cyber Kill Chain","d":"Lockheed Martin模型：侦察 → 武器化 → 投递 → 利用 → 安装 → 命令与控制通道（C2）→ 达成目标。"},
+   {"t":"Gibrid urush","d":"军事、经济、信息（虚假信息）和网络手段的综合运用。"}
   ]
   </script></div>
 </section>
@@ -700,7 +700,7 @@ code{color:var(--accent)}
   <h3>攻击剖析：Cyber Kill Chain</h3>
   <p>复杂攻击并非一蹴而就。在 Lockheed Martin 提出的模型中，它分为七个阶段，防御者的目标是<b>尽可能早地</b>切断链条。请将各阶段排序：</p>
   <div class="w-order" data-title="Cyber Kill Chain" data-desc="将各阶段按正确顺序排列（拖动或点击 ↑ ↓）。"><script type="application/json">
-  ["搜索：收集有关员工，域名和开放服务的信息","装备：制造爆炸物和有害物","传递：网络鱼邮件，USB，受感染的更新","开发：利用漏洞来执行代码","设置：系统固，后门","控制通道 （C2）： 与攻击服务器的连接","目标：窃取数据，加密或破坏"]
+  ["侦察：收集员工、域名、开放服务等信息","武器化：制作漏洞利用程序和恶意载荷","投递：钓鱼邮件、USB、被污染的更新","利用：借助漏洞执行代码","安装：在系统中驻留，植入后门","命令与控制（C2）：与攻击者服务器通信","达成目标：窃取数据、加密或破坏"]
   </script></div>
   <div class="callout info"><span class="ct">与并行计算的联系</span><p>在侦察阶段，攻击者可能扫描整个 IPv4 地址空间（约 43 亿个地址）。据报道，ZMap 和 masscan 等公开的研究工具在带宽良好时大约一小时甚至更快即可完成——靠的是并行发送海量请求。防御者也应如此：并行扫描自己的网络，在攻击者之前发现存在漏洞的服务。</p></div>
 </section>
@@ -852,14 +852,14 @@ print("Soni:", len(korilgan))
     var w=document.getElementById('m04-net'); if(!w) return;
     function $(c){return w.querySelector(c);}
     var cv=$('.m04-cv'), c=cv.getContext('2d'), COLS=20, ROWS=8, N=COLS*ROWS, st=[], step=0, tm=null, seed=1;
-    var NAMES=['Ofis','Buxgalteriya','Serverlar','OT (sex)'];
+    var NAMES=['办公室','Buxgalteriya','Serverlar','OT (sex)'];
     function rnd(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }
     function seg(i){ return Math.floor((i%COLS)/5); }
-    function label(){ $('.m04-pv').textContent=$('.m04-p').value+'%'; $('.m04-kv').textContent=$('.m04-k').value; var d=+$('.m04-d').value; $('.m04-dv').textContent=d?d+'-qadam':'yo‘q'; }
+    function label(){ $('.m04-pv').textContent=$('.m04-p').value+'%'; $('.m04-kv').textContent=$('.m04-k').value; var d=+$('.m04-d').value; $('.m04-dv').textContent=d?d+'步':'否'; }
     function reset(){
       if(tm){clearInterval(tm);tm=null;} seed=12345+(+$('.m04-p').value)*7; step=0; st=[];
       var p=+$('.m04-p').value/100; for(var i=0;i<N;i++) st.push(rnd()<p?1:0);
-      var s0=COLS*3+1; st[s0]=2; draw(); stats(); $('.m04-msg').textContent='患者零：办公室中的一台电脑 （打开了网络鱼应用程序）.';
+      var s0=COLS*3+1; st[s0]=2; draw(); stats(); $('.m04-msg').textContent='零号病人：办公室里的一台计算机（打开了钓鱼邮件的附件）。';
     }
     function draw(){
       var W=cv.width,H=cv.height; c.clearRect(0,0,W,H); var cw=W/COLS, ch=(H-24)/ROWS;
@@ -872,7 +872,7 @@ print("Soni:", len(korilgan))
     function tick(){
       step++; var k=+$('.m04-k').value, sg=$('.m04-seg').checked, d=+$('.m04-d').value, inf=[];
       for(var i=0;i<N;i++) if(st[i]===2) inf.push(i);
-      if($('.m04-ks').checked && step===4){ clearInterval(tm); tm=null; $('.m04-msg').innerHTML=':ik-ok: Kill switch ishladi: worm tarqalishni to‘xtatdi. Lekin bunga tayanib bo‘lmaydi — keyingi variantlarda kill switch bo‘lmasligi mumkin.'; stats(); return; }
+      if($('.m04-ks').checked && step===4){ clearInterval(tm); tm=null; $('.m04-msg').innerHTML=':ik-ok: kill switch生效：蠕虫停止传播。但不能指望它——后续变种可能没有kill switch。'; stats(); return; }
       inf.forEach(function(i){ for(var t=0;t<k;t++){
         var j; if(rnd()<0.75){ j=Math.floor(rnd()*N); } else { j=i+[1,-1,COLS,-COLS][Math.floor(rnd()*4)]; if(j<0||j>=N) continue; }
         if(sg && seg(j)!==seg(i) && rnd()<0.998) continue;
@@ -881,7 +881,7 @@ print("Soni:", len(korilgan))
       draw(); var z=stats();
       if(z===0 || step>=14){ clearInterval(tm); tm=null; var o=+$('.m04-s3').textContent, iz=0; for(var r=0;r<N;r++) if(st[r]===3) iz++;
         var lost=0; for(var r2=0;r2<N;r2++) if(st[r2]>=2) lost++;
-        $('.m04-msg').innerHTML=(lost>N*0.5?':ik-xato: Tarmoqning '+Math.round(lost/N*100)+'% i 失效了. 这是一个NotPetya脚本':lost>N*0.15?':ik-info: Zarar o‘rtacha: '+lost+' 没有电脑.':':ik-kubok: Ajoyib! Zarar '+lost+' 现在我只能使用一台电脑.')+(o?' OT bo‘limida '+o+' 任何一个受损的节点都会停止生产.':' 没有人会说"我知道.');
+        $('.m04-msg').innerHTML=(lost>N*0.5?':ik-xato: 整个网络中有 '+Math.round(lost/N*100)+'%瘫痪——NotPetya场景。':lost>N*0.15?':ik-info: 损失中等：共损失 '+lost+' 台计算机。':':ik-kubok: Ajoyib! Zarar '+lost+' 台计算机受损，损失到此为止。')+(o?' OT部门有 '+o+' 个节点被感染——生产将停止。':' OT部门幸免于难。');
       }
     }
     $('.m04-run').addEventListener('click',function(){ reset(); tm=setInterval(tick,450); });
@@ -892,9 +892,9 @@ print("Soni:", len(korilgan))
   })();
   </script>
   <div class="w-trials" data-title="模拟器实验：先作出预测"><script type="application/json">
-  [{"t":"Faqat yamoq","task":"<p>从30%增加到80%，分段和SOC都打开了.</p>","predict":{"q":"伤亡人数的变化是什么？","o":["剧烈减少虫耗尽燃料","Deyarli o‘zgarmaydi","Ko‘payadi","只有上网受损"],"a":0},"result":"死亡人数大幅下降.","why":"就像流行病学一样：当弱点较少时，每一个受感染的节点都很难找到新的，传播也会被杀."},
-   {"t":"Segmentatsiya","task":"<p>关闭30%，启动细分.</p>","predict":{"q":"那么，OT 部门呢？","o":["大多数幸存者或少受伤害","首先受到影响","分区不会改变任何东西","机器人将关闭"],"a":0},"result":"在许多情况下，脑电阻会存活下来.","why":"区间过器可以减缓扩散：攻击者必须单独突破每一个边界，因此在IT和OT之间建立了一个固定的边界 （DMZ）."},
-   {"t":"Tez aniqlash","task":"<p>将SOC隔离步骤设置为3.</p>","predict":{"q":"Natija?","o":["损失可能会更小","什么都不会改变","Zararlanganlar ko‘payadi","虫很快就消失了，没有一个人受伤"],"a":0},"result":"虽然损失很小，但并非零.","why":"虫的扩散速度是指数级的：每次延迟攻击都会增加损害的几倍，因此 SIEM 的实时并行分析日志非常重要."}]
+  [{"t":"仅打补丁","task":"<p>把补丁覆盖率从30%提高到80%，分段和SOC关闭。</p>","predict":{"q":"受感染数量会怎样变化？","o":["急剧减少——蠕虫的“燃料”耗尽","几乎没有变化","反而增加","只有OT被感染"],"a":0},"result":"受感染数量急剧减少。","why":"与流行病学类似：易感节点少时，每个受感染节点很难找到新目标，传播逐渐消退。"},
+   {"t":"Segmentatsiya","task":"<p>补丁30%，开启网络分段。</p>","predict":{"q":"OT部门会怎样？","o":["多数情况下幸存或受损很小","它会是所有部门中最先被感染的","网络分段完全不起任何作用","OT直接停机"],"a":0},"result":"OT部门通常能够幸存。","why":"部门之间的过滤会减缓扩散：攻击者必须逐一突破每道边界。因此IT与OT之间要设置严格的隔离带（DMZ）。"},
+   {"t":"快速发现","task":"<p>把SOC隔离步数设为3。</p>","predict":{"q":"Natija?","o":["损失会小得多","什么都不会改变","受感染的会更多","蠕虫立刻消失，一台也不会被感染"],"a":0},"result":"损失较小，但不为零。","why":"蠕虫呈指数级扩散：每延迟一步，损失就成倍增加。因此SIEM必须实时并行分析日志。"}]
   </script></div>
 
   <h3>DDoS：以分布式响应应对分布式攻击</h3>
@@ -950,7 +950,7 @@ for s, ip in hujum:
     <tr><td>Recover（恢复）</td><td>恢复计划、经验总结</td><td>从离线备份恢复、演练手动控制模式</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="该措施属于哪项 NIST 功能？"><script type="application/json">
-  [["列出所有 PLC 和 SCADA 服务器","Identify"],["在VPN上使用MFA","Protect"],["在 OT 网络上使用 IDS 监控异常 Modbus 命令","Detect"],["在发现勒索软件时断开网段","Respond"],["从线下备份恢复和训练服务器","Recover"],["负责网络安全的领导和政策批准","Govern"]]
+  [["建立所有PLC和SCADA服务器的清单","Identify"],["为VPN登录启用MFA","Protect（保护）"],["用IDS监测OT网络中异常的Modbus指令","Detect"],["发现勒索软件时断开该网段","Respond"],["从离线备份恢复服务器并进行演练","Recover"],["确定网络安全负责人并批准安全政策","Govern"]]
   </script></div>
 
   <h3>现代方法</h3>
@@ -1019,27 +1019,27 @@ for ip, iz in sorted(ip_tugun.items()):
     <div><span class="e">:ik-qalqon:</span><b>在你的职业中</b>信息安全硕士就是在关键基础设施单位设计这些措施的专家。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"斯图克尼特攻击了物理设备的离心器.","a":true,"e":"他利用PLC来破坏离心机的运行模式."},
-   {"s":"殖民管道攻击是通过直接破坏OT控制器开始的.","a":false,"e":"Hujum IT tizimlariga ransomware bilan bo‘lgan; quvur kompaniya qarori bilan ehtiyot chorasi sifatida to‘xtatilgan."},
-   {"s":"笔记本的起点在于它更新了会计软件.","a":true,"e":"这是一个典型的供应链攻击案例."},
-   {"s":"网络细分会减缓虫的传播.","a":true,"e":"每个段的边界都是一个额外的障碍."},
-   {"s":"在网络攻击发生后的几个小时内， 归因就会被确定.","a":false,"e":"这通常需要几个月甚至几年，有时还会引起争议."}]
+  [{"s":"Stuxnet损坏了实体设备——离心机。","a":true,"e":"它通过PLC破坏了离心机的运行状态。"},
+   {"s":"Colonial Pipeline攻击是从直接入侵OT控制器开始的。","a":false,"e":"勒索软件攻击的是IT系统；输油管道是公司出于预防决定停运的。"},
+   {"s":"NotPetya传播的起点是一款会计软件的更新。","a":true,"e":"这是供应链攻击的典型案例。"},
+   {"s":"网络分段能减缓蠕虫扩散。","a":true,"e":"每一道网段边界都是一层额外的屏障。"},
+   {"s":"网络攻击发生后几小时内就能准确完成归因。","a":false,"e":"往往需要数月乃至数年，有时结论仍存在争议。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 4 结业测试"><script type="application/json">
-  [{"q":"网络战争与网络犯罪的区别在于什么？","o":["为了国家利益的政治或军事目的","只有付款要求","仅使用DDoS","Hujum hajmi"],"a":0,"e":"Kiberjinoyatning asosiy motivi — pul; kiberurushniki — strategik/siyosiy."},
-   {"q":"在网络杀戮链中，交付之后的阶段是什么？","o":["Eksploytatsiya","Razvedka","Boshqaruv kanali (C2)","Qurollantirish"],"a":0,"e":"一旦运输完成，它就会利用弱点进行攻击."},
-   {"q":"在IT系统中，最重要的安全特性通常是什么？","o":["可用性和物理安全","Maxfiylik","Anonimlik","不可否认性"],"a":0,"e":"让我们把行动的持续性和人们的安全放在首位."},
-   {"q":"斯图克内特是如何进入封闭网络的？","o":["通过USB载体","Wi-Fi orqali","通过SMS进行网络鱼","DDoS orqali"],"a":0,"e":"通过USB绕过了空中通话."},
-   {"q":"那么，WannaCry的哪些特点使得它如此迅速地传播？","o":["通过SMBv1漏洞自传的虫","只有手动安装","仅影响 Linux","通过蓝牙传播"],"a":0,"e":"这是一种虫和勒索软件的混合体."},
-   {"q":"大多数分析师对NotPetya的评价是什么？","o":["在勒索软件的掩护下","真正的勒索软件，在赎金后恢复了文件","Reklama dasturi","Antivirus"],"a":0,"e":"实际上没有任何恢复加密数据的机制."},
-   {"q":"殖民管道的第一个入口？","o":["错过的非MFA VPN帐户密码","USB fleshka","在 SCADA 中的零日弱点","物理入侵"],"a":0,"e":"一个账户导致了整个管道的停工."},
-   {"q":"NIST CSF 2.0 da avvalgi 1.1 versiyaga nisbatan qo‘shilgan yangi funksiya qaysi?","o":["Govern","Detect","Recover","Protect"],"a":0,"e":"2.0 versiyada boshqaruv (Govern) alohida funksiya sifatida qo‘shildi."},
-   {"q":"电力停机对水，通讯和医院的影响是什么？","o":["连锁效应","Atributsiya","Eksploytatsiya","Haktivizm"],"a":0,"e":"这些部门相互关联."},
-   {"q":"为什么还需要分布式的 DDoS 保护？","o":["攻击来自多个来源 ，并且超过了单点容量","因为分布式系统更便宜","DDoS 只来自一个 IP","法律要求"],"a":0,"e":"CDN，任何播放和提供商的过器会在很多地方降低流量."}]
+  [{"q":"区分网络战与网络犯罪的主要特征是什么？","o":["服务于国家利益的政治或军事目的","只是索要金钱","只是使用了DDoS","攻击规模"],"a":0,"e":"网络犯罪的主要动机是金钱；网络战的动机是战略和政治。"},
+   {"q":"在Cyber Kill Chain中，“投递”之后是哪个阶段？","o":["Eksploytatsiya","Razvedka","命令与控制通道（C2）","Qurollantirish"],"a":0,"e":"载荷投递到位后，利用漏洞将其运行。"},
+   {"q":"在OT系统中，通常哪一项安全属性最优先？","o":["可用性与人身设备安全","保密性","Anonimlik","不可否认性"],"a":0,"e":"首先要保证生产过程不中断和人员安全。"},
+   {"q":"一般认为Stuxnet主要是如何进入隔离网络的？","o":["通过USB存储设备","通过 Wi-Fi","通过钓鱼短信","通过 DDoS"],"a":0,"e":"物理隔离（air gap）是通过USB绕过的。"},
+   {"q":"WannaCry因哪种特性而传播得极快？","o":["像蠕虫一样利用SMBv1漏洞自行传播","只能手动安装","只感染Linux","通过蓝牙传播"],"a":0,"e":"勒索软件与蠕虫的结合。"},
+   {"q":"多数分析人员如何定性NotPetya？","o":["伪装成勒索软件的擦除器","真正的勒索软件，付款后文件即归还","广告软件","Antivirus"],"a":0,"e":"加密数据的恢复机制实际上并不起作用。"},
+   {"q":"Colonial Pipeline事件最初的入侵点是什么？","o":["一个未启用MFA的VPN账户的泄露口令","U 盘","SCADA中的零日漏洞","实体闯入"],"a":0,"e":"一个账户就导致整条管道停运。"},
+   {"q":"与1.1版相比，NIST CSF 2.0新增了哪项功能？","o":["Govern","Detect","Recover","Protect（保护）"],"a":0,"e":"2.0版把治理（Govern）单列为一项功能。"},
+   {"q":"能源系统失效波及供水、通信和医院，这称为什么？","o":["级联（连锁）效应","Atributsiya","Eksploytatsiya","Haktivizm"],"a":0,"e":"各行业相互关联。"},
+   {"q":"为什么抵御DDoS的防护也必须是分布式的？","o":["攻击来自众多源头，超出单一节点的承载能力","因为分布式系统更便宜","DDoS只来自一个IP","因为法律有此要求"],"a":0,"e":"CDN、anycast和运营商过滤在多个节点化解流量。"}]
   </script></div>
 </section>
 
@@ -1064,7 +1064,7 @@ for ip, iz in sorted(ip_tugun.items()):
   <p>课程大纲中的自主学习题目（8 学时）：<b>“海量安全数据的并行与分布式处理”</b>。</p>
   <p>请结合本讲完成：针对你所分配题目中的事件或情景，(1) 基于公开资料撰写简短分析（按 Kill Chain 各阶段；注明来源，数字只取自可靠来源）；(2) 论证检测此类攻击需要哪些日志及其大致数据量；(3) 绘制日志并行处理方案图（传感器 → 队列 → 并行工作单元 → 关联分析 → SOC）；(4) 根据你的情景扩展课上的 DDoS 或 SIEM 关联分析程序。</p>
   <div class="w-variant" data-title="个人作业：事件或情景"><script type="application/json">
-  ["爱沙尼亚2007年：对政府网站的 DDoS","Stuxnet：针对OT系统的网络武器","乌克兰能源2015：通过SCADA关闭","WannaCry 2017： 勒索软件虫和我们的健康","NotPetya 2017： 通过供应链进行清除","殖民管道2021：VPN密码和燃料","条件场景：地区供水企业感染勒索软件","条件场景：对机场检查系统进行DDoS和网络鱼","条件场景：对城市地铁信号系统的OT攻击","条件场景： credential stuffing 分发给银行支付系统","条件场景：电信运营商受到供应链攻击","条件场景：攻击医院网络中的医疗图像服务器"]
+  ["爱沙尼亚2007年：政府网站遭DDoS","Stuxnet：针对OT系统的网络武器","乌克兰电力系统2015年：经SCADA断电","WannaCry 2017年：勒索蠕虫与医疗系统","NotPetya 2017年：经供应链传播的擦除器","Colonial Pipeline 2021年：VPN口令与燃料供应","假设场景：某州供水企业遭勒索软件攻击","假设场景：机场值机系统遭DDoS和钓鱼攻击","假设场景：城市地铁信号系统遭OT攻击","假设场景：银行支付系统遭分布式撞库","假设场景：电信运营商遭供应链攻击","假设场景：医院网络中的医学影像服务器遭攻击"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1261,7 +1261,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1275,7 +1275,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1407,7 +1407,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

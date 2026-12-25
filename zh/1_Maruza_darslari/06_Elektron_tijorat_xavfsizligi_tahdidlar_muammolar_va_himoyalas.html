@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "pth", "title": "电子商务安全：威胁、问题与防护方法", "lead": "按下“购买”按钮后的一秒内会发生几十件事：检查购物车、银行卡数据变成令牌、银行索要短信验证码、商店收到签名消息。在这条链条的任何环节都可能“潜伏”着诈骗者。本讲你将学习<b>电子商务架构</b>、其特有的威胁（盗刷卡、账户接管、网页盗刷脚本、机器人）、<b>支付与密码的保护</b>以及安全软件的<b>生命周期</b>。在模拟器中，你将计算数千块GPU同时运算要多久能找出密码，亲眼看到为什么需要bcrypt和Argon2。", "duration": "2 个学时（80 分钟）", "goals": ["解释电子商务系统的特点及其多层架构（前端、API、支付、数据）", "对电子商务特有的威胁进行分类（盗卡测试、ATO、撞库、网页侧录、机器人与促销滥用）", "解释银行卡支付的参与方以及令牌化、3-D Secure 和 PCI DSS 的作用", "编写用 Luhn 算法和 HMAC 签名校验支付数据完整性的程序", "计算 GPU 上并行破解口令的速度，并为口令存储选择正确的算法", "分阶段应用安全生命周期模型（Secure SDLC）"], "plan": ["电子商务的概念、主要特点与架构", "电子商务系统中出现的安全威胁与问题", "保障电子支付、用户数据和交易的安全", "电子商务安全保障方法与安全生命周期模型"], "file": "06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "pth", "title": "电子商务安全：威胁、问题与防护方法", "lead": "按下“购买”按钮后的一秒内会发生几十件事：检查购物车、银行卡数据变成令牌、银行索要短信验证码、商店收到签名消息。在这条链条的任何环节都可能“潜伏”着诈骗者。本讲你将学习<b>电子商务架构</b>、其特有的威胁（盗刷卡、账户接管、网页盗刷脚本、机器人）、<b>支付与密码的保护</b>以及安全软件的<b>生命周期</b>。在模拟器中，你将计算数千块GPU同时运算要多久能找出密码，亲眼看到为什么需要bcrypt和Argon2。", "duration": "2课时（80分钟）", "goals": ["解释电子商务系统的特点及其多层架构（前端、API、支付、数据）", "对电子商务特有的威胁进行分类（盗卡测试、ATO、撞库、网页侧录、机器人与促销滥用）", "解释银行卡支付的参与方以及令牌化、3-D Secure 和 PCI DSS 的作用", "编写用 Luhn 算法和 HMAC 签名校验支付数据完整性的程序", "计算 GPU 上并行破解口令的速度，并为口令存储选择正确的算法", "分阶段应用安全生命周期模型（Secure SDLC）"], "plan": ["电子商务的概念、主要特点与架构", "电子商务系统中出现的安全威胁与问题", "保障电子支付、用户数据和交易的安全", "电子商务安全保障方法与安全生命周期模型"], "file": "06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -650,16 +650,16 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"电子商务（e-commerce）","d":"通过电子网络销售和购买商品和服务，包括目录，订单，支付和交货管理."},
-   {"t":"支付网关（payment gateway）","d":"这是一个服务，可以在商店和银行/支付系统之间安全地传输卡片或钱包."},
-   {"t":"收购者和发行人","d":"Ekvayer — do‘konga to‘lov qabul qilish xizmatini ko‘rsatuvchi bank; emitent — xaridorga karta chiqargan bank."},
-   {"t":"Tokenizatsiya","d":"用无意义的替代品换取真实卡号 （PAN）.即使该令牌被删除，它也无法在其他地方使用."},
-   {"t":"3-D Secure","d":"发行银行对持卡人进行额外验证的协议 （SMS-code，在银行的附件中确认）."},
-   {"t":"PCI DSS","d":"国际安全标准 （支付卡行业数据安全标准）"},
-   {"t":"Karding (carding)","d":"通过小额交易来测试和利用盗窃的信用卡数据进行购买."},
-   {"t":"获得账户 （ATO）","d":"帐户抢占 - 攻击者侵入客户的账户，使用奖金，存储卡和个人信息."},
-   {"t":"HMAC","d":"一个基于私钥和缓冲函数的消息验证码. 确认邮件未经修改，并且是密钥所有者发送的."},
-   {"t":"创建密钥的缓冲哈希","d":"bcrypt， scrypt，Argon2，PBKDF2 这些算法故意使密码代码缓慢且 （有时） 耗费内存."}
+   {"t":"电子商务（e-commerce）","d":"通过电子网络销售和购买商品与服务，包括目录、订单、支付和配送的管理。"},
+   {"t":"支付网关（payment gateway）","d":"在商店与银行/支付系统之间安全传递银行卡或钱包支付的服务。"},
+   {"t":"收单行与发卡行","d":"收单行是为商户提供收款服务的银行；发卡行是向买家发行银行卡的银行。"},
+   {"t":"Tokenizatsiya","d":"用无意义的替代值（令牌）代替真实卡号（PAN）。即使令牌泄露，也无法在别处使用。"},
+   {"t":"3-D Secure","d":"由发卡行对持卡人做额外验证的协议（短信验证码、银行应用内确认）。"},
+   {"t":"PCI DSS","d":"面向处理银行卡数据机构的国际安全标准（Payment Card Industry Data Security Standard）。"},
+   {"t":"Karding (carding)","d":"用小额交易测试盗取的银行卡数据，再用其购物。"},
+   {"t":"账户接管（ATO）","d":"Account Takeover——攻击者进入买家账户，盗用积分、已保存的银行卡和个人信息。"},
+   {"t":"HMAC","d":"基于密钥和哈希函数的消息认证码。用于证实消息未被篡改，且由密钥持有者发出。"},
+   {"t":"用于派生密钥的“慢”哈希","d":"bcrypt、scrypt、Argon2、PBKDF2——刻意让口令哈希计算得很慢、（部分）还需大量内存的算法。"}
   ]
   </script></div>
 </section>
@@ -712,9 +712,9 @@ code{color:var(--accent)}
     <tr><td>监控</td><td>日志、SIEM、反欺诈系统</td><td>实时并行检测异常</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="快速检测：主题 6.1"><script type="application/json">
-  [{"s":"发行银行就是发行人.","a":true,"e":"这家银行与商店合作."},
-   {"s":"经过代币化后，商店将存储有效的卡号在其数据库中.","a":false,"e":"相反，商店只存储代币这也缩小了PCI DSS的范围."},
-   {"s":"机器人过和限制请求频率可能是API层的任务.","a":true,"e":"速率限制通常在网关或API层面应用."}]
+  [{"s":"向买家发行银行卡的银行称为发卡行。","a":true,"e":"与商户对接的银行是收单行。"},
+   {"s":"令牌化之后，商店在自己的数据库中保存真实卡号。","a":false,"e":"恰恰相反，商店只保存令牌——这还缩小了PCI DSS的合规范围。"},
+   {"s":"机器人过滤和请求频率限制可以由API层承担。","a":true,"e":"速率限制（rate limiting）通常在网关或API层实施。"}]
   </script></div>
 </section>
 
@@ -736,9 +736,9 @@ code{color:var(--accent)}
   <div class="callout warn"><span class="ct">并行是一把双刃剑</span><p>竞态条件是并行编程的经典错误。如果服务器没有把“余额是否足够？”的检查和“从余额扣款”的操作原子地执行，同时发出的10个请求可能全部通过检查。该主题与自主学习主题“进程、线程及其管理。同步方法”直接相关，并将在实践课6中用模拟器演示。</p></div>
 
   <div class="w-quiz" data-title="找出与情境对应的威胁"><script type="application/json">
-  [{"q":"在一个小时内，有3000个不同的卡片向我发送了1000苏姆的赎金申请.","o":["Karding","Veb-skimming","Promo suiiste’moli","Ransomware"],"a":0,"e":"卡的标志是为了测试一张小额卡的活力."},
-   {"q":"商店的支付页面发现了分析脚本被修改，将卡片空间值传送到未知域.","o":["Veb-skimming","Credential stuffing","DDoS","Narx manipulyatsiyasi"],"a":0,"e":"这是一个带入前层的恶意JS  Magecart式攻击."},
-   {"q":"从不同的IP来尝试登录，每次都会有不同的登录方式，成功率很小，但不等于零.","o":["Credential stuffing","Karding","Skalping","SQL in’ektsiya"],"a":0,"e":"破解的密码是因为用户在其他网站重复使用了密码."}]
+  [{"q":"一小时内来自3000张不同银行卡的1000苏姆支付请求，多数被拒。这是什么？","o":["Karding","Veb-skimming","滥用促销","Ransomware"],"a":0,"e":"用小额支付测试银行卡是否“可用”，是盗刷（carding）的迹象。"},
+   {"q":"商店支付页面上的统计脚本被改动，正把银行卡输入框的内容发往未知域名。","o":["Veb-skimming","Credential stuffing","DDoS","Narx manipulyatsiyasi"],"a":0,"e":"植入前端层的恶意JS——Magecart式攻击。"},
+   {"q":"来自不同IP的成千上万次登录尝试，每次账号都不同，成功率很低但不为零。","o":["Credential stuffing","Karding","Skalping","SQL注入"],"a":0,"e":"泄露的账号口令被用于另一个网站——这是口令重复使用的后果。"}]
   </script></div>
 </section>
 
@@ -856,8 +856,8 @@ print("Imzo to‘g‘ri" if hmac.compare_digest(hisob, imzo) else "Imzo soxta")
     var GP=[1,2,4,8,16,32,64,128,256,512,1000,5000,10000];
     function hum(s){
       if(!isFinite(s)) return 'cheksiz';
-      var Y=365.25*86400; if(s<1) return '< 1 soniya'; if(s<60) return s.toFixed(0)+' soniya'; if(s<3600) return (s/60).toFixed(1)+' daqiqa'; if(s<86400) return (s/3600).toFixed(1)+' soat'; if(s<Y) return (s/86400).toFixed(1)+' kun';
-      var y=s/Y; if(y<1e3) return y.toFixed(1)+' yil'; if(y<1e6) return (y/1e3).toFixed(1)+' ming yil'; if(y<1e9) return (y/1e6).toFixed(1)+' mln yil'; if(y<1.38e10) return (y/1e9).toFixed(1)+' mlrd yil'; return '远于宇宙年龄 （≈13.8亿年）';
+      var Y=365.25*86400; if(s<1) return '< 1 秒'; if(s<60) return s.toFixed(0)+' soniya'; if(s<3600) return (s/60).toFixed(1)+' daqiqa'; if(s<86400) return (s/3600).toFixed(1)+' soat'; if(s<Y) return (s/86400).toFixed(1)+' kun';
+      var y=s/Y; if(y<1e3) return y.toFixed(1)+' yil'; if(y<1e6) return (y/1e3).toFixed(1)+' 千年'; if(y<1e9) return (y/1e6).toFixed(1)+' mln yil'; if(y<1.38e10) return (y/1e9).toFixed(1)+' mlrd yil'; return '比宇宙年龄（约138亿年）还长';
     }
     function sci(x){ if(x<1e6) return Math.round(x).toLocaleString('ru-RU'); var e=Math.floor(Math.log10(x)); return (x/Math.pow(10,e)).toFixed(2)+' × 10^'+e; }
     function upd(){
@@ -875,9 +875,9 @@ print("Imzo to‘g‘ri" if hmac.compare_digest(hisob, imzo) else "Imzo soxta")
   })();
   </script>
   <div class="w-trials" data-title="用计算器做实验"><script type="application/json">
-  [{"t":"长度还是复杂性？","task":"<p>MD5，1个GPU. 首先比较95字符，长度为8，然后是26字符 （小写），长度为12.</p>","predict":{"q":"哪一个能忍受更长时间？","o":["12个小字母","8个复杂的符号","Bir xil","两者都在一秒钟内"],"a":0},"result":"26^12 ≈ 9,5 × 10^16 > 95^8 ≈ 6,6 × 10^15","why":"长的密码短语可能比较强大，而简单的密码则更难."},
-   {"t":"GPU’larni ko‘paytirish","task":"<p>62个字符，8个长度，MD5. 将GPU的数量从1增加到1000.</p>","predict":{"q":"时间是如何变化的？","o":["减少了大约1000倍","O‘zgarmaydi","2 marta kamayadi","Oshadi"],"a":0},"result":"时间缩短了近1000倍.","why":"选择密码是令人尬的平行任务：几乎没有连续部分，因此阿姆达尔定律中的 p ≈ 1 和加速线性."},
-   {"t":"Algoritmni almashtirish","task":"<p>62个字符，8个长度，1000个GPU. 从MD5转换为bcrypt-12.</p>","predict":{"q":"Nima bo‘ladi?","o":["时间加快了千万倍","什么都不会改变","Vaqt kamayadi","GPU 完全无法计算 bcrypt"],"a":0},"result":"几年，而不是几秒钟 （即使有1000个 GPU！）.","why":"防守者只能在登录时计算一次0.10.3秒，而攻击者需要计算数十亿次. 缓慢的哈希对防御者的好处是不对称."}]
+  [{"t":"长度还是复杂度？","task":"<p>MD5，1块GPU。先看“95个字符、长度8”，再与“26个字符（小写字母）、长度12”比较。</p>","predict":{"q":"哪一个能撑得更久？","o":["12个小写字母","8个复杂字符","两者相同","两者都在一秒内"],"a":0},"result":"26^12 ≈ 9,5 × 10^16 > 95^8 ≈ 6,6 × 10^15","why":"可能的组合数随长度呈指数增长。长的口令短语（passphrase）可能比短的“复杂”口令更强。"},
+   {"t":"增加GPU数量","task":"<p>62个字符，长度8，MD5。把GPU数量从1增加到1000。</p>","predict":{"q":"用时会怎样变化？","o":["约缩短到千分之一","保持不变","缩短到二分之一","反而增加"],"a":0},"result":"用时几乎缩短到千分之一。","why":"口令猜解是“易并行（embarrassingly parallel）”任务：几乎没有串行部分，因此阿姆达尔定律中p ≈ 1，加速是线性的。"},
+   {"t":"更换算法","task":"<p>62个字符，长度8，1000块GPU。从MD5换成bcrypt-12。</p>","predict":{"q":"会发生什么？","o":["用时增加一千万倍以上","什么都不会改变","用时反而缩短","GPU根本无法计算bcrypt"],"a":0},"result":"从几秒变成几年（即使用1000块GPU也一样！）。","why":"防守方只需（在登录时）计算一次哈希——0.1–0.3秒察觉不到。攻击方却要计算数十亿次。“慢哈希”是有利于防守方的不对称。"}]
   </script></div>
   <div class="w-py" id="py-3" data-tez data-title="快哈希与慢哈希：实测一下" data-desc="浏览器中的 Python 较慢，但比例仍然看得出来。试着把 ITER 设为 5000 和 50000。浏览器版 Python 没有 hashlib.pbkdf2_hmac，所以我们用 HMAC 自己实现了 PBKDF2（在本地计算机上，hashlib.pbkdf2_hmac 给出完全相同的结果）。">
   <script type="text/plain" class="kod">
@@ -956,7 +956,7 @@ print("Saqlanadigan yozuv: pbkdf2_sha256$" + str(ITER) + "$" + tuz.hex() + "$" +
     <tr><td>下线（decommission）</td><td>安全销毁数据、撤销访问权限</td><td>删除遗留在旧测试服务器上的客户数据库</td></tr>
   </tbody></table></div>
   <div class="w-order" data-title="生命周期各阶段" data-desc="请将步骤按正确顺序排列。"><script type="application/json">
-  ["确定安全要求","威胁建模和安全设计","安全编码与代码分析","安全测试 （SAST，DAST，pentest）","安全部署和配置","监控，补丁和事件响应","安全退出系统并删除数据"]
+  ["明确安全需求","威胁建模与安全设计","安全编码与代码分析","安全测试（SAST、DAST、pentest）","安全部署与配置","监控、打补丁与事件响应","系统安全下线与数据销毁"]
   </script></div>
   <div class="callout info"><span class="ct">运维中的并行分析</span><p>大型商店的反欺诈系统必须在几十毫秒内评估每笔支付：设备、IP、购买记录、频率规则。成千上万笔支付同时到来——评分服务以多个副本并行运行，特征保存在分布式缓存中。在这里，延迟（latency）和吞吐量（throughput）与安全本身同样重要。</p></div>
 </section>
@@ -988,27 +988,27 @@ print("Saqlanadigan yozuv: pbkdf2_sha256$" + str(ITER) + "$" + tuz.hex() + "$" +
     <div><span class="e">:ik-kod:</span><b>作为开发者</b>价格放在服务器端、验证签名、compare_digest、慢哈希——四个习惯就能堵住数百种攻击。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"代币化使得你很难用丢失的代币在另一个商店购物.","a":true,"e":"代币只对特定的商店/环境有意义."},
-   {"s":"如果bcrypt的成本参数增加到1，计算时间大约会增加一倍.","a":true,"e":"cost 是代数的二次方程."},
-   {"s":"不需要密钥来验证HMAC签名.","a":false,"e":"只有持有密钥的人才能阅读和验证签名."},
-   {"s":"如果加大密码的GPU数量10倍，则会缩短密码编写时间约10倍.","a":true,"e":"它们几乎完全是平行的."},
-   {"s":"只有在系统启动后才会进行安全测试.","a":false,"e":"在Secure SDLC中，测试是部署前的强制性步骤，并且在运营过程中会定期重复."}]
+  [{"s":"令牌化使人很难用泄露的令牌到别的商店消费。","a":true,"e":"令牌只在特定商户/场景下才有意义。"},
+   {"s":"bcrypt的cost参数加1，计算时间大约增加一倍。","a":true,"e":"cost是迭代次数以2为底的对数。"},
+   {"s":"验证HMAC签名不需要密钥。","a":false,"e":"只有密钥持有者才能计算并验证签名。"},
+   {"s":"在口令猜解中，GPU数量增加到10倍，用时大约缩短到十分之一。","a":true,"e":"该任务几乎可以完全并行。"},
+   {"s":"安全测试只在系统上线之后进行。","a":false,"e":"在安全SDLC中，测试是部署前的必经阶段，运行期间还要定期重复。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 6 结业测试"><script type="application/json">
-  [{"q":"提供商店收款服务的银行叫什么？","o":["Ekvayer","Emitent","Protsessing markazi","Klirington"],"a":0,"e":"发行人是购买者的发行银行."},
-   {"q":"代币化的主要好处是什么？","o":["商店无法存储有效的卡号","To‘lov tezlashadi","Komissiya kamayadi","不需要Luhn检查"],"a":0,"e":"破解后果和PCI DSS的范围会减少."},
-   {"q":"3-D Secure 针对哪些威胁特别有效？","o":["用被盗卡数据在线购物 （卡丁）","SQL in’ektsiya","DDoS","破坏网站并发布消息"],"a":0,"e":"发行人会直接向持卡人请求确认."},
-   {"q":"什么是Webskimming攻击中被窃取的，以及如何？","o":["已在付款页面上输入的通用卡信息","服务器磁盘上的备份","通过 Wi-Fi 的密码","通过SMS获得奖金"],"a":0,"e":"这种Magecart攻击将恶意脚本添加到前层."},
-   {"q":"为了检查 Webhook 的签名，哪个构造是正确的？","o":["hmac.compare_digest(hisoblangan, kelgan)","hisoblangan == kelgan.upper()","已计入的","len(hisoblangan) == len(kelgan)"],"a":0,"e":"常规的时间对比可以防止团队攻击."},
-   {"q":"为什么密码在 GPU 上是如此有效？","o":["每个候选人的密码都会被独立检查 任务完全 parallel","解读GPU的密码","在 GPU 中 ，反向的哈希函数","从互联网上加载GPU密码"],"a":0,"e":"几乎没有连续的部分，成千上万的核心同时运行."},
-   {"q":"保存密码的最佳选择是什么？","o":["含有稀有的的阿尔贡二烯酸","MD5","SHA-256 tuzsiz","Base64 kodlash"],"a":0,"e":"缓慢的内存散列会降低 GPU 的优势."},
-   {"q":"在 62 个符号的集合中，有多少 10 字长的密码？","o":["62^10","10^62","62 × 10","2^62"],"a":0,"e":"在每一个位置有62个选择： 62^10 ≈ 8.4 × 10^17."},
-   {"q":"在同时发送的并行请求中多次使用促销代码是什么漏洞？","o":["竞态条件（race condition）","XSS","CSRF","Clickjacking"],"a":0,"e":"检查和更新不是原子."},
-   {"q":"在 Secure SDLC 中，威胁建模 （STRIDE） 主要是在哪个阶段完成？","o":["Loyihalash","Ekspluatatsiya","Chiqarish","部署"],"a":0,"e":"设计一个架构时，你需要确定信任的边界和威胁."}]
+  [{"q":"为商户提供收款服务的银行叫什么？","o":["Ekvayer","Emitent","清算处理中心","Klirington"],"a":0,"e":"发卡行是发行买家银行卡的银行。"},
+   {"q":"令牌化的主要好处是什么？","o":["商店不保存真实卡号","支付速度变快","手续费降低","不再需要Luhn校验"],"a":0,"e":"泄露后果和PCI DSS合规范围都缩小。"},
+   {"q":"3-D Secure对哪种威胁特别有效？","o":["用盗取的银行卡信息网购（盗刷）","SQL注入","DDoS","入侵网站并张贴信息"],"a":0,"e":"发卡行直接向持卡人请求确认。"},
+   {"q":"网页窃卡（web skimming）攻击窃取什么、如何窃取？","o":["通过植入支付页面的JS窃取银行卡数据","通过服务器磁盘窃取备份","通过Wi-Fi网络窃取口令","通过短信窃取积分"],"a":0,"e":"Magecart式攻击在前端层加入恶意脚本。"},
+   {"q":"验证webhook签名时，哪种写法是正确的？","o":["hmac.compare_digest(hisoblangan, kelgan)","hisoblangan == kelgan.upper()","kelgan in hisoblangan","len(hisoblangan) == len(kelgan)"],"a":0,"e":"恒定时间比较可以防止计时（timing）攻击。"},
+   {"q":"为什么用GPU猜口令效率极高？","o":["每个候选口令独立校验——任务完全可并行","GPU对口令进行解密","哈希函数在GPU上可以反向运行","GPU从互联网下载口令"],"a":0,"e":"几乎没有串行部分，成千上万个核心同时工作。"},
+   {"q":"存储口令的最佳选择是哪一个？","o":["Argon2id加唯一的盐","MD5","SHA-256 tuzsiz","Base64 编码"],"a":0,"e":"慢速且耗内存的哈希会削弱GPU的优势。"},
+   {"q":"用62个字符组成长度为10的口令，共有多少个？","o":["62^10","10^62","62 × 10","2^62"],"a":0,"e":"每个位置有62种可能：62^10 ≈ 8.4 × 10^17。"},
+   {"q":"同时发送并行请求就能多次使用同一优惠码，这是什么漏洞？","o":["竞态条件（race condition）","XSS","CSRF","Clickjacking"],"a":0,"e":"检查与更新不是原子操作。"},
+   {"q":"在安全SDLC中，威胁建模（STRIDE）主要在哪个阶段进行？","o":["Loyihalash","Ekspluatatsiya","发布","部署"],"a":0,"e":"在绘制架构时确定信任边界和威胁。"}]
   </script></div>
 </section>
 
@@ -1033,7 +1033,7 @@ print("Saqlanadigan yozuv: pbkdf2_sha256$" + str(ITER) + "$" + tuz.hex() + "$" +
   <p>课程大纲中的自主学习主题（10学时）：<b>“GPU 与高性能计算技术在信息安全中的应用。分布式系统中的安全、容错与现代网络安全问题”</b>。</p>
   <p>请结合本讲完成：针对你题目中的电子商务系统，（1）选择口令策略和存储算法，并用课上的计算器以表格展示面对拥有 1、100 和 10 000 块 GPU 的攻击者时的抵抗能力；（2）解释为什么 GPU 在口令破解、哈希和加密任务中效率高（SIMD、成千上万个核心、相互独立的任务）；（3）画出支付链路示意图，并说明每个环节如何保证容错（备用节点、请求重试、幂等性）；（4）按 Secure SDLC 制定简要计划。</p>
   <div class="w-variant" data-title="个人作业：电子商务系统"><script type="application/json">
-  ["在线商店 （卡片和定期付款）","服装市场 （批发商，退货服务）","食品配送附件 （钱包和奖金）","数字内容商店 （游戏密钥，订阅）","航空券销售 （高额交易）","药房在线订单 （处方资料）","书籍和学习课程平台","音乐会门票 （限制货物，靴子危险）","汽车零部件B2B商店","送花和礼物服务","电子产品的闪销网站","农业产品批发平台"]
+  ["网上家电商城（刷卡与分期付款）","服装电商平台（多商家，退货服务）","外卖应用（钱包和积分）","数字内容商店（游戏激活码、订阅）","机票销售（大额交易）","药房网上订购（处方数据）","图书与课程平台","演唱会门票（限量商品，有机器人风险）","汽车配件B2B商店","鲜花礼品配送服务","电子产品限时抢购网站","农产品批发平台"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1230,7 +1230,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1244,7 +1244,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1376,7 +1376,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
