@@ -650,7 +650,7 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
    {"t":"Error budget","d":"The “failure allowance” permitted by the SLO: at a 99.9% SLO, ≈ 43 minutes a month. Once the budget is spent, the focus shifts to stability instead of new changes (SRE practice)."},
-   {"t":"Persentil (p95, p99)","d":"95% (99%) of measurements do not exceed this value. A fairer indicator of latency than the average."},
+   {"t":"Percentile (p95, p99)","d":"95% (99%) of measurements do not exceed this value. A fairer indicator of latency than the average."},
    {"t":"Compensation (service credit)","d":"The share of the fee returned to the customer when the SLO is missed. Usually the provider's only financial liability."},
    {"t":"Response and resolution time","d":"Response is when the provider accepts the incident and starts work; resolution is when the service is restored. Depends on the severity level (P1–P4)."},
    {"t":"Scheduled maintenance window","d":"Maintenance time announced in advance — often excluded from the availability calculation. The SLA must state its maximum length and notice period."},
@@ -688,16 +688,16 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Table 11.2. SLA sections (practical template)</div>
   <table><thead><tr><th>Code</th><th>Section</th><th>Key question</th></tr></thead><tbody>
     <tr><td>tavsif</td><td>Service description and boundaries</td><td>What exactly is provided, and what is not included?</td></tr>
-    <tr><td>mavjudlik</td><td>Availability SLO and measurement method</td><td>What percentage, over what period, who measures it and from where?</td></tr>
-    <tr><td>unumdorlik</td><td>Latency, throughput</td><td>What p95/p99, and for which requests?</td></tr>
+    <tr><td>existence</td><td>Availability SLO and measurement method</td><td>What percentage, over what period, who measures it and from where?</td></tr>
+    <tr><td>performance</td><td>Latency, throughput</td><td>What p95/p99, and for which requests?</td></tr>
     <tr><td>qollab</td><td>Support channels and working hours</td><td>How do you get in touch, and is it 24/7?</td></tr>
-    <tr><td>insident</td><td>Security incident response</td><td>Severity levels, response/resolution times, notification deadline</td></tr>
+    <tr><td>incident</td><td>Security incident response</td><td>Severity levels, response/resolution times, notification deadline</td></tr>
     <tr><td>rto_rpo</td><td>Backup and recovery</td><td>RTO, RPO, backup frequency, recovery tests</td></tr>
     <tr><td>encryption</td><td>Data protection</td><td>Encryption in transit and at rest, who holds the keys</td></tr>
     <tr><td>joylashuv</td><td>Data location and deletion</td><td>In which country, and what happens when the contract ends?</td></tr>
     <tr><td>audit</td><td>Audit rights and certificates</td><td>Can the customer check, and which certificates are held?</td></tr>
-    <tr><td>kompensatsiya</td><td>Compensation and penalties</td><td>How much is refunded if an SLO is breached?</td></tr>
-    <tr><td>istisnolar</td><td>Exclusions</td><td>Scheduled maintenance, force majeure, customer’s fault</td></tr>
+    <tr><td>compensation</td><td>Compensation and penalties</td><td>How much is refunded if an SLO is breached?</td></tr>
+    <tr><td>exclusions</td><td>Exclusions</td><td>Scheduled maintenance, force majeure, customer’s fault</td></tr>
     <tr><td>report</td><td>Monitoring and reporting</td><td>How often, and in what format?</td></tr>
   </tbody></table></div>
   <div class="w-order" data-title="Stages of preparing an SLA" data-desc="Put the steps in logical order.">
@@ -768,7 +768,7 @@ print("SLO bajarildi" if A >= slo else "SLO buzildi")
   </script></div>
   <div class="w-trials" data-title="Experiment: the effect of exclusions"><script type="application/json">
   [{"t":"When an outage is labeled “planned”","task":"<p>In test 1, change the line «uzilish 25» to «reja 25».</p>","predict":{"q":"How will the SLO result change?","o":["A missed SLO becomes “met”","Does not change","Availability drops","The error budget grows and the SLO is breached"],"a":0},"result":"The outage remains 30 minutes — within the 43-minute budget.","why":"The definition of exclusions is the most disputed part of an SLA: the right to label an outage “planned” must be limited (advance notice, maximum length, night window only)."},
-   {"t":"A 31-day month","task":"<p>See test 3: 31 days, SLO 99.95%, a 22-minute outage.</p>","predict":{"q":"Natija?","o":["Barely met — the budget is 22.3 minutes","Buzildi","Error budget of 43 minutes","Availability 100%"],"a":0},"result":"99.951% — 0.3 minutes above the limit.","why":"The budget depends on the month's length. So the SLA states the reporting period exactly (calendar month or a rolling 30-day window)."}]
+   {"t":"A 31-day month","task":"<p>See test 3: 31 days, SLO 99.95%, a 22-minute outage.</p>","predict":{"q":"Result?","o":["Barely met — the budget is 22.3 minutes","It is violated","Error budget of 43 minutes","Availability 100%"],"a":0},"result":"99.951% — 0.3 minutes above the limit.","why":"The budget depends on the month's length. So the SLA states the reporting period exactly (calendar month or a rolling 30-day window)."}]
   </script></div>
 
   <h3>Latency: combining distributed measurements correctly</h3>
@@ -958,13 +958,13 @@ print("RTO:", "bajarildi" if tiklash <= rto else "buzildi")
       '2. Availability. Monthly availability ≥ '+slo+' % (in a 30-day month ≤ '+ruxsat(slo)+' minutes of downtime). Measured by independent synthetic monitoring from at least 3 regions.\n'+
       '3. Performance. '+(o.p95==='no'?'[ko‘rsatilmagan]':'Page response time p95 ≤ '+o.p95+' ms.')+'\n'+
       '4. Support. 24/7, by phone and through a ticket system.\n'+
-      '5. Security incidents. Response to P1 ≤ '+o.p1+' daqiqa. '+(o.xabar==='yoq'?'Data breach notification: [not specified].':'If a personal data breach is found, the Customer is notified in writing within '+o.xabar+' hours.')+' After a P1, an RCA report within 5 business days.\n'+
-      '6. Backup and recovery. A backup every '+o.zax+' daqiqada; RPO ≤ '+o.rpo+' daqiqa, RTO ≤ '+o.rto+' hours; a recovery test every quarter.\n'+
+      '5. Security incidents. Response to P1 ≤ '+o.p1+' minutes. '+(o.xabar==='yoq'?'Data breach notification: [not specified].':'If a personal data breach is found, the Customer is notified in writing within '+o.xabar+' hours.')+' After a P1, an RCA report within 5 business days.\n'+
+      '6. Backup and recovery. A backup every '+o.zax+' daqiqada; RPO ≤ '+o.rpo+' minutes, RTO ≤ '+o.rto+' hours; a recovery test every quarter.\n'+
       '7. Data protection. '+shifrM[o.shifr]+'\n'+
       '8. Location. Data is stored '+joyM[o.joy]+' ; when the contract ends it is returned and deleted within 30 days.\n'+
       '9. Vulnerabilities. '+(o.yamoq==='yoq'?'[ko‘rsatilmagan]':'Vulnerabilities with CVSS ≥ 9.0 are patched within '+o.yamoq+' hours.')+'\n'+
       '10. Audit. '+(o.audit==='ha'?'The Customer may audit once a year; the Provider presents a valid ISO/IEC 27001 certificate.':'[ko‘rsatilmagan]')+'\n'+
-      '11. Kompensatsiya. 99,0–'+slo+' %: 10%; 95.0–99.0%: 25%; below 95%: 100% of the monthly fee.\n'+
+      '11. Compensation. 99.0–'+slo+' %: 10%; 95.0–99.0%: 25%; below 95%: 100% of the monthly fee.\n'+
       '12. Exclusions. Scheduled maintenance ≤ 4 hours a month, 01:00–05:00, announced 72 hours ahead; prohibited during exam sessions.\n'+
       '13. Reporting. An SLI report by the 5th of each month; a service quality meeting every quarter.';
       w.querySelector('.a11-doc').textContent=d;
@@ -1044,10 +1044,10 @@ print(f"Global mavjudlik: {A:.2f} %")
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"The error budget of a 99.9% SLO in a 30-day month (without scheduled maintenance)?","o":["43.2 minutes","8.76 hours","4,3 daqiqa","432 daqiqa"],"a":0,"e":"43 200 × 0,001 = 43,2."},
+  [{"q":"The error budget of a 99.9% SLO in a 30-day month (without scheduled maintenance)?","o":["43.2 minutes","8.76 hours","4.3 minutes","432 minutes"],"a":0,"e":"43 200 × 0,001 = 43,2."},
    {"q":"How should the global p95 of three regions be computed?","o":["Combine all measurements and recompute","Take the average of the three p95 values","Take the smallest p95","Add up the medians"],"a":0,"e":"Percentiles are not linear."},
    {"q":"A backup is taken every hour and the RPO is 15 minutes. Conclusion?","o":["The RPO can be violated","The RPO is met","The RTO is violated","It tells us nothing"],"a":0,"e":"In the worst case 60 minutes of data is lost."},
-   {"q":"Which section of an SLA sets the deadline for reporting security incidents?","o":["The incident response section","Unumdorlik","Kompensatsiya","Tavsif"],"a":0,"e":"Severity levels and the deadlines for response, resolution and notification."},
+   {"q":"Which section of an SLA sets the deadline for reporting security incidents?","o":["The incident response section","Performance","Compensation","Description"],"a":0,"e":"Severity levels and the deadlines for response, resolution and notification."},
    {"q":"In monitoring with 5 probes, how many must report “0” to count as a global outage?","o":["At least 3","At least 1","All 5 only","At least 2"],"a":0,"e":"More than half: 3·2 &gt; 5."}]
   </script></div>
 </section>
@@ -1291,7 +1291,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

@@ -654,7 +654,7 @@ code{color:var(--accent)}
    {"t":"消息传递（message passing）","d":"节点之间没有共享内存，只靠网络消息协调：send / receive、scatter / gather。"},
    {"t":"心跳（heartbeat）","d":"节点定期发送一条简短的“我还活着”消息。若未按时到达，就认定该节点已故障。"},
    {"t":"延迟与带宽","d":"α是每条消息的启动延迟（latency），β是信道带宽。传输时间 T = α + m/β。"},
-   {"t":"Yuklamani muvozanatlash","d":"在工作单元之间合理分配任务，使任何单元都不会在其他单元完成后还长时间忙碌。"},
+   {"t":"负载均衡","d":"在工作单元之间合理分配任务，使任何单元都不会在其他单元完成后还长时间忙碌。"},
    {"t":"HMAC","d":"带密钥的哈希：<code>HMAC(K, 消息)</code>。只有密钥持有者能生成正确的标签——从而校验消息的完整性和来源。"},
    {"t":"MITM（中间人）","d":"攻击者插入两个节点之间的信道，读取或篡改消息。"}
   ]
@@ -671,7 +671,7 @@ code{color:var(--accent)}
     <tr><td>消息传输时间（Hockney 模型）</td><td><code>T = α + m/β</code></td><td>α = 2 ms，m = 10 MB，β = 100 MB/s → 102 ms</td></tr>
     <tr><td>块划分</td><td>将 n 个元素分给 P 个工作节点：每个分 ⌊n/P⌋ 个，余数让前几个各 +1</td><td>10个 → 3个节点：4、3、3</td></tr>
     <tr><td>轮询（round-robin）分配</td><td>元素 i → 工作节点 <code>i mod P</code></td><td>口令：0、3、6……→ 工作节点1</td></tr>
-    <tr><td>完整性检查</td><td><code>teg = HMAC-SHA256(K, xabar)</code>，恒定时间比较</td><td><code>hmac.compare_digest(a, b)</code></td></tr>
+    <tr><td>完整性检查</td><td><code>标签 = HMAC-SHA256(K, 消息)</code>，恒定时间比较</td><td><code>hmac.compare_digest(a, b)</code></td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">关于浏览器中的 Python</span><p>本页面的 Python（Pyodide）无法启动真正的线程和进程。因此我们对并行进行<b>模拟</b>：工作节点的逻辑与集群上完全一致，只是依次执行。在你的计算机上运行真正并行代码的说明见1.4节。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
@@ -726,7 +726,7 @@ for _ in range(n):
     tugunlar.append((nom, int(yadro)))
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nsoc-01 8\nsoc-02 16\ngpu-01 32\nsoc-03 8\n16","out":"Jami yadro: 64\nEng kuchli: gpu-01 (32)\nk+ yadroli tugunlar: 2"},{"in":"3\na 4\nb 4\nc 2\n8","out":"Jami yadro: 10\nEng kuchli: a (4)\nk+ yadroli tugunlar: 0","nom":"teng kuchli"},{"in":"1\nyolgiz 12\n12","out":"Jami yadro: 12\nEng kuchli: yolgiz (12)\nk+ yadroli tugunlar: 1"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nsoc-01 8\nsoc-02 16\ngpu-01 32\nsoc-03 8\n16","out":"Jami yadro: 64\nEng kuchli: gpu-01 (32)\nk+ yadroli tugunlar: 2"},{"in":"3\na 4\nb 4\nc 2\n8","out":"Jami yadro: 10\nEng kuchli: a (4)\nk+ yadroli tugunlar: 0","nom":"强度相同"},{"in":"1\nyolgiz 12\n12","out":"Jami yadro: 12\nEng kuchli: yolgiz (12)\nk+ yadroli tugunlar: 1"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 tugunlar = []
@@ -745,7 +745,7 @@ print("k+ yadroli tugunlar:", sum(1 for _, y in tugunlar if y >= k))
   </script></div>
 
   <div class="w-match" data-title="组件 → 实际工具"><script type="application/json">
-  [["Rejalashtiruvchi","Slurm, Kubernetes"],["通信层","MPI、gRPC、Kafka"],["分布式存储","HDFS, Ceph"],["Identifikatsiya","Kerberos、PKI证书"],["Monitoring","Prometheus, SIEM"]]
+  [["调度器","Slurm, Kubernetes"],["通信层","MPI、gRPC、Kafka"],["分布式存储","HDFS, Ceph"],["身份管理","Kerberos、PKI证书"],["监控","Prometheus, SIEM"]]
   </script></div>
 </section>
 
@@ -785,7 +785,7 @@ for i in range(P):
 n = int(input())
 P = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10\n3","out":"ishchi 1: 0-3 (4 ta)\nishchi 2: 4-6 (3 ta)\nishchi 3: 7-9 (3 ta)"},{"in":"8\n4","out":"ishchi 1: 0-1 (2 ta)\nishchi 2: 2-3 (2 ta)\nishchi 3: 4-5 (2 ta)\nishchi 4: 6-7 (2 ta)","nom":"teng bo‘linadi"},{"in":"2\n3","out":"ishchi 1: 0-0 (1 ta)\nishchi 2: 1-1 (1 ta)\nishchi 3: bo‘sh","nom":"n < P"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10\n3","out":"ishchi 1: 0-3 (4 ta)\nishchi 2: 4-6 (3 ta)\nishchi 3: 7-9 (3 ta)"},{"in":"8\n4","out":"ishchi 1: 0-1 (2 ta)\nishchi 2: 2-3 (2 ta)\nishchi 3: 4-5 (2 ta)\nishchi 4: 6-7 (2 ta)","nom":"均匀划分"},{"in":"2\n3","out":"ishchi 1: 0-0 (1 ta)\nishchi 2: 1-1 (1 ta)\nishchi 3: bo‘sh","nom":"n < P"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 P = int(input())
@@ -807,7 +807,7 @@ beta = float(input())
 m = float(input())
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\n100\n10\n4","out":"Bitta xabar: 102.00 ms\nJami: 408.00 ms"},{"in":"0.5\n1000\n0.001\n1000","out":"Bitta xabar: 0.50 ms\nJami: 501.00 ms","nom":"mayda xabarlar: α hukmron"},{"in":"5\n50\n200\n2","out":"Bitta xabar: 4005.00 ms\nJami: 8010.00 ms"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\n100\n10\n4","out":"Bitta xabar: 102.00 ms\nJami: 408.00 ms"},{"in":"0.5\n1000\n0.001\n1000","out":"Bitta xabar: 0.50 ms\nJami: 501.00 ms","nom":"小消息：α 占主导"},{"in":"5\n50\n200\n2","out":"Bitta xabar: 4005.00 ms\nJami: 8010.00 ms"}]</script>
   <script type="text/plain" class="yechim">
 alfa = float(input())
 beta = float(input())
@@ -1006,7 +1006,7 @@ else:
 P = int(input())
 vazifalar = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n7 3 5 2 8 4","out":"ishchi 1: 10\nishchi 2: 10\nishchi 3: 9\nMakespan: 10"},{"in":"2\n5 5 5 5","out":"ishchi 1: 10\nishchi 2: 10\nMakespan: 10"},{"in":"4\n9 1 1 1","out":"ishchi 1: 9\nishchi 2: 1\nishchi 3: 1\nishchi 4: 1\nMakespan: 9","nom":"bitta katta vazifa"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n7 3 5 2 8 4","out":"ishchi 1: 10\nishchi 2: 10\nishchi 3: 9\nMakespan: 10"},{"in":"2\n5 5 5 5","out":"ishchi 1: 10\nishchi 2: 10\nMakespan: 10"},{"in":"4\n9 1 1 1","out":"ishchi 1: 9\nishchi 2: 1\nishchi 3: 1\nishchi 4: 1\nMakespan: 9","nom":"一个大任务"}]</script>
   <script type="text/plain" class="yechim">
 P = int(input())
 vazifalar = list(map(int, input().split()))
@@ -1064,7 +1064,7 @@ import hmac, hashlib
 kalit = input().encode()
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"a01\n3\nnatija=15|028f559a6150e11e\nnatija=17|028f559a6150e11e\nnatija=7|294ebd0d48841182","out":"OK\nBUZILGAN\nOK\nIshonchli: 2/3"},{"in":"boshqa\n1\nnatija=15|028f559a6150e11e","out":"BUZILGAN\nIshonchli: 0/1","nom":"noto‘g‘ri kalit"},{"in":"a01\n2\nnatija=99|4406a7a630ad1fd6\nnatija=99|4406a7a630ad1fd7","out":"OK\nBUZILGAN\nIshonchli: 1/2","nom":"tegning 1 belgisi o‘zgargan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"a01\n3\nnatija=15|028f559a6150e11e\nnatija=17|028f559a6150e11e\nnatija=7|294ebd0d48841182","out":"OK\nBUZILGAN\nOK\nIshonchli: 2/3"},{"in":"boshqa\n1\nnatija=15|028f559a6150e11e","out":"BUZILGAN\nIshonchli: 0/1","nom":"错误的键"},{"in":"a01\n2\nnatija=99|4406a7a630ad1fd6\nnatija=99|4406a7a630ad1fd7","out":"OK\nBUZILGAN\nIshonchli: 1/2","nom":"标签中 1 个字符被改动"}]</script>
   <script type="text/plain" class="yechim">
 import hmac, hashlib
 kalit = input().encode()
@@ -1086,7 +1086,7 @@ print(f"Ishonchli: {ok}/{n}")
 T, D = map(int, input().split())
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"100 15\n4\nw1 95\nw2 80\nw3 85\nw4 60","out":"w1: TIRIK\nw2: O‘LIK (20 s)\nw3: TIRIK\nw4: O‘LIK (40 s)\nMavjudlik: 50%"},{"in":"50 10\n3\na 40\nb 45\nc 50","out":"a: TIRIK\nb: TIRIK\nc: TIRIK\nMavjudlik: 100%","nom":"chegarada (T − vaqt = D) — tirik"},{"in":"30 5\n3\nx 1\ny 29\nz 2","out":"x: O‘LIK (29 s)\ny: TIRIK\nz: O‘LIK (28 s)\nMavjudlik: 33%"}]</script>
+  <script type="application/json" class="testlar">[{"in":"100 15\n4\nw1 95\nw2 80\nw3 85\nw4 60","out":"w1: TIRIK\nw2: O‘LIK (20 s)\nw3: TIRIK\nw4: O‘LIK (40 s)\nMavjudlik: 50%"},{"in":"50 10\n3\na 40\nb 45\nc 50","out":"a: TIRIK\nb: TIRIK\nc: TIRIK\nMavjudlik: 100%","nom":"处于边界（T − 时间 = D）——存活"},{"in":"30 5\n3\nx 1\ny 29\nz 2","out":"x: O‘LIK (29 s)\ny: TIRIK\nz: O‘LIK (28 s)\nMavjudlik: 33%"}]</script>
   <script type="text/plain" class="yechim">
 T, D = map(int, input().split())
 n = int(input())
@@ -1131,7 +1131,7 @@ K = b"soc-kalit"
 n = int(input())
 # davom ettiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"4\nishchi1:42|e953895eb2dd9215\nishchi2:71|464403fb617e0659\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|30f66d53a2bc33e1","out":"Rad etildi: ishchi2\nJami: 80\nQayta hisoblash kerak: 1 ta bo‘lak"},{"in":"4\nishchi1:42|e953895eb2dd9215\nishchi2:17|464403fb617e0659\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|30f66d53a2bc33e1","out":"Rad etildi: yo‘q\nJami: 97\nQayta hisoblash kerak: 0 ta bo‘lak","nom":"hammasi to‘g‘ri"},{"in":"3\nishchi1:0|e953895eb2dd9215\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|0000000000000000","out":"Rad etildi: ishchi1, ishchi4\nJami: 8\nQayta hisoblash kerak: 2 ta bo‘lak"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4\nishchi1:42|e953895eb2dd9215\nishchi2:71|464403fb617e0659\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|30f66d53a2bc33e1","out":"Rad etildi: ishchi2\nJami: 80\nQayta hisoblash kerak: 1 ta bo‘lak"},{"in":"4\nishchi1:42|e953895eb2dd9215\nishchi2:17|464403fb617e0659\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|30f66d53a2bc33e1","out":"Rad etildi: yo‘q\nJami: 97\nQayta hisoblash kerak: 0 ta bo‘lak","nom":"全部正确"},{"in":"3\nishchi1:0|e953895eb2dd9215\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|0000000000000000","out":"Rad etildi: ishchi1, ishchi4\nJami: 8\nQayta hisoblash kerak: 2 ta bo‘lak"}]</script>
     <script type="text/plain" class="yechim">
 import hmac, hashlib
 K = b"soc-kalit"
@@ -1158,8 +1158,8 @@ print(f"Qayta hisoblash kerak: {len(rad)} ta bo‘lak")
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"把13个元素按块分给4个工作单元，各块大小为：","o":["4, 3, 3, 3","3, 3, 3, 4","4, 4, 4, 1","3, 3, 3, 3"],"a":0,"e":"divmod(13, 4) = (3, 1)：第一个工作单元4个，其余各3个。"},
    {"q":"α = 1 ms，β = 100 MB/s，m = 50 MB。传输时间：","o":["501 ms","51 ms","0,5 ms","5001 ms"],"a":0,"e":"1 + 50/100·1000 = 501 ms."},
-   {"q":"在模拟器的MITM + HMAC模式下，哪一属性仍然被破坏？","o":["机密性","Yaxlitlik","Mavjudlik","Hech biri"],"a":0,"e":"HMAC提供完整性，但消息仍是明文——保密需要TLS。"},
-   {"q":"heartbeat机制主要服务于哪一属性？","o":["可用性（故障检测与恢复）","机密性","Autentiklik","不可否认性"],"a":0,"e":"用于发现节点故障并重新分配任务。"},
+   {"q":"在模拟器的MITM + HMAC模式下，哪一属性仍然被破坏？","o":["机密性","完整性","是否有货","以上都不是"],"a":0,"e":"HMAC提供完整性，但消息仍是明文——保密需要TLS。"},
+   {"q":"heartbeat机制主要服务于哪一属性？","o":["可用性（故障检测与恢复）","机密性","真实性","不可否认性"],"a":0,"e":"用于发现节点故障并重新分配任务。"},
    {"q":"一个已被入侵但证书合法的工作单元发来了虚假结果。哪项措施有效？","o":["在另一个独立的工作单元上重算并比对","TLS","HMAC","Heartbeat"],"a":0,"e":"若工作单元本身已被入侵，信道保护无济于事——需要重复校验（T7）。"}]
   </script></div>
 </section>
@@ -1408,7 +1408,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

@@ -649,10 +649,10 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Tahdid (threat)","d":"可能损害资产的潜在事件或行为：数据窃取、服务中断。"},
+   {"t":"威胁（threat）","d":"可能损害资产的潜在事件或行为：数据窃取、服务中断。"},
    {"t":"漏洞（vulnerability）","d":"使威胁得以实现的缺陷：未打补丁的软件、弱口令、开放端口、错误配置。"},
-   {"t":"Hujum vektori","d":"攻击者接触到漏洞的途径：网络、钓鱼邮件、USB、供应链、API。"},
-   {"t":"Xavf (risk)","d":"威胁发生的可能性与其影响的组合：<code>风险 = 可能性 × 影响</code>。"},
+   {"t":"攻击向量","d":"攻击者接触到漏洞的途径：网络、钓鱼邮件、USB、供应链、API。"},
+   {"t":"风险","d":"威胁发生的可能性与其影响的组合：<code>风险 = 可能性 × 影响</code>。"},
    {"t":"STRIDE","d":"威胁分类：Spoofing、Tampering、Repudiation、Information disclosure、Denial of service、Elevation of privilege。"},
    {"t":"DFD","d":"数据流图：外部实体、处理过程、数据存储、数据流和信任边界。"},
    {"t":"信任边界（trust boundary）","d":"信任级别发生变化的界线：互联网 ↔ DMZ、用户 ↔ 服务器、租户 ↔ 租户。威胁往往出现在这里。"},
@@ -724,8 +724,8 @@ code{color:var(--accent)}
           <g class="a02-el" data-i="1"><ellipse cx="230" cy="60" rx="60" ry="24" fill="rgba(34,227,160,.1)" stroke="#22E3A0"/><text x="230" y="58" fill="#22E3A0">API 网关</text><text x="230" y="72" fill="#A6C3BA" font-size="9">处理过程</text></g>
           <g class="a02-el" data-i="2"><rect x="330" y="38" width="110" height="44" rx="4" fill="rgba(251,191,36,.1)" stroke="#FBBF24"/><text x="385" y="58" fill="#FBBF24">消息队列</text><text x="385" y="72" fill="#A6C3BA" font-size="9">数据流</text></g>
           <g class="a02-el" data-i="3"><ellipse cx="380" cy="150" rx="66" ry="22" fill="rgba(34,227,160,.1)" stroke="#22E3A0"/><text x="380" y="148" fill="#22E3A0">工作节点</text><text x="380" y="161" fill="#A6C3BA" font-size="9">处理过程 ×N</text></g>
-          <g class="a02-el" data-i="4"><rect x="330" y="214" width="110" height="44" fill="rgba(167,139,250,.1)" stroke="#A78BFA"/><text x="385" y="234" fill="#A78BFA">事件数据库</text><text x="385" y="248" fill="#A6C3BA" font-size="9">ombor</text></g>
-          <g class="a02-el" data-i="5"><rect x="160" y="214" width="102" height="44" fill="rgba(167,139,250,.1)" stroke="#A78BFA"/><text x="211" y="234" fill="#A78BFA">审计日志</text><text x="211" y="248" fill="#A6C3BA" font-size="9">ombor</text></g>
+          <g class="a02-el" data-i="4"><rect x="330" y="214" width="110" height="44" fill="rgba(167,139,250,.1)" stroke="#A78BFA"/><text x="385" y="234" fill="#A78BFA">事件数据库</text><text x="385" y="248" fill="#A6C3BA" font-size="9">存储库</text></g>
+          <g class="a02-el" data-i="5"><rect x="160" y="214" width="102" height="44" fill="rgba(167,139,250,.1)" stroke="#A78BFA"/><text x="211" y="234" fill="#A78BFA">审计日志</text><text x="211" y="248" fill="#A6C3BA" font-size="9">存储库</text></g>
         </g>
       </svg>
       <div>
@@ -763,7 +763,7 @@ code{color:var(--accent)}
     ];
     var list=w.querySelector('.a02-list'), sc=w.querySelector('.a02-sc'), done={}, ok=0, tot=0;
     D.forEach(function(e){ tot+=e.t.length; });
-    function score(){ sc.textContent='Ball: '+ok+' / '+tot+'  （已回答： '+Object.keys(done).length+')'; if(Object.keys(done).length===tot) sc.textContent+=' ——威胁模型完成！'; }
+    function score(){ sc.textContent='得分： '+ok+' / '+tot+'  （已回答： '+Object.keys(done).length+')'; if(Object.keys(done).length===tot) sc.textContent+=' ——威胁模型完成！'; }
     function show(i){
       [].forEach.call(w.querySelectorAll('.a02-el'),function(g){ g.classList.toggle('on',+g.getAttribute('data-i')===i); });
       var e=D[i], h='<b>'+e.n+'</b>';
@@ -782,7 +782,7 @@ code{color:var(--accent)}
   <h3>STRIDE-per-element 规则</h3>
   <p>每类 DFD 元素通常只对应特定的 STRIDE 类别（Microsoft 的做法）。这一规则有助于系统地列举威胁：</p>
   <div class="table-wrap"><div class="cap">表2.3 元素类型 → 相关威胁类别</div>
-  <table><thead><tr><th>元素</th><th>时间：</th><th>在</th><th>时间：</th><th>第一个</th><th>没有</th><th>没有</th></tr></thead><tbody>
+  <table><thead><tr><th>元素</th><th>S</th><th>T</th><th>R</th><th>I</th><th>D</th><th>E</th></tr></thead><tbody>
     <tr><td>外部实体</td><td>✓</td><td></td><td>✓</td><td></td><td></td><td></td></tr>
     <tr><td>进程</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
     <tr><td>数据存储</td><td></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
@@ -842,7 +842,7 @@ print("Jami tekshiriladigan tahdidlar:", jami)
 XAVFLI = {21, 23, 445, 3389, 6379, 9200, 27017}
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nweb01 80,443,22\ndb01 5432,6379\nold01 23,21,445","out":"web01: ok\ndb01: XAVF 6379\nold01: XAVF 21,23,445\nXavfli portlar jami: 4"},{"in":"2\na 3389\nb 9200,27017,9200","out":"a: XAVF 3389\nb: XAVF 9200,27017\nXavfli portlar jami: 3","nom":"takror port bir marta"},{"in":"1\nsafe 443","out":"safe: ok\nXavfli portlar jami: 0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nweb01 80,443,22\ndb01 5432,6379\nold01 23,21,445","out":"web01: ok\ndb01: XAVF 6379\nold01: XAVF 21,23,445\nXavfli portlar jami: 4"},{"in":"2\na 3389\nb 9200,27017,9200","out":"a: XAVF 3389\nb: XAVF 9200,27017\nXavfli portlar jami: 3","nom":"重复端口只计一次"},{"in":"1\nsafe 443","out":"safe: ok\nXavfli portlar jami: 0"}]</script>
   <script type="text/plain" class="yechim">
 XAVFLI = {21, 23, 445, 3389, 6379, 9200, 27017}
 n = int(input())
@@ -887,8 +887,8 @@ print("Xavfli portlar jami:", jami)
   <script>
   (function(){
     var w=document.getElementById('a02-cvss'); if(!w) return;
-    var MET=[['AV','Hujum vektori',[['N','网络'],['A','相邻网络'],['L','Mahalliy'],['P','物理']]],['AC','Murakkablik',[['L','Past'],['H','Yuqori']]],
-      ['PR','需要权限',[['N','否'],['L','Past'],['H','Yuqori']]],['UI','Foydalanuvchi ishtiroki',[['N','否'],['R','需要']]],['S','规模',[['U','保持不变'],['C','改变']]],
+    var MET=[['AV','攻击向量',[['N','网络'],['A','相邻网络'],['L','Mahalliy'],['P','物理']]],['AC','Murakkablik',[['L','Past'],['H','Yuqori']]],
+      ['PR','需要权限',[['N','否'],['L','Past'],['H','Yuqori']]],['UI','用户交互',[['N','否'],['R','需要']]],['S','规模',[['U','保持不变'],['C','改变']]],
       ['C','机密性',[['H','Yuqori'],['L','Past'],['N','否']]],['I','Yaxlitlik',[['H','Yuqori'],['L','Past'],['N','否']]],['A','Mavjudlik',[['H','Yuqori'],['L','Past'],['N','否']]]];
     var g=w.querySelector('.a02-cg'), sel={};
     MET.forEach(function(m){ var l=document.createElement('label'); l.textContent=m[1]+' ('+m[0]+')'; var s=document.createElement('select');
@@ -913,8 +913,8 @@ print("Xavfli portlar jami:", jami)
 
   <div class="w-trials" data-title="用计算器尝试：先预测"><script type="application/json">
   [{"t":"从网络到物理","task":"<p>选择“无需认证的远程代码执行”预设，然后把AV从N改为P（物理）。</p>","predict":{"q":"分数会怎样变化？","o":["从9.8降到6.8","保持不变","升到10","降到0"],"a":0},"result":"6.8（中危）","why":"若需要物理接触，被利用的可能性大幅下降：AV系数从0.85降到0.2。"},
-   {"t":"范围变化","task":"<p>再次选择RCE预设，把S从U改为C。</p>","predict":{"q":"Natija?","o":["10,0","9,8","8,1","7,5"],"a":0},"result":"10,0 (Kritik)","why":"若漏洞影响超出其自身组件（例如从容器波及宿主机），范围改变，分数上升。"},
-   {"t":"仅可用性","task":"<p>选择“远程DoS”预设。</p>","predict":{"q":"严重程度类别是什么？","o":["Yuqori (7,5)","Kritik","Past","中"],"a":0},"result":"7,5 (Yuqori)","why":"对C和I没有影响，但可以从网络上无需认证就让服务停止——对可用性很严重。"}]
+   {"t":"范围变化","task":"<p>再次选择RCE预设，把S从U改为C。</p>","predict":{"q":"结果是什么？","o":["10,0","9,8","8,1","7,5"],"a":0},"result":"10.0（严重）","why":"若漏洞影响超出其自身组件（例如从容器波及宿主机），范围改变，分数上升。"},
+   {"t":"仅可用性","task":"<p>选择“远程DoS”预设。</p>","predict":{"q":"严重程度类别是什么？","o":["高危（7.5）","严重","低","中"],"a":0},"result":"7.5（高危）","why":"对C和I没有影响，但可以从网络上无需认证就让服务停止——对可用性很严重。"}]
   </script></div>
 
   <div class="w-py" id="py-4" data-title="4. 由 CVSS 向量计算评分" data-desc="一行给出 CVSS v3.1 向量（例如 AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H）。计算评分并输出“X.X Toifa”（Toifa 即类别：Yo‘q、Past、O‘rta、Yuqori、Kritik）。公式：ISS = 1−(1−C)(1−I)(1−A)；S:U 时 Impact = 6.42·ISS，S:C 时为 7.52·(ISS−0.029) − 3.25·(ISS−0.02)^15；Expl = 8.22·AV·AC·PR·UI；若 Impact ≤ 0 则为 0；否则 roundup(min(Impact+Expl, 10))（S:C 时和值乘以 1.08）。系数和 roundup 函数在代码中给出。" data-stdin="AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">
@@ -935,7 +935,7 @@ CIA = {"H": 0.56, "L": 0.22, "N": 0.0}
 m = dict(q.split(":") for q in input().split("/"))
 # ballni hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H","out":"9.8 Kritik"},{"in":"AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N","out":"6.1 O‘rta","nom":"XSS, ko‘lam o‘zgaradi"},{"in":"AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H","out":"7.8 Yuqori"},{"in":"AV:P/AC:H/PR:H/UI:R/S:U/C:L/I:N/A:N","out":"1.6 Past"},{"in":"AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:N","out":"0.0 Yo‘q","nom":"ta’sir yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H","out":"9.8 Kritik"},{"in":"AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N","out":"6.1 O‘rta","nom":"XSS，作用域改变"},{"in":"AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H","out":"7.8 Yuqori"},{"in":"AV:P/AC:H/PR:H/UI:R/S:U/C:L/I:N/A:N","out":"1.6 Past"},{"in":"AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:N","out":"0.0 Yo‘q","nom":"无影响"}]</script>
   <script type="text/plain" class="yechim">
 import math
 
@@ -995,7 +995,7 @@ print(f"{s:.1f} {t}")
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nDDoS;4;4\nLog o‘zgartirish;2;5\nCookie o‘g‘irlash;3;3\nFizik o‘g‘irlik;1;3","out":"DDoS: 16 (Kritik)\nLog o‘zgartirish: 10 (Yuqori)\nCookie o‘g‘irlash: 9 (O‘rta)\nFizik o‘g‘irlik: 3 (Past)"},{"in":"3\nA;2;2\nB;5;3\nC;3;5","out":"B: 15 (Kritik)\nC: 15 (Kritik)\nA: 4 (Past)","nom":"teng xavf — kiritilish tartibi"},{"in":"2\nX;1;5\nY;5;1","out":"X: 5 (O‘rta)\nY: 5 (O‘rta)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nDDoS;4;4\nLog o‘zgartirish;2;5\nCookie o‘g‘irlash;3;3\nFizik o‘g‘irlik;1;3","out":"DDoS: 16 (Kritik)\nLog o‘zgartirish: 10 (Yuqori)\nCookie o‘g‘irlash: 9 (O‘rta)\nFizik o‘g‘irlik: 3 (Past)"},{"in":"3\nA;2;2\nB;5;3\nC;3;5","out":"B: 15 (Kritik)\nC: 15 (Kritik)\nA: 4 (Past)","nom":"风险相同——按输入顺序"},{"in":"2\nX;1;5\nY;5;1","out":"X: 5 (O‘rta)\nY: 5 (O‘rta)"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 reestr = []
@@ -1022,7 +1022,7 @@ n = int(input())
 yozuvlar = [input().split() for _ in range(n)]
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"7\nsrv1 10.1.1.1 aziz FAIL\nsrv2 10.1.1.2 aziz FAIL\nsrv3 10.1.1.3 aziz FAIL\nsrv1 10.1.1.4 malika FAIL\nsrv2 10.1.1.1 aziz FAIL\nsrv3 10.2.2.2 malika OK\nsrv1 10.1.1.5 aziz FAIL\n3","out":"aziz: 4 ta IP"},{"in":"4\na 1.1.1.1 u1 FAIL\nb 2.2.2.2 u1 FAIL\nc 1.1.1.1 u2 FAIL\nd 3.3.3.3 u2 FAIL\n2","out":"u1: 2 ta IP\nu2: 2 ta IP"},{"in":"3\na 1.1.1.1 x FAIL\nb 1.1.1.1 x FAIL\nc 1.1.1.1 x FAIL\n2","out":"Hujum aniqlanmadi","nom":"bitta IP — purkash emas"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7\nsrv1 10.1.1.1 aziz FAIL\nsrv2 10.1.1.2 aziz FAIL\nsrv3 10.1.1.3 aziz FAIL\nsrv1 10.1.1.4 malika FAIL\nsrv2 10.1.1.1 aziz FAIL\nsrv3 10.2.2.2 malika OK\nsrv1 10.1.1.5 aziz FAIL\n3","out":"aziz: 4 ta IP"},{"in":"4\na 1.1.1.1 u1 FAIL\nb 2.2.2.2 u1 FAIL\nc 1.1.1.1 u2 FAIL\nd 3.3.3.3 u2 FAIL\n2","out":"u1: 2 ta IP\nu2: 2 ta IP"},{"in":"3\na 1.1.1.1 x FAIL\nb 1.1.1.1 x FAIL\nc 1.1.1.1 x FAIL\n2","out":"Hujum aniqlanmadi","nom":"单个 IP——不算喷洒攻击"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 yozuvlar = [input().split() for _ in range(n)]
@@ -1040,7 +1040,7 @@ else:
   </script></div>
 
   <div class="w-match" data-title="威胁 → 主要受损的属性"><script type="application/json">
-  [["事件数据库备份处于公开状态","机密性"],["被入侵的工作单元给出虚假结果","Yaxlitlik"],["僵尸网络淹没API网关","Mavjudlik"],["管理员操作未写入日志","不可否认性"],["从容器逃逸到宿主机","Avtorizatsiya (imtiyoz)"]]
+  [["事件数据库备份处于公开状态","机密性"],["被入侵的工作单元给出虚假结果","完整性"],["僵尸网络淹没API网关","是否有货"],["管理员操作未写入日志","不可否认性"],["从容器逃逸到宿主机","授权（权限）"]]
   </script></div>
 </section>
 
@@ -1050,11 +1050,11 @@ else:
 
   <div class="table-wrap"><div class="cap">表 2.6 UniLog 防护计划（示例）</div>
   <table><thead><tr><th>威胁</th><th>STRIDE</th><th>措施</th><th>类型</th></tr></thead><tbody>
-    <tr><td>伪造的 JWT</td><td>时间：</td><td>强制校验签名和有效期，密钥轮换</td><td>预防</td></tr>
-    <tr><td>DDoS</td><td>没有</td><td>限流、CDN/WAF、自动扩缩容</td><td>预防 + 响应</td></tr>
-    <tr><td>被攻陷的工作节点</td><td>在</td><td>随机重复计算、对结果签名</td><td>检测</td></tr>
-    <tr><td>信道窃听</td><td>第一个</td><td>TLS 1.3、mTLS</td><td>预防</td></tr>
-    <tr><td>容器逃逸</td><td>没有</td><td>无 root 容器、seccomp/AppArmor、安全补丁</td><td>预防</td></tr>
+    <tr><td>伪造的 JWT</td><td>S</td><td>强制校验签名和有效期，密钥轮换</td><td>预防</td></tr>
+    <tr><td>DDoS</td><td>D</td><td>限流、CDN/WAF、自动扩缩容</td><td>预防 + 响应</td></tr>
+    <tr><td>被攻陷的工作节点</td><td>T</td><td>随机重复计算、对结果签名</td><td>检测</td></tr>
+    <tr><td>信道窃听</td><td>I</td><td>TLS 1.3、mTLS</td><td>预防</td></tr>
+    <tr><td>容器逃逸</td><td>E</td><td>无 root 容器、seccomp/AppArmor、安全补丁</td><td>预防</td></tr>
     <tr><td>篡改日志</td><td>T, R</td><td>仅追加日志、哈希链、实时传送到 SIEM</td><td>检测</td></tr>
   </tbody></table></div>
 
@@ -1067,7 +1067,7 @@ c = int(input())
 n = int(input())
 f = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"20000\n50\n100000\n4\n70","out":"Trafik: 300000 so‘rov/s\nBardosh beradi"},{"in":"20000\n50\n100000\n2\n70","out":"Trafik: 300000 so‘rov/s\nYetarli emas: kamida 3 replika kerak"},{"in":"100000\n20\n150000\n5\n90","out":"Trafik: 200000 so‘rov/s\nBardosh beradi"},{"in":"50000\n30\n40000\n3\n0","out":"Trafik: 1500000 so‘rov/s\nYetarli emas: kamida 38 replika kerak","nom":"filtrsiz"}]</script>
+  <script type="application/json" class="testlar">[{"in":"20000\n50\n100000\n4\n70","out":"Trafik: 300000 so‘rov/s\nBardosh beradi"},{"in":"20000\n50\n100000\n2\n70","out":"Trafik: 300000 so‘rov/s\nYetarli emas: kamida 3 replika kerak"},{"in":"100000\n20\n150000\n5\n90","out":"Trafik: 200000 so‘rov/s\nBardosh beradi"},{"in":"50000\n30\n40000\n3\n0","out":"Trafik: 1500000 so‘rov/s\nYetarli emas: kamida 38 replika kerak","nom":"无滤波"}]</script>
   <script type="text/plain" class="yechim">
 import math
 B = int(input())
@@ -1110,7 +1110,7 @@ else:
 n = int(input())
 # davom ettiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"4\nDDoS;4;4;75\nSoxta JWT;3;5;90\nZararlangan ishchi;2;5;40\nKanalni tinglash;3;4;95","out":"Zararlangan ishchi: 10 -> 6.0\nDDoS: 16 -> 4.0\nSoxta JWT: 15 -> 1.5\nKanalni tinglash: 12 -> 0.6\nQabul qilinadigan: 3/4\nUstuvor: Zararlangan ishchi"},{"in":"2\nA;5;5;0\nB;1;1;0","out":"A: 25 -> 25.0\nB: 1 -> 1.0\nQabul qilinadigan: 1/2\nUstuvor: A","nom":"chorasiz"},{"in":"2\nX;2;2;50\nY;4;1;50","out":"X: 4 -> 2.0\nY: 4 -> 2.0\nQabul qilinadigan: 2/2\nUstuvor: X","nom":"teng qoldiq"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4\nDDoS;4;4;75\nSoxta JWT;3;5;90\nZararlangan ishchi;2;5;40\nKanalni tinglash;3;4;95","out":"Zararlangan ishchi: 10 -> 6.0\nDDoS: 16 -> 4.0\nSoxta JWT: 15 -> 1.5\nKanalni tinglash: 12 -> 0.6\nQabul qilinadigan: 3/4\nUstuvor: Zararlangan ishchi"},{"in":"2\nA;5;5;0\nB;1;1;0","out":"A: 25 -> 25.0\nB: 1 -> 1.0\nQabul qilinadigan: 1/2\nUstuvor: A","nom":"chorasiz"},{"in":"2\nX;2;2;50\nY;4;1;50","out":"X: 4 -> 2.0\nY: 4 -> 2.0\nQabul qilinadigan: 2/2\nUstuvor: X","nom":"余数相同"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 t = []
@@ -1134,7 +1134,7 @@ print("Ustuvor:", t[0][0])
   [{"q":"“攻击者删除了审计日志中记录自己的条目”——按STRIDE主要属于：","o":["Tampering（并由此导致Repudiation）","Spoofing","Information disclosure","权限提升"],"a":0,"e":"篡改日志是T；结果是行为无法证实——即R。"},
    {"q":"按STRIDE-per-element规则，数据流适用哪些类别？","o":["T, I, D","S, R","S, T, R, I, D, E","T, R, I, D"],"a":0,"e":"数据流中的数据可能被篡改、读取或阻断。"},
    {"q":"向量AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H的CVSS v3.1分数：","o":["9,8","10,0","7,5","8,8"],"a":0,"e":"典型的无需认证远程代码执行。"},
-   {"q":"若L = 3、I = 4，风险等级（表2.5）为：","o":["Yuqori (12)","中","Kritik","Past"],"a":0,"e":"12——处于10–14区间。"},
+   {"q":"若L = 3、I = 4，风险等级（表2.5）为：","o":["高（12）","中","严重","低"],"a":0,"e":"12——处于10–14区间。"},
    {"q":"什么情况下能发现口令喷洒（password spraying）攻击？","o":["合并所有节点日志，按账号统计不同来源IP时","查看单台服务器的日志时","只在防火墙上","借助杀毒软件"],"a":0,"e":"每个节点上的痕迹都很小——只有关联分析才能看出。"}]
   </script></div>
 </section>
@@ -1162,7 +1162,7 @@ print("Ustuvor:", t[0][0])
     <li>说明系统中的 IDS/IPS 和 SIEM 如何<b>并行</b>工作：传感器、数据流划分、关联分析节点；仿照任务 6，指出哪种分布式攻击只有靠关联分析才能发现。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["大学HEMIS门户及其分布式数据库","手机银行应用与微服务","城市“智能红绿灯”网络（IoT节点）","在线考试平台（含监考）","医疗中心的云端电子病历系统","出租车预订服务（司机端和乘客端应用）","运营商的DNS服务器集群","Kriptovalyuta birjasi","政务服务门户（凭ID登录）","企业邮件与公文流转","监控摄像头与集中存储","科研GPU集群（学生作业）"]
+  ["大学HEMIS门户及其分布式数据库","手机银行应用与微服务","城市“智能红绿灯”网络（IoT节点）","在线考试平台（含监考）","医疗中心的云端电子病历系统","出租车预订服务（司机端和乘客端应用）","运营商的DNS服务器集群","加密货币交易所","政务服务门户（凭ID登录）","企业邮件与公文流转","监控摄像头与集中存储","科研GPU集群（学生作业）"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1383,7 +1383,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

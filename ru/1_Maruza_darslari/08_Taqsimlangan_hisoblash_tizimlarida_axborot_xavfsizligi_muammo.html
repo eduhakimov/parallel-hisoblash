@@ -651,13 +651,13 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
    {"t":"Распределённая система (distributed system)","d":"Набор независимых компьютеров (узлов), которые работают, только обмениваясь сообщениями по сети, и выглядят для пользователя как единая согласованная система (определение Таненбаума)."},
-   {"t":"Tugun (node)","d":"Отдельный вычислительный элемент распределённой системы: сервер, контейнер, виртуальная машина или устройство."},
-   {"t":"Replika (replica)","d":"Копия данных или сервиса на другом узле. Повышает доступность и скорость, но и расширяет поверхность атаки."},
-   {"t":"Kvorum (quorum)","d":"Число реплик, которые должны ответить, чтобы операция считалась успешной. Если R + W > N, чтение обязательно увидит последнюю запись."},
+   {"t":"Узел (node)","d":"Отдельный вычислительный элемент распределённой системы: сервер, контейнер, виртуальная машина или устройство."},
+   {"t":"Реплика (replica)","d":"Копия данных или сервиса на другом узле. Повышает доступность и скорость, но и расширяет поверхность атаки."},
+   {"t":"Кворум (quorum)","d":"Число реплик, которые должны ответить, чтобы операция считалась успешной. Если R + W > N, чтение обязательно увидит последнюю запись."},
    {"t":"Византийская ошибка (Byzantine fault)","d":"Узел не просто отключается, а отвечает неверно, противоречиво или злонамеренно (неисправный или захваченный узел). Чтобы выдержать это, нужно n ≥ 3f + 1 узлов."},
-   {"t":"CAP teoremasi","d":"При разделении сети (Partition) система может полностью сохранить только одно из двух: согласованность (Consistency) или доступность (Availability) (Брюэр, 2000; доказательство Гилберта и Линч, 2002)."},
-   {"t":"Sessiya (session)","d":"Механизм, сохраняющий состояние пользователя между запросами после аутентификации: cookie, идентификатор сессии или токен."},
-   {"t":"Token (JWT)","d":"Подписанный набор утверждений (кто, какая роль, для кого, до какого срока). Каждый сервис проверяет его без обращения к центральной базе (RFC 7519)."},
+   {"t":"Теорема CAP","d":"При разделении сети (Partition) система может полностью сохранить только одно из двух: согласованность (Consistency) или доступность (Availability) (Брюэр, 2000; доказательство Гилберта и Линч, 2002)."},
+   {"t":"Сессия (session)","d":"Механизм, сохраняющий состояние пользователя между запросами после аутентификации: cookie, идентификатор сессии или токен."},
+   {"t":"Токен (JWT)","d":"Подписанный набор утверждений (кто, какая роль, для кого, до какого срока). Каждый сервис проверяет его без обращения к центральной базе (RFC 7519)."},
    {"t":"mTLS (mutual TLS)","d":"Двусторонний TLS: не только сервер, но и клиент подтверждает себя сертификатом. Основная защита связи между микросервисами."},
    {"t":"Zero Trust (нулевое доверие)","d":"Принцип «никому не доверяй автоматически, всегда проверяй»: нахождение внутри сети не повод для доверия (NIST SP 800-207, 2020)."}
   ]
@@ -693,7 +693,7 @@ code{color:var(--accent)}
         <g fill="#E6F4EF" text-anchor="middle">
           <rect x="22" y="80" width="92" height="34" rx="8" fill="#0D171C" stroke="#FB7185"/><text x="68" y="101">телефон</text>
           <rect x="22" y="180" width="92" height="34" rx="8" fill="#0D171C" stroke="#FB7185"/><text x="68" y="201">браузер</text>
-          <rect x="162" y="130" width="106" height="40" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="215" y="148">API</text><text x="215" y="162" font-size="10">shlyuz</text>
+          <rect x="162" y="130" width="106" height="40" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="215" y="148">API</text><text x="215" y="162" font-size="10">шлюз</text>
           <rect x="320" y="66" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="368" y="86">auth</text>
           <rect x="440" y="66" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="488" y="86">оплата</text>
           <rect x="320" y="200" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="368" y="220">balans</text>
@@ -751,15 +751,15 @@ code{color:var(--accent)}
   <p class="lead-p">На одном сервере триада CIA — это три отдельные задачи. А в распределённой системе они «тянут» друг против друга: чтобы повысить доступность, вы плодите копии — растёт риск для конфиденциальности; усиливаете согласованность — падает доступность.</p>
 
   <div class="grid c3">
-    <div class="feature"><div class="ic">С . В</div><h4>Проблемы конфиденциальности</h4><p>Данные постоянно перемещаются между узлами; каждая реплика, резервная копия и кэш — точка утечки; ключи шифрования нужно безопасно раздавать сотням узлов; в логах остаются секретные данные.</p></div>
+    <div class="feature"><div class="ic">C</div><h4>Проблемы конфиденциальности</h4><p>Данные постоянно перемещаются между узлами; каждая реплика, резервная копия и кэш — точка утечки; ключи шифрования нужно безопасно раздавать сотням узлов; в логах остаются секретные данные.</p></div>
     <div class="feature"><div class="ic">I</div><h4>Проблемы целостности</h4><p>Изменение сообщения в пути (MITM); расхождение реплик между собой; ложные ответы взломанного узла (византийская ошибка); конфликты одновременных записей.</p></div>
-    <div class="feature"><div class="ic">А . В</div><h4>Проблемы доступности</h4><p>DDoS; разделение сети; одно слабое звено (SPOF), останавливающее всю цепочку; каскадный отказ — один медленный сервис занимает ресурсы остальных.</p></div>
+    <div class="feature"><div class="ic">A</div><h4>Проблемы доступности</h4><p>DDoS; разделение сети; одно слабое звено (SPOF), останавливающее всю цепочку; каскадный отказ — один медленный сервис занимает ресурсы остальных.</p></div>
   </div>
 
   <h3>Репликация и кворум: R + W &gt; N</h3>
   <p>Пусть данные хранятся в N репликах. Запись считается успешной, когда её подтвердили W реплик, а чтение — когда ответили R реплик. Если <b>R + W &gt; N</b>, множество прочитанных реплик обязательно пересекается с множеством записанных — значит, чтение видит последнюю запись. Это идея настраиваемого кворума, используемая в таких системах, как Amazon Dynamo (2007) и Apache Cassandra.</p>
   <div class="table-wrap"><div class="cap">Таблица 8.3. Настройки кворума для N = 3</div>
-  <table><thead><tr><th>W (показать)</th><th>R</th><th>R + W &gt; N?</th><th>Результат</th></tr></thead><tbody>
+  <table><thead><tr><th>W</th><th>R</th><th>R + W &gt; N?</th><th>Результат</th></tr></thead><tbody>
     <tr><td>1</td><td>1</td><td>нет</td><td>Быстрее всего, но могут читаться устаревшие данные</td></tr>
     <tr><td>2</td><td>2</td><td>ha</td><td>Баланс: запись и чтение работают, даже если один узел отключён</td></tr>
     <tr><td>3</td><td>1</td><td>ha</td><td>Чтение быстрое, но при отключении одного узла запись останавливается (доступность снижается)</td></tr>
@@ -791,9 +791,9 @@ code{color:var(--accent)}
     </style>
     <h4 style="margin-top:0">:ik-server: Реплики, кворум и узел-лжец</h4>
     <div class="m08-row">
-      <label>N = (всего) <b class="m08-vn">5</b> <input type="range" min="3" max="9" value="5" class="m08-sn" aria-label="Количество реплик"></label>
+      <label>N = <b class="m08-vn">5</b> <input type="range" min="3" max="9" value="5" class="m08-sn" aria-label="Количество реплик"></label>
       <label>W = <b class="m08-vw">3</b> <input type="range" min="1" max="5" value="3" class="m08-sw" aria-label="Кворум записи"></label>
-      <label>Р = <b class="m08-vr">3</b> <input type="range" min="1" max="5" value="3" class="m08-sr" aria-label="Кворум чтения"></label>
+      <label>R = <b class="m08-vr">3</b> <input type="range" min="1" max="5" value="3" class="m08-sr" aria-label="Кворум чтения"></label>
       <label><input type="checkbox" class="m08-sig"> Проверка подписи (HMAC)</label>
     </div>
     <div class="m08-nodes"></div>
@@ -829,7 +829,7 @@ code{color:var(--accent)}
       q('.m08-log').textContent=log.slice(-12).join('\n');
     }
     function write(){
-      var u=up(); if(u.length<W){ log.push('ЗАПИСЬ ОТКЛОНЕНА: '+u.length+' tugun ishlayapti, W='+W+' требуется.'); draw(); return; }
+      var u=up(); if(u.length<W){ log.push('ЗАПИСЬ ОТКЛОНЕНА: '+u.length+' узлов работает, W='+W+' требуется.'); draw(); return; }
       ver++; var tg=shuffle(u).slice(0,W), nm=[];
       tg.forEach(function(i){ var n=nodes[i]; if(n.s==='byz'){ n.v=ver; n.val='x=???'; n.sig=false; } else { n.v=ver; n.val='x='+ver*10; n.sig=true; } nm.push('R'+(i+1)); });
       log.push('ЗАПИСЬ v'+ver+' (x='+ver*10+') подтвердили: '+nm.join(', '));
@@ -856,7 +856,7 @@ code{color:var(--accent)}
       n.s=n.s==='ok'?'down':n.s==='down'?'byz':'ok'; if(n.s==='ok'){ n.val=n.sig?n.val:'x=???'; } log.push('R'+(+b.getAttribute('data-i')+1)+' — состояние: '+n.s); draw(); });
     q('.m08-w').onclick=write;
     q('.m08-r').onclick=function(){ readOnce(false); draw(); };
-    q('.m08-r10').onclick=function(){ var c={togri:0,eski:0,soxta:0,rad:0}; for(var k=0;k<20;k++) c[readOnce(true)]++; log.push('20 чтений: верных '+c.togri+', eskirgan '+c.eski+', ложных '+c.soxta+', rad '+c.rad); draw(); };
+    q('.m08-r10').onclick=function(){ var c={togri:0,eski:0,soxta:0,rad:0}; for(var k=0;k<20;k++) c[readOnce(true)]++; log.push('20 чтений: верных '+c.togri+', устаревший '+c.eski+', ложных '+c.soxta+', rad '+c.rad); draw(); };
     q('.m08-z').onclick=reset;
     q('.m08-sn').oninput=function(){ N=+this.value; if(W>N) W=N; if(R>N) R=N; q('.m08-sw').value=W; q('.m08-sr').value=R; reset(); };
     q('.m08-sw').oninput=function(){ W=+this.value; draw(); };
@@ -883,7 +883,7 @@ k = int(input())
 p = float(input())
 # A ni hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"1\n1\n0.99","out":"Mavjudlik: 99.0000%\nYillik to‘xtash: 87.60 soat","nom":"bitta server"},{"in":"3\n2\n0.99","out":"Mavjudlik: 99.9702%\nYillik to‘xtash: 2.61 soat","nom":"3 tadan 2 tasi (kvorum)"},{"in":"5\n3\n0.95","out":"Mavjudlik: 99.8842%\nYillik to‘xtash: 10.15 soat","nom":"5 tadan 3 tasi"},{"in":"4\n4\n0.99","out":"Mavjudlik: 96.0596%\nYillik to‘xtash: 345.18 soat","nom":"hammasi shart — yomonroq!"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1\n1\n0.99","out":"Mavjudlik: 99.0000%\nYillik to‘xtash: 87.60 soat","nom":"один сервер"},{"in":"3\n2\n0.99","out":"Mavjudlik: 99.9702%\nYillik to‘xtash: 2.61 soat","nom":"2 из 3 (кворум)"},{"in":"5\n3\n0.95","out":"Mavjudlik: 99.8842%\nYillik to‘xtash: 10.15 soat","nom":"3 из 5"},{"in":"4\n4\n0.99","out":"Mavjudlik: 96.0596%\nYillik to‘xtash: 345.18 soat","nom":"нужны все — ещё хуже!"}]</script>
   <script type="text/plain" class="yechim">
 from math import comb
 n = int(input())
@@ -909,7 +909,7 @@ def h(s):
 
 # hA = list(map(h, A)) ...
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nalfa\nbeta\ngamma\ndelta\nalfa\nbeta\nGAMMA\ndelta","out":"Ildiz xeshlari farq qiladi\nFarqli bloklar: 3\nYuboriladi: 1/4 blok","nom":"bitta blok farqli"},{"in":"2\nx\ny\nx\ny","out":"Ildiz xeshlari mos: replikalar bir xil","nom":"bir xil"},{"in":"3\na\nb\nc\nA\nb\nC","out":"Ildiz xeshlari farq qiladi\nFarqli bloklar: 1 3\nYuboriladi: 2/3 blok","nom":"ikki blok"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nalfa\nbeta\ngamma\ndelta\nalfa\nbeta\nGAMMA\ndelta","out":"Ildiz xeshlari farq qiladi\nFarqli bloklar: 3\nYuboriladi: 1/4 blok","nom":"один блок отличается"},{"in":"2\nx\ny\nx\ny","out":"Ildiz xeshlari mos: replikalar bir xil","nom":"одинаково"},{"in":"3\na\nb\nc\nA\nb\nC","out":"Ildiz xeshlari farq qiladi\nFarqli bloklar: 1 3\nYuboriladi: 2/3 blok","nom":"два блока"}]</script>
   <script type="text/plain" class="yechim">
 import hashlib
 n = int(input())
@@ -958,7 +958,7 @@ for _ in range(m):
     token = input()
     # tekshiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"k1\n1600\n4\naziz.admin.1700.238c68bf2146bbcd\naziz.admin.1700.efae1f61b4096681\nmalika.user.1500.b205b6bbfa75d777\nbuzuq-token","out":"OK aziz admin\nRAD: imzo\nRAD: muddat\nRAD: format","nom":"to‘rt holat"},{"in":"sir\n1000\n2\nbek.operator.2000.be99250cdb0ed50c\nbek.operator.900.1baa14c72fb0909f","out":"OK bek operator\nRAD: muddat","nom":"boshqa kalit"},{"in":"k1\n100\n1\naziz.admin.1700.238c68bf2146bbcd","out":"OK aziz admin"},{"in":"boshqa\n100\n1\naziz.admin.1700.238c68bf2146bbcd","out":"RAD: imzo","nom":"noto‘g‘ri kalit"}]</script>
+  <script type="application/json" class="testlar">[{"in":"k1\n1600\n4\naziz.admin.1700.238c68bf2146bbcd\naziz.admin.1700.efae1f61b4096681\nmalika.user.1500.b205b6bbfa75d777\nbuzuq-token","out":"OK aziz admin\nRAD: imzo\nRAD: muddat\nRAD: format","nom":"четыре случая"},{"in":"sir\n1000\n2\nbek.operator.2000.be99250cdb0ed50c\nbek.operator.900.1baa14c72fb0909f","out":"OK bek operator\nRAD: muddat","nom":"другой ключ"},{"in":"k1\n100\n1\naziz.admin.1700.238c68bf2146bbcd","out":"OK aziz admin"},{"in":"boshqa\n100\n1\naziz.admin.1700.238c68bf2146bbcd","out":"RAD: imzo","nom":"неверный ключ"}]</script>
   <script type="text/plain" class="yechim">
 import hmac, hashlib
 kalit = input()
@@ -989,7 +989,7 @@ K = int(input())
 L = int(input())
 urinish = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n5\n1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4","out":"Lokal: 20 urinish o‘tdi\nGlobal: 5 urinish o‘tdi\nHujumchi foydasi: 15","nom":"round-robin"},{"in":"3\n2\n1 1 1 1","out":"Lokal: 2 urinish o‘tdi\nGlobal: 2 urinish o‘tdi\nHujumchi foydasi: 0","nom":"hammasi bitta tugunga"},{"in":"2\n3\n1 2 2 1","out":"Lokal: 4 urinish o‘tdi\nGlobal: 3 urinish o‘tdi\nHujumchi foydasi: 1"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n5\n1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4","out":"Lokal: 20 urinish o‘tdi\nGlobal: 5 urinish o‘tdi\nHujumchi foydasi: 15","nom":"round-robin"},{"in":"3\n2\n1 1 1 1","out":"Lokal: 2 urinish o‘tdi\nGlobal: 2 urinish o‘tdi\nHujumchi foydasi: 0","nom":"всё на один узел"},{"in":"2\n3\n1 2 2 1","out":"Lokal: 4 urinish o‘tdi\nGlobal: 3 urinish o‘tdi\nHujumchi foydasi: 1"}]</script>
   <script type="text/plain" class="yechim">
 K = int(input())
 L = int(input())
@@ -1046,14 +1046,14 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
         var s=bl?['BLOKLANDI','var(--ok)']:ym?['YUMSHATILDI','var(--warn)']:['OCHIQ','var(--bad)'];
         if(bl) b++; else if(ym) q++; else o++;
         return '<tr><td>'+a[0]+'</td><td><span class="m08-b" style="color:'+s[1]+';border:1px solid '+s[1]+'">'+s[0]+'</span></td></tr>'; }).join('');
-      w.querySelector('.m08-sum').textContent='Bloklandi: '+b+'  ·  yumshatildi: '+q+'  ·  ochiq: '+o+'  ·  включённые меры: '+n+'/8'+(o===0&&q===0?'  — все атаки закрыты!':'');
+      w.querySelector('.m08-sum').textContent='Bloklandi: '+b+'  ·  yumshatildi: '+q+'  ·  открыто: '+o+'  ·  включённые меры: '+n+'/8'+(o===0&&q===0?'  — все атаки закрыты!':'');
     }
     draw();
   })();
   </script>
   <div class="w-quiz" data-title="Проанализируйте ситуацию"><script type="application/json">
-  [{"q":"Сервис «Заказы», получив токен пользователя, своей служебной учётной записью с широкими правами запросил у сервиса «Склад» и чужие данные. Что это за проблема?","o":["Проблема «запутанного посредника» (confused deputy) — контроль доступа","Replay hujumi","DDoS","Steganografiya"],"a":0,"e":"Сервис неверно применил свои права от имени пользователя. Решение — передавать контекст пользователя (обмен токенов, scope) до конца и проверять на каждом шаге."},
-   {"q":"Часы двух серверов расходятся на 7 минут, билеты Kerberos отклоняются. Причина?","o":["Нарушена синхронизация времени — превышено допустимое расхождение","Введён неверный пароль","Истёк срок действия сертификата","DNS xatosi"],"a":0,"e":"Kerberos использует метки времени для защиты от replay; обычное допустимое расхождение — 5 минут. Решение — синхронизация по NTP."},
+  [{"q":"Сервис «Заказы», получив токен пользователя, своей служебной учётной записью с широкими правами запросил у сервиса «Склад» и чужие данные. Что это за проблема?","o":["Проблема «запутанного посредника» (confused deputy) — контроль доступа","Replay-атака","DDoS","Стеганография"],"a":0,"e":"Сервис неверно применил свои права от имени пользователя. Решение — передавать контекст пользователя (обмен токенов, scope) до конца и проверять на каждом шаге."},
+   {"q":"Часы двух серверов расходятся на 7 минут, билеты Kerberos отклоняются. Причина?","o":["Нарушена синхронизация времени — превышено допустимое расхождение","Введён неверный пароль","Истёк срок действия сертификата","Ошибка DNS"],"a":0,"e":"Kerberos использует метки времени для защиты от replay; обычное допустимое расхождение — 5 минут. Решение — синхронизация по NTP."},
    {"q":"Трафик между микросервисами во внутренней сети не шифруется. Какое ошибочное допущение здесь действует?","o":["«Сеть безопасна»","«Задержка равна нулю»","«Топология не меняется»","«Пропускная способность бесконечна»"],"a":0,"e":"Пройдя периметр, злоумышленник свободно прослушивает незашифрованный внутренний трафик. Решение — mTLS."}]
   </script></div>
 </section>
@@ -1133,7 +1133,7 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
    {"q":"Почему в Kerberos важна синхронизация времени?","o":["Метки времени билетов проверяются против replay-атак","Пароли шифруются в зависимости от времени","Чтобы повысить скорость сети","Чтобы работал DNS"],"a":0,"e":"Если расхождение часов превышает допустимое, билеты отклоняются."},
    {"q":"Какая проверка не даёт использовать токен, выданный одному сервису, в другом?","o":["Проверка поля aud (audience)","Проверка длины токена","Логирование IP-адреса","Обновление страницы"],"a":0,"e":"Каждый сервис принимает только предназначенный ему токен."},
    {"q":"Что даёт хеш-дерево (Меркла) при сравнении реплик?","o":["Позволяет найти и отправить только различающиеся блоки","Шифрует сами данные","Уменьшает число узлов","Сброс пароля"],"a":0,"e":"Если корни совпадают — ничего не передаётся; если нет — только различающиеся блоки."},
-   {"q":"Какое направление защищает данные в аппаратном анклаве даже во время обработки?","o":["Конфиденциальные вычисления (TEE)","Гомоморфное шифрование","SBOM","Rate limiting"],"a":0,"e":"TEE вроде Intel SGX и AMD SEV защищают память даже от провайдера."}]
+   {"q":"Какое направление защищает данные в аппаратном анклаве даже во время обработки?","o":["Конфиденциальные вычисления (TEE)","Гомоморфное шифрование","SBOM","Ограничение частоты запросов (Rate limiting)"],"a":0,"e":"TEE вроде Intel SGX и AMD SEV защищают память даже от провайдера."}]
   </script></div>
 </section>
 
@@ -1386,7 +1386,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

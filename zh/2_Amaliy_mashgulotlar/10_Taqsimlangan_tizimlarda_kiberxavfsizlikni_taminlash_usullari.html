@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Autentifikatsiya (AuthN)","d":"确认主体的身份：密码、MFA、证书、Kerberos票据、令牌。"},
-   {"t":"Avtorizatsiya (AuthZ)","d":"判断已认证的主体是否有权执行这一具体操作（RBAC、ABAC）。"},
+   {"t":"身份认证（AuthN）","d":"确认主体的身份：密码、MFA、证书、Kerberos票据、令牌。"},
+   {"t":"授权（AuthZ）","d":"判断已认证的主体是否有权执行这一具体操作（RBAC、ABAC）。"},
    {"t":"JWT","d":"JSON Web Token：形如“头部.载荷.签名”的签名令牌。其中包含用户、角色和有效期（exp）。"},
    {"t":"RBAC / ABAC","d":"基于角色（角色 → 权限）和基于属性（时间、地点、设备等条件）的访问控制。"},
    {"t":"KDF（PBKDF2、bcrypt、Argon2）","d":"把密码转换为有意放慢且（在Argon2中）消耗内存的哈希的函数——使GPU破解代价高昂。"},
-   {"t":"Tuz (salt)","d":"为每个用户附加的随机值：相同密码得到不同哈希，预计算表失效。"},
+   {"t":"盐值（salt）","d":"为每个用户附加的随机值：相同密码得到不同哈希，预计算表失效。"},
    {"t":"证书链","d":"服务证书 → 中间CA → 受信任的根CA。每一环都必须由下一环签名。"},
-   {"t":"Mikrosegmentatsiya","d":"把网络划分成细小区域，只允许必要的服务对之间通信——可阻止横向移动。"}
+   {"t":"微分段","d":"把网络划分成细小区域，只允许必要的服务对之间通信——可阻止横向移动。"}
   ]
   </script></div>
 </section>
@@ -788,7 +788,7 @@ print(f"Yil: {yil:.3g}")
 print("Bardoshli" if yil >= 100 else "Zaif")
   </script></div>
   <div class="w-trials" data-title="解读结果"><script type="application/json">
-  [{"t":"8个字符，快速哈希","task":"<p>测试1：62个字符的字母表，长度8，8块GPU，每块10<sup>10</sup>次尝试/s。</p>","predict":{"q":"穷举所有组合需要多长时间？","o":["不到一小时","好几年","Asrlar","好几天"],"a":0},"result":"≈ 2730秒——约45分钟。","why":"62⁸ ≈ 2.2·10¹⁴；以8·10¹⁰次/s的速度连一小时都用不到。快速哈希 + 短密码 = 弱。"},
+  [{"t":"8个字符，快速哈希","task":"<p>测试1：62个字符的字母表，长度8，8块GPU，每块10<sup>10</sup>次尝试/s。</p>","predict":{"q":"穷举所有组合需要多长时间？","o":["不到一小时","好几年","数百年","好几天"],"a":0},"result":"≈ 2730秒——约45分钟。","why":"62⁸ ≈ 2.2·10¹⁴；以8·10¹⁰次/s的速度连一小时都用不到。快速哈希 + 短密码 = 弱。"},
    {"t":"同一密码，慢速哈希","task":"<p>测试3：速度10<sup>4</sup>次尝试/s（慢速KDF）。</p>","predict":{"q":"结果会怎样变化？","o":["超过86年——慢一百万倍","慢一倍","保持不变","变得更快"],"a":0},"result":"≈ 86.5年（但我们的阈值是100年——仍判为“弱”）。","why":"每次尝试代价越高，并行带来的好处就越小。但更长的密码（L = 12）能更大幅度扩大空间——最好两者兼用。"}]
   </script></div>
 
@@ -944,8 +944,8 @@ for _ in range(q):
   })();
   </script>
   <div class="w-trials" data-title="在模拟器中先做预测"><script type="application/json">
-  [{"t":"mTLS与横向移动","task":"<p>只启用“mTLS”，测试情景4。</p>","predict":{"q":"Natija?","o":["Hujum muvaffaqiyatli","被拦截","Sekinlashtirildi","模拟器报错"],"a":0},"result":"Muvaffaqiyatli.","why":"被攻陷的Orders持有真实证书。mTLS确认的是“谁在说话”，而不是“它能否进入这里”——后者是分段和授权的职责。"},
-   {"t":"令牌校验与被盗令牌","task":"<p>启用“每个服务校验令牌”，测试情景5。</p>","predict":{"q":"Natija?","o":["攻击成功——令牌是真的","被拦截","Sekinlashtirildi","令牌自动失效"],"a":0},"result":"Muvaffaqiyatli.","why":"只要签名和有效期正确，令牌就会被接受。需要短有效期、nonce或将令牌绑定到设备（例如借助mTLS）。"},
+  [{"t":"mTLS与横向移动","task":"<p>只启用“mTLS”，测试情景4。</p>","predict":{"q":"结果是什么？","o":["攻击成功","被拦截","Sekinlashtirildi","模拟器报错"],"a":0},"result":"Muvaffaqiyatli.","why":"被攻陷的Orders持有真实证书。mTLS确认的是“谁在说话”，而不是“它能否进入这里”——后者是分段和授权的职责。"},
+   {"t":"令牌校验与被盗令牌","task":"<p>启用“每个服务校验令牌”，测试情景5。</p>","predict":{"q":"结果是什么？","o":["攻击成功——令牌是真的","被拦截","Sekinlashtirildi","令牌自动失效"],"a":0},"result":"Muvaffaqiyatli.","why":"只要签名和有效期正确，令牌就会被接受。需要短有效期、nonce或将令牌绑定到设备（例如借助mTLS）。"},
    {"t":"全部措施","task":"<p>启用全部措施，然后点击“全部情景”。</p>","predict":{"q":"能拿到满分吗？","o":["不能——DDoS只能被减缓","Ha, 14/14","不能，全部攻击都成功","能，多亏了SIEM"],"a":0},"result":"13 / 14.","why":"应用层措施无法完全阻止针对可用性的攻击——这是 SLA 以及与服务商协议的问题（第 7 讲，实践课 11）。"}]
   </script></div>
 
@@ -1103,11 +1103,11 @@ print("Topildi:", len(topildi), "/", u)
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"哪项措施能阻止持有真实证书的被攻陷服务横向移动到数据库？","o":["Mikrosegmentatsiya","mTLS","MFA","Rate limiting"],"a":0,"e":"mTLS验证服务身份；不允许的服务对由分段来阻断。"},
+  [{"q":"哪项措施能阻止持有真实证书的被攻陷服务横向移动到数据库？","o":["微分段","mTLS","MFA","速率限制（Rate limiting）"],"a":0,"e":"mTLS验证服务身份；不允许的服务对由分段来阻断。"},
    {"q":"JWT校验的正确顺序是什么？","o":["签名 → 有效期 → 角色","角色 → 有效期 → 签名","只检查有效期","只读取载荷"],"a":0,"e":"没有签名的内容不可信任。"},
    {"q":"密码哈希中的盐值（salt）是为了防范什么？","o":["预计算表和识别相同密码","完全抵消GPU的速度","Phishingga","DDoS ga"],"a":0,"e":"盐值让每个用户的哈希独一无二；慢速则由KDF提供。"},
    {"q":"ABAC与RBAC有什么区别？","o":["决策还取决于属性（时间、地点、设备）","必须完全没有角色","只校验密码","默认允许"],"a":0,"e":"例如，只允许在工作时间内审批付款。"},
-   {"q":"并行日志扫描器应如何分块，才不会漏掉连续性攻击？","o":["按键（IP或用户）","Tasodifiy","只按时间，不做reduce","每行发给单独的服务器"],"a":0,"e":"同一来源的记录留在同一个工作进程中，或在reduce阶段做关联。"}]
+   {"q":"并行日志扫描器应如何分块，才不会漏掉连续性攻击？","o":["按键（IP或用户）","随机","只按时间，不做reduce","每行发给单独的服务器"],"a":0,"e":"同一来源的记录留在同一个工作进程中，或在reduce阶段做关联。"}]
   </script></div>
 </section>
 
@@ -1350,7 +1350,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

@@ -655,7 +655,7 @@ code{color:var(--accent)}
    {"t":"最小-最大归一化","d":"f̂ = (f − f_min) / (f_max − f_min)：把不同量纲的指标归一到[0; 1]区间。"},
    {"t":"ε-约束法","d":"只最小化一个指标，其余指标设上限：“在风险 ≤ ε的前提下使价格最小”。"},
    {"t":"TOPSIS","d":"选择离理想解最近、离最差解最远的方案的方法（Hwang和Yoon，1981）。"},
-   {"t":"Gipervolyum (hypervolume)","d":"前沿与选定的（较差）参考点之间被支配区域的大小。越大，前沿越好。"},
+   {"t":"超体积（hypervolume）","d":"前沿与选定的（较差）参考点之间被支配区域的大小。越大，前沿越好。"},
    {"t":"岛屿模型（island model）","d":"把搜索分成多个独立种群（岛屿），在不同处理器上并行进行。"}
   ]
   </script></div>
@@ -695,11 +695,11 @@ code{color:var(--accent)}
       <tr><td>P4 邻近区域</td><td>4</td><td>14</td><td>25 ms</td><td>6</td><td>XO</td></tr>
     </tbody></table></div>
     <div class="table-wrap"><div class="cap">表 14.3 工作负载</div>
-    <table><thead><tr><th>工作负载</th><th>载荷时间</th><th>要求</th><th>仅限 UZ</th><th>类</th></tr></thead><tbody>
-      <tr><td>银行</td><td>3</td><td>4</td><td>ha</td><td>moliya</td></tr>
-      <tr><td>诊所</td><td>2</td><td>3</td><td>ha</td><td>tibbiyot</td></tr>
+    <table><thead><tr><th>工作负载</th><th>负载</th><th>要求</th><th>仅限 UZ</th><th>类</th></tr></thead><tbody>
+      <tr><td>银行</td><td>3</td><td>4</td><td>ha</td><td>金融</td></tr>
+      <tr><td>诊所</td><td>2</td><td>3</td><td>ha</td><td>医疗</td></tr>
       <tr><td>商店</td><td>3</td><td>2</td><td>否</td><td>零售</td></tr>
-      <tr><td>保险公司</td><td>2</td><td>3</td><td>否</td><td>moliya</td></tr>
+      <tr><td>保险公司</td><td>2</td><td>3</td><td>否</td><td>金融</td></tr>
       <tr><td>分析</td><td>2</td><td>2</td><td>否</td><td>ilm</td></tr>
     </tbody></table></div>
   </div>
@@ -728,7 +728,7 @@ x = input().split()
 buz = []
 # tekshiring va hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in": "P3 P1 P1 P1 P4", "out": "Narx: 164\nXavf: 37\nKechikish: 10.1 ms", "nom": "eng arzon yechim"}, {"in": "P2 P1 P1 P1 P1", "out": "REZIDENTLIK: Bank\nSIG‘IM: P1 (9/7)\nTaqsimot yaroqsiz", "nom": "rezidentlik va sig‘im"}, {"in": "P3 P3 P2 P3 P2", "out": "SIG‘IM: P3 (7/6)\nDEVOR: Bank va Sugurta\nTaqsimot yaroqsiz", "nom": "sig‘im va devor"}, {"in": "P3 P1 P2 P2 P4", "out": "Narx: 194\nXavf: 23\nKechikish: 25.5 ms", "nom": "eng xavfsiz yechim"}]</script>
+  <script type="application/json" class="testlar">[{"in": "P3 P1 P1 P1 P4", "out": "Narx: 164\nXavf: 37\nKechikish: 10.1 ms", "nom": "最便宜的方案"}, {"in": "P2 P1 P1 P1 P1", "out": "REZIDENTLIK: Bank\nSIG‘IM: P1 (9/7)\nTaqsimot yaroqsiz", "nom": "数据驻留与容量"}, {"in": "P3 P3 P2 P3 P2", "out": "SIG‘IM: P3 (7/6)\nDEVOR: Bank va Sugurta\nTaqsimot yaroqsiz", "nom": "容量与防火墙"}, {"in": "P3 P1 P2 P2 P4", "out": "Narx: 194\nXavf: 23\nKechikish: 25.5 ms", "nom": "最安全的方案"}]</script>
   <script type="text/plain" class="yechim">
 P = {"P1": (3, 10, 8, 7, "UZ"), "P2": (5, 16, 45, 10, "XO"),
      "P3": (4, 22, 5, 6, "UZ"), "P4": (4, 14, 25, 6, "XO")}
@@ -790,7 +790,7 @@ for _ in range(n):
     q = input().split()
     R.append((q[0], [float(v) for v in q[1:]]))
   </script>
-  <script type="application/json" class="testlar">[{"in": "0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "A: 0.410\nB: 0.390\nC: 0.505\nD: 0.533\nE: 0.657\nEng yaxshi: B", "nom": "muvozanatli vaznlar"}, {"in": "0.1 0.8 0.1\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "A: 0.805\nB: 0.419\nC: 0.266\nD: 0.183\nE: 0.614\nEng yaxshi: D", "nom": "xavfsizlik ustuvor"}, {"in": "1 0 0\n2\nX 5 9 9\nY 5 1 1", "out": "X: 0.000\nY: 0.000\nEng yaxshi: X", "nom": "teng narx"}]</script>
+  <script type="application/json" class="testlar">[{"in": "0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "A: 0.410\nB: 0.390\nC: 0.505\nD: 0.533\nE: 0.657\nEng yaxshi: B", "nom": "均衡权重"}, {"in": "0.1 0.8 0.1\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "A: 0.805\nB: 0.419\nC: 0.266\nD: 0.183\nE: 0.614\nEng yaxshi: D", "nom": "安全优先"}, {"in": "1 0 0\n2\nX 5 9 9\nY 5 1 1", "out": "X: 0.000\nY: 0.000\nEng yaxshi: X", "nom": "价格相等"}]</script>
   <script type="text/plain" class="yechim">
 w = list(map(float, input().split()))
 n = int(input())
@@ -813,8 +813,8 @@ print("Eng yaxshi:", eng[0])
   </script></div>
 
   <div class="w-quiz" data-title="4. 正确归类指标"><script type="application/json">
-  [{"q":"“银行数据只能放在持有ISO/IEC 27001认证的服务商处”——这是……","o":["硬约束","需最小化的指标","需最大化的指标","ahamiyatsiz"],"a":0,"e":"不满足则方案无效。"},
-   {"q":"SLA可用性（99.5%、99.9%、99.95%）是哪类指标？","o":["需最大化（或最小化−可用性）","Minimallashtiriladigan","总是约束","不是指标"],"a":0,"e":"要转成最小化问题，可取负号或用(100 − A)。"},
+  [{"q":"“银行数据只能放在持有ISO/IEC 27001认证的服务商处”——这是……","o":["硬约束","需最小化的指标","需最大化的指标","无关紧要"],"a":0,"e":"不满足则方案无效。"},
+   {"q":"SLA可用性（99.5%、99.9%、99.95%）是哪类指标？","o":["需最大化（或最小化−可用性）","需最小化的","总是约束","不是指标"],"a":0,"e":"要转成最小化问题，可取负号或用(100 − A)。"},
    {"q":"迁移次数属于哪一类？","o":["成本与安全（每次迁移都有传输风险）","只属于性能","只属于QoS","都不是"],"a":0,"e":"迁移既花钱，又有服务商之间传输的风险（实践课13）。"}]
   </script></div>
 </section>
@@ -857,7 +857,7 @@ print("Eng yaxshi:", eng[0])
     var PN=['P1','P2','P3','P4'], P=[[3,10,8,7,'UZ'],[5,16,45,10,'XO'],[4,22,5,6,'UZ'],[4,14,25,6,'XO']];
     var W=[['银行',3,4,true,'moliya'],['Klinika',2,3,true,'tibbiyot'],['商店',3,2,false,'savdo'],['保险公司',2,3,false,'moliya'],['Analitika',2,2,false,'ilm']];
     function check(x){ var b=[], load=[0,0,0,0];
-      W.forEach(function(t,j){ var p=P[x[j]]; if(p[0]<t[2]) b.push('ISHONCH: '+t[0]); if(t[3]&&p[4]!=='UZ') b.push('数据驻留： '+t[0]); load[x[j]]+=t[1]; });
+      W.forEach(function(t,j){ var p=P[x[j]]; if(p[0]<t[2]) b.push('信任： '+t[0]); if(t[3]&&p[4]!=='UZ') b.push('数据驻留： '+t[0]); load[x[j]]+=t[1]; });
       load.forEach(function(l,i){ if(l>P[i][3]) b.push('容量： '+PN[i]+' ('+l+'/'+P[i][3]+')'); });
       for(var a=0;a<5;a++) for(var c=a+1;c<5;c++) if(W[a][4]===W[c][4]&&x[a]===x[c]) b.push('DEVOR: '+W[a][0]+' va '+W[c][0]);
       return b; }
@@ -893,8 +893,8 @@ print("Eng yaxshi:", eng[0])
       w.querySelector('.a14-svg').innerHTML=h;
       if(b.length) t='无效的分配：\n  '+b.join('\n  ');
       else { var me=ALL.filter(function(s){return s.x.join()===cur.join();})[0], dl=ALL.filter(function(s){return dom(s.v,v);});
-        t='Narx: '+v[0]+' 百万苏姆/月\n风险： '+v[1]+'\n延迟： '+v[2]+' ms\n'+(me.front?'帕累托最优（价格–风险）✓':'被支配： '+dl.length+' 个方案更优。\n例如： '+dl[0].x.map(function(i){return PN[i];}).join(' ')+' → '+dl[0].v[0]+' / '+dl[0].v[1]); }
-      w.querySelector('.a14-out').textContent=t+'\n\n可行方案数： '+ALL.length+' / 1024 · frontda: '+ALL.filter(function(s){return s.front;}).length;
+        t='成本： '+v[0]+' 百万苏姆/月\n风险： '+v[1]+'\n延迟： '+v[2]+' ms\n'+(me.front?'帕累托最优（价格–风险）✓':'被支配： '+dl.length+' 个方案更优。\n例如： '+dl[0].x.map(function(i){return PN[i];}).join(' ')+' → '+dl[0].v[0]+' / '+dl[0].v[1]); }
+      w.querySelector('.a14-out').textContent=t+'\n\n可行方案数： '+ALL.length+' / 1024 · 前沿上： '+ALL.filter(function(s){return s.front;}).length;
     }
     draw();
   })();
@@ -902,7 +902,7 @@ print("Eng yaxshi:", eng[0])
   <div class="w-trials" data-title="在优化器中动手试验"><script type="application/json">
   [{"t":"约束会“吃掉”多少？","task":"<p>查看面板底部的“可行”数量。</p>","predict":{"q":"1024个方案中有多少个通过全部约束？","o":["69 ta","1024 ta","512 ta","5 ta"],"a":0},"result":"69个（约7%）。","why":"安全约束大幅缩小了搜索空间：银行只能放在P3（信任度4且位于UZ），诊所只能在P1或P3，容量和隔离墙又进一步过滤。所以实际问题中总是先处理约束，再做优化。"},
    {"t":"从最便宜到最安全","task":"<p>点击“最便宜”按钮，再点击“最安全”按钮。</p>","predict":{"q":"把风险从37降到23，每月需要增加多少费用？","o":["3000万苏姆","500万苏姆","1亿苏姆","一点也不会"],"a":0},"result":"164 → 194百万苏姆：每月+3000万苏姆，风险−14分。","why":"这是向管理层汇报的核心数字：“每1分风险平均约值200万苏姆”。沿着前沿这一价格并不一致：有些步骤中1分风险值100万苏姆，有些值600万（如182 → 188）。找出最“划算”的步骤是分析员的主要任务。"},
-   {"t":"TOPSIS tanlovi","task":"<p>点击“TOPSIS”并在图上找到结果。</p>","predict":{"q":"TOPSIS的解在价格–风险前沿上吗？","o":["不在——它是靠第三个指标（延迟）选中的","是，始终如此","它是无效方案","它与最便宜的方案相同"],"a":0},"result":"TOPSIS：P3 P1 P3 P1 P4 → 价格200，风险32，延迟9.3 ms——位于价格–风险前沿之外。","why":"TOPSIS考虑了全部三个指标（包括延迟）。按3个指标，该解是帕累托最优的，但在2个指标的图上看起来却被支配。启示：务必写明前沿是按哪些指标构建的。"}]
+   {"t":"TOPSIS 的选择","task":"<p>点击“TOPSIS”并在图上找到结果。</p>","predict":{"q":"TOPSIS的解在价格–风险前沿上吗？","o":["不在——它是靠第三个指标（延迟）选中的","是，始终如此","它是无效方案","它与最便宜的方案相同"],"a":0},"result":"TOPSIS：P3 P1 P3 P1 P4 → 价格200，风险32，延迟9.3 ms——位于价格–风险前沿之外。","why":"TOPSIS考虑了全部三个指标（包括延迟）。按3个指标，该解是帕累托最优的，但在2个指标的图上看起来却被支配。启示：务必写明前沿是按哪些指标构建的。"}]
   </script></div>
 
   <h3>自主任务</h3>
@@ -922,7 +922,7 @@ def ruxsat(x):
 def baho(x):
     pass  # (narx, xavf, kechikish)
   </script>
-  <script type="application/json" class="testlar">[{"in": "40", "out": "Yechim: P3 P1 P1 P1 P4\nNarx: 164, xavf: 37, kechikish: 10.1 ms", "nom": "cheklov yumshoq — eng arzon"}, {"in": "30", "out": "Yechim: P3 P1 P1 P2 P4\nNarx: 176, xavf: 29, kechikish: 16.2 ms", "nom": "ε = 30"}, {"in": "25", "out": "Yechim: P3 P1 P2 P4 P4\nNarx: 190, xavf: 25, kechikish: 22.2 ms", "nom": "ε = 25"}, {"in": "22", "out": "Yechim yo‘q", "nom": "imkonsiz talab"}]</script>
+  <script type="application/json" class="testlar">[{"in": "40", "out": "Yechim: P3 P1 P1 P1 P4\nNarx: 164, xavf: 37, kechikish: 10.1 ms", "nom": "软约束——最便宜"}, {"in": "30", "out": "Yechim: P3 P1 P1 P2 P4\nNarx: 176, xavf: 29, kechikish: 16.2 ms", "nom": "ε = 30"}, {"in": "25", "out": "Yechim: P3 P1 P2 P4 P4\nNarx: 190, xavf: 25, kechikish: 22.2 ms", "nom": "ε = 25"}, {"in": "22", "out": "Yechim yo‘q", "nom": "无法满足的要求"}]</script>
   <script type="text/plain" class="yechim">
 import itertools
 P = {"P1": (3, 10, 8, 7, "UZ"), "P2": (5, 16, 45, 10, "XO"),
@@ -975,7 +975,7 @@ for _ in range(n):
     q = input().split()
     R.append((q[0], [float(v) for v in q[1:]]))
   </script>
-  <script type="application/json" class="testlar">[{"in": "0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "B: 0.580\nE: 0.573\nC: 0.516\nA: 0.500\nD: 0.496\nTanlov: B", "nom": "muvozanatli"}, {"in": "0.1 0.8 0.1\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "D: 0.804\nC: 0.781\nB: 0.572\nE: 0.400\nA: 0.190\nTanlov: D", "nom": "xavfsizlik ustuvor"}, {"in": "0.5 0.5 0\n2\nX 10 20 1\nY 20 10 1", "out": "X: 0.500\nY: 0.500\nTanlov: X", "nom": "simmetrik holat"}]</script>
+  <script type="application/json" class="testlar">[{"in": "0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "B: 0.580\nE: 0.573\nC: 0.516\nA: 0.500\nD: 0.496\nTanlov: B", "nom": "平衡"}, {"in": "0.1 0.8 0.1\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "D: 0.804\nC: 0.781\nB: 0.572\nE: 0.400\nA: 0.190\nTanlov: D", "nom": "安全优先"}, {"in": "0.5 0.5 0\n2\nX 10 20 1\nY 20 10 1", "out": "X: 0.500\nY: 0.500\nTanlov: X", "nom": "对称情形"}]</script>
   <script type="text/plain" class="yechim">
 import math
 w = list(map(float, input().split()))
@@ -1006,7 +1006,7 @@ print("Tanlov:", natija[0][0])
 
   <h3>示例任务：方案对照表</h3>
   <div class="table-wrap"><div class="cap">表 14.5 各方法的解（穷举结果）</div>
-  <table><thead><tr><th>方法</th><th>分配方案（银行、诊所、商店、保险、分析）</th><th>价格</th><th>风险</th><th>延迟</th><th>说明</th></tr></thead><tbody>
+  <table><thead><tr><th>方法</th><th>分配方案（银行、诊所、商店、保险、分析）</th><th>成本</th><th>风险</th><th>延迟</th><th>说明</th></tr></thead><tbody>
     <tr><td>只看成本</td><td>P3 P1 P1 P1 P4</td><td>164</td><td>37</td><td>10,1</td><td>便宜，但 P1 上有 3 个工作负载——要受共置惩罚</td></tr>
     <tr><td>只看风险</td><td>P3 P1 P2 P2 P4</td><td>194</td><td>23</td><td>25,5</td><td>最安全，延迟高（全球云）</td></tr>
     <tr><td>ε-约束（风险 ≤ 30）</td><td>P3 P1 P1 P2 P4</td><td>176</td><td>29</td><td>16,2</td><td>多花 1200 万——风险降 8 分：很划算的折中</td></tr>
@@ -1030,7 +1030,7 @@ def front(N):
 def hv(F):
     pass
   </script>
-  <script type="application/json" class="testlar">[{"in": "260 60\n4\n164 37\n180 28\n194 23\n200 40\n3\n168 35\n176 29\n192 24", "out": "A: front 3, HV = 3258\nB: front 3, HV = 3144\nYaxshiroq: A", "nom": "namuna"}, {"in": "10 10\n2\n2 5\n5 2\n1\n3 3", "out": "A: front 2, HV = 55\nB: front 1, HV = 49\nYaxshiroq: A", "nom": "kichik misol"}, {"in": "10 10\n1\n5 5\n2\n5 5\n6 6", "out": "A: front 1, HV = 25\nB: front 1, HV = 25\nTeng", "nom": "teng"}]</script>
+  <script type="application/json" class="testlar">[{"in": "260 60\n4\n164 37\n180 28\n194 23\n200 40\n3\n168 35\n176 29\n192 24", "out": "A: front 3, HV = 3258\nB: front 3, HV = 3144\nYaxshiroq: A", "nom": "示例"}, {"in": "10 10\n2\n2 5\n5 2\n1\n3 3", "out": "A: front 2, HV = 55\nB: front 1, HV = 49\nYaxshiroq: A", "nom": "小例子"}, {"in": "10 10\n1\n5 5\n2\n5 5\n6 6", "out": "A: front 1, HV = 25\nB: front 1, HV = 25\nTeng", "nom": "teng"}]</script>
   <script type="text/plain" class="yechim">
 rx, ry = map(int, input().split())
 
@@ -1058,7 +1058,7 @@ print("Yaxshiroq: A" if ha > hb else "Yaxshiroq: B" if hb > ha else "Teng")
   <div class="callout warn"><span class="ct">注意</span><p>超体积取决于参考点：对所有参与比较的集合必须取<b>同一个</b>参考点，且要比任何解都略差。用不同参考点得到的 HV 值不能相互比较。</p></div>
 
   <div class="w-match" data-title="8. 指标 → 它衡量什么"><script type="application/json">
-  [["价格（百万苏姆/月）","效益：财务成本"],["Xavf balli","安全性：服务商信任度与同址部署"],["平均延迟","性能：用户体验"],["Gipervolyum","整个前沿的质量：接近度与覆盖度兼顾"],["前沿点数量","提供给决策者的权衡方案多样性"],["可行方案占比","约束有多严格"]]
+  [["价格（百万苏姆/月）","效益：财务成本"],["风险分值","安全性：服务商信任度与同址部署"],["平均延迟","性能：用户体验"],["超体积","整个前沿的质量：接近度与覆盖度兼顾"],["前沿点数量","提供给决策者的权衡方案多样性"],["可行方案占比","约束有多严格"]]
   </script></div>
 </section>
 
@@ -1100,7 +1100,7 @@ S = int(input())
 # ruxsat(x), baho(x) -> (narx, xavf), front(nuqtalar), hv(front)
 # har orol: s = 1000 + i, LCG bilan S ta variant
     </script>
-    <script type="application/json" class="testlar">[{"in": "1\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\nGlobal front: 4 nuqta\nHaqiqiy frontdan topildi: 3/10\nGipervolyum: 3092 / 3338", "nom": "bitta orol"}, {"in": "2\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\norol 2: 7 ruxsat, 3 lokal front\nGlobal front: 5 nuqta\nHaqiqiy frontdan topildi: 4/10\nGipervolyum: 3214 / 3338", "nom": "ikki orol"}, {"in": "4\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\norol 2: 7 ruxsat, 3 lokal front\norol 3: 6 ruxsat, 4 lokal front\norol 4: 8 ruxsat, 4 lokal front\nGlobal front: 5 nuqta\nHaqiqiy frontdan topildi: 4/10\nGipervolyum: 3214 / 3338", "nom": "to‘rt orol"}, {"in": "8\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\norol 2: 7 ruxsat, 3 lokal front\norol 3: 6 ruxsat, 4 lokal front\norol 4: 8 ruxsat, 4 lokal front\norol 5: 6 ruxsat, 2 lokal front\norol 6: 9 ruxsat, 3 lokal front\norol 7: 10 ruxsat, 5 lokal front\norol 8: 11 ruxsat, 4 lokal front\nGlobal front: 8 nuqta\nHaqiqiy frontdan topildi: 6/10\nGipervolyum: 3324 / 3338", "nom": "sakkiz orol"}]</script>
+    <script type="application/json" class="testlar">[{"in": "1\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\nGlobal front: 4 nuqta\nHaqiqiy frontdan topildi: 3/10\nGipervolyum: 3092 / 3338", "nom": "一个岛"}, {"in": "2\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\norol 2: 7 ruxsat, 3 lokal front\nGlobal front: 5 nuqta\nHaqiqiy frontdan topildi: 4/10\nGipervolyum: 3214 / 3338", "nom": "两个岛"}, {"in": "4\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\norol 2: 7 ruxsat, 3 lokal front\norol 3: 6 ruxsat, 4 lokal front\norol 4: 8 ruxsat, 4 lokal front\nGlobal front: 5 nuqta\nHaqiqiy frontdan topildi: 4/10\nGipervolyum: 3214 / 3338", "nom": "四个岛"}, {"in": "8\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\norol 2: 7 ruxsat, 3 lokal front\norol 3: 6 ruxsat, 4 lokal front\norol 4: 8 ruxsat, 4 lokal front\norol 5: 6 ruxsat, 2 lokal front\norol 6: 9 ruxsat, 3 lokal front\norol 7: 10 ruxsat, 5 lokal front\norol 8: 11 ruxsat, 4 lokal front\nGlobal front: 8 nuqta\nHaqiqiy frontdan topildi: 6/10\nGipervolyum: 3324 / 3338", "nom": "八个岛"}]</script>
     <script type="text/plain" class="yechim">
 import itertools
 P = {"P1": (3, 10, 8, 7, "UZ"), "P2": (5, 16, 45, 10, "XO"),
@@ -1414,7 +1414,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

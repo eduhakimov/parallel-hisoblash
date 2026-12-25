@@ -654,10 +654,10 @@ code{color:var(--accent)}
    {"t":"Облачный брокер (cloud broker)","d":"Посредник между пользователями и провайдерами: выбирает, объединяет, распределяет услуги и управляет ими (роль из NIST SP 500-292)."},
    {"t":"Мультиарендность (multi-tenancy)","d":"Совместная работа изолированных ресурсов разных организаций (арендаторов) на одной физической инфраструктуре."},
    {"t":"Резидентность данных (data residency)","d":"Требование о том, на территории какой страны данные должны физически храниться; юрисдикция — законы какого государства действуют."},
-   {"t":"Federativ identifikatsiya","d":"Принятие другими провайдерами подтверждения, выданного провайдером идентификации (IdP) одной организации (SAML 2.0, OpenID Connect)."},
+   {"t":"Федеративная идентификация","d":"Принятие другими провайдерами подтверждения, выданного провайдером идентификации (IdP) одной организации (SAML 2.0, OpenID Connect)."},
    {"t":"Многокритериальная оптимизация (MOO)","d":"Задача одновременной оптимизации нескольких, часто противоречащих друг другу целевых функций (риск, цена, задержка)."},
-   {"t":"Pareto dominatsiyasi","d":"Решение A доминирует над B, если A не хуже B по всем критериям и лучше хотя бы по одному."},
-   {"t":"Pareto fronti","d":"Множество решений, над которыми не доминирует ни одно другое: улучшить один критерий можно только ухудшив другой."},
+   {"t":"Доминирование по Парето","d":"Решение A доминирует над B, если A не хуже B по всем критериям и лучше хотя бы по одному."},
+   {"t":"Фронт Парето","d":"Множество решений, над которыми не доминирует ни одно другое: улучшить один критерий можно только ухудшив другой."},
    {"t":"Скаляризация (взвешенная сумма)","d":"Нормализация нескольких критериев и сведение их весами к одному числу: F = Σ wᵢ·fᵢ. Просто, но вогнутую часть фронта найти не может."},
    {"t":"Модель Брюэра–Нэша («китайская стена»)","d":"Модель контроля доступа (1989), ставящая стену между данными организаций с конфликтующими интересами (конкурентов)."}
   ]
@@ -687,8 +687,8 @@ code{color:var(--accent)}
           <rect x="14" y="160" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="181">Магазин</text>
           <rect x="14" y="220" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="241">Страховая</text>
           <rect x="196" y="90" width="150" height="110" rx="12" fill="rgba(34,227,160,.08)" stroke="#22E3A0"/>
-          <text x="271" y="114" fill="#22E3A0">Федерация</text><text x="271" y="130" fill="#22E3A0">brokeri</text>
-          <text x="271" y="152" font-size="10" fill="#A6C3BA">распределение</text><text x="271" y="166" font-size="10" fill="#A6C3BA">Мониторинг SLA</text><text x="271" y="180" font-size="10" fill="#A6C3BA">siyosatlar</text>
+          <text x="271" y="114" fill="#22E3A0">Федерация</text><text x="271" y="130" fill="#22E3A0">брокер</text>
+          <text x="271" y="152" font-size="10" fill="#A6C3BA">распределение</text><text x="271" y="166" font-size="10" fill="#A6C3BA">Мониторинг SLA</text><text x="271" y="180" font-size="10" fill="#A6C3BA">политики</text>
           <rect x="196" y="236" width="150" height="40" rx="10" fill="#0D171C" stroke="#A78BFA"/><text x="271" y="253" fill="#A78BFA">Федеративный IdP</text><text x="271" y="267" font-size="10" fill="#A6C3BA">SAML / OIDC</text>
           <rect x="420" y="24" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="48" fill="#38BDF8">P1 — местный дата-центр</text><text x="560" y="70" font-size="10" fill="#A6C3BA">дёшево · близко (малая задержка) · Узбекистан</text>
           <rect x="420" y="114" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="138" fill="#38BDF8">P2 — глобальное публичное облако</text><text x="560" y="160" font-size="10" fill="#A6C3BA">сильная защита · далеко · иностранная юрисдикция</text>
@@ -770,7 +770,7 @@ for _ in range(n):
     T.append((nom, sinf, int(talab), uz == "ha", prov))
 # tekshiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nBank moliya 4 ha P3\nKlinika tibbiyot 3 ha P1\nDokon savdo 2 yoq P2\nSugurta moliya 3 yoq P3","out":"DEVOR: Bank va Sugurta\nBuzilishlar: 1","nom":"raqobatchilar bir provayderda"},{"in":"3\nBank moliya 4 ha P2\nKlinika tibbiyot 4 ha P1\nDokon savdo 2 yoq P1","out":"REZIDENTLIK: Bank\nISHONCH: Klinika\nBuzilishlar: 2","nom":"ishonch va rezidentlik"},{"in":"2\nA moliya 3 yoq P2\nB moliya 3 yoq P1","out":"Taqsimot xavfsiz\nBuzilishlar: 0","nom":"hammasi joyida"},{"in":"3\nX savdo 5 ha P1\nY savdo 1 yoq P1\nZ savdo 1 yoq P1","out":"ISHONCH: X\nDEVOR: X va Y\nDEVOR: X va Z\nDEVOR: Y va Z\nBuzilishlar: 4","nom":"uch raqobatchi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nBank moliya 4 ha P3\nKlinika tibbiyot 3 ha P1\nDokon savdo 2 yoq P2\nSugurta moliya 3 yoq P3","out":"DEVOR: Bank va Sugurta\nBuzilishlar: 1","nom":"конкуренты у одного провайдера"},{"in":"3\nBank moliya 4 ha P2\nKlinika tibbiyot 4 ha P1\nDokon savdo 2 yoq P1","out":"REZIDENTLIK: Bank\nISHONCH: Klinika\nBuzilishlar: 2","nom":"доверие и резидентность"},{"in":"2\nA moliya 3 yoq P2\nB moliya 3 yoq P1","out":"Taqsimot xavfsiz\nBuzilishlar: 0","nom":"всё в порядке"},{"in":"3\nX savdo 5 ha P1\nY savdo 1 yoq P1\nZ savdo 1 yoq P1","out":"ISHONCH: X\nDEVOR: X va Y\nDEVOR: X va Z\nDEVOR: Y va Z\nBuzilishlar: 4","nom":"три конкурента"}]</script>
   <script type="text/plain" class="yechim">
 P = {"P1": (3, "UZ"), "P2": (5, "XO"), "P3": (4, "UZ")}
 n = int(input())
@@ -798,7 +798,7 @@ print("Buzilishlar:", len(buz))
 
   <div class="w-quiz" data-title="Какая проблема?"><script type="application/json">
   [{"q":"Две конкурирующие платёжные организации работают в VM на одном физическом сервере. Главный риск?","o":["Утечка по побочному каналу и конфликт интересов","Только рост цены","Рост задержки","Нарушение резидентности данных"],"a":0,"e":"Совместное размещение (co-residency) создаёт условия для атак по побочным каналам; ограничение Брюэра–Нэша это запрещает."},
-   {"q":"Базу пациентов государственной клиники ради дешевизны перенесли к зарубежному провайдеру. В чём главная проблема?","o":["Нарушение требований юрисдикции и резидентности","Атака по побочному каналу","DDoS","Vendor lock-in"],"a":0,"e":"Для персональных данных есть требование локализации — это жёсткое ограничение, а не критерий оптимизации."},
+   {"q":"Базу пациентов государственной клиники ради дешевизны перенесли к зарубежному провайдеру. В чём главная проблема?","o":["Нарушение требований юрисдикции и резидентности","Атака по побочному каналу","DDoS","Привязка к поставщику (Vendor lock-in)"],"a":0,"e":"Для персональных данных есть требование локализации — это жёсткое ограничение, а не критерий оптимизации."},
    {"q":"Все провайдеры федерации доверяют одному IdP. Взломана учётная запись администратора IdP. Последствие?","o":["Атакующий получает доступ к ресурсам всех провайдеров","Страдает только один провайдер","Ничего: у каждого провайдера свой пароль","Перестаёт работать только почта"],"a":0,"e":"Федеративная идентификация — «всё на одном ключе»: IdP — самая ценная цель, защищать её нужно по максимуму."}]
   </script></div>
 </section>
@@ -852,7 +852,7 @@ print("Buzilishlar:", len(buz))
   (function(){
     var w=document.getElementById('m09-pf'); if(!w) return;
     var D=[[20,85,40],[28,60,55],[40,50,30],[50,30,70],[70,18,45],[95,10,25],[30,75,20],[35,70,35],[45,62,25],[52,55,15],[60,40,50],[65,48,22],[75,35,30],[80,25,60],[85,30,18],[90,22,40],[100,15,35],[55,65,28],[42,80,12],[25,92,30],[68,58,20],[98,28,15],[33,64,45],[78,20,55]];
-    var NM=['цена (млн сум)','xavf (ball)','задержка (мс)'], sel=-1;
+    var NM=['цена (млн сум)','риск (балл)','задержка (мс)'], sel=-1;
     function q(s){return w.querySelector(s);}
     function dom(a,b,ix){ var le=true, lt=false; ix.forEach(function(k){ if(a[k]>b[k]) le=false; if(a[k]<b[k]) lt=true; }); return le&&lt; }
     function front(ix){ return D.map(function(p,i){ return !D.some(function(o){return dom(o,p,ix);}); }); }
@@ -879,9 +879,9 @@ print("Buzilishlar:", len(buz))
       q('.m09-plot').innerHTML=h;
       var fl=[]; f.forEach(function(v,i){ if(v) fl.push(i+1); });
       var c3=f3.filter(Boolean).length;
-      var t='Pareto fronti ('+NM[X].split(' ')[0]+(X!==Y?' – '+NM[Y].split(' ')[0]:'')+'): '+fl.length+' пл.\n  '+fl.join(', ')+'\nВыбор по взвешенной сумме: План '+(best+1)+' ('+D[best].join(' / ')+')\nПарето по 3 критериям: '+c3+' пл.';
+      var t='Фронт Парето ('+NM[X].split(' ')[0]+(X!==Y?' – '+NM[Y].split(' ')[0]:'')+'): '+fl.length+' пл.\n  '+fl.join(', ')+'\nВыбор по взвешенной сумме: План '+(best+1)+' ('+D[best].join(' / ')+')\nПарето по 3 критериям: '+c3+' пл.';
       if(sel>=0){ var dl=[]; D.forEach(function(o,i){ if(dom(o,D[sel],ix)) dl.push(i+1); });
-        t+='\n\nReja '+(sel+1)+': narx '+D[sel][0]+', xavf '+D[sel][1]+', задержка '+D[sel][2]+'\n'+(dl.length?'Доминирующие (красные): '+dl.join(', '):'Никто не доминирует — Парето-оптимальный'); }
+        t+='\n\nReja '+(sel+1)+': цена '+D[sel][0]+', риск '+D[sel][1]+', задержка '+D[sel][2]+'\n'+(dl.length?'Доминирующие (красные): '+dl.join(', '):'Никто не доминирует — Парето-оптимальный'); }
       q('.m09-info').textContent=t;
     }
     q('.m09-plot').addEventListener('click',function(e){ var c=e.target.closest('circle[data-i]'); sel=c?+c.getAttribute('data-i'):-1; draw(); });
@@ -892,8 +892,8 @@ print("Buzilishlar:", len(buz))
 
   <div class="w-trials" data-title="Эксперимент в лаборатории"><script type="application/json">
   [{"t":"Сколько планов на фронте?","task":"<p>Оси: цена – риск. Посчитайте зелёные точки.</p>","predict":{"q":"Сколько из 24 планов Парето-оптимальны?","o":["6 ta","24 ta","1 ta","12 ta"],"a":0},"result":"6 ta: 1, 2, 3, 4, 5, 6.","why":"Для каждого из остальных 18 планов есть другой, не хуже ни по цене, ни по риску. Лицо, принимающее решение, выбирает всего из 6 вариантов — анализ стал вчетверо проще."},
-   {"t":"Вогнутая точка","task":"<p>Медленно ведите ползунок веса от 0 до 100 и записывайте, на какие планы попадает оранжевое кольцо.</p>","predict":{"q":"Выбирается ли когда-нибудь план 3 (цена 40, риск 50)?","o":["Нет — хоть он и на фронте, взвешенная сумма его никогда не выберет","Ha, vazn 0.5 da","Ha, vazn 1.0 da","Он выбирается всегда"],"a":0},"result":"План 3 никогда не выбирается.","why":"План 3 лежит выше прямой, соединяющей планы 2 и 4, — в <b>вогнутой</b> (неподдерживаемой) части фронта. Взвешенная сумма находит только точки выпуклой оболочки фронта. Для таких решений нужен метод ε-ограничений или эволюционные алгоритмы."},
-   {"t":"Третий критерий","task":"<p>Смените ось Y на «задержку». В данных указано число Парето-планов по 3 критериям.</p>","predict":{"q":"С ростом числа критериев число Парето-оптимальных планов обычно…","o":["растёт","kamayadi","Не изменится","падает до нуля"],"a":0},"result":"При 3 критериях Парето-планов больше, чем при 2.","why":"Чем больше критериев, тем больше планов хоть в чём-то «выигрывают» — доминировать труднее. В многокритериальных задачах фронт разрастается, и для выбора нужны доп. методы (TOPSIS, приоритеты)."}]
+   {"t":"Вогнутая точка","task":"<p>Медленно ведите ползунок веса от 0 до 100 и записывайте, на какие планы попадает оранжевое кольцо.</p>","predict":{"q":"Выбирается ли когда-нибудь план 3 (цена 40, риск 50)?","o":["Нет — хоть он и на фронте, взвешенная сумма его никогда не выберет","Да, при весе 0.5","Да, при весе 1.0","Он выбирается всегда"],"a":0},"result":"План 3 никогда не выбирается.","why":"План 3 лежит выше прямой, соединяющей планы 2 и 4, — в <b>вогнутой</b> (неподдерживаемой) части фронта. Взвешенная сумма находит только точки выпуклой оболочки фронта. Для таких решений нужен метод ε-ограничений или эволюционные алгоритмы."},
+   {"t":"Третий критерий","task":"<p>Смените ось Y на «задержку». В данных указано число Парето-планов по 3 критериям.</p>","predict":{"q":"С ростом числа критериев число Парето-оптимальных планов обычно…","o":["растёт","уменьшается","Не изменится","падает до нуля"],"a":0},"result":"При 3 критериях Парето-планов больше, чем при 2.","why":"Чем больше критериев, тем больше планов хоть в чём-то «выигрывают» — доминировать труднее. В многокритериальных задачах фронт разрастается, и для выбора нужны доп. методы (TOPSIS, приоритеты)."}]
   </script></div>
 
   <h3>Карта методов</h3>
@@ -918,7 +918,7 @@ def dominatsiya(a, b):
     # a b ni dominatsiya qiladimi?
     pass
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nR1 30 40 20\nR2 20 50 25\nR3 35 45 30\nR4 20 50 20\nR5 50 10 40","out":"R1 R4 R5\nPareto: 3/5","nom":"namuna"},{"in":"3\nA 1 1 1\nB 1 1 1\nC 2 2 2","out":"A B\nPareto: 2/3","nom":"teng nuqtalar bir-birini dominatsiya qilmaydi"},{"in":"4\nX 1 9 5\nY 9 1 5\nZ 5 5 1\nW 6 6 6","out":"X Y Z\nPareto: 3/4","nom":"uch xil murosa"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nR1 30 40 20\nR2 20 50 25\nR3 35 45 30\nR4 20 50 20\nR5 50 10 40","out":"R1 R4 R5\nPareto: 3/5","nom":"образец"},{"in":"3\nA 1 1 1\nB 1 1 1\nC 2 2 2","out":"A B\nPareto: 2/3","nom":"равные точки не доминируют друг над другом"},{"in":"4\nX 1 9 5\nY 9 1 5\nZ 5 5 1\nW 6 6 6","out":"X Y Z\nPareto: 3/4","nom":"три разных компромисса"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 R = []
@@ -978,7 +978,7 @@ def dekod(idx):
 # ruxsat(x), baho(x), front(nuqtalar) funksiyalarini yozing,
 # so'ng oraliqlarni ishchilarga bo'ling va lokal frontlarni birlashtiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"1","out":"ishchi 1: 81 variant, 12 ruxsat, lokal front 5\nGlobal Pareto fronti:\n  narx=146 xavf=30 -> Xususiy Mahalliy Mahalliy Mahalliy\n  narx=158 xavf=26 -> Xususiy Mahalliy Mahalliy Global\n  narx=170 xavf=22 -> Xususiy Mahalliy Global Mahalliy\n  narx=182 xavf=18 -> Xususiy Mahalliy Global Global\n  narx=206 xavf=16 -> Xususiy Xususiy Global Global","nom":"bitta ishchi"},{"in":"2","out":"ishchi 1: 41 variant, 9 ruxsat, lokal front 4\nishchi 2: 40 variant, 3 ruxsat, lokal front 1\nGlobal Pareto fronti:\n  narx=146 xavf=30 -> Xususiy Mahalliy Mahalliy Mahalliy\n  narx=158 xavf=26 -> Xususiy Mahalliy Mahalliy Global\n  narx=170 xavf=22 -> Xususiy Mahalliy Global Mahalliy\n  narx=182 xavf=18 -> Xususiy Mahalliy Global Global\n  narx=206 xavf=16 -> Xususiy Xususiy Global Global","nom":"ikki ishchi"},{"in":"4","out":"ishchi 1: 21 variant, 5 ruxsat, lokal front 3\nishchi 2: 21 variant, 4 ruxsat, lokal front 2\nishchi 3: 21 variant, 3 ruxsat, lokal front 1\nishchi 4: 18 variant, 0 ruxsat, lokal front 0\nGlobal Pareto fronti:\n  narx=146 xavf=30 -> Xususiy Mahalliy Mahalliy Mahalliy\n  narx=158 xavf=26 -> Xususiy Mahalliy Mahalliy Global\n  narx=170 xavf=22 -> Xususiy Mahalliy Global Mahalliy\n  narx=182 xavf=18 -> Xususiy Mahalliy Global Global\n  narx=206 xavf=16 -> Xususiy Xususiy Global Global","nom":"to‘rt ishchi — front o‘zgarmaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1","out":"ishchi 1: 81 variant, 12 ruxsat, lokal front 5\nGlobal Pareto fronti:\n  narx=146 xavf=30 -> Xususiy Mahalliy Mahalliy Mahalliy\n  narx=158 xavf=26 -> Xususiy Mahalliy Mahalliy Global\n  narx=170 xavf=22 -> Xususiy Mahalliy Global Mahalliy\n  narx=182 xavf=18 -> Xususiy Mahalliy Global Global\n  narx=206 xavf=16 -> Xususiy Xususiy Global Global","nom":"один рабочий"},{"in":"2","out":"ishchi 1: 41 variant, 9 ruxsat, lokal front 4\nishchi 2: 40 variant, 3 ruxsat, lokal front 1\nGlobal Pareto fronti:\n  narx=146 xavf=30 -> Xususiy Mahalliy Mahalliy Mahalliy\n  narx=158 xavf=26 -> Xususiy Mahalliy Mahalliy Global\n  narx=170 xavf=22 -> Xususiy Mahalliy Global Mahalliy\n  narx=182 xavf=18 -> Xususiy Mahalliy Global Global\n  narx=206 xavf=16 -> Xususiy Xususiy Global Global","nom":"два рабочих"},{"in":"4","out":"ishchi 1: 21 variant, 5 ruxsat, lokal front 3\nishchi 2: 21 variant, 4 ruxsat, lokal front 2\nishchi 3: 21 variant, 3 ruxsat, lokal front 1\nishchi 4: 18 variant, 0 ruxsat, lokal front 0\nGlobal Pareto fronti:\n  narx=146 xavf=30 -> Xususiy Mahalliy Mahalliy Mahalliy\n  narx=158 xavf=26 -> Xususiy Mahalliy Mahalliy Global\n  narx=170 xavf=22 -> Xususiy Mahalliy Global Mahalliy\n  narx=182 xavf=18 -> Xususiy Mahalliy Global Global\n  narx=206 xavf=16 -> Xususiy Xususiy Global Global","nom":"четыре рабочих — фронт не меняется"}]</script>
   <script type="text/plain" class="yechim">
 K = int(input())
 P = [("Mahalliy", 3, 10, "UZ"), ("Global", 5, 16, "XO"), ("Xususiy", 4, 22, "UZ")]
@@ -1077,14 +1077,14 @@ for narx, xavf, t in umumiy:
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 9"><script type="application/json">
   [{"q":"Что главным образом отличает федеративное облако от мультиоблака?","o":["Провайдеры по соглашению делятся ресурсами и идентификацией","Используется лишь один провайдер","Есть только частные серверы","Не подключается к Интернету"],"a":0,"e":"В мультиоблаке провайдеры независимы, в федерации связаны между собой."},
-   {"q":"Какая роль в облачной архитектуре NIST выбирает, объединяет и распределяет услуги?","o":["Broker","Auditor","Tashuvchi (carrier)","Потребитель"],"a":0,"e":"Облачный брокер — посредник."},
+   {"q":"Какая роль в облачной архитектуре NIST выбирает, объединяет и распределяет услуги?","o":["Брокер","Auditor","Носитель (carrier)","Потребитель"],"a":0,"e":"Облачный брокер — посредник."},
    {"q":"На какой модели основано правило не размещать два конкурирующих банка на одном хосте?","o":["Брюэра–Нэша («китайская стена»)","Bell–LaPadula","Biba","RBAC"],"a":0,"e":"Стена между классами конфликта интересов."},
    {"q":"A = (риск 3, цена 7), B = (риск 3, цена 9). Какое утверждение верно?","o":["A доминирует над B","B доминирует над A","Они не сравниваются","Оба доминируемы"],"a":0,"e":"Риск равен, а по цене лучше A."},
    {"q":"Главный недостаток метода взвешенной суммы?","o":["Не находит решения в вогнутой части фронта Парето","Очень медленно","Работает только с одним критерием","Нельзя задать ограничения"],"a":0,"e":"Он даёт только точки выпуклой оболочки."},
-   {"q":"Критерии в разных единицах (млн сум, мс, баллы). Что сделать перед их сложением?","o":["Normallashtirish","Округление","Сортировка","Шифрование"],"a":0,"e":"Иначе критерий с большими числами подавит остальные."},
+   {"q":"Критерии в разных единицах (млн сум, мс, баллы). Что сделать перед их сложением?","o":["Нормализация","Округление","Сортировка","Шифрование"],"a":0,"e":"Иначе критерий с большими числами подавит остальные."},
    {"q":"Как в модели оптимизации выражается требование хранить персональные данные в стране?","o":["Как жёсткое ограничение","Как критерий с малым весом","Никак вообще не учитывается","Только прибавляется к цене"],"a":0,"e":"Требование закона — не критерий, который можно нарушить."},
    {"q":"Пространство поиска разделили между 8 исполнителями. Как правильно получить глобальный фронт Парето?","o":["Объединить локальные фронты и вычислить их фронт","Взять у каждого одно самое дешёвое решение","Взять только результат 1-го исполнителя","Взять среднее значение локальных фронтов"],"a":0,"e":"Фронт объединения равен глобальному фронту."},
-   {"q":"К какому типу алгоритмов относится NSGA-II?","o":["Многокритериальный эволюционный (генетический) алгоритм","Симметричное шифрование","Konsensus protokoli","Хеш-функция"],"a":0,"e":"Предложен Дебом с коллегами (2002); сортирует по рангу доминирования и разнообразию."},
+   {"q":"К какому типу алгоритмов относится NSGA-II?","o":["Многокритериальный эволюционный (генетический) алгоритм","Симметричное шифрование","Протокол консенсуса","Хеш-функция"],"a":0,"e":"Предложен Дебом с коллегами (2002); сортирует по рангу доминирования и разнообразию."},
    {"q":"Каков главный риск при взломе единого IdP федерации?","o":["Открывается доступ к ресурсам всех провайдеров","Растёт только цена","Растёт только задержка","Ничего: провайдеры независимы"],"a":0,"e":"Федеративное доверие связывает всё с одним ключом."}]
   </script></div>
 </section>
@@ -1337,7 +1337,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

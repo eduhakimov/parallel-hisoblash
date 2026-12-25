@@ -654,7 +654,7 @@ code{color:var(--accent)}
    {"t":"Collision resistance","d":"The practical impossibility of finding two different inputs with the same hash. For SHA-256 a generic attack needs about 2¹²⁸ operations."},
    {"t":"Second preimage resistance","d":"The impossibility of finding another message with the same hash as a given one — protects against “fitting” a fake transaction."},
    {"t":"Merkle proof","d":"The list of sibling hashes on the path from a leaf to the root. For n transactions only ⌈log₂n⌉ hashes."},
-   {"t":"SPV mijoz","d":"A “light” wallet that stores only block headers. It checks that a transaction exists using a Merkle proof."},
+   {"t":"SPV client","d":"A “light” wallet that stores only block headers. It checks that a transaction exists using a Merkle proof."},
    {"t":"Double spending","d":"An attempt to spend the same funds in two transactions. It is detected from the balance or the list of spent outputs."},
    {"t":"Hamming distance","d":"The number of positions where two bit strings of equal length differ. We use it to measure the avalanche effect."}
   ]
@@ -668,7 +668,7 @@ code{color:var(--accent)}
   <table><thead><tr><th>Layer</th><th>How it is protected</th><th>What it detects</th></tr></thead><tbody>
     <tr><td>Transaction</td><td>txid = H(content), digital signature</td><td>Changes of amount, recipient or sender; a fake sender</td></tr>
     <tr><td>Block contents</td><td>Merkle root in the header</td><td>A transaction added, removed or reordered</td></tr>
-    <tr><td>PSU</td><td>Header hash + PoW</td><td>Changes of header fields</td></tr>
+    <tr><td>Block</td><td>Header hash + PoW</td><td>Changes of header fields</td></tr>
     <tr><td>Chain</td><td>Previous block hash</td><td>Any change in history</td></tr>
     <tr><td>Network</td><td>Consensus, many copies</td><td>An “alternative history” on one node</td></tr>
   </tbody></table></div>
@@ -730,7 +730,7 @@ print("Eng katta:", eng[1], eng[0])
   </script></div>
 
   <div class="w-trials" data-title="Test runs: balance analysis"><script type="application/json">
-  [{"t":"Order matters","task":"<p>Initial balance: Vali 200. In order: t1 Ali→Vali 300, t2 Vali→Gul 600.</p>","predict":{"q":"t2 qabul qilinadimi?","o":["No, Vali has 500","Ha","Only partly — 500","t1 gets canceled"],"a":0},"result":"t2 is rejected: 200 + 300 = 500 &lt; 600.","why":"The balance is computed in transaction order. With a different order (t2 first) the result differs, so consensus agrees on the order."},
+  [{"t":"Order matters","task":"<p>Initial balance: Vali 200. In order: t1 Ali→Vali 300, t2 Vali→Gul 600.</p>","predict":{"q":"Will t2 be accepted?","o":["No, Vali has 500","Ha","Only partly — 500","t1 gets canceled"],"a":0},"result":"t2 is rejected: 200 + 300 = 500 &lt; 600.","why":"The balance is computed in transaction order. With a different order (t2 first) the result differs, so consensus agrees on the order."},
    {"t":"Duplicate txid","task":"<p>The same “t1” arrived a second time.</p>","predict":{"q":"What should be done?","o":["Reject it: this is a replay, or double spending","Accept it if funds are enough","Cancel the first one","Double the amount"],"a":0},"result":"“REJECTED: duplicate txid”.","why":"A transaction is executed only once. Ethereum ensures this with the account nonce, Bitcoin with unspent outputs (UTXO)."}]
   </script></div>
 
@@ -908,7 +908,7 @@ print("ISBOT TO‘G‘RI" if h == ildiz else "ISBOT XATO")
   })();
   </script>
   <div class="w-trials" data-title="Make a prediction in the lab"><script type="application/json">
-  [{"t":"One feature","task":"<p>In part 1, look at the case where “100” is changed to “900”, then make the second text exactly equal to the first.</p>","predict":{"q":"How many differing bits will there be?","o":["≈ 128, and 0 once the texts match","Only 1–2 bits","Always 256","Always exactly 128"],"a":0},"result":"Taxminan 120–140 bit; teng matnlarda 0.","why":"A hash is deterministic (same input → same output), yet it answers a tiny change with a big, random-looking change."},
+  [{"t":"One feature","task":"<p>In part 1, look at the case where “100” is changed to “900”, then make the second text exactly equal to the first.</p>","predict":{"q":"How many differing bits will there be?","o":["≈ 128, and 0 once the texts match","Only 1–2 bits","Always 256","Always exactly 128"],"a":0},"result":"About 120–140 bits; 0 for identical texts.","why":"A hash is deterministic (same input → same output), yet it answers a tiny change with a big, random-looking change."},
    {"t":"How many nodes of the tree will turn red?","task":"<p>In part 2, change only tx5.</p>","predict":{"q":"How many nodes will be red?","o":["4 (leaf + 2 internal + root)","15 ta","1 ta","8 ta"],"a":0},"result":"4 nodes.","why":"Only the path from the leaf to the root changes: log₂8 + 1 = 4. The other 11 nodes stay the same, so the tree can also be recomputed partially."}]
   </script></div>
 
@@ -984,7 +984,7 @@ else:
   <div class="table-wrap"><div class="cap">Table 8.3. Cost-of-breaking model</div>
   <table><thead><tr><th>Quantity</th><th>Formula</th></tr></thead><tbody>
     <tr><td>Blocks to be re-mined (blocks 1..L, tampered block k)</td><td>B = L − k + 1</td></tr>
-    <tr><td>Hashes required (on average)</td><td>N = B · 16<sup>and d</sup></td></tr>
+    <tr><td>Hashes required (on average)</td><td>N = B · 16<sup>d</sup></td></tr>
     <tr><td>Time (K parallel devices, each H hashes/s)</td><td>t = N / (H · K)</td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-7" data-title="7. Cost of breaking the chain" data-stdin="100\n95\n4\n1000000\n1" data-rows="12" data-desc="Input: L, k, d, H (speed of one device, hashes/s), K (number of devices). Print “Qayta qaziladigan bloklar: B”, “Kerakli xeshlar: N”, “Vaqt: t s” (1 decimal place).">
@@ -1112,7 +1112,7 @@ print("MOS" if parallel == ketma else "MOS EMAS")
   <p>Independent study topic from the course syllabus (8 hours): <b>“Parallel and distributed processing of large volumes of security data”</b>.</p>
   <p>Complete it in connection with this practical class: for the data set in your variant (1) build a “block” of at least 16 records and compute their txids; (2) change 2 records and detect them with the programs of tasks 3 and 6 (extend task 6 so that it finds several changes); (3) with the Boss level program compute the Merkle root for K = 1, 2, 4, 8 and measure the time (<code>time.perf_counter</code>); (4) draw up a parallel integrity audit scheme for a log of a million records: chunking, workers, reduce, expected speed-up.</p>
   <div class="w-variant" data-title="Individual task: data set"><script type="application/json">
-  ["Transfers between bank cards","University gradebook (subject, student, score)","Warehouse stock in/out records","Firewall logs (source IP, port, action)","Electronic document workflow (document, signer, date)","Pharmacy prescription records","Bus ticket payments","Utility payments (account number, amount, month)","Server login journal (user, time, result)","Delivery orders","Kriptohamyon tranzaksiyalari","Official record of sports competition results"]
+  ["Transfers between bank cards","University gradebook (subject, student, score)","Warehouse stock in/out records","Firewall logs (source IP, port, action)","Electronic document workflow (document, signer, date)","Pharmacy prescription records","Bus ticket payments","Utility payments (account number, amount, month)","Server login journal (user, time, result)","Delivery orders","Crypto wallet transactions","Official record of sports competition results"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1332,7 +1332,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

@@ -654,7 +654,7 @@ code{color:var(--accent)}
    {"t":"Обмен сообщениями (message passing)","d":"Узлы согласуются без общей памяти, только сетевыми сообщениями: send / receive, scatter / gather."},
    {"t":"Сердцебиение (heartbeat)","d":"Узел регулярно отправляет короткое сообщение «я жив». Если оно не приходит в срок, узел считается вышедшим из строя."},
    {"t":"Задержка и пропускная способность","d":"α — начальная задержка каждого сообщения (latency), β — пропускная способность канала. Время передачи T = α + m/β."},
-   {"t":"Yuklamani muvozanatlash","d":"Такое распределение работы между исполнителями, чтобы никто не работал долго после того, как остальные закончили."},
+   {"t":"Балансировка нагрузки","d":"Такое распределение работы между исполнителями, чтобы никто не работал долго после того, как остальные закончили."},
    {"t":"HMAC","d":"Хеш с ключом: <code>HMAC(K, сообщение)</code>. Верный тег может создать только владелец ключа — проверяются целостность и источник сообщения."},
    {"t":"MITM (человек посередине)","d":"Злоумышленник внедряется в канал между двумя узлами и читает или изменяет сообщения."}
   ]
@@ -671,7 +671,7 @@ code{color:var(--accent)}
     <tr><td>Время передачи сообщения (модель Хокни)</td><td><code>T = α + m/β</code></td><td>α = 2 мс, m = 10 МБ, β = 100 МБ/с → 102 мс</td></tr>
     <tr><td>Блочное распределение</td><td>n элементов на P рабочих: каждому ⌊n/P⌋, остаток — по +1 первым</td><td>10 штук → 3 рабочих: 4, 3, 3</td></tr>
     <tr><td>Распределение round-robin</td><td>элемент i → рабочий <code>i mod P</code></td><td>пароли: 0, 3, 6… → 1-й рабочий</td></tr>
-    <tr><td>Проверка целостности</td><td><code>teg = HMAC-SHA256(K, xabar)</code>, сравнение за постоянное время</td><td><code>hmac.compare_digest(a, b)</code></td></tr>
+    <tr><td>Проверка целостности</td><td><code>тег = HMAC-SHA256(K, сообщение)</code>, сравнение за постоянное время</td><td><code>hmac.compare_digest(a, b)</code></td></tr>
   </tbody></table></div>
   <div class="callout info"><span class="ct">О Python в браузере</span><p>Python на этой странице (Pyodide) не может запускать настоящие потоки и процессы. Поэтому параллелизм мы <b>симулируем</b>: логика рабочих точно такая же, как на кластере, только выполняется по очереди. Инструкция по запуску настоящего параллельного кода на вашем компьютере дана в пункте 1.4.</p></div>
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
@@ -726,7 +726,7 @@ for _ in range(n):
     tugunlar.append((nom, int(yadro)))
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nsoc-01 8\nsoc-02 16\ngpu-01 32\nsoc-03 8\n16","out":"Jami yadro: 64\nEng kuchli: gpu-01 (32)\nk+ yadroli tugunlar: 2"},{"in":"3\na 4\nb 4\nc 2\n8","out":"Jami yadro: 10\nEng kuchli: a (4)\nk+ yadroli tugunlar: 0","nom":"teng kuchli"},{"in":"1\nyolgiz 12\n12","out":"Jami yadro: 12\nEng kuchli: yolgiz (12)\nk+ yadroli tugunlar: 1"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nsoc-01 8\nsoc-02 16\ngpu-01 32\nsoc-03 8\n16","out":"Jami yadro: 64\nEng kuchli: gpu-01 (32)\nk+ yadroli tugunlar: 2"},{"in":"3\na 4\nb 4\nc 2\n8","out":"Jami yadro: 10\nEng kuchli: a (4)\nk+ yadroli tugunlar: 0","nom":"равносильные"},{"in":"1\nyolgiz 12\n12","out":"Jami yadro: 12\nEng kuchli: yolgiz (12)\nk+ yadroli tugunlar: 1"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 tugunlar = []
@@ -745,7 +745,7 @@ print("k+ yadroli tugunlar:", sum(1 for _, y in tugunlar if y >= k))
   </script></div>
 
   <div class="w-match" data-title="Компонент → реальный инструмент"><script type="application/json">
-  [["Rejalashtiruvchi","Slurm, Kubernetes"],["Слой связи","MPI, gRPC, Kafka"],["Распределённое хранение","HDFS, Ceph"],["Identifikatsiya","Kerberos, сертификаты PKI"],["Monitoring","Prometheus, SIEM"]]
+  [["Планировщик","Slurm, Kubernetes"],["Слой связи","MPI, gRPC, Kafka"],["Распределённое хранение","HDFS, Ceph"],["Идентификация","Kerberos, сертификаты PKI"],["Мониторинг","Prometheus, SIEM"]]
   </script></div>
 </section>
 
@@ -785,7 +785,7 @@ for i in range(P):
 n = int(input())
 P = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10\n3","out":"ishchi 1: 0-3 (4 ta)\nishchi 2: 4-6 (3 ta)\nishchi 3: 7-9 (3 ta)"},{"in":"8\n4","out":"ishchi 1: 0-1 (2 ta)\nishchi 2: 2-3 (2 ta)\nishchi 3: 4-5 (2 ta)\nishchi 4: 6-7 (2 ta)","nom":"teng bo‘linadi"},{"in":"2\n3","out":"ishchi 1: 0-0 (1 ta)\nishchi 2: 1-1 (1 ta)\nishchi 3: bo‘sh","nom":"n < P"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10\n3","out":"ishchi 1: 0-3 (4 ta)\nishchi 2: 4-6 (3 ta)\nishchi 3: 7-9 (3 ta)"},{"in":"8\n4","out":"ishchi 1: 0-1 (2 ta)\nishchi 2: 2-3 (2 ta)\nishchi 3: 4-5 (2 ta)\nishchi 4: 6-7 (2 ta)","nom":"делится поровну"},{"in":"2\n3","out":"ishchi 1: 0-0 (1 ta)\nishchi 2: 1-1 (1 ta)\nishchi 3: bo‘sh","nom":"n < P"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 P = int(input())
@@ -807,7 +807,7 @@ beta = float(input())
 m = float(input())
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\n100\n10\n4","out":"Bitta xabar: 102.00 ms\nJami: 408.00 ms"},{"in":"0.5\n1000\n0.001\n1000","out":"Bitta xabar: 0.50 ms\nJami: 501.00 ms","nom":"mayda xabarlar: α hukmron"},{"in":"5\n50\n200\n2","out":"Bitta xabar: 4005.00 ms\nJami: 8010.00 ms"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\n100\n10\n4","out":"Bitta xabar: 102.00 ms\nJami: 408.00 ms"},{"in":"0.5\n1000\n0.001\n1000","out":"Bitta xabar: 0.50 ms\nJami: 501.00 ms","nom":"мелкие сообщения: α преобладает"},{"in":"5\n50\n200\n2","out":"Bitta xabar: 4005.00 ms\nJami: 8010.00 ms"}]</script>
   <script type="text/plain" class="yechim">
 alfa = float(input())
 beta = float(input())
@@ -1006,7 +1006,7 @@ else:
 P = int(input())
 vazifalar = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n7 3 5 2 8 4","out":"ishchi 1: 10\nishchi 2: 10\nishchi 3: 9\nMakespan: 10"},{"in":"2\n5 5 5 5","out":"ishchi 1: 10\nishchi 2: 10\nMakespan: 10"},{"in":"4\n9 1 1 1","out":"ishchi 1: 9\nishchi 2: 1\nishchi 3: 1\nishchi 4: 1\nMakespan: 9","nom":"bitta katta vazifa"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n7 3 5 2 8 4","out":"ishchi 1: 10\nishchi 2: 10\nishchi 3: 9\nMakespan: 10"},{"in":"2\n5 5 5 5","out":"ishchi 1: 10\nishchi 2: 10\nMakespan: 10"},{"in":"4\n9 1 1 1","out":"ishchi 1: 9\nishchi 2: 1\nishchi 3: 1\nishchi 4: 1\nMakespan: 9","nom":"одна большая задача"}]</script>
   <script type="text/plain" class="yechim">
 P = int(input())
 vazifalar = list(map(int, input().split()))
@@ -1064,7 +1064,7 @@ import hmac, hashlib
 kalit = input().encode()
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"a01\n3\nnatija=15|028f559a6150e11e\nnatija=17|028f559a6150e11e\nnatija=7|294ebd0d48841182","out":"OK\nBUZILGAN\nOK\nIshonchli: 2/3"},{"in":"boshqa\n1\nnatija=15|028f559a6150e11e","out":"BUZILGAN\nIshonchli: 0/1","nom":"noto‘g‘ri kalit"},{"in":"a01\n2\nnatija=99|4406a7a630ad1fd6\nnatija=99|4406a7a630ad1fd7","out":"OK\nBUZILGAN\nIshonchli: 1/2","nom":"tegning 1 belgisi o‘zgargan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"a01\n3\nnatija=15|028f559a6150e11e\nnatija=17|028f559a6150e11e\nnatija=7|294ebd0d48841182","out":"OK\nBUZILGAN\nOK\nIshonchli: 2/3"},{"in":"boshqa\n1\nnatija=15|028f559a6150e11e","out":"BUZILGAN\nIshonchli: 0/1","nom":"неверный ключ"},{"in":"a01\n2\nnatija=99|4406a7a630ad1fd6\nnatija=99|4406a7a630ad1fd7","out":"OK\nBUZILGAN\nIshonchli: 1/2","nom":"изменён 1 символ тега"}]</script>
   <script type="text/plain" class="yechim">
 import hmac, hashlib
 kalit = input().encode()
@@ -1086,7 +1086,7 @@ print(f"Ishonchli: {ok}/{n}")
 T, D = map(int, input().split())
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"100 15\n4\nw1 95\nw2 80\nw3 85\nw4 60","out":"w1: TIRIK\nw2: O‘LIK (20 s)\nw3: TIRIK\nw4: O‘LIK (40 s)\nMavjudlik: 50%"},{"in":"50 10\n3\na 40\nb 45\nc 50","out":"a: TIRIK\nb: TIRIK\nc: TIRIK\nMavjudlik: 100%","nom":"chegarada (T − vaqt = D) — tirik"},{"in":"30 5\n3\nx 1\ny 29\nz 2","out":"x: O‘LIK (29 s)\ny: TIRIK\nz: O‘LIK (28 s)\nMavjudlik: 33%"}]</script>
+  <script type="application/json" class="testlar">[{"in":"100 15\n4\nw1 95\nw2 80\nw3 85\nw4 60","out":"w1: TIRIK\nw2: O‘LIK (20 s)\nw3: TIRIK\nw4: O‘LIK (40 s)\nMavjudlik: 50%"},{"in":"50 10\n3\na 40\nb 45\nc 50","out":"a: TIRIK\nb: TIRIK\nc: TIRIK\nMavjudlik: 100%","nom":"на границе (T − время = D) — жив"},{"in":"30 5\n3\nx 1\ny 29\nz 2","out":"x: O‘LIK (29 s)\ny: TIRIK\nz: O‘LIK (28 s)\nMavjudlik: 33%"}]</script>
   <script type="text/plain" class="yechim">
 T, D = map(int, input().split())
 n = int(input())
@@ -1131,7 +1131,7 @@ K = b"soc-kalit"
 n = int(input())
 # davom ettiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"4\nishchi1:42|e953895eb2dd9215\nishchi2:71|464403fb617e0659\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|30f66d53a2bc33e1","out":"Rad etildi: ishchi2\nJami: 80\nQayta hisoblash kerak: 1 ta bo‘lak"},{"in":"4\nishchi1:42|e953895eb2dd9215\nishchi2:17|464403fb617e0659\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|30f66d53a2bc33e1","out":"Rad etildi: yo‘q\nJami: 97\nQayta hisoblash kerak: 0 ta bo‘lak","nom":"hammasi to‘g‘ri"},{"in":"3\nishchi1:0|e953895eb2dd9215\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|0000000000000000","out":"Rad etildi: ishchi1, ishchi4\nJami: 8\nQayta hisoblash kerak: 2 ta bo‘lak"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4\nishchi1:42|e953895eb2dd9215\nishchi2:71|464403fb617e0659\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|30f66d53a2bc33e1","out":"Rad etildi: ishchi2\nJami: 80\nQayta hisoblash kerak: 1 ta bo‘lak"},{"in":"4\nishchi1:42|e953895eb2dd9215\nishchi2:17|464403fb617e0659\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|30f66d53a2bc33e1","out":"Rad etildi: yo‘q\nJami: 97\nQayta hisoblash kerak: 0 ta bo‘lak","nom":"все верно"},{"in":"3\nishchi1:0|e953895eb2dd9215\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|0000000000000000","out":"Rad etildi: ishchi1, ishchi4\nJami: 8\nQayta hisoblash kerak: 2 ta bo‘lak"}]</script>
     <script type="text/plain" class="yechim">
 import hmac, hashlib
 K = b"soc-kalit"
@@ -1158,8 +1158,8 @@ print(f"Qayta hisoblash kerak: {len(rad)} ta bo‘lak")
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
   [{"q":"Если 13 элементов распределить блоками на 4 исполнителей, размеры фрагментов:","o":["4, 3, 3, 3","3, 3, 3, 4","4, 4, 4, 1","3, 3, 3, 3"],"a":0,"e":"divmod(13, 4) = (3, 1): первому исполнителю 4, остальным по 3."},
    {"q":"α = 1 мс, β = 100 МБ/с, m = 50 МБ. Время передачи:","o":["501 ms","51 ms","0,5 ms","5001 ms"],"a":0,"e":"1 + 50/100·1000 = 501 ms."},
-   {"q":"Какое свойство в режиме MITM + HMAC симулятора всё ещё нарушено?","o":["Конфиденциальность","Yaxlitlik","Mavjudlik","Hech biri"],"a":0,"e":"HMAC даёт целостность, но сообщения открыты — для конфиденциальности нужен TLS."},
-   {"q":"Какому свойству в основном служит механизм heartbeat?","o":["Доступность (обнаружение отказа и восстановление)","Конфиденциальность","Autentiklik","Неотказуемость"],"a":0,"e":"Чтобы обнаружить отказ узла и заново распределить задачу."},
+   {"q":"Какое свойство в режиме MITM + HMAC симулятора всё ещё нарушено?","o":["Конфиденциальность","Целостность","Наличие","Ни один из них"],"a":0,"e":"HMAC даёт целостность, но сообщения открыты — для конфиденциальности нужен TLS."},
+   {"q":"Какому свойству в основном служит механизм heartbeat?","o":["Доступность (обнаружение отказа и восстановление)","Конфиденциальность","Аутентичность","Неотказуемость"],"a":0,"e":"Чтобы обнаружить отказ узла и заново распределить задачу."},
    {"q":"Заражённый исполнитель с настоящим сертификатом прислал ложный результат. Какая мера поможет?","o":["Пересчитать на другом независимом исполнителе и сравнить","TLS","HMAC","Heartbeat"],"a":0,"e":"Если заражён сам исполнитель, защита канала не поможет — нужна повторная проверка (T7)."}]
   </script></div>
 </section>
@@ -1408,7 +1408,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

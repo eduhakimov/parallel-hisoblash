@@ -650,10 +650,10 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Инвентаризация активов","d":"Список всех ценных для организации данных, систем, сервисов и ключей с указанием владельца, расположения и требований CIA."},
-   {"t":"Aktiv kritikligi","d":"Степень ущерба при нарушении конфиденциальности, целостности и доступности актива (например, по шкале 1–3); определяет приоритет."},
+   {"t":"Критичность актива","d":"Степень ущерба при нарушении конфиденциальности, целостности и доступности актива (например, по шкале 1–3); определяет приоритет."},
    {"t":"CVSS","d":"Общая система оценки тяжести уязвимостей от 0 до 10: 0,1–3,9 низкая, 4,0–6,9 средняя, 7,0–8,9 высокая, 9,0–10,0 критическая (v3.1)."},
    {"t":"Эшелонированная защита (defense in depth)","d":"Несколько дополняющих друг друга уровней защиты: если один преодолён, ловит следующий."},
-   {"t":"Qamrov matritsasi","d":"Таблица угрозы × функции (предотвращение, обнаружение, реагирование/восстановление): в каждой ячейке меры, выполняющие эту задачу."},
+   {"t":"Матрица покрытия","d":"Таблица угрозы × функции (предотвращение, обнаружение, реагирование/восстановление): в каждой ячейке меры, выполняющие эту задачу."},
    {"t":"MTTD / MTTR","d":"Mean Time To Detect — среднее время до обнаружения инцидента; Mean Time To Respond/Recover — среднее время от обнаружения до устранения."},
    {"t":"ROSI","d":"Return on Security Investment: (снижение ALE − стоимость меры) / стоимость меры. Если положительно — инвестиция окупается."},
    {"t":"PDCA","d":"Цикл «Планируй – Делай – Проверяй – Улучшай»: модель безопасности — не разовый документ, а постоянный процесс."}
@@ -673,7 +673,7 @@ code{color:var(--accent)}
           <rect x="430" y="40" width="130" height="56" rx="10" stroke="#22E3A0"/><rect x="590" y="40" width="120" height="56" rx="10" stroke="#38BDF8"/>
           <rect x="290" y="150" width="140" height="50" rx="10" stroke="#A78BFA"/>
         </g>
-        <g fill="#E6F4EF"><text x="65" y="64">Активы</text><text x="205" y="64">Угрозы</text><text x="345" y="64">Риски</text><text x="495" y="64">Меры</text><text x="650" y="64">Мониторинг</text><text x="360" y="172">Оценка и</text><text x="360" y="188">takomillashtirish</text></g>
+        <g fill="#E6F4EF"><text x="65" y="64">Активы</text><text x="205" y="64">Угрозы</text><text x="345" y="64">Риски</text><text x="495" y="64">Меры</text><text x="650" y="64">Мониторинг</text><text x="360" y="172">Оценка и</text><text x="360" y="188">совершенствование</text></g>
         <g fill="#A6C3BA" font-size="9"><text x="65" y="82">Требования CIA</text><text x="205" y="82">STRIDE, уязвимость</text><text x="345" y="82">CVSS × критичность</text><text x="495" y="82">AuthN·AuthZ·шифрование·связь</text><text x="650" y="82">SIEM, IDS, EDR</text></g>
         <g stroke="#7FA89C" stroke-width="1.4" fill="none" marker-end="url(#a15-ar)"><path d="M120 68L148 68"/><path d="M260 68L288 68"/><path d="M400 68L428 68"/><path d="M560 68L588 68"/><path d="M650 96C650 150 520 175 432 175"/><path d="M290 175C120 175 65 150 65 98"/></g>
         <text x="560" y="150" font-size="9" fill="#A6C3BA">MTTD, MTTR, остаточный риск</text><text x="150" y="150" font-size="9" fill="#A6C3BA">PDCA: переоценка</text>
@@ -704,7 +704,7 @@ code{color:var(--accent)}
   <h3>Образец задания. Активы SmartPay</h3>
   <p><b>Ситуация (условная):</b> SmartPay — сервис мобильных платежей. Мобильное приложение обращается к API-шлюзу; внутри 12 микросервисов работают в трёх дата-центрах; транзакции проходят через очередь сообщений; база счетов реплицирована с кворумом; токены карт хранятся в HSM; все логи стекаются в распределённый SIEM.</p>
   <div class="table-wrap"><div class="cap">Таблица 15.2. Инвентарь активов (образец; C, I, A: 1 — низкий, 3 — высокий)</div>
-  <table><thead><tr><th>Актив</th><th>Владелец</th><th>Расположение</th><th>С . В</th><th>I</th><th>А . В</th><th>Главное требование</th></tr></thead><tbody>
+  <table><thead><tr><th>Актив</th><th>Владелец</th><th>Расположение</th><th>C</th><th>I</th><th>A</th><th>Главное требование</th></tr></thead><tbody>
     <tr><td>База счетов и балансов</td><td>Финансовый отдел</td><td>3 ЦОД, кворумная репликация</td><td>3</td><td>3</td><td>3</td><td>Целостность (нет двойного списания), доступность</td></tr>
     <tr><td>Токены карт и ключи (HSM)</td><td>Отдел безопасности</td><td>Кластер HSM</td><td>3</td><td>3</td><td>2</td><td>Конфиденциальность, управление ключами</td></tr>
     <tr><td>Очередь транзакций</td><td>Команда платформы</td><td>3 ЦОД</td><td>2</td><td>3</td><td>3</td><td>Целостность, порядок, отсутствие повторов</td></tr>
@@ -722,7 +722,7 @@ for _ in range(n):
     nom, c, i, a = input().split()
     A.append((nom, int(c), int(i), int(a)))
   </script>
-  <script type="application/json" class="testlar">[{"in": "6\nHisoblar_DB 3 3 3\nHSM_kalitlar 3 3 2\nNavbat 2 3 3\nAPI_shlyuz 2 2 3\nSIEM 2 3 2\nMarketing 1 2 1", "out": "KRITIK Hisoblar_DB (9)\nKRITIK HSM_kalitlar (8)\nKRITIK Navbat (8)\nYUQORI API_shlyuz (7)\nYUQORI SIEM (7)\nO‘RTA Marketing (4)\nKritik aktivlar: 3", "nom": "SmartPay"}, {"in": "3\nB 1 1 1\nA 1 1 1\nC 2 1 1", "out": "O‘RTA C (4)\nPAST A (3)\nPAST B (3)\nKritik aktivlar: 0", "nom": "past va o‘rta"}]</script>
+  <script type="application/json" class="testlar">[{"in": "6\nHisoblar_DB 3 3 3\nHSM_kalitlar 3 3 2\nNavbat 2 3 3\nAPI_shlyuz 2 2 3\nSIEM 2 3 2\nMarketing 1 2 1", "out": "KRITIK Hisoblar_DB (9)\nKRITIK HSM_kalitlar (8)\nKRITIK Navbat (8)\nYUQORI API_shlyuz (7)\nYUQORI SIEM (7)\nO‘RTA Marketing (4)\nKritik aktivlar: 3", "nom": "SmartPay"}, {"in": "3\nB 1 1 1\nA 1 1 1\nC 2 1 1", "out": "O‘RTA C (4)\nPAST A (3)\nPAST B (3)\nKritik aktivlar: 0", "nom": "низкий и средний"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 A = []
@@ -747,7 +747,7 @@ print("Kritik aktivlar:", k)
   </script></div>
 
   <div class="w-match" data-title="2. Актив → первоочередное требование"><script type="application/json">
-  [["База счетов (реплики)","Целостность: кворумная запись, транзакции, защита от двойного списания"],["Ключи в HSM","Конфиденциальность: ключ никогда не выходит из HSM в открытом виде"],["Очередь транзакций","Неповторяемость и порядок: ключ идемпотентности, подписанные сообщения"],["API shlyuz","Доступность и аутентификация: rate limit, анти-DDoS, проверка токенов"],["SIEM loglari","Целостность: только добавление (append-only), цепочка хешей"],["Ноутбуки сотрудников","EDR, шифрование диска, MFA"]]
+  [["База счетов (реплики)","Целостность: кворумная запись, транзакции, защита от двойного списания"],["Ключи в HSM","Конфиденциальность: ключ никогда не выходит из HSM в открытом виде"],["Очередь транзакций","Неповторяемость и порядок: ключ идемпотентности, подписанные сообщения"],["API-шлюз","Доступность и аутентификация: rate limit, анти-DDoS, проверка токенов"],["Логи SIEM","Целостность: только добавление (append-only), цепочка хешей"],["Ноутбуки сотрудников","EDR, шифрование диска, MFA"]]
   </script></div>
 </section>
 
@@ -775,7 +775,7 @@ for _ in range(n):
     i, c, k = input().split()
     Z.append((i, float(c), int(k)))
   </script>
-  <script type="application/json" class="testlar">[{"in": "5\nCVE-A 9.8 1\nCVE-B 7.5 3\nCVE-C 6.5 3\nCVE-D 4.3 2\nCVE-E 9.1 2", "out": "CVE-B HIGH 22.5\nCVE-C MEDIUM 19.5\nCVE-E CRITICAL 18.2\nCVE-A CRITICAL 9.8\nCVE-D MEDIUM 8.6\nDarhol tuzatish: 1", "nom": "kritik aktivdagi HIGH oldinda"}, {"in": "3\nX 0.0 3\nY 3.9 3\nZ 4.0 1", "out": "Y LOW 11.7\nZ MEDIUM 4.0\nX NONE 0.0\nDarhol tuzatish: 0", "nom": "chegaralar"}]</script>
+  <script type="application/json" class="testlar">[{"in": "5\nCVE-A 9.8 1\nCVE-B 7.5 3\nCVE-C 6.5 3\nCVE-D 4.3 2\nCVE-E 9.1 2", "out": "CVE-B HIGH 22.5\nCVE-C MEDIUM 19.5\nCVE-E CRITICAL 18.2\nCVE-A CRITICAL 9.8\nCVE-D MEDIUM 8.6\nDarhol tuzatish: 1", "nom": "HIGH на критическом активе впереди"}, {"in": "3\nX 0.0 3\nY 3.9 3\nZ 4.0 1", "out": "Y LOW 11.7\nZ MEDIUM 4.0\nX NONE 0.0\nDarhol tuzatish: 0", "nom": "границы"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 Z = []
@@ -836,14 +836,14 @@ print("Darhol tuzatish:", d)
     <div class="a15-bud">Бюджет: <b class="a15-bv">25</b> млн сум/мес. <input type="range" min="10" max="50" value="25" class="a15-b" aria-label="Бюджет"></div>
     <div class="a15-g">
       <div class="a15-ctl"></div>
-      <div><div class="table-wrap"><table><thead><tr><th>Угроза</th><th>Сырье</th><th>О</th><th>А . В</th><th>J</th><th>Остаточный</th></tr></thead><tbody class="a15-t"></tbody></table></div></div>
+      <div><div class="table-wrap"><table><thead><tr><th>Угроза</th><th>Исходный</th><th>О</th><th>A</th><th>J</th><th>Остаточный</th></tr></thead><tbody class="a15-t"></tbody></table></div></div>
     </div>
     <div class="a15-sum" aria-live="polite"></div>
   </div>
   <script>
   (function(){
     var w=document.getElementById('a15-mdl'); if(!w) return;
-    var T=[['Phishing → захват аккаунта',20],['Credential stuffing',16],['Внутренний MITM',10],['Ransomware',15],['DDoS',16],['Insayder sizdirishi',10],['API IDOR',12],['Цепочка поставок',12]];
+    var T=[['Phishing → захват аккаунта',20],['Credential stuffing',16],['Внутренний MITM',10],['Ransomware',15],['DDoS',16],['Утечка через инсайдера',10],['API IDOR',12],['Цепочка поставок',12]];
     var C=[
       ['Autentifikatsiya','mfa','SSO + MFA (все, и служебные учётные записи)',3,{0:'O',1:'O'}],
       ['Autentifikatsiya','rate','Global rate limit + защита от ботов',2,{1:'O',4:'O'}],
@@ -855,7 +855,7 @@ print("Darhol tuzatish:", d)
       ['Безопасная связь','cdn','CDN / anti-DDoS',3,{4:'O'}],
       ['Monitoring','siem','Распределённая корреляция SIEM',5,{0:'A',1:'A',3:'A',5:'A',6:'A'}],
       ['Monitoring','ids','Распределённый сетевой IDS',4,{2:'A',4:'A',6:'A'}],
-      ['Monitoring','edr','Serverlarda EDR',4,{3:'A',0:'A',7:'A'}],
+      ['Monitoring','edr','EDR на серверах',4,{3:'A',0:'A',7:'A'}],
       ['Monitoring','sbom','SBOM + сканер зависимостей',2,{7:'O'}],
       ['Monitoring','ir','Офлайн-копия + план реагирования на инциденты',3,{3:'J',4:'J',7:'J',0:'J'}]
     ];
@@ -871,7 +871,7 @@ print("Darhol tuzatish:", d)
       var raw=0,res=0,full=true;
       w.querySelector('.a15-t').innerHTML=T.map(function(t,i){ var k=cnt[i], r=t[1]*(k.O?0.4:1)*(k.A?0.7:1)*(k.J?0.8:1); raw+=t[1]; res+=r; if(!k.O||!k.A) full=false;
         return '<tr><td>'+t[0]+'</td><td>'+t[1]+'</td><td>'+cell(k.O,'O')+'</td><td>'+cell(k.A,'A')+'</td><td>'+cell(k.J,'J')+'</td><td>'+r.toFixed(1)+'</td></tr>'; }).join('');
-      var s='Narx: '+cost+' / '+B+' млн сум'+(cost>B?'  — БЮДЖЕТ ПРЕВЫШЕН!':'')+'\nXom xavf: '+raw+'  →  qoldiq xavf: '+res.toFixed(1)+'  (снижение '+Math.round((raw-res)/raw*100)+'%)\nModel: '+(full?'ПОЛНАЯ — для каждой угрозы есть предотвращение и обнаружение':'неполная — закройте красные ячейки «–»');
+      var s='Стоимость: '+cost+' / '+B+' млн сум'+(cost>B?'  — БЮДЖЕТ ПРЕВЫШЕН!':'')+'\nXom xavf: '+raw+'  →  остаточный риск: '+res.toFixed(1)+'  (снижение '+Math.round((raw-res)/raw*100)+'%)\nModel: '+(full?'ПОЛНАЯ — для каждой угрозы есть предотвращение и обнаружение':'неполная — закройте красные ячейки «–»');
       if(full && cost<=B) s+='\n:ik-kubok: Полная модель в рамках бюджета! Теперь попробуйте ещё снизить остаточный риск.';
       w.querySelector('.a15-sum').textContent=s;
     }
@@ -892,7 +892,7 @@ for _ in range(n):
     nom, p, d = input().split()
     L.append((nom, float(p), float(d)))
   </script>
-  <script type="application/json" class="testlar">[{"in": "4\nWAF 0.6 0.3\nMFA 0.9 0.0\nSegmentatsiya 0.5 0.0\nEDR 0.4 0.7", "out": "O‘tish ehtimoli: 1.20%\nAniqlash ehtimoli: 79.00%\nEng kuchli qatlam: MFA", "nom": "SmartPay qatlamlari"}, {"in": "1\nFirewall 0.5 0.5", "out": "O‘tish ehtimoli: 50.00%\nAniqlash ehtimoli: 50.00%\nEng kuchli qatlam: Firewall", "nom": "bitta qatlam"}, {"in": "3\nA 0.3 0.2\nB 0.3 0.2\nC 0.3 0.2", "out": "O‘tish ehtimoli: 34.30%\nAniqlash ehtimoli: 48.80%\nEng kuchli qatlam: A", "nom": "uchta zaif qatlam"}]</script>
+  <script type="application/json" class="testlar">[{"in": "4\nWAF 0.6 0.3\nMFA 0.9 0.0\nSegmentatsiya 0.5 0.0\nEDR 0.4 0.7", "out": "O‘tish ehtimoli: 1.20%\nAniqlash ehtimoli: 79.00%\nEng kuchli qatlam: MFA", "nom": "слои SmartPay"}, {"in": "1\nFirewall 0.5 0.5", "out": "O‘tish ehtimoli: 50.00%\nAniqlash ehtimoli: 50.00%\nEng kuchli qatlam: Firewall", "nom": "один слой"}, {"in": "3\nA 0.3 0.2\nB 0.3 0.2\nC 0.3 0.2", "out": "O‘tish ehtimoli: 34.30%\nAniqlash ehtimoli: 48.80%\nEng kuchli qatlam: A", "nom": "три слабых слоя"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 L = []
@@ -923,7 +923,7 @@ for _ in range(n):
     nom, f, tl = input().split()
     # q ni to'ldiring
   </script>
-  <script type="application/json" class="testlar">[{"in": "phishing ransomware ddos idor\n5\nMFA O phishing\nSIEM A phishing,ransomware,idor\nCDN O ddos\nZaxira J ransomware,ddos\nABAC O idor", "out": "phishing: O=1 A=1 J=0\nransomware: O=0 A=1 J=1 <- O yo‘q\nddos: O=1 A=0 J=1 <- A yo‘q\nidor: O=1 A=1 J=0\nModel to‘liq emas: 2 ta kamchilik", "nom": "SmartPay qismi"}, {"in": "x y\n2\nP O x,y\nQ A x,y", "out": "x: O=1 A=1 J=0\ny: O=1 A=1 J=0\nModel to‘liq", "nom": "to‘liq"}]</script>
+  <script type="application/json" class="testlar">[{"in": "phishing ransomware ddos idor\n5\nMFA O phishing\nSIEM A phishing,ransomware,idor\nCDN O ddos\nZaxira J ransomware,ddos\nABAC O idor", "out": "phishing: O=1 A=1 J=0\nransomware: O=0 A=1 J=1 <- O yo‘q\nddos: O=1 A=0 J=1 <- A yo‘q\nidor: O=1 A=1 J=0\nModel to‘liq emas: 2 ta kamchilik", "nom": "часть SmartPay"}, {"in": "x y\n2\nP O x,y\nQ A x,y", "out": "x: O=1 A=1 J=0\ny: O=1 A=1 J=0\nModel to‘liq", "nom": "полный"}]</script>
   <script type="text/plain" class="yechim">
 tahdidlar = input().split()
 n = int(input())
@@ -972,7 +972,7 @@ mt, mr = map(int, input().split())
 n = int(input())
 H = [input().split() for _ in range(n)]
   </script>
-  <script type="application/json" class="testlar">[{"in": "60 240\n4\nH1 0 30 200\nH2 100 220 400\nH3 50 70 150\nH4 10 40 400", "out": "H1: aniqlash=30, javob=170\nH2: aniqlash=120, javob=180 [MTTD]\nH3: aniqlash=20, javob=80\nH4: aniqlash=30, javob=360 [MTTR]\nMTTD: 50.0 daq\nMTTR: 197.5 daq\nMaqsadga mos: 2/4", "nom": "SmartPay choragi"}, {"in": "10 10\n1\nX 0 5 15", "out": "X: aniqlash=5, javob=10\nMTTD: 5.0 daq\nMTTR: 10.0 daq\nMaqsadga mos: 1/1", "nom": "bitta hodisa"}]</script>
+  <script type="application/json" class="testlar">[{"in": "60 240\n4\nH1 0 30 200\nH2 100 220 400\nH3 50 70 150\nH4 10 40 400", "out": "H1: aniqlash=30, javob=170\nH2: aniqlash=120, javob=180 [MTTD]\nH3: aniqlash=20, javob=80\nH4: aniqlash=30, javob=360 [MTTR]\nMTTD: 50.0 daq\nMTTR: 197.5 daq\nMaqsadga mos: 2/4", "nom": "квартал SmartPay"}, {"in": "10 10\n1\nX 0 5 15", "out": "X: aniqlash=5, javob=10\nMTTD: 5.0 daq\nMTTR: 10.0 daq\nMaqsadga mos: 1/1", "nom": "одно событие"}]</script>
   <script type="text/plain" class="yechim">
 mt, mr = map(int, input().split())
 n = int(input())
@@ -1005,7 +1005,7 @@ for _ in range(n):
     nom, a, b, c = input().split()
     R.append((nom, float(a), float(b), float(c)))
   </script>
-  <script type="application/json" class="testlar">[{"in": "3\nSIEM 200 120 60\nMFA 150 30 25\nWAF 40 35 20", "out": "SIEM: ROSI = 0.33 (oqlaydi)\nMFA: ROSI = 3.80 (oqlaydi)\nWAF: ROSI = -0.75 (oqlamaydi)\nBirinchi navbatda: MFA", "nom": "uch chora"}, {"in": "1\nX 100 100 10", "out": "X: ROSI = -1.00 (oqlamaydi)\nHech bir chora o‘zini oqlamaydi", "nom": "foydasiz chora"}]</script>
+  <script type="application/json" class="testlar">[{"in": "3\nSIEM 200 120 60\nMFA 150 30 25\nWAF 40 35 20", "out": "SIEM: ROSI = 0.33 (oqlaydi)\nMFA: ROSI = 3.80 (oqlaydi)\nWAF: ROSI = -0.75 (oqlamaydi)\nBirinchi navbatda: MFA", "nom": "три меры"}, {"in": "1\nX 100 100 10", "out": "X: ROSI = -1.00 (oqlamaydi)\nHech bir chora o‘zini oqlamaydi", "nom": "бесполезная мера"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 R = []
@@ -1061,7 +1061,7 @@ ZANJIR = ["phish", "login", "lateral", "exfil"]
 # map: har tugun -> {host: [(vaqt, bosqich), ...]}
 # reduce: birlashtirish, saralash, zanjirni qidirish
     </script>
-    <script type="application/json" class="testlar">[{"in": "3\n3\n10 ws-07 phish\n12 ws-11 phish\n95 ws-07 exfil\n2\n30 ws-07 login\n31 ws-11 login\n2\n50 ws-07 lateral\n60 db-01 lateral", "out": "tugun 1: 3 yozuv, 2 host\ntugun 2: 2 yozuv, 2 host\ntugun 3: 2 yozuv, 2 host\nHUJUM ZANJIRI: ws-07 (10 -> 95)\nOGOH: ws-11 2/4", "nom": "uch tugunga tarqalgan hujum"}, {"in": "2\n2\n5 h1 exfil\n9 h1 phish\n1\n7 h1 login", "out": "tugun 1: 2 yozuv, 1 host\ntugun 2: 1 yozuv, 1 host\nTahdid zanjirlari topilmadi", "nom": "tartib buzilgan"}, {"in": "1\n1\n1 a lateral", "out": "tugun 1: 1 yozuv, 1 host\nTahdid zanjirlari topilmadi", "nom": "zanjir yo‘q"}, {"in": "2\n3\n1 x phish\n2 x login\n8 x exfil\n2\n5 x lateral\n3 x phish", "out": "tugun 1: 3 yozuv, 1 host\ntugun 2: 2 yozuv, 1 host\nHUJUM ZANJIRI: x (1 -> 8)", "nom": "bir nechta phish"}]</script>
+    <script type="application/json" class="testlar">[{"in": "3\n3\n10 ws-07 phish\n12 ws-11 phish\n95 ws-07 exfil\n2\n30 ws-07 login\n31 ws-11 login\n2\n50 ws-07 lateral\n60 db-01 lateral", "out": "tugun 1: 3 yozuv, 2 host\ntugun 2: 2 yozuv, 2 host\ntugun 3: 2 yozuv, 2 host\nHUJUM ZANJIRI: ws-07 (10 -> 95)\nOGOH: ws-11 2/4", "nom": "атака, распределённая по трём узлам"}, {"in": "2\n2\n5 h1 exfil\n9 h1 phish\n1\n7 h1 login", "out": "tugun 1: 2 yozuv, 1 host\ntugun 2: 1 yozuv, 1 host\nTahdid zanjirlari topilmadi", "nom": "порядок нарушен"}, {"in": "1\n1\n1 a lateral", "out": "tugun 1: 1 yozuv, 1 host\nTahdid zanjirlari topilmadi", "nom": "цепочки нет"}, {"in": "2\n3\n1 x phish\n2 x login\n8 x exfil\n2\n5 x lateral\n3 x phish", "out": "tugun 1: 3 yozuv, 1 host\ntugun 2: 2 yozuv, 1 host\nHUJUM ZANJIRI: x (1 -> 8)", "nom": "несколько фишинговых писем"}]</script>
     <script type="text/plain" class="yechim">
 K = int(input())
 tugunlar = []
@@ -1115,7 +1115,7 @@ if not topildi:
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
   [{"q":"Каково минимальное условие по каждой угрозе, чтобы комплексная модель считалась полной (в этой практике)?","o":["Хотя бы одна мера предотвращения и одна обнаружения","Только мера предотвращения","Только резервная копия","Не менее 5 мер"],"a":0,"e":"O и A — обязательны; J — настоятельно рекомендуется."},
-   {"q":"CVSS 9,8 на маркетинговом сайте (критичность 1) и CVSS 7,5 в базе счетов (критичность 3). Что идёт раньше в этой модели?","o":["Уязвимость в базе счетов (7,5 × 3 = 22,5)","Marketing saytidagi (9,8)","Одновременно","Ни один"],"a":0,"e":"Приоритет — CVSS × критичность."},
+   {"q":"CVSS 9,8 на маркетинговом сайте (критичность 1) и CVSS 7,5 в базе счетов (критичность 3). Что идёт раньше в этой модели?","o":["Уязвимость в базе счетов (7,5 × 3 = 22,5)","На маркетинговом сайте (9,8)","Одновременно","Ни один"],"a":0,"e":"Приоритет — CVSS × критичность."},
    {"q":"Вероятность прохождения атаки через два независимых слоя с p = 0,8 и p = 0,5?","o":["10%","40%","65%","30%"],"a":0,"e":"0,2 × 0,5 = 0,1."},
    {"q":"Инцидент начался в 08:00, обнаружен в 09:30, устранён в 13:30. Время обнаружения и реагирования для него?","o":["90 минут и 4 часа","4 часа и 90 минут","5,5 часа и 0","30 минут и 4 часа"],"a":0,"e":"Обнаружение = 09:30 − 08:00; реагирование = 13:30 − 09:30."},
    {"q":"Почему для обнаружения цепочки атаки в распределённом SIEM обязателен reduce?","o":["Этапы цепочки находятся в логах разных узлов","Reduce шифрует логи","Чтобы узлы работали быстрее","Не обязателен"],"a":0,"e":"Только объединённая картина показывает всю цепочку."}]
@@ -1361,7 +1361,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

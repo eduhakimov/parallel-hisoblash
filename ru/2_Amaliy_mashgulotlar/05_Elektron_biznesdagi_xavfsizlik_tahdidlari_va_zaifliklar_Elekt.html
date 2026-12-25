@@ -649,7 +649,7 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"Aktiv (asset)","d":"Всё, что имеет ценность для организации: клиентская база, сайт, платёжная интеграция, репутация, сотрудники."},
+   {"t":"Актив (asset)","d":"Всё, что имеет ценность для организации: клиентская база, сайт, платёжная интеграция, репутация, сотрудники."},
    {"t":"Диаграмма потоков данных (DFD)","d":"Схема, показывающая, откуда, куда и по какому каналу идут данные. Основа моделирования угроз."},
    {"t":"Граница доверия (trust boundary)","d":"Граница зон с разным уровнем доверия: Интернет → DMZ → внутренняя сеть. Каждый пересекающий её поток обязательно проверяется."},
    {"t":"SLE (Single Loss Expectancy)","d":"Ожидаемый ущерб от одного инцидента: SLE = AV × EF (стоимость актива × доля потерь)."},
@@ -675,7 +675,7 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="table-wrap"><div class="cap">Таблица 5.2. Уровни риска (в этом практическом занятии)</div>
   <table><thead><tr><th>Баллы</th><th>Степень</th><th>Решение</th></tr></thead><tbody>
-    <tr><td>15–25</td><td>KRITIK</td><td>Немедленные меры, контроль руководства</td></tr>
+    <tr><td>15–25</td><td>КРИТИЧЕСКИЙ</td><td>Немедленные меры, контроль руководства</td></tr>
     <tr><td>8–14</td><td>ВЫСОКИЙ</td><td>Снизить в ближайшее время</td></tr>
     <tr><td>4–7</td><td>СРЕДНИЙ</td><td>Плановые меры, мониторинг</td></tr>
     <tr><td>1–3</td><td>НИЗКИЙ</td><td>Можно принять</td></tr>
@@ -713,7 +713,7 @@ code{color:var(--accent)}
           <rect x="190" y="70" width="110" height="36" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="245" y="92">cdn</text>
           <rect x="190" y="160" width="110" height="36" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="245" y="182">api</text>
           <rect x="396" y="70" width="110" height="36" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="451" y="92">crm</text>
-          <rect x="396" y="160" width="110" height="36" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="451" y="182">baza</text>
+          <rect x="396" y="160" width="110" height="36" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="451" y="182">база данных</text>
           <rect x="596" y="70" width="96" height="36" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="644" y="92">tolov</text>
           <rect x="596" y="190" width="96" height="36" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="644" y="212">почта</text>
         </g>
@@ -728,7 +728,7 @@ code{color:var(--accent)}
 
   <h3>Самостоятельные задания</h3>
   <div class="w-match" data-title="1. Компонент и его назначение"><script type="application/json">
-  [["CDN","Раздаёт статические файлы с близких к покупателю узлов и распределяет DDoS-нагрузку"],["API serveri","Выполняет логику заказов, корзины и входа в систему"],["Платёжный провайдер","Принимает данные карты и возвращает магазину токен и результат"],["CRM","Система для работы с клиентами и историей заказов"],["Zaxira ombori","Копии для восстановления после программы-вымогателя и сбоев"],["SIEM","Собирает логи всех компонентов и коррелирует события"]]
+  [["CDN","Раздаёт статические файлы с близких к покупателю узлов и распределяет DDoS-нагрузку"],["API-сервер","Выполняет логику заказов, корзины и входа в систему"],["Платёжный провайдер","Принимает данные карты и возвращает магазину токен и результат"],["CRM","Система для работы с клиентами и историей заказов"],["Хранилище резервных копий","Копии для восстановления после программы-вымогателя и сбоев"],["SIEM","Собирает логи всех компонентов и коррелирует события"]]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="2. Найдите опасные потоки" data-stdin="4\nbrauzer api login ha\napi baza buyurtma yoq\napi tolov karta ha\ncrm baza mijoz yoq" data-rows="16" data-desc="В первой строке число потоков n, затем n строк: «источник получатель данные шифр» (shifr: ha/yoq). Зоны заданы в словаре. Для каждого незашифрованного потока, пересекающего зоны (источник и получатель в разных зонах), выведите «XAVF: manba -> qabul (ma’lumot)», в конце — «Jami xavfli oqim: k».">
@@ -742,7 +742,7 @@ for _ in range(n):
     # shu yerda tekshiring
 print("Jami xavfli oqim:", xavfli)
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nbrauzer api login ha\napi baza buyurtma yoq\napi tolov karta ha\ncrm baza mijoz yoq","out":"XAVF: api -> baza (buyurtma)\nJami xavfli oqim: 1","nom":"ichki oqim xavfli emas"},{"in":"2\nbrauzer cdn rasm ha\napi tolov token ha","out":"Jami xavfli oqim: 0","nom":"hammasi shifrlangan"},{"in":"3\nbrauzer cdn rasm yoq\napi pochta xabar yoq\nbaza crm hisobot yoq","out":"XAVF: brauzer -> cdn (rasm)\nXAVF: api -> pochta (xabar)\nJami xavfli oqim: 2","nom":"ikki chegara"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nbrauzer api login ha\napi baza buyurtma yoq\napi tolov karta ha\ncrm baza mijoz yoq","out":"XAVF: api -> baza (buyurtma)\nJami xavfli oqim: 1","nom":"внутренний поток не опасен"},{"in":"2\nbrauzer cdn rasm ha\napi tolov token ha","out":"Jami xavfli oqim: 0","nom":"всё зашифровано"},{"in":"3\nbrauzer cdn rasm yoq\napi pochta xabar yoq\nbaza crm hisobot yoq","out":"XAVF: brauzer -> cdn (rasm)\nXAVF: api -> pochta (xabar)\nJami xavfli oqim: 2","nom":"две границы"}]</script>
   <script type="text/plain" class="yechim">
 zona = {"brauzer": "internet", "cdn": "dmz", "api": "dmz", "baza": "ichki",
         "crm": "ichki", "tolov": "tashqi", "pochta": "tashqi"}
@@ -764,13 +764,13 @@ print("Jami xavfli oqim:", xavfli)
 
   <h3>Типовое задание. STRIDE для API-сервера</h3>
   <div class="table-wrap"><div class="cap">Таблица 5.3. API SavdoPlus: анализ STRIDE (образец)</div>
-  <table><thead><tr><th>STRIDE</th><th>Найденная угроза</th><th>Уязвимость</th><th>Е . С</th><th>Т . С</th><th>Risk</th></tr></thead><tbody>
-    <tr><td>С .</td><td>Вход с утёкшими паролями (credential stuffing)</td><td>Нет MFA, число попыток не ограничено</td><td>4</td><td>4</td><td>16</td></tr>
-    <tr><td>Т . С</td><td>Изменение цены корзины в запросе</td><td>Цена берётся из браузера</td><td>3</td><td>4</td><td>12</td></tr>
+  <table><thead><tr><th>STRIDE</th><th>Найденная угроза</th><th>Уязвимость</th><th>E</th><th>T</th><th>Risk</th></tr></thead><tbody>
+    <tr><td>S</td><td>Вход с утёкшими паролями (credential stuffing)</td><td>Нет MFA, число попыток не ограничено</td><td>4</td><td>4</td><td>16</td></tr>
+    <tr><td>T</td><td>Изменение цены корзины в запросе</td><td>Цена берётся из браузера</td><td>3</td><td>4</td><td>12</td></tr>
     <tr><td>R</td><td>Администратор отрицает, что менял цену</td><td>Нет журнала аудита</td><td>2</td><td>3</td><td>6</td></tr>
     <tr><td>I</td><td>Stack trace и имя базы на странице ошибки</td><td>Включён режим отладки</td><td>3</td><td>3</td><td>9</td></tr>
-    <tr><td>Г . Денисов</td><td>Поток запросов в день акции</td><td>Нет rate limiting</td><td>3</td><td>4</td><td>12</td></tr>
-    <tr><td>Е . С</td><td>Продавец видит заказ другого продавца (IDOR)</td><td>Не проверяется владелец объекта</td><td>2</td><td>4</td><td>8</td></tr>
+    <tr><td>D</td><td>Поток запросов в день акции</td><td>Нет rate limiting</td><td>3</td><td>4</td><td>12</td></tr>
+    <tr><td>E</td><td>Продавец видит заказ другого продавца (IDOR)</td><td>Не проверяется владелец объекта</td><td>2</td><td>4</td><td>8</td></tr>
   </tbody></table></div>
 
   <h3>Матрица рисков: исходный и остаточный риск</h3>
@@ -792,7 +792,7 @@ print("Jami xavfli oqim:", xavfli)
     </style>
     <h4 style="margin-top:0">:ik-grafik: Матрица рисков SavdoPlus</h4>
     <div class="a05-wrap">
-      <div style="overflow-x:auto"><div class="table-wrap"><table><thead><tr><th>#</th><th>Угроза</th><th>Е . С</th><th>Т . С</th><th>Мера</th><th>Risk</th></tr></thead><tbody class="a05-tb"></tbody></table></div></div>
+      <div style="overflow-x:auto"><div class="table-wrap"><table><thead><tr><th>#</th><th>Угроза</th><th>E</th><th>T</th><th>Мера</th><th>Risk</th></tr></thead><tbody class="a05-tb"></tbody></table></div></div>
       <div>
         <div class="a05-grid"></div>
         <p style="text-align:center;font-size:.8rem;color:var(--muted);margin:6px 0 0">по вертикали — вероятность (E), по горизонтали — ущерб (T)</p>
@@ -834,7 +834,7 @@ print("Jami xavfli oqim:", xavfli)
   </script>
   <div class="w-trials" data-title="Опыт с матрицей"><script type="application/json">
   [{"t":"Одна мера","task":"<p>Включите только меру во 2-й строке (MFA).</p>","predict":{"q":"Как изменится риск credential stuffing?","o":["16 → 4 (с ВЫСОКОГО/КРИТИЧЕСКОГО до СРЕДНЕГО)","16 → 12","Не меняется","16 → 0"],"a":0},"result":"E 4 → 1, risk 16 → 4.","why":"MFA резко снижает вероятность входа по утёкшему паролю, но влияние (что будет при захвате аккаунта) не меняется. Риск никогда не падает до нуля."},
-   {"t":"Ransomware","task":"<p>Включите меру в 3-й строке (офлайн-копия).</p>","predict":{"q":"Что снижает резервная копия: E или T?","o":["T — атака произойдёт, но последствия будут легче","E — атак станет меньше","Оба","Ни то ни другое"],"a":0},"result":"T 5 → 2, risk 15 → 6.","why":"Резервная копия не останавливает атаку, это мера <b>восстановления</b>. Чтобы снизить вероятность, нужны другие меры (патчи, EDR, MFA) — поэтому защита многоуровневая."}]
+   {"t":"Программа-вымогатель (Ransomware)","task":"<p>Включите меру в 3-й строке (офлайн-копия).</p>","predict":{"q":"Что снижает резервная копия: E или T?","o":["T — атака произойдёт, но последствия будут легче","E — атак станет меньше","Оба","Ни то ни другое"],"a":0},"result":"T 5 → 2, risk 15 → 6.","why":"Резервная копия не останавливает атаку, это мера <b>восстановления</b>. Чтобы снизить вероятность, нужны другие меры (патчи, EDR, MFA) — поэтому защита многоуровневая."}]
   </script></div>
 
   <h3>Самостоятельные задания</h3>
@@ -842,7 +842,7 @@ print("Jami xavfli oqim:", xavfli)
   [{"q":"Покупателю пришло письмо «подтвердите заказ» от имени магазина, но с домена <code>savdoplus-uz.shop</code>.","o":["Spoofing","Tampering","Repudiation","Elevation of privilege"],"a":0,"e":"Имя магазина подделано."},
    {"q":"Обычный оператор CRM изменил в запросе <code>role=operator</code> на <code>role=admin</code> и получил доступ к функциям администратора.","o":["Elevation of privilege","Information disclosure","Denial of service","Spoofing"],"a":0,"e":"Права не проверялись на стороне сервера."},
    {"q":"Файлы резервных копий остались доступны всем по публичной ссылке.","o":["Information disclosure","Tampering","Repudiation","Denial of service"],"a":0,"e":"Нарушение конфиденциальности."},
-   {"q":"Бот замедляет страницу поиска тысячами запросов в секунду.","o":["Denial of service","Spoofing","Tampering","Repudiation"],"a":0,"e":"Mavjudlikka hujum."}]
+   {"q":"Бот замедляет страницу поиска тысячами запросов в секунду.","o":["Denial of service","Spoofing","Tampering","Repudiation"],"a":0,"e":"Атака на доступность."}]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="4. Реестр рисков" data-stdin="3\nPhishing;5;4\nDDoS;3;4\nIDOR;2;3" data-rows="16" data-desc="Вводятся n и n строк «nom;E;T». Для каждой выведите «risk daraja nom»: по убыванию риска, при равенстве — по алфавиту названий. Уровень: 15+ KRITIK, 8–14 YUQORI, 4–7 O‘RTA, 1–3 PAST. В конце — «Kritiklar: k».">
@@ -853,7 +853,7 @@ for _ in range(n):
     nom, e, t = input().split(";")
     # reyestr ga (risk, nom) qo'shing
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nPhishing;5;4\nDDoS;3;4\nIDOR;2;3","out":"20 KRITIK Phishing\n12 YUQORI DDoS\n6 O‘RTA IDOR\nKritiklar: 1"},{"in":"3\nB;4;4\nA;4;4\nC;1;1","out":"16 KRITIK A\n16 KRITIK B\n1 PAST C\nKritiklar: 2","nom":"teng risk — alifbo tartibi"},{"in":"1\nToshqin;1;5","out":"5 O‘RTA Toshqin\nKritiklar: 0"},{"in":"2\nX;2;4\nY;3;5","out":"15 KRITIK Y\n8 YUQORI X\nKritiklar: 1","nom":"chegaralar 15 va 8"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nPhishing;5;4\nDDoS;3;4\nIDOR;2;3","out":"20 KRITIK Phishing\n12 YUQORI DDoS\n6 O‘RTA IDOR\nKritiklar: 1"},{"in":"3\nB;4;4\nA;4;4\nC;1;1","out":"16 KRITIK A\n16 KRITIK B\n1 PAST C\nKritiklar: 2","nom":"равный риск — по алфавиту"},{"in":"1\nToshqin;1;5","out":"5 O‘RTA Toshqin\nKritiklar: 0"},{"in":"2\nX;2;4\nY;3;5","out":"15 KRITIK Y\n8 YUQORI X\nKritiklar: 1","nom":"границы 15 и 8"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 reyestr = []
@@ -890,8 +890,8 @@ print("Kritiklar:", kritik)
     <li><div class="st-title">Итоги</div><p>Даже с 12 командами меньше 7 часов не получится — предел задают последовательная часть (4 часа) и время восстановления одного сервера. Это «жизненное» проявление закона Амдала.</p></li>
   </ol>
   <div class="w-trials" data-title="Сделайте прогноз"><script type="application/json">
-  [{"t":"5 jamoa","task":"<p>S = 12, t = 3, h = 4, k = 5.</p>","predict":{"q":"Время простоя?","o":["13 soat","11,2 soat","10 soat","7 soat"],"a":0},"result":"13 soat","why":"⌈12/5⌉ = 3 «волны»: 5 + 5 + 2 сервера. В последней волне 3 бригады простаивают. Округление до целого снижает параллельную эффективность (проблема балансировки нагрузки)."},
-   {"t":"Phishing kampaniyasi","task":"<p>Сотрудники получили 400 фишинговых писем; 10% перешли по ссылке, 25% перешедших ввели пароль.</p>","predict":{"q":"Сколько учётных данных утекло?","o":["10","40","100","25"],"a":0},"result":"400 × 0,10 × 0,25 = 10 аккаунтов","why":"Каждый этап сокращает число, как воронка, но 10 аккаунтов — это 10 потенциальных точек входа. С MFA большинство из них станут бесполезными."}]
+  [{"t":"5 команд","task":"<p>S = 12, t = 3, h = 4, k = 5.</p>","predict":{"q":"Время простоя?","o":["13 часов","11,2 часа","10 часов","7 часов"],"a":0},"result":"13 часов","why":"⌈12/5⌉ = 3 «волны»: 5 + 5 + 2 сервера. В последней волне 3 бригады простаивают. Округление до целого снижает параллельную эффективность (проблема балансировки нагрузки)."},
+   {"t":"Фишинговая кампания","task":"<p>Сотрудники получили 400 фишинговых писем; 10% перешли по ссылке, 25% перешедших ввели пароль.</p>","predict":{"q":"Сколько учётных данных утекло?","o":["10","40","100","25"],"a":0},"result":"400 × 0,10 × 0,25 = 10 аккаунтов","why":"Каждый этап сокращает число, как воронка, но 10 аккаунтов — это 10 потенциальных точек входа. С MFA большинство из них станут бесполезными."}]
   </script></div>
 
   <h3>Самостоятельные задания</h3>
@@ -904,7 +904,7 @@ t = int(input())
 k = int(input())
 h = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2000000\n12\n3\n1\n4","out":"To‘xtash: 40 soat\nYo‘qotish: 80000000 so‘m","nom":"bitta jamoa"},{"in":"2000000\n12\n3\n4\n4","out":"To‘xtash: 13 soat\nYo‘qotish: 26000000 so‘m","nom":"4 jamoa"},{"in":"2000000\n12\n3\n5\n4","out":"To‘xtash: 13 soat\nYo‘qotish: 26000000 so‘m","nom":"5 jamoa — yaxlitlash"},{"in":"2000000\n12\n3\n20\n4","out":"To‘xtash: 7 soat\nYo‘qotish: 14000000 so‘m","nom":"jamoalar serverlardan ko‘p"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2000000\n12\n3\n1\n4","out":"To‘xtash: 40 soat\nYo‘qotish: 80000000 so‘m","nom":"одна команда"},{"in":"2000000\n12\n3\n4\n4","out":"To‘xtash: 13 soat\nYo‘qotish: 26000000 so‘m","nom":"4 команды"},{"in":"2000000\n12\n3\n5\n4","out":"To‘xtash: 13 soat\nYo‘qotish: 26000000 so‘m","nom":"5 команд — округление"},{"in":"2000000\n12\n3\n20\n4","out":"To‘xtash: 7 soat\nYo‘qotish: 14000000 so‘m","nom":"команд больше, чем серверов"}]</script>
   <script type="text/plain" class="yechim">
 import math
 daromad = int(input())
@@ -923,7 +923,7 @@ AV = int(input())
 EF = int(input())
 ARO = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"500000000\n40\n0.5","out":"SLE: 200000000 so‘m\nALE: 100000000 so‘m","nom":"ma’lumotlar bazasi sizishi"},{"in":"120000000\n25\n2","out":"SLE: 30000000 so‘m\nALE: 60000000 so‘m","nom":"yiliga ikki marta"},{"in":"80000000\n10\n0.25","out":"SLE: 8000000 so‘m\nALE: 2000000 so‘m","nom":"to‘rt yilda bir marta"}]</script>
+  <script type="application/json" class="testlar">[{"in":"500000000\n40\n0.5","out":"SLE: 200000000 so‘m\nALE: 100000000 so‘m","nom":"утечка базы данных"},{"in":"120000000\n25\n2","out":"SLE: 30000000 so‘m\nALE: 60000000 so‘m","nom":"два раза в год"},{"in":"80000000\n10\n0.25","out":"SLE: 8000000 so‘m\nALE: 2000000 so‘m","nom":"раз в четыре года"}]</script>
   <script type="text/plain" class="yechim">
 AV = int(input())
 EF = int(input())
@@ -957,7 +957,7 @@ for _ in range(n):
     nom, narx, foyda = input().split(";")
     choralar.append((nom, int(narx), int(foyda)))
   </script>
-  <script type="application/json" class="testlar">[{"in":"100\n5\nMFA;20;40\nEDR;60;50\nZaxira;30;45\nOqitish;10;15\nWAF;50;30","out":"+ MFA\n+ Oqitish\n+ Zaxira\nSarflandi: 60\nKamaytirildi: 100","nom":"SavdoPlus rejasi"},{"in":"10\n1\nA;20;100","out":"Hech narsa tanlanmadi\nSarflandi: 0\nKamaytirildi: 0","nom":"byudjet yetmaydi"},{"in":"50\n3\nX;25;25\nY;25;30\nZ;30;60","out":"+ Z\nSarflandi: 30\nKamaytirildi: 60","nom":"qimmatroq, lekin samaraliroq"}]</script>
+  <script type="application/json" class="testlar">[{"in":"100\n5\nMFA;20;40\nEDR;60;50\nZaxira;30;45\nOqitish;10;15\nWAF;50;30","out":"+ MFA\n+ Oqitish\n+ Zaxira\nSarflandi: 60\nKamaytirildi: 100","nom":"план SavdoPlus"},{"in":"10\n1\nA;20;100","out":"Hech narsa tanlanmadi\nSarflandi: 0\nKamaytirildi: 0","nom":"бюджета не хватает"},{"in":"50\n3\nX;25;25\nY;25;30\nZ;30;60","out":"+ Z\nSarflandi: 30\nKamaytirildi: 60","nom":"дороже, но эффективнее"}]</script>
   <script type="text/plain" class="yechim">
 B = int(input())
 n = int(input())
@@ -1022,7 +1022,7 @@ olcham = math.ceil(n / K)
 # 1) bo'laklarga ajrating va har bir ishchini "ishga tushiring" (map)
 # 2) natijalarni birlashtiring (reduce)
     </script>
-    <script type="application/json" class="testlar">[{"in":"2\n3\n7\n1.1.1.1 FAIL\n1.1.1.1 FAIL\n2.2.2.2 OK\n1.1.1.1 FAIL\n3.3.3.3 FAIL\n1.1.1.1 OK\n3.3.3.3 FAIL","out":"ishchi 1: 4 yozuv\nishchi 2: 3 yozuv\nBLOK 1.1.1.1 3\nXAVF 1.1.1.1 muvaffaqiyatli kirgan","nom":"parol topilgan"},{"in":"3\n2\n4\n10.0.0.2 FAIL\n10.0.0.1 FAIL\n10.0.0.1 FAIL\n10.0.0.2 FAIL","out":"ishchi 1: 2 yozuv\nishchi 2: 2 yozuv\nishchi 3: 0 yozuv\nBLOK 10.0.0.1 2\nBLOK 10.0.0.2 2","nom":"bo‘sh ishchi, teng FAIL"},{"in":"4\n5\n2\n5.5.5.5 OK\n6.6.6.6 FAIL","out":"ishchi 1: 1 yozuv\nishchi 2: 1 yozuv\nishchi 3: 0 yozuv\nishchi 4: 0 yozuv\nShubhali IP yo‘q","nom":"hujum yo‘q"},{"in":"1\n2\n5\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n8.8.8.8 FAIL","out":"ishchi 1: 5 yozuv\nBLOK 8.8.8.8 3\nBLOK 9.9.9.9 2","nom":"bitta ishchi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2\n3\n7\n1.1.1.1 FAIL\n1.1.1.1 FAIL\n2.2.2.2 OK\n1.1.1.1 FAIL\n3.3.3.3 FAIL\n1.1.1.1 OK\n3.3.3.3 FAIL","out":"ishchi 1: 4 yozuv\nishchi 2: 3 yozuv\nBLOK 1.1.1.1 3\nXAVF 1.1.1.1 muvaffaqiyatli kirgan","nom":"пароль найден"},{"in":"3\n2\n4\n10.0.0.2 FAIL\n10.0.0.1 FAIL\n10.0.0.1 FAIL\n10.0.0.2 FAIL","out":"ishchi 1: 2 yozuv\nishchi 2: 2 yozuv\nishchi 3: 0 yozuv\nBLOK 10.0.0.1 2\nBLOK 10.0.0.2 2","nom":"пустой рабочий, равные FAIL"},{"in":"4\n5\n2\n5.5.5.5 OK\n6.6.6.6 FAIL","out":"ishchi 1: 1 yozuv\nishchi 2: 1 yozuv\nishchi 3: 0 yozuv\nishchi 4: 0 yozuv\nShubhali IP yo‘q","nom":"атаки нет"},{"in":"1\n2\n5\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n8.8.8.8 FAIL","out":"ishchi 1: 5 yozuv\nBLOK 8.8.8.8 3\nBLOK 9.9.9.9 2","nom":"один рабочий"}]</script>
     <script type="text/plain" class="yechim">
 import math
 K = int(input())
@@ -1071,8 +1071,8 @@ for s, ip in blok:
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
   [{"q":"Что в первую очередь требуется для потока, пересекающего границу доверия в DFD?","o":["Шифрование и аутентификация","Только более быстрый канал","Ничего, если поток внутренний","Только логирование"],"a":0,"e":"На границе злоумышленник может прослушивать или подделывать трафик."},
    {"q":"AV = 200 mln, EF = 25%, ARO = 4. ALE = ?","o":["200 млн сум","50 млн сум","800 млн сум","12,5 млн сум"],"a":0,"e":"SLE = 50 mln; ALE = 50 × 4 = 200 mln."},
-   {"q":"Какой множитель в формуле риска снижает офлайн-копия?","o":["Влияние","Ehtimollikni","Оба в равной мере","Ни то ни другое"],"a":0,"e":"Атака произойдёт, но восстановление ускорится, а ущерб уменьшится."},
-   {"q":"h = 2, S = 10, t = 2, k = 3. Время простоя?","o":["10 soat","8,7 soat","22 soat","6 soat"],"a":0,"e":"2 + ⌈10/3⌉ × 2 = 2 + 4 × 2 = 10."},
+   {"q":"Какой множитель в формуле риска снижает офлайн-копия?","o":["Влияние","Вероятность","Оба в равной мере","Ни то ни другое"],"a":0,"e":"Атака произойдёт, но восстановление ускорится, а ущерб уменьшится."},
+   {"q":"h = 2, S = 10, t = 2, k = 3. Время простоя?","o":["10 часов","8,7 часа","22 часа","6 часов"],"a":0,"e":"2 + ⌈10/3⌉ × 2 = 2 + 4 × 2 = 10."},
    {"q":"Для чего нужен этап reduce при анализе логов по map-reduce?","o":["Чтобы объединить результаты по одному IP от разных исполнителей","Чтобы удалить логи","Чтобы ускорить исполнителей","Чтобы шифровать"],"a":0,"e":"Записи одного IP могут попасть в разные части."}]
   </script></div>
 </section>
@@ -1316,7 +1316,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

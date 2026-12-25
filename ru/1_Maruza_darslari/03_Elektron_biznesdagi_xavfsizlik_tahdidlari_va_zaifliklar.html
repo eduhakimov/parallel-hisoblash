@@ -652,14 +652,14 @@ code{color:var(--accent)}
   [
    {"t":"Электронный бизнес (e-business)","d":"Ведение организацией бизнес-процессов (продажи, снабжение, финансы, работа с клиентами, HR) через цифровые сети и информационные системы. Электронная коммерция — это его торговая часть."},
    {"t":"Уязвимость (vulnerability)","d":"Недостаток системы: устаревшая программа, неверная настройка, слабый пароль, непроверяемый ввод. Злоумышленник может этим воспользоваться."},
-   {"t":"Tahdid (threat)","d":"Событие или источник, способные нанести вред, используя уязвимость: группа злоумышленников, вредоносная программа, инсайдер, стихийное бедствие."},
-   {"t":"Xavf (risk)","d":"Сочетание вероятности того, что угроза использует уязвимость, и величины ущерба. Упрощённая оценка: Risk = Вероятность × Ущерб."},
-   {"t":"Phishing","d":"Выманивание пароля, данных карты или SMS-кода с помощью поддельного письма, SMS или сайта от имени доверенной организации. Целевая разновидность — spear phishing."},
-   {"t":"Malware","d":"Общее название вредоносных программ (malicious software): вирус, червь, троян, ransomware, spyware, rootkit и другие."},
-   {"t":"Ransomware","d":"Вредоносная программа, которая шифрует файлы (часто ещё и крадёт данные) и требует выкуп. Современная разновидность — «двойное вымогательство» (double extortion)."},
-   {"t":"Worm (chuvalchang)","d":"Вредоносная программа, которая сама размножается по сети без участия пользователя. Часто использует уязвимость службы без патча."},
+   {"t":"Угроза (threat)","d":"Событие или источник, способные нанести вред, используя уязвимость: группа злоумышленников, вредоносная программа, инсайдер, стихийное бедствие."},
+   {"t":"Риск","d":"Сочетание вероятности того, что угроза использует уязвимость, и величины ущерба. Упрощённая оценка: Risk = Вероятность × Ущерб."},
+   {"t":"Фишинг (Phishing)","d":"Выманивание пароля, данных карты или SMS-кода с помощью поддельного письма, SMS или сайта от имени доверенной организации. Целевая разновидность — spear phishing."},
+   {"t":"Вредоносное ПО (Malware)","d":"Общее название вредоносных программ (malicious software): вирус, червь, троян, ransomware, spyware, rootkit и другие."},
+   {"t":"Программа-вымогатель (Ransomware)","d":"Вредоносная программа, которая шифрует файлы (часто ещё и крадёт данные) и требует выкуп. Современная разновидность — «двойное вымогательство» (double extortion)."},
+   {"t":"Червь (worm)","d":"Вредоносная программа, которая сама размножается по сети без участия пользователя. Часто использует уязвимость службы без патча."},
    {"t":"Троян (Trojan Horse)","d":"Вредоносный код под видом полезной программы: «бесплатная игра», «счёт-фактура», «обновление». Сам не размножается — пользователь запускает его своими руками."},
-   {"t":"Amdal qonuni","d":"Граница параллельного ускорения: S(N) = 1 / ((1 − p) + p/N), где p — распараллеливаемая доля, N — число процессоров."}
+   {"t":"Закон Амдала","d":"Граница параллельного ускорения: S(N) = 1 / ((1 − p) + p/N), где p — распараллеливаемая доля, N — число процессоров."}
   ]
   </script></div>
 </section>
@@ -730,9 +730,9 @@ code{color:var(--accent)}
 
   <h3>Триада CIA: что может потерять электронный бизнес?</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">С . В</div><h4>Конфиденциальность (Confidentiality)</h4><p>База покупателей, данные карт, ценовая политика не должны открываться посторонним. Нарушение: утечка данных, штраф, потеря репутации.</p></div>
+    <div class="feature"><div class="ic">C</div><h4>Конфиденциальность (Confidentiality)</h4><p>База покупателей, данные карт, ценовая политика не должны открываться посторонним. Нарушение: утечка данных, штраф, потеря репутации.</p></div>
     <div class="feature"><div class="ic">I</div><h4>Целостность (Integrity)</h4><p>Цена, сумма заказа, номер счёта не должны изменяться. Нарушение: телефон за 1 000 000 сум «продаётся» за 1 000 сум.</p></div>
-    <div class="feature"><div class="ic">А . В</div><h4>Доступность (Availability)</h4><p>Сайт и оплата должны работать 24/7. Нарушение: часовой простой из-за DDoS или вымогателя — потерянные продажи.</p></div>
+    <div class="feature"><div class="ic">A</div><h4>Доступность (Availability)</h4><p>Сайт и оплата должны работать 24/7. Нарушение: часовой простой из-за DDoS или вымогателя — потерянные продажи.</p></div>
   </div>
 
   <h3>Типичные источники уязвимостей: OWASP Top 10</h3>
@@ -755,12 +755,12 @@ code{color:var(--accent)}
   <p>Разработанная в Microsoft модель <b>STRIDE</b> делит угрозы на шесть категорий и связывает каждую со свойством безопасности. Эти шесть вопросов задают для каждого компонента распределённой системы электронного бизнеса (сайт, API, база, платёжный шлюз):</p>
   <div class="table-wrap"><div class="cap">Таблица 3.3. Модель STRIDE</div>
   <table><thead><tr><th>Буква</th><th>Угроза</th><th>Нарушаемое свойство</th><th>Пример из электронного бизнеса</th></tr></thead><tbody>
-    <tr><td>С .</td><td>Spoofing — подмена личности</td><td>Аутентификация</td><td>Поддельная страница «банка», вход от имени другого покупателя</td></tr>
-    <tr><td>Т . С</td><td>Tampering — изменение</td><td>Целостность</td><td>Изменить цену в корзине прямо в браузере</td></tr>
+    <tr><td>S</td><td>Spoofing — подмена личности</td><td>Аутентификация</td><td>Поддельная страница «банка», вход от имени другого покупателя</td></tr>
+    <tr><td>T</td><td>Tampering — изменение</td><td>Целостность</td><td>Изменить цену в корзине прямо в браузере</td></tr>
     <tr><td>R</td><td>Repudiation — отказ от действий</td><td>Неотказуемость</td><td>«Я этот заказ не оформлял» — а логов нет</td></tr>
     <tr><td>I</td><td>Information disclosure — раскрытие информации</td><td>Конфиденциальность</td><td>Пароль базы данных, видимый на странице ошибки</td></tr>
-    <tr><td>Г . Денисов</td><td>Denial of service — отказ в обслуживании</td><td>Наличие</td><td>DDoS в день акции</td></tr>
-    <tr><td>Е . С</td><td>Elevation of privilege — повышение привилегий</td><td>Авторизация</td><td>Обычный продавец проникает в панель администратора</td></tr>
+    <tr><td>D</td><td>Denial of service — отказ в обслуживании</td><td>Наличие</td><td>DDoS в день акции</td></tr>
+    <tr><td>E</td><td>Elevation of privilege — повышение привилегий</td><td>Авторизация</td><td>Обычный продавец проникает в панель администратора</td></tr>
   </tbody></table></div>
 
   <h3>Реестр рисков: упорядочивание рисков числами</h3>
@@ -905,7 +905,7 @@ ball = 0
 
 print("Ball:", ball)
   </script>
-  <script type="application/json" class="testlar">[{"in":"https://uzum.uz/uz/product/123","out":"Ball: 0\nXulosa: Xavfsiz ko‘rinadi","nom":"rasmiy sayt"},{"in":"http://uzum-sovga.top/login","out":"Ball: 5\nXulosa: Phishing ehtimoli yuqori","nom":"brend taqlidi"},{"in":"http://192.168.4.7/payme/verify","out":"Ball: 4\nXulosa: Phishing ehtimoli yuqori","nom":"IP-manzil"},{"in":"https://click.uz@secure-pay.example.com/","out":"Ball: 2\nXulosa: Shubhali","nom":"@ hiylasi"},{"in":"https://my.payme.uz/login","out":"Ball: 1\nXulosa: Xavfsiz ko‘rinadi","nom":"rasmiy subdomen"},{"in":"https://PAYME.uz.bonus-free.xyz:8443/a","out":"Ball: 4\nXulosa: Phishing ehtimoli yuqori","nom":"aldamchi subdomen va port"}]</script>
+  <script type="application/json" class="testlar">[{"in":"https://uzum.uz/uz/product/123","out":"Ball: 0\nXulosa: Xavfsiz ko‘rinadi","nom":"официальный сайт"},{"in":"http://uzum-sovga.top/login","out":"Ball: 5\nXulosa: Phishing ehtimoli yuqori","nom":"имитация бренда"},{"in":"http://192.168.4.7/payme/verify","out":"Ball: 4\nXulosa: Phishing ehtimoli yuqori","nom":"IP-адрес"},{"in":"https://click.uz@secure-pay.example.com/","out":"Ball: 2\nXulosa: Shubhali","nom":"уловка с @"},{"in":"https://my.payme.uz/login","out":"Ball: 1\nXulosa: Xavfsiz ko‘rinadi","nom":"официальный поддомен"},{"in":"https://PAYME.uz.bonus-free.xyz:8443/a","out":"Ball: 4\nXulosa: Phishing ehtimoli yuqori","nom":"обманный поддомен и порт"}]</script>
   <script type="text/plain" class="yechim">
 url = input().strip()
 past = url.lower()
@@ -1025,7 +1025,7 @@ for qadam in range(1, 13):
     var nI=w.querySelector('.m03-n'), sI=w.querySelector('.m03-s'), cv=w.querySelector('.m03-cv'), out=w.querySelector('.m03-out'), wk=w.querySelector('.m03-wk');
     var T1=1000000*0.002, anim=null;
     function S(n,s){ return 1/(s+(1-s)/n); }
-    function fmt(t){ return t>=60?(t/60).toFixed(1)+' daqiqa':t.toFixed(1)+' s'; }
+    function fmt(t){ return t>=60?(t/60).toFixed(1)+' мин':t.toFixed(1)+' s'; }
     function draw(){
       var n=+nI.value, s=+sI.value/100, c=cv.getContext('2d'), W=cv.width, H=cv.height;
       w.querySelector('.m03-nv').textContent=n; w.querySelector('.m03-sv').textContent=sI.value+'%';
@@ -1039,9 +1039,9 @@ for qadam in range(1, 13):
       for(var k=1;k<=64;k++){ var px2=L+(R-L)*(k-1)/63, py2=B-(B-T)*Math.min(S(k,s),ymax)/ymax; if(k===1) c.moveTo(px2,py2); else c.lineTo(px2,py2); } c.stroke();
       var cx=L+(R-L)*(n-1)/63, cy=B-(B-T)*S(n,s)/ymax; c.fillStyle='#FBBF24'; c.beginPath(); c.arc(cx,cy,5,0,7); c.fill();
       c.fillStyle='#E6F4EF'; c.fillText('S('+n+') = '+S(n,s).toFixed(2)+'x', Math.min(cx+8,R-110), Math.max(cy-8,T+10));
-      c.fillStyle='#A6C3BA'; c.fillText('kesik chiziq: ideal S = N', L+6, T+12);
+      c.fillStyle='#A6C3BA'; c.fillText('пунктир: идеал S = N', L+6, T+12);
       var tp=T1/S(n,s);
-      out.textContent='Ускорение S = '+S(n,s).toFixed(2)+'x   |   vaqt: '+fmt(tp)+' (ketma-ket: '+fmt(T1)+')\nЭффективность E = S/N = '+(S(n,s)/n*100).toFixed(0)+'%   |   nazariy chegara 1/(1-p) = '+(s>0?(1/s).toFixed(1)+'x':'cheksiz');
+      out.textContent='Ускорение S = '+S(n,s).toFixed(2)+'x   |   время: '+fmt(tp)+' (ketma-ket: '+fmt(T1)+')\nЭффективность E = S/N = '+(S(n,s)/n*100).toFixed(0)+'%   |   теоретический предел 1/(1-p) = '+(s>0?(1/s).toFixed(1)+'x':'cheksiz');
     }
     function run(){
       if(anim) clearTimeout(anim);
@@ -1144,7 +1144,7 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
    {"s":"В map-reduce изменение числа исполнителей не должно менять итоговый результат.","a":true,"e":"Этапы map независимы, а reduce полностью объединяет результаты."}]
   </script></div>
   <div class="w-match" data-title="Вредоносная программа и её признак"><script type="application/json">
-  [["Ransomware","Файлы зашифрованы, требование выкупа"],["Spyware","Нажатия клавиш и экран тайно записываются"],["Worm","Трафик резко растёт, число заражённых увеличивается экспоненциально"],["Troyan","После открытия «Счёт.pdf.exe» появляется бэкдор"],["Phishing","Пароли собираются через поддельную страницу входа"]]
+  [["Программа-вымогатель (Ransomware)","Файлы зашифрованы, требование выкупа"],["Spyware","Нажатия клавиш и экран тайно записываются"],["Worm","Трафик резко растёт, число заражённых увеличивается экспоненциально"],["Троян","После открытия «Счёт.pdf.exe» появляется бэкдор"],["Фишинг (Phishing)","Пароли собираются через поддельную страницу входа"]]
   </script></div>
 </section>
 
@@ -1154,12 +1154,12 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
   [{"q":"Каково правильное соотношение электронного бизнеса и электронной коммерции?","o":["E-commerce — торговая часть e-business","Это синонимы","E-business — одна из частей e-commerce","Они вообще никак не связаны друг с другом"],"a":0,"e":"E-business шире: внутренние процессы, снабжение, HR и прочее."},
    {"q":"Какое упрощённое выражение понятия «риск» самое верное?","o":["Вероятность × ущерб","Количество уязвимостей","Число угроз + число уязвимостей","Стоимость средств защиты"],"a":0,"e":"Риск объединяет вероятность реализации угрозы и величину ущерба."},
    {"q":"Изменив <code>order_id</code> в URL, увидеть чужой заказ — к какой категории OWASP это относится?","o":["A01 Broken Access Control","A03 Injection","A02 Cryptographic Failures","A09 Logging Failures"],"a":0,"e":"Сервер не проверил право пользователя на этот объект (IDOR)."},
-   {"q":"Какая вредоносная программа сама размножается по сети без участия пользователя?","o":["Worm","Troyan","Spyware","Adware"],"a":0,"e":"Червь — самораспространяющаяся программа."},
-   {"q":"Какую уязвимость в основном использовал WannaCry (2017) для распространения?","o":["Уязвимость Windows SMBv1 (MS17-010, EternalBlue)","XSS в веб-браузере","Wi-Fi WPA2 zaifligi","SQL-инъекция"],"a":0,"e":"Распространялся как червь через службу SMBv1 без патчей."},
+   {"q":"Какая вредоносная программа сама размножается по сети без участия пользователя?","o":["Worm","Троян","Spyware","Adware"],"a":0,"e":"Червь — самораспространяющаяся программа."},
+   {"q":"Какую уязвимость в основном использовал WannaCry (2017) для распространения?","o":["Уязвимость Windows SMBv1 (MS17-010, EternalBlue)","XSS в веб-браузере","Уязвимость Wi-Fi WPA2","SQL-инъекция"],"a":0,"e":"Распространялся как червь через службу SMBv1 без патчей."},
    {"q":"Что означает «двойное вымогательство» (double extortion)?","o":["Файлы шифруют и угрожают обнародовать украденные данные","Выкуп требуют два раза","Отключаются два разных антивируса","Два компьютера заражаются одновременно"],"a":0,"e":"Восстановления из копии уже мало — остаётся риск утечки."},
    {"q":"Какие технологии применяют против рассылки писем от имени поддельного домена?","o":["SPF, DKIM, DMARC","RAID, NAS, SAN","VLAN, STP, OSPF","JPEG, PNG, GIF"],"a":0,"e":"Они проверяют отправляющий сервер и подпись письма."},
    {"q":"Если p = 0,8 и N = 4, каково ускорение по закону Амдала?","o":["2,5","4","3,2","5"],"a":0,"e":"1 / (0,2 + 0,8/4) = 1 / 0,4 = 2,5."},
-   {"q":"Отключение заражённого сервера от сети — это какой этап реагирования на инцидент?","o":["Cheklash (containment)","Подготовка","Разбор инцидента","Обнаружение"],"a":0,"e":"Остановка распространения — это этап сдерживания."},
+   {"q":"Отключение заражённого сервера от сети — это какой этап реагирования на инцидент?","o":["Сдерживание (containment)","Подготовка","Разбор инцидента","Обнаружение"],"a":0,"e":"Остановка распространения — это этап сдерживания."},
    {"q":"Почему проверка писем на фишинг хорошо распараллеливается?","o":["Каждое письмо оценивается независимо от других","Письма всегда имеют совершенно равный объём","Параллельные вычисления отключают шифрование","Одно ядро процессора всегда работает медленно"],"a":0,"e":"Независимые задачи (embarrassingly parallel) легко распределяются между исполнителями."}]
   </script></div>
 </section>
@@ -1405,7 +1405,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

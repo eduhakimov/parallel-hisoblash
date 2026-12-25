@@ -651,12 +651,12 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Distributed system","d":"A set of independent computers (nodes) that work only by exchanging messages over a network and appear to the user as one coherent system (Tanenbaum's definition)."},
-   {"t":"Tugun (node)","d":"A separate computing element of a distributed system: a server, container, virtual machine or device."},
-   {"t":"Replika (replica)","d":"A copy of data or a service on another node. It raises availability and speed, but also widens the attack surface."},
-   {"t":"Kvorum (quorum)","d":"The number of replicas that must respond for an operation to count as successful. If R + W > N, a read always sees the latest write."},
+   {"t":"Node","d":"A separate computing element of a distributed system: a server, container, virtual machine or device."},
+   {"t":"Replica","d":"A copy of data or a service on another node. It raises availability and speed, but also widens the attack surface."},
+   {"t":"Quorum","d":"The number of replicas that must respond for an operation to count as successful. If R + W > N, a read always sees the latest write."},
    {"t":"Byzantine fault","d":"The node does not just stop but answers wrongly, inconsistently or maliciously (a broken or attacker-controlled node). Tolerating it needs n ≥ 3f + 1 nodes."},
-   {"t":"CAP teoremasi","d":"During a network partition a system can fully keep only one of consistency and availability (Brewer, 2000; proof by Gilbert and Lynch, 2002)."},
-   {"t":"Sessiya (session)","d":"A mechanism that keeps the user's state across several requests after authentication: a cookie, session identifier or token."},
+   {"t":"CAP theorem","d":"During a network partition a system can fully keep only one of consistency and availability (Brewer, 2000; proof by Gilbert and Lynch, 2002)."},
+   {"t":"Session","d":"A mechanism that keeps the user's state across several requests after authentication: a cookie, session identifier or token."},
    {"t":"Token (JWT)","d":"A signed set of claims (who, what role, for whom, valid until when). Every service can verify it without querying a central database (RFC 7519)."},
    {"t":"mTLS (mutual TLS)","d":"Two-way TLS: not only the server but also the client proves its identity with a certificate. The main protection of communication between microservices."},
    {"t":"Zero Trust","d":"The principle “never trust automatically, always verify”: being inside the network is no reason for trust (NIST SP 800-207, 2020)."}
@@ -693,7 +693,7 @@ code{color:var(--accent)}
         <g fill="#E6F4EF" text-anchor="middle">
           <rect x="22" y="80" width="92" height="34" rx="8" fill="#0D171C" stroke="#FB7185"/><text x="68" y="101">phone</text>
           <rect x="22" y="180" width="92" height="34" rx="8" fill="#0D171C" stroke="#FB7185"/><text x="68" y="201">browser</text>
-          <rect x="162" y="130" width="106" height="40" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="215" y="148">API</text><text x="215" y="162" font-size="10">shlyuz</text>
+          <rect x="162" y="130" width="106" height="40" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="215" y="148">API</text><text x="215" y="162" font-size="10">gateway</text>
           <rect x="320" y="66" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="368" y="86">auth</text>
           <rect x="440" y="66" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="488" y="86">payment</text>
           <rect x="320" y="200" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="368" y="220">balans</text>
@@ -751,15 +751,15 @@ code{color:var(--accent)}
   <p class="lead-p">On a single server the CIA triad is three separate tasks. In a distributed system they “pull against” each other: to raise availability you add copies — the confidentiality risk grows; you strengthen consistency — availability drops.</p>
 
   <div class="grid c3">
-    <div class="feature"><div class="ic">C from</div><h4>Confidentiality problems</h4><p>Data is constantly moving between nodes; every replica, backup and cache is a leak point; encryption keys must be distributed securely to hundreds of nodes; sensitive data is left behind in logs.</p></div>
-    <div class="feature"><div class="ic">I to</div><h4>Integrity problems</h4><p>A message altered in transit (MITM); replicas diverging from each other; a compromised node giving fake answers (Byzantine fault); conflicting concurrent writes.</p></div>
-    <div class="feature"><div class="ic">The</div><h4>Availability problems</h4><p>DDoS; network partition; one weak link (SPOF) stopping the whole chain; cascading failure — one slow service ties up the resources of others.</p></div>
+    <div class="feature"><div class="ic">C</div><h4>Confidentiality problems</h4><p>Data is constantly moving between nodes; every replica, backup and cache is a leak point; encryption keys must be distributed securely to hundreds of nodes; sensitive data is left behind in logs.</p></div>
+    <div class="feature"><div class="ic">I</div><h4>Integrity problems</h4><p>A message altered in transit (MITM); replicas diverging from each other; a compromised node giving fake answers (Byzantine fault); conflicting concurrent writes.</p></div>
+    <div class="feature"><div class="ic">A</div><h4>Availability problems</h4><p>DDoS; network partition; one weak link (SPOF) stopping the whole chain; cascading failure — one slow service ties up the resources of others.</p></div>
   </div>
 
   <h3>Replication and quorum: R + W &gt; N</h3>
   <p>Let the data be stored in N replicas. A write succeeds when W replicas confirm it, and a read when R replicas respond. If <b>R + W &gt; N</b>, the set of replicas read is bound to intersect the set written — so the read sees the latest write. This is the idea of the tunable quorum used in systems such as Amazon Dynamo (2007) and Apache Cassandra.</p>
   <div class="table-wrap"><div class="cap">Table 8.3. Quorum settings for N = 3</div>
-  <table><thead><tr><th>W is</th><th>R is</th><th>R + W &gt; N?</th><th>Result</th></tr></thead><tbody>
+  <table><thead><tr><th>W</th><th>R</th><th>R + W &gt; N?</th><th>Result</th></tr></thead><tbody>
     <tr><td>1</td><td>1</td><td>no</td><td>Fastest, but stale data may be read</td></tr>
     <tr><td>2</td><td>2</td><td>ha</td><td>Balanced: writing and reading work even if one node is down</td></tr>
     <tr><td>3</td><td>1</td><td>ha</td><td>Reads are fast, but writing stops if one node is down (availability drops)</td></tr>
@@ -791,9 +791,9 @@ code{color:var(--accent)}
     </style>
     <h4 style="margin-top:0">:ik-server: Replicas, quorum and false knot</h4>
     <div class="m08-row">
-      <label>N = number <b class="m08-vn">5</b> <input type="range" min="3" max="9" value="5" class="m08-sn" aria-label="Number of replicas"></label>
+      <label>N = <b class="m08-vn">5</b> <input type="range" min="3" max="9" value="5" class="m08-sn" aria-label="Number of replicas"></label>
       <label>W = <b class="m08-vw">3</b> <input type="range" min="1" max="5" value="3" class="m08-sw" aria-label="Write quorum"></label>
-      <label>R is <b class="m08-vr">3</b> <input type="range" min="1" max="5" value="3" class="m08-sr" aria-label="Read quorum"></label>
+      <label>R = <b class="m08-vr">3</b> <input type="range" min="1" max="5" value="3" class="m08-sr" aria-label="Read quorum"></label>
       <label><input type="checkbox" class="m08-sig"> Signature check (HMAC)</label>
     </div>
     <div class="m08-nodes"></div>
@@ -829,7 +829,7 @@ code{color:var(--accent)}
       q('.m08-log').textContent=log.slice(-12).join('\n');
     }
     function write(){
-      var u=up(); if(u.length<W){ log.push('WRITE REJECTED: '+u.length+' tugun ishlayapti, W='+W+' required.'); draw(); return; }
+      var u=up(); if(u.length<W){ log.push('WRITE REJECTED: '+u.length+' nodes are running, W='+W+' required.'); draw(); return; }
       ver++; var tg=shuffle(u).slice(0,W), nm=[];
       tg.forEach(function(i){ var n=nodes[i]; if(n.s==='byz'){ n.v=ver; n.val='x=???'; n.sig=false; } else { n.v=ver; n.val='x='+ver*10; n.sig=true; } nm.push('R'+(i+1)); });
       log.push('WRITE v'+ver+' (x='+ver*10+') confirmed by: '+nm.join(', '));
@@ -856,7 +856,7 @@ code{color:var(--accent)}
       n.s=n.s==='ok'?'down':n.s==='down'?'byz':'ok'; if(n.s==='ok'){ n.val=n.sig?n.val:'x=???'; } log.push('R'+(+b.getAttribute('data-i')+1)+' status: '+n.s); draw(); });
     q('.m08-w').onclick=write;
     q('.m08-r').onclick=function(){ readOnce(false); draw(); };
-    q('.m08-r10').onclick=function(){ var c={togri:0,eski:0,soxta:0,rad:0}; for(var k=0;k<20;k++) c[readOnce(true)]++; log.push('20 reads: correct '+c.togri+', eskirgan '+c.eski+', fake '+c.soxta+', rad '+c.rad); draw(); };
+    q('.m08-r10').onclick=function(){ var c={togri:0,eski:0,soxta:0,rad:0}; for(var k=0;k<20;k++) c[readOnce(true)]++; log.push('20 reads: correct '+c.togri+', stale '+c.eski+', fake '+c.soxta+', rad '+c.rad); draw(); };
     q('.m08-z').onclick=reset;
     q('.m08-sn').oninput=function(){ N=+this.value; if(W>N) W=N; if(R>N) R=N; q('.m08-sw').value=W; q('.m08-sr').value=R; reset(); };
     q('.m08-sw').oninput=function(){ W=+this.value; draw(); };
@@ -883,7 +883,7 @@ k = int(input())
 p = float(input())
 # A ni hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"1\n1\n0.99","out":"Mavjudlik: 99.0000%\nYillik to‘xtash: 87.60 soat","nom":"bitta server"},{"in":"3\n2\n0.99","out":"Mavjudlik: 99.9702%\nYillik to‘xtash: 2.61 soat","nom":"3 tadan 2 tasi (kvorum)"},{"in":"5\n3\n0.95","out":"Mavjudlik: 99.8842%\nYillik to‘xtash: 10.15 soat","nom":"5 tadan 3 tasi"},{"in":"4\n4\n0.99","out":"Mavjudlik: 96.0596%\nYillik to‘xtash: 345.18 soat","nom":"hammasi shart — yomonroq!"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1\n1\n0.99","out":"Mavjudlik: 99.0000%\nYillik to‘xtash: 87.60 soat","nom":"a single server"},{"in":"3\n2\n0.99","out":"Mavjudlik: 99.9702%\nYillik to‘xtash: 2.61 soat","nom":"2 of 3 (quorum)"},{"in":"5\n3\n0.95","out":"Mavjudlik: 99.8842%\nYillik to‘xtash: 10.15 soat","nom":"3 of 5"},{"in":"4\n4\n0.99","out":"Mavjudlik: 96.0596%\nYillik to‘xtash: 345.18 soat","nom":"all required — worse!"}]</script>
   <script type="text/plain" class="yechim">
 from math import comb
 n = int(input())
@@ -909,7 +909,7 @@ def h(s):
 
 # hA = list(map(h, A)) ...
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nalfa\nbeta\ngamma\ndelta\nalfa\nbeta\nGAMMA\ndelta","out":"Ildiz xeshlari farq qiladi\nFarqli bloklar: 3\nYuboriladi: 1/4 blok","nom":"bitta blok farqli"},{"in":"2\nx\ny\nx\ny","out":"Ildiz xeshlari mos: replikalar bir xil","nom":"bir xil"},{"in":"3\na\nb\nc\nA\nb\nC","out":"Ildiz xeshlari farq qiladi\nFarqli bloklar: 1 3\nYuboriladi: 2/3 blok","nom":"ikki blok"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nalfa\nbeta\ngamma\ndelta\nalfa\nbeta\nGAMMA\ndelta","out":"Ildiz xeshlari farq qiladi\nFarqli bloklar: 3\nYuboriladi: 1/4 blok","nom":"one block differs"},{"in":"2\nx\ny\nx\ny","out":"Ildiz xeshlari mos: replikalar bir xil","nom":"the same"},{"in":"3\na\nb\nc\nA\nb\nC","out":"Ildiz xeshlari farq qiladi\nFarqli bloklar: 1 3\nYuboriladi: 2/3 blok","nom":"two blocks"}]</script>
   <script type="text/plain" class="yechim">
 import hashlib
 n = int(input())
@@ -958,7 +958,7 @@ for _ in range(m):
     token = input()
     # tekshiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"k1\n1600\n4\naziz.admin.1700.238c68bf2146bbcd\naziz.admin.1700.efae1f61b4096681\nmalika.user.1500.b205b6bbfa75d777\nbuzuq-token","out":"OK aziz admin\nRAD: imzo\nRAD: muddat\nRAD: format","nom":"to‘rt holat"},{"in":"sir\n1000\n2\nbek.operator.2000.be99250cdb0ed50c\nbek.operator.900.1baa14c72fb0909f","out":"OK bek operator\nRAD: muddat","nom":"boshqa kalit"},{"in":"k1\n100\n1\naziz.admin.1700.238c68bf2146bbcd","out":"OK aziz admin"},{"in":"boshqa\n100\n1\naziz.admin.1700.238c68bf2146bbcd","out":"RAD: imzo","nom":"noto‘g‘ri kalit"}]</script>
+  <script type="application/json" class="testlar">[{"in":"k1\n1600\n4\naziz.admin.1700.238c68bf2146bbcd\naziz.admin.1700.efae1f61b4096681\nmalika.user.1500.b205b6bbfa75d777\nbuzuq-token","out":"OK aziz admin\nRAD: imzo\nRAD: muddat\nRAD: format","nom":"four cases"},{"in":"sir\n1000\n2\nbek.operator.2000.be99250cdb0ed50c\nbek.operator.900.1baa14c72fb0909f","out":"OK bek operator\nRAD: muddat","nom":"a different key"},{"in":"k1\n100\n1\naziz.admin.1700.238c68bf2146bbcd","out":"OK aziz admin"},{"in":"boshqa\n100\n1\naziz.admin.1700.238c68bf2146bbcd","out":"RAD: imzo","nom":"wrong key"}]</script>
   <script type="text/plain" class="yechim">
 import hmac, hashlib
 kalit = input()
@@ -989,7 +989,7 @@ K = int(input())
 L = int(input())
 urinish = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n5\n1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4","out":"Lokal: 20 urinish o‘tdi\nGlobal: 5 urinish o‘tdi\nHujumchi foydasi: 15","nom":"round-robin"},{"in":"3\n2\n1 1 1 1","out":"Lokal: 2 urinish o‘tdi\nGlobal: 2 urinish o‘tdi\nHujumchi foydasi: 0","nom":"hammasi bitta tugunga"},{"in":"2\n3\n1 2 2 1","out":"Lokal: 4 urinish o‘tdi\nGlobal: 3 urinish o‘tdi\nHujumchi foydasi: 1"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n5\n1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4","out":"Lokal: 20 urinish o‘tdi\nGlobal: 5 urinish o‘tdi\nHujumchi foydasi: 15","nom":"round-robin"},{"in":"3\n2\n1 1 1 1","out":"Lokal: 2 urinish o‘tdi\nGlobal: 2 urinish o‘tdi\nHujumchi foydasi: 0","nom":"all to one node"},{"in":"2\n3\n1 2 2 1","out":"Lokal: 4 urinish o‘tdi\nGlobal: 3 urinish o‘tdi\nHujumchi foydasi: 1"}]</script>
   <script type="text/plain" class="yechim">
 K = int(input())
 L = int(input())
@@ -1046,14 +1046,14 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
         var s=bl?['BLOKLANDI','var(--ok)']:ym?['YUMSHATILDI','var(--warn)']:['OCHIQ','var(--bad)'];
         if(bl) b++; else if(ym) q++; else o++;
         return '<tr><td>'+a[0]+'</td><td><span class="m08-b" style="color:'+s[1]+';border:1px solid '+s[1]+'">'+s[0]+'</span></td></tr>'; }).join('');
-      w.querySelector('.m08-sum').textContent='Bloklandi: '+b+'  ·  yumshatildi: '+q+'  ·  ochiq: '+o+'  ·  measures enabled: '+n+'/8'+(o===0&&q===0?'  — all attacks are closed!':'');
+      w.querySelector('.m08-sum').textContent='Bloklandi: '+b+'  ·  yumshatildi: '+q+'  ·  open: '+o+'  ·  measures enabled: '+n+'/8'+(o===0&&q===0?'  — all attacks are closed!':'');
     }
     draw();
   })();
   </script>
   <div class="w-quiz" data-title="Analyze the situation"><script type="application/json">
-  [{"q":"The “Orders” service took the user's token and then, with its own broadly privileged service account, also requested other users' data from the “Warehouse” service. What problem is this?","o":["Confused deputy — an access control problem","Replay hujumi","DDoS","Steganografiya"],"a":0,"e":"The service misused its rights on the user's behalf. The fix is to pass the user context (token exchange, scope) all the way and check it at every step."},
-   {"q":"The clocks of two servers differ by 7 minutes and Kerberos tickets are being rejected. Why?","o":["Time synchronisation is broken — the allowed skew is exceeded","The password is wrong","The certificate has expired","DNS xatosi"],"a":0,"e":"Kerberos uses timestamps for replay protection; the usual allowed skew is 5 minutes. The fix is to synchronise via NTP."},
+  [{"q":"The “Orders” service took the user's token and then, with its own broadly privileged service account, also requested other users' data from the “Warehouse” service. What problem is this?","o":["Confused deputy — an access control problem","Replay attack","DDoS","Steganography"],"a":0,"e":"The service misused its rights on the user's behalf. The fix is to pass the user context (token exchange, scope) all the way and check it at every step."},
+   {"q":"The clocks of two servers differ by 7 minutes and Kerberos tickets are being rejected. Why?","o":["Time synchronisation is broken — the allowed skew is exceeded","The password is wrong","The certificate has expired","DNS error"],"a":0,"e":"Kerberos uses timestamps for replay protection; the usual allowed skew is 5 minutes. The fix is to synchronise via NTP."},
    {"q":"Traffic between microservices is not encrypted in the internal network. Which fallacy is at work?","o":["“The network is secure”","“Latency is zero”","“Topology does not change”","“Bandwidth is infinite”"],"a":0,"e":"If an attacker gets past the perimeter, they can freely listen to unencrypted internal traffic. The fix is mTLS."}]
   </script></div>
 </section>
@@ -1386,7 +1386,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

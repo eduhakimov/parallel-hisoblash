@@ -651,12 +651,12 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Cybersecurity","d":"The practice of protecting computer systems, networks, programs and data from digital attacks: a set of technical, organisational and legal measures."},
-   {"t":"CIA triadasi","d":"The three core properties of information security: <b>C</b>onfidentiality — secrecy, <b>I</b>ntegrity — data stays intact, <b>A</b>vailability — access when needed."},
+   {"t":"CIA triad","d":"The three core properties of information security: <b>C</b>onfidentiality — secrecy, <b>I</b>ntegrity — data stays intact, <b>A</b>vailability — access when needed."},
    {"t":"Parallel computing","d":"Speeding up a single task by running it on several computing devices (cores, processors, GPU threads) at the same time."},
    {"t":"Distributed system","d":"A set of independent computers connected by a network that work by exchanging messages and appear to the user as a single system."},
-   {"t":"Tugun (node)","d":"A single computer, server or container in a distributed system. Each node can fail independently."},
+   {"t":"Node","d":"A single computer, server or container in a distributed system. Each node can fail independently."},
    {"t":"Speedup","d":"<code>S(N) = T(1) / T(N)</code> — the ratio of the time on one processor to the time on N processors."},
-   {"t":"Amdahl qonuni","d":"<code>S = 1 / ((1−p) + p/N)</code>: the serial part of a program (1−p) sets the upper limit of speedup: <code>S ≤ 1/(1−p)</code>."},
+   {"t":"Amdahl’s law","d":"<code>S = 1 / ((1−p) + p/N)</code>: the serial part of a program (1−p) sets the upper limit of speedup: <code>S ≤ 1/(1−p)</code>."},
    {"t":"Attack surface","d":"All the points through which an attacker may try to get into a system: ports, APIs, users, nodes, communication channels."},
    {"t":"Threat, vulnerability, risk","d":"A threat is an event that may cause harm; a vulnerability is a weakness that can be used by it; risk = likelihood × impact."},
    {"t":"SIEM / SOC","d":"SIEM — a system that collects and correlates security events; SOC — a security operations centre (team + processes + tools)."}
@@ -725,7 +725,7 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">In Uzbekistan</span><p>In our country, relations in this field are regulated by the <b>Law “On Cybersecurity”</b> (2022). The law defines the subjects of cybersecurity, the protection of critical information infrastructure facilities, response to cyber incidents and the tasks of the authorised state bodies. We will return to this topic in detail in Lecture 7.</p></div>
 
   <div class="w-match" data-title="Situation → which property was violated?"><script type="application/json">
-  [["A rival company read the employees' salary table","Confidentiality (C)"],["An online shop was down for 6 hours because of a botnet attack","Availability (A)"],["An attacker changed an exam grade from 56 to 86","Integrity (I)"],["A fake domain was made to look like a bank's website","Autentiklik"],["Ransomware encrypted the files and deleted the backup","Availability (A) — the files are there but cannot be used"]]
+  [["A rival company read the employees' salary table","Confidentiality (C)"],["An online shop was down for 6 hours because of a botnet attack","Availability (A)"],["An attacker changed an exam grade from 56 to 86","Integrity (I)"],["A fake domain was made to look like a bank's website","Authenticity"],["Ransomware encrypted the files and deleted the backup","Availability (A) — the files are there but cannot be used"]]
   </script></div>
 
   <div class="w-tf" data-title="Quick check: Topic 1.1"><script type="application/json">
@@ -917,7 +917,7 @@ p = float(input())
 n = int(input())
 # S va E ni hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"0.9\n8","out":"S = 4.71, E = 58.8%"},{"in":"0.5\n2","out":"S = 1.33, E = 66.7%"},{"in":"1\n16","out":"S = 16.00, E = 100.0%","nom":"to‘liq parallel"},{"in":"0.99\n100","out":"S = 50.25, E = 50.3%"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0.9\n8","out":"S = 4.71, E = 58.8%"},{"in":"0.5\n2","out":"S = 1.33, E = 66.7%"},{"in":"1\n16","out":"S = 16.00, E = 100.0%","nom":"fully parallel"},{"in":"0.99\n100","out":"S = 50.25, E = 50.3%"}]</script>
   <script type="text/plain" class="yechim">
 p = float(input())
 n = int(input())
@@ -960,11 +960,11 @@ print(f"S = {s:.2f}, E = {e:.1f}%")
   <table><thead><tr><th>Problem</th><th>Essence</th><th>Property affected</th></tr></thead><tbody>
     <tr><td>Expanded attack surface</td><td>Every node, API and network channel is a potential entry point</td><td>C, I, A</td></tr>
     <tr><td>Communication over the network</td><td>Eavesdropping, forging and replaying messages, MITM</td><td>C, I</td></tr>
-    <tr><td>Race conditions</td><td>Parallel threads modify a shared resource in the wrong order; TOCTOU (the gap between check and use)</td><td>I to</td></tr>
+    <tr><td>Race conditions</td><td>Parallel threads modify a shared resource in the wrong order; TOCTOU (the gap between check and use)</td><td>I</td></tr>
     <tr><td>Byzantine faults</td><td>Some nodes not only fail but also deliberately send false information</td><td>I, A</td></tr>
-    <tr><td>Side channels in shared hardware</td><td>In the cloud, tenants on one physical server can “leak” data through the cache (the Spectre/Meltdown family, made public in 2018)</td><td>C from</td></tr>
+    <tr><td>Side channels in shared hardware</td><td>In the cloud, tenants on one physical server can “leak” data through the cache (the Spectre/Meltdown family, made public in 2018)</td><td>C</td></tr>
     <tr><td>Key distribution</td><td>Securely delivering and rotating certificates and keys across hundreds of nodes</td><td>C, I</td></tr>
-    <tr><td>Cascading failure</td><td>The collapse of one service drags others down with it</td><td>The</td></tr>
+    <tr><td>Cascading failure</td><td>The collapse of one service drags others down with it</td><td>A</td></tr>
   </tbody></table></div>
 
   <h3>Practical calculation: password strength and a parallel attack</h3>
@@ -1011,9 +1011,9 @@ print(f"S = {s:.2f}, E = {e:.1f}%")
     function vaqt(s){
       var Y=365.25*86400;
       if(s<1) return 'less than a second';
-      if(s<60) return Math.round(s)+' soniya';
-      if(s<3600) return Math.round(s/60)+' daqiqa';
-      if(s<86400) return (s/3600).toFixed(1).replace('.',',')+' soat';
+      if(s<60) return Math.round(s)+' s';
+      if(s<3600) return Math.round(s/60)+' min';
+      if(s<86400) return (s/3600).toFixed(1).replace('.',',')+' h';
       if(s<Y) return Math.round(s/86400)+' kun';
       if(s<1e3*Y) return Math.round(s/Y)+' yil';
       if(s<1.38e10*Y) return sci(s/Y)+' yil';
@@ -1023,7 +1023,7 @@ print(f"S = {s:.2f}, E = {e:.1f}%")
       var a=+A.value, l=+L.value, r=+H.value, g=Math.pow(2,+G.value);
       w.querySelector('.m01-lv').textContent=l; w.querySelector('.m01-gv').textContent=g;
       var key=Math.pow(a,l), worst=key/(r*g), bits=l*Math.log2(a);
-      out.textContent='Kalit maydoni A^L = '+a+'^'+l+' ≈ '+sci(key)+'  ('+bits.toFixed(1).replace('.',',')+' bits of entropy)\n'+
+      out.textContent='Key space A^L = '+a+'^'+l+' ≈ '+sci(key)+'  ('+bits.toFixed(1).replace('.',',')+' bits of entropy)\n'+
         'Total rate R·G = '+sci(r*g)+' xesh/s\n'+
         'Worst case: '+vaqt(worst)+'\nAverage (half): '+vaqt(worst/2);
       var Y=365.25*86400, lv=Math.max(0,Math.min(1,(Math.log10(worst+1)-0)/Math.log10(100*Y)));
@@ -1035,7 +1035,7 @@ print(f"S = {s:.2f}, E = {e:.1f}%")
 
   <div class="w-trials" data-title="Make a prediction, then check it with the calculator"><script type="application/json">
   [{"t":"Doubling the GPUs","task":"<p>letters+digits, L = 10, SHA-256. Increase the number of GPUs from 1 to 2.</p>","predict":{"q":"How does the average time change?","o":["It becomes 2 times shorter","It becomes 62 times shorter","It does not change","It becomes 4 times shorter"],"a":0},"result":"The time fell exactly by half.","why":"Password guessing parallelises almost completely (p ≈ 1), so the speedup is linear: S(N) ≈ N."},
-   {"t":"Adding 1 character to the password","task":"<p>Now keep the number of GPUs and increase the length from 10 to 11.</p>","predict":{"q":"How many times does the time grow?","o":["62 times","2 marta","11 times","10% ga"],"a":0},"result":"The time grew 62 times.","why":"The key space is A^L: one more character multiplies the variants by A. One character for the defender equals 62 times more GPUs for the attacker!"},
+   {"t":"Adding 1 character to the password","task":"<p>Now keep the number of GPUs and increase the length from 10 to 11.</p>","predict":{"q":"How many times does the time grow?","o":["62 times","2 times","11 times","10% ga"],"a":0},"result":"The time grew 62 times.","why":"The key space is A^L: one more character multiplies the variants by A. One character for the defender equals 62 times more GPUs for the attacker!"},
    {"t":"From a fast hash to a slow hash","task":"<p>L = 8, letters+digits, 4096 GPUs. Switch the algorithm from “fast hash” to “bcrypt”.</p>","predict":{"q":"How does the worst-case time change?","o":["From under a second to over a year","It hardly changes at all","It grows twofold","It becomes shorter"],"a":0},"result":"It went from ≈ 0.5 seconds to ≈ 1.7 years (worst case).","why":"bcrypt is deliberately slow (the cost parameter): every attempt becomes 10^8 times more expensive. Parallel hardware cannot make up this difference.","more":"So never hash passwords “bare” with MD5/SHA-256: use bcrypt, scrypt or Argon2id plus a unique salt."}]
   </script></div>
 
@@ -1136,7 +1136,7 @@ n = int(input())
 satrlar = [input() for _ in range(n)]
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\n1.1.1.1 FAIL\n2.2.2.2 FAIL\n1.1.1.1 FAIL\n1.1.1.1 OK\n2.2.2.2 OK\n1.1.1.1 FAIL\n2","out":"1.1.1.1: 3"},{"in":"5\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n7.7.7.7 OK\n2","out":"8.8.8.8: 2\n9.9.9.9: 2","nom":"ikki IP, tartib"},{"in":"3\n5.5.5.5 OK\n5.5.5.5 FAIL\n6.6.6.6 OK\n3","out":"Toza"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\n1.1.1.1 FAIL\n2.2.2.2 FAIL\n1.1.1.1 FAIL\n1.1.1.1 OK\n2.2.2.2 OK\n1.1.1.1 FAIL\n2","out":"1.1.1.1: 3"},{"in":"5\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n7.7.7.7 OK\n2","out":"8.8.8.8: 2\n9.9.9.9: 2","nom":"two IPs, order"},{"in":"3\n5.5.5.5 OK\n5.5.5.5 FAIL\n6.6.6.6 OK\n3","out":"Toza"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 satrlar = [input() for _ in range(n)]
@@ -1194,16 +1194,16 @@ else:
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 1"><script type="application/json">
-  [{"q":"What does the letter “I” in the CIA triad stand for?","o":["Integrity","Identifikatsiya","Infratuzilma","Izolyatsiya"],"a":0,"e":"C — Confidentiality, I — Integrity, A — Availability."},
-   {"q":"An exam grade was changed without permission. Which property was violated?","o":["Yaxlitlik","Confidentiality","Mavjudlik","Masshtablanuvchanlik"],"a":0,"e":"Data being correct and unaltered is integrity."},
+  [{"q":"What does the letter “I” in the CIA triad stand for?","o":["Integrity","Identity","Infrastructure","Isolation"],"a":0,"e":"C — Confidentiality, I — Integrity, A — Availability."},
+   {"q":"An exam grade was changed without permission. Which property was violated?","o":["Integrity","Confidentiality","Availability","Scalability"],"a":0,"e":"Data being correct and unaltered is integrity."},
    {"q":"What is the main difference between a distributed system and a parallel one?","o":["Nodes are independent, coordinate only by network messages and can fail separately","It contains only a single processor","It cannot work without shared memory","It always has a global clock"],"a":0,"e":"Message passing, no global clock and partial failures are the marks of a distributed system."},
    {"q":"p = 0.8; N = 4. Roughly what is the speedup by Amdahl?","o":["2,5","4","3,2","1,25"],"a":0,"e":"S = 1/(0,2 + 0,8/4) = 1/0,4 = 2,5."},
-   {"q":"If p = 0.98, the maximum speedup with unlimited processors is:","o":["50","98","100","Cheksiz"],"a":0,"e":"1/(1−0,98) = 50."},
-   {"q":"Which class of Flynn's taxonomy is closest to checking thousands of candidate passwords with one hash function on a GPU?","o":["SIMD","SISD","MISD","Hech biri"],"a":0,"e":"One instruction stream — many data elements (SIMT on GPU)."},
-   {"q":"Which approach to storing passwords is correct?","o":["Argon2id or bcrypt + a unique salt","MD5","SHA-256 tuzsiz","In plain text, but on an encrypted disk"],"a":0,"e":"A slow, memory-hard hash makes parallel guessing far more expensive."},
+   {"q":"If p = 0.98, the maximum speedup with unlimited processors is:","o":["50","98","100","Unlimited"],"a":0,"e":"1/(1−0,98) = 50."},
+   {"q":"Which class of Flynn's taxonomy is closest to checking thousands of candidate passwords with one hash function on a GPU?","o":["SIMD","SISD","MISD","None of them"],"a":0,"e":"One instruction stream — many data elements (SIMT on GPU)."},
+   {"q":"Which approach to storing passwords is correct?","o":["Argon2id or bcrypt + a unique salt","MD5","SHA-256 without salt","In plain text, but on an encrypted disk"],"a":0,"e":"A slow, memory-hard hash makes parallel guessing far more expensive."},
    {"q":"How did WannaCry mainly spread in 2017?","o":["By itself across networks through the Windows SMBv1 flaw (EternalBlue)","Only through USB flash drives","Only through SMS messages","Through a banking app update"],"a":0,"e":"Worm-like self-spreading ransomware; the patch had been released before the attack."},
    {"q":"The essence of the Zero Trust principle:","o":["Every request is verified, even if it comes from the internal network","The internal network is fully trusted","An external firewall alone is enough","Passwords are not used at all"],"a":0,"e":"“Never trust, always verify”."},
-   {"q":"What does the “reduce” stage do when a SOC analyses logs with map-reduce?","o":["Combines the workers' partial results","Splits the logs into separate chunks","Encrypts every single log record","Tarmoqni bloklaydi"],"a":0,"e":"Map is parallel computation on chunks, reduce is gathering the results."}]
+   {"q":"What does the “reduce” stage do when a SOC analyses logs with map-reduce?","o":["Combines the workers' partial results","Splits the logs into separate chunks","Encrypts every single log record","Blocks the network"],"a":0,"e":"Map is parallel computation on chunks, reduce is gathering the results."}]
   </script></div>
 </section>
 
@@ -1453,7 +1453,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

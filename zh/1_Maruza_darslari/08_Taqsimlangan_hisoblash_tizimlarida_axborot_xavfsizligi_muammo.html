@@ -651,13 +651,13 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"分布式系统（distributed system）","d":"仅靠网络交换消息协作、在用户看来像一个统一一致系统的一组独立计算机（节点）（Tanenbaum的定义）。"},
-   {"t":"Tugun (node)","d":"分布式系统中的单个计算单元：服务器、容器、虚拟机或设备。"},
-   {"t":"Replika (replica)","d":"数据或服务在另一节点上的副本。它提高可用性和速度，但也扩大了攻击面。"},
-   {"t":"Kvorum (quorum)","d":"操作要算成功必须响应的副本数。若R + W > N，读操作一定能看到最新写入。"},
+   {"t":"节点（node）","d":"分布式系统中的单个计算单元：服务器、容器、虚拟机或设备。"},
+   {"t":"副本（replica）","d":"数据或服务在另一节点上的副本。它提高可用性和速度，但也扩大了攻击面。"},
+   {"t":"法定人数（quorum）","d":"操作要算成功必须响应的副本数。若R + W > N，读操作一定能看到最新写入。"},
    {"t":"拜占庭错误（Byzantine fault）","d":"节点不是简单地停机，而是给出错误、矛盾或恶意的回应（损坏或被攻击者控制的节点）。要容忍它需要n ≥ 3f + 1个节点。"},
-   {"t":"CAP teoremasi","d":"发生网络分区（Partition）时，系统只能在一致性（Consistency）和可用性（Availability）中完整保住一个（Brewer，2000；Gilbert与Lynch证明，2002）。"},
-   {"t":"Sessiya (session)","d":"身份认证后在多个请求之间保存用户状态的机制：cookie、会话标识符或令牌。"},
-   {"t":"Token (JWT)","d":"经过签名的一组声明（是谁、什么角色、面向谁、有效期到何时）。各服务无需访问中心数据库即可验证（RFC 7519）。"},
+   {"t":"CAP 定理","d":"发生网络分区（Partition）时，系统只能在一致性（Consistency）和可用性（Availability）中完整保住一个（Brewer，2000；Gilbert与Lynch证明，2002）。"},
+   {"t":"会话（session）","d":"身份认证后在多个请求之间保存用户状态的机制：cookie、会话标识符或令牌。"},
+   {"t":"令牌（JWT）","d":"经过签名的一组声明（是谁、什么角色、面向谁、有效期到何时）。各服务无需访问中心数据库即可验证（RFC 7519）。"},
    {"t":"mTLS（mutual TLS）","d":"双向TLS：不仅服务器，客户端也用证书证明身份。这是微服务间通信的主要防护手段。"},
    {"t":"零信任（Zero Trust）","d":"“不自动信任任何人，始终验证”的原则：身处网络内部并不是信任的理由（NIST SP 800-207，2020）。"}
   ]
@@ -693,7 +693,7 @@ code{color:var(--accent)}
         <g fill="#E6F4EF" text-anchor="middle">
           <rect x="22" y="80" width="92" height="34" rx="8" fill="#0D171C" stroke="#FB7185"/><text x="68" y="101">电话</text>
           <rect x="22" y="180" width="92" height="34" rx="8" fill="#0D171C" stroke="#FB7185"/><text x="68" y="201">浏览器</text>
-          <rect x="162" y="130" width="106" height="40" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="215" y="148">API</text><text x="215" y="162" font-size="10">shlyuz</text>
+          <rect x="162" y="130" width="106" height="40" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="215" y="148">API</text><text x="215" y="162" font-size="10">网关</text>
           <rect x="320" y="66" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="368" y="86">auth</text>
           <rect x="440" y="66" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="488" y="86">支付</text>
           <rect x="320" y="200" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="368" y="220">balans</text>
@@ -751,15 +751,15 @@ code{color:var(--accent)}
   <p class="lead-p">在单台服务器上，CIA 三要素是三个彼此独立的任务。而在分布式系统中，它们互相“拉扯”：为提高可用性而增加副本——机密性风险上升；加强一致性——可用性下降。</p>
 
   <div class="grid c3">
-    <div class="feature"><div class="ic">C 类型</div><h4>机密性问题</h4><p>数据不断在节点间流动；每个副本、备份和缓存都是泄露点；加密密钥要安全地分发给数百个节点；敏感数据会残留在日志里。</p></div>
-    <div class="feature"><div class="ic">第一个</div><h4>完整性问题</h4><p>消息在途中被篡改（MITM）；副本之间出现分歧；被攻陷的节点返回虚假应答（拜占庭错误）；并发写入冲突。</p></div>
-    <div class="feature"><div class="ic">一个</div><h4>可用性问题</h4><p>DDoS；网络分区；单个薄弱环节（SPOF）使整条链路停摆；级联故障——一个缓慢的服务占住其他服务的资源。</p></div>
+    <div class="feature"><div class="ic">C</div><h4>机密性问题</h4><p>数据不断在节点间流动；每个副本、备份和缓存都是泄露点；加密密钥要安全地分发给数百个节点；敏感数据会残留在日志里。</p></div>
+    <div class="feature"><div class="ic">I</div><h4>完整性问题</h4><p>消息在途中被篡改（MITM）；副本之间出现分歧；被攻陷的节点返回虚假应答（拜占庭错误）；并发写入冲突。</p></div>
+    <div class="feature"><div class="ic">A</div><h4>可用性问题</h4><p>DDoS；网络分区；单个薄弱环节（SPOF）使整条链路停摆；级联故障——一个缓慢的服务占住其他服务的资源。</p></div>
   </div>
 
   <h3>复制与法定人数：R + W &gt; N</h3>
   <p>设数据保存在 N 个副本中。写操作在 W 个副本确认后算成功，读操作在收到 R 个副本应答后算成功。如果 <b>R + W &gt; N</b>，读到的副本集合必然与写入的副本集合相交——因此读操作能看到最新写入。这就是 Amazon Dynamo（2007）和 Apache Cassandra 等系统采用的可调法定人数思想。</p>
   <div class="table-wrap"><div class="cap">表8.3 N = 3 时的法定人数设置</div>
-  <table><thead><tr><th>在W</th><th>时间：</th><th>R + W &gt; N？</th><th>结果</th></tr></thead><tbody>
+  <table><thead><tr><th>W</th><th>R</th><th>R + W &gt; N？</th><th>结果</th></tr></thead><tbody>
     <tr><td>1</td><td>1</td><td>否</td><td>速度最快，但可能读到过期数据</td></tr>
     <tr><td>2</td><td>2</td><td>ha</td><td>均衡：即使一个节点宕机，读写仍可进行</td></tr>
     <tr><td>3</td><td>1</td><td>ha</td><td>读取快，但一个节点宕机写入就会停止（可用性下降）</td></tr>
@@ -791,9 +791,9 @@ code{color:var(--accent)}
     </style>
     <h4 style="margin-top:0">:ik-server: 副本、法定人数与说谎节点</h4>
     <div class="m08-row">
-      <label>时间 = <b class="m08-vn">5</b> <input type="range" min="3" max="9" value="5" class="m08-sn" aria-label="副本数"></label>
-      <label>时间 = <b class="m08-vw">3</b> <input type="range" min="1" max="5" value="3" class="m08-sw" aria-label="写法定人数"></label>
-      <label>时间： <b class="m08-vr">3</b> <input type="range" min="1" max="5" value="3" class="m08-sr" aria-label="读法定人数"></label>
+      <label>N = <b class="m08-vn">5</b> <input type="range" min="3" max="9" value="5" class="m08-sn" aria-label="副本数"></label>
+      <label>W = <b class="m08-vw">3</b> <input type="range" min="1" max="5" value="3" class="m08-sw" aria-label="写法定人数"></label>
+      <label>R = <b class="m08-vr">3</b> <input type="range" min="1" max="5" value="3" class="m08-sr" aria-label="读法定人数"></label>
       <label><input type="checkbox" class="m08-sig"> 签名验证（HMAC）</label>
     </div>
     <div class="m08-nodes"></div>
@@ -829,7 +829,7 @@ code{color:var(--accent)}
       q('.m08-log').textContent=log.slice(-12).join('\n');
     }
     function write(){
-      var u=up(); if(u.length<W){ log.push('写入被拒绝： '+u.length+' tugun ishlayapti, W='+W+' （必需值）。'); draw(); return; }
+      var u=up(); if(u.length<W){ log.push('写入被拒绝： '+u.length+' 个节点在运行，W='+W+' （必需值）。'); draw(); return; }
       ver++; var tg=shuffle(u).slice(0,W), nm=[];
       tg.forEach(function(i){ var n=nodes[i]; if(n.s==='byz'){ n.v=ver; n.val='x=???'; n.sig=false; } else { n.v=ver; n.val='x='+ver*10; n.sig=true; } nm.push('R'+(i+1)); });
       log.push('写入 v'+ver+' (x='+ver*10+')，已确认的副本： '+nm.join(', '));
@@ -856,7 +856,7 @@ code{color:var(--accent)}
       n.s=n.s==='ok'?'down':n.s==='down'?'byz':'ok'; if(n.s==='ok'){ n.val=n.sig?n.val:'x=???'; } log.push('R'+(+b.getAttribute('data-i')+1)+' 的状态： '+n.s); draw(); });
     q('.m08-w').onclick=write;
     q('.m08-r').onclick=function(){ readOnce(false); draw(); };
-    q('.m08-r10').onclick=function(){ var c={togri:0,eski:0,soxta:0,rad:0}; for(var k=0;k<20;k++) c[readOnce(true)]++; log.push('20次读取：正确 '+c.togri+', eskirgan '+c.eski+'，伪造 '+c.soxta+', rad '+c.rad); draw(); };
+    q('.m08-r10').onclick=function(){ var c={togri:0,eski:0,soxta:0,rad:0}; for(var k=0;k<20;k++) c[readOnce(true)]++; log.push('20次读取：正确 '+c.togri+'，过期的 '+c.eski+'，伪造 '+c.soxta+', rad '+c.rad); draw(); };
     q('.m08-z').onclick=reset;
     q('.m08-sn').oninput=function(){ N=+this.value; if(W>N) W=N; if(R>N) R=N; q('.m08-sw').value=W; q('.m08-sr').value=R; reset(); };
     q('.m08-sw').oninput=function(){ W=+this.value; draw(); };
@@ -883,7 +883,7 @@ k = int(input())
 p = float(input())
 # A ni hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"1\n1\n0.99","out":"Mavjudlik: 99.0000%\nYillik to‘xtash: 87.60 soat","nom":"bitta server"},{"in":"3\n2\n0.99","out":"Mavjudlik: 99.9702%\nYillik to‘xtash: 2.61 soat","nom":"3 tadan 2 tasi (kvorum)"},{"in":"5\n3\n0.95","out":"Mavjudlik: 99.8842%\nYillik to‘xtash: 10.15 soat","nom":"5 tadan 3 tasi"},{"in":"4\n4\n0.99","out":"Mavjudlik: 96.0596%\nYillik to‘xtash: 345.18 soat","nom":"hammasi shart — yomonroq!"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1\n1\n0.99","out":"Mavjudlik: 99.0000%\nYillik to‘xtash: 87.60 soat","nom":"单台服务器"},{"in":"3\n2\n0.99","out":"Mavjudlik: 99.9702%\nYillik to‘xtash: 2.61 soat","nom":"3 个中的 2 个（法定人数）"},{"in":"5\n3\n0.95","out":"Mavjudlik: 99.8842%\nYillik to‘xtash: 10.15 soat","nom":"5 个中的 3 个"},{"in":"4\n4\n0.99","out":"Mavjudlik: 96.0596%\nYillik to‘xtash: 345.18 soat","nom":"必须全部——更糟！"}]</script>
   <script type="text/plain" class="yechim">
 from math import comb
 n = int(input())
@@ -909,7 +909,7 @@ def h(s):
 
 # hA = list(map(h, A)) ...
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nalfa\nbeta\ngamma\ndelta\nalfa\nbeta\nGAMMA\ndelta","out":"Ildiz xeshlari farq qiladi\nFarqli bloklar: 3\nYuboriladi: 1/4 blok","nom":"bitta blok farqli"},{"in":"2\nx\ny\nx\ny","out":"Ildiz xeshlari mos: replikalar bir xil","nom":"bir xil"},{"in":"3\na\nb\nc\nA\nb\nC","out":"Ildiz xeshlari farq qiladi\nFarqli bloklar: 1 3\nYuboriladi: 2/3 blok","nom":"ikki blok"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nalfa\nbeta\ngamma\ndelta\nalfa\nbeta\nGAMMA\ndelta","out":"Ildiz xeshlari farq qiladi\nFarqli bloklar: 3\nYuboriladi: 1/4 blok","nom":"一个区块不同"},{"in":"2\nx\ny\nx\ny","out":"Ildiz xeshlari mos: replikalar bir xil","nom":"一样"},{"in":"3\na\nb\nc\nA\nb\nC","out":"Ildiz xeshlari farq qiladi\nFarqli bloklar: 1 3\nYuboriladi: 2/3 blok","nom":"两个区块"}]</script>
   <script type="text/plain" class="yechim">
 import hashlib
 n = int(input())
@@ -958,7 +958,7 @@ for _ in range(m):
     token = input()
     # tekshiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"k1\n1600\n4\naziz.admin.1700.238c68bf2146bbcd\naziz.admin.1700.efae1f61b4096681\nmalika.user.1500.b205b6bbfa75d777\nbuzuq-token","out":"OK aziz admin\nRAD: imzo\nRAD: muddat\nRAD: format","nom":"to‘rt holat"},{"in":"sir\n1000\n2\nbek.operator.2000.be99250cdb0ed50c\nbek.operator.900.1baa14c72fb0909f","out":"OK bek operator\nRAD: muddat","nom":"boshqa kalit"},{"in":"k1\n100\n1\naziz.admin.1700.238c68bf2146bbcd","out":"OK aziz admin"},{"in":"boshqa\n100\n1\naziz.admin.1700.238c68bf2146bbcd","out":"RAD: imzo","nom":"noto‘g‘ri kalit"}]</script>
+  <script type="application/json" class="testlar">[{"in":"k1\n1600\n4\naziz.admin.1700.238c68bf2146bbcd\naziz.admin.1700.efae1f61b4096681\nmalika.user.1500.b205b6bbfa75d777\nbuzuq-token","out":"OK aziz admin\nRAD: imzo\nRAD: muddat\nRAD: format","nom":"四种情况"},{"in":"sir\n1000\n2\nbek.operator.2000.be99250cdb0ed50c\nbek.operator.900.1baa14c72fb0909f","out":"OK bek operator\nRAD: muddat","nom":"另一个密钥"},{"in":"k1\n100\n1\naziz.admin.1700.238c68bf2146bbcd","out":"OK aziz admin"},{"in":"boshqa\n100\n1\naziz.admin.1700.238c68bf2146bbcd","out":"RAD: imzo","nom":"错误的键"}]</script>
   <script type="text/plain" class="yechim">
 import hmac, hashlib
 kalit = input()
@@ -989,7 +989,7 @@ K = int(input())
 L = int(input())
 urinish = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\n5\n1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4","out":"Lokal: 20 urinish o‘tdi\nGlobal: 5 urinish o‘tdi\nHujumchi foydasi: 15","nom":"round-robin"},{"in":"3\n2\n1 1 1 1","out":"Lokal: 2 urinish o‘tdi\nGlobal: 2 urinish o‘tdi\nHujumchi foydasi: 0","nom":"hammasi bitta tugunga"},{"in":"2\n3\n1 2 2 1","out":"Lokal: 4 urinish o‘tdi\nGlobal: 3 urinish o‘tdi\nHujumchi foydasi: 1"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\n5\n1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4","out":"Lokal: 20 urinish o‘tdi\nGlobal: 5 urinish o‘tdi\nHujumchi foydasi: 15","nom":"round-robin"},{"in":"3\n2\n1 1 1 1","out":"Lokal: 2 urinish o‘tdi\nGlobal: 2 urinish o‘tdi\nHujumchi foydasi: 0","nom":"全部到一个节点"},{"in":"2\n3\n1 2 2 1","out":"Lokal: 4 urinish o‘tdi\nGlobal: 3 urinish o‘tdi\nHujumchi foydasi: 1"}]</script>
   <script type="text/plain" class="yechim">
 K = int(input())
 L = int(input())
@@ -1046,14 +1046,14 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
         var s=bl?['BLOKLANDI','var(--ok)']:ym?['YUMSHATILDI','var(--warn)']:['OCHIQ','var(--bad)'];
         if(bl) b++; else if(ym) q++; else o++;
         return '<tr><td>'+a[0]+'</td><td><span class="m08-b" style="color:'+s[1]+';border:1px solid '+s[1]+'">'+s[0]+'</span></td></tr>'; }).join('');
-      w.querySelector('.m08-sum').textContent='Bloklandi: '+b+'  ·  yumshatildi: '+q+'  ·  ochiq: '+o+'  ·  已启用的措施： '+n+'/8'+(o===0&&q===0?'  ——所有攻击都已封堵！':'');
+      w.querySelector('.m08-sum').textContent='Bloklandi: '+b+'  ·  yumshatildi: '+q+'  ·  开放： '+o+'  ·  已启用的措施： '+n+'/8'+(o===0&&q===0?'  ——所有攻击都已封堵！':'');
     }
     draw();
   })();
   </script>
   <div class="w-quiz" data-title="分析情境"><script type="application/json">
-  [{"q":"“订单”服务拿到用户令牌后，又用自己权限过大的服务账户向“仓库”服务请求了其他用户的数据。这是什么问题？","o":["混淆代理（confused deputy）——访问控制问题","Replay hujumi","DDoS","Steganografiya"],"a":0,"e":"服务以用户名义错误地使用了自己的权限。解决办法是把用户上下文（令牌交换、scope）一直传递到底，并在每一环校验。"},
-   {"q":"两台服务器时钟相差7分钟，Kerberos票据被拒绝。原因是什么？","o":["时间同步失效——偏差超过了允许范围","口令输入错误","证书已经过期","DNS xatosi"],"a":0,"e":"Kerberos用时间戳防重放；通常允许的偏差是5分钟。解决办法是通过NTP同步。"},
+  [{"q":"“订单”服务拿到用户令牌后，又用自己权限过大的服务账户向“仓库”服务请求了其他用户的数据。这是什么问题？","o":["混淆代理（confused deputy）——访问控制问题","重放攻击","DDoS","隐写术"],"a":0,"e":"服务以用户名义错误地使用了自己的权限。解决办法是把用户上下文（令牌交换、scope）一直传递到底，并在每一环校验。"},
+   {"q":"两台服务器时钟相差7分钟，Kerberos票据被拒绝。原因是什么？","o":["时间同步失效——偏差超过了允许范围","口令输入错误","证书已经过期","DNS 错误"],"a":0,"e":"Kerberos用时间戳防重放；通常允许的偏差是5分钟。解决办法是通过NTP同步。"},
    {"q":"微服务之间的内网流量没有加密。这里起作用的是哪个错误假设？","o":["“网络是安全的”","“延迟为零”","“拓扑不会变化”","“带宽是无限的”"],"a":0,"e":"攻击者一旦越过边界，就能随意监听未加密的内部流量。解决办法是mTLS。"}]
   </script></div>
 </section>
@@ -1133,7 +1133,7 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
    {"q":"为什么时间同步对Kerberos很重要？","o":["通过检查票据时间戳来防重放攻击","口令按时间进行加密","为了提高网络速度","为了让DNS正常工作"],"a":0,"e":"时钟偏差超过允许值时，票据会被拒绝。"},
    {"q":"哪项校验能防止发给某服务的令牌被用到另一个服务？","o":["校验aud（audience）字段","校验令牌长度","记录IP地址","刷新页面"],"a":0,"e":"每个服务只接受发给自己的令牌。"},
    {"q":"比较副本时，哈希树（Merkle）能带来什么？","o":["只需找出并传送有差异的数据块","对数据本身进行加密","减少节点的数量","重置密码"],"a":0,"e":"根一致就什么都不传；不一致只传有差异的块。"},
-   {"q":"哪种技术方向能在硬件飞地中保护处理过程中的数据？","o":["机密计算（TEE）","同态加密","SBOM","Rate limiting"],"a":0,"e":"Intel SGX、AMD SEV等TEE甚至能防范服务商读取内存。"}]
+   {"q":"哪种技术方向能在硬件飞地中保护处理过程中的数据？","o":["机密计算（TEE）","同态加密","SBOM","速率限制（Rate limiting）"],"a":0,"e":"Intel SGX、AMD SEV等TEE甚至能防范服务商读取内存。"}]
   </script></div>
 </section>
 
@@ -1386,7 +1386,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

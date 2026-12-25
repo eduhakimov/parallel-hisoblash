@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Autentifikatsiya (AuthN)","d":"Confirming who a subject is: password, MFA, certificate, Kerberos ticket, token."},
-   {"t":"Avtorizatsiya (AuthZ)","d":"Deciding whether an authenticated subject is allowed to do exactly this operation (RBAC, ABAC)."},
+   {"t":"Authentication (AuthN)","d":"Confirming who a subject is: password, MFA, certificate, Kerberos ticket, token."},
+   {"t":"Authorization (AuthZ)","d":"Deciding whether an authenticated subject is allowed to do exactly this operation (RBAC, ABAC)."},
    {"t":"JWT","d":"JSON Web Token: a signed token of the form “header.payload.signature”. It holds the user, role and expiry time (exp)."},
    {"t":"RBAC / ABAC","d":"Role-based (role → permissions) and attribute-based (conditions such as time, place, device) access control."},
    {"t":"KDF (PBKDF2, bcrypt, Argon2)","d":"Functions that turn a password into a deliberately slow and (in Argon2) memory-hungry hash — making GPU guessing expensive."},
-   {"t":"Tuz (salt)","d":"A random extra value for each user: identical passwords give different hashes and precomputed tables do not work."},
+   {"t":"Salt","d":"A random extra value for each user: identical passwords give different hashes and precomputed tables do not work."},
    {"t":"Certificate chain","d":"Service certificate → intermediate CA → trusted root CA. Each link must be signed by the next one."},
-   {"t":"Mikrosegmentatsiya","d":"Splitting the network into small zones and allowing traffic only between the required pairs of services — stops lateral movement."}
+   {"t":"Microsegmentation","d":"Splitting the network into small zones and allowing traffic only between the required pairs of services — stops lateral movement."}
   ]
   </script></div>
 </section>
@@ -788,7 +788,7 @@ print(f"Yil: {yil:.3g}")
 print("Bardoshli" if yil >= 100 else "Zaif")
   </script></div>
   <div class="w-trials" data-title="Interpret the results"><script type="application/json">
-  [{"t":"8 characters, fast hash","task":"<p>Test 1: alphabet of 62 characters, 8 characters, 8 GPUs, each doing 10<sup>10</sup> guesses/s.</p>","predict":{"q":"How long does it take to try all the variants?","o":["Less than an hour","Several years","Asrlar","Several days"],"a":0},"result":"≈ 2730 seconds — about 45 minutes.","why":"62⁸ ≈ 2.2·10¹⁴; at 8·10¹⁰ guesses/s that is not even an hour. Fast hash + short password = weak."},
+  [{"t":"8 characters, fast hash","task":"<p>Test 1: alphabet of 62 characters, 8 characters, 8 GPUs, each doing 10<sup>10</sup> guesses/s.</p>","predict":{"q":"How long does it take to try all the variants?","o":["Less than an hour","Several years","Centuries","Several days"],"a":0},"result":"≈ 2730 seconds — about 45 minutes.","why":"62⁸ ≈ 2.2·10¹⁴; at 8·10¹⁰ guesses/s that is not even an hour. Fast hash + short password = weak."},
    {"t":"The same password, slow hash","task":"<p>Test 3: speed 10<sup>4</sup> guesses/s (slow KDF).</p>","predict":{"q":"How does the result change?","o":["It exceeds 86 years — a million times slower","Twice as slow","Does not change","It gets faster"],"a":0},"result":"≈ 86.5 years (but our threshold is 100 years, so still “Weak”).","why":"The more each guess costs, the less parallelism helps. But a longer password (L = 12) enlarges the space even more — best is both together."}]
   </script></div>
 
@@ -944,8 +944,8 @@ for _ in range(q):
   })();
   </script>
   <div class="w-trials" data-title="Make a prediction in the simulator"><script type="application/json">
-  [{"t":"mTLS and lateral movement","task":"<p>Enable only “mTLS” and try scenario 4.</p>","predict":{"q":"Natija?","o":["Hujum muvaffaqiyatli","It is stopped","Sekinlashtirildi","The simulator throws an error"],"a":0},"result":"Muvaffaqiyatli.","why":"The compromised Orders has a genuine certificate. mTLS confirms “who is speaking”, not “may it enter here” — that is the job of segmentation and authorization."},
-   {"t":"Token verification and a stolen token","task":"<p>Enable “token check in every service” and try scenario 5.</p>","predict":{"q":"Natija?","o":["It succeeds — the token is genuine","It is stopped","Sekinlashtirildi","The token is revoked automatically"],"a":0},"result":"Muvaffaqiyatli.","why":"If the signature and expiry are valid, the token is accepted. A short lifetime, a nonce or binding the token to a device (e.g., with mTLS) is needed."},
+  [{"t":"mTLS and lateral movement","task":"<p>Enable only “mTLS” and try scenario 4.</p>","predict":{"q":"Result?","o":["The attack succeeded","It is stopped","Sekinlashtirildi","The simulator throws an error"],"a":0},"result":"Muvaffaqiyatli.","why":"The compromised Orders has a genuine certificate. mTLS confirms “who is speaking”, not “may it enter here” — that is the job of segmentation and authorization."},
+   {"t":"Token verification and a stolen token","task":"<p>Enable “token check in every service” and try scenario 5.</p>","predict":{"q":"Result?","o":["It succeeds — the token is genuine","It is stopped","Sekinlashtirildi","The token is revoked automatically"],"a":0},"result":"Muvaffaqiyatli.","why":"If the signature and expiry are valid, the token is accepted. A short lifetime, a nonce or binding the token to a device (e.g., with mTLS) is needed."},
    {"t":"All measures","task":"<p>Enable all measures and press “All scenarios”.</p>","predict":{"q":"Is the maximum score achieved?","o":["No — DDoS is only slowed down","Ha, 14/14","No, everything succeeds","Yes, thanks to SIEM"],"a":0},"result":"13 / 14.","why":"Application-level measures cannot fully stop attacks on availability — that is a matter of the SLA and the agreement with the provider (Lecture 7, Practical class 11)."}]
   </script></div>
 
@@ -1103,11 +1103,11 @@ print("Topildi:", len(topildi), "/", u)
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Which measure stops lateral movement to the database with the genuine certificate of a compromised service?","o":["Mikrosegmentatsiya","mTLS","MFA","Rate limiting"],"a":0,"e":"mTLS verifies the service; segmentation blocks a pair that is not allowed."},
+  [{"q":"Which measure stops lateral movement to the database with the genuine certificate of a compromised service?","o":["Microsegmentation","mTLS","MFA","Rate limiting"],"a":0,"e":"mTLS verifies the service; segmentation blocks a pair that is not allowed."},
    {"q":"What is the correct order of JWT verification?","o":["Signature → expiry → role","Role → expiry → signature","Expiry only","Reading the payload only"],"a":0,"e":"Unsigned content cannot be trusted."},
    {"q":"What does a salt in a password hash protect against?","o":["Precomputed tables and spotting identical passwords","Entirely against GPU speed","Phishingga","DDoS ga"],"a":0,"e":"A salt makes each user's hash unique; slowness comes from the KDF."},
    {"q":"How does ABAC differ from RBAC?","o":["The decision also depends on attributes (time, place, device)","There must be no roles at all","Only the password is checked","Allow by default"],"a":0,"e":"For example, approving a payment only during working hours."},
-   {"q":"How should a parallel log scanner split chunks so that a sequential attack is not lost?","o":["By key (IP or user)","Tasodifiy","By time only, without reduce","Each line to a separate server"],"a":0,"e":"Records of one source stay in one worker or are correlated in reduce."}]
+   {"q":"How should a parallel log scanner split chunks so that a sequential attack is not lost?","o":["By key (IP or user)","Random","By time only, without reduce","Each line to a separate server"],"a":0,"e":"Records of one source stay in one worker or are correlated in reduce."}]
   </script></div>
 </section>
 
@@ -1350,7 +1350,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

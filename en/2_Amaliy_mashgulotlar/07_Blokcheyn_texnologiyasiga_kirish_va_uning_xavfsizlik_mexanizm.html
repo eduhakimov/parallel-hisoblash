@@ -649,14 +649,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Tugun (node)","d":"A computer running the blockchain software that keeps a copy of the ledger and verifies blocks."},
+   {"t":"Node","d":"A computer running the blockchain software that keeps a copy of the ledger and verifies blocks."},
    {"t":"Difficulty","d":"How “small” a block hash must be. In our lesson: the number d of leading hex zeros in the hash; on average 16^d attempts are needed."},
    {"t":"Mining","d":"Repeatedly hashing the header while changing the nonce until the header hash meets the difficulty condition."},
    {"t":"Validator","d":"A program or node that checks the hash, signature, linkage and rules before accepting a block (in PoS, a participant who has put up a stake)."},
    {"t":"Fork","d":"Two different blocks are mined at once and the chain splits in two. The consensus rule decides which branch survives."},
    {"t":"Heaviest chain rule","d":"Nodes treat as valid the chain with the most total work (sum of difficulty) spent on it — work matters, not the number of blocks."},
-   {"t":"Kvorum","d":"The minimum number of votes needed to make a decision. In PBFT it is 2f + 1 for n = 3f + 1 nodes."},
-   {"t":"Garov (stake)","d":"The funds a validator puts up in PoS. The chance of being chosen is proportional to the stake; for violations the stake is cut (slashing)."}
+   {"t":"Quorum","d":"The minimum number of votes needed to make a decision. In PBFT it is 2f + 1 for n = 3f + 1 nodes."},
+   {"t":"Stake","d":"The funds a validator puts up in PoS. The chance of being chosen is proportional to the stake; for violations the stake is cut (slashing)."}
   ]
   </script></div>
 </section>
@@ -721,7 +721,7 @@ xesh = hashlib.sha256(matn.encode()).hexdigest()   <span class="tc"># 64 ta hex 
 
   <div class="w-trials" data-title="Test cases: predict"><script type="application/json">
   [{"t":"Nonce and hash","task":"<p>In task 1 below, change the nonce from 0 to 1.</p>","predict":{"q":"How much will the hash change?","o":["A completely different, unpredictable value","Only the last character","It increases by 1","Does not change"],"a":0},"result":"The hash is completely renewed.","why":"Avalanche effect: changing one input bit changes about half of the output bits. So the nonce cannot be picked “cleverly” — you can only try them one by one."},
-   {"t":"Difficulty and time","task":"<p>In task 2, raise d from 2 to 4.</p>","predict":{"q":"About how many times longer will mining take?","o":["256 times","2 marta","4 times","16 times"],"a":0},"result":"The average number of attempts grows from 256 to 65,536.","why":"16⁴ / 16² = 256."}]
+   {"t":"Difficulty and time","task":"<p>In task 2, raise d from 2 to 4.</p>","predict":{"q":"About how many times longer will mining take?","o":["256 times","2 times","4 times","16 times"],"a":0},"result":"The average number of attempts grows from 256 to 65,536.","why":"16⁴ / 16² = 256."}]
   </script></div>
 
   <h3>Independent tasks</h3>
@@ -734,7 +734,7 @@ data = input()
 nonce = input()
 # xeshni hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"1\nabc\nAli Vali 5\n42","out":"b0e5175246ad7fc9","nom":"oddiy blok"},{"in":"0\n0000000000000000000000000000000000000000000000000000000000000000\nGenezis\n0","out":"02f17b7c1924f549","nom":"genezis"},{"in":"7\n00ff\nsalom\n1000","out":"2d2d95afe289d6af","nom":"katta nonce"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1\nabc\nAli Vali 5\n42","out":"b0e5175246ad7fc9","nom":"ordinary block"},{"in":"0\n0000000000000000000000000000000000000000000000000000000000000000\nGenezis\n0","out":"02f17b7c1924f549","nom":"genesis"},{"in":"7\n00ff\nsalom\n1000","out":"2d2d95afe289d6af","nom":"large nonce"}]</script>
   <script type="text/plain" class="yechim">
 import hashlib
 i = input()
@@ -755,7 +755,7 @@ d = int(input())
 nonce = 0
 # sikl bilan izlang
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\nabc\nGul Ali 1\n2","out":"nonce: 39\nxesh: 009e9b994bd27439","nom":"d = 2"},{"in":"1\n0000000000000000000000000000000000000000000000000000000000000000\nAli Vali 5\n3","out":"nonce: 1864\nxesh: 000570d8993830ff","nom":"d = 3"},{"in":"5\nx\nADU\n3","out":"nonce: 3343\nxesh: 0005874f7b2b2cdc","nom":"yana d = 3"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\nabc\nGul Ali 1\n2","out":"nonce: 39\nxesh: 009e9b994bd27439","nom":"d = 2"},{"in":"1\n0000000000000000000000000000000000000000000000000000000000000000\nAli Vali 5\n3","out":"nonce: 1864\nxesh: 000570d8993830ff","nom":"d = 3"},{"in":"5\nx\nADU\n3","out":"nonce: 3343\nxesh: 0005874f7b2b2cdc","nom":"again d = 3"}]</script>
   <script type="text/plain" class="yechim">
 import hashlib
 i = input()
@@ -780,7 +780,7 @@ n = int(input())
 prev = "0" * 64
 # har blok uchun qazing
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\n3\nGenezis\nAli Vali 5\nVali Gul 2","out":"0 198 00b65daa327d\n1 64 00b770c1f45d\n2 90 00ea037c3430","nom":"3 blok, d = 2"},{"in":"3\n2\nA\nB","out":"0 1863 000f3335b467\n1 12132 0005b1bbd692","nom":"2 blok, d = 3"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\n3\nGenezis\nAli Vali 5\nVali Gul 2","out":"0 198 00b65daa327d\n1 64 00b770c1f45d\n2 90 00ea037c3430","nom":"3 blocks, d = 2"},{"in":"3\n2\nA\nB","out":"0 1863 000f3335b467\n1 12132 0005b1bbd692","nom":"2 blocks, d = 3"}]</script>
   <script type="text/plain" class="yechim">
 import hashlib
 d = int(input())
@@ -820,7 +820,7 @@ bloklar = [input().split("|") for _ in range(n)]
 oldingi = "0" * 64
 # uchta tekshiruvni yozing
   </script>
-  <script type="application/json" class="testlar">[{"in": "2\n3\n0|0000000000000000000000000000000000000000000000000000000000000000|Genezis|198|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2\n1|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2|Ali Vali 5|64|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76\n2|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76|Vali Gul 2|90|00ea037c3430864864af7c696bdeff79aad2239f8049181466cd9aec8ee9a6a5", "out": "ZANJIR YAROQLI", "nom": "halol zanjir"}, {"in": "2\n3\n0|0000000000000000000000000000000000000000000000000000000000000000|Genezis|198|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2\n1|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2|Ali Vali 50|64|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76\n2|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76|Vali Gul 2|90|00ea037c3430864864af7c696bdeff79aad2239f8049181466cd9aec8ee9a6a5", "out": "XATO 1 xesh mos emas", "nom": "faqat ma’lumot o‘zgargan"}, {"in": "2\n3\n0|0000000000000000000000000000000000000000000000000000000000000000|Genezis|198|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2\n1|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2|Ali Vali 50|64|54ac762d4e14f86d2c28b9a70a547c329877c8245487951cdb58ff44b8f1d673\n2|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76|Vali Gul 2|90|00ea037c3430864864af7c696bdeff79aad2239f8049181466cd9aec8ee9a6a5", "out": "XATO 1 murakkablik bajarilmagan", "nom": "xesh qayta hisoblangan, qazilmagan"}, {"in": "2\n3\n0|0000000000000000000000000000000000000000000000000000000000000000|Genezis|198|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2\n1|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2|Ali Vali 50|243|0050b072e7a75756ccda367b44eaa085160fe7f2496cfa2f5edc33b6fc2ea11c\n2|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76|Vali Gul 2|90|00ea037c3430864864af7c696bdeff79aad2239f8049181466cd9aec8ee9a6a5", "out": "XATO 2 zanjir uzilgan", "nom": "bitta blok qayta qazilgan"}]</script>
+  <script type="application/json" class="testlar">[{"in": "2\n3\n0|0000000000000000000000000000000000000000000000000000000000000000|Genezis|198|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2\n1|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2|Ali Vali 5|64|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76\n2|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76|Vali Gul 2|90|00ea037c3430864864af7c696bdeff79aad2239f8049181466cd9aec8ee9a6a5", "out": "ZANJIR YAROQLI", "nom": "honest chain"}, {"in": "2\n3\n0|0000000000000000000000000000000000000000000000000000000000000000|Genezis|198|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2\n1|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2|Ali Vali 50|64|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76\n2|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76|Vali Gul 2|90|00ea037c3430864864af7c696bdeff79aad2239f8049181466cd9aec8ee9a6a5", "out": "XATO 1 xesh mos emas", "nom": "only the data changed"}, {"in": "2\n3\n0|0000000000000000000000000000000000000000000000000000000000000000|Genezis|198|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2\n1|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2|Ali Vali 50|64|54ac762d4e14f86d2c28b9a70a547c329877c8245487951cdb58ff44b8f1d673\n2|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76|Vali Gul 2|90|00ea037c3430864864af7c696bdeff79aad2239f8049181466cd9aec8ee9a6a5", "out": "XATO 1 murakkablik bajarilmagan", "nom": "hash recomputed, not mined"}, {"in": "2\n3\n0|0000000000000000000000000000000000000000000000000000000000000000|Genezis|198|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2\n1|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2|Ali Vali 50|243|0050b072e7a75756ccda367b44eaa085160fe7f2496cfa2f5edc33b6fc2ea11c\n2|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76|Vali Gul 2|90|00ea037c3430864864af7c696bdeff79aad2239f8049181466cd9aec8ee9a6a5", "out": "XATO 2 zanjir uzilgan", "nom": "one block re-mined"}]</script>
   <script type="text/plain" class="yechim">
 import hashlib
 d = int(input())
@@ -924,7 +924,7 @@ if not xato:
       var emp=win/N, th=nak(qq,z);
       function bar(lbl,v,c){return '<div>'+lbl+'</div><div class="a07-tr"><div class="a07-fl" style="width:'+(v*100).toFixed(1)+'%;background:'+c+'"></div></div><div>'+(v*100).toFixed(2)+' %</div>'}
       q('.a07-res').innerHTML='<div class="a07-bars">'+bar('Monte-Karlo',emp,'var(--warn)')+bar('Nakamoto’s estimate',th,'var(--accent)')+'</div><div class="a07-race">'+sample.s.slice(0,120).map(function(x){return '<span style="background:'+(x?'var(--bad)':'var(--ok)')+'" title="'+(x?'attacker’s block':'honest block')+'"></span>'}).join('')+'</div>';
-      q('.a07-o1').textContent='q = '+(qq*100)+' %, z = '+z+': hujumchi '+N+' races, of which '+win+' of them caught up.\nFirst race ('+(sample.ok?'hujumchi yutdi':'the honest network won')+'): green — honest block, red — attacker\'s block.\nNote: Nakamoto approximated the attacker\'s blocks with a Poisson distribution; the exact process (simulation) may give a slightly higher probability.';
+      q('.a07-o1').textContent='q = '+(qq*100)+' %, z = '+z+': attacker '+N+' races, of which '+win+' of them caught up.\nFirst race ('+(sample.ok?'hujumchi yutdi':'the honest network won')+'): green — honest block, red — attacker\'s block.\nNote: Nakamoto approximated the attacker\'s blocks with a Poisson distribution; the exact process (simulation) may give a slightly higher probability.';
     });
     var faulty={};
     function drawB(){
@@ -937,10 +937,10 @@ if not xato:
       sv.innerHTML=h;
       var f=0;for(i=0;i<n;i++)if(faulty[i])f++;
       var fm=Math.floor((n-1)/3), Q=2*fm+1, inter=2*Q-n-f, live=n-f;
-      q('.a07-o2').textContent='n = '+n+', Vizantiya tugunlari f = '+f+'\nf_max = ⌊(n − 1)/3⌋ = '+fm+', kvorum Q = 2·f_max + 1 = '+Q+'\n'+
+      q('.a07-o2').textContent='n = '+n+', Byzantine nodes f = '+f+'\nf_max = ⌊(n − 1)/3⌋ = '+fm+', kvorum Q = 2·f_max + 1 = '+Q+'\n'+
         'Safety: honest nodes in the intersection of two quorums ≥ 2Q − n − f = '+inter+(inter>=1?' ≥ 1':' < 1')+' → '+(inter>=1?'✓ two different decisions are not accepted':'✗ liars can tell two groups different “yes” answers and get two different blocks confirmed')+'\n'+
         'Liveness: honest nodes n − f = '+live+(live>=Q?' ≥ ':' < ')+'Q = '+Q+' → '+(live>=Q?'✓ the system can accept new blocks':'✗ no quorum forms, the system stops')+'\n'+
-        (f>fm?'Xulosa: f > f_max — PBFT kafolatlari endi amal qilmaydi.':'Conclusion: f ≤ f_max — PBFT runs safely.');
+        (f>fm?'Conclusion: f > f_max — PBFT guarantees no longer hold.':'Conclusion: f ≤ f_max — PBFT runs safely.');
     }
     q('.a07-sv').addEventListener('click',function(e){var g=e.target.closest('g[data-i]');if(!g)return;var i=+g.getAttribute('data-i');faulty[i]=!faulty[i];drawB();});
     q('.a07-n').addEventListener('change',function(){faulty={};drawB();});
@@ -950,7 +950,7 @@ if not xato:
   </script>
   <div class="w-trials" data-title="Make a prediction in the lab"><script type="application/json">
   [{"t":"If confirmations increase","task":"<p>Panel 1: q = 25%. Run it first with z = 1, then with z = 6.</p>","predict":{"q":"How does the attack success change?","o":["It drops sharply (from tens of percent to a few)","It hardly changes at all","It goes up","It becomes exactly zero"],"a":0},"result":"About every second race at z = 1, but a few percent at z = 6 (Nakamoto's estimate ≈ 5%).","why":"Once the attacker is z blocks behind, the chance of catching up falls like (q/p)^z."},
-   {"t":"q yarimga yaqinlashsa","task":"<p>q = 45 %, z = 10.</p>","predict":{"q":"Natija?","o":["The attack often succeeds despite many confirmations","The attack is almost impossible","Exactly 50 %","0 %"],"a":0},"result":"The probability is around 60–70 %.","why":"q/p = 0.82 is close to 1, so being behind is almost “forgotten”. If decentralization is lost, confirmations do not help either."},
+   {"t":"q approaches one half","task":"<p>q = 45 %, z = 10.</p>","predict":{"q":"Result?","o":["The attack often succeeds despite many confirmations","The attack is almost impossible","Exactly 50 %","0 %"],"a":0},"result":"The probability is around 60–70 %.","why":"q/p = 0.82 is close to 1, so being behind is almost “forgotten”. If decentralization is lost, confirmations do not help either."},
    {"t":"The third liar","task":"<p>Panel 2: n = 7. Make two nodes Byzantine, then a third one.</p>","predict":{"q":"When is safety broken?","o":["When the 3rd node is added","1-tugundayoq","Never","Only when there are 7 of them"],"a":0},"result":"f = 3 &gt; f_max = 2 — safety and liveness are broken.","why":"For n = 7, 2Q − n − f = 10 − 7 − 3 = 0: not a single honest node is guaranteed in the quorum intersection."}]
   </script></div>
 
@@ -962,7 +962,7 @@ for _ in range(k):
     qism = input().split()
     # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\nhalol 2 2 2 2 2\nhujumchi 3 3","out":"halol: 5 blok, ish=1280\nhujumchi: 2 blok, ish=8192\nTanlandi: hujumchi","nom":"kam, lekin og‘ir bloklar"},{"in":"3\nA 3 3 3\nB 3 3 3 3\nC 4 4","out":"A: 3 blok, ish=12288\nB: 4 blok, ish=16384\nC: 2 blok, ish=131072\nTanlandi: C","nom":"uch ajralish"},{"in":"2\nB 2 2\nA 2 2","out":"B: 2 blok, ish=512\nA: 2 blok, ish=512\nTanlandi: A","nom":"teng ish"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\nhalol 2 2 2 2 2\nhujumchi 3 3","out":"halol: 5 blok, ish=1280\nhujumchi: 2 blok, ish=8192\nTanlandi: hujumchi","nom":"few but heavy blocks"},{"in":"3\nA 3 3 3\nB 3 3 3 3\nC 4 4","out":"A: 3 blok, ish=12288\nB: 4 blok, ish=16384\nC: 2 blok, ish=131072\nTanlandi: C","nom":"three forks"},{"in":"2\nB 2 2\nA 2 2","out":"B: 2 blok, ish=512\nA: 2 blok, ish=512\nTanlandi: A","nom":"equal work"}]</script>
   <script type="text/plain" class="yechim">
 k = int(input())
 eng = None
@@ -1008,7 +1008,7 @@ seed = input()
 m = int(input())
 # tanlang
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nAli 50\nVali 30\nGul 20\nblok\n5","out":"slot 1: Gul\nslot 2: Gul\nslot 3: Vali\nslot 4: Gul\nslot 5: Gul","nom":"3 validator"},{"in":"2\nA 1\nB 99\nx\n4","out":"slot 1: B\nslot 2: B\nslot 3: B\nslot 4: B","nom":"garov konsentratsiyasi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nAli 50\nVali 30\nGul 20\nblok\n5","out":"slot 1: Gul\nslot 2: Gul\nslot 3: Vali\nslot 4: Gul\nslot 5: Gul","nom":"3 validator"},{"in":"2\nA 1\nB 99\nx\n4","out":"slot 1: B\nslot 2: B\nslot 3: B\nslot 4: B","nom":"stake concentration"}]</script>
   <script type="text/plain" class="yechim">
 import hashlib
 n = int(input())
@@ -1052,7 +1052,7 @@ z = int(input())
 p = 1 - q
 # hisoblang va baholang
   </script>
-  <script type="application/json" class="testlar">[{"in":"30\n6","out":"P = 0.132111\nBaho: PAST","nom":"q=30 %, z=6"},{"in":"10\n6","out":"P = 0.000243\nBaho: YUQORI","nom":"q=10 %, z=6"},{"in":"25\n2","out":"P = 0.315444\nBaho: PAST","nom":"q=25 %, z=2"},{"in":"51\n100","out":"P = 1.000000\nBaho: PAST","nom":"ko‘pchilik"}]</script>
+  <script type="application/json" class="testlar">[{"in":"30\n6","out":"P = 0.132111\nBaho: PAST","nom":"q=30 %, z=6"},{"in":"10\n6","out":"P = 0.000243\nBaho: YUQORI","nom":"q=10 %, z=6"},{"in":"25\n2","out":"P = 0.315444\nBaho: PAST","nom":"q=25 %, z=2"},{"in":"51\n100","out":"P = 1.000000\nBaho: PAST","nom":"majority"}]</script>
   <script type="text/plain" class="yechim">
 import math
 q = float(input()) / 100
@@ -1075,7 +1075,7 @@ else:
   </script></div>
   <div class="w-quiz" data-title="10. Improvement measures"><script type="application/json">
   [{"q":"Which flaw is the most critical in a diploma registry?","o":["Transactions are not signed, so fake records can be added","A block is mined every day","SHA-256 is used","There are 4 nodes"],"a":0,"e":"If you cannot prove who added a record, integrity is meaningless: a fake record stays “immutable”."},
-   {"q":"Which consensus suits a consortium with known participants better?","o":["PBFT","Ochiq PoW","Konsensussiz","Raft only (even if Byzantine faults are expected)"],"a":0,"e":"Known nodes, deterministic finality, no energy cost."},
+   {"q":"Which consensus suits a consortium with known participants better?","o":["PBFT","Public PoW","Konsensussiz","Raft only (even if Byzantine faults are expected)"],"a":0,"e":"Known nodes, deterministic finality, no energy cost."},
    {"q":"What should be written to the registry?","o":["The hash of the diploma file and the university's signature","The student's full personal data","The PDF file of the diploma","Student’s password"],"a":0,"e":"A hash is enough for verification and reveals no personal data; data cannot be deleted from a blockchain."}]
   </script></div>
 </section>
@@ -1112,7 +1112,7 @@ K = int(input())
 R = int(input())
 # har ishchi o'z oralig'ini tekshiradi (simulyatsiya)
     </script>
-    <script type="application/json" class="testlar">[{"in":"blok-7\n3\n4\n3000","out":"ishchi 1: topilmadi\nishchi 2: topilmadi\nishchi 3: topilmadi\nishchi 4: nonce 9917 (918 qadam)\nG‘olib: ishchi 4, nonce 9917\nKetma-ket qadam: 9918\nParallel qadam: 918\nTezlanish: 10.80","nom":"superchiziqli omad"},{"in":"Andijon\n3\n4\n100","out":"ishchi 1: topilmadi\nishchi 2: topilmadi\nishchi 3: nonce 218 (19 qadam)\nishchi 4: nonce 351 (52 qadam)\nG‘olib: ishchi 3, nonce 218\nKetma-ket qadam: 219\nParallel qadam: 19\nTezlanish: 11.53","nom":"ikki ishchi topdi"},{"in":"ADU\n2\n3\n100","out":"ishchi 1: topilmadi\nishchi 2: nonce 139 (40 qadam)\nishchi 3: nonce 271 (72 qadam)\nG‘olib: ishchi 2, nonce 139\nKetma-ket qadam: 140\nParallel qadam: 40\nTezlanish: 3.50","nom":"d = 2"},{"in":"x\n4\n2\n10","out":"ishchi 1: topilmadi\nishchi 2: topilmadi\nTopilmadi: oraliqni kengaytiring","nom":"topilmadi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"blok-7\n3\n4\n3000","out":"ishchi 1: topilmadi\nishchi 2: topilmadi\nishchi 3: topilmadi\nishchi 4: nonce 9917 (918 qadam)\nG‘olib: ishchi 4, nonce 9917\nKetma-ket qadam: 9918\nParallel qadam: 918\nTezlanish: 10.80","nom":"superlinear luck"},{"in":"Andijon\n3\n4\n100","out":"ishchi 1: topilmadi\nishchi 2: topilmadi\nishchi 3: nonce 218 (19 qadam)\nishchi 4: nonce 351 (52 qadam)\nG‘olib: ishchi 3, nonce 218\nKetma-ket qadam: 219\nParallel qadam: 19\nTezlanish: 11.53","nom":"found by two workers"},{"in":"ADU\n2\n3\n100","out":"ishchi 1: topilmadi\nishchi 2: nonce 139 (40 qadam)\nishchi 3: nonce 271 (72 qadam)\nG‘olib: ishchi 2, nonce 139\nKetma-ket qadam: 140\nParallel qadam: 40\nTezlanish: 3.50","nom":"d = 2"},{"in":"x\n4\n2\n10","out":"ishchi 1: topilmadi\nishchi 2: topilmadi\nTopilmadi: oraliqni kengaytiring","nom":"not found"}]</script>
     <script type="text/plain" class="yechim">
 import hashlib
 data = input()
@@ -1150,7 +1150,7 @@ else:
   [{"q":"With d = 3, what is the chance that a single hash qualifies?","o":["1/4096","1/3","1/256","1/65536"],"a":0,"e":"16⁻³ = 1/4096."},
    {"q":"What is the correct order of validator checks?","o":["Hash recomputation → difficulty → link to the previous hash","Only the previous hash","Difficulty → signature → nothing","Only the number of blocks"],"a":0,"e":"Each check catches the attacker's next “concealment” step."},
    {"q":"Which chain do nodes choose in a fork?","o":["The chain with the most total work","Always the chain with the most blocks","The first one seen, forever","Tasodifiyni"],"a":0,"e":"The heaviest chain rule."},
-   {"q":"n = 13 tugunli PBFT nechta Vizantiya tuguniga chidaydi?","o":["4","3","6","13"],"a":0,"e":"⌊12/3⌋ = 4, kvorum 9."},
+   {"q":"How many Byzantine nodes can PBFT with n = 13 nodes tolerate?","o":["4","3","6","13"],"a":0,"e":"⌊12/3⌋ = 4, quorum 9."},
    {"q":"What is the average speedup when the nonce range is split among K workers?","o":["≈ K","Always strictly more than K","1","K²"],"a":0,"e":"A single run may give more or less by luck, but on average ≈ K."}]
   </script></div>
 </section>
@@ -1394,7 +1394,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

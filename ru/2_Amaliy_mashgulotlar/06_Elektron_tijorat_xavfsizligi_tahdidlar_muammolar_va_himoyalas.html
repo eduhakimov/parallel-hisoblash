@@ -651,11 +651,11 @@ code{color:var(--accent)}
   [
    {"t":"Конечный автомат (state machine)","d":"Модель, определяющая, в каких состояниях может быть объект (заказ) и из какого состояния в какое возможен переход."},
    {"t":"Состояние гонки (race condition)","d":"Ошибка, при которой результат зависит от порядка выполнения операций параллельных потоков. Например, между «проверить → записать» вклинивается другой поток."},
-   {"t":"Kritik seksiya","d":"Участок кода, который одновременно должен выполнять только один поток (чтение-проверка-запись баланса)."},
+   {"t":"Критическая секция","d":"Участок кода, который одновременно должен выполнять только один поток (чтение-проверка-запись баланса)."},
    {"t":"Мьютекс (блокировка)","d":"Средство синхронизации, пускающее в критическую секцию только один поток: захватывается на входе, освобождается на выходе."},
-   {"t":"Atomar amal","d":"Неделимая операция: выполняется либо полностью, либо вообще не выполняется; другая операция не может вклиниться."},
+   {"t":"Атомарная операция","d":"Неделимая операция: выполняется либо полностью, либо вообще не выполняется; другая операция не может вклиниться."},
    {"t":"Ключ идемпотентности","d":"Уникальный идентификатор запроса. Повторный запрос с тем же ключом не создаёт новый платёж, а возвращает прежний результат."},
-   {"t":"Tuz (salt)","d":"Случайное значение для каждого пользователя; добавляется к хешу пароля и не даёт одинаковым паролям получить одинаковый хеш."},
+   {"t":"Соль (salt)","d":"Случайное значение для каждого пользователя; добавляется к хешу пароля и не даёт одинаковым паролям получить одинаковый хеш."},
    {"t":"Правило скорости (velocity rule)","d":"Правило против мошенничества: помечает как подозрительное слишком большое число операций с одной карты или устройства за короткое время."}
   ]
   </script></div>
@@ -709,7 +709,7 @@ otish = {
 }
 h = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"yaratildi tolandi yuborildi yetkazildi","out":"To‘g‘ri"},{"in":"yaratildi yuborildi","out":"Xato: yaratildi -> yuborildi","nom":"to‘lovsiz jo‘natish"},{"in":"yaratildi tolandi bekor tolandi","out":"Xato: bekor -> tolandi","nom":"bekordan keyin to‘lov"},{"in":"tolandi yuborildi","out":"Xato: boshlanish yaratildi emas"},{"in":"yaratildi tolandi yuborildi yetkazildi qaytarildi","out":"To‘g‘ri","nom":"qaytarish"}]</script>
+  <script type="application/json" class="testlar">[{"in":"yaratildi tolandi yuborildi yetkazildi","out":"To‘g‘ri"},{"in":"yaratildi yuborildi","out":"Xato: yaratildi -> yuborildi","nom":"отправка без оплаты"},{"in":"yaratildi tolandi bekor tolandi","out":"Xato: bekor -> tolandi","nom":"оплата после отмены"},{"in":"tolandi yuborildi","out":"Xato: boshlanish yaratildi emas"},{"in":"yaratildi tolandi yuborildi yetkazildi qaytarildi","out":"To‘g‘ri","nom":"возврат"}]</script>
   <script type="text/plain" class="yechim">
 otish = {
     "yaratildi": ["tolandi", "bekor"],
@@ -747,10 +747,10 @@ else:
 
   <h3>Самостоятельные задания</h3>
   <div class="w-quiz" data-title="3. На какую угрозу указывает запись лога?"><script type="application/json">
-  [{"q":"4 000 попыток входа с разными логинами с одного IP за 10 минут, успешных 0,5%.","o":["Credential stuffing","Karding","Veb-skimming","Narx manipulyatsiyasi"],"a":0,"e":"Перебирается список утёкших логинов и паролей."},
-   {"q":"В запросе заказа <code>quantity=-3</code>, и общая сумма получилась отрицательной.","o":["Отсутствие проверки ввода (манипуляция ценой/количеством)","DDoS","Phishing","Spyware"],"a":0,"e":"Количество и цена должны проверяться, с учётом границ, только на сервере."},
-   {"q":"Одному пользователю за 0,2 секунды 5 раз начислен бонус за «первую покупку».","o":["Состояние гонки (race condition)","Karding","SQL-инъекция","Ransomware"],"a":0,"e":"Параллельные запросы одновременно прошли проверку «бонус уже получен?»."},
-   {"q":"Вход в админ-панель выполнен из новой страны, ночью, с нового устройства, без запроса MFA.","o":["Подозрение на захват аккаунта (ATO)","Нормальное состояние","Karding","DDoS"],"a":0,"e":"Несколько аномалий вместе — признак ATO; MFA должна была быть обязательной."}]
+  [{"q":"4 000 попыток входа с разными логинами с одного IP за 10 минут, успешных 0,5%.","o":["Credential stuffing","Кардинг","Веб-скимминг","Манипуляция ценами"],"a":0,"e":"Перебирается список утёкших логинов и паролей."},
+   {"q":"В запросе заказа <code>quantity=-3</code>, и общая сумма получилась отрицательной.","o":["Отсутствие проверки ввода (манипуляция ценой/количеством)","DDoS","Фишинг (Phishing)","Spyware"],"a":0,"e":"Количество и цена должны проверяться, с учётом границ, только на сервере."},
+   {"q":"Одному пользователю за 0,2 секунды 5 раз начислен бонус за «первую покупку».","o":["Состояние гонки (race condition)","Кардинг","SQL-инъекция","Программа-вымогатель (Ransomware)"],"a":0,"e":"Параллельные запросы одновременно прошли проверку «бонус уже получен?»."},
+   {"q":"Вход в админ-панель выполнен из новой страны, ночью, с нового устройства, без запроса MFA.","o":["Подозрение на захват аккаунта (ATO)","Нормальное состояние","Кардинг","DDoS"],"a":0,"e":"Несколько аномалий вместе — признак ATO; MFA должна была быть обязательной."}]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="4. Кардинг: правило скорости" data-stdin="6\n10 8600*1111 1000\n30 8600*1111 1000\n65 8600*1111 1000\n5 9860*2222 500\n100 9860*2222 500\n170 9860*2222 500" data-rows="18" data-desc="n и n строк «t karta summa» (t — секунды, возможно в беспорядке). Если по какой-то карте 3 операции подряд укладываются в 60 секунд (самая поздняя − самая ранняя ≤ 60), выведите «KARDING SHUBHASI: karta» (карты в алфавитном порядке). Если такой карты нет — «Toza».">
@@ -762,7 +762,7 @@ for _ in range(n):
     vaqtlar.setdefault(karta, []).append(int(t))
 # har bir karta uchun vaqtlarni saralab, 3 talik oynalarni tekshiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\n10 8600*1111 1000\n30 8600*1111 1000\n65 8600*1111 1000\n5 9860*2222 500\n100 9860*2222 500\n170 9860*2222 500","out":"KARDING SHUBHASI: 8600*1111"},{"in":"6\n0 A 1\n30 A 1\n60 A 1\n0 B 1\n30 B 1\n61 B 1","out":"KARDING SHUBHASI: A","nom":"chegara: 60 va 61"},{"in":"2\n1 X 5\n2 X 5","out":"Toza","nom":"faqat 2 operatsiya"},{"in":"7\n50 C 1\n0 C 1\n20 C 1\n0 D 1\n100 D 1\n130 D 1\n150 D 1","out":"KARDING SHUBHASI: C\nKARDING SHUBHASI: D","nom":"tartibsiz vaqtlar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\n10 8600*1111 1000\n30 8600*1111 1000\n65 8600*1111 1000\n5 9860*2222 500\n100 9860*2222 500\n170 9860*2222 500","out":"KARDING SHUBHASI: 8600*1111"},{"in":"6\n0 A 1\n30 A 1\n60 A 1\n0 B 1\n30 B 1\n61 B 1","out":"KARDING SHUBHASI: A","nom":"граница: 60 и 61"},{"in":"2\n1 X 5\n2 X 5","out":"Toza","nom":"только 2 операции"},{"in":"7\n50 C 1\n0 C 1\n20 C 1\n0 D 1\n100 D 1\n130 D 1\n150 D 1","out":"KARDING SHUBHASI: C\nKARDING SHUBHASI: D","nom":"неупорядоченное время"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 vaqtlar = {}
@@ -807,7 +807,7 @@ yozuv = input().strip()
 algo, iteratsiya, tuz, xesh = yozuv.split("$")
 # pbkdf2_sha256(parol.encode(), bytes.fromhex(tuz), int(iteratsiya)) dan foydalaning
   </script>
-  <script type="application/json" class="testlar">[{"in":"Andijon2026!\npbkdf2_sha256$1000$a1b2c3d4e5f60718$7f00170818ff4757a6a6b765a9d5626e3448e4022028635d5fb4e237b3f74fe6","out":"Kirish ruxsat etildi","nom":"to‘g‘ri parol"},{"in":"andijon2026!\npbkdf2_sha256$1000$a1b2c3d4e5f60718$7f00170818ff4757a6a6b765a9d5626e3448e4022028635d5fb4e237b3f74fe6","out":"Parol noto‘g‘ri","nom":"bitta harf kichik"},{"in":"qwerty\npbkdf2_sha256$1000$00ff00ff00ff00ff$6b8a5a301d7b1b9e71614ea84446ccddec28bba14713e94703e3013f8bd1cc9c","out":"Kirish ruxsat etildi","nom":"boshqa foydalanuvchi"},{"in":"Andijon2026!\npbkdf2_sha256$1000$a1b2c3d4e5f60719$7f00170818ff4757a6a6b765a9d5626e3448e4022028635d5fb4e237b3f74fe6","out":"Parol noto‘g‘ri","nom":"tuz o‘zgargan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Andijon2026!\npbkdf2_sha256$1000$a1b2c3d4e5f60718$7f00170818ff4757a6a6b765a9d5626e3448e4022028635d5fb4e237b3f74fe6","out":"Kirish ruxsat etildi","nom":"правильный пароль"},{"in":"andijon2026!\npbkdf2_sha256$1000$a1b2c3d4e5f60718$7f00170818ff4757a6a6b765a9d5626e3448e4022028635d5fb4e237b3f74fe6","out":"Parol noto‘g‘ri","nom":"одна буква строчная"},{"in":"qwerty\npbkdf2_sha256$1000$00ff00ff00ff00ff$6b8a5a301d7b1b9e71614ea84446ccddec28bba14713e94703e3013f8bd1cc9c","out":"Kirish ruxsat etildi","nom":"другой пользователь"},{"in":"Andijon2026!\npbkdf2_sha256$1000$a1b2c3d4e5f60719$7f00170818ff4757a6a6b765a9d5626e3448e4022028635d5fb4e237b3f74fe6","out":"Parol noto‘g‘ri","nom":"соль изменена"}]</script>
   <script type="text/plain" class="yechim">
 import hashlib, hmac
 
@@ -886,7 +886,7 @@ print("Kirish ruxsat etildi" if hmac.compare_digest(hisob, xesh) else "Parol not
     function reset(){
       var n=build(); bal=100000; pos=0; lockOwner=-1; okN=0; local=[];
       for(var i=0;i<n;i++) local.push({r:null,pass:null});
-      var h=''; for(var q=0;q<n;q++) h+='<div class="a06-col"><h5>Oqim T'+(q+1)+' (−70000)</h5><div class="a06-l"></div></div>';
+      var h=''; for(var q=0;q<n;q++) h+='<div class="a06-col"><h5>Поток T'+(q+1)+' (−70000)</h5><div class="a06-l"></div></div>';
       var th=$('.a06-th'); th.innerHTML=h; th.style.gridTemplateColumns='repeat('+n+',minmax(0,1fr))'; cols=th.querySelectorAll('.a06-l');
       upd(); var r=$('.a06-res'); r.className='a06-res'; r.textContent='Нажимайте кнопку «Шаг»: каждое нажатие выполняет одно действие одного потока.';
     }
@@ -920,7 +920,7 @@ print("Kirish ruxsat etildi" if hmac.compare_digest(hisob, xesh) else "Parol not
   <div class="w-trials" data-title="Сделайте прогноз в симуляторе"><script type="application/json">
   [{"t":"Без блокировки, 3 запроса","task":"<p>Режим 1, 3 параллельных запроса, «До конца».</p>","predict":{"q":"Сколько списаний окажутся «успешными»?","o":["3","1","0","2"],"a":0},"result":"3: клиент получает услуг на 210 000 сум, а баланс — 30 000.","why":"Все три потока выполняют проверку, уже прочитав 100 000, — ни один не видит записи другого."},
    {"t":"Mutex","task":"<p>Режим 2, 4 запроса.</p>","predict":{"q":"Итоговый баланс?","o":["30000","-180000","100000","0"],"a":0},"result":"30 000 — успешен только T1.","why":"Блокировка отдаёт критическую секцию (чтение-проверка-запись) только одному потоку за раз. Цена — ожидание остальных; а в распределённой системе и сама блокировка должна быть распределённой (например, блокировка строки в базе)."},
-   {"t":"Atomar amal","task":"<p>Режим 3. Почему здесь нет отдельного шага «блокировка»?</p>","predict":{"q":"Кто обеспечивает согласованность?","o":["База данных: условный UPDATE выполняется неделимо","Браузер","Никто — результат случаен","Сеть"],"a":0},"result":"База блокирует на уровне строки и выполняет проверку условия и запись вместе.","why":"Объединить «проверить и записать» в один атомарный запрос — самый простой и надёжный способ в электронной торговле: <code>UPDATE hamyon SET balans = balans - 70000 WHERE id = 7 AND balans &gt;= 70000</code>; изменено 0 строк — отказ."}]
+   {"t":"Атомарная операция","task":"<p>Режим 3. Почему здесь нет отдельного шага «блокировка»?</p>","predict":{"q":"Кто обеспечивает согласованность?","o":["База данных: условный UPDATE выполняется неделимо","Браузер","Никто — результат случаен","Сеть"],"a":0},"result":"База блокирует на уровне строки и выполняет проверку условия и запись вместе.","why":"Объединить «проверить и записать» в один атомарный запрос — самый простой и надёжный способ в электронной торговле: <code>UPDATE hamyon SET balans = balans - 70000 WHERE id = 7 AND balans &gt;= 70000</code>; изменено 0 строк — отказ."}]
   </script></div>
 
   <h3>Типовое задание 3. Ключ идемпотентности</h3>
@@ -934,7 +934,7 @@ takror = 0
 for _ in range(n):
     kalit, summa = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nk1 1000\nk2 500\nk1 1000\nk3 200","out":"TAKROR k1\nYechildi: 1700 so‘m\nTakrorlar: 1"},{"in":"1\na 5","out":"Yechildi: 5 so‘m\nTakrorlar: 0"},{"in":"3\nx 100\nx 100\nx 100","out":"TAKROR x\nTAKROR x\nYechildi: 100 so‘m\nTakrorlar: 2","nom":"uch marta bosildi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nk1 1000\nk2 500\nk1 1000\nk3 200","out":"TAKROR k1\nYechildi: 1700 so‘m\nTakrorlar: 1"},{"in":"1\na 5","out":"Yechildi: 5 so‘m\nTakrorlar: 0"},{"in":"3\nx 100\nx 100\nx 100","out":"TAKROR x\nTAKROR x\nYechildi: 100 so‘m\nTakrorlar: 2","nom":"нажато три раза"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 korilgan = set()
@@ -976,7 +976,7 @@ choralar = [("MFA", 20), ("TLS", 10), ("Parol xeshi", 15), ("Tokenizatsiya", 15)
             ("Webhook imzosi", 10), ("Zaxira", 10), ("SIEM", 10), ("O‘qitish", 10)]
 javob = [input().strip() for _ in range(8)]
   </script>
-  <script type="application/json" class="testlar">[{"in":"ha\nha\nha\nha\nha\nha\nha\nha","out":"Ball: 100/100\nDaraja: Yuqori"},{"in":"yoq\nha\nha\nha\nha\nha\nha\nha","out":"Ball: 80/100\nDaraja: O‘rta\nUstuvor: MFA","nom":"MFA yo‘q"},{"in":"yoq\nyoq\nyoq\nyoq\nyoq\nyoq\nyoq\nyoq","out":"Ball: 0/100\nDaraja: Past\nUstuvor: MFA\nUstuvor: Parol xeshi\nUstuvor: Tokenizatsiya","nom":"hech narsa yo‘q"},{"in":"ha\nyoq\nha\nha\nyoq\nha\nha\nha","out":"Ball: 80/100\nDaraja: O‘rta","nom":"kichik vaznlilar yo‘q"},{"in":"ha\nha\nha\nha\nha\nyoq\nha\nha","out":"Ball: 90/100\nDaraja: Yuqori","nom":"chegara 90"}]</script>
+  <script type="application/json" class="testlar">[{"in":"ha\nha\nha\nha\nha\nha\nha\nha","out":"Ball: 100/100\nDaraja: Yuqori"},{"in":"yoq\nha\nha\nha\nha\nha\nha\nha","out":"Ball: 80/100\nDaraja: O‘rta\nUstuvor: MFA","nom":"MFA нет"},{"in":"yoq\nyoq\nyoq\nyoq\nyoq\nyoq\nyoq\nyoq","out":"Ball: 0/100\nDaraja: Past\nUstuvor: MFA\nUstuvor: Parol xeshi\nUstuvor: Tokenizatsiya","nom":"ничего нет"},{"in":"ha\nyoq\nha\nha\nyoq\nha\nha\nha","out":"Ball: 80/100\nDaraja: O‘rta","nom":"нет с малым весом"},{"in":"ha\nha\nha\nha\nha\nyoq\nha\nha","out":"Ball: 90/100\nDaraja: Yuqori","nom":"порог 90"}]</script>
   <script type="text/plain" class="yechim">
 choralar = [("MFA", 20), ("TLS", 10), ("Parol xeshi", 15), ("Tokenizatsiya", 15),
             ("Webhook imzosi", 10), ("Zaxira", 10), ("SIEM", 10), ("O‘qitish", 10)]
@@ -995,7 +995,7 @@ for (nom, v), j in zip(choralar, javob):
   </script></div>
 
   <div class="w-match" data-title="8. Мера и закрываемая ею уязвимость"><script type="application/json">
-  [["Atomar UPDATE … WHERE balans &gt;= summa","Двойное списание параллельными запросами"],["Ключ идемпотентности (UNIQUE)","Повторная оплата при обрыве связи"],["Проверка подписи HMAC","Поддельное уведомление «оплачено»"],["Конечный автомат на сервере","Отправка неоплаченного заказа"],["Правило скорости","Проверка номеров карт мелкими платежами"],["PBKDF2/Argon2 с солью","Подбор утёкших хешей паролей на GPU"]]
+  [["Атомарный UPDATE … WHERE balans &gt;= summa","Двойное списание параллельными запросами"],["Ключ идемпотентности (UNIQUE)","Повторная оплата при обрыве связи"],["Проверка подписи HMAC","Поддельное уведомление «оплачено»"],["Конечный автомат на сервере","Отправка неоплаченного заказа"],["Правило скорости","Проверка номеров карт мелкими платежами"],["PBKDF2/Argon2 с солью","Подбор утёкших хешей паролей на GPU"]]
   </script></div>
 </section>
 
@@ -1033,7 +1033,7 @@ for _ in range(n):
     summa = int(summa)
     # qoidalarni shu yerda tekshiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"100000\n5\no1 70000 ha\no2 70000 ha\no1 70000 ha\no3 20000 yoq\no3 20000 ha","out":"OK o1 70000 30000\nRAD o2 balans\nTAKROR o1\nRAD o3 imzo\nOK o3 20000 10000\nBalans: 10000","nom":"to‘liq ssenariy"},{"in":"50\n2\na 50 ha\nb 1 ha","out":"OK a 50 0\nRAD b balans\nBalans: 0","nom":"balans aynan nolga"},{"in":"10\n2\nz 5 yoq\nz 5 ha","out":"RAD z imzo\nOK z 5 5\nBalans: 5","nom":"soxta so‘rov kalitni band qilmaydi"},{"in":"100\n2\nq 200 ha\nq 200 ha","out":"RAD q balans\nTAKROR q\nBalans: 100","nom":"rad etilgan so‘rov takrori"}]</script>
+    <script type="application/json" class="testlar">[{"in":"100000\n5\no1 70000 ha\no2 70000 ha\no1 70000 ha\no3 20000 yoq\no3 20000 ha","out":"OK o1 70000 30000\nRAD o2 balans\nTAKROR o1\nRAD o3 imzo\nOK o3 20000 10000\nBalans: 10000","nom":"полный сценарий"},{"in":"50\n2\na 50 ha\nb 1 ha","out":"OK a 50 0\nRAD b balans\nBalans: 0","nom":"баланс ровно в ноль"},{"in":"10\n2\nz 5 yoq\nz 5 ha","out":"RAD z imzo\nOK z 5 5\nBalans: 5","nom":"поддельный запрос не занимает ключ"},{"in":"100\n2\nq 200 ha\nq 200 ha","out":"RAD q balans\nTAKROR q\nBalans: 100","nom":"повтор отклонённого запроса"}]</script>
     <script type="text/plain" class="yechim">
 B = int(input())
 n = int(input())
@@ -1065,7 +1065,7 @@ print("Balans:", B)
    {"q":"Какой самый простой надёжный способ устранить состояние гонки?","o":["Объединить проверку и запись в один атомарный условный UPDATE","Отключить кнопку на 2 секунды","Выполнять запросы быстрее","Увеличить объём логов"],"a":0,"e":"База выполняет операцию неделимо."},
    {"q":"Какова цена блокировки mutex?","o":["Потоки ждут — параллелизм снижается","Данные теряются","Баланс становится отрицательным","Безопасность снижается"],"a":0,"e":"Критическая секция выполняется последовательно (растёт последовательная часть в законе Амдала)."},
    {"q":"Какова главная задача соли?","o":["Разные хеши для одинаковых паролей и защита от готовых таблиц","Шифрование пароля","Храниться в тайне, чтобы без соли нельзя было проверить пароль","Укорачивать хеш"],"a":0,"e":"Соль хранится открыто, но вынуждает отдельное вычисление для каждой записи."},
-   {"q":"Где в многосерверной системе должен проверяться ключ идемпотентности?","o":["Через уникальное (UNIQUE) ограничение в общем хранилище","В собственной памяти каждого сервера","Mijoz brauzerida","Проверять не нужно"],"a":0,"e":"Иначе разные серверы не заметят повтора."}]
+   {"q":"Где в многосерверной системе должен проверяться ключ идемпотентности?","o":["Через уникальное (UNIQUE) ограничение в общем хранилище","В собственной памяти каждого сервера","В браузере клиента","Проверять не нужно"],"a":0,"e":"Иначе разные серверы не заметят повтора."}]
   </script></div>
 </section>
 
@@ -1307,7 +1307,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

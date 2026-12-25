@@ -651,7 +651,7 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"分布式系统","d":"通过网络交换消息、在用户看来像一个统一系统的一组独立计算机（节点）。"},
-   {"t":"Nol ishonch (Zero Trust)","d":"任何节点或用户都不因其网络位置而被自动信任：每个请求都单独进行身份认证和授权（NIST SP 800-207）。"},
+   {"t":"零信任（Zero Trust）","d":"任何节点或用户都不因其网络位置而被自动信任：每个请求都单独进行身份认证和授权（NIST SP 800-207）。"},
    {"t":"MAC / HMAC","d":"消息认证码：用共享密钥计算，证明消息在途中未被篡改且来自密钥持有者。"},
    {"t":"mTLS（双向TLS）","d":"通信双方都出示证书的TLS。用于微服务之间，让各服务相互认证身份。"},
    {"t":"重放攻击（replay）","d":"把截获的真实消息稍后再次发送。可用nonce、时间戳和序列号阻止。"},
@@ -803,22 +803,22 @@ code{color:var(--accent)}
         M='攻击者看到：\n密文 + 标签\n\n保密性：有';
         if(h==='ozgart'){c2=c2.slice();c2[pos]^=('1'.charCodeAt(0))^('9'.charCodeAt(0));M+='\n改动了一个字节';}
         var tag2=hmac(KEY,'17|'+hex(c2));
-        Bt='B tegni tekshirdi: '+(tag2===tag?'mos':'不一致');
+        Bt='B 校验了标签： '+(tag2===tag?'mos':'不一致');
         if(h==='ozgart'){Bt+='\n消息被拒收，连接断开';ok=true;why='标签（MAC）不匹配——连解密都不尝试。AEAD正是这样工作的。';}
         else if(h==='replay'){Bt+='\nseq=17 allaqachon qabul qilingan → RAD';ok=true;why='标签正确，但序列号重复——检测到重放。';}
         else {Bt+='\nOchildi: '+msg;ok=true;why='保密性、完整性和防重放——三者齐备。';}
       }
-      w.querySelector('.m07-a').innerHTML='<b>Tugun A</b>'; w.querySelector('.m07-a').appendChild(document.createTextNode(A));
-      w.querySelector('.m07-m').innerHTML='<b>Hujumchi M</b>'; w.querySelector('.m07-m').appendChild(document.createTextNode(M));
-      w.querySelector('.m07-b').innerHTML='<b>Tugun B</b>'; w.querySelector('.m07-b').appendChild(document.createTextNode(Bt));
-      var v=w.querySelector('.m07-v'); v.className='m07-v '+(ok?'ok':'bad'); v.textContent=(ok?'✓ 防护生效。 ':'✗ Hujum muvaffaqiyatli. ')+why;
+      w.querySelector('.m07-a').innerHTML='<b>节点 A</b>'; w.querySelector('.m07-a').appendChild(document.createTextNode(A));
+      w.querySelector('.m07-m').innerHTML='<b>攻击者 M</b>'; w.querySelector('.m07-m').appendChild(document.createTextNode(M));
+      w.querySelector('.m07-b').innerHTML='<b>节点 B</b>'; w.querySelector('.m07-b').appendChild(document.createTextNode(Bt));
+      var v=w.querySelector('.m07-v'); v.className='m07-v '+(ok?'ok':'bad'); v.textContent=(ok?'✓ 防护生效。 ':'✗ 攻击成功。 ')+why;
     });
   })();
   </script>
   <div class="w-trials" data-title="在实验室中做出预测"><script type="application/json">
   [{"t":"有加密，无MAC","task":"<p>选择“加密、无MAC”+“篡改金额”。</p>","predict":{"q":"B能发现改动吗？","o":["不能，它会接受900000","是的，密文无法被破解","能，消息损坏后无法读取","没有密钥攻击者毫无办法"],"a":0},"result":"B收到的是“sum=900000”。","why":"在流密码中，密文某一位改变，明文的同一位就随之改变。知道明文结构的攻击者无需密钥也能命中“目标”。"},
-   {"t":"HMAC与重放","task":"<p>选择“HMAC”+“重发”。</p>","predict":{"q":"Natija?","o":["B会把支付再执行一次","B会因MAC错误而拒收","攻击者必须修改MAC","消息会被加密"],"a":0},"result":"MAC正确——消息被接受。","why":"MAC只证实消息内容，不证实其“新鲜性”。防重放需要nonce、时间窗口或序列号。"},
-   {"t":"TLS 方式","task":"<p>“TLS 方式”+ 任意攻击。</p>","predict":{"q":"哪种攻击能得逞？","o":["Hech biri","仅监听","只有重放","只有篡改"],"a":0},"result":"三种攻击全部被阻止。","why":"AEAD提供保密性和完整性，序列号则挡住重放。TLS 1.3提供的正是这一组合。"}]
+   {"t":"HMAC与重放","task":"<p>选择“HMAC”+“重发”。</p>","predict":{"q":"结果是什么？","o":["B会把支付再执行一次","B会因MAC错误而拒收","攻击者必须修改MAC","消息会被加密"],"a":0},"result":"MAC正确——消息被接受。","why":"MAC只证实消息内容，不证实其“新鲜性”。防重放需要nonce、时间窗口或序列号。"},
+   {"t":"TLS 方式","task":"<p>“TLS 方式”+ 任意攻击。</p>","predict":{"q":"哪种攻击能得逞？","o":["以上都不是","仅监听","只有重放","只有篡改"],"a":0},"result":"三种攻击全部被阻止。","why":"AEAD提供保密性和完整性，序列号则挡住重放。TLS 1.3提供的正是这一组合。"}]
   </script></div>
 
   <h3>TLS 1.3 与 mTLS</h3>
@@ -837,7 +837,7 @@ xabar = input()
 mac = input().strip().lower()
 # hisoblang va solishtiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"maxfiy-kalit\nseq=17;sum=100000\n80d8e7e0b8e8a920227512a10103c05f62c177b530dea920bf1d4b693e295019","out":"QABUL","nom":"haqiqiy xabar"},{"in":"maxfiy-kalit\nseq=17;sum=900000\n80d8e7e0b8e8a920227512a10103c05f62c177b530dea920bf1d4b693e295019","out":"RAD: yaxlitlik buzilgan","nom":"summa o‘zgartirilgan"},{"in":"boshqa\nseq=17;sum=100000\n80d8e7e0b8e8a920227512a10103c05f62c177b530dea920bf1d4b693e295019","out":"RAD: yaxlitlik buzilgan","nom":"boshqa kalit"}]</script>
+  <script type="application/json" class="testlar">[{"in":"maxfiy-kalit\nseq=17;sum=100000\n80d8e7e0b8e8a920227512a10103c05f62c177b530dea920bf1d4b693e295019","out":"QABUL","nom":"真实消息"},{"in":"maxfiy-kalit\nseq=17;sum=900000\n80d8e7e0b8e8a920227512a10103c05f62c177b530dea920bf1d4b693e295019","out":"RAD: yaxlitlik buzilgan","nom":"金额被篡改"},{"in":"boshqa\nseq=17;sum=100000\n80d8e7e0b8e8a920227512a10103c05f62c177b530dea920bf1d4b693e295019","out":"RAD: yaxlitlik buzilgan","nom":"另一个密钥"}]</script>
   <script type="text/plain" class="yechim">
 import hmac, hashlib
 kalit = input()
@@ -860,7 +860,7 @@ for i in range(1, n + 1):
     a, ts, nonce = input().split()
     # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"30\n5\n100 95 n1\n110 108 n2\n120 118 n1\n200 150 n3\n210 205 n3","out":"1 QABUL\n2 QABUL\n3 RAD takror\n4 RAD eskirgan\n5 QABUL","nom":"aralash"},{"in":"5\n3\n10 10 x\n11 10 x\n30 10 y","out":"1 QABUL\n2 RAD takror\n3 RAD eskirgan","nom":"tor oyna"}]</script>
+  <script type="application/json" class="testlar">[{"in":"30\n5\n100 95 n1\n110 108 n2\n120 118 n1\n200 150 n3\n210 205 n3","out":"1 QABUL\n2 QABUL\n3 RAD takror\n4 RAD eskirgan\n5 QABUL","nom":"混合"},{"in":"5\n3\n10 10 x\n11 10 x\n30 10 y","out":"1 QABUL\n2 RAD takror\n3 RAD eskirgan","nom":"窄窗口"}]</script>
   <script type="text/plain" class="yechim">
 W = int(input())
 n = int(input())
@@ -934,10 +934,10 @@ for i in range(1, n + 1):
   <script>
   (function(){
     var w=document.getElementById('m07-sla'); if(!w) return;
-    var T=[['Veb (frontend)',1,'99.5'],['应用程序（API）',1,'99.5'],['Baza (DB)',1,'99.9']];
+    var T=[['Veb (frontend)',1,'99.5'],['应用程序（API）',1,'99.5'],['数据库（DB）',1,'99.9']];
     w.querySelector('.m07-g').innerHTML=T.map(function(t,i){return '<div class="m07-t"><b>'+t[0]+'</b><label>副本 <select data-i="'+i+'" data-k="n"><option>1</option><option>2</option><option>3</option></select></label><label>Bitta replika <select data-i="'+i+'" data-k="a"><option value="99">99 %</option><option value="99.5">99,5 %</option><option value="99.9">99,9 %</option></select></label></div>'}).join('');
     w.querySelectorAll('select[data-i]').forEach(function(s){var t=T[+s.getAttribute('data-i')];s.value=s.getAttribute('data-k')==='n'?String(t[1]):t[2];});
-    function fmt(h){if(h>=24)return (h/24).toFixed(2)+' kun';if(h>=1)return h.toFixed(2)+' soat';if(h*60>=1)return (h*60).toFixed(1)+' daqiqa';return (h*3600).toFixed(0)+' soniya'}
+    function fmt(h){if(h>=24)return (h/24).toFixed(2)+' kun';if(h>=1)return h.toFixed(2)+' 小时';if(h*60>=1)return (h*60).toFixed(1)+' 分钟';return (h*3600).toFixed(0)+' 秒'}
     function calc(){
       var A=1, lines=[];
       T.forEach(function(t,i){var n=+w.querySelector('select[data-i="'+i+'"][data-k="n"]').value,a=+w.querySelector('select[data-i="'+i+'"][data-k="a"]').value/100,ai=1-Math.pow(1-a,n);A*=ai;lines.push(t[0]+': '+n+' × '+(a*100)+' % → '+(ai*100).toFixed(4)+' %');});
@@ -970,7 +970,7 @@ k = int(input())
 A = 1.0
 # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n1 99.9\n1 99.9\n1 99.9","out":"Tizim: 99.7003 %\nYillik to‘xtash: 26.25 soat","nom":"replikasiz"},{"in":"3\n2 99.5\n3 99\n2 99.9","out":"Tizim: 99.9973 %\nYillik to‘xtash: 0.24 soat","nom":"replikalar bilan"},{"in":"1\n2 99","out":"Tizim: 99.9900 %\nYillik to‘xtash: 0.88 soat","nom":"bitta qatlam"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n1 99.9\n1 99.9\n1 99.9","out":"Tizim: 99.7003 %\nYillik to‘xtash: 26.25 soat","nom":"replikasiz"},{"in":"3\n2 99.5\n3 99\n2 99.9","out":"Tizim: 99.9973 %\nYillik to‘xtash: 0.24 soat","nom":"带副本"},{"in":"1\n2 99","out":"Tizim: 99.9900 %\nYillik to‘xtash: 0.88 soat","nom":"单层"}]</script>
   <script type="text/plain" class="yechim">
 k = int(input())
 A = 1.0
@@ -1032,10 +1032,10 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
   </figure>
   <p>分布式系统最常需要的文件有：信息安全策略、访问控制策略、密码与密钥标准、事件响应计划（IRP）、业务连续性与灾难恢复计划（BCP/DRP）、可接受使用政策（AUP）、与供应商签订的保密协议（NDA）和数据处理协议（DPA），以及 SLA。</p>
   <div class="w-match" data-title="文件及其作用"><script type="application/json">
-  [["事件响应计划（IRP）","发现攻击时由谁、做什么、按什么顺序做"],["BCP / DRP","重大故障后在RTO/RPO范围内恢复服务"],["ISO/IEC 27001","可认证的ISMS要求"],["NIST CSF 2.0","Govern–Identify–Protect–Detect–Respond–Recover freymvorki"],["DPA","关于服务商如何处理个人数据的协议"],["《网络安全法》","国家层面的网络安全主体与关键基础设施保护"]]
+  [["事件响应计划（IRP）","发现攻击时由谁、做什么、按什么顺序做"],["BCP / DRP","重大故障后在RTO/RPO范围内恢复服务"],["ISO/IEC 27001","可认证的ISMS要求"],["NIST CSF 2.0","Govern–Identify–Protect–Detect–Respond–Recover 框架"],["DPA","关于服务商如何处理个人数据的协议"],["《网络安全法》","国家层面的网络安全主体与关键基础设施保护"]]
   </script></div>
   <div class="w-order" data-title="将文件按从总体到具体的顺序排列"><script type="application/json">
-  ["信息安全策略","口令与MFA标准","Foydalanuvchi hisobini bloklash protsedurasi","面向管理员的“启用MFA”分步指南"]
+  ["信息安全策略","口令与MFA标准","锁定用户账户的流程","面向管理员的“启用MFA”分步指南"]
   </script></div>
 </section>
 
@@ -1080,11 +1080,11 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
   <div class="w-quiz" data-title="讲座 7 结业测试"><script type="application/json">
   [{"q":"拜占庭故障与普通的宕机故障有何区别？","o":["节点可能向不同节点给出不同的错误数据","节点只是没有响应","只是磁盘损坏","只是网络变慢"],"a":0,"e":"拜占庭节点的行为错误且前后不一。"},
    {"q":"流加密若没有MAC，可能发生哪种攻击？","o":["通过翻转比特定向篡改明文","立即恢复密钥","更快地破解密码","都不是"],"a":0,"e":"密文某一位改变，明文的同一位也随之改变。"},
-   {"q":"哪种机制能提供不可否认性？","o":["数字签名","HMAC","SHA-256 xesh","CRC32"],"a":0,"e":"只能用签名者本人的私钥生成。"},
-   {"q":"99.95 %的可用性每年允许停机多久？","o":["约 4.38 小时","8.76小时","52.6分钟","43.8小时"],"a":0,"e":"0,0005 × 8760 = 4,38 soat."},
+   {"q":"哪种机制能提供不可否认性？","o":["数字签名","HMAC","SHA-256 哈希值","CRC32"],"a":0,"e":"只能用签名者本人的私钥生成。"},
+   {"q":"99.95 %的可用性每年允许停机多久？","o":["约 4.38 小时","8.76小时","52.6分钟","43.8小时"],"a":0,"e":"0.0005 × 8760 = 4.38 小时。"},
    {"q":"MTBF = 500小时，MTTR = 5小时。可用性大约是？","o":["99,0 %","99,9 %","95 %","99,5 %"],"a":0,"e":"500 / 505 ≈ 0,990."},
    {"q":"RPO表示什么？","o":["允许丢失数据的最大时间跨度","恢复所需的最长时间","故障之间的平均时间","响应时间"],"a":0,"e":"RPO是“能接受丢多少数据”，RTO是“能接受停多长时间”。"},
-   {"q":"OLA bu…","o":["组织内部各部门之间的协议","与外部供应商签订的合同","与客户签订的SLA","ISO 标准"],"a":0,"e":"Operational Level Agreement — ichki kelishuv; tashqi — UC."},
+   {"q":"OLA 是……","o":["组织内部各部门之间的协议","与外部供应商签订的合同","与客户签订的SLA","ISO 标准"],"a":0,"e":"Operational Level Agreement 是内部协议；外部的是 UC。"},
    {"q":"为什么在有10个副本的服务中，重复消息可能蒙混过关？","o":["如果各副本分别保存已见过的nonce","如果使用 TLS","如果时钟是同步的","如果使用 HMAC"],"a":0,"e":"用于检测重放的状态必须共享。"},
    {"q":"ISO/IEC 27001:2022 附录 A 中有多少项控制措施？","o":["93","114","14","200"],"a":0,"e":"2022版把93项控制措施归为4个主题（2013版有114项）。"},
    {"q":"哪种做法符合 Zero Trust 原则？","o":["用mTLS和令牌核验每个服务间请求","把内部网络视为完全可信","只设边界防火墙","所有服务共用一个密码"],"a":0,"e":"无论位置如何，每个请求都要检查。"}]
@@ -1333,7 +1333,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

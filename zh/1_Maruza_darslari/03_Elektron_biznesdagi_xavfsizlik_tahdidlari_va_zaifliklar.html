@@ -652,14 +652,14 @@ code{color:var(--accent)}
   [
    {"t":"电子商业（e-business）","d":"组织通过数字网络和信息系统开展业务流程（销售、供应、财务、客户服务、HR）。电子商务是其中的交易部分。"},
    {"t":"漏洞（vulnerability）","d":"系统中的缺陷：过时的软件、错误的配置、弱口令、未经校验的输入。攻击者可以加以利用。"},
-   {"t":"Tahdid (threat)","d":"可能利用漏洞造成损害的事件或来源：攻击团伙、恶意软件、内部人员、自然灾害。"},
-   {"t":"Xavf (risk)","d":"威胁利用漏洞的可能性与由此造成损失大小的组合。简化评估：Risk = 可能性 × 影响。"},
-   {"t":"Phishing","d":"冒充可信机构，用假邮件、短信或网站骗取口令、银行卡信息或短信验证码。针对特定目标的类型是spear phishing（鱼叉式钓鱼）。"},
-   {"t":"Malware","d":"恶意软件（malicious software）的总称：病毒、蠕虫、木马、ransomware、spyware、rootkit等。"},
-   {"t":"Ransomware","d":"加密文件（往往还窃取数据）并索要赎金的恶意软件。其现代形式是“双重勒索”（double extortion）。"},
-   {"t":"Worm (chuvalchang)","d":"无需用户操作就能通过网络自我复制的恶意软件。常常利用未打补丁服务的漏洞。"},
+   {"t":"威胁（threat）","d":"可能利用漏洞造成损害的事件或来源：攻击团伙、恶意软件、内部人员、自然灾害。"},
+   {"t":"风险","d":"威胁利用漏洞的可能性与由此造成损失大小的组合。简化评估：Risk = 可能性 × 影响。"},
+   {"t":"网络钓鱼（Phishing）","d":"冒充可信机构，用假邮件、短信或网站骗取口令、银行卡信息或短信验证码。针对特定目标的类型是spear phishing（鱼叉式钓鱼）。"},
+   {"t":"恶意软件（Malware）","d":"恶意软件（malicious software）的总称：病毒、蠕虫、木马、ransomware、spyware、rootkit等。"},
+   {"t":"勒索软件（Ransomware）","d":"加密文件（往往还窃取数据）并索要赎金的恶意软件。其现代形式是“双重勒索”（double extortion）。"},
+   {"t":"蠕虫（worm）","d":"无需用户操作就能通过网络自我复制的恶意软件。常常利用未打补丁服务的漏洞。"},
    {"t":"木马（Trojan Horse）","d":"伪装成有用程序的恶意代码：“免费游戏”“发票”“更新”。它自身不会复制——由用户亲手运行。"},
-   {"t":"Amdal qonuni","d":"并行加速比的极限：S(N) = 1 / ((1 − p) + p/N)，其中p为可并行部分的比例，N为处理器数。"}
+   {"t":"阿姆达尔定律","d":"并行加速比的极限：S(N) = 1 / ((1 − p) + p/N)，其中p为可并行部分的比例，N为处理器数。"}
   ]
   </script></div>
 </section>
@@ -730,9 +730,9 @@ code{color:var(--accent)}
 
   <h3>CIA 三元组：电子商务可能失去什么？</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">C 类型</div><h4>机密性（Confidentiality）</h4><p>买家数据库、银行卡数据、定价策略不得向外人泄露。一旦破坏：数据泄露、罚款、声誉受损。</p></div>
-    <div class="feature"><div class="ic">第一个</div><h4>完整性（Integrity）</h4><p>价格、订单金额、账号不得被篡改。一旦破坏：价值 1 000 000 苏姆的手机以 1 000 苏姆“卖出”。</p></div>
-    <div class="feature"><div class="ic">一个</div><h4>可用性（Availability）</h4><p>网站和支付必须 24/7 运行。一旦破坏：因 DDoS 或勒索软件停机一小时，就意味着销售损失。</p></div>
+    <div class="feature"><div class="ic">C</div><h4>机密性（Confidentiality）</h4><p>买家数据库、银行卡数据、定价策略不得向外人泄露。一旦破坏：数据泄露、罚款、声誉受损。</p></div>
+    <div class="feature"><div class="ic">I</div><h4>完整性（Integrity）</h4><p>价格、订单金额、账号不得被篡改。一旦破坏：价值 1 000 000 苏姆的手机以 1 000 苏姆“卖出”。</p></div>
+    <div class="feature"><div class="ic">A</div><h4>可用性（Availability）</h4><p>网站和支付必须 24/7 运行。一旦破坏：因 DDoS 或勒索软件停机一小时，就意味着销售损失。</p></div>
   </div>
 
   <h3>典型的漏洞来源：OWASP Top 10</h3>
@@ -755,12 +755,12 @@ code{color:var(--accent)}
   <p>Microsoft 开发的 <b>STRIDE</b> 模型将威胁分为六类，并将每一类与一个安全属性对应。对分布式电子商务系统的每个组件（网站、API、数据库、支付网关）都要提出这六个问题：</p>
   <div class="table-wrap"><div class="cap">表 3.3. STRIDE 模型</div>
   <table><thead><tr><th>字母</th><th>威胁</th><th>被破坏的属性</th><th>电子商务示例</th></tr></thead><tbody>
-    <tr><td>时间：</td><td>Spoofing——假冒</td><td>身份认证</td><td>伪造的“银行”页面、以其他买家身份登录</td></tr>
-    <tr><td>在</td><td>Tampering——篡改</td><td>完整性</td><td>在浏览器中篡改购物车里的价格</td></tr>
-    <tr><td>时间：</td><td>Repudiation——抵赖</td><td>不可否认性</td><td>“这个订单不是我下的”——而系统没有日志</td></tr>
-    <tr><td>第一个</td><td>Information disclosure——信息泄露</td><td>机密性</td><td>错误页面上暴露出数据库口令</td></tr>
-    <tr><td>没有</td><td>Denial of service——拒绝服务</td><td>是否有货</td><td>促销当天遭受 DDoS</td></tr>
-    <tr><td>没有</td><td>Elevation of privilege——权限提升</td><td>授权</td><td>普通卖家进入了管理员后台</td></tr>
+    <tr><td>S</td><td>Spoofing——假冒</td><td>身份认证</td><td>伪造的“银行”页面、以其他买家身份登录</td></tr>
+    <tr><td>T</td><td>Tampering——篡改</td><td>完整性</td><td>在浏览器中篡改购物车里的价格</td></tr>
+    <tr><td>R</td><td>Repudiation——抵赖</td><td>不可否认性</td><td>“这个订单不是我下的”——而系统没有日志</td></tr>
+    <tr><td>I</td><td>Information disclosure——信息泄露</td><td>机密性</td><td>错误页面上暴露出数据库口令</td></tr>
+    <tr><td>D</td><td>Denial of service——拒绝服务</td><td>是否有货</td><td>促销当天遭受 DDoS</td></tr>
+    <tr><td>E</td><td>Elevation of privilege——权限提升</td><td>授权</td><td>普通卖家进入了管理员后台</td></tr>
   </tbody></table></div>
 
   <h3>风险登记册：用数值给风险排序</h3>
@@ -905,7 +905,7 @@ ball = 0
 
 print("Ball:", ball)
   </script>
-  <script type="application/json" class="testlar">[{"in":"https://uzum.uz/uz/product/123","out":"Ball: 0\nXulosa: Xavfsiz ko‘rinadi","nom":"rasmiy sayt"},{"in":"http://uzum-sovga.top/login","out":"Ball: 5\nXulosa: Phishing ehtimoli yuqori","nom":"brend taqlidi"},{"in":"http://192.168.4.7/payme/verify","out":"Ball: 4\nXulosa: Phishing ehtimoli yuqori","nom":"IP-manzil"},{"in":"https://click.uz@secure-pay.example.com/","out":"Ball: 2\nXulosa: Shubhali","nom":"@ hiylasi"},{"in":"https://my.payme.uz/login","out":"Ball: 1\nXulosa: Xavfsiz ko‘rinadi","nom":"rasmiy subdomen"},{"in":"https://PAYME.uz.bonus-free.xyz:8443/a","out":"Ball: 4\nXulosa: Phishing ehtimoli yuqori","nom":"aldamchi subdomen va port"}]</script>
+  <script type="application/json" class="testlar">[{"in":"https://uzum.uz/uz/product/123","out":"Ball: 0\nXulosa: Xavfsiz ko‘rinadi","nom":"官方网站"},{"in":"http://uzum-sovga.top/login","out":"Ball: 5\nXulosa: Phishing ehtimoli yuqori","nom":"仿冒品牌"},{"in":"http://192.168.4.7/payme/verify","out":"Ball: 4\nXulosa: Phishing ehtimoli yuqori","nom":"IP 地址"},{"in":"https://click.uz@secure-pay.example.com/","out":"Ball: 2\nXulosa: Shubhali","nom":"@ 伎俩"},{"in":"https://my.payme.uz/login","out":"Ball: 1\nXulosa: Xavfsiz ko‘rinadi","nom":"官方子域名"},{"in":"https://PAYME.uz.bonus-free.xyz:8443/a","out":"Ball: 4\nXulosa: Phishing ehtimoli yuqori","nom":"欺骗性子域名与端口"}]</script>
   <script type="text/plain" class="yechim">
 url = input().strip()
 past = url.lower()
@@ -1025,7 +1025,7 @@ for qadam in range(1, 13):
     var nI=w.querySelector('.m03-n'), sI=w.querySelector('.m03-s'), cv=w.querySelector('.m03-cv'), out=w.querySelector('.m03-out'), wk=w.querySelector('.m03-wk');
     var T1=1000000*0.002, anim=null;
     function S(n,s){ return 1/(s+(1-s)/n); }
-    function fmt(t){ return t>=60?(t/60).toFixed(1)+' daqiqa':t.toFixed(1)+' s'; }
+    function fmt(t){ return t>=60?(t/60).toFixed(1)+' 分钟':t.toFixed(1)+' s'; }
     function draw(){
       var n=+nI.value, s=+sI.value/100, c=cv.getContext('2d'), W=cv.width, H=cv.height;
       w.querySelector('.m03-nv').textContent=n; w.querySelector('.m03-sv').textContent=sI.value+'%';
@@ -1039,9 +1039,9 @@ for qadam in range(1, 13):
       for(var k=1;k<=64;k++){ var px2=L+(R-L)*(k-1)/63, py2=B-(B-T)*Math.min(S(k,s),ymax)/ymax; if(k===1) c.moveTo(px2,py2); else c.lineTo(px2,py2); } c.stroke();
       var cx=L+(R-L)*(n-1)/63, cy=B-(B-T)*S(n,s)/ymax; c.fillStyle='#FBBF24'; c.beginPath(); c.arc(cx,cy,5,0,7); c.fill();
       c.fillStyle='#E6F4EF'; c.fillText('S('+n+') = '+S(n,s).toFixed(2)+'x', Math.min(cx+8,R-110), Math.max(cy-8,T+10));
-      c.fillStyle='#A6C3BA'; c.fillText('kesik chiziq: ideal S = N', L+6, T+12);
+      c.fillStyle='#A6C3BA'; c.fillText('虚线：理想情况 S = N', L+6, T+12);
       var tp=T1/S(n,s);
-      out.textContent='加速比 S = '+S(n,s).toFixed(2)+'x   |   vaqt: '+fmt(tp)+' (ketma-ket: '+fmt(T1)+')\n效率 E = S/N = '+(S(n,s)/n*100).toFixed(0)+'%   |   nazariy chegara 1/(1-p) = '+(s>0?(1/s).toFixed(1)+'x':'cheksiz');
+      out.textContent='加速比 S = '+S(n,s).toFixed(2)+'x   |   时间： '+fmt(tp)+' (ketma-ket: '+fmt(T1)+')\n效率 E = S/N = '+(S(n,s)/n*100).toFixed(0)+'%   |   理论上限 1/(1-p) = '+(s>0?(1/s).toFixed(1)+'x':'cheksiz');
     }
     function run(){
       if(anim) clearTimeout(anim);
@@ -1144,7 +1144,7 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
    {"s":"在map-reduce中，改变工作单元数量不应改变最终结果。","a":true,"e":"各map阶段相互独立，reduce则把结果完整合并。"}]
   </script></div>
   <div class="w-match" data-title="恶意软件及其特征"><script type="application/json">
-  [["Ransomware","文件被加密，出现勒索通知"],["Spyware","按键和屏幕被悄悄记录"],["Worm","网络流量激增，受感染数量呈指数增长"],["Troyan","打开“发票.pdf.exe”后出现后门"],["Phishing","通过假登录页面收集口令"]]
+  [["勒索软件（Ransomware）","文件被加密，出现勒索通知"],["Spyware","按键和屏幕被悄悄记录"],["Worm","网络流量激增，受感染数量呈指数增长"],["木马","打开“发票.pdf.exe”后出现后门"],["网络钓鱼（Phishing）","通过假登录页面收集口令"]]
   </script></div>
 </section>
 
@@ -1154,12 +1154,12 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
   [{"q":"电子业务与电子商务的正确关系是哪一个？","o":["电子商务是电子业务中的交易部分","它们是同义词","电子业务是电子商务中的一个部分","两者之间完全没有任何关系"],"a":0,"e":"电子业务范围更广：内部流程、供应、HR等。"},
    {"q":"关于“风险”，最正确的简化表达是哪一个？","o":["可能性 × 影响","漏洞的数量","威胁数量 + 漏洞数量","防护工具的价格"],"a":0,"e":"风险综合了威胁发生的可能性与损失大小。"},
    {"q":"修改URL中的 <code>order_id</code> 查看其他买家的订单，属于哪个OWASP类别？","o":["A01 Broken Access Control","A03 Injection","A02 Cryptographic Failures","A09 Logging Failures"],"a":0,"e":"服务器没有检查用户对该对象的权限（IDOR）。"},
-   {"q":"哪种恶意软件无需用户操作就能通过网络自我复制？","o":["Worm","Troyan","Spyware","Adware"],"a":0,"e":"蠕虫是能自我传播的程序。"},
-   {"q":"WannaCry（2017）主要利用哪个漏洞传播？","o":["Windows SMBv1漏洞（MS17-010，EternalBlue）","网页浏览器中的 XSS","Wi-Fi WPA2 zaifligi","SQL注入"],"a":0,"e":"它以蠕虫方式通过未打补丁的SMBv1服务传播。"},
+   {"q":"哪种恶意软件无需用户操作就能通过网络自我复制？","o":["Worm","木马","Spyware","Adware"],"a":0,"e":"蠕虫是能自我传播的程序。"},
+   {"q":"WannaCry（2017）主要利用哪个漏洞传播？","o":["Windows SMBv1漏洞（MS17-010，EternalBlue）","网页浏览器中的 XSS","Wi-Fi WPA2 漏洞","SQL注入"],"a":0,"e":"它以蠕虫方式通过未打补丁的SMBv1服务传播。"},
    {"q":"“双重勒索”（double extortion）是什么意思？","o":["加密文件，并以公开窃取的数据相威胁","赎金要求支付两次","两种不同的杀毒软件被关闭","两台计算机同时被感染"],"a":0,"e":"仅靠备份恢复已经不够——泄露风险依然存在。"},
    {"q":"用哪些技术防范冒用域名发送邮件？","o":["SPF、DKIM、DMARC","RAID、NAS、SAN","VLAN、STP、OSPF","JPEG、PNG、GIF"],"a":0,"e":"它们验证发件服务器和邮件签名。"},
    {"q":"若p = 0.8、N = 4，按阿姆达尔定律加速比是多少？","o":["2,5","4","3,2","5"],"a":0,"e":"1 / (0,2 + 0,8/4) = 1 / 0,4 = 2,5."},
-   {"q":"事件响应中，把受感染的服务器从网络断开属于哪个阶段？","o":["Cheklash (containment)","准备","事后分析","检测"],"a":0,"e":"阻止扩散就是遏制阶段。"},
+   {"q":"事件响应中，把受感染的服务器从网络断开属于哪个阶段？","o":["遏制（containment）","准备","事后分析","检测"],"a":0,"e":"阻止扩散就是遏制阶段。"},
    {"q":"为什么检查邮件是否为钓鱼邮件的任务很适合并行？","o":["每封邮件的评估都与其他邮件无关","邮件的大小总是完全相同","并行计算会关闭加密功能","单个处理器核心总是很慢"],"a":0,"e":"相互独立的任务（embarrassingly parallel）很容易分配给各工作单元。"}]
   </script></div>
 </section>
@@ -1405,7 +1405,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

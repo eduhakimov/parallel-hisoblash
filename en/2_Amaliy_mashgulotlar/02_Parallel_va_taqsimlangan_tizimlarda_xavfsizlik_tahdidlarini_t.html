@@ -649,10 +649,10 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Tahdid (threat)","d":"A potential event or action that may harm an asset: data theft, service disruption."},
+   {"t":"Threat","d":"A potential event or action that may harm an asset: data theft, service disruption."},
    {"t":"Vulnerability","d":"A weakness that lets a threat happen: unpatched software, a weak password, an open port, a wrong setting."},
-   {"t":"Hujum vektori","d":"The attacker's way to reach a vulnerability: network, phishing email, USB, supply chain, API."},
-   {"t":"Xavf (risk)","d":"The combination of a threat's likelihood and its impact: <code>Risk = Likelihood × Impact</code>."},
+   {"t":"Attack vector","d":"The attacker's way to reach a vulnerability: network, phishing email, USB, supply chain, API."},
+   {"t":"Risk","d":"The combination of a threat's likelihood and its impact: <code>Risk = Likelihood × Impact</code>."},
    {"t":"STRIDE","d":"A classification of threats: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege."},
    {"t":"DFD","d":"Data flow diagram: external entities, processes, stores, flows and trust boundaries."},
    {"t":"Trust boundary","d":"A line where the level of trust changes: Internet ↔ DMZ, user ↔ server, tenant ↔ tenant. Threats are often found here."},
@@ -724,8 +724,8 @@ code{color:var(--accent)}
           <g class="a02-el" data-i="1"><ellipse cx="230" cy="60" rx="60" ry="24" fill="rgba(34,227,160,.1)" stroke="#22E3A0"/><text x="230" y="58" fill="#22E3A0">API gateway</text><text x="230" y="72" fill="#A6C3BA" font-size="9">process</text></g>
           <g class="a02-el" data-i="2"><rect x="330" y="38" width="110" height="44" rx="4" fill="rgba(251,191,36,.1)" stroke="#FBBF24"/><text x="385" y="58" fill="#FBBF24">Message queue</text><text x="385" y="72" fill="#A6C3BA" font-size="9">data flow</text></g>
           <g class="a02-el" data-i="3"><ellipse cx="380" cy="150" rx="66" ry="22" fill="rgba(34,227,160,.1)" stroke="#22E3A0"/><text x="380" y="148" fill="#22E3A0">Worker nodes</text><text x="380" y="161" fill="#A6C3BA" font-size="9">process ×N</text></g>
-          <g class="a02-el" data-i="4"><rect x="330" y="214" width="110" height="44" fill="rgba(167,139,250,.1)" stroke="#A78BFA"/><text x="385" y="234" fill="#A78BFA">Event database</text><text x="385" y="248" fill="#A6C3BA" font-size="9">ombor</text></g>
-          <g class="a02-el" data-i="5"><rect x="160" y="214" width="102" height="44" fill="rgba(167,139,250,.1)" stroke="#A78BFA"/><text x="211" y="234" fill="#A78BFA">Audit log</text><text x="211" y="248" fill="#A6C3BA" font-size="9">ombor</text></g>
+          <g class="a02-el" data-i="4"><rect x="330" y="214" width="110" height="44" fill="rgba(167,139,250,.1)" stroke="#A78BFA"/><text x="385" y="234" fill="#A78BFA">Event database</text><text x="385" y="248" fill="#A6C3BA" font-size="9">storage</text></g>
+          <g class="a02-el" data-i="5"><rect x="160" y="214" width="102" height="44" fill="rgba(167,139,250,.1)" stroke="#A78BFA"/><text x="211" y="234" fill="#A78BFA">Audit log</text><text x="211" y="248" fill="#A6C3BA" font-size="9">storage</text></g>
         </g>
       </svg>
       <div>
@@ -763,7 +763,7 @@ code{color:var(--accent)}
     ];
     var list=w.querySelector('.a02-list'), sc=w.querySelector('.a02-sc'), done={}, ok=0, tot=0;
     D.forEach(function(e){ tot+=e.t.length; });
-    function score(){ sc.textContent='Ball: '+ok+' / '+tot+'  (answered: '+Object.keys(done).length+')'; if(Object.keys(done).length===tot) sc.textContent+=' — the threat model is ready!'; }
+    function score(){ sc.textContent='Score: '+ok+' / '+tot+'  (answered: '+Object.keys(done).length+')'; if(Object.keys(done).length===tot) sc.textContent+=' — the threat model is ready!'; }
     function show(i){
       [].forEach.call(w.querySelectorAll('.a02-el'),function(g){ g.classList.toggle('on',+g.getAttribute('data-i')===i); });
       var e=D[i], h='<b>'+e.n+'</b>';
@@ -782,7 +782,7 @@ code{color:var(--accent)}
   <h3>The STRIDE-per-element rule</h3>
   <p>Usually only certain STRIDE categories apply to each type of DFD element (the Microsoft approach). This rule helps to enumerate threats systematically:</p>
   <div class="table-wrap"><div class="cap">Table 2.3. Element type → applicable threat categories</div>
-  <table><thead><tr><th>Element</th><th>S is</th><th>T by</th><th>R is</th><th>I to</th><th>D. Other</th><th>E and</th></tr></thead><tbody>
+  <table><thead><tr><th>Element</th><th>S</th><th>T</th><th>R</th><th>I</th><th>D</th><th>E</th></tr></thead><tbody>
     <tr><td>External entity</td><td>✓</td><td></td><td>✓</td><td></td><td></td><td></td></tr>
     <tr><td>Process</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
     <tr><td>Data store</td><td></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
@@ -842,7 +842,7 @@ print("Jami tekshiriladigan tahdidlar:", jami)
 XAVFLI = {21, 23, 445, 3389, 6379, 9200, 27017}
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nweb01 80,443,22\ndb01 5432,6379\nold01 23,21,445","out":"web01: ok\ndb01: XAVF 6379\nold01: XAVF 21,23,445\nXavfli portlar jami: 4"},{"in":"2\na 3389\nb 9200,27017,9200","out":"a: XAVF 3389\nb: XAVF 9200,27017\nXavfli portlar jami: 3","nom":"takror port bir marta"},{"in":"1\nsafe 443","out":"safe: ok\nXavfli portlar jami: 0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nweb01 80,443,22\ndb01 5432,6379\nold01 23,21,445","out":"web01: ok\ndb01: XAVF 6379\nold01: XAVF 21,23,445\nXavfli portlar jami: 4"},{"in":"2\na 3389\nb 9200,27017,9200","out":"a: XAVF 3389\nb: XAVF 9200,27017\nXavfli portlar jami: 3","nom":"duplicate port only once"},{"in":"1\nsafe 443","out":"safe: ok\nXavfli portlar jami: 0"}]</script>
   <script type="text/plain" class="yechim">
 XAVFLI = {21, 23, 445, 3389, 6379, 9200, 27017}
 n = int(input())
@@ -887,8 +887,8 @@ print("Xavfli portlar jami:", jami)
   <script>
   (function(){
     var w=document.getElementById('a02-cvss'); if(!w) return;
-    var MET=[['AV','Hujum vektori',[['N','Network'],['A','Adjacent network'],['L','Mahalliy'],['P','Physical']]],['AC','Murakkablik',[['L','Past'],['H','Yuqori']]],
-      ['PR','Privileges needed',[['N','No'],['L','Past'],['H','Yuqori']]],['UI','Foydalanuvchi ishtiroki',[['N','No'],['R','Required']]],['S','Scope',[['U','Does not change'],['C','Changed']]],
+    var MET=[['AV','Attack vector',[['N','Network'],['A','Adjacent network'],['L','Mahalliy'],['P','Physical']]],['AC','Murakkablik',[['L','Past'],['H','Yuqori']]],
+      ['PR','Privileges needed',[['N','No'],['L','Past'],['H','Yuqori']]],['UI','User interaction',[['N','No'],['R','Required']]],['S','Scope',[['U','Does not change'],['C','Changed']]],
       ['C','Confidentiality',[['H','Yuqori'],['L','Past'],['N','No']]],['I','Yaxlitlik',[['H','Yuqori'],['L','Past'],['N','No']]],['A','Mavjudlik',[['H','Yuqori'],['L','Past'],['N','No']]]];
     var g=w.querySelector('.a02-cg'), sel={};
     MET.forEach(function(m){ var l=document.createElement('label'); l.textContent=m[1]+' ('+m[0]+')'; var s=document.createElement('select');
@@ -913,8 +913,8 @@ print("Xavfli portlar jami:", jami)
 
   <div class="w-trials" data-title="Try it in the calculator: predict first"><script type="application/json">
   [{"t":"From network to physical","task":"<p>Choose the “Unauthenticated remote code execution” preset, then change AV from N to P (physical).</p>","predict":{"q":"How does the score change?","o":["It falls from 9.8 to 6.8","Does not change","It rises to 10","They drop to 0"],"a":0},"result":"6.8 (Medium)","why":"If physical access is required, exploitation becomes far less likely: the AV coefficient drops from 0.85 to 0.2."},
-   {"t":"Scope change","task":"<p>Take the RCE preset again and change S from U to C.</p>","predict":{"q":"Natija?","o":["10,0","9,8","8,1","7,5"],"a":0},"result":"10,0 (Kritik)","why":"If a vulnerability affects things beyond its own component (for example, from a container to the host), the scope changes and the score rises."},
-   {"t":"Availability only","task":"<p>Choose the “Remote DoS” preset.</p>","predict":{"q":"Severity category?","o":["Yuqori (7,5)","Kritik","Past","Medium"],"a":0},"result":"7,5 (Yuqori)","why":"C and I are not affected, but the service can be stopped from the network without authentication — serious for availability."}]
+   {"t":"Scope change","task":"<p>Take the RCE preset again and change S from U to C.</p>","predict":{"q":"Result?","o":["10,0","9,8","8,1","7,5"],"a":0},"result":"10.0 (Critical)","why":"If a vulnerability affects things beyond its own component (for example, from a container to the host), the scope changes and the score rises."},
+   {"t":"Availability only","task":"<p>Choose the “Remote DoS” preset.</p>","predict":{"q":"Severity category?","o":["High (7.5)","Critical","Low","Medium"],"a":0},"result":"7.5 (High)","why":"C and I are not affected, but the service can be stopped from the network without authentication — serious for availability."}]
   </script></div>
 
   <div class="w-py" id="py-4" data-title="4. Score from a CVSS vector" data-desc="A CVSS v3.1 vector on one line (for example, AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H). Compute the score and output «X.X Toifa» (Toifa, category: Yo‘q, Past, O‘rta, Yuqori, Kritik). Formula: ISS = 1−(1−C)(1−I)(1−A); for S:U Impact = 6.42·ISS, for S:C 7.52·(ISS−0.029) − 3.25·(ISS−0.02)^15; Expl = 8.22·AV·AC·PR·UI; 0 if Impact ≤ 0; otherwise roundup(min(Impact+Expl, 10)) (for S:C the sum is multiplied by 1.08). The coefficients and roundup are given in the code." data-stdin="AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">
@@ -935,7 +935,7 @@ CIA = {"H": 0.56, "L": 0.22, "N": 0.0}
 m = dict(q.split(":") for q in input().split("/"))
 # ballni hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H","out":"9.8 Kritik"},{"in":"AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N","out":"6.1 O‘rta","nom":"XSS, ko‘lam o‘zgaradi"},{"in":"AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H","out":"7.8 Yuqori"},{"in":"AV:P/AC:H/PR:H/UI:R/S:U/C:L/I:N/A:N","out":"1.6 Past"},{"in":"AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:N","out":"0.0 Yo‘q","nom":"ta’sir yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H","out":"9.8 Kritik"},{"in":"AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N","out":"6.1 O‘rta","nom":"XSS, scope changes"},{"in":"AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H","out":"7.8 Yuqori"},{"in":"AV:P/AC:H/PR:H/UI:R/S:U/C:L/I:N/A:N","out":"1.6 Past"},{"in":"AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:N","out":"0.0 Yo‘q","nom":"no impact"}]</script>
   <script type="text/plain" class="yechim">
 import math
 
@@ -995,7 +995,7 @@ print(f"{s:.1f} {t}")
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nDDoS;4;4\nLog o‘zgartirish;2;5\nCookie o‘g‘irlash;3;3\nFizik o‘g‘irlik;1;3","out":"DDoS: 16 (Kritik)\nLog o‘zgartirish: 10 (Yuqori)\nCookie o‘g‘irlash: 9 (O‘rta)\nFizik o‘g‘irlik: 3 (Past)"},{"in":"3\nA;2;2\nB;5;3\nC;3;5","out":"B: 15 (Kritik)\nC: 15 (Kritik)\nA: 4 (Past)","nom":"teng xavf — kiritilish tartibi"},{"in":"2\nX;1;5\nY;5;1","out":"X: 5 (O‘rta)\nY: 5 (O‘rta)"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nDDoS;4;4\nLog o‘zgartirish;2;5\nCookie o‘g‘irlash;3;3\nFizik o‘g‘irlik;1;3","out":"DDoS: 16 (Kritik)\nLog o‘zgartirish: 10 (Yuqori)\nCookie o‘g‘irlash: 9 (O‘rta)\nFizik o‘g‘irlik: 3 (Past)"},{"in":"3\nA;2;2\nB;5;3\nC;3;5","out":"B: 15 (Kritik)\nC: 15 (Kritik)\nA: 4 (Past)","nom":"equal risk — input order"},{"in":"2\nX;1;5\nY;5;1","out":"X: 5 (O‘rta)\nY: 5 (O‘rta)"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 reestr = []
@@ -1022,7 +1022,7 @@ n = int(input())
 yozuvlar = [input().split() for _ in range(n)]
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"7\nsrv1 10.1.1.1 aziz FAIL\nsrv2 10.1.1.2 aziz FAIL\nsrv3 10.1.1.3 aziz FAIL\nsrv1 10.1.1.4 malika FAIL\nsrv2 10.1.1.1 aziz FAIL\nsrv3 10.2.2.2 malika OK\nsrv1 10.1.1.5 aziz FAIL\n3","out":"aziz: 4 ta IP"},{"in":"4\na 1.1.1.1 u1 FAIL\nb 2.2.2.2 u1 FAIL\nc 1.1.1.1 u2 FAIL\nd 3.3.3.3 u2 FAIL\n2","out":"u1: 2 ta IP\nu2: 2 ta IP"},{"in":"3\na 1.1.1.1 x FAIL\nb 1.1.1.1 x FAIL\nc 1.1.1.1 x FAIL\n2","out":"Hujum aniqlanmadi","nom":"bitta IP — purkash emas"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7\nsrv1 10.1.1.1 aziz FAIL\nsrv2 10.1.1.2 aziz FAIL\nsrv3 10.1.1.3 aziz FAIL\nsrv1 10.1.1.4 malika FAIL\nsrv2 10.1.1.1 aziz FAIL\nsrv3 10.2.2.2 malika OK\nsrv1 10.1.1.5 aziz FAIL\n3","out":"aziz: 4 ta IP"},{"in":"4\na 1.1.1.1 u1 FAIL\nb 2.2.2.2 u1 FAIL\nc 1.1.1.1 u2 FAIL\nd 3.3.3.3 u2 FAIL\n2","out":"u1: 2 ta IP\nu2: 2 ta IP"},{"in":"3\na 1.1.1.1 x FAIL\nb 1.1.1.1 x FAIL\nc 1.1.1.1 x FAIL\n2","out":"Hujum aniqlanmadi","nom":"a single IP — not spraying"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 yozuvlar = [input().split() for _ in range(n)]
@@ -1040,7 +1040,7 @@ else:
   </script></div>
 
   <div class="w-match" data-title="Threat → the property mainly harmed"><script type="application/json">
-  [["The event database backup was left open","Confidentiality"],["A compromised worker returns a fake result","Yaxlitlik"],["A botnet floods the API gateway","Mavjudlik"],["Admin actions are not written to the log","Non-repudiation"],["Breakout from a container to the host","Avtorizatsiya (imtiyoz)"]]
+  [["The event database backup was left open","Confidentiality"],["A compromised worker returns a fake result","Integrity"],["A botnet floods the API gateway","Availability"],["Admin actions are not written to the log","Non-repudiation"],["Breakout from a container to the host","Authorization (privilege)"]]
   </script></div>
 </section>
 
@@ -1050,11 +1050,11 @@ else:
 
   <div class="table-wrap"><div class="cap">Table 2.6. Protection plan for UniLog (sample)</div>
   <table><thead><tr><th>Threat</th><th>STRIDE</th><th>Countermeasure</th><th>Type</th></tr></thead><tbody>
-    <tr><td>Forged JWT</td><td>S is</td><td>mandatory verification of signature and expiry, key rotation</td><td>prevention</td></tr>
-    <tr><td>DDoS</td><td>D. Other</td><td>rate limiting, CDN/WAF, autoscaling</td><td>prevention + response</td></tr>
-    <tr><td>Compromised worker</td><td>T by</td><td>random redundant computation, signing of results</td><td>detection</td></tr>
-    <tr><td>Channel eavesdropping</td><td>I to</td><td>TLS 1.3, mTLS</td><td>prevention</td></tr>
-    <tr><td>Container escape</td><td>E and</td><td>rootless container, seccomp/AppArmor, patches</td><td>prevention</td></tr>
+    <tr><td>Forged JWT</td><td>S</td><td>mandatory verification of signature and expiry, key rotation</td><td>prevention</td></tr>
+    <tr><td>DDoS</td><td>D</td><td>rate limiting, CDN/WAF, autoscaling</td><td>prevention + response</td></tr>
+    <tr><td>Compromised worker</td><td>T</td><td>random redundant computation, signing of results</td><td>detection</td></tr>
+    <tr><td>Channel eavesdropping</td><td>I</td><td>TLS 1.3, mTLS</td><td>prevention</td></tr>
+    <tr><td>Container escape</td><td>E</td><td>rootless container, seccomp/AppArmor, patches</td><td>prevention</td></tr>
     <tr><td>Log tampering</td><td>T, R</td><td>append-only log, hash chain, real-time forwarding to SIEM</td><td>detection</td></tr>
   </tbody></table></div>
 
@@ -1067,7 +1067,7 @@ c = int(input())
 n = int(input())
 f = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"20000\n50\n100000\n4\n70","out":"Trafik: 300000 so‘rov/s\nBardosh beradi"},{"in":"20000\n50\n100000\n2\n70","out":"Trafik: 300000 so‘rov/s\nYetarli emas: kamida 3 replika kerak"},{"in":"100000\n20\n150000\n5\n90","out":"Trafik: 200000 so‘rov/s\nBardosh beradi"},{"in":"50000\n30\n40000\n3\n0","out":"Trafik: 1500000 so‘rov/s\nYetarli emas: kamida 38 replika kerak","nom":"filtrsiz"}]</script>
+  <script type="application/json" class="testlar">[{"in":"20000\n50\n100000\n4\n70","out":"Trafik: 300000 so‘rov/s\nBardosh beradi"},{"in":"20000\n50\n100000\n2\n70","out":"Trafik: 300000 so‘rov/s\nYetarli emas: kamida 3 replika kerak"},{"in":"100000\n20\n150000\n5\n90","out":"Trafik: 200000 so‘rov/s\nBardosh beradi"},{"in":"50000\n30\n40000\n3\n0","out":"Trafik: 1500000 so‘rov/s\nYetarli emas: kamida 38 replika kerak","nom":"unfiltered"}]</script>
   <script type="text/plain" class="yechim">
 import math
 B = int(input())
@@ -1110,7 +1110,7 @@ else:
 n = int(input())
 # davom ettiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"4\nDDoS;4;4;75\nSoxta JWT;3;5;90\nZararlangan ishchi;2;5;40\nKanalni tinglash;3;4;95","out":"Zararlangan ishchi: 10 -> 6.0\nDDoS: 16 -> 4.0\nSoxta JWT: 15 -> 1.5\nKanalni tinglash: 12 -> 0.6\nQabul qilinadigan: 3/4\nUstuvor: Zararlangan ishchi"},{"in":"2\nA;5;5;0\nB;1;1;0","out":"A: 25 -> 25.0\nB: 1 -> 1.0\nQabul qilinadigan: 1/2\nUstuvor: A","nom":"chorasiz"},{"in":"2\nX;2;2;50\nY;4;1;50","out":"X: 4 -> 2.0\nY: 4 -> 2.0\nQabul qilinadigan: 2/2\nUstuvor: X","nom":"teng qoldiq"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4\nDDoS;4;4;75\nSoxta JWT;3;5;90\nZararlangan ishchi;2;5;40\nKanalni tinglash;3;4;95","out":"Zararlangan ishchi: 10 -> 6.0\nDDoS: 16 -> 4.0\nSoxta JWT: 15 -> 1.5\nKanalni tinglash: 12 -> 0.6\nQabul qilinadigan: 3/4\nUstuvor: Zararlangan ishchi"},{"in":"2\nA;5;5;0\nB;1;1;0","out":"A: 25 -> 25.0\nB: 1 -> 1.0\nQabul qilinadigan: 1/2\nUstuvor: A","nom":"chorasiz"},{"in":"2\nX;2;2;50\nY;4;1;50","out":"X: 4 -> 2.0\nY: 4 -> 2.0\nQabul qilinadigan: 2/2\nUstuvor: X","nom":"equal remainder"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 t = []
@@ -1134,7 +1134,7 @@ print("Ustuvor:", t[0][0])
   [{"q":"“An attacker deleted their own entries in the audit log” — in STRIDE this is mainly:","o":["Tampering (and hence Repudiation)","Spoofing","Information disclosure","Elevation of privilege"],"a":0,"e":"Altering the log is T; as a result the action cannot be proven, which is R."},
    {"q":"By the STRIDE-per-element rule, which categories apply to a data flow?","o":["T, I, D","S, R","S, T, R, I, D, E","T, R, I, D"],"a":0,"e":"Data in a flow can be altered, read or interrupted."},
    {"q":"The CVSS v3.1 score of the vector AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H:","o":["9,8","10,0","7,5","8,8"],"a":0,"e":"Classic unauthenticated remote code execution."},
-   {"q":"If L = 3 and I = 4, the risk level (Table 2.5) is:","o":["Yuqori (12)","Medium","Kritik","Past"],"a":0,"e":"12 — in the 10–14 range."},
+   {"q":"If L = 3 and I = 4, the risk level (Table 2.5) is:","o":["High (12)","Medium","Critical","Low"],"a":0,"e":"12 — in the 10–14 range."},
    {"q":"When can a password spraying attack be detected?","o":["When logs of all nodes are merged and different IPs are counted per login","By looking at the log of one server","Only at the firewall","With an antivirus"],"a":0,"e":"The trace on each node is tiny; it shows only through correlation."}]
   </script></div>
 </section>
@@ -1162,7 +1162,7 @@ print("Ustuvor:", t[0][0])
     <li>Describe how the system’s IDS/IPS and SIEM work in <b>parallel</b>: sensors, partitioning of streams, correlation nodes; as in task 6, show which distributed attack only correlation can catch.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["University HEMIS portal and its distributed database","Mobile banking app and microservices","City “smart traffic light” network (IoT nodes)","Online exam platform (with proctoring)","A medical centre's cloud electronic record system","Taxi booking service (driver and passenger apps)","A provider's DNS server cluster","Kriptovalyuta birjasi","Government services portal (login by ID)","Corporate email and document exchange","Surveillance cameras and central storage","Scientific GPU cluster (students' jobs)"]
+  ["University HEMIS portal and its distributed database","Mobile banking app and microservices","City “smart traffic light” network (IoT nodes)","Online exam platform (with proctoring)","A medical centre's cloud electronic record system","Taxi booking service (driver and passenger apps)","A provider's DNS server cluster","Cryptocurrency exchange","Government services portal (login by ID)","Corporate email and document exchange","Surveillance cameras and central storage","Scientific GPU cluster (students' jobs)"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1383,7 +1383,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

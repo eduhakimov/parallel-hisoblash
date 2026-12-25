@@ -654,10 +654,10 @@ code{color:var(--accent)}
    {"t":"Cloud broker","d":"An intermediary between users and providers that selects, combines, distributes and manages services (a role in NIST SP 500-292)."},
    {"t":"Multi-tenancy","d":"Resources of different organisations (tenants) working side by side, isolated, on one physical infrastructure."},
    {"t":"Data residency","d":"A requirement about which country's territory data must be physically stored in; jurisdiction is which state's laws apply."},
-   {"t":"Federativ identifikatsiya","d":"Other providers accepting an assertion issued by one organisation's identity provider (IdP) (SAML 2.0, OpenID Connect)."},
+   {"t":"Federated identity","d":"Other providers accepting an assertion issued by one organisation's identity provider (IdP) (SAML 2.0, OpenID Connect)."},
    {"t":"Multi-objective optimisation (MOO)","d":"The problem of optimising several, often conflicting, objective functions at once (risk, price, latency)."},
-   {"t":"Pareto dominatsiyasi","d":"Solution A dominates B if A is no worse than B on all criteria and better on at least one."},
-   {"t":"Pareto fronti","d":"The set of solutions that no other solution dominates: to improve one criterion you must worsen another."},
+   {"t":"Pareto dominance","d":"Solution A dominates B if A is no worse than B on all criteria and better on at least one."},
+   {"t":"Pareto front","d":"The set of solutions that no other solution dominates: to improve one criterion you must worsen another."},
    {"t":"Scalarisation (weighted sum)","d":"Normalising several criteria and combining them into one number with weights: F = Σ wᵢ·fᵢ. Simple, but it cannot find the concave part of the front."},
    {"t":"Brewer–Nash model (“Chinese Wall”)","d":"An access control model (1989) that puts a wall between the data of organisations with conflicting interests (competitors)."}
   ]
@@ -687,8 +687,8 @@ code{color:var(--accent)}
           <rect x="14" y="160" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="181">Shop</text>
           <rect x="14" y="220" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="241">Insurance</text>
           <rect x="196" y="90" width="150" height="110" rx="12" fill="rgba(34,227,160,.08)" stroke="#22E3A0"/>
-          <text x="271" y="114" fill="#22E3A0">Federation</text><text x="271" y="130" fill="#22E3A0">brokeri</text>
-          <text x="271" y="152" font-size="10" fill="#A6C3BA">allocation</text><text x="271" y="166" font-size="10" fill="#A6C3BA">SLA monitoring</text><text x="271" y="180" font-size="10" fill="#A6C3BA">siyosatlar</text>
+          <text x="271" y="114" fill="#22E3A0">Federation</text><text x="271" y="130" fill="#22E3A0">broker</text>
+          <text x="271" y="152" font-size="10" fill="#A6C3BA">allocation</text><text x="271" y="166" font-size="10" fill="#A6C3BA">SLA monitoring</text><text x="271" y="180" font-size="10" fill="#A6C3BA">policies</text>
           <rect x="196" y="236" width="150" height="40" rx="10" fill="#0D171C" stroke="#A78BFA"/><text x="271" y="253" fill="#A78BFA">Federated IdP</text><text x="271" y="267" font-size="10" fill="#A6C3BA">SAML / OIDC</text>
           <rect x="420" y="24" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="48" fill="#38BDF8">P1 — local data center</text><text x="560" y="70" font-size="10" fill="#A6C3BA">cheap · close (low latency) · Uzbekistan</text>
           <rect x="420" y="114" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="138" fill="#38BDF8">P2 — global public cloud</text><text x="560" y="160" font-size="10" fill="#A6C3BA">strong protection · far · foreign jurisdiction</text>
@@ -770,7 +770,7 @@ for _ in range(n):
     T.append((nom, sinf, int(talab), uz == "ha", prov))
 # tekshiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nBank moliya 4 ha P3\nKlinika tibbiyot 3 ha P1\nDokon savdo 2 yoq P2\nSugurta moliya 3 yoq P3","out":"DEVOR: Bank va Sugurta\nBuzilishlar: 1","nom":"raqobatchilar bir provayderda"},{"in":"3\nBank moliya 4 ha P2\nKlinika tibbiyot 4 ha P1\nDokon savdo 2 yoq P1","out":"REZIDENTLIK: Bank\nISHONCH: Klinika\nBuzilishlar: 2","nom":"ishonch va rezidentlik"},{"in":"2\nA moliya 3 yoq P2\nB moliya 3 yoq P1","out":"Taqsimot xavfsiz\nBuzilishlar: 0","nom":"hammasi joyida"},{"in":"3\nX savdo 5 ha P1\nY savdo 1 yoq P1\nZ savdo 1 yoq P1","out":"ISHONCH: X\nDEVOR: X va Y\nDEVOR: X va Z\nDEVOR: Y va Z\nBuzilishlar: 4","nom":"uch raqobatchi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nBank moliya 4 ha P3\nKlinika tibbiyot 3 ha P1\nDokon savdo 2 yoq P2\nSugurta moliya 3 yoq P3","out":"DEVOR: Bank va Sugurta\nBuzilishlar: 1","nom":"competitors at one provider"},{"in":"3\nBank moliya 4 ha P2\nKlinika tibbiyot 4 ha P1\nDokon savdo 2 yoq P1","out":"REZIDENTLIK: Bank\nISHONCH: Klinika\nBuzilishlar: 2","nom":"trust and residency"},{"in":"2\nA moliya 3 yoq P2\nB moliya 3 yoq P1","out":"Taqsimot xavfsiz\nBuzilishlar: 0","nom":"all is well"},{"in":"3\nX savdo 5 ha P1\nY savdo 1 yoq P1\nZ savdo 1 yoq P1","out":"ISHONCH: X\nDEVOR: X va Y\nDEVOR: X va Z\nDEVOR: Y va Z\nBuzilishlar: 4","nom":"three competitors"}]</script>
   <script type="text/plain" class="yechim">
 P = {"P1": (3, "UZ"), "P2": (5, "XO"), "P3": (4, "UZ")}
 n = int(input())
@@ -852,7 +852,7 @@ print("Buzilishlar:", len(buz))
   (function(){
     var w=document.getElementById('m09-pf'); if(!w) return;
     var D=[[20,85,40],[28,60,55],[40,50,30],[50,30,70],[70,18,45],[95,10,25],[30,75,20],[35,70,35],[45,62,25],[52,55,15],[60,40,50],[65,48,22],[75,35,30],[80,25,60],[85,30,18],[90,22,40],[100,15,35],[55,65,28],[42,80,12],[25,92,30],[68,58,20],[98,28,15],[33,64,45],[78,20,55]];
-    var NM=['price (million soum)','xavf (ball)','latency (ms)'], sel=-1;
+    var NM=['price (million soum)','risk (score)','latency (ms)'], sel=-1;
     function q(s){return w.querySelector(s);}
     function dom(a,b,ix){ var le=true, lt=false; ix.forEach(function(k){ if(a[k]>b[k]) le=false; if(a[k]<b[k]) lt=true; }); return le&&lt; }
     function front(ix){ return D.map(function(p,i){ return !D.some(function(o){return dom(o,p,ix);}); }); }
@@ -879,9 +879,9 @@ print("Buzilishlar:", len(buz))
       q('.m09-plot').innerHTML=h;
       var fl=[]; f.forEach(function(v,i){ if(v) fl.push(i+1); });
       var c3=f3.filter(Boolean).length;
-      var t='Pareto fronti ('+NM[X].split(' ')[0]+(X!==Y?' – '+NM[Y].split(' ')[0]:'')+'): '+fl.length+' plans\n  '+fl.join(', ')+'\nWeighted sum choice: Plan '+(best+1)+' ('+D[best].join(' / ')+')\nPareto by 3 criteria: '+c3+' plans';
+      var t='Pareto front ('+NM[X].split(' ')[0]+(X!==Y?' – '+NM[Y].split(' ')[0]:'')+'): '+fl.length+' plans\n  '+fl.join(', ')+'\nWeighted sum choice: Plan '+(best+1)+' ('+D[best].join(' / ')+')\nPareto by 3 criteria: '+c3+' plans';
       if(sel>=0){ var dl=[]; D.forEach(function(o,i){ if(dom(o,D[sel],ix)) dl.push(i+1); });
-        t+='\n\nReja '+(sel+1)+': narx '+D[sel][0]+', xavf '+D[sel][1]+', latency '+D[sel][2]+'\n'+(dl.length?'Dominating plans (red): '+dl.join(', '):'No plan dominates it — Pareto-optimal'); }
+        t+='\n\nReja '+(sel+1)+': price '+D[sel][0]+', risk '+D[sel][1]+', latency '+D[sel][2]+'\n'+(dl.length?'Dominating plans (red): '+dl.join(', '):'No plan dominates it — Pareto-optimal'); }
       q('.m09-info').textContent=t;
     }
     q('.m09-plot').addEventListener('click',function(e){ var c=e.target.closest('circle[data-i]'); sel=c?+c.getAttribute('data-i'):-1; draw(); });
@@ -892,8 +892,8 @@ print("Buzilishlar:", len(buz))
 
   <div class="w-trials" data-title="Experiment in the lab"><script type="application/json">
   [{"t":"How many plans are on the front?","task":"<p>Axes: price – risk. Count the green points.</p>","predict":{"q":"How many of the 24 plans are Pareto-optimal?","o":["6 ta","24 ta","1 ta","12 ta"],"a":0},"result":"6 ta: 1, 2, 3, 4, 5, 6.","why":"For each of the other 18 plans there is another one no worse in price or risk. The decision maker chooses from just 6 options — the analysis is 4 times simpler."},
-   {"t":"Concave point","task":"<p>Drag the weight slider slowly from 0 to 100 and note which plans the orange ring lands on.</p>","predict":{"q":"Is plan 3 (price 40, risk 50) ever chosen?","o":["No — although it is on the front, a weighted sum never picks it","Ha, vazn 0.5 da","Ha, vazn 1.0 da","It is always chosen"],"a":0},"result":"Plan 3 is never chosen.","why":"Plan 3 lies above the straight line joining plans 2 and 4, in the <b>concave</b> (unsupported) part of the front. A weighted sum finds only points on the convex hull of the front. Such solutions need the ε-constraint method or evolutionary algorithms."},
-   {"t":"A third criterion","task":"<p>Change the Y axis to “latency”. The data shows the Pareto count for 3 criteria.</p>","predict":{"q":"As the number of criteria grows, the number of Pareto-optimal plans usually…","o":["grows","kamayadi","It does not change","drops to zero"],"a":0},"result":"With 3 criteria there are more Pareto plans than with 2.","why":"The more criteria, the more plans “win” in some respect, so dominating gets harder. In many-criteria problems the front becomes very large and extra methods (TOPSIS, priorities) are needed to choose."}]
+   {"t":"Concave point","task":"<p>Drag the weight slider slowly from 0 to 100 and note which plans the orange ring lands on.</p>","predict":{"q":"Is plan 3 (price 40, risk 50) ever chosen?","o":["No — although it is on the front, a weighted sum never picks it","Yes, at weight 0.5","Yes, at weight 1.0","It is always chosen"],"a":0},"result":"Plan 3 is never chosen.","why":"Plan 3 lies above the straight line joining plans 2 and 4, in the <b>concave</b> (unsupported) part of the front. A weighted sum finds only points on the convex hull of the front. Such solutions need the ε-constraint method or evolutionary algorithms."},
+   {"t":"A third criterion","task":"<p>Change the Y axis to “latency”. The data shows the Pareto count for 3 criteria.</p>","predict":{"q":"As the number of criteria grows, the number of Pareto-optimal plans usually…","o":["grows","it decreases","It does not change","drops to zero"],"a":0},"result":"With 3 criteria there are more Pareto plans than with 2.","why":"The more criteria, the more plans “win” in some respect, so dominating gets harder. In many-criteria problems the front becomes very large and extra methods (TOPSIS, priorities) are needed to choose."}]
   </script></div>
 
   <h3>Map of methods</h3>
@@ -918,7 +918,7 @@ def dominatsiya(a, b):
     # a b ni dominatsiya qiladimi?
     pass
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nR1 30 40 20\nR2 20 50 25\nR3 35 45 30\nR4 20 50 20\nR5 50 10 40","out":"R1 R4 R5\nPareto: 3/5","nom":"namuna"},{"in":"3\nA 1 1 1\nB 1 1 1\nC 2 2 2","out":"A B\nPareto: 2/3","nom":"teng nuqtalar bir-birini dominatsiya qilmaydi"},{"in":"4\nX 1 9 5\nY 9 1 5\nZ 5 5 1\nW 6 6 6","out":"X Y Z\nPareto: 3/4","nom":"uch xil murosa"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nR1 30 40 20\nR2 20 50 25\nR3 35 45 30\nR4 20 50 20\nR5 50 10 40","out":"R1 R4 R5\nPareto: 3/5","nom":"example"},{"in":"3\nA 1 1 1\nB 1 1 1\nC 2 2 2","out":"A B\nPareto: 2/3","nom":"equal points do not dominate each other"},{"in":"4\nX 1 9 5\nY 9 1 5\nZ 5 5 1\nW 6 6 6","out":"X Y Z\nPareto: 3/4","nom":"three kinds of trade-off"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 R = []
@@ -978,7 +978,7 @@ def dekod(idx):
 # ruxsat(x), baho(x), front(nuqtalar) funksiyalarini yozing,
 # so'ng oraliqlarni ishchilarga bo'ling va lokal frontlarni birlashtiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"1","out":"ishchi 1: 81 variant, 12 ruxsat, lokal front 5\nGlobal Pareto fronti:\n  narx=146 xavf=30 -> Xususiy Mahalliy Mahalliy Mahalliy\n  narx=158 xavf=26 -> Xususiy Mahalliy Mahalliy Global\n  narx=170 xavf=22 -> Xususiy Mahalliy Global Mahalliy\n  narx=182 xavf=18 -> Xususiy Mahalliy Global Global\n  narx=206 xavf=16 -> Xususiy Xususiy Global Global","nom":"bitta ishchi"},{"in":"2","out":"ishchi 1: 41 variant, 9 ruxsat, lokal front 4\nishchi 2: 40 variant, 3 ruxsat, lokal front 1\nGlobal Pareto fronti:\n  narx=146 xavf=30 -> Xususiy Mahalliy Mahalliy Mahalliy\n  narx=158 xavf=26 -> Xususiy Mahalliy Mahalliy Global\n  narx=170 xavf=22 -> Xususiy Mahalliy Global Mahalliy\n  narx=182 xavf=18 -> Xususiy Mahalliy Global Global\n  narx=206 xavf=16 -> Xususiy Xususiy Global Global","nom":"ikki ishchi"},{"in":"4","out":"ishchi 1: 21 variant, 5 ruxsat, lokal front 3\nishchi 2: 21 variant, 4 ruxsat, lokal front 2\nishchi 3: 21 variant, 3 ruxsat, lokal front 1\nishchi 4: 18 variant, 0 ruxsat, lokal front 0\nGlobal Pareto fronti:\n  narx=146 xavf=30 -> Xususiy Mahalliy Mahalliy Mahalliy\n  narx=158 xavf=26 -> Xususiy Mahalliy Mahalliy Global\n  narx=170 xavf=22 -> Xususiy Mahalliy Global Mahalliy\n  narx=182 xavf=18 -> Xususiy Mahalliy Global Global\n  narx=206 xavf=16 -> Xususiy Xususiy Global Global","nom":"to‘rt ishchi — front o‘zgarmaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1","out":"ishchi 1: 81 variant, 12 ruxsat, lokal front 5\nGlobal Pareto fronti:\n  narx=146 xavf=30 -> Xususiy Mahalliy Mahalliy Mahalliy\n  narx=158 xavf=26 -> Xususiy Mahalliy Mahalliy Global\n  narx=170 xavf=22 -> Xususiy Mahalliy Global Mahalliy\n  narx=182 xavf=18 -> Xususiy Mahalliy Global Global\n  narx=206 xavf=16 -> Xususiy Xususiy Global Global","nom":"one worker"},{"in":"2","out":"ishchi 1: 41 variant, 9 ruxsat, lokal front 4\nishchi 2: 40 variant, 3 ruxsat, lokal front 1\nGlobal Pareto fronti:\n  narx=146 xavf=30 -> Xususiy Mahalliy Mahalliy Mahalliy\n  narx=158 xavf=26 -> Xususiy Mahalliy Mahalliy Global\n  narx=170 xavf=22 -> Xususiy Mahalliy Global Mahalliy\n  narx=182 xavf=18 -> Xususiy Mahalliy Global Global\n  narx=206 xavf=16 -> Xususiy Xususiy Global Global","nom":"two workers"},{"in":"4","out":"ishchi 1: 21 variant, 5 ruxsat, lokal front 3\nishchi 2: 21 variant, 4 ruxsat, lokal front 2\nishchi 3: 21 variant, 3 ruxsat, lokal front 1\nishchi 4: 18 variant, 0 ruxsat, lokal front 0\nGlobal Pareto fronti:\n  narx=146 xavf=30 -> Xususiy Mahalliy Mahalliy Mahalliy\n  narx=158 xavf=26 -> Xususiy Mahalliy Mahalliy Global\n  narx=170 xavf=22 -> Xususiy Mahalliy Global Mahalliy\n  narx=182 xavf=18 -> Xususiy Mahalliy Global Global\n  narx=206 xavf=16 -> Xususiy Xususiy Global Global","nom":"four workers — the front does not change"}]</script>
   <script type="text/plain" class="yechim">
 K = int(input())
 P = [("Mahalliy", 3, 10, "UZ"), ("Global", 5, 16, "XO"), ("Xususiy", 4, 22, "UZ")]
@@ -1077,14 +1077,14 @@ for narx, xavf, t in umumiy:
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 9"><script type="application/json">
   [{"q":"What mainly distinguishes a federated cloud from multi-cloud?","o":["Providers share resources and identity under agreements","Only one single provider is used","There are only private servers","Not connected to the Internet"],"a":0,"e":"In multi-cloud the providers are independent; in a federation they are interconnected."},
-   {"q":"Which role in the NIST cloud architecture selects, combines and distributes services?","o":["Broker","Auditor","Tashuvchi (carrier)","Consumer"],"a":0,"e":"The cloud broker is the intermediary."},
+   {"q":"Which role in the NIST cloud architecture selects, combines and distributes services?","o":["Broker","Auditor","Carrier","Consumer"],"a":0,"e":"The cloud broker is the intermediary."},
    {"q":"Which model is behind not placing two competing banks on the same host?","o":["Brewer–Nash (“Chinese Wall”)","Bell–LaPadula","Biba","RBAC"],"a":0,"e":"A wall between conflict-of-interest classes."},
    {"q":"A = (risk 3, price 7), B = (risk 3, price 9). Which statement is true?","o":["A dominates B","B dominates A","They are not comparable","Both are dominated"],"a":0,"e":"Risk is equal, and A is better on price."},
    {"q":"The main drawback of the weighted sum method?","o":["It cannot find solutions in the concave part of the Pareto front","Very slow","It works with only one criterion","Constraints cannot be applied"],"a":0,"e":"It gives only points on the convex hull."},
-   {"q":"The criteria are in different units (million soum, ms, points). What must be done before adding them?","o":["Normallashtirish","Rounding","Sorting","Encryption"],"a":0,"e":"Otherwise a criterion with large numbers overwhelms the others."},
+   {"q":"The criteria are in different units (million soum, ms, points). What must be done before adding them?","o":["Normalization","Rounding","Sorting","Encryption"],"a":0,"e":"Otherwise a criterion with large numbers overwhelms the others."},
    {"q":"How is a requirement to keep personal data in the country expressed in an optimisation model?","o":["As a strict constraint","As a criterion with small weight","It is not considered at all","It is only added to the price"],"a":0,"e":"A legal requirement is not a criterion that may be violated."},
    {"q":"The search space was split among 8 workers. How is the global Pareto front obtained correctly?","o":["Merge the local fronts and compute their front","Take one cheapest solution from each worker","Take only the result of worker 1","Take the average of the local fronts"],"a":0,"e":"The front of the union equals the global front."},
-   {"q":"What type of algorithm is NSGA-II?","o":["A multi-objective evolutionary (genetic) algorithm","Symmetric encryption","Konsensus protokoli","Hash function"],"a":0,"e":"Proposed by Deb and colleagues (2002); it sorts by dominance rank and diversity."},
+   {"q":"What type of algorithm is NSGA-II?","o":["A multi-objective evolutionary (genetic) algorithm","Symmetric encryption","Consensus protocol","Hash function"],"a":0,"e":"Proposed by Deb and colleagues (2002); it sorts by dominance rank and diversity."},
    {"q":"If the single IdP of a federation is compromised, what is the main risk?","o":["Access to resources at all the providers opens up","Only the price rises","Only the latency rises","Nothing: the providers are independent"],"a":0,"e":"Federated trust ties everything to one key."}]
   </script></div>
 </section>
@@ -1337,7 +1337,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

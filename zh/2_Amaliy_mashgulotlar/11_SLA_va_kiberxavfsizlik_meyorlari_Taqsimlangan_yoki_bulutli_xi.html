@@ -650,7 +650,7 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"错误预算（error budget）","d":"SLO允许的“故障余量”：SLO为99.9%时每月约43分钟。预算耗尽后，重点从发布新变更转向稳定性（SRE实践）。"},
-   {"t":"Persentil (p95, p99)","d":"95%（99%）的测量值不超过该值。用来衡量延迟比平均值更公平。"},
+   {"t":"百分位数（p95、p99）","d":"95%（99%）的测量值不超过该值。用来衡量延迟比平均值更公平。"},
    {"t":"赔偿（service credit）","d":"未达到SLO时返还给客户的费用比例。通常是服务商唯一的经济责任。"},
    {"t":"响应时间与解决时间","d":"响应指服务商受理事件并开始处理的时间；解决指服务恢复的时间。取决于严重级别（P1–P4）。"},
    {"t":"计划维护窗口","d":"提前公布的维护时间——通常不计入可用性。SLA中必须写明其最长时长和提前通知期限。"},
@@ -688,16 +688,16 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">表 11.2 SLA 章节（实践模板）</div>
   <table><thead><tr><th>代码</th><th>部分</th><th>核心问题</th></tr></thead><tbody>
     <tr><td>tavsif</td><td>服务描述与范围</td><td>具体提供什么？不包括什么？</td></tr>
-    <tr><td>mavjudlik</td><td>可用性 SLO 与测量方法</td><td>百分比是多少？统计周期多长？由谁、从哪里测量？</td></tr>
-    <tr><td>unumdorlik</td><td>延迟、吞吐量</td><td>p95/p99 是多少？针对哪些请求？</td></tr>
+    <tr><td>存在性</td><td>可用性 SLO 与测量方法</td><td>百分比是多少？统计周期多长？由谁、从哪里测量？</td></tr>
+    <tr><td>性能</td><td>延迟、吞吐量</td><td>p95/p99 是多少？针对哪些请求？</td></tr>
     <tr><td>qollab</td><td>支持渠道与服务时间</td><td>如何联系？是否 7×24 小时？</td></tr>
-    <tr><td>insident</td><td>安全事件响应</td><td>严重级别、响应/解决时限、通知期限</td></tr>
+    <tr><td>事件</td><td>安全事件响应</td><td>严重级别、响应/解决时限、通知期限</td></tr>
     <tr><td>rto_rpo</td><td>备份与恢复</td><td>RTO、RPO、备份频率、恢复演练</td></tr>
     <tr><td>加密</td><td>数据保护</td><td>传输和存储加密，密钥由谁保管</td></tr>
     <tr><td>joylashuv</td><td>数据存放地点与删除</td><td>数据存放在哪个国家？合同终止时如何处理？</td></tr>
     <tr><td>audit</td><td>审计权与认证</td><td>客户能否核查？持有哪些认证？</td></tr>
-    <tr><td>kompensatsiya</td><td>赔偿与违约金</td><td>违反 SLO 时退还多少？</td></tr>
-    <tr><td>istisnolar</td><td>例外情形</td><td>计划内维护、不可抗力、客户过错</td></tr>
+    <tr><td>赔偿</td><td>赔偿与违约金</td><td>违反 SLO 时退还多少？</td></tr>
+    <tr><td>除外情形</td><td>例外情形</td><td>计划内维护、不可抗力、客户过错</td></tr>
     <tr><td>报告</td><td>监控与报告</td><td>多久一次？什么格式？</td></tr>
   </tbody></table></div>
   <div class="w-order" data-title="编制 SLA 的步骤" data-desc="请将步骤按逻辑顺序排列。">
@@ -768,7 +768,7 @@ print("SLO bajarildi" if A >= slo else "SLO buzildi")
   </script></div>
   <div class="w-trials" data-title="动手试验：例外条款的影响"><script type="application/json">
   [{"t":"当中断被标为“计划内”","task":"<p>在测试1中，把“uzilish 25”这一行改为“reja 25”。</p>","predict":{"q":"SLO结果会怎样变化？","o":["未达标的SLO变成“达标”","保持不变","可用性下降","错误预算增加且SLO被违反"],"a":0},"result":"中断时间剩下30分钟——在43分钟预算之内。","why":"例外情形的定义是SLA中争议最多的部分：把中断认定为“计划内”的权利必须受限（提前通知、最长时长、仅限夜间窗口）。"},
-   {"t":"31天的月份","task":"<p>请看测试3：31天，SLO 99.95%，中断22分钟。</p>","predict":{"q":"Natija?","o":["勉强达标——预算为22.3分钟","Buzildi","预算 43 分钟","可用性100%"],"a":0},"result":"99.951%——比下限高出0.3分钟的余量。","why":"预算取决于月份长度。因此SLA中要明确报告周期（自然月或30天滑动窗口）。"}]
+   {"t":"31天的月份","task":"<p>请看测试3：31天，SLO 99.95%，中断22分钟。</p>","predict":{"q":"结果是什么？","o":["勉强达标——预算为22.3分钟","被破坏","预算 43 分钟","可用性100%"],"a":0},"result":"99.951%——比下限高出0.3分钟的余量。","why":"预算取决于月份长度。因此SLA中要明确报告周期（自然月或30天滑动窗口）。"}]
   </script></div>
 
   <h3>延迟：正确合并分布式测量数据</h3>
@@ -958,13 +958,13 @@ print("RTO:", "bajarildi" if tiklash <= rto else "buzildi")
       '2. 可用性。月度可用性 ≥ '+slo+' %（30天的月份内中断 ≤ '+ruxsat(slo)+' 分钟）。由至少3个地区的独立合成监控进行测量。\n'+
       '3. 性能。 '+(o.p95==='否'?'[ko‘rsatilmagan]':'页面响应时间p95 ≤ '+o.p95+' ms.')+'\n'+
       '4. 支持。7×24小时，通过电话和工单系统。\n'+
-      '5. 安全事件。P1响应时间 ≤ '+o.p1+' daqiqa. '+(o.xabar==='yoq'?'数据泄露通知：[未规定]。':'一旦发现个人数据泄露，将在 '+o.xabar+' 小时内书面通知客户。')+' P1事件后5个工作日内提交RCA报告。\n'+
-      '6. 备份与恢复。每隔 '+o.zax+' daqiqada; RPO ≤ '+o.rpo+' daqiqa, RTO ≤ '+o.rto+' 小时备份一次；每季度进行恢复测试。\n'+
+      '5. 安全事件。P1响应时间 ≤ '+o.p1+' 分钟。 '+(o.xabar==='yoq'?'数据泄露通知：[未规定]。':'一旦发现个人数据泄露，将在 '+o.xabar+' 小时内书面通知客户。')+' P1事件后5个工作日内提交RCA报告。\n'+
+      '6. 备份与恢复。每隔 '+o.zax+' daqiqada; RPO ≤ '+o.rpo+' 分钟，RTO ≤ '+o.rto+' 小时备份一次；每季度进行恢复测试。\n'+
       '7. 数据保护。 '+shifrM[o.shifr]+'\n'+
       '8. 数据位置。数据存储 '+joyM[o.joy]+' ；合同终止后30天内归还并删除。\n'+
       '9. 漏洞。 '+(o.yamoq==='yoq'?'[ko‘rsatilmagan]':'CVSS ≥ 9.0的漏洞在 '+o.yamoq+' 小时内修补。')+'\n'+
       '10. Audit. '+(o.audit==='ha'?'客户有权每年审计一次；服务商提供现行有效的ISO/IEC 27001证书。':'[ko‘rsatilmagan]')+'\n'+
-      '11. Kompensatsiya. 99,0–'+slo+' %：10%；95.0–99.0%：25%；低于95%：月费的100%。\n'+
+      '11. 赔偿。99.0–'+slo+' %：10%；95.0–99.0%：25%；低于95%：月费的100%。\n'+
       '12. 例外情形。计划维护每月 ≤ 4小时，在01:00–05:00进行，提前72小时公告；考试期间禁止。\n'+
       '13. 报告。每月5日前提交SLI报告；每季度召开服务质量会议。';
       w.querySelector('.a11-doc').textContent=d;
@@ -1044,10 +1044,10 @@ print(f"Global mavjudlik: {A:.2f} %")
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"30天的月份中，99.9% SLO的错误预算是多少（不含计划维护）？","o":["43.2 分钟","8.76小时","4,3 daqiqa","432 daqiqa"],"a":0,"e":"43 200 × 0,001 = 43,2."},
+  [{"q":"30天的月份中，99.9% SLO的错误预算是多少（不含计划维护）？","o":["43.2 分钟","8.76小时","4.3 分钟","432 分钟"],"a":0,"e":"43 200 × 0,001 = 43,2."},
    {"q":"三个地区的全局p95应如何计算？","o":["合并全部测量值后重新计算","取三个p95的平均值","取最小的p95","把中位数相加"],"a":0,"e":"百分位数不是线性的。"},
    {"q":"每小时备份一次，RPO为15分钟。结论是什么？","o":["RPO可能被违反","RPO能够满足","RTO被违反","说明不了任何问题"],"a":0,"e":"最坏情况下丢失60分钟的数据。"},
-   {"q":"SLA的哪一部分规定安全事件的通知时限？","o":["事件响应部分","Unumdorlik","Kompensatsiya","Tavsif"],"a":0,"e":"严重级别以及响应、解决和通知时限。"},
+   {"q":"SLA的哪一部分规定安全事件的通知时限？","o":["事件响应部分","性能","补偿","说明"],"a":0,"e":"严重级别以及响应、解决和通知时限。"},
    {"q":"在5个探测点的监控中，几个返回“0”才算全局中断？","o":["至少3个","至少1个","只有全部5个","至少2个"],"a":0,"e":"超过半数：3·2 &gt; 5。"}]
   </script></div>
 </section>
@@ -1291,7 +1291,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

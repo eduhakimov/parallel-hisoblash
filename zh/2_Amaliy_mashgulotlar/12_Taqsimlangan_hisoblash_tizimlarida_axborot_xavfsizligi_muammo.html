@@ -650,7 +650,7 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"攻击路径（attack path）","d":"攻击者从入口点到目标（例如从互联网到数据库）所经过的组件链。"},
-   {"t":"Hujum grafi","d":"节点是系统组件，边表示攻击者能从一个组件进入另一个组件。图搜索（BFS、DFS）可找出路径。"},
+   {"t":"攻击图","d":"节点是系统组件，边表示攻击者能从一个组件进入另一个组件。图搜索（BFS、DFS）可找出路径。"},
    {"t":"横向移动（lateral movement）","d":"已侵入系统的攻击者从一台服务器“横向”转到另一台。"},
    {"t":"串联 / 并联","d":"串联组件——必须全部正常（A = A₁·A₂…）；并联副本——一个正常即可（A = 1 − ∏(1 − Aᵢ)）。"},
    {"t":"会话劫持（session hijacking）","d":"攻击者获取用户的会话标识或令牌，冒充其身份进行操作。"},
@@ -715,7 +715,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a12-ap'); if(!w) return;
-    var N={inet:['互联网',50,140],lb:['LB',150,90],vpn:['VPN',150,215],gw:['Shlyuz',255,90],lms:['LMS',370,55],auth:['Auth',370,160],fayl:['Fayl',495,30],bah:['成绩',495,105],adm:['Admin',495,225],db:['学生数据库',625,140]};
+    var N={inet:['互联网',50,140],lb:['LB',150,90],vpn:['VPN',150,215],gw:['Shlyuz',255,90],lms:['LMS',370,55],auth:['Auth',370,160],fayl:['文件',495,30],bah:['成绩',495,105],adm:['Admin',495,225],db:['学生数据库',625,140]};
     var E=[['inet','lb',''],['lb','gw',''],['gw','lms','yamoq'],['gw','auth','mfa'],['lms','fayl','mtls'],['lms','bah','mtls'],['lms','db','seg'],['fayl','db','seg'],['bah','db','ekh'],['auth','db','ekh'],['auth','adm','kms'],['inet','vpn',''],['vpn','adm','mfaa'],['adm','db','']];
     var C=[['yamoq','修补LMS插件 + WAF'],['mfa','学生MFA + 全局限流'],['mtls','服务间mTLS + aud校验'],['seg','网络分段（LMS和文件服务不能直接连接数据库）'],['ekh','服务账户最小权限'],['kms','令牌签名密钥存于KMS（无法伪造管理员令牌）'],['mfaa','管理员VPN启用MFA']];
     var on={};
@@ -743,12 +743,12 @@ code{color:var(--accent)}
   </script>
   <div class="w-trials" data-title="在图上动手试验"><script type="application/json">
   [{"t":"纵深防御","task":"<p>只启用“网络分段”和“最小权限”。</p>","predict":{"q":"还剩几条路径？","o":["2条——都经过Admin","0 ta","6 ta","1 ta"],"a":0},"result":"2条路径：VPN → Admin → DB 和 网关 → Auth → Admin → DB。","why":"内部措施切断了从各服务到数据库的路径，但管理员路径是“合法”的——Admin可以直接访问数据库。因此管理员登录需要单独保护。"},
-   {"t":"Minimal kesim","task":"<p>关闭全部措施，尝试只用3项措施封堵所有路径。</p>","predict":{"q":"哪三项措施组合有效？","o":["补丁 + 学生MFA + 管理员MFA","网络分段 + mTLS + KMS","mTLS + 最小权限 + KMS","网络分段 + 最小权限 + 补丁"],"a":0},"result":"补丁、学生MFA和管理员MFA——所有路径都被封堵。","why":"三项措施都位于<b>入口边界</b>：每一项切断一组路径的公共边。这就是图中的最小割。但现实中只依赖边界很危险——一旦出现一个新漏洞，内部就毫无屏障。因此边界措施与内部措施要结合使用（纵深防御）。"}]
+   {"t":"最小割集","task":"<p>关闭全部措施，尝试只用3项措施封堵所有路径。</p>","predict":{"q":"哪三项措施组合有效？","o":["补丁 + 学生MFA + 管理员MFA","网络分段 + mTLS + KMS","mTLS + 最小权限 + KMS","网络分段 + 最小权限 + 补丁"],"a":0},"result":"补丁、学生MFA和管理员MFA——所有路径都被封堵。","why":"三项措施都位于<b>入口边界</b>：每一项切断一组路径的公共边。这就是图中的最小割。但现实中只依赖边界很危险——一旦出现一个新漏洞，内部就毫无屏障。因此边界措施与内部措施要结合使用（纵深防御）。"}]
   </script></div>
 
   <h3>自主任务</h3>
   <div class="w-match" data-title="1. 组件及其安全职能"><script type="application/json">
-  [["负载均衡器（LB）","把请求分发到各副本；分散DDoS流量并剔除不健康节点"],["API shlyuz","外部请求的唯一入口：认证、限流、路由"],["Auth 服务","登录、MFA、签发和吊销令牌"],["服务网格（mTLS）","加密服务间的每个连接，并验证双方身份"],["KMS","保存并轮换加密与签名密钥，记录使用日志"],["SIEM","收集所有节点日志并关联分析事件"]]
+  [["负载均衡器（LB）","把请求分发到各副本；分散DDoS流量并剔除不健康节点"],["API 网关","外部请求的唯一入口：认证、限流、路由"],["Auth 服务","登录、MFA、签发和吊销令牌"],["服务网格（mTLS）","加密服务间的每个连接，并验证双方身份"],["KMS","保存并轮换加密与签名密钥，记录使用日志"],["SIEM","收集所有节点日志并关联分析事件"]]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="2. 最短攻击路径（BFS）" data-stdin="7\ninternet lb\nlb gw\ngw lms\ngw auth\nlms db\nauth admin\nadmin db\ninternet db" data-rows="18" data-desc="输入：m（边数）、m 行 «a b»（可以从 a 跳到 b），然后是 «boshlanish nishon»。用 BFS 求最短路径（邻居按边的输入顺序访问）。若找到，按 «a -&gt; b -&gt; …» 的形式输出路径以及 «Qadamlar: k»；若找不到，输出 «Yo‘l yo‘q»。">
@@ -762,7 +762,7 @@ for _ in range(m):
 bosh, nishon = input().split()
 # BFS: oldingi = {bosh: None}
   </script>
-  <script type="application/json" class="testlar">[{"in":"7\ninternet lb\nlb gw\ngw lms\ngw auth\nlms db\nauth admin\nadmin db\ninternet db","out":"internet -> lb -> gw -> lms -> db\nQadamlar: 4","nom":"UniNet qismi"},{"in":"3\ninternet vpn\nvpn admin\nlms db\ninternet db","out":"Yo‘l yo‘q","nom":"yo‘l yopilgan"},{"in":"5\na b\nb c\nc d\na x\nx d\na d","out":"a -> x -> d\nQadamlar: 2","nom":"qisqa aylanma yo‘l"},{"in":"2\na b\nb a\na a","out":"a\nQadamlar: 0","nom":"boshlanish = nishon"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7\ninternet lb\nlb gw\ngw lms\ngw auth\nlms db\nauth admin\nadmin db\ninternet db","out":"internet -> lb -> gw -> lms -> db\nQadamlar: 4","nom":"UniNet 部分"},{"in":"3\ninternet vpn\nvpn admin\nlms db\ninternet db","out":"Yo‘l yo‘q","nom":"路径已关闭"},{"in":"5\na b\nb c\nc d\na x\nx d\na d","out":"a -> x -> d\nQadamlar: 2","nom":"较短的绕行路径"},{"in":"2\na b\nb a\na a","out":"a\nQadamlar: 0","nom":"boshlanish = nishon"}]</script>
   <script type="text/plain" class="yechim">
 from collections import deque
 m = int(input())
@@ -803,20 +803,20 @@ else:
   <h3>示例任务：UniNet 的 CIA 问题清单</h3>
   <div class="table-wrap"><div class="cap">表 12.2 发现的问题（示例）</div>
   <table><thead><tr><th>问题</th><th>CIA</th><th>分布式系统的特有之处</th></tr></thead><tbody>
-    <tr><td>楼宇之间的数据库复制流量未加密</td><td>C 类型</td><td>数据一直在节点之间流动</td></tr>
-    <tr><td>文件服务的备份可通过公开链接访问</td><td>C 类型</td><td>每个副本和备份都是一个额外的泄露点</td></tr>
-    <tr><td>两位教师同时修改成绩时，其中一次修改丢失</td><td>第一个</td><td>并行写入冲突（竞态条件）</td></tr>
-    <tr><td>副本配置为 W = 1、R = 1</td><td>第一个</td><td>可能读到过期的成绩（R + W ≤ N）</td></tr>
-    <tr><td>考试当天 LMS 停摆——Auth 变慢，所有请求都堵在队列里</td><td>一个</td><td>级联故障</td></tr>
-    <tr><td>所有数据库副本都接在同一栋楼的电网上</td><td>一个</td><td>相关性故障</td></tr>
+    <tr><td>楼宇之间的数据库复制流量未加密</td><td>C</td><td>数据一直在节点之间流动</td></tr>
+    <tr><td>文件服务的备份可通过公开链接访问</td><td>C</td><td>每个副本和备份都是一个额外的泄露点</td></tr>
+    <tr><td>两位教师同时修改成绩时，其中一次修改丢失</td><td>I</td><td>并行写入冲突（竞态条件）</td></tr>
+    <tr><td>副本配置为 W = 1、R = 1</td><td>I</td><td>可能读到过期的成绩（R + W ≤ N）</td></tr>
+    <tr><td>考试当天 LMS 停摆——Auth 变慢，所有请求都堵在队列里</td><td>A</td><td>级联故障</td></tr>
+    <tr><td>所有数据库副本都接在同一栋楼的电网上</td><td>A</td><td>相关性故障</td></tr>
   </tbody></table></div>
 
   <h3>自主任务</h3>
   <div class="w-quiz" data-title="3. 破坏的是哪种属性？"><script type="application/json">
-  [{"q":"学生密码连同哈希一起写入日志文件，日志未经加密就发送到中央服务器。","o":["保密性","Yaxlitlik","Mavjudlik","Hech biri"],"a":0,"e":"机密数据可能被未授权查看。"},
-   {"q":"攻击者在楼宇间链路上篡改成绩复制数据包，提高了一名学生的成绩。","o":["Yaxlitlik","保密性","Mavjudlik","不是可问责性"],"a":0,"e":"数据被未授权修改——没有MAC/签名。"},
-   {"q":"考试前，僵尸网络用大量请求淹没了登录页面。","o":["Mavjudlik","保密性","Yaxlitlik","Autentiklik"],"a":0,"e":"DDoS——针对可用性的攻击。"},
-   {"q":"网络被一分为二，两栋楼互不知情，把同一间教室分别预订给了两个班。","o":["完整性（一致性）","保密性","仅可用性","Hech biri"],"a":0,"e":"分区期间两部分写入了相互矛盾的记录——丧失了CAP中的一致性。"}]
+  [{"q":"学生密码连同哈希一起写入日志文件，日志未经加密就发送到中央服务器。","o":["保密性","完整性","是否有货","以上都不是"],"a":0,"e":"机密数据可能被未授权查看。"},
+   {"q":"攻击者在楼宇间链路上篡改成绩复制数据包，提高了一名学生的成绩。","o":["完整性","保密性","是否有货","不是可问责性"],"a":0,"e":"数据被未授权修改——没有MAC/签名。"},
+   {"q":"考试前，僵尸网络用大量请求淹没了登录页面。","o":["是否有货","保密性","完整性","真实性"],"a":0,"e":"DDoS——针对可用性的攻击。"},
+   {"q":"网络被一分为二，两栋楼互不知情，把同一间教室分别预订给了两个班。","o":["完整性（一致性）","保密性","仅可用性","以上都不是"],"a":0,"e":"分区期间两部分写入了相互矛盾的记录——丧失了CAP中的一致性。"}]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="4. 串联与并联的可用性" data-stdin="3\nLB 2 99.9\nIlova 3 99.0\nDB 2 99.5" data-rows="16" data-desc="输入：层数 t，然后是 t 行 «nom n a»——该层有 n 个独立副本，每个可用性为 a%。层可用性：1 − (1 − a/100)ⁿ；各层串联。对每一层输出 «nom: X%»（4 位小数），然后输出 «Tizim: Y%»（4 位小数）和 «To‘xtash: Z daqiqa/yil»（1 位小数，按 525600 分钟计算）。">
@@ -827,7 +827,7 @@ for _ in range(t):
     nom, n, a = input().split()
     # qatlam mavjudligini hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nLB 2 99.9\nIlova 3 99.0\nDB 2 99.5","out":"LB: 99.9999%\nIlova: 99.9999%\nDB: 99.9975%\nTizim: 99.9973%\nTo‘xtash: 14.2 daqiqa/yil","nom":"UniNet"},{"in":"2\nWeb 1 99.0\nDB 1 99.0","out":"Web: 99.0000%\nDB: 99.0000%\nTizim: 98.0100%\nTo‘xtash: 10459.4 daqiqa/yil","nom":"replikasiz"},{"in":"1\nKesh 3 90","out":"Kesh: 99.9000%\nTizim: 99.9000%\nTo‘xtash: 525.6 daqiqa/yil","nom":"uchta zaif replika"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nLB 2 99.9\nIlova 3 99.0\nDB 2 99.5","out":"LB: 99.9999%\nIlova: 99.9999%\nDB: 99.9975%\nTizim: 99.9973%\nTo‘xtash: 14.2 daqiqa/yil","nom":"UniNet"},{"in":"2\nWeb 1 99.0\nDB 1 99.0","out":"Web: 99.0000%\nDB: 99.0000%\nTizim: 98.0100%\nTo‘xtash: 10459.4 daqiqa/yil","nom":"replikasiz"},{"in":"1\nKesh 3 90","out":"Kesh: 99.9000%\nTizim: 99.9000%\nTo‘xtash: 525.6 daqiqa/yil","nom":"三个弱副本"}]</script>
   <script type="text/plain" class="yechim">
 t = int(input())
 A = 1.0
@@ -856,7 +856,7 @@ print(f"To‘xtash: {(1 - A) * 525600:.1f} daqiqa/yil")
 
   <div class="w-trials" data-title="请预测"><script type="application/json">
   [{"t":"时钟偏差","task":"<p>Auth服务器在10:00签发了有效期15分钟的令牌。成绩服务器的时钟快了18分钟。</p>","predict":{"q":"成绩服务器会如何处理该令牌？","o":["认为已过期，直接拒绝","正常接受","认为有效期为33分钟","令牌自动续期"],"a":0},"result":"被拒绝：该服务器上已经是10:18。","why":"分布式系统中没有全局时钟。需要用NTP同步，并允许很小的偏差（clock skew，如1–2分钟）。反过来，如果时钟偏慢，过期令牌会被接受，这更危险。"},
-   {"t":"Logout","task":"<p>学生在机房点击了“退出”；系统只删除浏览器中的cookie，服务器端没有任何变化。下一位用户从浏览器历史记录中找到了令牌。</p>","predict":{"q":"Token ishlaydimi?","o":["能——直到过期为止","不能——退出已将其吊销","只能用于读取","只能在这台电脑上"],"a":0},"result":"能正常工作。","why":"服务器端没有吊销会话。解决办法：退出时在服务器端吊销（会话存储或吊销列表）、缩短有效期、轮换刷新令牌。"}]
+   {"t":"Logout","task":"<p>学生在机房点击了“退出”；系统只删除浏览器中的cookie，服务器端没有任何变化。下一位用户从浏览器历史记录中找到了令牌。</p>","predict":{"q":"令牌有效吗？","o":["能——直到过期为止","不能——退出已将其吊销","只能用于读取","只能在这台电脑上"],"a":0},"result":"能正常工作。","why":"服务器端没有吊销会话。解决办法：退出时在服务器端吊销（会话存储或吊销列表）、缩短有效期、轮换刷新令牌。"}]
   </script></div>
 
   <h3>自主任务</h3>
@@ -869,7 +869,7 @@ for _ in range(n):
     vaqt, sid, user, adr = input().split()
     # to'ldiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\n10:01 s1 aziz 10.0.0.5\n10:02 s2 malika 10.0.0.7\n10:05 s1 aziz 10.0.0.5\n10:06 s1 aziz 185.12.4.9\n10:09 s2 malika 10.0.0.7\n10:11 s3 bek 10.0.0.9","out":"OGOH: s1 aziz 10.0.0.5,185.12.4.9\nShubhali sessiyalar: 1","nom":"bitta o‘g‘irlangan"},{"in":"2\n09:00 a u1 1.1.1.1\n09:01 b u2 2.2.2.2","out":"Shubhali sessiyalar: 0","nom":"toza log"},{"in":"5\n1 x u 1.1.1.1\n2 y v 2.2.2.2\n3 y v 3.3.3.3\n4 x u 4.4.4.4\n5 x u 5.5.5.5","out":"OGOH: x u 1.1.1.1,4.4.4.4,5.5.5.5\nOGOH: y v 2.2.2.2,3.3.3.3\nShubhali sessiyalar: 2","nom":"ikki sessiya, tartib"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\n10:01 s1 aziz 10.0.0.5\n10:02 s2 malika 10.0.0.7\n10:05 s1 aziz 10.0.0.5\n10:06 s1 aziz 185.12.4.9\n10:09 s2 malika 10.0.0.7\n10:11 s3 bek 10.0.0.9","out":"OGOH: s1 aziz 10.0.0.5,185.12.4.9\nShubhali sessiyalar: 1","nom":"一个被盗"},{"in":"2\n09:00 a u1 1.1.1.1\n09:01 b u2 2.2.2.2","out":"Shubhali sessiyalar: 0","nom":"干净的日志"},{"in":"5\n1 x u 1.1.1.1\n2 y v 2.2.2.2\n3 y v 3.3.3.3\n4 x u 4.4.4.4\n5 x u 5.5.5.5","out":"OGOH: x u 1.1.1.1,4.4.4.4,5.5.5.5\nOGOH: y v 2.2.2.2,3.3.3.3\nShubhali sessiyalar: 2","nom":"两个会话，顺序"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 ip = {}
@@ -898,7 +898,7 @@ for _ in range(R):
     rol_huquq[rol] = set(h.split(","))
 # foydalanuvchilar va so'rovlarni o'qing
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\ntalaba baho_korish,fayl_yuklash\noqituvchi baho_korish,baho_ozgartirish\nadmin foydalanuvchi_boshqarish\n3\naziz talaba\nnodira oqituvchi\nbek talaba,admin\n4\naziz baho_ozgartirish\nnodira baho_ozgartirish\nbek foydalanuvchi_boshqarish\nsardor baho_korish","out":"DENY aziz baho_ozgartirish\nALLOW nodira baho_ozgartirish\nALLOW bek foydalanuvchi_boshqarish\nDENY sardor baho_korish","nom":"namuna"},{"in":"1\nr a,b\n1\nu r\n3\nu a\nu b\nu c","out":"ALLOW u a\nALLOW u b\nDENY u c","nom":"bitta rol"},{"in":"2\nx p\ny q\n1\nz x,y\n2\nz q\nz p","out":"ALLOW z q\nALLOW z p","nom":"ikki rol birlashmasi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\ntalaba baho_korish,fayl_yuklash\noqituvchi baho_korish,baho_ozgartirish\nadmin foydalanuvchi_boshqarish\n3\naziz talaba\nnodira oqituvchi\nbek talaba,admin\n4\naziz baho_ozgartirish\nnodira baho_ozgartirish\nbek foydalanuvchi_boshqarish\nsardor baho_korish","out":"DENY aziz baho_ozgartirish\nALLOW nodira baho_ozgartirish\nALLOW bek foydalanuvchi_boshqarish\nDENY sardor baho_korish","nom":"示例"},{"in":"1\nr a,b\n1\nu r\n3\nu a\nu b\nu c","out":"ALLOW u a\nALLOW u b\nDENY u c","nom":"一个角色"},{"in":"2\nx p\ny q\n1\nz x,y\n2\nz q\nz p","out":"ALLOW z q\nALLOW z p","nom":"两个角色的并集"}]</script>
   <script type="text/plain" class="yechim">
 R = int(input())
 rol_huquq = {}
@@ -950,7 +950,7 @@ for _ in range(n):
 qolgan = set(muammolar)
 # ochko'z tanlov
   </script>
-  <script type="application/json" class="testlar">[{"in":"shifr kalit mfa sessiya huquq kvorum ntp\n5\nmTLS shifr,kalit\nSSO_MFA mfa,sessiya\nABAC huquq\nSIEM_NTP ntp,sessiya\nKvorum kvorum","out":"+ SIEM_NTP (2 yangi)\n+ mTLS (2 yangi)\n+ ABAC (1 yangi)\n+ Kvorum (1 yangi)\n+ SSO_MFA (1 yangi)\nBarcha muammolar qoplandi","nom":"UniNet"},{"in":"a b c d\n2\nX a,b\nY b,c","out":"+ X (2 yangi)\n+ Y (1 yangi)\nQoplanmadi: d","nom":"qoplanmaydigan muammo"},{"in":"a b c\n3\nP a\nQ a,b,c\nR b","out":"+ Q (3 yangi)\nBarcha muammolar qoplandi","nom":"bitta universal chora"}]</script>
+  <script type="application/json" class="testlar">[{"in":"shifr kalit mfa sessiya huquq kvorum ntp\n5\nmTLS shifr,kalit\nSSO_MFA mfa,sessiya\nABAC huquq\nSIEM_NTP ntp,sessiya\nKvorum kvorum","out":"+ SIEM_NTP (2 yangi)\n+ mTLS (2 yangi)\n+ ABAC (1 yangi)\n+ Kvorum (1 yangi)\n+ SSO_MFA (1 yangi)\nBarcha muammolar qoplandi","nom":"UniNet"},{"in":"a b c d\n2\nX a,b\nY b,c","out":"+ X (2 yangi)\n+ Y (1 yangi)\nQoplanmadi: d","nom":"无法覆盖的问题"},{"in":"a b c\n3\nP a\nQ a,b,c\nR b","out":"+ Q (3 yangi)\nBarcha muammolar qoplandi","nom":"一项通用措施"}]</script>
   <script type="text/plain" class="yechim">
 muammolar = input().split()
 n = int(input())
@@ -1014,7 +1014,7 @@ olcham = math.ceil(n / K)
 # 1) map: har ishchi o'z bo'lagi uchun {sessiya: [ip, ...]}
 # 2) reduce: birlashtirish
     </script>
-    <script type="application/json" class="testlar">[{"in":"2\n6\ns1 10.0.0.5\ns2 10.0.0.7\ns1 10.0.0.5\ns1 185.12.4.9\ns3 10.0.0.9\ns2 10.0.0.8","out":"ishchi 1: 3 yozuv, 2 sessiya\nishchi 2: 3 yozuv, 3 sessiya\nOGOH s1: 10.0.0.5 185.12.4.9\nOGOH s2: 10.0.0.7 10.0.0.8","nom":"ikki ishchi"},{"in":"4\n3\na 1.1.1.1\na 1.1.1.1\nb 2.2.2.2","out":"ishchi 1: 1 yozuv, 1 sessiya\nishchi 2: 1 yozuv, 1 sessiya\nishchi 3: 1 yozuv, 1 sessiya\nishchi 4: 0 yozuv, 0 sessiya\nShubhali sessiya yo‘q","nom":"bo‘sh ishchi"},{"in":"3\n6\nx 1.1.1.1\ny 5.5.5.5\nx 2.2.2.2\ny 6.6.6.6\nx 3.3.3.3\nx 1.1.1.1","out":"ishchi 1: 2 yozuv, 2 sessiya\nishchi 2: 2 yozuv, 2 sessiya\nishchi 3: 2 yozuv, 1 sessiya\nOGOH x: 1.1.1.1 2.2.2.2 3.3.3.3\nOGOH y: 5.5.5.5 6.6.6.6","nom":"IP’lar turli ishchilarda — reduce shart"},{"in":"1\n4\nb 9.9.9.9\na 8.8.8.8\nb 7.7.7.7\na 6.6.6.6","out":"ishchi 1: 4 yozuv, 2 sessiya\nOGOH a: 8.8.8.8 6.6.6.6\nOGOH b: 9.9.9.9 7.7.7.7","nom":"teng — alifbo tartibi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2\n6\ns1 10.0.0.5\ns2 10.0.0.7\ns1 10.0.0.5\ns1 185.12.4.9\ns3 10.0.0.9\ns2 10.0.0.8","out":"ishchi 1: 3 yozuv, 2 sessiya\nishchi 2: 3 yozuv, 3 sessiya\nOGOH s1: 10.0.0.5 185.12.4.9\nOGOH s2: 10.0.0.7 10.0.0.8","nom":"两个工作进程"},{"in":"4\n3\na 1.1.1.1\na 1.1.1.1\nb 2.2.2.2","out":"ishchi 1: 1 yozuv, 1 sessiya\nishchi 2: 1 yozuv, 1 sessiya\nishchi 3: 1 yozuv, 1 sessiya\nishchi 4: 0 yozuv, 0 sessiya\nShubhali sessiya yo‘q","nom":"空闲工作进程"},{"in":"3\n6\nx 1.1.1.1\ny 5.5.5.5\nx 2.2.2.2\ny 6.6.6.6\nx 3.3.3.3\nx 1.1.1.1","out":"ishchi 1: 2 yozuv, 2 sessiya\nishchi 2: 2 yozuv, 2 sessiya\nishchi 3: 2 yozuv, 1 sessiya\nOGOH x: 1.1.1.1 2.2.2.2 3.3.3.3\nOGOH y: 5.5.5.5 6.6.6.6","nom":"IP 分布在不同工作进程——必须 reduce"},{"in":"1\n4\nb 9.9.9.9\na 8.8.8.8\nb 7.7.7.7\na 6.6.6.6","out":"ishchi 1: 4 yozuv, 2 sessiya\nOGOH a: 8.8.8.8 6.6.6.6\nOGOH b: 9.9.9.9 7.7.7.7","nom":"并列——按字母顺序"}]</script>
     <script type="text/plain" class="yechim">
 import math
 K = int(input())
@@ -1060,7 +1060,7 @@ for sid, r in shubhali:
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"攻击图中被多条路径经过的边为什么重要？","o":["封堵它可以同时切断多条路径","它是最便宜的服务器","它总是加密的","它无需分析"],"a":0,"e":"公共边是最小割的候选。"},
    {"q":"三层串联：99.99%、99.9%、99.99%。系统可用性大约是多少？","o":["99,88%","99,99%","99,9%","99,97%"],"a":0,"e":"0.9999 · 0.999 · 0.9999 ≈ 0.9988——由最弱的一层决定。"},
-   {"q":"同一会话在10分钟内被安集延和境外IP使用。这是什么迹象？","o":["会话可能被盗的迹象","正常情况","DDoS","Replikatsiya"],"a":0,"e":"应结合其他特征核实，必要时吊销会话。"},
+   {"q":"同一会话在10分钟内被安集延和境外IP使用。这是什么迹象？","o":["会话可能被盗的迹象","正常情况","DDoS","复制"],"a":0,"e":"应结合其他特征核实，必要时吊销会话。"},
    {"q":"在RBAC中，如果列表里找不到用户，正确的处理是什么？","o":["拒绝（默认拒绝）","授予学生权限","授予管理员权限","缓存该请求"],"a":0,"e":"默认拒绝是安全的标准做法。"},
    {"q":"会话日志按时间分给3个工作进程。为什么必须有reduce阶段？","o":["同一会话的记录会落到不同的工作进程","reduce负责加密日志","为了让工作进程更快","不需要reduce"],"a":0,"e":"只有合并后的结果才能显示该会话的全部IP。"}]
   </script></div>
@@ -1305,7 +1305,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

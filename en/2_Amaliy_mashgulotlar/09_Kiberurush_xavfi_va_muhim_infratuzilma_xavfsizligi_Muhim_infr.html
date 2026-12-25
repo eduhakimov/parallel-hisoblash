@@ -709,7 +709,7 @@ code{color:var(--accent)}
 
   <h3>Independent tasks</h3>
   <div class="w-match" data-title="1. A device and its role"><script type="application/json">
-  [["PLC","A controller that switches a pump on and off according to a pressure sensor"],["RTU","A device that transmits data from a remote station by radio/modem"],["HMI","The screen where an operator watches the process and gives commands"],["SCADA serveri","Collects data from all stations and provides central supervision"],["Historian","Stores pressure, level and flow readings for years"],["Engineering workstation (EWS)","A computer for changing and downloading the PLC program"]]
+  [["PLC","A controller that switches a pump on and off according to a pressure sensor"],["RTU","A device that transmits data from a remote station by radio/modem"],["HMI","The screen where an operator watches the process and gives commands"],["SCADA server","Collects data from all stations and provides central supervision"],["Historian","Stores pressure, level and flow readings for years"],["Engineering workstation (EWS)","A computer for changing and downloading the PLC program"]]
   </script></div>
 
   <div class="w-order" data-title="2. Purdue levels (from bottom to top)" data-desc="Order the levels from the physical process to the Internet."><script type="application/json">
@@ -724,7 +724,7 @@ for _ in range(n):
     nom, daraja, internet = input().split()
     daraja = int(daraja)
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nPLC-1 1 yoq\nHMI-1 2 ha\nHistorian 3 yoq\nBilling 4 ha\nEWS 3 ha","out":"XAVF: HMI-1 (daraja 2) Internetdan ko‘rinadi\nXAVF: EWS (daraja 3) Internetdan ko‘rinadi\nOT qurilmalar: 4, IT qurilmalar: 1"},{"in":"2\nMail 4 ha\nERP 5 ha","out":"OT qurilmalar: 0, IT qurilmalar: 2","nom":"faqat IT"},{"in":"1\nRTU-7 1 ha","out":"XAVF: RTU-7 (daraja 1) Internetdan ko‘rinadi\nOT qurilmalar: 1, IT qurilmalar: 0","nom":"modemli RTU"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nPLC-1 1 yoq\nHMI-1 2 ha\nHistorian 3 yoq\nBilling 4 ha\nEWS 3 ha","out":"XAVF: HMI-1 (daraja 2) Internetdan ko‘rinadi\nXAVF: EWS (daraja 3) Internetdan ko‘rinadi\nOT qurilmalar: 4, IT qurilmalar: 1"},{"in":"2\nMail 4 ha\nERP 5 ha","out":"OT qurilmalar: 0, IT qurilmalar: 2","nom":"IT only"},{"in":"1\nRTU-7 1 ha","out":"XAVF: RTU-7 (daraja 1) Internetdan ko‘rinadi\nOT qurilmalar: 1, IT qurilmalar: 0","nom":"modemli RTU"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 ot = it = 0
@@ -757,8 +757,8 @@ print(f"OT qurilmalar: {ot}, IT qurilmalar: {it}")
 
   <h3>Independent tasks</h3>
   <div class="w-quiz" data-title="4. Scenario and the main way in"><script type="application/json">
-  [{"q":"A flash drive an engineer brought from home held an “updated” version of the PLC program; after it was plugged into the EWS, the controller logic changed.","o":["Delivery via removable media (Stuxnet style)","Credential stuffing","DDoS","Veb-skimming"],"a":0,"e":"USB control is needed, and only signed/verified programs may be downloaded."},
-   {"q":"Computers in the billing department were encrypted; OT is isolated, but management decided to stop the pumps.","o":["Precautionary OT shutdown due to ransomware in IT","A direct attack on OT","Insayder sabotaji","Natural disaster"],"a":0,"e":"The Colonial Pipeline scenario: the damage comes from lack of trust and a non-working billing system."},
+  [{"q":"A flash drive an engineer brought from home held an “updated” version of the PLC program; after it was plugged into the EWS, the controller logic changed.","o":["Delivery via removable media (Stuxnet style)","Credential stuffing","DDoS","Web skimming"],"a":0,"e":"USB control is needed, and only signed/verified programs may be downloaded."},
+   {"q":"Computers in the billing department were encrypted; OT is isolated, but management decided to stop the pumps.","o":["Precautionary OT shutdown due to ransomware in IT","A direct attack on OT","Insider sabotage","Natural disaster"],"a":0,"e":"The Colonial Pipeline scenario: the damage comes from lack of trust and a non-working billing system."},
    {"q":"The RTUs of 12 stations stopped responding at once, and strong noise was detected on the radio channel.","o":["An impact on the communication channel (jamming)","Phishing","SQL injection","Spyware"],"a":0,"e":"Distributed sites depend on the communication channel, so a backup channel and manual control are needed."},
    {"q":"The account of a dismissed operator was not deleted, and he logged into the HMI remotely.","o":["Insider threat and weak account management","Worm","DDoS","Supply chain"],"a":0,"e":"An account life cycle process (hiring/leaving) is mandatory."}]
   </script></div>
@@ -772,7 +772,7 @@ k = 0
 for _ in range(n):
     vaqt, manba, funksiya, qiymat = input().split()
   </script>
-  <script type="application/json" class="testlar">[{"in":"10.0.2.10 10.0.2.11\n20 80\n5\n08:00 10.0.2.10 3 0\n08:01 10.0.2.10 6 55\n08:02 10.0.9.99 6 60\n08:03 10.0.2.11 16 95\n08:04 10.0.9.99 3 0","out":"BEGONA YOZISH: 08:02 10.0.9.99\nXAVFLI QIYMAT: 08:03 10.0.2.11 95\nOgohlantirishlar: 2"},{"in":"A\n20 80\n3\nt1 A 6 20\nt2 A 6 80\nt3 A 6 19","out":"XAVFLI QIYMAT: t3 A 19\nOgohlantirishlar: 1","nom":"chegaralar 20 va 80 ruxsat"},{"in":"A B\n0 100\n2\nt A 3 0\nt B 6 50","out":"Ogohlantirishlar: 0","nom":"normal ish"},{"in":"A\n0 10\n1\nt Z 16 999","out":"BEGONA YOZISH: t Z\nOgohlantirishlar: 1","nom":"begona manba birinchi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10.0.2.10 10.0.2.11\n20 80\n5\n08:00 10.0.2.10 3 0\n08:01 10.0.2.10 6 55\n08:02 10.0.9.99 6 60\n08:03 10.0.2.11 16 95\n08:04 10.0.9.99 3 0","out":"BEGONA YOZISH: 08:02 10.0.9.99\nXAVFLI QIYMAT: 08:03 10.0.2.11 95\nOgohlantirishlar: 2"},{"in":"A\n20 80\n3\nt1 A 6 20\nt2 A 6 80\nt3 A 6 19","out":"XAVFLI QIYMAT: t3 A 19\nOgohlantirishlar: 1","nom":"thresholds 20 and 80 allowed"},{"in":"A B\n0 100\n2\nt A 3 0\nt B 6 50","out":"Ogohlantirishlar: 0","nom":"normal operation"},{"in":"A\n0 10\n1\nt Z 16 999","out":"BEGONA YOZISH: t Z\nOgohlantirishlar: 1","nom":"foreign source first"}]</script>
   <script type="text/plain" class="yechim">
 ruxsat = set(input().split())
 mn, mx = map(int, input().split())
@@ -812,7 +812,7 @@ m = int(input())
 B = int(input())
 T = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\n40\n6000\n24","out":"Zaxira: 10.0 soatga yetadi\nNatija: uzilish 14.0 soat","nom":"namunaviy holat"},{"in":"1000\n100\n0\n48","out":"Zaxira: cheksiz\nNatija: uzilish yo‘q","nom":"qo‘lda boshqarish to‘liq"},{"in":"500\n60\n5000\n20","out":"Zaxira: 25.0 soatga yetadi\nNatija: uzilish yo‘q","nom":"zaxira yetadi"},{"in":"1200\n0\n3000\n8","out":"Zaxira: 2.5 soatga yetadi\nNatija: uzilish 5.5 soat","nom":"qo‘lda boshqarish yo‘q"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\n40\n6000\n24","out":"Zaxira: 10.0 soatga yetadi\nNatija: uzilish 14.0 soat","nom":"sample case"},{"in":"1000\n100\n0\n48","out":"Zaxira: cheksiz\nNatija: uzilish yo‘q","nom":"full manual control"},{"in":"500\n60\n5000\n20","out":"Zaxira: 25.0 soatga yetadi\nNatija: uzilish yo‘q","nom":"reserve is enough"},{"in":"1200\n0\n3000\n8","out":"Zaxira: 2.5 soatga yetadi\nNatija: uzilish 5.5 soat","nom":"no manual control"}]</script>
   <script type="text/plain" class="yechim">
 D = int(input())
 m = int(input())
@@ -831,8 +831,8 @@ else:
         print(f"Natija: uzilish {T - X:.1f} soat")
   </script></div>
   <div class="w-trials" data-title="Predict"><script type="application/json">
-  [{"t":"Speeding up recovery","task":"<p>In the sample case we cut T from 24 to 12 hours (parallel recovery from an offline backup).</p>","predict":{"q":"How long will the outage be?","o":["2 hours","12 soat","0","14 soat"],"a":0},"result":"12 − 10 = 2 soat","why":"Recovery time (RTO) and the reserve (reservoir) work together: recovering twice as fast cut the outage 7 times."},
-   {"t":"Manual control drill","task":"<p>Thanks to regular drills, manual control productivity rose from 40% to 70% (T = 24).</p>","predict":{"q":"Natija?","o":["The reserve lasts 20 hours, the outage is 4 hours","There is no outage","The outage is 14 hours","The reserve is unlimited"],"a":0},"result":"Shortfall 300, reserve lasts 20 hours, outage 4 hours.","why":"A non-technical measure (people and process) sharply reduces the consequences of a digital attack. In Ukraine in 2015, too, power was restored through manual control."}]
+  [{"t":"Speeding up recovery","task":"<p>In the sample case we cut T from 24 to 12 hours (parallel recovery from an offline backup).</p>","predict":{"q":"How long will the outage be?","o":["2 hours","12 hours","0","14 hours"],"a":0},"result":"12 − 10 = 2 hours","why":"Recovery time (RTO) and the reserve (reservoir) work together: recovering twice as fast cut the outage 7 times."},
+   {"t":"Manual control drill","task":"<p>Thanks to regular drills, manual control productivity rose from 40% to 70% (T = 24).</p>","predict":{"q":"Result?","o":["The reserve lasts 20 hours, the outage is 4 hours","There is no outage","The outage is 14 hours","The reserve is unlimited"],"a":0},"result":"Shortfall 300, reserve lasts 20 hours, outage 4 hours.","why":"A non-technical measure (people and process) sharply reduces the consequences of a digital attack. In Ukraine in 2015, too, power was restored through manual control."}]
   </script></div>
 
   <div class="table-wrap"><div class="cap">Table 9.3. Attack types and their impact on infrastructure</div>
@@ -911,7 +911,7 @@ else:
       if(sc===0){
         if(st('Delivery: an email with an “invoice” attachment to a billing employee',d.ph,d.ph?'The employee forwarded the email to the security team, and EDR blocked the attachment.':'The attachment was opened and the malware ran.')) return [P,0,0];
         st('Lateral movement: spreading across the IT network',false,'Administrator credentials were stolen.');
-        it=d.bak?12:72; st('Impact (IT): billing and email were encrypted',false,d.bak?'From an offline backup, recovery is possible in '+it+' hours.':'Backups are encrypted too — recovery takes '+it+' soat+.');
+        it=d.bak?12:72; st('Impact (IT): billing and email were encrypted',false,d.bak?'From an offline backup, recovery is possible in '+it+' hours.':'Backups are encrypted too — recovery takes '+it+' hours+.');
         if(st('Attempt to cross from IT to OT',d.seg,d.seg?'The DMZ and firewall did not let it into OT; OT keeps running.':'Flat network: the SCADA servers were encrypted too.')){ ot=0; }
         else { otReached=true; }
       } else if(sc===1){
@@ -937,7 +937,7 @@ else:
       box.innerHTML=P.map(function(p,i){ return '<div class="a09-st '+(p[1]?'stop':'pass')+'"><b>'+(i+1)+'. '+p[0]+'</b><br>'+(p[1]?':ik-ok: ':':ik-ogoh: ')+p[2]+'</div>'; }).join('');
       var S=box.querySelectorAll('.a09-st'); ['.a09-m1','.a09-m2','.a09-m3'].forEach(function(c){ $(c).textContent='…'; });
       [].forEach.call(S,function(s,i){ tm.push(setTimeout(function(){ s.classList.add('on'); },400*i+100)); });
-      tm.push(setTimeout(function(){ $('.a09-m1').textContent=r[1]?r[1]+' soat':'no'; $('.a09-m2').textContent=r[2]?r[2]+' soat':'no'; $('.a09-m3').textContent=r[2]?'≈120 thousand people':'no'; },400*S.length+150));
+      tm.push(setTimeout(function(){ $('.a09-m1').textContent=r[1]?r[1]+' h':'no'; $('.a09-m2').textContent=r[2]?r[2]+' h':'no'; $('.a09-m3').textContent=r[2]?'≈120 thousand people':'no'; },400*S.length+150));
     }
     [].forEach.call(w.querySelectorAll('[data-d]'),function(x){ x.addEventListener('change',cost); });
     $('.a09-run').addEventListener('click',run); $('.a09-sc').addEventListener('change',run);
@@ -946,7 +946,7 @@ else:
   </script>
   <div class="w-trials" data-title="Experiment in the simulator"><script type="application/json">
   [{"t":"Minimal budget","task":"<p>You have only 4 units. Try to find a set that keeps all three scenarios from reaching OT.</p>","predict":{"q":"Which set is better?","o":["MFA + USB control + phishing drills","OT IDS only","Offline backup only","Segmentation + MFA only"],"a":0},"result":"MFA (1) + USB (1) + phishing/EDR (2) = 4 units: all three scenarios are stopped at the first stage.","why":"Cheap early-stage measures break the Kill Chain right at the start. But they are “one layer”: if an employee clicks anyway, the next layers (segmentation, monitoring, backup) are needed."},
-   {"t":"Ransomware without segmentation","task":"<p>Scenario 1: only offline backup and manual control are enabled.</p>","predict":{"q":"Will the water supply be interrupted?","o":["Yes, but briefly (a few hours)","No","48 soat","IT is not infected either"],"a":0},"result":"OT is infected too, but manual control and the backup shorten the outage to a few hours.","why":"Corrective measures reduce damage but do not stop the attack. The best result is preventive, detective and corrective measures together."}]
+   {"t":"Ransomware without segmentation","task":"<p>Scenario 1: only offline backup and manual control are enabled.</p>","predict":{"q":"Will the water supply be interrupted?","o":["Yes, but briefly (a few hours)","No","48 hours","IT is not infected either"],"a":0},"result":"OT is infected too, but manual control and the backup shorten the outage to a few hours.","why":"Corrective measures reduce damage but do not stop the attack. The best result is preventive, detective and corrective measures together."}]
   </script></div>
 
   <h3>Comprehensive plan of measures</h3>
@@ -961,7 +961,7 @@ else:
     <tr><td>Recover</td><td>Offline backups (including PLC programs), manual operation drills</td><td>Recover</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="7. Measure → the Kill Chain stage it breaks"><script type="application/json">
-  [["Phishing drills and a mail filter","Yetkazish"],["MFA for remote access","Entry (initial access)"],["IT/OT segmentation and DMZ","Lateral movement"],["OT IDS and SOC monitoring","Early detection of impact"],["Offline backup and manual control","Recover"],["USB control","Delivery via removable media"]]
+  [["Phishing drills and a mail filter","Delivery"],["MFA for remote access","Entry (initial access)"],["IT/OT segmentation and DMZ","Lateral movement"],["OT IDS and SOC monitoring","Early detection of impact"],["Offline backup and manual control","Recover"],["USB control","Delivery via removable media"]]
   </script></div>
 </section>
 
@@ -999,7 +999,7 @@ def map_bosqich(nom, qiymatlar):
     # median va anomaliyalar sonini qaytaring
     pass
     </script>
-    <script type="application/json" class="testlar">[{"in":"5\n3\nN1 50 51 49 50 52\nN2 50 80 85 49 51\nN3 30 31 29 45 30","out":"N1: median=50, anomaliya=0\nN2: median=51, anomaliya=2\nN3: median=30, anomaliya=1\nHUJUM SHUBHASI: N2","nom":"N2 da ikki sakrash"},{"in":"10\n2\nA 1 2 3\nB 100 100 100","out":"A: median=2, anomaliya=0\nB: median=100, anomaliya=0\nBarcha stansiyalar normal"},{"in":"0\n2\nS1 5 6 7\nS2 1 1 9","out":"S1: median=6, anomaliya=2\nS2: median=1, anomaliya=1\nHUJUM SHUBHASI: S1","nom":"qat’iy chegara d=0"},{"in":"1\n2\nX 1 10 20\nY 0 0 5 5 5","out":"X: median=10, anomaliya=2\nY: median=5, anomaliya=2\nHUJUM SHUBHASI: X, Y","nom":"ikki stansiya"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5\n3\nN1 50 51 49 50 52\nN2 50 80 85 49 51\nN3 30 31 29 45 30","out":"N1: median=50, anomaliya=0\nN2: median=51, anomaliya=2\nN3: median=30, anomaliya=1\nHUJUM SHUBHASI: N2","nom":"two hops to N2"},{"in":"10\n2\nA 1 2 3\nB 100 100 100","out":"A: median=2, anomaliya=0\nB: median=100, anomaliya=0\nBarcha stansiyalar normal"},{"in":"0\n2\nS1 5 6 7\nS2 1 1 9","out":"S1: median=6, anomaliya=2\nS2: median=1, anomaliya=1\nHUJUM SHUBHASI: S1","nom":"strict threshold d=0"},{"in":"1\n2\nX 1 10 20\nY 0 0 5 5 5","out":"X: median=10, anomaliya=2\nY: median=5, anomaliya=2\nHUJUM SHUBHASI: X, Y","nom":"two substations"}]</script>
     <script type="text/plain" class="yechim">
 d = int(input())
 K = int(input())
@@ -1032,9 +1032,9 @@ else:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"At which level of the Purdue model are the SCADA server and operator HMI?","o":["2-daraja","0-daraja","4-daraja","3.5 (DMZ)"],"a":0,"e":"Level of control."},
+  [{"q":"At which level of the Purdue model are the SCADA server and operator HMI?","o":["Level 2","Level 0","Level 4","3.5 (DMZ)"],"a":0,"e":"Level of control."},
    {"q":"Which Modbus function codes mean writing to a register?","o":["6 and 16","3 and 4","1 and 2","22 and 80"],"a":0,"e":"6 writes a single register, 16 writes several registers; 3 reads."},
-   {"q":"D = 800 m³/h, manual control 50%, reserve 2000 m³. For how many hours will the reserve last?","o":["5 soat","2,5 soat","10 soat","4 soat"],"a":0,"e":"Shortfall 400; 2000 / 400 = 5."},
+   {"q":"D = 800 m³/h, manual control 50%, reserve 2000 m³. For how many hours will the reserve last?","o":["5 hours","2.5 hours","10 hours","4 hours"],"a":0,"e":"Shortfall 400; 2000 / 400 = 5."},
    {"q":"Which pair best restricts access through a contractor's VPN?","o":["MFA and connecting only to a jump server in the DMZ","A longer password and antivirus","Moving the VPN to a faster channel","Deleting the logs"],"a":0,"e":"Both the entry and lateral movement are restricted."},
    {"q":"Why can sensor data be analyzed in parallel station by station?","o":["Each station's data is processed independently of the others","The stations send identical values","A median cannot be computed in parallel","The reduce stage is not required"],"a":0,"e":"Independent chunks are the map stage; the overall conclusion is reduce."}]
   </script></div>
@@ -1059,7 +1059,7 @@ else:
   <p>Independent study topic from the course syllabus (8 hours): <b>“Data exchange and resource allocation in distributed systems”</b>.</p>
   <p>Complete it in connection with this practical class: for the critical infrastructure facility in your variant (1) place the assets by the Purdue model and describe how the distributed facilities (stations, substations) exchange data with the centre (protocols, channels, polling frequency); (2) analyse three attack scenarios using the Kill Chain; (3) calculate the impact of ransomware with reserves and manual operation; (4) propose how to allocate computing resources for parallel analysis of the sensor stream (dividing stations among workers, load balance, what happens if a worker fails); (5) draw up a plan of measures by NIST CSF.</p>
   <div class="w-variant" data-title="Individual task: a critical infrastructure facility"><script type="application/json">
-  ["Regional power distribution company (substations and dispatch)","City district heating (boiler houses and heating networks)","Compressor stations of a trunk gas pipeline","Metro (signalling and train control system)","Centralized control of a railway station and its switches","Airport (passenger systems and baggage line)","Regional multidisciplinary hospital (medical devices and information system)","Mobile operator (base stations and core network)","Wastewater treatment plant","Gidroelektr stansiyasi","Grain elevator and flour mill (automated lines)","Bank processing center and ATM network"]
+  ["Regional power distribution company (substations and dispatch)","City district heating (boiler houses and heating networks)","Compressor stations of a trunk gas pipeline","Metro (signalling and train control system)","Centralized control of a railway station and its switches","Airport (passenger systems and baggage line)","Regional multidisciplinary hospital (medical devices and information system)","Mobile operator (base stations and core network)","Wastewater treatment plant","Hydroelectric power station","Grain elevator and flour mill (automated lines)","Bank processing center and ATM network"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1280,7 +1280,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

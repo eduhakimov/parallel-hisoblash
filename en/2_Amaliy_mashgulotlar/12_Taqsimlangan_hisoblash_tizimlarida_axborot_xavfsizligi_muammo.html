@@ -650,7 +650,7 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
    {"t":"Attack path","d":"The chain of components an attacker passes through from the entry point to the target (e.g., from the Internet to a database)."},
-   {"t":"Hujum grafi","d":"Its nodes are system components; its edges show that an attacker can move from one component to another. Graph search (BFS, DFS) finds the paths."},
+   {"t":"Attack graph","d":"Its nodes are system components; its edges show that an attacker can move from one component to another. Graph search (BFS, DFS) finds the paths."},
    {"t":"Lateral movement","d":"An attacker who has broken into a system moving “sideways” from one server to another."},
    {"t":"Series / parallel connection","d":"Components in series — all must work (A = A₁·A₂…); parallel replicas — one working is enough (A = 1 − ∏(1 − Aᵢ))."},
    {"t":"Session hijacking","d":"An attacker obtains a user's session identifier or token and acts in their name."},
@@ -715,7 +715,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a12-ap'); if(!w) return;
-    var N={inet:['Internet',50,140],lb:['LB',150,90],vpn:['VPN',150,215],gw:['Shlyuz',255,90],lms:['LMS',370,55],auth:['Auth',370,160],fayl:['Fayl',495,30],bah:['Grades',495,105],adm:['Admin',495,225],db:['Student DB',625,140]};
+    var N={inet:['Internet',50,140],lb:['LB',150,90],vpn:['VPN',150,215],gw:['Shlyuz',255,90],lms:['LMS',370,55],auth:['Auth',370,160],fayl:['File',495,30],bah:['Grades',495,105],adm:['Admin',495,225],db:['Student DB',625,140]};
     var E=[['inet','lb',''],['lb','gw',''],['gw','lms','yamoq'],['gw','auth','mfa'],['lms','fayl','mtls'],['lms','bah','mtls'],['lms','db','seg'],['fayl','db','seg'],['bah','db','ekh'],['auth','db','ekh'],['auth','adm','kms'],['inet','vpn',''],['vpn','adm','mfaa'],['adm','db','']];
     var C=[['yamoq','Patching the LMS plugin + WAF'],['mfa','MFA for students + global rate limit'],['mtls','mTLS between services + aud check'],['seg','Network segmentation (LMS and Files cannot connect to the database directly)'],['ekh','Least privilege for service accounts'],['kms','Token signing key in KMS (no fake admin token can be forged)'],['mfaa','MFA for the admin VPN']];
     var on={};
@@ -743,12 +743,12 @@ code{color:var(--accent)}
   </script>
   <div class="w-trials" data-title="Experiment with the graph"><script type="application/json">
   [{"t":"Defence in depth","task":"<p>Enable only “Segmentation” and “Least privilege”.</p>","predict":{"q":"How many paths will remain?","o":["2 — both go through Admin","0 ta","6 ta","1 ta"],"a":0},"result":"2 paths: VPN → Admin → DB and Gateway → Auth → Admin → DB.","why":"The internal measures cut the paths from services to the database, but the administrator's path is “legitimate” — Admin can reach the database directly. So admin access needs separate protection."},
-   {"t":"Minimal kesim","task":"<p>Turn off all measures and try to close all paths with only 3 measures.</p>","predict":{"q":"Which trio works?","o":["Patch + student MFA + admin MFA","Segmentation + mTLS + KMS","mTLS + least privilege + KMS","Segmentation + least privilege + patch"],"a":0},"result":"Patch, student MFA and admin MFA — every path is closed.","why":"All three measures are <b>at the entry boundary</b>: each cuts the common edge of a group of paths. This is the minimum cut in the graph. But in real life relying only on the boundary is dangerous: one new vulnerability and no barrier remains inside. So perimeter and internal measures are used together (defense in depth)."}]
+   {"t":"Minimal cut","task":"<p>Turn off all measures and try to close all paths with only 3 measures.</p>","predict":{"q":"Which trio works?","o":["Patch + student MFA + admin MFA","Segmentation + mTLS + KMS","mTLS + least privilege + KMS","Segmentation + least privilege + patch"],"a":0},"result":"Patch, student MFA and admin MFA — every path is closed.","why":"All three measures are <b>at the entry boundary</b>: each cuts the common edge of a group of paths. This is the minimum cut in the graph. But in real life relying only on the boundary is dangerous: one new vulnerability and no barrier remains inside. So perimeter and internal measures are used together (defense in depth)."}]
   </script></div>
 
   <h3>Independent tasks</h3>
   <div class="w-match" data-title="1. A component and its security role"><script type="application/json">
-  [["Load balancer (LB)","Distributes requests among replicas; spreads DDoS load and removes unhealthy nodes"],["API shlyuz","The single entry point for external requests: authentication, rate limiting, routing"],["Auth service","Login, MFA, issuing and revoking tokens"],["Service mesh (mTLS)","Encrypts every connection between services and verifies both sides"],["KMS","Stores and rotates encryption and signing keys and logs their use"],["SIEM","Collects the logs of all nodes and correlates events"]]
+  [["Load balancer (LB)","Distributes requests among replicas; spreads DDoS load and removes unhealthy nodes"],["API gateway","The single entry point for external requests: authentication, rate limiting, routing"],["Auth service","Login, MFA, issuing and revoking tokens"],["Service mesh (mTLS)","Encrypts every connection between services and verifies both sides"],["KMS","Stores and rotates encryption and signing keys and logs their use"],["SIEM","Collects the logs of all nodes and correlates events"]]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="2. Shortest attack path (BFS)" data-stdin="7\ninternet lb\nlb gw\ngw lms\ngw auth\nlms db\nauth admin\nadmin db\ninternet db" data-rows="18" data-desc="Input: m (the number of edges), m lines «a b» (a move from a to b is possible), then «boshlanish nishon». Find the shortest path with BFS (neighbours are visited in the order the edges were entered). If found, print the path in the form «a -&gt; b -&gt; …» and «Qadamlar: k»; if not found, «Yo‘l yo‘q».">
@@ -762,7 +762,7 @@ for _ in range(m):
 bosh, nishon = input().split()
 # BFS: oldingi = {bosh: None}
   </script>
-  <script type="application/json" class="testlar">[{"in":"7\ninternet lb\nlb gw\ngw lms\ngw auth\nlms db\nauth admin\nadmin db\ninternet db","out":"internet -> lb -> gw -> lms -> db\nQadamlar: 4","nom":"UniNet qismi"},{"in":"3\ninternet vpn\nvpn admin\nlms db\ninternet db","out":"Yo‘l yo‘q","nom":"yo‘l yopilgan"},{"in":"5\na b\nb c\nc d\na x\nx d\na d","out":"a -> x -> d\nQadamlar: 2","nom":"qisqa aylanma yo‘l"},{"in":"2\na b\nb a\na a","out":"a\nQadamlar: 0","nom":"boshlanish = nishon"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7\ninternet lb\nlb gw\ngw lms\ngw auth\nlms db\nauth admin\nadmin db\ninternet db","out":"internet -> lb -> gw -> lms -> db\nQadamlar: 4","nom":"UniNet part"},{"in":"3\ninternet vpn\nvpn admin\nlms db\ninternet db","out":"Yo‘l yo‘q","nom":"path closed"},{"in":"5\na b\nb c\nc d\na x\nx d\na d","out":"a -> x -> d\nQadamlar: 2","nom":"short bypass path"},{"in":"2\na b\nb a\na a","out":"a\nQadamlar: 0","nom":"boshlanish = nishon"}]</script>
   <script type="text/plain" class="yechim">
 from collections import deque
 m = int(input())
@@ -803,20 +803,20 @@ else:
   <h3>Sample task. CIA register for UniNet</h3>
   <div class="table-wrap"><div class="cap">Table 12.2. Problems found (sample)</div>
   <table><thead><tr><th>Problem</th><th>CIA</th><th>What makes it specific to distributed systems</th></tr></thead><tbody>
-    <tr><td>DB replication traffic between buildings is not encrypted</td><td>C from</td><td>Data is constantly on the move between nodes</td></tr>
-    <tr><td>A backup copy of the file service is available through an open link</td><td>C from</td><td>Every replica and backup is another potential leak point</td></tr>
-    <tr><td>If two teachers change a grade at the same time, one change is lost</td><td>I to</td><td>Conflicting concurrent writes (race condition)</td></tr>
-    <tr><td>The replicas are configured with W = 1, R = 1</td><td>I to</td><td>A stale grade may be read (R + W ≤ N)</td></tr>
-    <tr><td>On exam day the LMS stopped working — Auth slowed down and all requests got stuck in a queue</td><td>The</td><td>Cascading failure</td></tr>
-    <tr><td>All DB replicas are on the power grid of one building</td><td>The</td><td>Correlated failure</td></tr>
+    <tr><td>DB replication traffic between buildings is not encrypted</td><td>C</td><td>Data is constantly on the move between nodes</td></tr>
+    <tr><td>A backup copy of the file service is available through an open link</td><td>C</td><td>Every replica and backup is another potential leak point</td></tr>
+    <tr><td>If two teachers change a grade at the same time, one change is lost</td><td>I</td><td>Conflicting concurrent writes (race condition)</td></tr>
+    <tr><td>The replicas are configured with W = 1, R = 1</td><td>I</td><td>A stale grade may be read (R + W ≤ N)</td></tr>
+    <tr><td>On exam day the LMS stopped working — Auth slowed down and all requests got stuck in a queue</td><td>A</td><td>Cascading failure</td></tr>
+    <tr><td>All DB replicas are on the power grid of one building</td><td>A</td><td>Correlated failure</td></tr>
   </tbody></table></div>
 
   <h3>Independent tasks</h3>
   <div class="w-quiz" data-title="3. Which property is being violated?"><script type="application/json">
-  [{"q":"Students' passwords are written to a log file along with their hashes, and the log is sent to a central server unencrypted.","o":["Confidentiality","Yaxlitlik","Mavjudlik","Hech biri"],"a":0,"e":"Confidential data can be seen without authorization."},
-   {"q":"An attacker on the link between buildings altered grade replication packets and raised one student's grade.","o":["Yaxlitlik","Confidentiality","Mavjudlik","Not accountability"],"a":0,"e":"Data was changed without authorization — there is no MAC/signature."},
-   {"q":"A botnet flooded the login page with requests before an exam.","o":["Mavjudlik","Confidentiality","Yaxlitlik","Autentiklik"],"a":0,"e":"DDoS — an attack on availability."},
-   {"q":"The network split in two, and two buildings, unaware of each other, booked the same room for two groups.","o":["Integrity (consistency)","Confidentiality","Availability only","Hech biri"],"a":0,"e":"During the partition the two parts wrote contradicting records — consistency in CAP was lost."}]
+  [{"q":"Students' passwords are written to a log file along with their hashes, and the log is sent to a central server unencrypted.","o":["Confidentiality","Integrity","Availability","None of them"],"a":0,"e":"Confidential data can be seen without authorization."},
+   {"q":"An attacker on the link between buildings altered grade replication packets and raised one student's grade.","o":["Integrity","Confidentiality","Availability","Not accountability"],"a":0,"e":"Data was changed without authorization — there is no MAC/signature."},
+   {"q":"A botnet flooded the login page with requests before an exam.","o":["Availability","Confidentiality","Integrity","Authenticity"],"a":0,"e":"DDoS — an attack on availability."},
+   {"q":"The network split in two, and two buildings, unaware of each other, booked the same room for two groups.","o":["Integrity (consistency)","Confidentiality","Availability only","None of them"],"a":0,"e":"During the partition the two parts wrote contradicting records — consistency in CAP was lost."}]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="4. Availability in series and in parallel" data-stdin="3\nLB 2 99.9\nIlova 3 99.0\nDB 2 99.5" data-rows="16" data-desc="Input: the number of layers t, then t lines «nom n a» — a layer has n independent replicas, each a% available. Layer availability: 1 − (1 − a/100)ⁿ; the layers are in series. For each layer print «nom: X%» (4 decimal places), then «Tizim: Y%» (4 decimal places) and «To‘xtash: Z daqiqa/yil» (1 decimal place, based on 525600 minutes).">
@@ -827,7 +827,7 @@ for _ in range(t):
     nom, n, a = input().split()
     # qatlam mavjudligini hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nLB 2 99.9\nIlova 3 99.0\nDB 2 99.5","out":"LB: 99.9999%\nIlova: 99.9999%\nDB: 99.9975%\nTizim: 99.9973%\nTo‘xtash: 14.2 daqiqa/yil","nom":"UniNet"},{"in":"2\nWeb 1 99.0\nDB 1 99.0","out":"Web: 99.0000%\nDB: 99.0000%\nTizim: 98.0100%\nTo‘xtash: 10459.4 daqiqa/yil","nom":"replikasiz"},{"in":"1\nKesh 3 90","out":"Kesh: 99.9000%\nTizim: 99.9000%\nTo‘xtash: 525.6 daqiqa/yil","nom":"uchta zaif replika"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nLB 2 99.9\nIlova 3 99.0\nDB 2 99.5","out":"LB: 99.9999%\nIlova: 99.9999%\nDB: 99.9975%\nTizim: 99.9973%\nTo‘xtash: 14.2 daqiqa/yil","nom":"UniNet"},{"in":"2\nWeb 1 99.0\nDB 1 99.0","out":"Web: 99.0000%\nDB: 99.0000%\nTizim: 98.0100%\nTo‘xtash: 10459.4 daqiqa/yil","nom":"replikasiz"},{"in":"1\nKesh 3 90","out":"Kesh: 99.9000%\nTizim: 99.9000%\nTo‘xtash: 525.6 daqiqa/yil","nom":"three weak replicas"}]</script>
   <script type="text/plain" class="yechim">
 t = int(input())
 A = 1.0
@@ -856,7 +856,7 @@ print(f"To‘xtash: {(1 - A) * 525600:.1f} daqiqa/yil")
 
   <div class="w-trials" data-title="Predict"><script type="application/json">
   [{"t":"Clock skew","task":"<p>The Auth server issued a token at 10:00 with a 15-minute lifetime. The Grades server's clock is 18 minutes ahead.</p>","predict":{"q":"How will the Grades server handle the token?","o":["Reject it at once as expired","Accept it normally","Treat its lifetime as 33 minutes","The token is renewed automatically"],"a":0},"result":"It is rejected: it is already 10:18 on that server.","why":"A distributed system has no global clock. NTP synchronization and a small allowed difference (clock skew, e.g., 1–2 minutes) are needed. In the opposite case, with a slow clock, an expired token would be accepted, which is more dangerous."},
-   {"t":"Logout","task":"<p>A student clicked “Log out” in a computer lab; the system only deletes the cookie in the browser, nothing changes on the server. The next user found the token in the browser history.</p>","predict":{"q":"Token ishlaydimi?","o":["Yes — until it expires","No — logout revoked it","For reading only","On that computer only"],"a":0},"result":"It works.","why":"The session was not revoked on the server. Fix: revoke on the server at logout (session store or revocation list), short lifetime, refresh token rotation."}]
+   {"t":"Logout","task":"<p>A student clicked “Log out” in a computer lab; the system only deletes the cookie in the browser, nothing changes on the server. The next user found the token in the browser history.</p>","predict":{"q":"Does the token work?","o":["Yes — until it expires","No — logout revoked it","For reading only","On that computer only"],"a":0},"result":"It works.","why":"The session was not revoked on the server. Fix: revoke on the server at logout (session store or revocation list), short lifetime, refresh token rotation."}]
   </script></div>
 
   <h3>Independent tasks</h3>
@@ -869,7 +869,7 @@ for _ in range(n):
     vaqt, sid, user, adr = input().split()
     # to'ldiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"6\n10:01 s1 aziz 10.0.0.5\n10:02 s2 malika 10.0.0.7\n10:05 s1 aziz 10.0.0.5\n10:06 s1 aziz 185.12.4.9\n10:09 s2 malika 10.0.0.7\n10:11 s3 bek 10.0.0.9","out":"OGOH: s1 aziz 10.0.0.5,185.12.4.9\nShubhali sessiyalar: 1","nom":"bitta o‘g‘irlangan"},{"in":"2\n09:00 a u1 1.1.1.1\n09:01 b u2 2.2.2.2","out":"Shubhali sessiyalar: 0","nom":"toza log"},{"in":"5\n1 x u 1.1.1.1\n2 y v 2.2.2.2\n3 y v 3.3.3.3\n4 x u 4.4.4.4\n5 x u 5.5.5.5","out":"OGOH: x u 1.1.1.1,4.4.4.4,5.5.5.5\nOGOH: y v 2.2.2.2,3.3.3.3\nShubhali sessiyalar: 2","nom":"ikki sessiya, tartib"}]</script>
+  <script type="application/json" class="testlar">[{"in":"6\n10:01 s1 aziz 10.0.0.5\n10:02 s2 malika 10.0.0.7\n10:05 s1 aziz 10.0.0.5\n10:06 s1 aziz 185.12.4.9\n10:09 s2 malika 10.0.0.7\n10:11 s3 bek 10.0.0.9","out":"OGOH: s1 aziz 10.0.0.5,185.12.4.9\nShubhali sessiyalar: 1","nom":"one stolen"},{"in":"2\n09:00 a u1 1.1.1.1\n09:01 b u2 2.2.2.2","out":"Shubhali sessiyalar: 0","nom":"clean log"},{"in":"5\n1 x u 1.1.1.1\n2 y v 2.2.2.2\n3 y v 3.3.3.3\n4 x u 4.4.4.4\n5 x u 5.5.5.5","out":"OGOH: x u 1.1.1.1,4.4.4.4,5.5.5.5\nOGOH: y v 2.2.2.2,3.3.3.3\nShubhali sessiyalar: 2","nom":"two sessions, order"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 ip = {}
@@ -898,7 +898,7 @@ for _ in range(R):
     rol_huquq[rol] = set(h.split(","))
 # foydalanuvchilar va so'rovlarni o'qing
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\ntalaba baho_korish,fayl_yuklash\noqituvchi baho_korish,baho_ozgartirish\nadmin foydalanuvchi_boshqarish\n3\naziz talaba\nnodira oqituvchi\nbek talaba,admin\n4\naziz baho_ozgartirish\nnodira baho_ozgartirish\nbek foydalanuvchi_boshqarish\nsardor baho_korish","out":"DENY aziz baho_ozgartirish\nALLOW nodira baho_ozgartirish\nALLOW bek foydalanuvchi_boshqarish\nDENY sardor baho_korish","nom":"namuna"},{"in":"1\nr a,b\n1\nu r\n3\nu a\nu b\nu c","out":"ALLOW u a\nALLOW u b\nDENY u c","nom":"bitta rol"},{"in":"2\nx p\ny q\n1\nz x,y\n2\nz q\nz p","out":"ALLOW z q\nALLOW z p","nom":"ikki rol birlashmasi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\ntalaba baho_korish,fayl_yuklash\noqituvchi baho_korish,baho_ozgartirish\nadmin foydalanuvchi_boshqarish\n3\naziz talaba\nnodira oqituvchi\nbek talaba,admin\n4\naziz baho_ozgartirish\nnodira baho_ozgartirish\nbek foydalanuvchi_boshqarish\nsardor baho_korish","out":"DENY aziz baho_ozgartirish\nALLOW nodira baho_ozgartirish\nALLOW bek foydalanuvchi_boshqarish\nDENY sardor baho_korish","nom":"example"},{"in":"1\nr a,b\n1\nu r\n3\nu a\nu b\nu c","out":"ALLOW u a\nALLOW u b\nDENY u c","nom":"one role"},{"in":"2\nx p\ny q\n1\nz x,y\n2\nz q\nz p","out":"ALLOW z q\nALLOW z p","nom":"union of two roles"}]</script>
   <script type="text/plain" class="yechim">
 R = int(input())
 rol_huquq = {}
@@ -950,7 +950,7 @@ for _ in range(n):
 qolgan = set(muammolar)
 # ochko'z tanlov
   </script>
-  <script type="application/json" class="testlar">[{"in":"shifr kalit mfa sessiya huquq kvorum ntp\n5\nmTLS shifr,kalit\nSSO_MFA mfa,sessiya\nABAC huquq\nSIEM_NTP ntp,sessiya\nKvorum kvorum","out":"+ SIEM_NTP (2 yangi)\n+ mTLS (2 yangi)\n+ ABAC (1 yangi)\n+ Kvorum (1 yangi)\n+ SSO_MFA (1 yangi)\nBarcha muammolar qoplandi","nom":"UniNet"},{"in":"a b c d\n2\nX a,b\nY b,c","out":"+ X (2 yangi)\n+ Y (1 yangi)\nQoplanmadi: d","nom":"qoplanmaydigan muammo"},{"in":"a b c\n3\nP a\nQ a,b,c\nR b","out":"+ Q (3 yangi)\nBarcha muammolar qoplandi","nom":"bitta universal chora"}]</script>
+  <script type="application/json" class="testlar">[{"in":"shifr kalit mfa sessiya huquq kvorum ntp\n5\nmTLS shifr,kalit\nSSO_MFA mfa,sessiya\nABAC huquq\nSIEM_NTP ntp,sessiya\nKvorum kvorum","out":"+ SIEM_NTP (2 yangi)\n+ mTLS (2 yangi)\n+ ABAC (1 yangi)\n+ Kvorum (1 yangi)\n+ SSO_MFA (1 yangi)\nBarcha muammolar qoplandi","nom":"UniNet"},{"in":"a b c d\n2\nX a,b\nY b,c","out":"+ X (2 yangi)\n+ Y (1 yangi)\nQoplanmadi: d","nom":"problem that cannot be covered"},{"in":"a b c\n3\nP a\nQ a,b,c\nR b","out":"+ Q (3 yangi)\nBarcha muammolar qoplandi","nom":"one universal measure"}]</script>
   <script type="text/plain" class="yechim">
 muammolar = input().split()
 n = int(input())
@@ -1014,7 +1014,7 @@ olcham = math.ceil(n / K)
 # 1) map: har ishchi o'z bo'lagi uchun {sessiya: [ip, ...]}
 # 2) reduce: birlashtirish
     </script>
-    <script type="application/json" class="testlar">[{"in":"2\n6\ns1 10.0.0.5\ns2 10.0.0.7\ns1 10.0.0.5\ns1 185.12.4.9\ns3 10.0.0.9\ns2 10.0.0.8","out":"ishchi 1: 3 yozuv, 2 sessiya\nishchi 2: 3 yozuv, 3 sessiya\nOGOH s1: 10.0.0.5 185.12.4.9\nOGOH s2: 10.0.0.7 10.0.0.8","nom":"ikki ishchi"},{"in":"4\n3\na 1.1.1.1\na 1.1.1.1\nb 2.2.2.2","out":"ishchi 1: 1 yozuv, 1 sessiya\nishchi 2: 1 yozuv, 1 sessiya\nishchi 3: 1 yozuv, 1 sessiya\nishchi 4: 0 yozuv, 0 sessiya\nShubhali sessiya yo‘q","nom":"bo‘sh ishchi"},{"in":"3\n6\nx 1.1.1.1\ny 5.5.5.5\nx 2.2.2.2\ny 6.6.6.6\nx 3.3.3.3\nx 1.1.1.1","out":"ishchi 1: 2 yozuv, 2 sessiya\nishchi 2: 2 yozuv, 2 sessiya\nishchi 3: 2 yozuv, 1 sessiya\nOGOH x: 1.1.1.1 2.2.2.2 3.3.3.3\nOGOH y: 5.5.5.5 6.6.6.6","nom":"IP’lar turli ishchilarda — reduce shart"},{"in":"1\n4\nb 9.9.9.9\na 8.8.8.8\nb 7.7.7.7\na 6.6.6.6","out":"ishchi 1: 4 yozuv, 2 sessiya\nOGOH a: 8.8.8.8 6.6.6.6\nOGOH b: 9.9.9.9 7.7.7.7","nom":"teng — alifbo tartibi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2\n6\ns1 10.0.0.5\ns2 10.0.0.7\ns1 10.0.0.5\ns1 185.12.4.9\ns3 10.0.0.9\ns2 10.0.0.8","out":"ishchi 1: 3 yozuv, 2 sessiya\nishchi 2: 3 yozuv, 3 sessiya\nOGOH s1: 10.0.0.5 185.12.4.9\nOGOH s2: 10.0.0.7 10.0.0.8","nom":"two workers"},{"in":"4\n3\na 1.1.1.1\na 1.1.1.1\nb 2.2.2.2","out":"ishchi 1: 1 yozuv, 1 sessiya\nishchi 2: 1 yozuv, 1 sessiya\nishchi 3: 1 yozuv, 1 sessiya\nishchi 4: 0 yozuv, 0 sessiya\nShubhali sessiya yo‘q","nom":"idle worker"},{"in":"3\n6\nx 1.1.1.1\ny 5.5.5.5\nx 2.2.2.2\ny 6.6.6.6\nx 3.3.3.3\nx 1.1.1.1","out":"ishchi 1: 2 yozuv, 2 sessiya\nishchi 2: 2 yozuv, 2 sessiya\nishchi 3: 2 yozuv, 1 sessiya\nOGOH x: 1.1.1.1 2.2.2.2 3.3.3.3\nOGOH y: 5.5.5.5 6.6.6.6","nom":"IPs on different workers — reduce required"},{"in":"1\n4\nb 9.9.9.9\na 8.8.8.8\nb 7.7.7.7\na 6.6.6.6","out":"ishchi 1: 4 yozuv, 2 sessiya\nOGOH a: 8.8.8.8 6.6.6.6\nOGOH b: 9.9.9.9 7.7.7.7","nom":"tie — alphabetical order"}]</script>
     <script type="text/plain" class="yechim">
 import math
 K = int(input())
@@ -1060,7 +1060,7 @@ for sid, r in shubhali:
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
   [{"q":"Why is an edge that several paths cross in an attack graph important?","o":["Closing it cuts many paths at once","It is the cheapest server","It is always encrypted","It does not need analysis"],"a":0,"e":"Common edges are candidates for the minimum cut."},
    {"q":"Three layers in series: 99.99%, 99.9%, 99.99%. Approximate system availability?","o":["99,88%","99,99%","99,9%","99,97%"],"a":0,"e":"0.9999 · 0.999 · 0.9999 ≈ 0.9988 — the weakest layer decides."},
-   {"q":"One session was used from Andijan and a foreign IP within 10 minutes. What does that signal?","o":["A possible sign that the session was stolen","Normal case","DDoS","Replikatsiya"],"a":0,"e":"Check with additional signals and, if needed, revoke the session."},
+   {"q":"One session was used from Andijan and a foreign IP within 10 minutes. What does that signal?","o":["A possible sign that the session was stolen","Normal case","DDoS","Replication"],"a":0,"e":"Check with additional signals and, if needed, revoke the session."},
    {"q":"In RBAC, what is the right behavior if a user is not found in the list?","o":["Deny (default deny)","Give student rights","Give admin rights","Cache the request"],"a":0,"e":"Denying by default is the safe standard."},
    {"q":"Session logs were split by time among 3 workers. Why is the reduce stage required?","o":["Records of one session end up in different workers","Reduce encrypts the logs","So that workers run faster","Reduce is not needed"],"a":0,"e":"Only the combined result shows all IPs of a session."}]
   </script></div>
@@ -1305,7 +1305,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

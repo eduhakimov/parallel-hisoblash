@@ -652,14 +652,14 @@ code{color:var(--accent)}
   [
    {"t":"E-business","d":"An organisation running its business processes (sales, supply, finance, customer relations, HR) through digital networks and information systems. E-commerce is its sales part."},
    {"t":"Vulnerability","d":"A weakness in a system: outdated software, a wrong setting, a weak password, unchecked input. An attacker can use it."},
-   {"t":"Tahdid (threat)","d":"An event or source that can cause harm by using a vulnerability: an attacker group, malware, an insider, a natural disaster."},
-   {"t":"Xavf (risk)","d":"The combination of the likelihood that a threat uses a vulnerability and the size of the resulting harm. A simplified estimate: Risk = Likelihood × Impact."},
+   {"t":"Threat","d":"An event or source that can cause harm by using a vulnerability: an attacker group, malware, an insider, a natural disaster."},
+   {"t":"Risk","d":"The combination of the likelihood that a threat uses a vulnerability and the size of the resulting harm. A simplified estimate: Risk = Likelihood × Impact."},
    {"t":"Phishing","d":"Tricking people out of a password, card data or SMS code with a fake email, SMS or website in the name of a trusted organisation. The targeted kind is spear phishing."},
    {"t":"Malware","d":"The general name for malicious software: viruses, worms, trojans, ransomware, spyware, rootkits and others."},
    {"t":"Ransomware","d":"Malware that encrypts files (often stealing data too) and demands payment. Its modern form is “double extortion”."},
-   {"t":"Worm (chuvalchang)","d":"Malware that copies itself across a network without any user action. It often exploits a flaw in an unpatched service."},
+   {"t":"Worm","d":"Malware that copies itself across a network without any user action. It often exploits a flaw in an unpatched service."},
    {"t":"Trojan (Trojan Horse)","d":"Malicious code disguised as useful software: a “free game”, an “invoice”, an “update”. It does not replicate itself; the user runs it."},
-   {"t":"Amdal qonuni","d":"The limit of parallel speedup: S(N) = 1 / ((1 − p) + p/N), where p is the parallelisable share and N is the number of processors."}
+   {"t":"Amdahl’s law","d":"The limit of parallel speedup: S(N) = 1 / ((1 − p) + p/N), where p is the parallelisable share and N is the number of processors."}
   ]
   </script></div>
 </section>
@@ -730,9 +730,9 @@ code{color:var(--accent)}
 
   <h3>The CIA triad: what can an e-business lose?</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">C from</div><h4>Confidentiality</h4><p>The shopper database, card data and pricing policy must not be disclosed to outsiders. Violation: data leak, fines, loss of reputation.</p></div>
-    <div class="feature"><div class="ic">I to</div><h4>Integrity</h4><p>Prices, order totals and account numbers must not be altered. Violation: a phone worth 1 000 000 soum is “sold” for 1 000 soum.</p></div>
-    <div class="feature"><div class="ic">The</div><h4>Availability</h4><p>The site and payments must work 24/7. Violation: an hour of downtime due to DDoS or ransomware means lost sales.</p></div>
+    <div class="feature"><div class="ic">C</div><h4>Confidentiality</h4><p>The shopper database, card data and pricing policy must not be disclosed to outsiders. Violation: data leak, fines, loss of reputation.</p></div>
+    <div class="feature"><div class="ic">I</div><h4>Integrity</h4><p>Prices, order totals and account numbers must not be altered. Violation: a phone worth 1 000 000 soum is “sold” for 1 000 soum.</p></div>
+    <div class="feature"><div class="ic">A</div><h4>Availability</h4><p>The site and payments must work 24/7. Violation: an hour of downtime due to DDoS or ransomware means lost sales.</p></div>
   </div>
 
   <h3>Typical sources of vulnerabilities: the OWASP Top 10</h3>
@@ -755,12 +755,12 @@ code{color:var(--accent)}
   <p>The <b>STRIDE</b> model developed at Microsoft divides threats into six categories and links each to a security property. These six questions are asked about every component of a distributed e-business system (website, API, database, payment gateway):</p>
   <div class="table-wrap"><div class="cap">Table 3.3. The STRIDE model</div>
   <table><thead><tr><th>Letter</th><th>Threat</th><th>Property violated</th><th>E-business example</th></tr></thead><tbody>
-    <tr><td>S is</td><td>Spoofing</td><td>Authentication</td><td>A fake “bank” page, logging in as another shopper</td></tr>
-    <tr><td>T by</td><td>Tampering</td><td>Integrity</td><td>Changing the price in the shopping cart in the browser</td></tr>
-    <tr><td>R is</td><td>Repudiation</td><td>Non-repudiation</td><td>“I did not place this order” — and there are no logs</td></tr>
-    <tr><td>I to</td><td>Information disclosure</td><td>Confidentiality</td><td>A database password showing up on an error page</td></tr>
-    <tr><td>D. Other</td><td>Denial of service</td><td>Availability</td><td>DDoS on the day of a sale</td></tr>
-    <tr><td>E and</td><td>Elevation of privilege</td><td>Authorization</td><td>An ordinary seller getting into the admin panel</td></tr>
+    <tr><td>S</td><td>Spoofing</td><td>Authentication</td><td>A fake “bank” page, logging in as another shopper</td></tr>
+    <tr><td>T</td><td>Tampering</td><td>Integrity</td><td>Changing the price in the shopping cart in the browser</td></tr>
+    <tr><td>R</td><td>Repudiation</td><td>Non-repudiation</td><td>“I did not place this order” — and there are no logs</td></tr>
+    <tr><td>I</td><td>Information disclosure</td><td>Confidentiality</td><td>A database password showing up on an error page</td></tr>
+    <tr><td>D</td><td>Denial of service</td><td>Availability</td><td>DDoS on the day of a sale</td></tr>
+    <tr><td>E</td><td>Elevation of privilege</td><td>Authorization</td><td>An ordinary seller getting into the admin panel</td></tr>
   </tbody></table></div>
 
   <h3>Risk register: ranking risks by numbers</h3>
@@ -905,7 +905,7 @@ ball = 0
 
 print("Ball:", ball)
   </script>
-  <script type="application/json" class="testlar">[{"in":"https://uzum.uz/uz/product/123","out":"Ball: 0\nXulosa: Xavfsiz ko‘rinadi","nom":"rasmiy sayt"},{"in":"http://uzum-sovga.top/login","out":"Ball: 5\nXulosa: Phishing ehtimoli yuqori","nom":"brend taqlidi"},{"in":"http://192.168.4.7/payme/verify","out":"Ball: 4\nXulosa: Phishing ehtimoli yuqori","nom":"IP-manzil"},{"in":"https://click.uz@secure-pay.example.com/","out":"Ball: 2\nXulosa: Shubhali","nom":"@ hiylasi"},{"in":"https://my.payme.uz/login","out":"Ball: 1\nXulosa: Xavfsiz ko‘rinadi","nom":"rasmiy subdomen"},{"in":"https://PAYME.uz.bonus-free.xyz:8443/a","out":"Ball: 4\nXulosa: Phishing ehtimoli yuqori","nom":"aldamchi subdomen va port"}]</script>
+  <script type="application/json" class="testlar">[{"in":"https://uzum.uz/uz/product/123","out":"Ball: 0\nXulosa: Xavfsiz ko‘rinadi","nom":"official site"},{"in":"http://uzum-sovga.top/login","out":"Ball: 5\nXulosa: Phishing ehtimoli yuqori","nom":"brand imitation"},{"in":"http://192.168.4.7/payme/verify","out":"Ball: 4\nXulosa: Phishing ehtimoli yuqori","nom":"IP address"},{"in":"https://click.uz@secure-pay.example.com/","out":"Ball: 2\nXulosa: Shubhali","nom":"@ trick"},{"in":"https://my.payme.uz/login","out":"Ball: 1\nXulosa: Xavfsiz ko‘rinadi","nom":"official subdomain"},{"in":"https://PAYME.uz.bonus-free.xyz:8443/a","out":"Ball: 4\nXulosa: Phishing ehtimoli yuqori","nom":"deceptive subdomain and port"}]</script>
   <script type="text/plain" class="yechim">
 url = input().strip()
 past = url.lower()
@@ -1025,7 +1025,7 @@ for qadam in range(1, 13):
     var nI=w.querySelector('.m03-n'), sI=w.querySelector('.m03-s'), cv=w.querySelector('.m03-cv'), out=w.querySelector('.m03-out'), wk=w.querySelector('.m03-wk');
     var T1=1000000*0.002, anim=null;
     function S(n,s){ return 1/(s+(1-s)/n); }
-    function fmt(t){ return t>=60?(t/60).toFixed(1)+' daqiqa':t.toFixed(1)+' s'; }
+    function fmt(t){ return t>=60?(t/60).toFixed(1)+' min':t.toFixed(1)+' s'; }
     function draw(){
       var n=+nI.value, s=+sI.value/100, c=cv.getContext('2d'), W=cv.width, H=cv.height;
       w.querySelector('.m03-nv').textContent=n; w.querySelector('.m03-sv').textContent=sI.value+'%';
@@ -1039,9 +1039,9 @@ for qadam in range(1, 13):
       for(var k=1;k<=64;k++){ var px2=L+(R-L)*(k-1)/63, py2=B-(B-T)*Math.min(S(k,s),ymax)/ymax; if(k===1) c.moveTo(px2,py2); else c.lineTo(px2,py2); } c.stroke();
       var cx=L+(R-L)*(n-1)/63, cy=B-(B-T)*S(n,s)/ymax; c.fillStyle='#FBBF24'; c.beginPath(); c.arc(cx,cy,5,0,7); c.fill();
       c.fillStyle='#E6F4EF'; c.fillText('S('+n+') = '+S(n,s).toFixed(2)+'x', Math.min(cx+8,R-110), Math.max(cy-8,T+10));
-      c.fillStyle='#A6C3BA'; c.fillText('kesik chiziq: ideal S = N', L+6, T+12);
+      c.fillStyle='#A6C3BA'; c.fillText('dashed line: ideal S = N', L+6, T+12);
       var tp=T1/S(n,s);
-      out.textContent='Speedup S = '+S(n,s).toFixed(2)+'x   |   vaqt: '+fmt(tp)+' (ketma-ket: '+fmt(T1)+')\nEfficiency E = S/N = '+(S(n,s)/n*100).toFixed(0)+'%   |   nazariy chegara 1/(1-p) = '+(s>0?(1/s).toFixed(1)+'x':'cheksiz');
+      out.textContent='Speedup S = '+S(n,s).toFixed(2)+'x   |   time: '+fmt(tp)+' (ketma-ket: '+fmt(T1)+')\nEfficiency E = S/N = '+(S(n,s)/n*100).toFixed(0)+'%   |   theoretical limit 1/(1-p) = '+(s>0?(1/s).toFixed(1)+'x':'cheksiz');
     }
     function run(){
       if(anim) clearTimeout(anim);
@@ -1144,7 +1144,7 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
    {"s":"In map-reduce, changing the number of workers must not change the final result.","a":true,"e":"The map stages are independent, and reduce combines all the results."}]
   </script></div>
   <div class="w-match" data-title="Malware and its sign"><script type="application/json">
-  [["Ransomware","Files are encrypted, there is a ransom note"],["Spyware","Keystrokes and the screen are secretly recorded"],["Worm","Network traffic surges, the number of infected machines grows exponentially"],["Troyan","Opening “Invoice.pdf.exe” creates a backdoor"],["Phishing","Passwords are collected through a fake login page"]]
+  [["Ransomware","Files are encrypted, there is a ransom note"],["Spyware","Keystrokes and the screen are secretly recorded"],["Worm","Network traffic surges, the number of infected machines grows exponentially"],["Trojan","Opening “Invoice.pdf.exe” creates a backdoor"],["Phishing","Passwords are collected through a fake login page"]]
   </script></div>
 </section>
 
@@ -1154,12 +1154,12 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
   [{"q":"What is the correct relationship between e-business and e-commerce?","o":["E-commerce is the sales part of e-business","They are synonyms","E-business is one part of e-commerce","They are not related to each other at all"],"a":0,"e":"E-business is broader: internal processes, supply, HR and so on."},
    {"q":"Which is the most correct simplified expression of “risk”?","o":["Likelihood × impact","The number of vulnerabilities","Number of threats + number of vulnerabilities","The price of the protection tools"],"a":0,"e":"Risk combines the likelihood of a threat occurring with the size of the harm."},
    {"q":"Changing <code>order_id</code> in a URL to view another buyer's order belongs to which OWASP category?","o":["A01 Broken Access Control","A03 Injection","A02 Cryptographic Failures","A09 Logging Failures"],"a":0,"e":"The server did not check the user's right to this object (IDOR)."},
-   {"q":"Which malware replicates itself over the network without any user action?","o":["Worm","Troyan","Spyware","Adware"],"a":0,"e":"A worm is a self-spreading program."},
-   {"q":"Which vulnerability did WannaCry (2017) mainly exploit to spread?","o":["The Windows SMBv1 flaw (MS17-010, EternalBlue)","XSS in a web browser","Wi-Fi WPA2 zaifligi","SQL injection"],"a":0,"e":"It spread as a worm through the unpatched SMBv1 service."},
+   {"q":"Which malware replicates itself over the network without any user action?","o":["Worm","Trojan","Spyware","Adware"],"a":0,"e":"A worm is a self-spreading program."},
+   {"q":"Which vulnerability did WannaCry (2017) mainly exploit to spread?","o":["The Windows SMBv1 flaw (MS17-010, EternalBlue)","XSS in a web browser","Wi-Fi WPA2 weakness","SQL injection"],"a":0,"e":"It spread as a worm through the unpatched SMBv1 service."},
    {"q":"What does “double extortion” mean?","o":["Files are encrypted and there is a threat to publish the stolen data","The payment is demanded twice","Two different antivirus programs are disabled","Two computers are infected at the same time"],"a":0,"e":"Restoring from backup is no longer enough — the risk of a leak remains."},
    {"q":"Which technologies are used against sending emails from a spoofed domain?","o":["SPF, DKIM, DMARC","RAID, NAS, SAN","VLAN, STP, OSPF","JPEG, PNG, GIF"],"a":0,"e":"They verify the sending server and the message signature."},
    {"q":"If p = 0.8 and N = 4, what is the speedup by Amdahl's law?","o":["2,5","4","3,2","5"],"a":0,"e":"1 / (0,2 + 0,8/4) = 1 / 0,4 = 2,5."},
-   {"q":"In incident response, disconnecting an infected server from the network is which stage?","o":["Cheklash (containment)","Preparation","Post-incident review","Detection"],"a":0,"e":"Stopping the spread is the containment stage."},
+   {"q":"In incident response, disconnecting an infected server from the network is which stage?","o":["Containment","Preparation","Post-incident review","Detection"],"a":0,"e":"Stopping the spread is the containment stage."},
    {"q":"Why does checking emails for phishing parallelise well?","o":["Each email is assessed independently of the others","Emails are always of exactly the same size","Parallel computing switches encryption off","A single processor core is always slow"],"a":0,"e":"Independent tasks (embarrassingly parallel) are easy to share among workers."}]
   </script></div>
 </section>
@@ -1405,7 +1405,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

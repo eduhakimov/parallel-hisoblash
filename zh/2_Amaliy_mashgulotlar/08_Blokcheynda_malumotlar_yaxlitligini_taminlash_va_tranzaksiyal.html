@@ -654,7 +654,7 @@ code{color:var(--accent)}
    {"t":"抗碰撞性","d":"实际上无法找到两个哈希相同的不同输入。对SHA-256的通用攻击约需2¹²⁸次运算。"},
    {"t":"抗第二原像性","d":"无法找到与给定消息哈希相同的另一条消息——防止“凑”出伪造交易。"},
    {"t":"默克尔证明（proof）","d":"从叶子到根路径上的兄弟哈希列表。n笔交易只需⌈log₂n⌉个哈希。"},
-   {"t":"SPV mijoz","d":"只保存区块头的“轻”钱包。通过默克尔证明验证交易是否存在。"},
+   {"t":"SPV 客户端","d":"只保存区块头的“轻”钱包。通过默克尔证明验证交易是否存在。"},
    {"t":"双重支付","d":"试图在两笔交易中花费同一笔资金。可通过余额或已花费输出列表发现。"},
    {"t":"汉明距离","d":"两个等长比特串中不同位置的个数。我们用它来衡量雪崩效应。"}
   ]
@@ -668,7 +668,7 @@ code{color:var(--accent)}
   <table><thead><tr><th>层</th><th>靠什么保护</th><th>能发现什么</th></tr></thead><tbody>
     <tr><td>事务</td><td>txid = H(内容)，数字签名</td><td>金额、收款方或付款方被改；伪造付款方</td></tr>
     <tr><td>区块内容</td><td>区块头中的 Merkle 根</td><td>交易被添加、删除或调换顺序</td></tr>
-    <tr><td>电源</td><td>区块头哈希 + PoW</td><td>区块头字段被改</td></tr>
+    <tr><td>语句块</td><td>区块头哈希 + PoW</td><td>区块头字段被改</td></tr>
     <tr><td>链</td><td>前一区块哈希</td><td>历史中的任何改动</td></tr>
     <tr><td>网络</td><td>共识、多副本</td><td>单个节点上的“另一版历史”</td></tr>
   </tbody></table></div>
@@ -730,7 +730,7 @@ print("Eng katta:", eng[1], eng[0])
   </script></div>
 
   <div class="w-trials" data-title="测试运行：余额分析"><script type="application/json">
-  [{"t":"顺序很重要","task":"<p>初始余额：Vali 200。依次执行：t1 Ali→Vali 300，t2 Vali→Gul 600。</p>","predict":{"q":"t2 qabul qilinadimi?","o":["不行，Vali只有500","Ha","只能部分执行——500","撤销t1"],"a":0},"result":"t2被拒绝：200 + 300 = 500 &lt; 600。","why":"余额按交易顺序计算。顺序不同（先执行t2）结果就不同——所以共识要对顺序达成一致。"},
+  [{"t":"顺序很重要","task":"<p>初始余额：Vali 200。依次执行：t1 Ali→Vali 300，t2 Vali→Gul 600。</p>","predict":{"q":"t2 会被接受吗？","o":["不行，Vali只有500","Ha","只能部分执行——500","撤销t1"],"a":0},"result":"t2被拒绝：200 + 300 = 500 &lt; 600。","why":"余额按交易顺序计算。顺序不同（先执行t2）结果就不同——所以共识要对顺序达成一致。"},
    {"t":"重复的 txid","task":"<p>同一个“t1”第二次到达。</p>","predict":{"q":"该怎么做？","o":["拒绝——这是重放，即双重支付","资金足够就接受","撤销第一笔","将金额翻倍"],"a":0},"result":"“拒绝：重复的txid”。","why":"一笔交易只执行一次。以太坊靠账户nonce来保证，比特币靠未花费输出（UTXO）来保证。"}]
   </script></div>
 
@@ -843,7 +843,7 @@ ildiz = input()
 print("ildiz:", h[:16])
 print("ISBOT TO‘G‘RI" if h == ildiz else "ISBOT XATO")
   </script></div>
-  <div class="callout warn"><span class="ct">一个安全细节</span><p>在 Bitcoin 的 Merkle 树中，奇数层复制最后一个元素的规则曾使人能构造出根相同的两份不同交易列表（CVE-2012-2459）——节点通过额外检查堵住了这一漏洞。现代方案（例如 RFC 6962 Certificate Transparency）对叶节点和内部节点使用不同前缀做哈希：<code>H(0x00 ‖ barg)</code>、<code>H(0x01 ‖ 左 ‖ 右)</code>。教训是：即使哈希函数本身正确，放在错误的<b>构造</b>里也可能变得脆弱。</p></div>
+  <div class="callout warn"><span class="ct">一个安全细节</span><p>在 Bitcoin 的 Merkle 树中，奇数层复制最后一个元素的规则曾使人能构造出根相同的两份不同交易列表（CVE-2012-2459）——节点通过额外检查堵住了这一漏洞。现代方案（例如 RFC 6962 Certificate Transparency）对叶节点和内部节点使用不同前缀做哈希：<code>H(0x00 ‖ 叶)</code>、<code>H(0x01 ‖ 左 ‖ 右)</code>。教训是：即使哈希函数本身正确，放在错误的<b>构造</b>里也可能变得脆弱。</p></div>
 </section>
 
 <section class="sec" data-toc="检测改动" data-sub="主题 8.4">
@@ -908,7 +908,7 @@ print("ISBOT TO‘G‘RI" if h == ildiz else "ISBOT XATO")
   })();
   </script>
   <div class="w-trials" data-title="在实验室中做出预测"><script type="application/json">
-  [{"t":"单个特征","task":"<p>在第1部分中查看把“100”改为“900”的情况，然后把第二段文本改得与第一段完全相同。</p>","predict":{"q":"不同的比特会有多少个？","o":["≈ 128，文本相同时为0","只有1–2个比特","总是256个","总是恰好128个"],"a":0},"result":"Taxminan 120–140 bit; teng matnlarda 0.","why":"哈希是确定性的（相同输入 → 相同输出），但对微小改动会给出看似随机的巨大变化。"},
+  [{"t":"单个特征","task":"<p>在第1部分中查看把“100”改为“900”的情况，然后把第二段文本改得与第一段完全相同。</p>","predict":{"q":"不同的比特会有多少个？","o":["≈ 128，文本相同时为0","只有1–2个比特","总是256个","总是恰好128个"],"a":0},"result":"大约 120–140 位；相同文本为 0。","why":"哈希是确定性的（相同输入 → 相同输出），但对微小改动会给出看似随机的巨大变化。"},
    {"t":"树中会有多少个节点变红？","task":"<p>在第2部分中只修改tx5。</p>","predict":{"q":"会有多少个节点变红？","o":["4个（叶子 + 2个内部节点 + 根）","15 ta","1 ta","8 ta"],"a":0},"result":"4个节点。","why":"只有从叶子到根的路径发生变化：log₂8 + 1 = 4。其余11个节点不变——因此也可以只对树做局部重算。"}]
   </script></div>
 
@@ -984,7 +984,7 @@ else:
   <div class="table-wrap"><div class="cap">表 8.3 破坏代价模型</div>
   <table><thead><tr><th>数量级</th><th>公式</th></tr></thead><tbody>
     <tr><td>需要重新挖的区块（区块 1..L，被篡改区块 k）</td><td>B = L − k + 1</td></tr>
-    <tr><td>所需哈希次数（平均）</td><td>N = B · 16<sup>在</sup></td></tr>
+    <tr><td>所需哈希次数（平均）</td><td>N = B · 16<sup>d</sup></td></tr>
     <tr><td>时间（K 台并行设备，每台 H 哈希/秒）</td><td>t = N / (H · K)</td></tr>
   </tbody></table></div>
   <div class="w-py" id="py-7" data-title="7. 破坏链的代价" data-stdin="100\n95\n4\n1000000\n1" data-rows="12" data-desc="输入：L、k、d、H（单台设备速度，哈希/秒）、K（设备数量）。输出“Qayta qaziladigan bloklar: B”、“Kerakli xeshlar: N”、“Vaqt: t s”（1 位小数）。">
@@ -1112,7 +1112,7 @@ print("MOS" if parallel == ketma else "MOS EMAS")
   <p>课程大纲中的自主学习题目（8 学时）：<b>“海量安全数据的并行与分布式处理”</b>。</p>
   <p>请结合本次实践课完成：针对你所在变体的数据集，(1) 构造一个至少含 16 条记录的“区块”并计算其 txid；(2) 修改其中 2 条记录，用任务 3 和任务 6 的程序检测出来（扩展任务 6，使其能找出多处改动）；(3) 用 Boss 关卡程序在 K = 1、2、4、8 下计算 Merkle 根并测量时间（<code>time.perf_counter</code>）；(4) 为含一百万条记录的日志设计并行完整性审计方案：分块、工作单元、reduce、预期加速比。</p>
   <div class="w-variant" data-title="个人任务：数据集"><script type="application/json">
-  ["银行卡之间的转账","大学成绩登记册（课程、学生、分数）","仓库出入库记录","防火墙日志（源IP、端口、动作）","电子公文流转（文件、签署人、日期）","药店处方记录","公交车票支付","公用事业缴费（账号、金额、月份）","服务器登录日志（用户、时间、结果）","配送订单","Kriptohamyon tranzaksiyalari","体育比赛成绩记录表"]
+  ["银行卡之间的转账","大学成绩登记册（课程、学生、分数）","仓库出入库记录","防火墙日志（源IP、端口、动作）","电子公文流转（文件、签署人、日期）","药店处方记录","公交车票支付","公用事业缴费（账号、金额、月份）","服务器登录日志（用户、时间、结果）","配送订单","加密钱包交易","体育比赛成绩记录表"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1332,7 +1332,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

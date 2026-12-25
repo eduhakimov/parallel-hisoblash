@@ -649,10 +649,10 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"Maqsadli steganaliz","d":"Тест, ищущий следы одного конкретного метода скрытия (например, замены LSB): хи-квадрат, RS, SPA."},
+   {"t":"Целевой стегоанализ","d":"Тест, ищущий следы одного конкретного метода скрытия (например, замены LSB): хи-квадрат, RS, SPA."},
    {"t":"Слепой (blind) стегоанализ","d":"Вынесение решения «чистый/стего» по множеству статистических признаков и обученному классификатору без знания алгоритма."},
    {"t":"Сигнатура файла (magic bytes)","d":"Постоянные байты в начале файла: PNG — 89 50 4E 47, JPEG — FF D8 FF, ZIP — 50 4B 03 04. Несовпадение с расширением подозрительно."},
-   {"t":"RS guruhlar","d":"Если негладкость группы пикселей (сумма разностей соседей f) после инвертирования LSB растёт — это Regular (R), убывает — Singular (S). Подсчёт ведётся с масками M и −M."},
+   {"t":"RS-группы","d":"Если негладкость группы пикселей (сумма разностей соседей f) после инвертирования LSB растёт — это Regular (R), убывает — Singular (S). Подсчёт ведётся с масками M и −M."},
    {"t":"Матрица ошибок","d":"TP (стего найдено), FP (чистый файл назван стего), TN, FN (стего пропущено)."},
    {"t":"Точность и полнота","d":"Precision = TP/(TP+FP) — какая доля названных «стего» действительно верна; Recall = TP/(TP+FN) — какую долю стего мы нашли."},
    {"t":"P_E","d":"Широко применяемая в стегоанализе мера ошибки: <code>P_E = min (P_FA + P_MD)/2</code> — среднее вероятностей ложной тревоги и пропуска. 0,5 — уровень подбрасывания монеты."},
@@ -676,7 +676,7 @@ code{color:var(--accent)}
   <div class="w-tf" data-title="Разминка: 4 мысли"><script type="application/json">
   [{"s":"F₁(6) = 7 и F₁(7) = 6.","a":true,"e":"F₁ — инвертирование LSB: 6 ⊕ 1 = 7, 7 ⊕ 1 = 6."},
    {"s":"F₋₁(6) = 5.","a":true,"e":"F₋₁(x) = F₁(x+1) − 1 = F₁(7) − 1 = 6 − 1 = 5. То есть пара 5 ↔ 6."},
-   {"s":"P_E = 0,5 — mukammal detektor.","a":false,"e":"0,5 — tasodifiy taxmin darajasi. Mukammal detektorda P_E = 0."},
+   {"s":"P_E = 0,5 — идеальный детектор.","a":false,"e":"0,5 — уровень случайного угадывания. У идеального детектора P_E = 0."},
    {"s":"Recall — отношение найденных стего ко всем стего.","a":true,"e":"TP/(TP+FN)."}]
   </script></div>
 </section>
@@ -708,7 +708,7 @@ KENG = {"png": "PNG", "jpg": "JPEG", "jpeg": "JPEG", "gif": "GIF", "bmp": "BMP",
         "zip": "ZIP", "docx": "ZIP", "pdf": "PDF"}
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in": "3\nrasm.png 89504E470D0A1A0A\nmushuk.jpg 504B030414000600\nhisobot.pdf 25504446", "out": "rasm.png: PNG (mos)\nmushuk.jpg: ZIP (nomuvofiq!)\nhisobot.pdf: PDF (mos)"}, {"in": "2\nfoto.jpeg FFD8FFE000104A46\nmaqola.docx 504B030414000600", "out": "foto.jpeg: JPEG (mos)\nmaqola.docx: ZIP (mos)", "nom": "docx — aslida ZIP"}, {"in": "2\nx.bin 00000000\nlogo.gif 89504E470D0A1A0A", "out": "x.bin: noma’lum\nlogo.gif: PNG (nomuvofiq!)"}]</script>
+  <script type="application/json" class="testlar">[{"in": "3\nrasm.png 89504E470D0A1A0A\nmushuk.jpg 504B030414000600\nhisobot.pdf 25504446", "out": "rasm.png: PNG (mos)\nmushuk.jpg: ZIP (nomuvofiq!)\nhisobot.pdf: PDF (mos)"}, {"in": "2\nfoto.jpeg FFD8FFE000104A46\nmaqola.docx 504B030414000600", "out": "foto.jpeg: JPEG (mos)\nmaqola.docx: ZIP (mos)", "nom": "docx — на самом деле ZIP"}, {"in": "2\nx.bin 00000000\nlogo.gif 89504E470D0A1A0A", "out": "x.bin: noma’lum\nlogo.gif: PNG (nomuvofiq!)"}]</script>
   <script type="text/plain" class="yechim">
 IMZO = [("PNG", "89504E470D0A1A0A"), ("JPEG", "FFD8FF"), ("GIF", "47494638"),
         ("BMP", "424D"), ("ZIP", "504B0304"), ("PDF", "25504446")]
@@ -762,7 +762,7 @@ else:
   <script type="text/plain" class="kod">
 px = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in": "10 10 10 12 12 14 14 14 16 11 20 20", "out": "Juftliklar: 5\nNotekislik: 0.900\nToza"}, {"in": "10 11 10 11 12 13 13 12 50 51", "out": "Juftliklar: 3\nNotekislik: 0.000\nShubhali", "nom": "tekislangan juftliklar"}, {"in": "7 7 7 7", "out": "Juftliklar: 1\nNotekislik: 1.000\nToza"}]</script>
+  <script type="application/json" class="testlar">[{"in": "10 10 10 12 12 14 14 14 16 11 20 20", "out": "Juftliklar: 5\nNotekislik: 0.900\nToza"}, {"in": "10 11 10 11 12 13 13 12 50 51", "out": "Juftliklar: 3\nNotekislik: 0.000\nShubhali", "nom": "выровненные пары"}, {"in": "7 7 7 7", "out": "Juftliklar: 1\nNotekislik: 1.000\nToza"}]</script>
   <script type="text/plain" class="yechim">
 px = list(map(int, input().split()))
 h = [0] * 256
@@ -807,7 +807,7 @@ px = list(map(int, input().split()))
 F1 = lambda x: x ^ 1
 Fm1 = lambda x: ((x + 1) ^ 1) - 1
   </script>
-  <script type="application/json" class="testlar">[{"in": "123 125 124 125 126 131 131 132 137 139 142 141 145 147 146 151 153 158 156 156 161 160 163 161 164 166 167 166 165 169 168 170 170 172 170 170 171 168 169 169 173 169 170 169 167 163 167 164 165 160 160 162 161 155 153 154 154 151 150 145 147 146 141 137 136 137 130 131 127 127 124 123 124 119 119 114 111 111 102 105 104 99 100 96 91 93 90 89 88 89 85 84 83 77 82 76 78 74 73 73 77 74 71 71 69 70 69 72 67 69 68 69 72 71 73 74 75 71 75 72 76 81 78 79 81 83 84 84 89 91 90 93 95 98 99 101 101 102 105 110 112 113 113 117 122 124 122 125 125 127 132 134 138 141 142 145 143 144 149 155 152 151 155 159 155 160 159 164 164 164 169 165 165 171 166 173 169 167 170 170 170 170 172 165 168 169 172 164 167 164 165 166 165 166 161 161 162 160 156 157", "out": "R_M=20 S_M=15 R_-M=22 S_-M=12\nToza", "nom": "toza signal"}, {"in": "122 125 125 124 127 130 130 132 136 139 142 141 145 147 147 150 152 158 156 156 161 160 163 160 165 167 166 167 165 169 169 171 170 173 171 171 170 168 169 168 172 168 170 168 167 163 166 164 165 160 161 163 161 154 152 154 154 150 150 144 147 147 141 137 137 137 131 130 126 127 125 123 124 118 118 114 110 110 103 105 105 98 101 96 90 92 91 89 89 89 84 84 83 77 82 77 78 75 72 72 77 74 71 71 69 70 68 73 66 68 69 68 73 70 72 75 75 70 74 72 76 81 79 79 80 82 84 85 89 91 90 92 94 98 98 101 100 102 105 111 112 112 113 117 122 125 123 125 125 127 132 135 138 141 142 144 142 144 149 154 152 150 154 159 155 161 158 165 165 164 168 164 164 170 166 172 169 166 171 171 171 170 172 164 168 169 173 165 167 165 165 167 165 166 161 160 162 160 157 156", "out": "R_M=10 S_M=13 R_-M=23 S_-M=6\nLSB shubhasi", "nom": "o‘sha signal, 100% LSB"}, {"in": "121 125 122 128 129 130 136 134 137 141 143 143 147 144 149 149 149 150 153 156 158 158 161 158 162 165 166 164 167 164 167 165 166 172 165 173 171 168 170 170 170 169 167 167 164 167 165 166 160 160 158 156 163 153 155 152 156 146 151 146 145 143 143 136 137 137 136 126 133 129 125 122 120 123 116 114 110 109 107 105 108 98 92 96 95 95 90 91 88 89 84 82 86 82 76 82 79 74 73 75 72 71 69 70 72 70 66 70 70 72 73 70 71 70 68 72 74 75 74 74 74 76 79 78 81 79 84 87 84 85 90 94 92 94 97 101 101 107 104 111 111 112 113 115 118 122 124 125 128 133 133 132 134 141 141 140 144 144 146 152 153 150 155 157 156 159 162 158 162 164 167 162 167 166 168 171 169 169 169 173 168 170 170 169 174 169 173 165 163 169 167 165 165 158 161 158 159 160 157 157", "out": "R_M=14 S_M=21 R_-M=27 S_-M=7\nLSB shubhasi", "nom": "boshqa signal, 100% LSB"}, {"in": "125 120 124 127 131 129 132 132 134 137 141 142 142 148 146 144 155 153 155 157 158 161 158 162 160 167 162 166 166 169 169 171 162 168 168 168 172 168 169 165 170 164 165 172 168 166 167 160 160 163 156 160 155 156 152 157 154 148 144 144 144 141 143 140 137 134 135 130 131 126 128 123 119 118 115 112 111 111 102 104 102 101 100 94 97 92 92 88 87 85 86 89 85 83 81 76 79 80 73 77 74 72 72 74 74 73 72 71 72 71 71 69 73 74 71 73 75 73 76 76 74 74 81 81 82 83 84 83 90 87 92 91 93 97 97 99 105 104 106 107 108 110 112 117 121 121 123 124 130 130 133 134 136 138 143 145 139 147 155 146 150 154 155 158 155 157 160 160 161 164 164 167 167 168 168 167 171 170 171 171 169 171 168 172 170 173 172 167 165 168 165 165 162 164 163 160 160 156 152 154", "out": "R_M=18 S_M=13 R_-M=19 S_-M=9\nToza", "nom": "kichik namuna — detektor xato qiladi"}]</script>
+  <script type="application/json" class="testlar">[{"in": "123 125 124 125 126 131 131 132 137 139 142 141 145 147 146 151 153 158 156 156 161 160 163 161 164 166 167 166 165 169 168 170 170 172 170 170 171 168 169 169 173 169 170 169 167 163 167 164 165 160 160 162 161 155 153 154 154 151 150 145 147 146 141 137 136 137 130 131 127 127 124 123 124 119 119 114 111 111 102 105 104 99 100 96 91 93 90 89 88 89 85 84 83 77 82 76 78 74 73 73 77 74 71 71 69 70 69 72 67 69 68 69 72 71 73 74 75 71 75 72 76 81 78 79 81 83 84 84 89 91 90 93 95 98 99 101 101 102 105 110 112 113 113 117 122 124 122 125 125 127 132 134 138 141 142 145 143 144 149 155 152 151 155 159 155 160 159 164 164 164 169 165 165 171 166 173 169 167 170 170 170 170 172 165 168 169 172 164 167 164 165 166 165 166 161 161 162 160 156 157", "out": "R_M=20 S_M=15 R_-M=22 S_-M=12\nToza", "nom": "чистый сигнал"}, {"in": "122 125 125 124 127 130 130 132 136 139 142 141 145 147 147 150 152 158 156 156 161 160 163 160 165 167 166 167 165 169 169 171 170 173 171 171 170 168 169 168 172 168 170 168 167 163 166 164 165 160 161 163 161 154 152 154 154 150 150 144 147 147 141 137 137 137 131 130 126 127 125 123 124 118 118 114 110 110 103 105 105 98 101 96 90 92 91 89 89 89 84 84 83 77 82 77 78 75 72 72 77 74 71 71 69 70 68 73 66 68 69 68 73 70 72 75 75 70 74 72 76 81 79 79 80 82 84 85 89 91 90 92 94 98 98 101 100 102 105 111 112 112 113 117 122 125 123 125 125 127 132 135 138 141 142 144 142 144 149 154 152 150 154 159 155 161 158 165 165 164 168 164 164 170 166 172 169 166 171 171 171 170 172 164 168 169 173 165 167 165 165 167 165 166 161 160 162 160 157 156", "out": "R_M=10 S_M=13 R_-M=23 S_-M=6\nLSB shubhasi", "nom": "тот же сигнал, 100% LSB"}, {"in": "121 125 122 128 129 130 136 134 137 141 143 143 147 144 149 149 149 150 153 156 158 158 161 158 162 165 166 164 167 164 167 165 166 172 165 173 171 168 170 170 170 169 167 167 164 167 165 166 160 160 158 156 163 153 155 152 156 146 151 146 145 143 143 136 137 137 136 126 133 129 125 122 120 123 116 114 110 109 107 105 108 98 92 96 95 95 90 91 88 89 84 82 86 82 76 82 79 74 73 75 72 71 69 70 72 70 66 70 70 72 73 70 71 70 68 72 74 75 74 74 74 76 79 78 81 79 84 87 84 85 90 94 92 94 97 101 101 107 104 111 111 112 113 115 118 122 124 125 128 133 133 132 134 141 141 140 144 144 146 152 153 150 155 157 156 159 162 158 162 164 167 162 167 166 168 171 169 169 169 173 168 170 170 169 174 169 173 165 163 169 167 165 165 158 161 158 159 160 157 157", "out": "R_M=14 S_M=21 R_-M=27 S_-M=7\nLSB shubhasi", "nom": "другой сигнал, 100% LSB"}, {"in": "125 120 124 127 131 129 132 132 134 137 141 142 142 148 146 144 155 153 155 157 158 161 158 162 160 167 162 166 166 169 169 171 162 168 168 168 172 168 169 165 170 164 165 172 168 166 167 160 160 163 156 160 155 156 152 157 154 148 144 144 144 141 143 140 137 134 135 130 131 126 128 123 119 118 115 112 111 111 102 104 102 101 100 94 97 92 92 88 87 85 86 89 85 83 81 76 79 80 73 77 74 72 72 74 74 73 72 71 72 71 71 69 73 74 71 73 75 73 76 76 74 74 81 81 82 83 84 83 90 87 92 91 93 97 97 99 105 104 106 107 108 110 112 117 121 121 123 124 130 130 133 134 136 138 143 145 139 147 155 146 150 154 155 158 155 157 160 160 161 164 164 167 167 168 168 167 171 170 171 171 169 171 168 172 170 173 172 167 165 168 165 165 162 164 163 160 160 156 152 154", "out": "R_M=18 S_M=13 R_-M=19 S_-M=9\nToza", "nom": "малая выборка — детектор ошибается"}]</script>
   <script type="text/plain" class="yechim">
 px = list(map(int, input().split()))
 F1 = lambda x: x ^ 1
@@ -969,7 +969,7 @@ print("LSB shubhasi" if (Rm - Sm) - (R - S) > 0.2 * g else "Toza")
   <script type="text/plain" class="kod">
 m = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in": "8\n0.01 0.04 toza\n0.00 0.08 toza\n0.03 0.02 toza\n0.10 0.06 toza\n0.95 0.92 stego\n0.40 0.35 stego\n0.70 0.55 stego\n0.20 0.30 stego\n3\n0.05 0.05\n0.60 0.50\n0.15 0.20", "out": "toza markaz: (0.035, 0.050)\nstego markaz: (0.562, 0.530)\n1: toza\n2: stego\n3: toza"}, {"in": "2\n0 0 toza\n1 1 stego\n2\n0.5 0.5\n0.6 0.4", "out": "toza markaz: (0.000, 0.000)\nstego markaz: (1.000, 1.000)\n1: toza\n2: toza", "nom": "teng masofa — toza"}, {"in": "4\n0.1 0.1 toza\n0.3 0.1 toza\n0.9 0.8 stego\n0.7 0.6 stego\n2\n0.55 0.4\n0.45 0.3", "out": "toza markaz: (0.200, 0.100)\nstego markaz: (0.800, 0.700)\n1: stego\n2: toza"}]</script>
+  <script type="application/json" class="testlar">[{"in": "8\n0.01 0.04 toza\n0.00 0.08 toza\n0.03 0.02 toza\n0.10 0.06 toza\n0.95 0.92 stego\n0.40 0.35 stego\n0.70 0.55 stego\n0.20 0.30 stego\n3\n0.05 0.05\n0.60 0.50\n0.15 0.20", "out": "toza markaz: (0.035, 0.050)\nstego markaz: (0.562, 0.530)\n1: toza\n2: stego\n3: toza"}, {"in": "2\n0 0 toza\n1 1 stego\n2\n0.5 0.5\n0.6 0.4", "out": "toza markaz: (0.000, 0.000)\nstego markaz: (1.000, 1.000)\n1: toza\n2: toza", "nom": "равное расстояние — чисто"}, {"in": "4\n0.1 0.1 toza\n0.3 0.1 toza\n0.9 0.8 stego\n0.7 0.6 stego\n2\n0.55 0.4\n0.45 0.3", "out": "toza markaz: (0.200, 0.100)\nstego markaz: (0.800, 0.700)\n1: stego\n2: toza"}]</script>
   <script type="text/plain" class="yechim">
 import math
 m = int(input())
@@ -1009,7 +1009,7 @@ for i in range(1, t + 1):
 y = input().strip()
 p = input().strip()
   </script>
-  <script type="application/json" class="testlar">[{"in": "110010010001\n100010110000", "out": "TP=3 FP=1 TN=6 FN=2\nAccuracy: 0.750\nPrecision: 0.750\nRecall: 0.600\nF1: 0.667\nP_E: 0.271"}, {"in": "1111\n1111", "out": "TP=4 FP=0 TN=0 FN=0\nAccuracy: 1.000\nPrecision: 1.000\nRecall: 1.000\nF1: 1.000\nP_E: 0.000", "nom": "faqat stego"}, {"in": "0000\n0000", "out": "TP=0 FP=0 TN=4 FN=0\nAccuracy: 1.000\nPrecision: 0.000\nRecall: 0.000\nF1: 0.000\nP_E: 0.000", "nom": "faqat toza"}]</script>
+  <script type="application/json" class="testlar">[{"in": "110010010001\n100010110000", "out": "TP=3 FP=1 TN=6 FN=2\nAccuracy: 0.750\nPrecision: 0.750\nRecall: 0.600\nF1: 0.667\nP_E: 0.271"}, {"in": "1111\n1111", "out": "TP=4 FP=0 TN=0 FN=0\nAccuracy: 1.000\nPrecision: 1.000\nRecall: 1.000\nF1: 1.000\nP_E: 0.000", "nom": "только стего"}, {"in": "0000\n0000", "out": "TP=0 FP=0 TN=4 FN=0\nAccuracy: 1.000\nPrecision: 0.000\nRecall: 0.000\nF1: 0.000\nP_E: 0.000", "nom": "только чистые"}]</script>
   <script type="text/plain" class="yechim">
 y = input().strip()
 p = input().strip()
@@ -1039,7 +1039,7 @@ print(f"P_E: {pe:.3f}")
 ball = list(map(float, input().split()))
 y = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in": "0.02 0.40 0.10 0.85 0.05 0.60 0.30 0.95\n0 1 0 1 0 1 0 1", "out": "Chegara: 0.4\nP_E: 0.000"}, {"in": "0.9 0.8 0.7 0.1\n0 1 1 0", "out": "Chegara: 0.7\nP_E: 0.250", "nom": "yomon detektor"}, {"in": "0.5 0.5 0.2\n1 0 0", "out": "Chegara: 0.5\nP_E: 0.250"}]</script>
+  <script type="application/json" class="testlar">[{"in": "0.02 0.40 0.10 0.85 0.05 0.60 0.30 0.95\n0 1 0 1 0 1 0 1", "out": "Chegara: 0.4\nP_E: 0.000"}, {"in": "0.9 0.8 0.7 0.1\n0 1 1 0", "out": "Chegara: 0.7\nP_E: 0.250", "nom": "плохой детектор"}, {"in": "0.5 0.5 0.2\n1 0 0", "out": "Chegara: 0.5\nP_E: 0.250"}]</script>
   <script type="text/plain" class="yechim">
 ball = list(map(float, input().split()))
 y = list(map(int, input().split()))
@@ -1106,7 +1106,7 @@ print(f"Tezlanish (dinamik): {c / max(dn):.2f}")
 n = int(input())
 # davom ettiring
     </script>
-    <script type="application/json" class="testlar">[{"in": "6\nimg1 0.00 0.03 0\nimg2 0.98 0.95 1\nimg3 0.01 0.21 1\nimg4 0.02 0.12 0\nimg5 0.03 0.06 1\nimg6 0.00 0.01 0", "out": "img1: toza\nimg2: STEGO\nimg3: STEGO\nimg4: STEGO\nimg5: toza\nimg6: toza\nTP=2 FP=1 TN=2 FN=1\nP_E: 0.333\nO‘tkazib yuborildi: img5"}, {"in": "3\na 0.9 0.5 1\nb 0.0 0.0 0\nc 0.6 0.0 1", "out": "a: STEGO\nb: toza\nc: STEGO\nTP=2 FP=0 TN=1 FN=0\nP_E: 0.000\nO‘tkazib yuborildi: yo‘q", "nom": "mukammal"}, {"in": "4\nx 0.0 0.0 1\ny 0.0 0.0 1\nz 0.7 0.3 0\nq 0.0 0.0 0", "out": "x: toza\ny: toza\nz: STEGO\nq: toza\nTP=0 FP=1 TN=1 FN=2\nP_E: 0.750\nO‘tkazib yuborildi: x, y", "nom": "yomon kun"}]</script>
+    <script type="application/json" class="testlar">[{"in": "6\nimg1 0.00 0.03 0\nimg2 0.98 0.95 1\nimg3 0.01 0.21 1\nimg4 0.02 0.12 0\nimg5 0.03 0.06 1\nimg6 0.00 0.01 0", "out": "img1: toza\nimg2: STEGO\nimg3: STEGO\nimg4: STEGO\nimg5: toza\nimg6: toza\nTP=2 FP=1 TN=2 FN=1\nP_E: 0.333\nO‘tkazib yuborildi: img5"}, {"in": "3\na 0.9 0.5 1\nb 0.0 0.0 0\nc 0.6 0.0 1", "out": "a: STEGO\nb: toza\nc: STEGO\nTP=2 FP=0 TN=1 FN=0\nP_E: 0.000\nO‘tkazib yuborildi: yo‘q", "nom": "идеальный"}, {"in": "4\nx 0.0 0.0 1\ny 0.0 0.0 1\nz 0.7 0.3 0\nq 0.0 0.0 0", "out": "x: toza\ny: toza\nz: STEGO\nq: toza\nTP=0 FP=1 TN=1 FN=2\nP_E: 0.750\nO‘tkazib yuborildi: x, y", "nom": "плохой день"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 TP = FP = TN = FN = 0
@@ -1137,7 +1137,7 @@ print("O‘tkazib yuborildi:", ", ".join(otkazildi) if otkazildi else "yo‘q")
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Файл «mushuk.jpg» начинается с байтов 50 4B 03 04. Какой вывод?","o":["На самом деле это ZIP-архив — расширение служит маскировкой","Обычный JPEG","Shikastlangan PNG","PDF-документ"],"a":0,"e":"50 4B 03 04 — сигнатура ZIP; JPEG начинается с FF D8 FF."},
+  [{"q":"Файл «mushuk.jpg» начинается с байтов 50 4B 03 04. Какой вывод?","o":["На самом деле это ZIP-архив — расширение служит маскировкой","Обычный JPEG","Повреждённый PNG","PDF-документ"],"a":0,"e":"50 4B 03 04 — сигнатура ZIP; JPEG начинается с FF D8 FF."},
    {"q":"Какая ситуация в RS-анализе характерна для изображения с LSB-встраиванием?","o":["R₋M − S₋M растёт, R_M − S_M убывает","Обе остаются равными","R_M резко растёт","S₋M растёт"],"a":0,"e":"При F₁ вероятность сглаживания растёт, а при F₋₁ — наоборот."},
    {"q":"TP = 4, FP = 1, FN = 2, TN = 5. Recall?","o":["0,667","0,8","0,833","0,5"],"a":0,"e":"4/(4+2) ≈ 0,667."},
    {"q":"P_E в этой же ситуации?","o":["≈ 0,25","≈ 0,1","≈ 0,5","≈ 0,33"],"a":0,"e":"FPR = 1/6 ≈ 0,167, FNR = 2/6 ≈ 0,333 → (0,167 + 0,333)/2 = 0,25."},
@@ -1389,7 +1389,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

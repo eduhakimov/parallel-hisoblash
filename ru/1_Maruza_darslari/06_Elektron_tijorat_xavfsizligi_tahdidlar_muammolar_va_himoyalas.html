@@ -653,10 +653,10 @@ code{color:var(--accent)}
    {"t":"Электронная коммерция (e-commerce)","d":"Продажа и покупка товаров и услуг через электронные сети, включая управление каталогом, заказами, оплатой и доставкой."},
    {"t":"Платёжный шлюз (payment gateway)","d":"Сервис, безопасно передающий платежи по карте или из кошелька между магазином и банком или платёжной системой."},
    {"t":"Эквайер и эмитент","d":"Эквайер — банк, предоставляющий магазину приём платежей; эмитент — банк, выпустивший карту покупателю."},
-   {"t":"Tokenizatsiya","d":"Замена настоящего номера карты (PAN) бессмысленным заместителем — токеном. Даже утёкший токен нельзя использовать в другом месте."},
+   {"t":"Токенизация","d":"Замена настоящего номера карты (PAN) бессмысленным заместителем — токеном. Даже утёкший токен нельзя использовать в другом месте."},
    {"t":"3-D Secure","d":"Протокол дополнительного подтверждения держателя карты банком-эмитентом (SMS-код, подтверждение в приложении банка)."},
    {"t":"PCI DSS","d":"Международный стандарт безопасности для организаций, работающих с данными карт (Payment Card Industry Data Security Standard)."},
-   {"t":"Karding (carding)","d":"Проверка украденных данных карт мелкими суммами и использование их для покупок."},
+   {"t":"Кардинг (carding)","d":"Проверка украденных данных карт мелкими суммами и использование их для покупок."},
    {"t":"Захват учётной записи (ATO)","d":"Account Takeover — злоумышленник входит в аккаунт покупателя и пользуется бонусами, сохранёнными картами и личными данными."},
    {"t":"HMAC","d":"Код аутентификации сообщения на основе секретного ключа и хеш-функции. Подтверждает, что сообщение не изменено и отправлено владельцем ключа."},
    {"t":"«Медленный» хеш для получения ключа","d":"bcrypt, scrypt, Argon2, PBKDF2 — алгоритмы, вычисляющие хеш пароля намеренно медленно и (некоторые) с большим расходом памяти."}
@@ -689,7 +689,7 @@ code{color:var(--accent)}
         <rect x="130" y="95" width="100" height="56" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="180" y="119" fill="#E6F4EF">Магазин</text><text x="180" y="137" fill="#A6C3BA" font-size="10">фронтенд + API</text>
         <rect x="262" y="95" width="104" height="56" rx="10" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="314" y="119" fill="#E6F4EF">Платёжный шлюз</text><text x="314" y="137" fill="#A6C3BA" font-size="10">токен, 3DS</text>
         <rect x="398" y="95" width="92" height="56" rx="10" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="444" y="119" fill="#E6F4EF">Эквайер</text><text x="444" y="137" fill="#A6C3BA" font-size="10">банк магазина</text>
-        <rect x="522" y="95" width="92" height="56" rx="10" fill="rgba(251,191,36,.14)" stroke="#FBBF24"/><text x="568" y="119" fill="#E6F4EF">Платёжная система</text><text x="568" y="137" fill="#A6C3BA" font-size="10">protsessing</text>
+        <rect x="522" y="95" width="92" height="56" rx="10" fill="rgba(251,191,36,.14)" stroke="#FBBF24"/><text x="568" y="119" fill="#E6F4EF">Платёжная система</text><text x="568" y="137" fill="#A6C3BA" font-size="10">процессинг</text>
         <rect x="630" y="95" width="84" height="56" rx="10" fill="rgba(251,191,36,.14)" stroke="#FBBF24"/><text x="672" y="119" fill="#E6F4EF">Эмитент</text><text x="672" y="137" fill="#A6C3BA" font-size="10">банк покупателя</text>
         <text x="115" y="88" fill="#A6C3BA" font-size="10">TLS</text><text x="246" y="88" fill="#A6C3BA" font-size="10">token</text><text x="382" y="88" fill="#A6C3BA" font-size="10">запрос авторизации</text>
         <text x="360" y="225" fill="#FB7185" font-size="11">3-D Secure: эмитент запрашивает подтверждение напрямую у покупателя (SMS-код / приложение)</text>
@@ -736,9 +736,9 @@ code{color:var(--accent)}
   <div class="callout warn"><span class="ct">Параллелизм — обоюдоострый меч</span><p>Состояние гонки (race condition) — классическая ошибка параллельного программирования. Если сервер не выполняет проверку «достаточен ли баланс?» и операцию «списать с баланса» атомарно, все 10 одновременно отправленных запросов могут пройти проверку. Эта тема прямо связана с темой самостоятельной работы «Процессы, потоки (thread) и управление ими. Методы синхронизации» и рассматривается в симуляторе на 6-м практическом занятии.</p></div>
 
   <div class="w-quiz" data-title="Найдите угрозу, соответствующую ситуации"><script type="application/json">
-  [{"q":"За час поступили попытки оплаты на 1000 сум с 3000 разных карт, большинство отклонено. Что это?","o":["Karding","Veb-skimming","Злоупотребление промо","Ransomware"],"a":0,"e":"Проверка мелкими суммами, «жива» ли карта, — признак кардинга."},
-   {"q":"На странице оплаты магазина изменён скрипт аналитики: он отправляет значения карточных полей на неизвестный домен.","o":["Veb-skimming","Credential stuffing","DDoS","Narx manipulyatsiyasi"],"a":0,"e":"Вредоносный JS, внедрённый во фронт-слой, — атака в стиле Magecart."},
-   {"q":"Тысячи попыток входа с разных IP, каждая с другим логином; доля успеха мала, но не равна нулю.","o":["Credential stuffing","Karding","Skalping","SQL-инъекция"],"a":0,"e":"Утёкшие пары логин-пароль использовали на другом сайте — последствие повторного использования паролей."}]
+  [{"q":"За час поступили попытки оплаты на 1000 сум с 3000 разных карт, большинство отклонено. Что это?","o":["Кардинг","Веб-скимминг","Злоупотребление промо","Программа-вымогатель (Ransomware)"],"a":0,"e":"Проверка мелкими суммами, «жива» ли карта, — признак кардинга."},
+   {"q":"На странице оплаты магазина изменён скрипт аналитики: он отправляет значения карточных полей на неизвестный домен.","o":["Веб-скимминг","Credential stuffing","DDoS","Манипуляция ценами"],"a":0,"e":"Вредоносный JS, внедрённый во фронт-слой, — атака в стиле Magecart."},
+   {"q":"Тысячи попыток входа с разных IP, каждая с другим логином; доля успеха мала, но не равна нулю.","o":["Credential stuffing","Кардинг","Skalping","SQL-инъекция"],"a":0,"e":"Утёкшие пары логин-пароль использовали на другом сайте — последствие повторного использования паролей."}]
   </script></div>
 </section>
 
@@ -761,7 +761,7 @@ s = input().replace(" ", "")
 # 1) faqat raqammi va uzunligi 13..19 mi?
 # 2) Luhn: o'ngdan har ikkinchi raqamni ikkilantiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"4111 1111 1111 1111","out":"To‘g‘ri","nom":"sinov Visa raqami"},{"in":"4111 1111 1111 1112","out":"Noto‘g‘ri","nom":"oxirgi raqam xato"},{"in":"5555 5555 5555 4444","out":"To‘g‘ri","nom":"sinov Mastercard raqami"},{"in":"4111 1111 1111 1121","out":"Noto‘g‘ri","nom":"ikki raqam almashgan"},{"in":"4111 11a1 1111 1111","out":"Noto‘g‘ri","nom":"harf aralashgan"},{"in":"411111111111","out":"Noto‘g‘ri","nom":"12 raqam — juda qisqa"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4111 1111 1111 1111","out":"To‘g‘ri","nom":"тестовый номер Visa"},{"in":"4111 1111 1111 1112","out":"Noto‘g‘ri","nom":"неверна последняя цифра"},{"in":"5555 5555 5555 4444","out":"To‘g‘ri","nom":"тестовый номер Mastercard"},{"in":"4111 1111 1111 1121","out":"Noto‘g‘ri","nom":"две цифры переставлены"},{"in":"4111 11a1 1111 1111","out":"Noto‘g‘ri","nom":"буквы перемешаны"},{"in":"411111111111","out":"Noto‘g‘ri","nom":"12 цифр — слишком коротко"}]</script>
   <script type="text/plain" class="yechim">
 s = input().replace(" ", "")
 if not s.isdigit() or not 13 <= len(s) <= 19:
@@ -788,7 +788,7 @@ tana = input()
 imzo = input().strip()
 # hmac.new(kalit.encode(), tana.encode(), hashlib.sha256).hexdigest()
   </script>
-  <script type="application/json" class="testlar">[{"in":"maxfiy-kalit\n{\"order\":1001,\"amount\":450000,\"status\":\"paid\"}\n9df7e38f164816e4d4c8352b3501a10d0c0a7396d13965f26674107568b7eda4","out":"Imzo to‘g‘ri","nom":"haqiqiy xabar"},{"in":"maxfiy-kalit\n{\"order\":1001,\"amount\":450,\"status\":\"paid\"}\n9df7e38f164816e4d4c8352b3501a10d0c0a7396d13965f26674107568b7eda4","out":"Imzo soxta","nom":"summa o‘zgartirilgan"},{"in":"k2\nok\n2ce93aed042803591f155c9e98b8933f29e03787b09933b9d9814dcfc0ca31c5","out":"Imzo to‘g‘ri"},{"in":"k2\nok\n2CE93AED042803591F155C9E98B8933F29E03787B09933B9D9814DCFC0CA31C5","out":"Imzo to‘g‘ri","nom":"katta harfli imzo"},{"in":"boshqa\nok\n2ce93aed042803591f155c9e98b8933f29e03787b09933b9d9814dcfc0ca31c5","out":"Imzo soxta","nom":"noto‘g‘ri kalit"}]</script>
+  <script type="application/json" class="testlar">[{"in":"maxfiy-kalit\n{\"order\":1001,\"amount\":450000,\"status\":\"paid\"}\n9df7e38f164816e4d4c8352b3501a10d0c0a7396d13965f26674107568b7eda4","out":"Imzo to‘g‘ri","nom":"подлинное сообщение"},{"in":"maxfiy-kalit\n{\"order\":1001,\"amount\":450,\"status\":\"paid\"}\n9df7e38f164816e4d4c8352b3501a10d0c0a7396d13965f26674107568b7eda4","out":"Imzo soxta","nom":"сумма изменена"},{"in":"k2\nok\n2ce93aed042803591f155c9e98b8933f29e03787b09933b9d9814dcfc0ca31c5","out":"Imzo to‘g‘ri"},{"in":"k2\nok\n2CE93AED042803591F155C9E98B8933F29E03787B09933B9D9814DCFC0CA31C5","out":"Imzo to‘g‘ri","nom":"подпись заглавными буквами"},{"in":"boshqa\nok\n2ce93aed042803591f155c9e98b8933f29e03787b09933b9d9814dcfc0ca31c5","out":"Imzo soxta","nom":"неверный ключ"}]</script>
   <script type="text/plain" class="yechim">
 import hmac, hashlib
 kalit = input()
@@ -856,7 +856,7 @@ print("Imzo to‘g‘ri" if hmac.compare_digest(hisob, imzo) else "Imzo soxta")
     var GP=[1,2,4,8,16,32,64,128,256,512,1000,5000,10000];
     function hum(s){
       if(!isFinite(s)) return 'cheksiz';
-      var Y=365.25*86400; if(s<1) return '< 1 секунды'; if(s<60) return s.toFixed(0)+' soniya'; if(s<3600) return (s/60).toFixed(1)+' daqiqa'; if(s<86400) return (s/3600).toFixed(1)+' soat'; if(s<Y) return (s/86400).toFixed(1)+' kun';
+      var Y=365.25*86400; if(s<1) return '< 1 секунды'; if(s<60) return s.toFixed(0)+' soniya'; if(s<3600) return (s/60).toFixed(1)+' мин'; if(s<86400) return (s/3600).toFixed(1)+' ч'; if(s<Y) return (s/86400).toFixed(1)+' kun';
       var y=s/Y; if(y<1e3) return y.toFixed(1)+' yil'; if(y<1e6) return (y/1e3).toFixed(1)+' тыс. лет'; if(y<1e9) return (y/1e6).toFixed(1)+' mln yil'; if(y<1.38e10) return (y/1e9).toFixed(1)+' mlrd yil'; return 'дольше возраста Вселенной (≈13,8 млрд лет)';
     }
     function sci(x){ if(x<1e6) return Math.round(x).toLocaleString('ru-RU'); var e=Math.floor(Math.log10(x)); return (x/Math.pow(10,e)).toFixed(2)+' × 10^'+e; }
@@ -999,16 +999,16 @@ print("Saqlanadigan yozuv: pbkdf2_sha256$" + str(ITER) + "$" + tuz.hex() + "$" +
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 6"><script type="application/json">
-  [{"q":"Как называется банк, предоставляющий магазину приём платежей?","o":["Ekvayer","Emitent","Процессинговый центр","Klirington"],"a":0,"e":"Эмитент — банк, выпустивший карту покупателя."},
+  [{"q":"Как называется банк, предоставляющий магазину приём платежей?","o":["Эквайер","Эмитент","Процессинговый центр","Klirington"],"a":0,"e":"Эмитент — банк, выпустивший карту покупателя."},
    {"q":"В чём главная польза токенизации?","o":["Магазин не хранит настоящий номер карты","Платежи проходят быстрее","Комиссия становится ниже","Проверка Luhn становится ненужной"],"a":0,"e":"Уменьшаются последствия утечки и область действия PCI DSS."},
    {"q":"Против какой угрозы особенно эффективен 3-D Secure?","o":["Онлайн-покупки по украденным данным карт (кардинг)","SQL-инъекция","DDoS","Взлом сайта с размещением сообщения"],"a":0,"e":"Эмитент запрашивает подтверждение напрямую у держателя карты."},
    {"q":"Что и каким образом крадут при веб-скимминге?","o":["Данные карт через JS, внедрённый на страницу оплаты","Резервные копии через диск сервера","Пароли через сеть Wi-Fi","Бонусы через SMS-сообщения"],"a":0,"e":"Атаки в стиле Magecart добавляют вредоносный скрипт во фронт-слой."},
    {"q":"Какая конструкция правильна для проверки подписи webhook?","o":["hmac.compare_digest(hisoblangan, kelgan)","hisoblangan == kelgan.upper()","kelgan in hisoblangan","len(hisoblangan) == len(kelgan)"],"a":0,"e":"Сравнение за постоянное время предотвращает timing-атаку."},
    {"q":"Почему подбор паролей на GPU так эффективен?","o":["Каждый пароль-кандидат проверяется независимо — задача полностью параллельна","GPU расшифровывает пароль","На GPU хеш-функции работают в обратную сторону","GPU загружает пароли из Интернета"],"a":0,"e":"Последовательной части почти нет, тысячи ядер работают одновременно."},
-   {"q":"Какой выбор самый правильный для хранения паролей?","o":["Argon2id с уникальной солью","MD5","SHA-256 tuzsiz","Кодирование Base64"],"a":0,"e":"Медленный хеш, требующий много памяти, снижает преимущество GPU."},
+   {"q":"Какой выбор самый правильный для хранения паролей?","o":["Argon2id с уникальной солью","MD5","SHA-256 без соли","Кодирование Base64"],"a":0,"e":"Медленный хеш, требующий много памяти, снижает преимущество GPU."},
    {"q":"Сколько паролей длины 10 можно составить из набора в 62 символа?","o":["62^10","10^62","62 × 10","2^62"],"a":0,"e":"В каждой позиции 62 варианта: 62^10 ≈ 8,4 × 10^17."},
    {"q":"Какая это уязвимость, когда параллельными запросами, отправленными одновременно, промокод можно использовать несколько раз?","o":["Состояние гонки (race condition)","XSS","CSRF","Clickjacking"],"a":0,"e":"Проверка и обновление не были атомарными."},
-   {"q":"На каком этапе Secure SDLC в основном выполняют моделирование угроз (STRIDE)?","o":["Loyihalash","Ekspluatatsiya","Выпуск","Внедрение"],"a":0,"e":"Границы доверия и угрозы определяют, когда проектируется архитектура."}]
+   {"q":"На каком этапе Secure SDLC в основном выполняют моделирование угроз (STRIDE)?","o":["Проектирование","Эксплуатация","Выпуск","Внедрение"],"a":0,"e":"Границы доверия и угрозы определяют, когда проектируется архитектура."}]
   </script></div>
 </section>
 
@@ -1253,7 +1253,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

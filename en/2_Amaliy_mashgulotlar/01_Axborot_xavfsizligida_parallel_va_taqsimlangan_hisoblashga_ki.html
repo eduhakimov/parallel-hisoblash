@@ -654,7 +654,7 @@ code{color:var(--accent)}
    {"t":"Message passing","d":"Nodes coordinate without shared memory, only by network messages: send / receive, scatter / gather."},
    {"t":"Heartbeat","d":"A node regularly sends a short “I'm alive” message. If it does not arrive in time, the node is considered failed."},
    {"t":"Latency and bandwidth","d":"α is the startup delay of each message (latency), β is the channel bandwidth. Transfer time T = α + m/β."},
-   {"t":"Yuklamani muvozanatlash","d":"Distributing work among workers so that none keeps working long after the others have finished."},
+   {"t":"Load balancing","d":"Distributing work among workers so that none keeps working long after the others have finished."},
    {"t":"HMAC","d":"Keyed hash: <code>HMAC(K, message)</code>. Only the key holder can create a correct tag, so message integrity and origin are verified."},
    {"t":"MITM (man in the middle)","d":"An attacker gets into the channel between two nodes and reads or changes the messages."}
   ]
@@ -726,7 +726,7 @@ for _ in range(n):
     tugunlar.append((nom, int(yadro)))
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nsoc-01 8\nsoc-02 16\ngpu-01 32\nsoc-03 8\n16","out":"Jami yadro: 64\nEng kuchli: gpu-01 (32)\nk+ yadroli tugunlar: 2"},{"in":"3\na 4\nb 4\nc 2\n8","out":"Jami yadro: 10\nEng kuchli: a (4)\nk+ yadroli tugunlar: 0","nom":"teng kuchli"},{"in":"1\nyolgiz 12\n12","out":"Jami yadro: 12\nEng kuchli: yolgiz (12)\nk+ yadroli tugunlar: 1"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nsoc-01 8\nsoc-02 16\ngpu-01 32\nsoc-03 8\n16","out":"Jami yadro: 64\nEng kuchli: gpu-01 (32)\nk+ yadroli tugunlar: 2"},{"in":"3\na 4\nb 4\nc 2\n8","out":"Jami yadro: 10\nEng kuchli: a (4)\nk+ yadroli tugunlar: 0","nom":"equally strong"},{"in":"1\nyolgiz 12\n12","out":"Jami yadro: 12\nEng kuchli: yolgiz (12)\nk+ yadroli tugunlar: 1"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 tugunlar = []
@@ -745,7 +745,7 @@ print("k+ yadroli tugunlar:", sum(1 for _, y in tugunlar if y >= k))
   </script></div>
 
   <div class="w-match" data-title="Component → real tool"><script type="application/json">
-  [["Rejalashtiruvchi","Slurm, Kubernetes"],["Communication layer","MPI, gRPC, Kafka"],["Distributed storage","HDFS, Ceph"],["Identifikatsiya","Kerberos, PKI certificates"],["Monitoring","Prometheus, SIEM"]]
+  [["Scheduler","Slurm, Kubernetes"],["Communication layer","MPI, gRPC, Kafka"],["Distributed storage","HDFS, Ceph"],["Identity","Kerberos, PKI certificates"],["Monitoring","Prometheus, SIEM"]]
   </script></div>
 </section>
 
@@ -785,7 +785,7 @@ for i in range(P):
 n = int(input())
 P = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"10\n3","out":"ishchi 1: 0-3 (4 ta)\nishchi 2: 4-6 (3 ta)\nishchi 3: 7-9 (3 ta)"},{"in":"8\n4","out":"ishchi 1: 0-1 (2 ta)\nishchi 2: 2-3 (2 ta)\nishchi 3: 4-5 (2 ta)\nishchi 4: 6-7 (2 ta)","nom":"teng bo‘linadi"},{"in":"2\n3","out":"ishchi 1: 0-0 (1 ta)\nishchi 2: 1-1 (1 ta)\nishchi 3: bo‘sh","nom":"n < P"}]</script>
+  <script type="application/json" class="testlar">[{"in":"10\n3","out":"ishchi 1: 0-3 (4 ta)\nishchi 2: 4-6 (3 ta)\nishchi 3: 7-9 (3 ta)"},{"in":"8\n4","out":"ishchi 1: 0-1 (2 ta)\nishchi 2: 2-3 (2 ta)\nishchi 3: 4-5 (2 ta)\nishchi 4: 6-7 (2 ta)","nom":"divides evenly"},{"in":"2\n3","out":"ishchi 1: 0-0 (1 ta)\nishchi 2: 1-1 (1 ta)\nishchi 3: bo‘sh","nom":"n < P"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 P = int(input())
@@ -807,7 +807,7 @@ beta = float(input())
 m = float(input())
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2\n100\n10\n4","out":"Bitta xabar: 102.00 ms\nJami: 408.00 ms"},{"in":"0.5\n1000\n0.001\n1000","out":"Bitta xabar: 0.50 ms\nJami: 501.00 ms","nom":"mayda xabarlar: α hukmron"},{"in":"5\n50\n200\n2","out":"Bitta xabar: 4005.00 ms\nJami: 8010.00 ms"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2\n100\n10\n4","out":"Bitta xabar: 102.00 ms\nJami: 408.00 ms"},{"in":"0.5\n1000\n0.001\n1000","out":"Bitta xabar: 0.50 ms\nJami: 501.00 ms","nom":"small messages: α dominates"},{"in":"5\n50\n200\n2","out":"Bitta xabar: 4005.00 ms\nJami: 8010.00 ms"}]</script>
   <script type="text/plain" class="yechim">
 alfa = float(input())
 beta = float(input())
@@ -1006,7 +1006,7 @@ else:
 P = int(input())
 vazifalar = list(map(int, input().split()))
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n7 3 5 2 8 4","out":"ishchi 1: 10\nishchi 2: 10\nishchi 3: 9\nMakespan: 10"},{"in":"2\n5 5 5 5","out":"ishchi 1: 10\nishchi 2: 10\nMakespan: 10"},{"in":"4\n9 1 1 1","out":"ishchi 1: 9\nishchi 2: 1\nishchi 3: 1\nishchi 4: 1\nMakespan: 9","nom":"bitta katta vazifa"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n7 3 5 2 8 4","out":"ishchi 1: 10\nishchi 2: 10\nishchi 3: 9\nMakespan: 10"},{"in":"2\n5 5 5 5","out":"ishchi 1: 10\nishchi 2: 10\nMakespan: 10"},{"in":"4\n9 1 1 1","out":"ishchi 1: 9\nishchi 2: 1\nishchi 3: 1\nishchi 4: 1\nMakespan: 9","nom":"one large task"}]</script>
   <script type="text/plain" class="yechim">
 P = int(input())
 vazifalar = list(map(int, input().split()))
@@ -1064,7 +1064,7 @@ import hmac, hashlib
 kalit = input().encode()
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"a01\n3\nnatija=15|028f559a6150e11e\nnatija=17|028f559a6150e11e\nnatija=7|294ebd0d48841182","out":"OK\nBUZILGAN\nOK\nIshonchli: 2/3"},{"in":"boshqa\n1\nnatija=15|028f559a6150e11e","out":"BUZILGAN\nIshonchli: 0/1","nom":"noto‘g‘ri kalit"},{"in":"a01\n2\nnatija=99|4406a7a630ad1fd6\nnatija=99|4406a7a630ad1fd7","out":"OK\nBUZILGAN\nIshonchli: 1/2","nom":"tegning 1 belgisi o‘zgargan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"a01\n3\nnatija=15|028f559a6150e11e\nnatija=17|028f559a6150e11e\nnatija=7|294ebd0d48841182","out":"OK\nBUZILGAN\nOK\nIshonchli: 2/3"},{"in":"boshqa\n1\nnatija=15|028f559a6150e11e","out":"BUZILGAN\nIshonchli: 0/1","nom":"wrong key"},{"in":"a01\n2\nnatija=99|4406a7a630ad1fd6\nnatija=99|4406a7a630ad1fd7","out":"OK\nBUZILGAN\nIshonchli: 1/2","nom":"1 character of the tag changed"}]</script>
   <script type="text/plain" class="yechim">
 import hmac, hashlib
 kalit = input().encode()
@@ -1086,7 +1086,7 @@ print(f"Ishonchli: {ok}/{n}")
 T, D = map(int, input().split())
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"100 15\n4\nw1 95\nw2 80\nw3 85\nw4 60","out":"w1: TIRIK\nw2: O‘LIK (20 s)\nw3: TIRIK\nw4: O‘LIK (40 s)\nMavjudlik: 50%"},{"in":"50 10\n3\na 40\nb 45\nc 50","out":"a: TIRIK\nb: TIRIK\nc: TIRIK\nMavjudlik: 100%","nom":"chegarada (T − vaqt = D) — tirik"},{"in":"30 5\n3\nx 1\ny 29\nz 2","out":"x: O‘LIK (29 s)\ny: TIRIK\nz: O‘LIK (28 s)\nMavjudlik: 33%"}]</script>
+  <script type="application/json" class="testlar">[{"in":"100 15\n4\nw1 95\nw2 80\nw3 85\nw4 60","out":"w1: TIRIK\nw2: O‘LIK (20 s)\nw3: TIRIK\nw4: O‘LIK (40 s)\nMavjudlik: 50%"},{"in":"50 10\n3\na 40\nb 45\nc 50","out":"a: TIRIK\nb: TIRIK\nc: TIRIK\nMavjudlik: 100%","nom":"at the boundary (T − time = D) — alive"},{"in":"30 5\n3\nx 1\ny 29\nz 2","out":"x: O‘LIK (29 s)\ny: TIRIK\nz: O‘LIK (28 s)\nMavjudlik: 33%"}]</script>
   <script type="text/plain" class="yechim">
 T, D = map(int, input().split())
 n = int(input())
@@ -1131,7 +1131,7 @@ K = b"soc-kalit"
 n = int(input())
 # davom ettiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"4\nishchi1:42|e953895eb2dd9215\nishchi2:71|464403fb617e0659\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|30f66d53a2bc33e1","out":"Rad etildi: ishchi2\nJami: 80\nQayta hisoblash kerak: 1 ta bo‘lak"},{"in":"4\nishchi1:42|e953895eb2dd9215\nishchi2:17|464403fb617e0659\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|30f66d53a2bc33e1","out":"Rad etildi: yo‘q\nJami: 97\nQayta hisoblash kerak: 0 ta bo‘lak","nom":"hammasi to‘g‘ri"},{"in":"3\nishchi1:0|e953895eb2dd9215\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|0000000000000000","out":"Rad etildi: ishchi1, ishchi4\nJami: 8\nQayta hisoblash kerak: 2 ta bo‘lak"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4\nishchi1:42|e953895eb2dd9215\nishchi2:71|464403fb617e0659\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|30f66d53a2bc33e1","out":"Rad etildi: ishchi2\nJami: 80\nQayta hisoblash kerak: 1 ta bo‘lak"},{"in":"4\nishchi1:42|e953895eb2dd9215\nishchi2:17|464403fb617e0659\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|30f66d53a2bc33e1","out":"Rad etildi: yo‘q\nJami: 97\nQayta hisoblash kerak: 0 ta bo‘lak","nom":"all correct"},{"in":"3\nishchi1:0|e953895eb2dd9215\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|0000000000000000","out":"Rad etildi: ishchi1, ishchi4\nJami: 8\nQayta hisoblash kerak: 2 ta bo‘lak"}]</script>
     <script type="text/plain" class="yechim">
 import hmac, hashlib
 K = b"soc-kalit"
@@ -1158,8 +1158,8 @@ print(f"Qayta hisoblash kerak: {len(rad)} ta bo‘lak")
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
   [{"q":"If 13 items are block-distributed among 4 workers, the chunk sizes are:","o":["4, 3, 3, 3","3, 3, 3, 4","4, 4, 4, 1","3, 3, 3, 3"],"a":0,"e":"divmod(13, 4) = (3, 1): the first worker gets 4, the others 3 each."},
    {"q":"α = 1 ms, β = 100 MB/s, m = 50 MB. Transfer time:","o":["501 ms","51 ms","0,5 ms","5001 ms"],"a":0,"e":"1 + 50/100·1000 = 501 ms."},
-   {"q":"In the simulator's MITM + HMAC mode, which property is still violated?","o":["Confidentiality","Yaxlitlik","Mavjudlik","Hech biri"],"a":0,"e":"HMAC gives integrity, but the messages are in the clear — confidentiality needs TLS."},
-   {"q":"Which property does the heartbeat mechanism mainly serve?","o":["Availability (failure detection and recovery)","Confidentiality","Autentiklik","Non-repudiation"],"a":0,"e":"To detect that a node has failed and reassign its task."},
+   {"q":"In the simulator's MITM + HMAC mode, which property is still violated?","o":["Confidentiality","Integrity","Availability","None of them"],"a":0,"e":"HMAC gives integrity, but the messages are in the clear — confidentiality needs TLS."},
+   {"q":"Which property does the heartbeat mechanism mainly serve?","o":["Availability (failure detection and recovery)","Confidentiality","Authenticity","Non-repudiation"],"a":0,"e":"To detect that a node has failed and reassign its task."},
    {"q":"A compromised worker with a valid certificate sent a false result. Which measure helps?","o":["Recompute on another independent worker and compare","TLS","HMAC","Heartbeat"],"a":0,"e":"If the worker itself is compromised, channel protection does not help — repeated verification (T7) is needed."}]
   </script></div>
 </section>
@@ -1408,7 +1408,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

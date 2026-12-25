@@ -651,7 +651,7 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Distributed system","d":"A set of independent computers (nodes) that exchange messages over a network and appear to the user as a single system."},
-   {"t":"Nol ishonch (Zero Trust)","d":"No node or user is trusted automatically because of its location in the network: every request is authenticated and authorised separately (NIST SP 800-207)."},
+   {"t":"Zero Trust","d":"No node or user is trusted automatically because of its location in the network: every request is authenticated and authorised separately (NIST SP 800-207)."},
    {"t":"MAC / HMAC","d":"Message authentication code: computed with a shared secret key, it proves the message was not changed on the way and came from the key holder."},
    {"t":"mTLS (mutual TLS)","d":"TLS in which both sides present a certificate. It is used between microservices so that services authenticate each other."},
    {"t":"Replay attack","d":"Sending a captured genuine message again later. Nonces, timestamps and sequence numbers stop it."},
@@ -803,22 +803,22 @@ code{color:var(--accent)}
         M='The attacker sees:\nciphertext + tag\n\nConfidentiality: YES';
         if(h==='ozgart'){c2=c2.slice();c2[pos]^=('1'.charCodeAt(0))^('9'.charCodeAt(0));M+='\nChanged a byte';}
         var tag2=hmac(KEY,'17|'+hex(c2));
-        Bt='B tegni tekshirdi: '+(tag2===tag?'mos':'NO MATCH');
+        Bt='B checked the tag: '+(tag2===tag?'mos':'NO MATCH');
         if(h==='ozgart'){Bt+='\nMessage rejected, the connection is closed';ok=true;why='The tag (MAC) did not match — decryption was not even attempted. That is exactly how AEAD works.';}
         else if(h==='replay'){Bt+='\nseq=17 allaqachon qabul qilingan → RAD';ok=true;why='The tag is correct, but the sequence number repeated — replay detected.';}
         else {Bt+='\nOchildi: '+msg;ok=true;why='Confidentiality, integrity and replay protection — all three are in place.';}
       }
-      w.querySelector('.m07-a').innerHTML='<b>Tugun A</b>'; w.querySelector('.m07-a').appendChild(document.createTextNode(A));
-      w.querySelector('.m07-m').innerHTML='<b>Hujumchi M</b>'; w.querySelector('.m07-m').appendChild(document.createTextNode(M));
-      w.querySelector('.m07-b').innerHTML='<b>Tugun B</b>'; w.querySelector('.m07-b').appendChild(document.createTextNode(Bt));
-      var v=w.querySelector('.m07-v'); v.className='m07-v '+(ok?'ok':'bad'); v.textContent=(ok?'✓ The protection worked. ':'✗ Hujum muvaffaqiyatli. ')+why;
+      w.querySelector('.m07-a').innerHTML='<b>Node A</b>'; w.querySelector('.m07-a').appendChild(document.createTextNode(A));
+      w.querySelector('.m07-m').innerHTML='<b>Attacker M</b>'; w.querySelector('.m07-m').appendChild(document.createTextNode(M));
+      w.querySelector('.m07-b').innerHTML='<b>Node B</b>'; w.querySelector('.m07-b').appendChild(document.createTextNode(Bt));
+      var v=w.querySelector('.m07-v'); v.className='m07-v '+(ok?'ok':'bad'); v.textContent=(ok?'✓ The protection worked. ':'✗ The attack succeeded. ')+why;
     });
   })();
   </script>
   <div class="w-trials" data-title="Make a prediction in the lab"><script type="application/json">
   [{"t":"Encryption yes, MAC no","task":"<p>Choose “Encryption, no MAC” + “Change the amount”.</p>","predict":{"q":"Will B notice the change?","o":["No, it accepts 900000","Yes, the cipher cannot be broken","Yes, the message is corrupted and unreadable","The attacker can do nothing without the key"],"a":0},"result":"B receives “sum=900000”.","why":"In a stream cipher, flipping a ciphertext bit flips that very bit of the plaintext. An attacker who knows the plaintext structure hits the “target” without the key."},
-   {"t":"HMAC and replay","task":"<p>Choose “HMAC” + “Resend”.</p>","predict":{"q":"Natija?","o":["B executes the payment a second time","B rejects it because the MAC is wrong","The attacker has to change the MAC","The message gets encrypted"],"a":0},"result":"The MAC is correct, so the message is accepted.","why":"A MAC confirms the message content, not its “freshness”. Replay protection needs a nonce, a time window or a sequence number."},
-   {"t":"TLS style","task":"<p>“TLS style” + any attack.</p>","predict":{"q":"Which attack gets through?","o":["Hech biri","Listen only","Only replay","Only modification"],"a":0},"result":"All three attacks were stopped.","why":"AEAD gives confidentiality and integrity, and the sequence number blocks repeats. TLS 1.3 provides exactly this combination."}]
+   {"t":"HMAC and replay","task":"<p>Choose “HMAC” + “Resend”.</p>","predict":{"q":"Result?","o":["B executes the payment a second time","B rejects it because the MAC is wrong","The attacker has to change the MAC","The message gets encrypted"],"a":0},"result":"The MAC is correct, so the message is accepted.","why":"A MAC confirms the message content, not its “freshness”. Replay protection needs a nonce, a time window or a sequence number."},
+   {"t":"TLS style","task":"<p>“TLS style” + any attack.</p>","predict":{"q":"Which attack gets through?","o":["None of them","Listen only","Only replay","Only modification"],"a":0},"result":"All three attacks were stopped.","why":"AEAD gives confidentiality and integrity, and the sequence number blocks repeats. TLS 1.3 provides exactly this combination."}]
   </script></div>
 
   <h3>TLS 1.3 and mTLS</h3>
@@ -837,7 +837,7 @@ xabar = input()
 mac = input().strip().lower()
 # hisoblang va solishtiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"maxfiy-kalit\nseq=17;sum=100000\n80d8e7e0b8e8a920227512a10103c05f62c177b530dea920bf1d4b693e295019","out":"QABUL","nom":"haqiqiy xabar"},{"in":"maxfiy-kalit\nseq=17;sum=900000\n80d8e7e0b8e8a920227512a10103c05f62c177b530dea920bf1d4b693e295019","out":"RAD: yaxlitlik buzilgan","nom":"summa o‘zgartirilgan"},{"in":"boshqa\nseq=17;sum=100000\n80d8e7e0b8e8a920227512a10103c05f62c177b530dea920bf1d4b693e295019","out":"RAD: yaxlitlik buzilgan","nom":"boshqa kalit"}]</script>
+  <script type="application/json" class="testlar">[{"in":"maxfiy-kalit\nseq=17;sum=100000\n80d8e7e0b8e8a920227512a10103c05f62c177b530dea920bf1d4b693e295019","out":"QABUL","nom":"genuine message"},{"in":"maxfiy-kalit\nseq=17;sum=900000\n80d8e7e0b8e8a920227512a10103c05f62c177b530dea920bf1d4b693e295019","out":"RAD: yaxlitlik buzilgan","nom":"the amount was altered"},{"in":"boshqa\nseq=17;sum=100000\n80d8e7e0b8e8a920227512a10103c05f62c177b530dea920bf1d4b693e295019","out":"RAD: yaxlitlik buzilgan","nom":"a different key"}]</script>
   <script type="text/plain" class="yechim">
 import hmac, hashlib
 kalit = input()
@@ -860,7 +860,7 @@ for i in range(1, n + 1):
     a, ts, nonce = input().split()
     # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"30\n5\n100 95 n1\n110 108 n2\n120 118 n1\n200 150 n3\n210 205 n3","out":"1 QABUL\n2 QABUL\n3 RAD takror\n4 RAD eskirgan\n5 QABUL","nom":"aralash"},{"in":"5\n3\n10 10 x\n11 10 x\n30 10 y","out":"1 QABUL\n2 RAD takror\n3 RAD eskirgan","nom":"tor oyna"}]</script>
+  <script type="application/json" class="testlar">[{"in":"30\n5\n100 95 n1\n110 108 n2\n120 118 n1\n200 150 n3\n210 205 n3","out":"1 QABUL\n2 QABUL\n3 RAD takror\n4 RAD eskirgan\n5 QABUL","nom":"mixed"},{"in":"5\n3\n10 10 x\n11 10 x\n30 10 y","out":"1 QABUL\n2 RAD takror\n3 RAD eskirgan","nom":"narrow window"}]</script>
   <script type="text/plain" class="yechim">
 W = int(input())
 n = int(input())
@@ -934,10 +934,10 @@ for i in range(1, n + 1):
   <script>
   (function(){
     var w=document.getElementById('m07-sla'); if(!w) return;
-    var T=[['Veb (frontend)',1,'99.5'],['Application (API)',1,'99.5'],['Baza (DB)',1,'99.9']];
+    var T=[['Veb (frontend)',1,'99.5'],['Application (API)',1,'99.5'],['Database (DB)',1,'99.9']];
     w.querySelector('.m07-g').innerHTML=T.map(function(t,i){return '<div class="m07-t"><b>'+t[0]+'</b><label>Replicas <select data-i="'+i+'" data-k="n"><option>1</option><option>2</option><option>3</option></select></label><label>Bitta replika <select data-i="'+i+'" data-k="a"><option value="99">99 %</option><option value="99.5">99,5 %</option><option value="99.9">99,9 %</option></select></label></div>'}).join('');
     w.querySelectorAll('select[data-i]').forEach(function(s){var t=T[+s.getAttribute('data-i')];s.value=s.getAttribute('data-k')==='n'?String(t[1]):t[2];});
-    function fmt(h){if(h>=24)return (h/24).toFixed(2)+' kun';if(h>=1)return h.toFixed(2)+' soat';if(h*60>=1)return (h*60).toFixed(1)+' daqiqa';return (h*3600).toFixed(0)+' soniya'}
+    function fmt(h){if(h>=24)return (h/24).toFixed(2)+' kun';if(h>=1)return h.toFixed(2)+' h';if(h*60>=1)return (h*60).toFixed(1)+' min';return (h*3600).toFixed(0)+' s'}
     function calc(){
       var A=1, lines=[];
       T.forEach(function(t,i){var n=+w.querySelector('select[data-i="'+i+'"][data-k="n"]').value,a=+w.querySelector('select[data-i="'+i+'"][data-k="a"]').value/100,ai=1-Math.pow(1-a,n);A*=ai;lines.push(t[0]+': '+n+' × '+(a*100)+' % → '+(ai*100).toFixed(4)+' %');});
@@ -970,7 +970,7 @@ k = int(input())
 A = 1.0
 # davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\n1 99.9\n1 99.9\n1 99.9","out":"Tizim: 99.7003 %\nYillik to‘xtash: 26.25 soat","nom":"replikasiz"},{"in":"3\n2 99.5\n3 99\n2 99.9","out":"Tizim: 99.9973 %\nYillik to‘xtash: 0.24 soat","nom":"replikalar bilan"},{"in":"1\n2 99","out":"Tizim: 99.9900 %\nYillik to‘xtash: 0.88 soat","nom":"bitta qatlam"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\n1 99.9\n1 99.9\n1 99.9","out":"Tizim: 99.7003 %\nYillik to‘xtash: 26.25 soat","nom":"replikasiz"},{"in":"3\n2 99.5\n3 99\n2 99.9","out":"Tizim: 99.9973 %\nYillik to‘xtash: 0.24 soat","nom":"with replicas"},{"in":"1\n2 99","out":"Tizim: 99.9900 %\nYillik to‘xtash: 0.88 soat","nom":"a single layer"}]</script>
   <script type="text/plain" class="yechim">
 k = int(input())
 A = 1.0
@@ -1032,10 +1032,10 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
   </figure>
   <p>The documents most needed for a distributed system: information security policy, access control policy, cryptography and key standard, incident response plan (IRP), business continuity and disaster recovery plans (BCP/DRP), acceptable use policy (AUP), NDA and data processing agreement (DPA) with suppliers, and the SLA.</p>
   <div class="w-match" data-title="The document and its purpose"><script type="application/json">
-  [["Incident response plan (IRP)","Who does what, and in what order, when an attack is detected"],["BCP / DRP","Restoring the service within RTO/RPO after a major failure"],["ISO/IEC 27001","Certifiable requirements for an ISMS"],["NIST CSF 2.0","Govern–Identify–Protect–Detect–Respond–Recover freymvorki"],["DPA","Agreement on how the provider processes personal data"],["The Law “On Cybersecurity”","Cybersecurity actors and protection of critical infrastructure at national level"]]
+  [["Incident response plan (IRP)","Who does what, and in what order, when an attack is detected"],["BCP / DRP","Restoring the service within RTO/RPO after a major failure"],["ISO/IEC 27001","Certifiable requirements for an ISMS"],["NIST CSF 2.0","Govern–Identify–Protect–Detect–Respond–Recover framework"],["DPA","Agreement on how the provider processes personal data"],["The Law “On Cybersecurity”","Cybersecurity actors and protection of critical infrastructure at national level"]]
   </script></div>
   <div class="w-order" data-title="Arrange the documents from general to specific"><script type="application/json">
-  ["Information security policy","Password and MFA standard","Foydalanuvchi hisobini bloklash protsedurasi","A step-by-step “turn on MFA” guide for administrators"]
+  ["Information security policy","Password and MFA standard","Procedure for locking a user account","A step-by-step “turn on MFA” guide for administrators"]
   </script></div>
 </section>
 
@@ -1080,11 +1080,11 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
   <div class="w-quiz" data-title="Final test for Lecture 7"><script type="application/json">
   [{"q":"How does a Byzantine fault differ from a simple crash fault?","o":["A node can give different wrong data to different nodes","The node simply does not respond","Only the disk gets damaged","Only the network slows down"],"a":0,"e":"A Byzantine node behaves incorrectly and inconsistently."},
    {"q":"If a stream cipher has no MAC, which attack is possible?","o":["Targeted change of the plaintext by flipping bits","Restoring the key immediately","Decrypting the cipher faster","None of them"],"a":0,"e":"Changing a ciphertext bit changes the same bit of the plaintext."},
-   {"q":"Which mechanism provides non-repudiation?","o":["Digital signature","HMAC","SHA-256 xesh","CRC32"],"a":0,"e":"It is created only with the signer's private key."},
-   {"q":"How much downtime per year does 99.95 % availability allow?","o":["About 4.38 hours","8.76 hours","52.6 minutes","43.8 hours"],"a":0,"e":"0,0005 × 8760 = 4,38 soat."},
+   {"q":"Which mechanism provides non-repudiation?","o":["Digital signature","HMAC","SHA-256 hash","CRC32"],"a":0,"e":"It is created only with the signer's private key."},
+   {"q":"How much downtime per year does 99.95 % availability allow?","o":["About 4.38 hours","8.76 hours","52.6 minutes","43.8 hours"],"a":0,"e":"0.0005 × 8760 = 4.38 hours."},
    {"q":"MTBF = 500 hours, MTTR = 5 hours. Availability is roughly?","o":["99,0 %","99,9 %","95 %","99,5 %"],"a":0,"e":"500 / 505 ≈ 0,990."},
    {"q":"What does RPO mean?","o":["The maximum time span of data that may be lost","The maximum time for recovery","The mean time between failures","The response time"],"a":0,"e":"RPO is “how much data we agree to lose”, RTO is “how long we agree to be down”."},
-   {"q":"OLA bu…","o":["An agreement between departments within an organisation","A contract with an external supplier","An SLA with the customer","ISO standard"],"a":0,"e":"Operational Level Agreement — ichki kelishuv; tashqi — UC."},
+   {"q":"OLA is…","o":["An agreement between departments within an organisation","A contract with an external supplier","An SLA with the customer","ISO standard"],"a":0,"e":"Operational Level Agreement is an internal agreement; the external one is the UC."},
    {"q":"Why might a repeated message get through in a service with 10 replicas?","o":["If each replica stores the seen nonces separately","If TLS is used","If the clocks are synchronised","If HMAC is used"],"a":0,"e":"The replay detection state must be shared."},
    {"q":"How many controls are there in Annex A of ISO/IEC 27001:2022?","o":["93","114","14","200"],"a":0,"e":"In the 2022 version, 93 controls are grouped into 4 themes (there were 114 in 2013)."},
    {"q":"Which action follows the Zero Trust principle?","o":["Verify every service-to-service request with mTLS and a token","Treat the internal network as fully trusted","Only a perimeter firewall","One shared password for all services"],"a":0,"e":"Every request is checked regardless of location."}]
@@ -1333,7 +1333,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

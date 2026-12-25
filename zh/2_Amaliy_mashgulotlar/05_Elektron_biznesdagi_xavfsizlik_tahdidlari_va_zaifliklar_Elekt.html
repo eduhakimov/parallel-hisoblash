@@ -649,7 +649,7 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Aktiv (asset)","d":"对组织有价值的一切：客户数据库、网站、支付集成、声誉、员工。"},
+   {"t":"资产（asset）","d":"对组织有价值的一切：客户数据库、网站、支付集成、声誉、员工。"},
    {"t":"数据流图（DFD）","d":"展示数据从哪里流向哪里、经由何种通道的图示。它是威胁建模的基础。"},
    {"t":"信任边界（trust boundary）","d":"不同信任级别区域之间的边界：互联网 → DMZ → 内部网络。每个跨越边界的数据流都必须检查。"},
    {"t":"SLE（Single Loss Expectancy）","d":"单次事件的预期损失：SLE = AV × EF（资产价值 × 损失比例）。"},
@@ -675,7 +675,7 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="table-wrap"><div class="cap">表 5.2 风险等级（本次实践课）</div>
   <table><thead><tr><th>分数</th><th>度</th><th>决策</th></tr></thead><tbody>
-    <tr><td>15–25</td><td>KRITIK</td><td>立即采取措施，由管理层督办</td></tr>
+    <tr><td>15–25</td><td>严重</td><td>立即采取措施，由管理层督办</td></tr>
     <tr><td>8–14</td><td>高</td><td>近期内降低风险</td></tr>
     <tr><td>4–7</td><td>中</td><td>按计划处置并监控</td></tr>
     <tr><td>1–3</td><td>低</td><td>可以接受</td></tr>
@@ -713,7 +713,7 @@ code{color:var(--accent)}
           <rect x="190" y="70" width="110" height="36" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="245" y="92">cdn</text>
           <rect x="190" y="160" width="110" height="36" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="245" y="182">api</text>
           <rect x="396" y="70" width="110" height="36" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="451" y="92">crm</text>
-          <rect x="396" y="160" width="110" height="36" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="451" y="182">baza</text>
+          <rect x="396" y="160" width="110" height="36" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="451" y="182">数据库</text>
           <rect x="596" y="70" width="96" height="36" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="644" y="92">tolov</text>
           <rect x="596" y="190" width="96" height="36" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="644" y="212">邮件</text>
         </g>
@@ -728,7 +728,7 @@ code{color:var(--accent)}
 
   <h3>自主任务</h3>
   <div class="w-match" data-title="1. 组件及其职能"><script type="application/json">
-  [["CDN","从靠近买家的节点分发静态文件，并分摊DDoS流量"],["API serveri","执行订单、购物车和登录逻辑"],["支付服务商","接收银行卡数据，向商店返回令牌和处理结果"],["CRM","管理客户和订单历史的系统"],["Zaxira ombori","用于在勒索软件攻击或故障后恢复的副本"],["SIEM","收集所有组件的日志并对事件做关联分析"]]
+  [["CDN","从靠近买家的节点分发静态文件，并分摊DDoS流量"],["API 服务器","执行订单、购物车和登录逻辑"],["支付服务商","接收银行卡数据，向商店返回令牌和处理结果"],["CRM","管理客户和订单历史的系统"],["备份存储库","用于在勒索软件攻击或故障后恢复的副本"],["SIEM","收集所有组件的日志并对事件做关联分析"]]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="2. 找出有风险的数据流" data-stdin="4\nbrauzer api login ha\napi baza buyurtma yoq\napi tolov karta ha\ncrm baza mijoz yoq" data-rows="16" data-desc="第一行是数据流数量 n，接着是 n 行：“来源 接收方 数据 加密”（shifr：ha/yoq）。区域已在字典中给出。对跨区域（来源与接收方区域不同）且未加密的数据流输出“XAVF: manba -> qabul (ma’lumot)”，最后输出“Jami xavfli oqim: k”。">
@@ -742,7 +742,7 @@ for _ in range(n):
     # shu yerda tekshiring
 print("Jami xavfli oqim:", xavfli)
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nbrauzer api login ha\napi baza buyurtma yoq\napi tolov karta ha\ncrm baza mijoz yoq","out":"XAVF: api -> baza (buyurtma)\nJami xavfli oqim: 1","nom":"ichki oqim xavfli emas"},{"in":"2\nbrauzer cdn rasm ha\napi tolov token ha","out":"Jami xavfli oqim: 0","nom":"hammasi shifrlangan"},{"in":"3\nbrauzer cdn rasm yoq\napi pochta xabar yoq\nbaza crm hisobot yoq","out":"XAVF: brauzer -> cdn (rasm)\nXAVF: api -> pochta (xabar)\nJami xavfli oqim: 2","nom":"ikki chegara"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nbrauzer api login ha\napi baza buyurtma yoq\napi tolov karta ha\ncrm baza mijoz yoq","out":"XAVF: api -> baza (buyurtma)\nJami xavfli oqim: 1","nom":"内部数据流不危险"},{"in":"2\nbrauzer cdn rasm ha\napi tolov token ha","out":"Jami xavfli oqim: 0","nom":"全部已加密"},{"in":"3\nbrauzer cdn rasm yoq\napi pochta xabar yoq\nbaza crm hisobot yoq","out":"XAVF: brauzer -> cdn (rasm)\nXAVF: api -> pochta (xabar)\nJami xavfli oqim: 2","nom":"两个边界"}]</script>
   <script type="text/plain" class="yechim">
 zona = {"brauzer": "internet", "cdn": "dmz", "api": "dmz", "baza": "ichki",
         "crm": "ichki", "tolov": "tashqi", "pochta": "tashqi"}
@@ -764,13 +764,13 @@ print("Jami xavfli oqim:", xavfli)
 
   <h3>示例任务：API 服务器的 STRIDE 分析</h3>
   <div class="table-wrap"><div class="cap">表 5.3 SavdoPlus API 的 STRIDE 分析（示例）</div>
-  <table><thead><tr><th>STRIDE</th><th>发现的威胁</th><th>漏洞</th><th>没有</th><th>在</th><th>风险</th></tr></thead><tbody>
-    <tr><td>时间：</td><td>用泄露的密码登录（credential stuffing，撞库）</td><td>没有 MFA，尝试次数不受限</td><td>4</td><td>4</td><td>16</td></tr>
-    <tr><td>在</td><td>在请求中篡改购物车价格</td><td>价格取自浏览器端</td><td>3</td><td>4</td><td>12</td></tr>
-    <tr><td>时间：</td><td>管理员否认修改过价格</td><td>没有审计日志</td><td>2</td><td>3</td><td>6</td></tr>
-    <tr><td>第一个</td><td>错误页面暴露 stack trace 和数据库名称</td><td>开启了调试模式</td><td>3</td><td>3</td><td>9</td></tr>
-    <tr><td>没有</td><td>促销日的请求洪峰</td><td>没有 rate limiting（限流）</td><td>3</td><td>4</td><td>12</td></tr>
-    <tr><td>没有</td><td>卖家能看到其他卖家的订单（IDOR）</td><td>未校验对象归属</td><td>2</td><td>4</td><td>8</td></tr>
+  <table><thead><tr><th>STRIDE</th><th>发现的威胁</th><th>漏洞</th><th>E</th><th>T</th><th>风险</th></tr></thead><tbody>
+    <tr><td>S</td><td>用泄露的密码登录（credential stuffing，撞库）</td><td>没有 MFA，尝试次数不受限</td><td>4</td><td>4</td><td>16</td></tr>
+    <tr><td>T</td><td>在请求中篡改购物车价格</td><td>价格取自浏览器端</td><td>3</td><td>4</td><td>12</td></tr>
+    <tr><td>R</td><td>管理员否认修改过价格</td><td>没有审计日志</td><td>2</td><td>3</td><td>6</td></tr>
+    <tr><td>I</td><td>错误页面暴露 stack trace 和数据库名称</td><td>开启了调试模式</td><td>3</td><td>3</td><td>9</td></tr>
+    <tr><td>D</td><td>促销日的请求洪峰</td><td>没有 rate limiting（限流）</td><td>3</td><td>4</td><td>12</td></tr>
+    <tr><td>E</td><td>卖家能看到其他卖家的订单（IDOR）</td><td>未校验对象归属</td><td>2</td><td>4</td><td>8</td></tr>
   </tbody></table></div>
 
   <h3>风险矩阵：固有风险与剩余风险</h3>
@@ -792,7 +792,7 @@ print("Jami xavfli oqim:", xavfli)
     </style>
     <h4 style="margin-top:0">:ik-grafik: SavdoPlus风险矩阵</h4>
     <div class="a05-wrap">
-      <div style="overflow-x:auto"><div class="table-wrap"><table><thead><tr><th>#</th><th>威胁</th><th>没有</th><th>在</th><th>措施</th><th>风险</th></tr></thead><tbody class="a05-tb"></tbody></table></div></div>
+      <div style="overflow-x:auto"><div class="table-wrap"><table><thead><tr><th>#</th><th>威胁</th><th>E</th><th>T</th><th>措施</th><th>风险</th></tr></thead><tbody class="a05-tb"></tbody></table></div></div>
       <div>
         <div class="a05-grid"></div>
         <p style="text-align:center;font-size:.8rem;color:var(--muted);margin:6px 0 0">纵轴为可能性（E），横轴为影响（T）</p>
@@ -834,7 +834,7 @@ print("Jami xavfli oqim:", xavfli)
   </script>
   <div class="w-trials" data-title="矩阵实验"><script type="application/json">
   [{"t":"一项措施","task":"<p>只启用第2行的措施（MFA）。</p>","predict":{"q":"撞库风险会怎样变化？","o":["16 → 4（从高/严重降为中）","16 → 12","保持不变","16 → 0"],"a":0},"result":"E 4 → 1, risk 16 → 4.","why":"MFA大幅降低了用泄露密码登录的可能性，但影响（账户被接管后的后果）不变。风险永远不会降为零。"},
-   {"t":"Ransomware","task":"<p>启用第3行的措施（离线备份）。</p>","predict":{"q":"备份降低的是E还是T？","o":["T——攻击仍会发生，但后果减轻","E——攻击会变少","两者","两者都不要"],"a":0},"result":"T 5 → 2, risk 15 → 6.","why":"备份无法阻止攻击，它是一种<b>恢复</b>措施。要降低可能性，还需要其他措施（打补丁、EDR、MFA）——所以防护要分多层。"}]
+   {"t":"勒索软件（Ransomware）","task":"<p>启用第3行的措施（离线备份）。</p>","predict":{"q":"备份降低的是E还是T？","o":["T——攻击仍会发生，但后果减轻","E——攻击会变少","两者","两者都不要"],"a":0},"result":"T 5 → 2, risk 15 → 6.","why":"备份无法阻止攻击，它是一种<b>恢复</b>措施。要降低可能性，还需要其他措施（打补丁、EDR、MFA）——所以防护要分多层。"}]
   </script></div>
 
   <h3>自主任务</h3>
@@ -842,7 +842,7 @@ print("Jami xavfli oqim:", xavfli)
   [{"q":"买家收到一封以商店名义发送的“请确认订单”邮件，但发件域名是<code>savdoplus-uz.shop</code>。","o":["Spoofing","Tampering","Repudiation","权限提升"],"a":0,"e":"商店名称被冒用。"},
    {"q":"一名普通CRM操作员把请求中的<code>role=operator</code>改为<code>role=admin</code>，进入了管理员功能。","o":["权限提升","Information disclosure","Denial of service","Spoofing"],"a":0,"e":"没有在服务器端检查权限。"},
    {"q":"备份文件通过公开链接对所有人开放。","o":["Information disclosure","Tampering","Repudiation","Denial of service"],"a":0,"e":"机密性遭到破坏。"},
-   {"q":"一个机器人程序每秒发出数千个请求，拖慢了搜索页面。","o":["Denial of service","Spoofing","Tampering","Repudiation"],"a":0,"e":"Mavjudlikka hujum."}]
+   {"q":"一个机器人程序每秒发出数千个请求，拖慢了搜索页面。","o":["Denial of service","Spoofing","Tampering","Repudiation"],"a":0,"e":"针对可用性的攻击。"}]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="4. 风险登记册" data-stdin="3\nPhishing;5;4\nDDoS;3;4\nIDOR;2;3" data-rows="16" data-desc="输入 n 以及 n 行“nom;E;T”。对每一行输出“risk daraja nom”：按风险从高到低排列，相等时按名称字母顺序。等级：15+ 为 KRITIK，8–14 为 YUQORI，4–7 为 O‘RTA，1–3 为 PAST。最后输出“Kritiklar: k”。">
@@ -853,7 +853,7 @@ for _ in range(n):
     nom, e, t = input().split(";")
     # reyestr ga (risk, nom) qo'shing
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nPhishing;5;4\nDDoS;3;4\nIDOR;2;3","out":"20 KRITIK Phishing\n12 YUQORI DDoS\n6 O‘RTA IDOR\nKritiklar: 1"},{"in":"3\nB;4;4\nA;4;4\nC;1;1","out":"16 KRITIK A\n16 KRITIK B\n1 PAST C\nKritiklar: 2","nom":"teng risk — alifbo tartibi"},{"in":"1\nToshqin;1;5","out":"5 O‘RTA Toshqin\nKritiklar: 0"},{"in":"2\nX;2;4\nY;3;5","out":"15 KRITIK Y\n8 YUQORI X\nKritiklar: 1","nom":"chegaralar 15 va 8"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nPhishing;5;4\nDDoS;3;4\nIDOR;2;3","out":"20 KRITIK Phishing\n12 YUQORI DDoS\n6 O‘RTA IDOR\nKritiklar: 1"},{"in":"3\nB;4;4\nA;4;4\nC;1;1","out":"16 KRITIK A\n16 KRITIK B\n1 PAST C\nKritiklar: 2","nom":"风险相同——按字母顺序"},{"in":"1\nToshqin;1;5","out":"5 O‘RTA Toshqin\nKritiklar: 0"},{"in":"2\nX;2;4\nY;3;5","out":"15 KRITIK Y\n8 YUQORI X\nKritiklar: 1","nom":"分界值 15 和 8"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 reyestr = []
@@ -890,8 +890,8 @@ print("Kritiklar:", kritik)
     <li><div class="st-title">小结</div><p>即使有 12 个团队也无法少于 7 小时——串行部分（4 小时）和恢复单台服务器的时间决定了下限。这就是 Amdahl 定律在现实中的体现。</p></li>
   </ol>
   <div class="w-trials" data-title="请预测"><script type="application/json">
-  [{"t":"5 jamoa","task":"<p>S = 12, t = 3, h = 4, k = 5.</p>","predict":{"q":"停机时间是多少？","o":["13 soat","11,2 soat","10 soat","7 soat"],"a":0},"result":"13 soat","why":"⌈12/5⌉ = 3个“波次”：5 + 5 + 2台服务器。最后一波有3个团队闲置。取整降低了并行效率（负载均衡问题）。"},
-   {"t":"Phishing kampaniyasi","task":"<p>员工收到400封钓鱼邮件；10%点击了链接，点击者中有25%输入了密码。</p>","predict":{"q":"有多少个账户的凭据泄露了？","o":["10","40","100","25"],"a":0},"result":"400 × 0.10 × 0.25 = 10个账户","why":"每个阶段像漏斗一样逐层减少，但10个账户就是10个潜在入口。有了MFA，其中大多数将毫无用处。"}]
+  [{"t":"5 个团队","task":"<p>S = 12, t = 3, h = 4, k = 5.</p>","predict":{"q":"停机时间是多少？","o":["13 小时","11.2 小时","10 小时","7 小时"],"a":0},"result":"13 小时","why":"⌈12/5⌉ = 3个“波次”：5 + 5 + 2台服务器。最后一波有3个团队闲置。取整降低了并行效率（负载均衡问题）。"},
+   {"t":"钓鱼攻击活动","task":"<p>员工收到400封钓鱼邮件；10%点击了链接，点击者中有25%输入了密码。</p>","predict":{"q":"有多少个账户的凭据泄露了？","o":["10","40","100","25"],"a":0},"result":"400 × 0.10 × 0.25 = 10个账户","why":"每个阶段像漏斗一样逐层减少，但10个账户就是10个潜在入口。有了MFA，其中大多数将毫无用处。"}]
   </script></div>
 
   <h3>自主任务</h3>
@@ -904,7 +904,7 @@ t = int(input())
 k = int(input())
 h = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2000000\n12\n3\n1\n4","out":"To‘xtash: 40 soat\nYo‘qotish: 80000000 so‘m","nom":"bitta jamoa"},{"in":"2000000\n12\n3\n4\n4","out":"To‘xtash: 13 soat\nYo‘qotish: 26000000 so‘m","nom":"4 jamoa"},{"in":"2000000\n12\n3\n5\n4","out":"To‘xtash: 13 soat\nYo‘qotish: 26000000 so‘m","nom":"5 jamoa — yaxlitlash"},{"in":"2000000\n12\n3\n20\n4","out":"To‘xtash: 7 soat\nYo‘qotish: 14000000 so‘m","nom":"jamoalar serverlardan ko‘p"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2000000\n12\n3\n1\n4","out":"To‘xtash: 40 soat\nYo‘qotish: 80000000 so‘m","nom":"一个团队"},{"in":"2000000\n12\n3\n4\n4","out":"To‘xtash: 13 soat\nYo‘qotish: 26000000 so‘m","nom":"4 个团队"},{"in":"2000000\n12\n3\n5\n4","out":"To‘xtash: 13 soat\nYo‘qotish: 26000000 so‘m","nom":"5 个团队——舍入"},{"in":"2000000\n12\n3\n20\n4","out":"To‘xtash: 7 soat\nYo‘qotish: 14000000 so‘m","nom":"团队多于服务器"}]</script>
   <script type="text/plain" class="yechim">
 import math
 daromad = int(input())
@@ -923,7 +923,7 @@ AV = int(input())
 EF = int(input())
 ARO = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"500000000\n40\n0.5","out":"SLE: 200000000 so‘m\nALE: 100000000 so‘m","nom":"ma’lumotlar bazasi sizishi"},{"in":"120000000\n25\n2","out":"SLE: 30000000 so‘m\nALE: 60000000 so‘m","nom":"yiliga ikki marta"},{"in":"80000000\n10\n0.25","out":"SLE: 8000000 so‘m\nALE: 2000000 so‘m","nom":"to‘rt yilda bir marta"}]</script>
+  <script type="application/json" class="testlar">[{"in":"500000000\n40\n0.5","out":"SLE: 200000000 so‘m\nALE: 100000000 so‘m","nom":"数据库泄露"},{"in":"120000000\n25\n2","out":"SLE: 30000000 so‘m\nALE: 60000000 so‘m","nom":"每年两次"},{"in":"80000000\n10\n0.25","out":"SLE: 8000000 so‘m\nALE: 2000000 so‘m","nom":"每四年一次"}]</script>
   <script type="text/plain" class="yechim">
 AV = int(input())
 EF = int(input())
@@ -957,7 +957,7 @@ for _ in range(n):
     nom, narx, foyda = input().split(";")
     choralar.append((nom, int(narx), int(foyda)))
   </script>
-  <script type="application/json" class="testlar">[{"in":"100\n5\nMFA;20;40\nEDR;60;50\nZaxira;30;45\nOqitish;10;15\nWAF;50;30","out":"+ MFA\n+ Oqitish\n+ Zaxira\nSarflandi: 60\nKamaytirildi: 100","nom":"SavdoPlus rejasi"},{"in":"10\n1\nA;20;100","out":"Hech narsa tanlanmadi\nSarflandi: 0\nKamaytirildi: 0","nom":"byudjet yetmaydi"},{"in":"50\n3\nX;25;25\nY;25;30\nZ;30;60","out":"+ Z\nSarflandi: 30\nKamaytirildi: 60","nom":"qimmatroq, lekin samaraliroq"}]</script>
+  <script type="application/json" class="testlar">[{"in":"100\n5\nMFA;20;40\nEDR;60;50\nZaxira;30;45\nOqitish;10;15\nWAF;50;30","out":"+ MFA\n+ Oqitish\n+ Zaxira\nSarflandi: 60\nKamaytirildi: 100","nom":"SavdoPlus 的方案"},{"in":"10\n1\nA;20;100","out":"Hech narsa tanlanmadi\nSarflandi: 0\nKamaytirildi: 0","nom":"预算不足"},{"in":"50\n3\nX;25;25\nY;25;30\nZ;30;60","out":"+ Z\nSarflandi: 30\nKamaytirildi: 60","nom":"更贵但更有效"}]</script>
   <script type="text/plain" class="yechim">
 B = int(input())
 n = int(input())
@@ -1022,7 +1022,7 @@ olcham = math.ceil(n / K)
 # 1) bo'laklarga ajrating va har bir ishchini "ishga tushiring" (map)
 # 2) natijalarni birlashtiring (reduce)
     </script>
-    <script type="application/json" class="testlar">[{"in":"2\n3\n7\n1.1.1.1 FAIL\n1.1.1.1 FAIL\n2.2.2.2 OK\n1.1.1.1 FAIL\n3.3.3.3 FAIL\n1.1.1.1 OK\n3.3.3.3 FAIL","out":"ishchi 1: 4 yozuv\nishchi 2: 3 yozuv\nBLOK 1.1.1.1 3\nXAVF 1.1.1.1 muvaffaqiyatli kirgan","nom":"parol topilgan"},{"in":"3\n2\n4\n10.0.0.2 FAIL\n10.0.0.1 FAIL\n10.0.0.1 FAIL\n10.0.0.2 FAIL","out":"ishchi 1: 2 yozuv\nishchi 2: 2 yozuv\nishchi 3: 0 yozuv\nBLOK 10.0.0.1 2\nBLOK 10.0.0.2 2","nom":"bo‘sh ishchi, teng FAIL"},{"in":"4\n5\n2\n5.5.5.5 OK\n6.6.6.6 FAIL","out":"ishchi 1: 1 yozuv\nishchi 2: 1 yozuv\nishchi 3: 0 yozuv\nishchi 4: 0 yozuv\nShubhali IP yo‘q","nom":"hujum yo‘q"},{"in":"1\n2\n5\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n8.8.8.8 FAIL","out":"ishchi 1: 5 yozuv\nBLOK 8.8.8.8 3\nBLOK 9.9.9.9 2","nom":"bitta ishchi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2\n3\n7\n1.1.1.1 FAIL\n1.1.1.1 FAIL\n2.2.2.2 OK\n1.1.1.1 FAIL\n3.3.3.3 FAIL\n1.1.1.1 OK\n3.3.3.3 FAIL","out":"ishchi 1: 4 yozuv\nishchi 2: 3 yozuv\nBLOK 1.1.1.1 3\nXAVF 1.1.1.1 muvaffaqiyatli kirgan","nom":"密码已破解"},{"in":"3\n2\n4\n10.0.0.2 FAIL\n10.0.0.1 FAIL\n10.0.0.1 FAIL\n10.0.0.2 FAIL","out":"ishchi 1: 2 yozuv\nishchi 2: 2 yozuv\nishchi 3: 0 yozuv\nBLOK 10.0.0.1 2\nBLOK 10.0.0.2 2","nom":"空闲工作进程，FAIL 数相同"},{"in":"4\n5\n2\n5.5.5.5 OK\n6.6.6.6 FAIL","out":"ishchi 1: 1 yozuv\nishchi 2: 1 yozuv\nishchi 3: 0 yozuv\nishchi 4: 0 yozuv\nShubhali IP yo‘q","nom":"没有攻击"},{"in":"1\n2\n5\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n8.8.8.8 FAIL","out":"ishchi 1: 5 yozuv\nBLOK 8.8.8.8 3\nBLOK 9.9.9.9 2","nom":"一个工作进程"}]</script>
     <script type="text/plain" class="yechim">
 import math
 K = int(input())
@@ -1071,8 +1071,8 @@ for s, ip in blok:
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"对于DFD中跨越信任边界的数据流，首先需要什么？","o":["加密和身份认证","只需更快的通道","如果是内部流则无需任何措施","只需记录日志"],"a":0,"e":"在边界处，攻击者可能窃听或伪造流量。"},
    {"q":"AV = 200 mln, EF = 25%, ARO = 4. ALE = ?","o":["2亿苏姆","5000万苏姆","8亿苏姆","1250万苏姆"],"a":0,"e":"SLE = 50 mln; ALE = 50 × 4 = 200 mln."},
-   {"q":"离线备份降低风险公式中的哪个因子？","o":["影响","Ehtimollikni","两者同等降低","两者都不要"],"a":0,"e":"攻击仍会发生，但恢复更快，损失更小。"},
-   {"q":"h = 2，S = 10，t = 2，k = 3。停机时间是多少？","o":["10 soat","8,7 soat","22 soat","6 soat"],"a":0,"e":"2 + ⌈10/3⌉ × 2 = 2 + 4 × 2 = 10."},
+   {"q":"离线备份降低风险公式中的哪个因子？","o":["影响","概率","两者同等降低","两者都不要"],"a":0,"e":"攻击仍会发生，但恢复更快，损失更小。"},
+   {"q":"h = 2，S = 10，t = 2，k = 3。停机时间是多少？","o":["10 小时","8.7 小时","22 小时","6 小时"],"a":0,"e":"2 + ⌈10/3⌉ × 2 = 2 + 4 × 2 = 10."},
    {"q":"在map-reduce日志分析中，reduce阶段有什么作用？","o":["合并不同工作进程中同一IP的结果","删除日志","加快工作进程","进行加密"],"a":0,"e":"同一IP的记录可能落在不同的分块中。"}]
   </script></div>
 </section>
@@ -1316,7 +1316,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

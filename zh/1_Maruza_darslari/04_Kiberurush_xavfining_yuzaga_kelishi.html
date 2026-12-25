@@ -654,12 +654,12 @@ code{color:var(--accent)}
    {"t":"APT（高级持续性威胁，Advanced Persistent Threat）","d":"复杂而长期的威胁：资金充足的团伙在目标网络中潜伏数月，最终达成目的。"},
    {"t":"关键基础设施","d":"一旦失效会严重影响国家安全、经济和民生的系统：能源、供水、交通、通信、医疗、金融。"},
    {"t":"OT（运营技术，Operational Technology）","d":"控制物理过程的技术：SCADA、PLC（可编程逻辑控制器）、HMI。IT处理数据，OT控制过程。"},
-   {"t":"Atributsiya","d":"确定攻击是谁实施的。由于技术痕迹可能被伪造，这是网络战中最棘手的问题之一。"},
-   {"t":"Wiper","d":"使数据无法恢复的破坏性恶意软件。有时伪装成勒索软件。"},
+   {"t":"攻击溯源","d":"确定攻击是谁实施的。由于技术痕迹可能被伪造，这是网络战中最棘手的问题之一。"},
+   {"t":"Wiper（数据擦除器）","d":"使数据无法恢复的破坏性恶意软件。有时伪装成勒索软件。"},
    {"t":"供应链攻击","d":"不直接攻击目标，而是通过其信任的供应方（软件更新、服务商）侵入。"},
    {"t":"DDoS","d":"分布式拒绝服务：成千上万台受感染设备（僵尸网络）同时发送请求，使服务瘫痪。"},
    {"t":"Cyber Kill Chain","d":"Lockheed Martin模型：侦察 → 武器化 → 投递 → 利用 → 安装 → 命令与控制通道（C2）→ 达成目标。"},
-   {"t":"Gibrid urush","d":"军事、经济、信息（虚假信息）和网络手段的综合运用。"}
+   {"t":"混合战争","d":"军事、经济、信息（虚假信息）和网络手段的综合运用。"}
   ]
   </script></div>
 </section>
@@ -741,7 +741,7 @@ code{color:var(--accent)}
       <g font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">
         <rect x="20" y="92" width="100" height="44" rx="10" fill="rgba(251,113,133,.18)" stroke="#FB7185"/><text x="70" y="119" fill="#E6F4EF">能源</text>
         <rect x="222" y="26" width="78" height="44" rx="10" fill="rgba(34,227,160,.12)" stroke="#22E3A0"/><text x="261" y="53" fill="#E6F4EF">电信</text>
-        <rect x="222" y="93" width="78" height="44" rx="10" fill="rgba(34,227,160,.12)" stroke="#22E3A0"/><text x="261" y="120" fill="#E6F4EF">水的</text>
+        <rect x="222" y="93" width="78" height="44" rx="10" fill="rgba(34,227,160,.12)" stroke="#22E3A0"/><text x="261" y="120" fill="#E6F4EF">水</text>
         <rect x="222" y="163" width="78" height="44" rx="10" fill="rgba(34,227,160,.12)" stroke="#22E3A0"/><text x="261" y="190" fill="#E6F4EF">传输</text>
         <rect x="398" y="26" width="80" height="44" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="438" y="53" fill="#E6F4EF">金融</text>
         <rect x="398" y="93" width="80" height="44" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="438" y="120" fill="#E6F4EF">医疗</text>
@@ -765,7 +765,7 @@ korilgan = set()
 navbat = [boshi]
 # BFS: navbatdan sektor olib, unga bog'liq sektorlarni qo'shing
   </script>
-  <script type="application/json" class="testlar">[{"in":"telekom","out":"Ta’sirlanganlar: davlat_xizmatlari, moliya, savdo\nSoni: 3"},{"in":"energetika","out":"Ta’sirlanganlar: davlat_xizmatlari, moliya, savdo, sogliq, suv, telekom, transport\nSoni: 7","nom":"energetika — eng katta kaskad"},{"in":"suv","out":"Ta’sirlanganlar: sogliq\nSoni: 1"},{"in":"savdo","out":"Ta’sirlanganlar: yo‘q\nSoni: 0","nom":"hech kimga bog‘liq emas"},{"in":"transport","out":"Ta’sirlanganlar: savdo\nSoni: 1"}]</script>
+  <script type="application/json" class="testlar">[{"in":"telekom","out":"Ta’sirlanganlar: davlat_xizmatlari, moliya, savdo\nSoni: 3"},{"in":"energetika","out":"Ta’sirlanganlar: davlat_xizmatlari, moliya, savdo, sogliq, suv, telekom, transport\nSoni: 7","nom":"能源——级联影响最大"},{"in":"suv","out":"Ta’sirlanganlar: sogliq\nSoni: 1"},{"in":"savdo","out":"Ta’sirlanganlar: yo‘q\nSoni: 0","nom":"不依赖任何对象"},{"in":"transport","out":"Ta’sirlanganlar: savdo\nSoni: 1"}]</script>
   <script type="text/plain" class="yechim">
 bog = {
     "energetika": ["suv", "telekom", "sogliq", "transport", "moliya"],
@@ -881,7 +881,7 @@ print("Soni:", len(korilgan))
       draw(); var z=stats();
       if(z===0 || step>=14){ clearInterval(tm); tm=null; var o=+$('.m04-s3').textContent, iz=0; for(var r=0;r<N;r++) if(st[r]===3) iz++;
         var lost=0; for(var r2=0;r2<N;r2++) if(st[r2]>=2) lost++;
-        $('.m04-msg').innerHTML=(lost>N*0.5?':ik-xato: 整个网络中有 '+Math.round(lost/N*100)+'%瘫痪——NotPetya场景。':lost>N*0.15?':ik-info: 损失中等：共损失 '+lost+' 台计算机。':':ik-kubok: Ajoyib! Zarar '+lost+' 台计算机受损，损失到此为止。')+(o?' OT部门有 '+o+' 个节点被感染——生产将停止。':' OT部门幸免于难。');
+        $('.m04-msg').innerHTML=(lost>N*0.5?':ik-xato: 整个网络中有 '+Math.round(lost/N*100)+'%瘫痪——NotPetya场景。':lost>N*0.15?':ik-info: 损失中等：共损失 '+lost+' 台计算机。':':ik-kubok: 太棒了！损失 '+lost+' 台计算机受损，损失到此为止。')+(o?' OT部门有 '+o+' 个节点被感染——生产将停止。':' OT部门幸免于难。');
       }
     }
     $('.m04-run').addEventListener('click',function(){ reset(); tm=setInterval(tick,450); });
@@ -893,8 +893,8 @@ print("Soni:", len(korilgan))
   </script>
   <div class="w-trials" data-title="模拟器实验：先作出预测"><script type="application/json">
   [{"t":"仅打补丁","task":"<p>把补丁覆盖率从30%提高到80%，分段和SOC关闭。</p>","predict":{"q":"受感染数量会怎样变化？","o":["急剧减少——蠕虫的“燃料”耗尽","几乎没有变化","反而增加","只有OT被感染"],"a":0},"result":"受感染数量急剧减少。","why":"与流行病学类似：易感节点少时，每个受感染节点很难找到新目标，传播逐渐消退。"},
-   {"t":"Segmentatsiya","task":"<p>补丁30%，开启网络分段。</p>","predict":{"q":"OT部门会怎样？","o":["多数情况下幸存或受损很小","它会是所有部门中最先被感染的","网络分段完全不起任何作用","OT直接停机"],"a":0},"result":"OT部门通常能够幸存。","why":"部门之间的过滤会减缓扩散：攻击者必须逐一突破每道边界。因此IT与OT之间要设置严格的隔离带（DMZ）。"},
-   {"t":"快速发现","task":"<p>把SOC隔离步数设为3。</p>","predict":{"q":"Natija?","o":["损失会小得多","什么都不会改变","受感染的会更多","蠕虫立刻消失，一台也不会被感染"],"a":0},"result":"损失较小，但不为零。","why":"蠕虫呈指数级扩散：每延迟一步，损失就成倍增加。因此SIEM必须实时并行分析日志。"}]
+   {"t":"细分","task":"<p>补丁30%，开启网络分段。</p>","predict":{"q":"OT部门会怎样？","o":["多数情况下幸存或受损很小","它会是所有部门中最先被感染的","网络分段完全不起任何作用","OT直接停机"],"a":0},"result":"OT部门通常能够幸存。","why":"部门之间的过滤会减缓扩散：攻击者必须逐一突破每道边界。因此IT与OT之间要设置严格的隔离带（DMZ）。"},
+   {"t":"快速发现","task":"<p>把SOC隔离步数设为3。</p>","predict":{"q":"结果是什么？","o":["损失会小得多","什么都不会改变","受感染的会更多","蠕虫立刻消失，一台也不会被感染"],"a":0},"result":"损失较小，但不为零。","why":"蠕虫呈指数级扩散：每延迟一步，损失就成倍增加。因此SIEM必须实时并行分析日志。"}]
   </script></div>
 
   <h3>DDoS：以分布式响应应对分布式攻击</h3>
@@ -908,7 +908,7 @@ for _ in range(n):
     ip, soni = input().split()
     # shu yerda jamlang
   </script>
-  <script type="application/json" class="testlar">[{"in":"1000\n6\n10.0.0.5 600\n10.0.0.7 120\n10.0.0.5 500\n10.0.0.9 999\n10.0.0.9 1\n10.0.0.7 30","out":"10.0.0.5 1100\n10.0.0.9 1000","nom":"ikki sensor yig‘indisi"},{"in":"500\n3\n1.1.1.1 100\n2.2.2.2 200\n1.1.1.1 100","out":"Hujum aniqlanmadi"},{"in":"10\n4\n9.9.9.9 10\n8.8.8.8 10\n7.7.7.7 5\n7.7.7.7 6","out":"7.7.7.7 11\n8.8.8.8 10\n9.9.9.9 10","nom":"tenglikda alifbo tartibi"},{"in":"1\n1\n5.5.5.5 1","out":"5.5.5.5 1","nom":"chegara aynan teng"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1000\n6\n10.0.0.5 600\n10.0.0.7 120\n10.0.0.5 500\n10.0.0.9 999\n10.0.0.9 1\n10.0.0.7 30","out":"10.0.0.5 1100\n10.0.0.9 1000","nom":"两个传感器之和"},{"in":"500\n3\n1.1.1.1 100\n2.2.2.2 200\n1.1.1.1 100","out":"Hujum aniqlanmadi"},{"in":"10\n4\n9.9.9.9 10\n8.8.8.8 10\n7.7.7.7 5\n7.7.7.7 6","out":"7.7.7.7 11\n8.8.8.8 10\n9.9.9.9 10","nom":"并列时按字母顺序"},{"in":"1\n1\n5.5.5.5 1","out":"5.5.5.5 1","nom":"恰好等于阈值"}]</script>
   <script type="text/plain" class="yechim">
 T = int(input())
 n = int(input())
@@ -950,7 +950,7 @@ for s, ip in hujum:
     <tr><td>Recover（恢复）</td><td>恢复计划、经验总结</td><td>从离线备份恢复、演练手动控制模式</td></tr>
   </tbody></table></div>
   <div class="w-match" data-title="该措施属于哪项 NIST 功能？"><script type="application/json">
-  [["建立所有PLC和SCADA服务器的清单","Identify"],["为VPN登录启用MFA","Protect（保护）"],["用IDS监测OT网络中异常的Modbus指令","Detect"],["发现勒索软件时断开该网段","Respond"],["从离线备份恢复服务器并进行演练","Recover"],["确定网络安全负责人并批准安全政策","Govern"]]
+  [["建立所有PLC和SCADA服务器的清单","Identify（识别）"],["为VPN登录启用MFA","Protect（保护）"],["用IDS监测OT网络中异常的Modbus指令","Detect（检测）"],["发现勒索软件时断开该网段","Respond（响应）"],["从离线备份恢复服务器并进行演练","Recover（恢复）"],["确定网络安全负责人并批准安全政策","Govern（治理）"]]
   </script></div>
 
   <h3>现代方法</h3>
@@ -1031,14 +1031,14 @@ for ip, iz in sorted(ip_tugun.items()):
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 4 结业测试"><script type="application/json">
   [{"q":"区分网络战与网络犯罪的主要特征是什么？","o":["服务于国家利益的政治或军事目的","只是索要金钱","只是使用了DDoS","攻击规模"],"a":0,"e":"网络犯罪的主要动机是金钱；网络战的动机是战略和政治。"},
-   {"q":"在Cyber Kill Chain中，“投递”之后是哪个阶段？","o":["Eksploytatsiya","Razvedka","命令与控制通道（C2）","Qurollantirish"],"a":0,"e":"载荷投递到位后，利用漏洞将其运行。"},
-   {"q":"在OT系统中，通常哪一项安全属性最优先？","o":["可用性与人身设备安全","保密性","Anonimlik","不可否认性"],"a":0,"e":"首先要保证生产过程不中断和人员安全。"},
+   {"q":"在Cyber Kill Chain中，“投递”之后是哪个阶段？","o":["漏洞利用","侦察","命令与控制通道（C2）","武器化"],"a":0,"e":"载荷投递到位后，利用漏洞将其运行。"},
+   {"q":"在OT系统中，通常哪一项安全属性最优先？","o":["可用性与人身设备安全","保密性","匿名性","不可否认性"],"a":0,"e":"首先要保证生产过程不中断和人员安全。"},
    {"q":"一般认为Stuxnet主要是如何进入隔离网络的？","o":["通过USB存储设备","通过 Wi-Fi","通过钓鱼短信","通过 DDoS"],"a":0,"e":"物理隔离（air gap）是通过USB绕过的。"},
    {"q":"WannaCry因哪种特性而传播得极快？","o":["像蠕虫一样利用SMBv1漏洞自行传播","只能手动安装","只感染Linux","通过蓝牙传播"],"a":0,"e":"勒索软件与蠕虫的结合。"},
    {"q":"多数分析人员如何定性NotPetya？","o":["伪装成勒索软件的擦除器","真正的勒索软件，付款后文件即归还","广告软件","Antivirus"],"a":0,"e":"加密数据的恢复机制实际上并不起作用。"},
    {"q":"Colonial Pipeline事件最初的入侵点是什么？","o":["一个未启用MFA的VPN账户的泄露口令","U 盘","SCADA中的零日漏洞","实体闯入"],"a":0,"e":"一个账户就导致整条管道停运。"},
-   {"q":"与1.1版相比，NIST CSF 2.0新增了哪项功能？","o":["Govern","Detect","Recover","Protect（保护）"],"a":0,"e":"2.0版把治理（Govern）单列为一项功能。"},
-   {"q":"能源系统失效波及供水、通信和医院，这称为什么？","o":["级联（连锁）效应","Atributsiya","Eksploytatsiya","Haktivizm"],"a":0,"e":"各行业相互关联。"},
+   {"q":"与1.1版相比，NIST CSF 2.0新增了哪项功能？","o":["Govern（治理）","Detect（检测）","Recover（恢复）","Protect（保护）"],"a":0,"e":"2.0版把治理（Govern）单列为一项功能。"},
+   {"q":"能源系统失效波及供水、通信和医院，这称为什么？","o":["级联（连锁）效应","攻击溯源","漏洞利用","黑客行动主义"],"a":0,"e":"各行业相互关联。"},
    {"q":"为什么抵御DDoS的防护也必须是分布式的？","o":["攻击来自众多源头，超出单一节点的承载能力","因为分布式系统更便宜","DDoS只来自一个IP","因为法律有此要求"],"a":0,"e":"CDN、anycast和运营商过滤在多个节点化解流量。"}]
   </script></div>
 </section>
@@ -1284,7 +1284,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

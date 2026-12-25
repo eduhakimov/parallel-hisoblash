@@ -649,7 +649,7 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Aktiv (asset)","d":"Anything of value to the organization: customer database, website, payment integration, reputation, staff."},
+   {"t":"Asset","d":"Anything of value to the organization: customer database, website, payment integration, reputation, staff."},
    {"t":"Data flow diagram (DFD)","d":"A diagram showing where data flows from and to, and through which channel. The basis of threat modeling."},
    {"t":"Trust boundary","d":"A boundary between zones with different trust levels: Internet → DMZ → internal network. Every flow crossing it must be checked."},
    {"t":"SLE (Single Loss Expectancy)","d":"Expected loss from a single incident: SLE = AV × EF (asset value × exposure factor)."},
@@ -675,7 +675,7 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="table-wrap"><div class="cap">Table 5.2. Risk levels (in this practical class)</div>
   <table><thead><tr><th>Points</th><th>Degree</th><th>Decision</th></tr></thead><tbody>
-    <tr><td>15–25</td><td>KRITIK</td><td>Immediate measures, management oversight</td></tr>
+    <tr><td>15–25</td><td>CRITICAL</td><td>Immediate measures, management oversight</td></tr>
     <tr><td>8–14</td><td>HIGH</td><td>Reduce in the near term</td></tr>
     <tr><td>4–7</td><td>MEDIUM</td><td>Planned measures, monitoring</td></tr>
     <tr><td>1–3</td><td>LOW</td><td>Can be accepted</td></tr>
@@ -713,7 +713,7 @@ code{color:var(--accent)}
           <rect x="190" y="70" width="110" height="36" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="245" y="92">cdn</text>
           <rect x="190" y="160" width="110" height="36" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="245" y="182">api</text>
           <rect x="396" y="70" width="110" height="36" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="451" y="92">crm</text>
-          <rect x="396" y="160" width="110" height="36" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="451" y="182">baza</text>
+          <rect x="396" y="160" width="110" height="36" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="451" y="182">database</text>
           <rect x="596" y="70" width="96" height="36" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="644" y="92">tolov</text>
           <rect x="596" y="190" width="96" height="36" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="644" y="212">mail</text>
         </g>
@@ -728,7 +728,7 @@ code{color:var(--accent)}
 
   <h3>Independent tasks</h3>
   <div class="w-match" data-title="1. A component and its role"><script type="application/json">
-  [["CDN","Serves static files from nodes close to the buyer and spreads the DDoS load"],["API serveri","Runs the order, cart and login logic"],["Payment provider","Accepts card data and returns a token and the result to the store"],["CRM","The system that works with customers and order history"],["Zaxira ombori","Copies for recovery after ransomware or a failure"],["SIEM","Collects logs from all components and correlates events"]]
+  [["CDN","Serves static files from nodes close to the buyer and spreads the DDoS load"],["API server","Runs the order, cart and login logic"],["Payment provider","Accepts card data and returns a token and the result to the store"],["CRM","The system that works with customers and order history"],["Backup storage","Copies for recovery after ransomware or a failure"],["SIEM","Collects logs from all components and correlates events"]]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="2. Find the risky flows" data-stdin="4\nbrauzer api login ha\napi baza buyurtma yoq\napi tolov karta ha\ncrm baza mijoz yoq" data-rows="16" data-desc="The first line holds the number of flows n, followed by n lines: “source receiver data cipher” (shifr: ha/yoq). The zones are given in a dictionary. For each unencrypted flow that crosses zones (source and receiver are in different zones) print “XAVF: manba -> qabul (ma’lumot)”, and at the end “Jami xavfli oqim: k”.">
@@ -742,7 +742,7 @@ for _ in range(n):
     # shu yerda tekshiring
 print("Jami xavfli oqim:", xavfli)
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nbrauzer api login ha\napi baza buyurtma yoq\napi tolov karta ha\ncrm baza mijoz yoq","out":"XAVF: api -> baza (buyurtma)\nJami xavfli oqim: 1","nom":"ichki oqim xavfli emas"},{"in":"2\nbrauzer cdn rasm ha\napi tolov token ha","out":"Jami xavfli oqim: 0","nom":"hammasi shifrlangan"},{"in":"3\nbrauzer cdn rasm yoq\napi pochta xabar yoq\nbaza crm hisobot yoq","out":"XAVF: brauzer -> cdn (rasm)\nXAVF: api -> pochta (xabar)\nJami xavfli oqim: 2","nom":"ikki chegara"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nbrauzer api login ha\napi baza buyurtma yoq\napi tolov karta ha\ncrm baza mijoz yoq","out":"XAVF: api -> baza (buyurtma)\nJami xavfli oqim: 1","nom":"an insider flow is not dangerous"},{"in":"2\nbrauzer cdn rasm ha\napi tolov token ha","out":"Jami xavfli oqim: 0","nom":"everything is encrypted"},{"in":"3\nbrauzer cdn rasm yoq\napi pochta xabar yoq\nbaza crm hisobot yoq","out":"XAVF: brauzer -> cdn (rasm)\nXAVF: api -> pochta (xabar)\nJami xavfli oqim: 2","nom":"two boundaries"}]</script>
   <script type="text/plain" class="yechim">
 zona = {"brauzer": "internet", "cdn": "dmz", "api": "dmz", "baza": "ichki",
         "crm": "ichki", "tolov": "tashqi", "pochta": "tashqi"}
@@ -764,13 +764,13 @@ print("Jami xavfli oqim:", xavfli)
 
   <h3>Worked task. STRIDE for the API server</h3>
   <div class="table-wrap"><div class="cap">Table 5.3. SavdoPlus API: STRIDE analysis (sample)</div>
-  <table><thead><tr><th>STRIDE</th><th>Threat found</th><th>Vulnerability</th><th>E and</th><th>T by</th><th>Risk</th></tr></thead><tbody>
-    <tr><td>S is</td><td>Signing in with leaked passwords (credential stuffing)</td><td>No MFA, attempts not limited</td><td>4</td><td>4</td><td>16</td></tr>
-    <tr><td>T by</td><td>Changing the basket price in the request</td><td>The price is taken from the browser</td><td>3</td><td>4</td><td>12</td></tr>
-    <tr><td>R is</td><td>An admin denies having changed a price</td><td>No audit log</td><td>2</td><td>3</td><td>6</td></tr>
-    <tr><td>I to</td><td>Stack trace and database name on the error page</td><td>Debug mode is enabled</td><td>3</td><td>3</td><td>9</td></tr>
-    <tr><td>D. Other</td><td>A flood of requests on a sale day</td><td>No rate limiting</td><td>3</td><td>4</td><td>12</td></tr>
-    <tr><td>E and</td><td>A seller seeing another seller’s order (IDOR)</td><td>The object’s owner is not checked</td><td>2</td><td>4</td><td>8</td></tr>
+  <table><thead><tr><th>STRIDE</th><th>Threat found</th><th>Vulnerability</th><th>E</th><th>T</th><th>Risk</th></tr></thead><tbody>
+    <tr><td>S</td><td>Signing in with leaked passwords (credential stuffing)</td><td>No MFA, attempts not limited</td><td>4</td><td>4</td><td>16</td></tr>
+    <tr><td>T</td><td>Changing the basket price in the request</td><td>The price is taken from the browser</td><td>3</td><td>4</td><td>12</td></tr>
+    <tr><td>R</td><td>An admin denies having changed a price</td><td>No audit log</td><td>2</td><td>3</td><td>6</td></tr>
+    <tr><td>I</td><td>Stack trace and database name on the error page</td><td>Debug mode is enabled</td><td>3</td><td>3</td><td>9</td></tr>
+    <tr><td>D</td><td>A flood of requests on a sale day</td><td>No rate limiting</td><td>3</td><td>4</td><td>12</td></tr>
+    <tr><td>E</td><td>A seller seeing another seller’s order (IDOR)</td><td>The object’s owner is not checked</td><td>2</td><td>4</td><td>8</td></tr>
   </tbody></table></div>
 
   <h3>Risk matrix: inherent and residual risk</h3>
@@ -792,7 +792,7 @@ print("Jami xavfli oqim:", xavfli)
     </style>
     <h4 style="margin-top:0">:ik-grafik: SavdoPlus risk matrix</h4>
     <div class="a05-wrap">
-      <div style="overflow-x:auto"><div class="table-wrap"><table><thead><tr><th>#</th><th>Threat</th><th>E and</th><th>T by</th><th>Countermeasure</th><th>Risk</th></tr></thead><tbody class="a05-tb"></tbody></table></div></div>
+      <div style="overflow-x:auto"><div class="table-wrap"><table><thead><tr><th>#</th><th>Threat</th><th>E</th><th>T</th><th>Countermeasure</th><th>Risk</th></tr></thead><tbody class="a05-tb"></tbody></table></div></div>
       <div>
         <div class="a05-grid"></div>
         <p style="text-align:center;font-size:.8rem;color:var(--muted);margin:6px 0 0">vertical: likelihood (E), horizontal: impact (T)</p>
@@ -842,7 +842,7 @@ print("Jami xavfli oqim:", xavfli)
   [{"q":"A buyer got a “confirm your order” email in the store's name, but from the domain <code>savdoplus-uz.shop</code>.","o":["Spoofing","Tampering","Repudiation","Elevation of privilege"],"a":0,"e":"The store's name has been spoofed."},
    {"q":"An ordinary CRM operator changed <code>role=operator</code> in a request to <code>role=admin</code> and got into the admin functions.","o":["Elevation of privilege","Information disclosure","Denial of service","Spoofing"],"a":0,"e":"Permissions were not checked on the server side."},
    {"q":"Backup files were left open to everyone through a public link.","o":["Information disclosure","Tampering","Repudiation","Denial of service"],"a":0,"e":"Breach of confidentiality."},
-   {"q":"A bot is slowing down the search page with thousands of requests per second.","o":["Denial of service","Spoofing","Tampering","Repudiation"],"a":0,"e":"Mavjudlikka hujum."}]
+   {"q":"A bot is slowing down the search page with thousands of requests per second.","o":["Denial of service","Spoofing","Tampering","Repudiation"],"a":0,"e":"An attack on availability."}]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="4. Risk register" data-stdin="3\nPhishing;5;4\nDDoS;3;4\nIDOR;2;3" data-rows="16" data-desc="n and n lines “nom;E;T” are entered. For each print “risk daraja nom”: in descending order of risk, ties in alphabetical order of names. Level: 15+ KRITIK, 8–14 YUQORI, 4–7 O‘RTA, 1–3 PAST. At the end print “Kritiklar: k”.">
@@ -853,7 +853,7 @@ for _ in range(n):
     nom, e, t = input().split(";")
     # reyestr ga (risk, nom) qo'shing
   </script>
-  <script type="application/json" class="testlar">[{"in":"3\nPhishing;5;4\nDDoS;3;4\nIDOR;2;3","out":"20 KRITIK Phishing\n12 YUQORI DDoS\n6 O‘RTA IDOR\nKritiklar: 1"},{"in":"3\nB;4;4\nA;4;4\nC;1;1","out":"16 KRITIK A\n16 KRITIK B\n1 PAST C\nKritiklar: 2","nom":"teng risk — alifbo tartibi"},{"in":"1\nToshqin;1;5","out":"5 O‘RTA Toshqin\nKritiklar: 0"},{"in":"2\nX;2;4\nY;3;5","out":"15 KRITIK Y\n8 YUQORI X\nKritiklar: 1","nom":"chegaralar 15 va 8"}]</script>
+  <script type="application/json" class="testlar">[{"in":"3\nPhishing;5;4\nDDoS;3;4\nIDOR;2;3","out":"20 KRITIK Phishing\n12 YUQORI DDoS\n6 O‘RTA IDOR\nKritiklar: 1"},{"in":"3\nB;4;4\nA;4;4\nC;1;1","out":"16 KRITIK A\n16 KRITIK B\n1 PAST C\nKritiklar: 2","nom":"equal risk — alphabetical order"},{"in":"1\nToshqin;1;5","out":"5 O‘RTA Toshqin\nKritiklar: 0"},{"in":"2\nX;2;4\nY;3;5","out":"15 KRITIK Y\n8 YUQORI X\nKritiklar: 1","nom":"boundaries 15 and 8"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 reyestr = []
@@ -890,8 +890,8 @@ print("Kritiklar:", kritik)
     <li><div class="st-title">Summary</div><p>Even with 12 teams it will not go below 7 hours: the sequential part (4 hours) and the time to restore one server set the limit. This is Amdahl’s law in a “real-life” form.</p></li>
   </ol>
   <div class="w-trials" data-title="Predict"><script type="application/json">
-  [{"t":"5 jamoa","task":"<p>S = 12, t = 3, h = 4, k = 5.</p>","predict":{"q":"Downtime?","o":["13 soat","11,2 soat","10 soat","7 soat"],"a":0},"result":"13 soat","why":"⌈12/5⌉ = 3 “waves”: 5 + 5 + 2 servers. In the last wave 3 teams stay idle. Rounding to a whole number lowers parallel efficiency (a load balancing problem)."},
-   {"t":"Phishing kampaniyasi","task":"<p>Staff received 400 phishing emails; 10% clicked the link, and 25% of those who clicked entered their password.</p>","predict":{"q":"How many sets of account credentials leaked?","o":["10","40","100","25"],"a":0},"result":"400 × 0.10 × 0.25 = 10 accounts","why":"Each stage narrows the number like a funnel, but 10 accounts are 10 potential entry points. With MFA, most of them become useless."}]
+  [{"t":"5 teams","task":"<p>S = 12, t = 3, h = 4, k = 5.</p>","predict":{"q":"Downtime?","o":["13 hours","11.2 hours","10 hours","7 hours"],"a":0},"result":"13 hours","why":"⌈12/5⌉ = 3 “waves”: 5 + 5 + 2 servers. In the last wave 3 teams stay idle. Rounding to a whole number lowers parallel efficiency (a load balancing problem)."},
+   {"t":"Phishing campaign","task":"<p>Staff received 400 phishing emails; 10% clicked the link, and 25% of those who clicked entered their password.</p>","predict":{"q":"How many sets of account credentials leaked?","o":["10","40","100","25"],"a":0},"result":"400 × 0.10 × 0.25 = 10 accounts","why":"Each stage narrows the number like a funnel, but 10 accounts are 10 potential entry points. With MFA, most of them become useless."}]
   </script></div>
 
   <h3>Independent tasks</h3>
@@ -904,7 +904,7 @@ t = int(input())
 k = int(input())
 h = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"2000000\n12\n3\n1\n4","out":"To‘xtash: 40 soat\nYo‘qotish: 80000000 so‘m","nom":"bitta jamoa"},{"in":"2000000\n12\n3\n4\n4","out":"To‘xtash: 13 soat\nYo‘qotish: 26000000 so‘m","nom":"4 jamoa"},{"in":"2000000\n12\n3\n5\n4","out":"To‘xtash: 13 soat\nYo‘qotish: 26000000 so‘m","nom":"5 jamoa — yaxlitlash"},{"in":"2000000\n12\n3\n20\n4","out":"To‘xtash: 7 soat\nYo‘qotish: 14000000 so‘m","nom":"jamoalar serverlardan ko‘p"}]</script>
+  <script type="application/json" class="testlar">[{"in":"2000000\n12\n3\n1\n4","out":"To‘xtash: 40 soat\nYo‘qotish: 80000000 so‘m","nom":"one team"},{"in":"2000000\n12\n3\n4\n4","out":"To‘xtash: 13 soat\nYo‘qotish: 26000000 so‘m","nom":"4 teams"},{"in":"2000000\n12\n3\n5\n4","out":"To‘xtash: 13 soat\nYo‘qotish: 26000000 so‘m","nom":"5 teams — rounding"},{"in":"2000000\n12\n3\n20\n4","out":"To‘xtash: 7 soat\nYo‘qotish: 14000000 so‘m","nom":"more teams than servers"}]</script>
   <script type="text/plain" class="yechim">
 import math
 daromad = int(input())
@@ -923,7 +923,7 @@ AV = int(input())
 EF = int(input())
 ARO = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"500000000\n40\n0.5","out":"SLE: 200000000 so‘m\nALE: 100000000 so‘m","nom":"ma’lumotlar bazasi sizishi"},{"in":"120000000\n25\n2","out":"SLE: 30000000 so‘m\nALE: 60000000 so‘m","nom":"yiliga ikki marta"},{"in":"80000000\n10\n0.25","out":"SLE: 8000000 so‘m\nALE: 2000000 so‘m","nom":"to‘rt yilda bir marta"}]</script>
+  <script type="application/json" class="testlar">[{"in":"500000000\n40\n0.5","out":"SLE: 200000000 so‘m\nALE: 100000000 so‘m","nom":"database leak"},{"in":"120000000\n25\n2","out":"SLE: 30000000 so‘m\nALE: 60000000 so‘m","nom":"twice a year"},{"in":"80000000\n10\n0.25","out":"SLE: 8000000 so‘m\nALE: 2000000 so‘m","nom":"once every four years"}]</script>
   <script type="text/plain" class="yechim">
 AV = int(input())
 EF = int(input())
@@ -957,7 +957,7 @@ for _ in range(n):
     nom, narx, foyda = input().split(";")
     choralar.append((nom, int(narx), int(foyda)))
   </script>
-  <script type="application/json" class="testlar">[{"in":"100\n5\nMFA;20;40\nEDR;60;50\nZaxira;30;45\nOqitish;10;15\nWAF;50;30","out":"+ MFA\n+ Oqitish\n+ Zaxira\nSarflandi: 60\nKamaytirildi: 100","nom":"SavdoPlus rejasi"},{"in":"10\n1\nA;20;100","out":"Hech narsa tanlanmadi\nSarflandi: 0\nKamaytirildi: 0","nom":"byudjet yetmaydi"},{"in":"50\n3\nX;25;25\nY;25;30\nZ;30;60","out":"+ Z\nSarflandi: 30\nKamaytirildi: 60","nom":"qimmatroq, lekin samaraliroq"}]</script>
+  <script type="application/json" class="testlar">[{"in":"100\n5\nMFA;20;40\nEDR;60;50\nZaxira;30;45\nOqitish;10;15\nWAF;50;30","out":"+ MFA\n+ Oqitish\n+ Zaxira\nSarflandi: 60\nKamaytirildi: 100","nom":"SavdoPlus plan"},{"in":"10\n1\nA;20;100","out":"Hech narsa tanlanmadi\nSarflandi: 0\nKamaytirildi: 0","nom":"the budget is not enough"},{"in":"50\n3\nX;25;25\nY;25;30\nZ;30;60","out":"+ Z\nSarflandi: 30\nKamaytirildi: 60","nom":"more expensive but more effective"}]</script>
   <script type="text/plain" class="yechim">
 B = int(input())
 n = int(input())
@@ -1022,7 +1022,7 @@ olcham = math.ceil(n / K)
 # 1) bo'laklarga ajrating va har bir ishchini "ishga tushiring" (map)
 # 2) natijalarni birlashtiring (reduce)
     </script>
-    <script type="application/json" class="testlar">[{"in":"2\n3\n7\n1.1.1.1 FAIL\n1.1.1.1 FAIL\n2.2.2.2 OK\n1.1.1.1 FAIL\n3.3.3.3 FAIL\n1.1.1.1 OK\n3.3.3.3 FAIL","out":"ishchi 1: 4 yozuv\nishchi 2: 3 yozuv\nBLOK 1.1.1.1 3\nXAVF 1.1.1.1 muvaffaqiyatli kirgan","nom":"parol topilgan"},{"in":"3\n2\n4\n10.0.0.2 FAIL\n10.0.0.1 FAIL\n10.0.0.1 FAIL\n10.0.0.2 FAIL","out":"ishchi 1: 2 yozuv\nishchi 2: 2 yozuv\nishchi 3: 0 yozuv\nBLOK 10.0.0.1 2\nBLOK 10.0.0.2 2","nom":"bo‘sh ishchi, teng FAIL"},{"in":"4\n5\n2\n5.5.5.5 OK\n6.6.6.6 FAIL","out":"ishchi 1: 1 yozuv\nishchi 2: 1 yozuv\nishchi 3: 0 yozuv\nishchi 4: 0 yozuv\nShubhali IP yo‘q","nom":"hujum yo‘q"},{"in":"1\n2\n5\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n8.8.8.8 FAIL","out":"ishchi 1: 5 yozuv\nBLOK 8.8.8.8 3\nBLOK 9.9.9.9 2","nom":"bitta ishchi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"2\n3\n7\n1.1.1.1 FAIL\n1.1.1.1 FAIL\n2.2.2.2 OK\n1.1.1.1 FAIL\n3.3.3.3 FAIL\n1.1.1.1 OK\n3.3.3.3 FAIL","out":"ishchi 1: 4 yozuv\nishchi 2: 3 yozuv\nBLOK 1.1.1.1 3\nXAVF 1.1.1.1 muvaffaqiyatli kirgan","nom":"password found"},{"in":"3\n2\n4\n10.0.0.2 FAIL\n10.0.0.1 FAIL\n10.0.0.1 FAIL\n10.0.0.2 FAIL","out":"ishchi 1: 2 yozuv\nishchi 2: 2 yozuv\nishchi 3: 0 yozuv\nBLOK 10.0.0.1 2\nBLOK 10.0.0.2 2","nom":"idle worker, equal FAIL"},{"in":"4\n5\n2\n5.5.5.5 OK\n6.6.6.6 FAIL","out":"ishchi 1: 1 yozuv\nishchi 2: 1 yozuv\nishchi 3: 0 yozuv\nishchi 4: 0 yozuv\nShubhali IP yo‘q","nom":"no attack"},{"in":"1\n2\n5\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n9.9.9.9 FAIL\n8.8.8.8 FAIL\n8.8.8.8 FAIL","out":"ishchi 1: 5 yozuv\nBLOK 8.8.8.8 3\nBLOK 9.9.9.9 2","nom":"one worker"}]</script>
     <script type="text/plain" class="yechim">
 import math
 K = int(input())
@@ -1071,8 +1071,8 @@ for s, ip in blok:
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
   [{"q":"What is required first of all for a flow crossing a trust boundary in a DFD?","o":["Encryption and authentication","Only a faster channel","Nothing, if the flow is internal","Only logging"],"a":0,"e":"At the boundary an attacker can eavesdrop on traffic or forge it."},
    {"q":"AV = 200 mln, EF = 25%, ARO = 4. ALE = ?","o":["200 million soum","50 million soum","800 million soum","12.5 million soum"],"a":0,"e":"SLE = 50 mln; ALE = 50 × 4 = 200 mln."},
-   {"q":"Which factor in the risk formula does an offline backup reduce?","o":["The impact","Ehtimollikni","Both of them equally","Neither one"],"a":0,"e":"The attack still happens, but recovery gets faster and the damage smaller."},
-   {"q":"h = 2, S = 10, t = 2, k = 3. Downtime?","o":["10 soat","8,7 soat","22 soat","6 soat"],"a":0,"e":"2 + ⌈10/3⌉ × 2 = 2 + 4 × 2 = 10."},
+   {"q":"Which factor in the risk formula does an offline backup reduce?","o":["The impact","The probability","Both of them equally","Neither one"],"a":0,"e":"The attack still happens, but recovery gets faster and the damage smaller."},
+   {"q":"h = 2, S = 10, t = 2, k = 3. Downtime?","o":["10 hours","8.7 hours","22 hours","6 hours"],"a":0,"e":"2 + ⌈10/3⌉ × 2 = 2 + 4 × 2 = 10."},
    {"q":"Why is the reduce stage needed in map-reduce log analysis?","o":["To combine the results for the same IP from different workers","To delete the logs","To speed up the workers","To encrypt"],"a":0,"e":"Records of one IP may end up in different chunks."}]
   </script></div>
 </section>
@@ -1316,7 +1316,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

@@ -655,7 +655,7 @@ code{color:var(--accent)}
    {"t":"Min-max normalization","d":"f̂ = (f − f_min) / (f_max − f_min): bringing criteria in different units into the range [0; 1]."},
    {"t":"ε-constraint method","d":"One criterion is minimized and the others are bounded: “keep risk ≤ ε and minimize price”."},
    {"t":"TOPSIS","d":"A method that picks the option closest to the ideal solution and farthest from the worst one (Hwang and Yoon, 1981)."},
-   {"t":"Gipervolyum (hypervolume)","d":"The size of the region dominated between the front and a chosen reference (bad) point. The bigger it is, the better the front."},
+   {"t":"Hypervolume","d":"The size of the region dominated between the front and a chosen reference (bad) point. The bigger it is, the better the front."},
    {"t":"Island model","d":"Splitting the search into several independent populations (islands) and running them in parallel on different processors."}
   ]
   </script></div>
@@ -695,11 +695,11 @@ code{color:var(--accent)}
       <tr><td>P4 neighbouring region</td><td>4</td><td>14</td><td>25 ms</td><td>6</td><td>XO</td></tr>
     </tbody></table></div>
     <div class="table-wrap"><div class="cap">Table 14.3. Workloads</div>
-    <table><thead><tr><th>Workload</th><th>Loaded</th><th>Requirement</th><th>UZ only</th><th>Class</th></tr></thead><tbody>
-      <tr><td>Bank</td><td>3</td><td>4</td><td>ha</td><td>moliya</td></tr>
-      <tr><td>Clinic</td><td>2</td><td>3</td><td>ha</td><td>tibbiyot</td></tr>
+    <table><thead><tr><th>Workload</th><th>Load</th><th>Requirement</th><th>UZ only</th><th>Class</th></tr></thead><tbody>
+      <tr><td>Bank</td><td>3</td><td>4</td><td>ha</td><td>finance</td></tr>
+      <tr><td>Clinic</td><td>2</td><td>3</td><td>ha</td><td>medicine</td></tr>
       <tr><td>Shop</td><td>3</td><td>2</td><td>no</td><td>retail</td></tr>
-      <tr><td>Insurance</td><td>2</td><td>3</td><td>no</td><td>moliya</td></tr>
+      <tr><td>Insurance</td><td>2</td><td>3</td><td>no</td><td>finance</td></tr>
       <tr><td>Analytics</td><td>2</td><td>2</td><td>no</td><td>ilm</td></tr>
     </tbody></table></div>
   </div>
@@ -728,7 +728,7 @@ x = input().split()
 buz = []
 # tekshiring va hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in": "P3 P1 P1 P1 P4", "out": "Narx: 164\nXavf: 37\nKechikish: 10.1 ms", "nom": "eng arzon yechim"}, {"in": "P2 P1 P1 P1 P1", "out": "REZIDENTLIK: Bank\nSIG‘IM: P1 (9/7)\nTaqsimot yaroqsiz", "nom": "rezidentlik va sig‘im"}, {"in": "P3 P3 P2 P3 P2", "out": "SIG‘IM: P3 (7/6)\nDEVOR: Bank va Sugurta\nTaqsimot yaroqsiz", "nom": "sig‘im va devor"}, {"in": "P3 P1 P2 P2 P4", "out": "Narx: 194\nXavf: 23\nKechikish: 25.5 ms", "nom": "eng xavfsiz yechim"}]</script>
+  <script type="application/json" class="testlar">[{"in": "P3 P1 P1 P1 P4", "out": "Narx: 164\nXavf: 37\nKechikish: 10.1 ms", "nom": "cheapest solution"}, {"in": "P2 P1 P1 P1 P1", "out": "REZIDENTLIK: Bank\nSIG‘IM: P1 (9/7)\nTaqsimot yaroqsiz", "nom": "residency and capacity"}, {"in": "P3 P3 P2 P3 P2", "out": "SIG‘IM: P3 (7/6)\nDEVOR: Bank va Sugurta\nTaqsimot yaroqsiz", "nom": "capacity and firewall"}, {"in": "P3 P1 P2 P2 P4", "out": "Narx: 194\nXavf: 23\nKechikish: 25.5 ms", "nom": "most secure solution"}]</script>
   <script type="text/plain" class="yechim">
 P = {"P1": (3, 10, 8, 7, "UZ"), "P2": (5, 16, 45, 10, "XO"),
      "P3": (4, 22, 5, 6, "UZ"), "P4": (4, 14, 25, 6, "XO")}
@@ -790,7 +790,7 @@ for _ in range(n):
     q = input().split()
     R.append((q[0], [float(v) for v in q[1:]]))
   </script>
-  <script type="application/json" class="testlar">[{"in": "0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "A: 0.410\nB: 0.390\nC: 0.505\nD: 0.533\nE: 0.657\nEng yaxshi: B", "nom": "muvozanatli vaznlar"}, {"in": "0.1 0.8 0.1\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "A: 0.805\nB: 0.419\nC: 0.266\nD: 0.183\nE: 0.614\nEng yaxshi: D", "nom": "xavfsizlik ustuvor"}, {"in": "1 0 0\n2\nX 5 9 9\nY 5 1 1", "out": "X: 0.000\nY: 0.000\nEng yaxshi: X", "nom": "teng narx"}]</script>
+  <script type="application/json" class="testlar">[{"in": "0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "A: 0.410\nB: 0.390\nC: 0.505\nD: 0.533\nE: 0.657\nEng yaxshi: B", "nom": "balanced weights"}, {"in": "0.1 0.8 0.1\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "A: 0.805\nB: 0.419\nC: 0.266\nD: 0.183\nE: 0.614\nEng yaxshi: D", "nom": "security first"}, {"in": "1 0 0\n2\nX 5 9 9\nY 5 1 1", "out": "X: 0.000\nY: 0.000\nEng yaxshi: X", "nom": "equal price"}]</script>
   <script type="text/plain" class="yechim">
 w = list(map(float, input().split()))
 n = int(input())
@@ -813,8 +813,8 @@ print("Eng yaxshi:", eng[0])
   </script></div>
 
   <div class="w-quiz" data-title="4. Classify the criterion correctly"><script type="application/json">
-  [{"q":"“Bank data only on a provider with an ISO/IEC 27001 certificate” — this is…","o":["a hard constraint","criterion to be minimized","criterion to be maximized","ahamiyatsiz"],"a":0,"e":"If it is not met, the solution is invalid."},
-   {"q":"What kind of criterion is SLA availability (99.5%, 99.9%, 99.95%)?","o":["One to maximize (or −availability is minimized)","Minimallashtiriladigan","Always a constraint","Not a criterion"],"a":0,"e":"To turn it into minimization, use a minus sign or (100 − A)."},
+  [{"q":"“Bank data only on a provider with an ISO/IEC 27001 certificate” — this is…","o":["a hard constraint","criterion to be minimized","criterion to be maximized","insignificant"],"a":0,"e":"If it is not met, the solution is invalid."},
+   {"q":"What kind of criterion is SLA availability (99.5%, 99.9%, 99.95%)?","o":["One to maximize (or −availability is minimized)","Minimized","Always a constraint","Not a criterion"],"a":0,"e":"To turn it into minimization, use a minus sign or (100 − A)."},
    {"q":"Which group does the number of migrations belong to?","o":["Cost and security (each move carries transfer risk)","Performance only","QoS only","None of them"],"a":0,"e":"A move costs money and also carries a risk in transfer between providers (practical class 13)."}]
   </script></div>
 </section>
@@ -857,7 +857,7 @@ print("Eng yaxshi:", eng[0])
     var PN=['P1','P2','P3','P4'], P=[[3,10,8,7,'UZ'],[5,16,45,10,'XO'],[4,22,5,6,'UZ'],[4,14,25,6,'XO']];
     var W=[['Bank',3,4,true,'moliya'],['Klinika',2,3,true,'tibbiyot'],['Shop',3,2,false,'savdo'],['Insurance',2,3,false,'moliya'],['Analitika',2,2,false,'ilm']];
     function check(x){ var b=[], load=[0,0,0,0];
-      W.forEach(function(t,j){ var p=P[x[j]]; if(p[0]<t[2]) b.push('ISHONCH: '+t[0]); if(t[3]&&p[4]!=='UZ') b.push('RESIDENCY: '+t[0]); load[x[j]]+=t[1]; });
+      W.forEach(function(t,j){ var p=P[x[j]]; if(p[0]<t[2]) b.push('TRUST: '+t[0]); if(t[3]&&p[4]!=='UZ') b.push('RESIDENCY: '+t[0]); load[x[j]]+=t[1]; });
       load.forEach(function(l,i){ if(l>P[i][3]) b.push('CAPACITY: '+PN[i]+' ('+l+'/'+P[i][3]+')'); });
       for(var a=0;a<5;a++) for(var c=a+1;c<5;c++) if(W[a][4]===W[c][4]&&x[a]===x[c]) b.push('DEVOR: '+W[a][0]+' va '+W[c][0]);
       return b; }
@@ -893,8 +893,8 @@ print("Eng yaxshi:", eng[0])
       w.querySelector('.a14-svg').innerHTML=h;
       if(b.length) t='Invalid allocation:\n  '+b.join('\n  ');
       else { var me=ALL.filter(function(s){return s.x.join()===cur.join();})[0], dl=ALL.filter(function(s){return dom(s.v,v);});
-        t='Narx: '+v[0]+' million soum/month\nRisk: '+v[1]+'\nLatency: '+v[2]+' ms\n'+(me.front?'Pareto-optimal (price–risk) ✓':'Dominated: '+dl.length+' better solution(s).\nFor example: '+dl[0].x.map(function(i){return PN[i];}).join(' ')+' → '+dl[0].v[0]+' / '+dl[0].v[1]); }
-      w.querySelector('.a14-out').textContent=t+'\n\nFeasible: '+ALL.length+' / 1024 · frontda: '+ALL.filter(function(s){return s.front;}).length;
+        t='Cost: '+v[0]+' million soum/month\nRisk: '+v[1]+'\nLatency: '+v[2]+' ms\n'+(me.front?'Pareto-optimal (price–risk) ✓':'Dominated: '+dl.length+' better solution(s).\nFor example: '+dl[0].x.map(function(i){return PN[i];}).join(' ')+' → '+dl[0].v[0]+' / '+dl[0].v[1]); }
+      w.querySelector('.a14-out').textContent=t+'\n\nFeasible: '+ALL.length+' / 1024 · on the front: '+ALL.filter(function(s){return s.front;}).length;
     }
     draw();
   })();
@@ -902,7 +902,7 @@ print("Eng yaxshi:", eng[0])
   <div class="w-trials" data-title="Experiment with the optimiser"><script type="application/json">
   [{"t":"How much do the constraints “eat”?","task":"<p>Read the “Feasible” number at the bottom of the panel.</p>","predict":{"q":"How many of the 1,024 options pass all constraints?","o":["69 ta","1024 ta","512 ta","5 ta"],"a":0},"result":"69 (about 7%).","why":"Security constraints sharply narrow the search space: the bank goes only to P3 (trust 4 and UZ), the clinic to P1 or P3, and capacity and the wall filter further. That is why in real problems constraints come first, then optimization."},
    {"t":"From cheapest to safest","task":"<p>Press “Cheapest”, then “Safest”.</p>","predict":{"q":"How much extra per month does reducing risk from 37 to 23 cost?","o":["30 million soum","5 million soum","100 million soum","None at all"],"a":0},"result":"164 → 194 million soum: +30 million soum/month, risk −14 points.","why":"This is the key figure to present to management: “each point of risk costs about 2 million soum on average”. Along the front this price is not constant: in some steps a point of risk costs 1 million soum, in others 6 million (e.g., 182 → 188). Finding the “cheapest” steps is the analyst's main task."},
-   {"t":"TOPSIS tanlovi","task":"<p>Press “TOPSIS” and find the result on the chart.</p>","predict":{"q":"Does the TOPSIS solution lie on the price–risk front?","o":["No — it was chosen thanks to a third criterion (latency)","Yes, always","It is an invalid solution","It is the same as the cheapest solution"],"a":0},"result":"TOPSIS: P3 P1 P3 P1 P4 → price 200, risk 32, latency 9.3 ms — off the price–risk front.","why":"TOPSIS took all three criteria into account (latency too). With 3 criteria this solution is Pareto-optimal, but on a 2-criteria chart it looks dominated. Lesson: always state clearly which criteria you built the front on."}]
+   {"t":"TOPSIS choice","task":"<p>Press “TOPSIS” and find the result on the chart.</p>","predict":{"q":"Does the TOPSIS solution lie on the price–risk front?","o":["No — it was chosen thanks to a third criterion (latency)","Yes, always","It is an invalid solution","It is the same as the cheapest solution"],"a":0},"result":"TOPSIS: P3 P1 P3 P1 P4 → price 200, risk 32, latency 9.3 ms — off the price–risk front.","why":"TOPSIS took all three criteria into account (latency too). With 3 criteria this solution is Pareto-optimal, but on a 2-criteria chart it looks dominated. Lesson: always state clearly which criteria you built the front on."}]
   </script></div>
 
   <h3>Independent tasks</h3>
@@ -922,7 +922,7 @@ def ruxsat(x):
 def baho(x):
     pass  # (narx, xavf, kechikish)
   </script>
-  <script type="application/json" class="testlar">[{"in": "40", "out": "Yechim: P3 P1 P1 P1 P4\nNarx: 164, xavf: 37, kechikish: 10.1 ms", "nom": "cheklov yumshoq — eng arzon"}, {"in": "30", "out": "Yechim: P3 P1 P1 P2 P4\nNarx: 176, xavf: 29, kechikish: 16.2 ms", "nom": "ε = 30"}, {"in": "25", "out": "Yechim: P3 P1 P2 P4 P4\nNarx: 190, xavf: 25, kechikish: 22.2 ms", "nom": "ε = 25"}, {"in": "22", "out": "Yechim yo‘q", "nom": "imkonsiz talab"}]</script>
+  <script type="application/json" class="testlar">[{"in": "40", "out": "Yechim: P3 P1 P1 P1 P4\nNarx: 164, xavf: 37, kechikish: 10.1 ms", "nom": "soft constraint — cheapest"}, {"in": "30", "out": "Yechim: P3 P1 P1 P2 P4\nNarx: 176, xavf: 29, kechikish: 16.2 ms", "nom": "ε = 30"}, {"in": "25", "out": "Yechim: P3 P1 P2 P4 P4\nNarx: 190, xavf: 25, kechikish: 22.2 ms", "nom": "ε = 25"}, {"in": "22", "out": "Yechim yo‘q", "nom": "impossible requirement"}]</script>
   <script type="text/plain" class="yechim">
 import itertools
 P = {"P1": (3, 10, 8, 7, "UZ"), "P2": (5, 16, 45, 10, "XO"),
@@ -975,7 +975,7 @@ for _ in range(n):
     q = input().split()
     R.append((q[0], [float(v) for v in q[1:]]))
   </script>
-  <script type="application/json" class="testlar">[{"in": "0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "B: 0.580\nE: 0.573\nC: 0.516\nA: 0.500\nD: 0.496\nTanlov: B", "nom": "muvozanatli"}, {"in": "0.1 0.8 0.1\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "D: 0.804\nC: 0.781\nB: 0.572\nE: 0.400\nA: 0.190\nTanlov: D", "nom": "xavfsizlik ustuvor"}, {"in": "0.5 0.5 0\n2\nX 10 20 1\nY 20 10 1", "out": "X: 0.500\nY: 0.500\nTanlov: X", "nom": "simmetrik holat"}]</script>
+  <script type="application/json" class="testlar">[{"in": "0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "B: 0.580\nE: 0.573\nC: 0.516\nA: 0.500\nD: 0.496\nTanlov: B", "nom": "balanced"}, {"in": "0.1 0.8 0.1\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3", "out": "D: 0.804\nC: 0.781\nB: 0.572\nE: 0.400\nA: 0.190\nTanlov: D", "nom": "security first"}, {"in": "0.5 0.5 0\n2\nX 10 20 1\nY 20 10 1", "out": "X: 0.500\nY: 0.500\nTanlov: X", "nom": "symmetric case"}]</script>
   <script type="text/plain" class="yechim">
 import math
 w = list(map(float, input().split()))
@@ -1006,7 +1006,7 @@ print("Tanlov:", natija[0][0])
 
   <h3>Sample task. Table of solutions</h3>
   <div class="table-wrap"><div class="cap">Table 14.5. Solutions by method (results of an exhaustive search)</div>
-  <table><thead><tr><th>Method</th><th>Allocation (Bank, Clinic, Shop, Insurance, Analytics)</th><th>Price</th><th>Risk</th><th>Latency</th><th>Note</th></tr></thead><tbody>
+  <table><thead><tr><th>Method</th><th>Allocation (Bank, Clinic, Shop, Insurance, Analytics)</th><th>Cost</th><th>Risk</th><th>Latency</th><th>Note</th></tr></thead><tbody>
     <tr><td>Cost only</td><td>P3 P1 P1 P1 P4</td><td>164</td><td>37</td><td>10,1</td><td>cheap, but 3 workloads on P1 — a co-location penalty</td></tr>
     <tr><td>Risk only</td><td>P3 P1 P2 P2 P4</td><td>194</td><td>23</td><td>25,5</td><td>safest, high latency (global cloud)</td></tr>
     <tr><td>ε-constraint (risk ≤ 30)</td><td>P3 P1 P1 P2 P4</td><td>176</td><td>29</td><td>16,2</td><td>+12 million — risk −8 points: a good trade-off</td></tr>
@@ -1030,7 +1030,7 @@ def front(N):
 def hv(F):
     pass
   </script>
-  <script type="application/json" class="testlar">[{"in": "260 60\n4\n164 37\n180 28\n194 23\n200 40\n3\n168 35\n176 29\n192 24", "out": "A: front 3, HV = 3258\nB: front 3, HV = 3144\nYaxshiroq: A", "nom": "namuna"}, {"in": "10 10\n2\n2 5\n5 2\n1\n3 3", "out": "A: front 2, HV = 55\nB: front 1, HV = 49\nYaxshiroq: A", "nom": "kichik misol"}, {"in": "10 10\n1\n5 5\n2\n5 5\n6 6", "out": "A: front 1, HV = 25\nB: front 1, HV = 25\nTeng", "nom": "teng"}]</script>
+  <script type="application/json" class="testlar">[{"in": "260 60\n4\n164 37\n180 28\n194 23\n200 40\n3\n168 35\n176 29\n192 24", "out": "A: front 3, HV = 3258\nB: front 3, HV = 3144\nYaxshiroq: A", "nom": "example"}, {"in": "10 10\n2\n2 5\n5 2\n1\n3 3", "out": "A: front 2, HV = 55\nB: front 1, HV = 49\nYaxshiroq: A", "nom": "small example"}, {"in": "10 10\n1\n5 5\n2\n5 5\n6 6", "out": "A: front 1, HV = 25\nB: front 1, HV = 25\nTeng", "nom": "teng"}]</script>
   <script type="text/plain" class="yechim">
 rx, ry = map(int, input().split())
 
@@ -1058,7 +1058,7 @@ print("Yaxshiroq: A" if ha > hb else "Yaxshiroq: B" if hb > ha else "Teng")
   <div class="callout warn"><span class="ct">Attention</span><p>Hypervolume depends on the reference point: it must be chosen <b>the same</b> for all the sets being compared and slightly worse than any solution. HV values obtained with different reference points cannot be compared.</p></div>
 
   <div class="w-match" data-title="8. Indicator → what it measures"><script type="application/json">
-  [["Price (million soum/month)","Efficiency: financial cost"],["Xavf balli","Security: provider trust and co-location"],["Average latency","Performance: user experience"],["Gipervolyum","Quality of the whole front: closeness and coverage together"],["Number of front points","The variety of trade-offs offered to the decision maker"],["Share of feasible options","How strict the constraints are"]]
+  [["Price (million soum/month)","Efficiency: financial cost"],["Risk score","Security: provider trust and co-location"],["Average latency","Performance: user experience"],["Hypervolume","Quality of the whole front: closeness and coverage together"],["Number of front points","The variety of trade-offs offered to the decision maker"],["Share of feasible options","How strict the constraints are"]]
   </script></div>
 </section>
 
@@ -1100,7 +1100,7 @@ S = int(input())
 # ruxsat(x), baho(x) -> (narx, xavf), front(nuqtalar), hv(front)
 # har orol: s = 1000 + i, LCG bilan S ta variant
     </script>
-    <script type="application/json" class="testlar">[{"in": "1\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\nGlobal front: 4 nuqta\nHaqiqiy frontdan topildi: 3/10\nGipervolyum: 3092 / 3338", "nom": "bitta orol"}, {"in": "2\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\norol 2: 7 ruxsat, 3 lokal front\nGlobal front: 5 nuqta\nHaqiqiy frontdan topildi: 4/10\nGipervolyum: 3214 / 3338", "nom": "ikki orol"}, {"in": "4\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\norol 2: 7 ruxsat, 3 lokal front\norol 3: 6 ruxsat, 4 lokal front\norol 4: 8 ruxsat, 4 lokal front\nGlobal front: 5 nuqta\nHaqiqiy frontdan topildi: 4/10\nGipervolyum: 3214 / 3338", "nom": "to‘rt orol"}, {"in": "8\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\norol 2: 7 ruxsat, 3 lokal front\norol 3: 6 ruxsat, 4 lokal front\norol 4: 8 ruxsat, 4 lokal front\norol 5: 6 ruxsat, 2 lokal front\norol 6: 9 ruxsat, 3 lokal front\norol 7: 10 ruxsat, 5 lokal front\norol 8: 11 ruxsat, 4 lokal front\nGlobal front: 8 nuqta\nHaqiqiy frontdan topildi: 6/10\nGipervolyum: 3324 / 3338", "nom": "sakkiz orol"}]</script>
+    <script type="application/json" class="testlar">[{"in": "1\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\nGlobal front: 4 nuqta\nHaqiqiy frontdan topildi: 3/10\nGipervolyum: 3092 / 3338", "nom": "one island"}, {"in": "2\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\norol 2: 7 ruxsat, 3 lokal front\nGlobal front: 5 nuqta\nHaqiqiy frontdan topildi: 4/10\nGipervolyum: 3214 / 3338", "nom": "two islands"}, {"in": "4\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\norol 2: 7 ruxsat, 3 lokal front\norol 3: 6 ruxsat, 4 lokal front\norol 4: 8 ruxsat, 4 lokal front\nGlobal front: 5 nuqta\nHaqiqiy frontdan topildi: 4/10\nGipervolyum: 3214 / 3338", "nom": "four islands"}, {"in": "8\n100", "out": "orol 1: 6 ruxsat, 4 lokal front\norol 2: 7 ruxsat, 3 lokal front\norol 3: 6 ruxsat, 4 lokal front\norol 4: 8 ruxsat, 4 lokal front\norol 5: 6 ruxsat, 2 lokal front\norol 6: 9 ruxsat, 3 lokal front\norol 7: 10 ruxsat, 5 lokal front\norol 8: 11 ruxsat, 4 lokal front\nGlobal front: 8 nuqta\nHaqiqiy frontdan topildi: 6/10\nGipervolyum: 3324 / 3338", "nom": "eight islands"}]</script>
     <script type="text/plain" class="yechim">
 import itertools
 P = {"P1": (3, 10, 8, 7, "UZ"), "P2": (5, 16, 45, 10, "XO"),
@@ -1414,7 +1414,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

@@ -656,7 +656,7 @@ code{color:var(--accent)}
    {"t":"声明（claims）：iss、aud、exp、nonce","d":"iss——签发者；aud——接收方；exp——有效期截止时间；nonce——一次性值（防重放）。"},
    {"t":"属性映射（attribute mapping）","d":"把IdP发来的属性和组转换为服务本地角色的规则。映射错误会导致权限提升。"},
    {"t":"BYOK / HYOK","d":"Bring / Hold Your Own Key：客户自行生成加密密钥（BYOK）或完全由自己保管（HYOK）——服务商无法自行解密数据。"},
-   {"t":"Tranzitiv ishonch","d":"若A信任B、B信任C，实际上A也会信任C。在联合身份中，这常是一条计划之外的隐藏路径。"}
+   {"t":"传递信任","d":"若A信任B、B信任C，实际上A也会信任C。在联合身份中，这常是一条计划之外的隐藏路径。"}
   ]
   </script></div>
 </section>
@@ -720,7 +720,7 @@ code{color:var(--accent)}
 
   <h3>自主任务</h3>
   <div class="w-match" data-title="1. 组件及其安全任务"><script type="application/json">
-  [["EduFed IdP","对用户进行认证（MFA）并签发签名令牌"],["联合身份元数据","安全地交换IdP与SP的公钥和地址"],["Broker","在各服务商之间分配负载；其服务账户须限制为最小权限"],["HSM / 客户KMS","在硬件保护下保存加密与签名密钥（BYOK/HYOK）"],["运营商间链路","数据传输——用TLS/IPsec加密，并用哈希清单校验"],["联合SIEM","在统一时间轴上关联分析所有服务商与IdP的日志"]]
+  [["EduFed IdP","对用户进行认证（MFA）并签发签名令牌"],["联合身份元数据","安全地交换IdP与SP的公钥和地址"],["消息代理","在各服务商之间分配负载；其服务账户须限制为最小权限"],["HSM / 客户KMS","在硬件保护下保存加密与签名密钥（BYOK/HYOK）"],["运营商间链路","数据传输——用TLS/IPsec加密，并用哈希清单校验"],["联合SIEM","在统一时间轴上关联分析所有服务商与IdP的日志"]]
   </script></div>
   <div class="w-order" data-title="2. OIDC 授权码流程" data-desc="学生用 EduFed 账户登录 P2 上的视频平台。请把步骤按顺序排列。"><script type="application/json">
   ["学生打开P2视频平台——它跳转到IdP（带client_id、redirect_uri、state、nonce）","学生在EduFed IdP完成登录 + MFA","IdP通过浏览器向P2返回一次性授权码","P2服务器把授权码直接发送到IdP的令牌端点，获取ID令牌","P2校验ID令牌：签名、iss、aud、exp、nonce","P2把属性映射为本地角色并建立会话"]
@@ -753,7 +753,7 @@ for _ in range(m):
     qabul[fayl] = mazmun
     tartib.append(fayl)
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\ntalabalar aa7488da\nbaholar 3e5b8478\njadval 3034381d\nfayllar 7e7ed215\n4\ntalabalar talabalar\nbaholar BAHOLAR\njadval jadval\nloglar loglar","out":"OK talabalar\nBUZILGAN baholar\nOK jadval\nYO‘Q fayllar\nORTIQCHA loglar\nUzatma rad etildi","nom":"uch xil muammo"},{"in":"2\narxiv 93112796\nrasm 41cc2fe4\n2\nrasm rasm\narxiv arxiv","out":"OK arxiv\nOK rasm\nUzatma yaroqli","nom":"tartib boshqacha, lekin to‘g‘ri"},{"in":"1\ndiplom 06b78858\n1\ndiplom diplom2","out":"BUZILGAN diplom\nUzatma rad etildi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\ntalabalar aa7488da\nbaholar 3e5b8478\njadval 3034381d\nfayllar 7e7ed215\n4\ntalabalar talabalar\nbaholar BAHOLAR\njadval jadval\nloglar loglar","out":"OK talabalar\nBUZILGAN baholar\nOK jadval\nYO‘Q fayllar\nORTIQCHA loglar\nUzatma rad etildi","nom":"三种不同的问题"},{"in":"2\narxiv 93112796\nrasm 41cc2fe4\n2\nrasm rasm\narxiv arxiv","out":"OK arxiv\nOK rasm\nUzatma yaroqli","nom":"顺序不同但正确"},{"in":"1\ndiplom 06b78858\n1\ndiplom diplom2","out":"BUZILGAN diplom\nUzatma rad etildi"}]</script>
   <script type="text/plain" class="yechim">
 import hashlib
 n = int(input())
@@ -793,7 +793,7 @@ for _ in range(n):
     nom, sinf, manba, nishon, shifr = input().split()
     # qoidalarni tartib bilan tekshiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"5\nvideo ochiq P1 P2 yoq\nzaxira shaxsiy P1 P3 ha\nstatistika ichki P1 P2 yoq\nmijozlar shaxsiy P1 P2 ha\nmodel maxfiy P3 P1 ha","out":"RUXSAT video\nRUXSAT zaxira\nTAQIQ statistika: shifrlanmagan\nTAQIQ mijozlar: rezidentlik\nTAQIQ model: ishonch past\nRuxsat: 2, taqiq: 3","nom":"EduFed"},{"in":"2\na maxfiy P1 P2 ha\nb shaxsiy P2 P1 yoq","out":"RUXSAT a\nTAQIQ b: shifrlanmagan\nRuxsat: 1, taqiq: 1","nom":"qoida tartibi muhim"},{"in":"1\nc ichki P2 P3 ha","out":"RUXSAT c\nRuxsat: 1, taqiq: 0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5\nvideo ochiq P1 P2 yoq\nzaxira shaxsiy P1 P3 ha\nstatistika ichki P1 P2 yoq\nmijozlar shaxsiy P1 P2 ha\nmodel maxfiy P3 P1 ha","out":"RUXSAT video\nRUXSAT zaxira\nTAQIQ statistika: shifrlanmagan\nTAQIQ mijozlar: rezidentlik\nTAQIQ model: ishonch past\nRuxsat: 2, taqiq: 3","nom":"EduFed"},{"in":"2\na maxfiy P1 P2 ha\nb shaxsiy P2 P1 yoq","out":"RUXSAT a\nTAQIQ b: shifrlanmagan\nRuxsat: 1, taqiq: 1","nom":"规则顺序很重要"},{"in":"1\nc ichki P2 P3 ha","out":"RUXSAT c\nRuxsat: 1, taqiq: 0"}]</script>
   <script type="text/plain" class="yechim">
 P = {"P1": ("UZ", 3), "P2": ("XO", 5), "P3": ("UZ", 4)}
 n = int(input())
@@ -870,7 +870,7 @@ print(f"Ruxsat: {r}, taqiq: {t}")
         return '<tr data-i="'+i+'" class="'+(i===sel?'sel':'')+'"><td>'+(i+1)+'. '+t[0]+'</td><td>'+(qabul?'QABUL':'RAD')+'</td><td><span class="a13-b" style="color:'+b[1]+';border:1px solid '+b[1]+'">'+b[0]+'</span></td></tr>'; }).join('');
       var t=T[sel], c=t[2], s='// '+(sel+1)+'. '+t[0]+'\n{\n';
       Object.keys(c).forEach(function(k,j,a){ s+='  "'+k+'": "'+c[k]+'"'+(j<a.length-1?',':'')+'\n'; }); s+='}';
-      s+='\n// '+(t[1]?'Bu hujumni «'+t[1]+'”检查会拦截':'应通过全部检查');
+      s+='\n// '+(t[1]?'这次攻击“'+t[1]+'”检查会拦截':'应通过全部检查');
       w.querySelector('.a13-jwt').textContent=s;
       w.querySelector('.a13-sum').textContent='正确判定数： '+togri+'/7  ·  被接受的伪造令牌： '+xavf+(togri===7?'  ——服务已可接入联合身份！':'');
     }
@@ -894,7 +894,7 @@ for i in range(1, n + 1):
     iss, aud, exp, nonce, imzo = input().split()
     # tekshiruvlar
   </script>
-  <script type="application/json" class="testlar">[{"in":"idp.edufed.uz idp.ilm.uz\nvideo-p2\n1000\n5\nidp.edufed.uz video-p2 1600 n1 ok\nidp.edufed.uz lms-p1 1600 n2 ok\nidp.hujum.example video-p2 1600 n3 ok\nidp.edufed.uz video-p2 1600 n1 ok\nidp.ilm.uz video-p2 900 n4 ok","out":"1: QABUL\n2: RAD (aud)\n3: RAD (iss)\n4: RAD (replay)\n5: RAD (exp)","nom":"EduFed oqimi"},{"in":"a\nx\n10\n3\na x 20 k1 bad\nb x 20 k2 bad\na x 20 k1 ok","out":"1: RAD (imzo)\n2: RAD (imzo)\n3: QABUL","nom":"imzo birinchi; rad etilgan nonce eslanmaydi"},{"in":"a\nx\n10\n2\na x 10 k ok\na x 11 k ok","out":"1: RAD (exp)\n2: QABUL","nom":"chegara: exp = hozir"}]</script>
+  <script type="application/json" class="testlar">[{"in":"idp.edufed.uz idp.ilm.uz\nvideo-p2\n1000\n5\nidp.edufed.uz video-p2 1600 n1 ok\nidp.edufed.uz lms-p1 1600 n2 ok\nidp.hujum.example video-p2 1600 n3 ok\nidp.edufed.uz video-p2 1600 n1 ok\nidp.ilm.uz video-p2 900 n4 ok","out":"1: QABUL\n2: RAD (aud)\n3: RAD (iss)\n4: RAD (replay)\n5: RAD (exp)","nom":"EduFed 流程"},{"in":"a\nx\n10\n3\na x 20 k1 bad\nb x 20 k2 bad\na x 20 k1 ok","out":"1: RAD (imzo)\n2: RAD (imzo)\n3: QABUL","nom":"先验签名；被拒的 nonce 不记录"},{"in":"a\nx\n10\n2\na x 10 k ok\na x 11 k ok","out":"1: RAD (exp)\n2: QABUL","nom":"边界：exp = 当前时间"}]</script>
   <script type="text/plain" class="yechim">
 ishonchli = set(input().split())
 men = input()
@@ -932,7 +932,7 @@ for _ in range(r):
 idplar = {idp for idp, _ in qoida}
 k = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nidp.edufed.uz students talaba\nidp.edufed.uz staff oqituvchi\nidp.edufed.uz it-admins admin\nidp.ilm.uz researchers tadqiqotchi\n4\nidp.edufed.uz aziz students\nidp.ilm.uz nodira researchers,it-admins\nidp.edufed.uz bek staff,it-admins\nidp.hujum.example x it-admins","out":"aziz: talaba\nnodira: tadqiqotchi\nbek: admin,oqituvchi\nx: ishonchsiz IdP","nom":"hamkor IdP admin bo‘la olmaydi"},{"in":"1\ni g r\n2\ni u boshqa\ni v g,g","out":"u: rol yo‘q, kirish rad\nv: r","nom":"default deny va takror"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nidp.edufed.uz students talaba\nidp.edufed.uz staff oqituvchi\nidp.edufed.uz it-admins admin\nidp.ilm.uz researchers tadqiqotchi\n4\nidp.edufed.uz aziz students\nidp.ilm.uz nodira researchers,it-admins\nidp.edufed.uz bek staff,it-admins\nidp.hujum.example x it-admins","out":"aziz: talaba\nnodira: tadqiqotchi\nbek: admin,oqituvchi\nx: ishonchsiz IdP","nom":"合作方 IdP 不能成为 admin"},{"in":"1\ni g r\n2\ni u boshqa\ni v g,g","out":"u: rol yo‘q, kirish rad\nv: r","nom":"default deny va takror"}]</script>
   <script type="text/plain" class="yechim">
 r = int(input())
 qoida = {}
@@ -961,7 +961,7 @@ for _ in range(k):
 
   <h3>示例任务：EduFed 问题清单</h3>
   <div class="table-wrap"><div class="cap">表 13.3 跨云问题及评估（E——可能性，T——影响，1–5）</div>
-  <table><thead><tr><th>问题</th><th>没有</th><th>在</th><th>风险</th><th>措施</th></tr></thead><tbody>
+  <table><thead><tr><th>问题</th><th>E</th><th>T</th><th>风险</th><th>措施</th></tr></thead><tbody>
     <tr><td>IdP 签名密钥被盗（Golden SAML 类攻击）</td><td>2</td><td>5</td><td>10</td><td>HSM、密钥轮换、将 IdP 置于单独防护的网段</td></tr>
     <tr><td>经由合作方 IdP 的传递信任</td><td>3</td><td>4</td><td>12</td><td>按 IdP + 组映射，审计信任路径</td></tr>
     <tr><td>代理服务账户权限过大</td><td>3</td><td>5</td><td>15</td><td>最小权限、短期密钥、操作日志</td></tr>
@@ -972,7 +972,7 @@ for _ in range(k):
 
   <h3>自主任务</h3>
   <div class="w-quiz" data-title="7. 问题出在哪里？"><script type="application/json">
-  [{"q":"P3信任合作科研中心的IdP，而该IdP信任一所外国大学的IdP。外国大学的学生进入了P3集群。这是什么？","o":["计划外的传递信任","DDoS","复制错误","Kvorum buzilishi"],"a":0,"e":"一个无人授权的用户通过信任链进入了系统。"},
+  [{"q":"P3信任合作科研中心的IdP，而该IdP信任一所外国大学的IdP。外国大学的学生进入了P3集群。这是什么？","o":["计划外的传递信任","DDoS","复制错误","法定人数被破坏"],"a":0,"e":"一个无人授权的用户通过信任链进入了系统。"},
    {"q":"事件调查时P2的日志已被删除（保存7天），而P1保存90天。这是什么问题？","o":["服务商之间策略不一致","侧信道攻击","Token replay","违反数据驻留要求"],"a":0,"e":"需要在联合层面规定日志的最短保存期限。"},
    {"q":"代理服务账户的密钥被泄露到GitHub公开仓库中。最危险的后果是什么？","o":["能够控制三家服务商的资源","只会删除一个视频","没有后果——密钥是加密的","只是价格上涨"],"a":0,"e":"代理能访问所有地方——必须实行最小权限，并把密钥存放在机密库中。"}]
   </script></div>
@@ -984,7 +984,7 @@ juft = [tuple(input().split()) for _ in range(m)]
 tugun = sorted({x for j in juft for x in j})
 # R[a][b] matritsasini tuzing va Warshall: k, i, j sikllari
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nP1 EduFed\nP3 EduFed\nP3 Ilm\nIlm Xorij","out":"BILVOSITA: P3 -> Xorij\nYashirin yo‘llar: 1","nom":"EduFed"},{"in":"3\nA B\nB C\nC D","out":"BILVOSITA: A -> C\nBILVOSITA: A -> D\nBILVOSITA: B -> D\nYashirin yo‘llar: 3","nom":"zanjir"},{"in":"2\nA B\nB A","out":"Yashirin yo‘llar: 0","nom":"o‘zaro ishonch — A -> A sanalmaydi"},{"in":"2\nX Y\nZ W","out":"Yashirin yo‘llar: 0"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nP1 EduFed\nP3 EduFed\nP3 Ilm\nIlm Xorij","out":"BILVOSITA: P3 -> Xorij\nYashirin yo‘llar: 1","nom":"EduFed"},{"in":"3\nA B\nB C\nC D","out":"BILVOSITA: A -> C\nBILVOSITA: A -> D\nBILVOSITA: B -> D\nYashirin yo‘llar: 3","nom":"链状"},{"in":"2\nA B\nB A","out":"Yashirin yo‘llar: 0","nom":"互信——A -> A 不计入"},{"in":"2\nX Y\nZ W","out":"Yashirin yo‘llar: 0"}]</script>
   <script type="text/plain" class="yechim">
 m = int(input())
 juft = [tuple(input().split()) for _ in range(m)]
@@ -1049,7 +1049,7 @@ def h(s):
     return hashlib.sha256(s.encode()).hexdigest()
 # map -> reduce
     </script>
-    <script type="application/json" class="testlar">[{"in":"3\n6\n1 talabalar aa7488da\n2 BAHOLAR 3e5b8478\n3 jadval 3034381d\n4 fayllar 00000000\n5 loglar 7a6d672b\n6 arxiv 93112796","out":"ishchi 1: 2 blok, 1 xato\nishchi 2: 2 blok, 1 xato\nishchi 3: 2 blok, 0 xato\nBuzilgan bloklar: 2 4\nIldiz: 58a0ca7d86f9eef7\nUzatma rad etildi: 2 blok qayta so‘ralsin","nom":"ikki buzilgan blok"},{"in":"2\n3\n1 diplom 06b78858\n2 rasm 41cc2fe4\n3 arxiv 93112796","out":"ishchi 1: 2 blok, 0 xato\nishchi 2: 1 blok, 0 xato\nBuzilgan bloklar yo‘q\nIldiz: 36aba136a0ee7f54\nUzatma qabul qilindi","nom":"toza uzatma"},{"in":"4\n2\n1 rasm 41cc2fe4\n2 diplom ffffffff","out":"ishchi 1: 1 blok, 0 xato\nishchi 2: 1 blok, 1 xato\nishchi 3: 0 blok, 0 xato\nishchi 4: 0 blok, 0 xato\nBuzilgan bloklar: 2\nIldiz: c7b4410aa6b3a61e\nUzatma rad etildi: 1 blok qayta so‘ralsin","nom":"bo‘sh ishchilar"}]</script>
+    <script type="application/json" class="testlar">[{"in":"3\n6\n1 talabalar aa7488da\n2 BAHOLAR 3e5b8478\n3 jadval 3034381d\n4 fayllar 00000000\n5 loglar 7a6d672b\n6 arxiv 93112796","out":"ishchi 1: 2 blok, 1 xato\nishchi 2: 2 blok, 1 xato\nishchi 3: 2 blok, 0 xato\nBuzilgan bloklar: 2 4\nIldiz: 58a0ca7d86f9eef7\nUzatma rad etildi: 2 blok qayta so‘ralsin","nom":"两个损坏的区块"},{"in":"2\n3\n1 diplom 06b78858\n2 rasm 41cc2fe4\n3 arxiv 93112796","out":"ishchi 1: 2 blok, 0 xato\nishchi 2: 1 blok, 0 xato\nBuzilgan bloklar yo‘q\nIldiz: 36aba136a0ee7f54\nUzatma qabul qilindi","nom":"无错传输"},{"in":"4\n2\n1 rasm 41cc2fe4\n2 diplom ffffffff","out":"ishchi 1: 1 blok, 0 xato\nishchi 2: 1 blok, 1 xato\nishchi 3: 0 blok, 0 xato\nishchi 4: 0 blok, 0 xato\nBuzilgan bloklar: 2\nIldiz: c7b4410aa6b3a61e\nUzatma rad etildi: 1 blok qayta so‘ralsin","nom":"空闲工作进程"}]</script>
     <script type="text/plain" class="yechim">
 import hashlib, math
 K = int(input())
@@ -1348,7 +1348,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
