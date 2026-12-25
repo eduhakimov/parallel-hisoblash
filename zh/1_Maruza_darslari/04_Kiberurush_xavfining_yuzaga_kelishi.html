@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "pth", "title": "网络战风险的产生", "lead": "2015年12月，乌克兰多个州停电——原因不是风暴，而是远程侵入配电公司控制系统的攻击者。在数字世界里，不用坦克和导弹就能让一个国家的能源、银行和医院停摆。本讲我们将探讨什么是<b>网络战</b>、它因何产生、应从Stuxnet、WannaCry、NotPetya和Colonial Pipeline等真实案例中学到什么，以及国家和组织如何防御。你将在模拟器中亲手尝试阻止一个在网络中扩散的蠕虫。", "duration": "2 个学时（80 分钟）", "goals": ["您可以区分网络战争，网络犯罪，网络间和黑客行为，并解释网络战争的原因和特征.", "基于网络杀戮链的阶段 ，您可以分析复杂的攻击", "评估网络攻击对国家，组织和关键基础设施的影响，包括连锁 （级联） 的后果", "你能讲述Stuxnet，WannaCry，NotPetya和Colonial Pipeline事件的重点以及我们从这些案例中学到的教训.", "通过收集分布式传感器日志，编写一个软件来检测DDoS的来源.", "根据NIST CSF功能和国家级措施 ， 提供网络战争降低风险的计划"], "plan": ["网络暴乱的概念，其原因和主要特征", "网络攻击对国家，组织和关键基础设施的影响", "勒索软件和其他网络攻击在网络战争中的作用和实际情况", "降低网络攻击风险并完善国家和组织的网络安全措施"], "file": "04_Kiberurush_xavfining_yuzaga_kelishi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "pth", "title": "网络战风险的产生", "lead": "2015年12月，乌克兰多个州停电——原因不是风暴，而是远程侵入配电公司控制系统的攻击者。在数字世界里，不用坦克和导弹就能让一个国家的能源、银行和医院停摆。本讲我们将探讨什么是<b>网络战</b>、它因何产生、应从Stuxnet、WannaCry、NotPetya和Colonial Pipeline等真实案例中学到什么，以及国家和组织如何防御。你将在模拟器中亲手尝试阻止一个在网络中扩散的蠕虫。", "duration": "2 个学时（80 分钟）", "goals": ["区分网络战、网络犯罪、网络间谍活动和黑客行动主义，解释网络战的成因和特点", "按照 Cyber Kill Chain 的各阶段分析复杂攻击", "评估网络攻击对国家、组织和关键基础设施的影响，包括连锁（级联）后果", "讲述 Stuxnet、WannaCry、NotPetya、Colonial Pipeline 事件的基本事实与教训", "编写合并分布式传感器日志并识别 DDoS 来源的程序", "基于 NIST CSF 功能和国家层面措施，提出降低网络战风险的方案"], "plan": ["网络战的概念、成因与主要特点", "网络攻击对国家、组织和关键基础设施的影响", "勒索软件及其他网络攻击在网络战中的作用与真实案例", "降低网络战风险，完善国家和组织的网络安全措施"], "file": "04_Kiberurush_xavfining_yuzaga_kelishi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -642,13 +642,13 @@ code{color:var(--accent)}
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以区分网络战争，网络犯罪，网络间和黑客行为，并解释网络战争的原因和特征.</li><li>基于网络杀戮链的阶段 ，您可以分析复杂的攻击</li><li>评估网络攻击对国家，组织和关键基础设施的影响，包括连锁 （级联） 的后果</li><li>你能讲述Stuxnet，WannaCry，NotPetya和Colonial Pipeline事件的重点以及我们从这些案例中学到的教训.</li><li>通过收集分布式传感器日志，编写一个软件来检测DDoS的来源.</li><li>根据NIST CSF功能和国家级措施 ， 提供网络战争降低风险的计划</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>网络暴乱的概念，其原因和主要特征</li><li>网络攻击对国家，组织和关键基础设施的影响</li><li>勒索软件和其他网络攻击在网络战争中的作用和实际情况</li><li>降低网络攻击风险并完善国家和组织的网络安全措施</li></ol></div></div><div class="pyto"><p>当谈论网络攻击时，坚持事实：谁是攻击者 （归因） 往往会在几年后仍然存在争议. <b>它是怎么进入的，我们该如何阻止？</b> 对于一个专家来说，这更有用.</p></div></section>
-<div class="hook"><b class="q">一堆代码可能比坦克更危险吗？</b><p>2017年6月，乌克兰的会计软件"更新"引发了NotePetya病毒的爆发，在几个小时内导致全球数以千计大型公司的计算机失效：集装箱端口停机，药物生产减速.攻击者发现了一个弱点 - 虫 <b>平行 的</b> 今天我们将探讨网络战争的机制，受害者和防御策略.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>区分网络战、网络犯罪、网络间谍活动和黑客行动主义，解释网络战的成因和特点</li><li>按照 Cyber Kill Chain 的各阶段分析复杂攻击</li><li>评估网络攻击对国家、组织和关键基础设施的影响，包括连锁（级联）后果</li><li>讲述 Stuxnet、WannaCry、NotPetya、Colonial Pipeline 事件的基本事实与教训</li><li>编写合并分布式传感器日志并识别 DDoS 来源的程序</li><li>基于 NIST CSF 功能和国家层面措施，提出降低网络战风险的方案</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>网络战的概念、成因与主要特点</li><li>网络攻击对国家、组织和关键基础设施的影响</li><li>勒索软件及其他网络攻击在网络战中的作用与真实案例</li><li>降低网络战风险，完善国家和组织的网络安全措施</li></ol></div></div><div class="pyto"><p>谈论网络战时要严格依据事实：是谁发动的攻击（归因）往往多年后仍有争议。对专业人员来说，<b>“他们是怎么进来的，本可以怎样阻止？”</b>比“是谁干的？”更有价值。</p></div></section>
+<div class="hook"><b class="q">一行代码会比一辆坦克更危险吗？</b><p>2017 年 6 月，NotPetya 随一款乌克兰会计软件的“更新”传播，几小时内使全球大型企业的数千台计算机瘫痪：集装箱港口停摆，药品生产放缓。攻击者只找到了一个薄弱点——其余的事由蠕虫自己<b>并行</b>完成。今天我们分析网络战的运作机制、受害者和防护之道。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <p class="lead-p">首先，请记住这个词的意思，然后点击查看.</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"网络战争","d":"网络攻击是指国家或代表其行动的团体通过政治或军事目的对另一个国家进行破坏. 在国际法律中，还没有一致的定义."},
    {"t":"高级持续威胁","d":"这是一个复杂而长期的威胁：一支资金充足的小组可以在目标网络中隐藏几个月，并实现其目的."},
@@ -664,94 +664,94 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="清除的概念" data-sub="主题 4.1">
-  <h2>网络暴乱的概念，其原因和主要特征</h2>
-  <p class="lead-p">传统的战争有边界，战线和军队. 在网络战中，front是每个服务器，路由器和员工的邮箱;arrow是攻击或鱼信件.</p>
+<section class="sec" data-toc="网络战的概念" data-sub="主题 4.1">
+  <h2>网络战的概念、成因与主要特点</h2>
+  <p class="lead-p">传统战争有边界、前线和军队。在网络战中，“前线”是每一台服务器、路由器和员工的邮箱，“子弹”则是漏洞利用程序或钓鱼邮件。</p>
 
-  <div class="callout def"><span class="ct">定义</span><p><strong>在线播放</strong> 国家或其控制，支持的团体通过网络手段对其他国家的信息系统，重要基础设施和社会进行影响，以达到政治，军事或战略目的. 关于现行国际法律适用于网络空间的专家分析在"塔林手册" （塔林手册，2013年和2017年版） 中描述，但它不是一个强制性协议.</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>网络战</strong>是指国家或受其控制、支持的团体，出于政治、军事或战略目的，通过网络手段对另一国的信息系统、关键基础设施和社会施加影响。《塔林手册》（Tallinn Manual，2013 年和 2017 年版）阐述了专家对现行国际法如何适用于网络空间的分析，但它并非具有约束力的条约。</p></div>
 
-  <h3>如何区分网络活动</h3>
-  <div class="table-wrap"><div class="cap">表4.1 网络威胁的行为者和目标</div>
-  <table><thead><tr><th>类型</th><th>谁？</th><th>目的</th><th>典型方法</th></tr></thead><tbody>
-    <tr><td>网络犯罪</td><td>犯罪集团</td><td>资金</td><td>勒索软件，网络鱼和卡支付欺诈</td></tr>
-    <tr><td>网络间活动</td><td>国家情报，APT小组</td><td>隐私信息</td><td>标志性网络鱼，隐藏的后门</td></tr>
-    <tr><td>权利主义</td><td>思想团体</td><td>政治声明，关注</td><td>DDoS 攻击网站</td></tr>
-    <tr><td>攻击 / 破坏</td><td>国家及其代理团体</td><td>关闭基础设施，压力</td><td>OT攻击，扫描仪，供应链</td></tr>
+  <h3>区分网络活动的类型</h3>
+  <div class="table-wrap"><div class="cap">表 4.1. 网络威胁行为体及其目标</div>
+  <table><thead><tr><th>类型</th><th>谁？</th><th>目的</th><th>典型手段</th></tr></thead><tbody>
+    <tr><td>网络犯罪</td><td>犯罪团伙</td><td>资金</td><td>勒索软件、网络钓鱼、银行卡诈骗</td></tr>
+    <tr><td>网络间谍活动</td><td>国家情报机构、APT 组织</td><td>机密信息</td><td>鱼叉式钓鱼、隐蔽后门</td></tr>
+    <tr><td>黑客行动主义</td><td>意识形态驱动的团体</td><td>发表政治主张、引起关注</td><td>DDoS、篡改网站发布信息</td></tr>
+    <tr><td>网络战 / 破坏活动</td><td>国家及其代理团体</td><td>瘫痪基础设施、施压</td><td>OT 攻击、擦除器、供应链攻击</td></tr>
   </tbody></table></div>
-  <div class="callout note"><span class="ct">边界变得模糊</span><p>实际上，这两种类别的行为是混杂在一起的：国家作为犯罪集团的支持者;勒索软件成为破坏工具. <b>后果和技术</b> 这是一个重点.</p></div>
+  <div class="callout note"><span class="ct">界限模糊</span><p>实践中这些类别相互交织：国家可能借犯罪团伙之手行动，勒索软件也可能变成破坏工具。因此分析时<b>后果与技术手段</b>优先于“意图”。</p></div>
 
-  <h3>网络战争的原因</h3>
+  <h3>网络战为何出现？主要原因</h3>
   <div class="grid c2">
-    <div class="feature"><div class="ic">1</div><h4>数字依赖</h4><p>电力，水，银行和公共服务都通过计算机网络来控制.黑暗越大，影响就越严重.</p></div>
-    <div class="feature"><div class="ic">2</div><h4>廉价和不对称性</h4><p>一个小团队可以对一个强大的国家造成巨大的伤害;攻击比保护更便宜.</p></div>
-    <div class="feature"><div class="ic">3</div><h4>拒绝的可能性</h4><p>很难进行归因，因为攻击是通过异国服务器传递的.</p></div>
-    <div class="feature"><div class="ic">4</div><h4>距离和速度</h4><p>它们不必穿越国界，只需几个小时就能在各大洲传播.</p></div>
+    <div class="feature"><div class="ic">1</div><h4>数字依赖</h4><p>能源、供水、银行和政务服务都通过计算机网络管理。依赖程度越高，打击就越沉重。</p></div>
+    <div class="feature"><div class="ic">2</div><h4>成本低与不对称性</h4><p>一个小团队就能给强国造成重大损害；进攻远比防御便宜。</p></div>
+    <div class="feature"><div class="ic">3</div><h4>可否认性</h4><p>归因困难：攻击经由他国的服务器实施，并伪造痕迹。</p></div>
+    <div class="feature"><div class="ic">4</div><h4>距离与速度</h4><p>无需越过边境；蠕虫几小时内就能传遍各大洲。</p></div>
   </div>
 
   <h3>主要特点</h3>
   <ul>
-    <li><b>隐蔽和长期准备</b> APT小组在目标网络中隐藏了几个月，等待着的到来.</li>
-    <li><b>规模和平行性</b> 机尸网络可以同时攻击成千上万个设备;虫子将每个受感染的节点转换为新的攻击者.</li>
-    <li><b>双向支持</b> 相同的工具 （例如网络扫描器） 在防守者和攻击者的手中.</li>
-    <li><b>级联效应</b> 一个部门的失业会给其他部门带来影响.</li>
-    <li><b>公民物体成为目标</b> 医院，银行和港口都在前线.</li>
+    <li><b>隐蔽性与长期准备</b>——APT 组织在目标网络中潜伏数月，等待“决定性时刻”。</li>
+    <li><b>规模与并行性</b>——僵尸网络从数千台设备同时发起攻击；蠕虫把每个受感染节点变成新的攻击者。</li>
+    <li><b>两用性</b>——同一工具（例如网络扫描器）既在防御者手中，也在攻击者手中。</li>
+    <li><b>级联后果</b>——一个部门瘫痪会沿链条波及其他部门。</li>
+    <li><b>民用设施成为目标</b>——医院、银行、港口同样处于前线。</li>
   </ul>
 
-  <h3>攻击的解剖学：网络杀人链</h3>
-  <p>复杂的攻击并不是一举.在洛克希德·马丁公司提出的模型中，这是七个阶段，而防御者的目标是将链连接到一个单独的位置. <b>尽早的时间</b> 关闭. 请按以下顺序进行：</p>
-  <div class="w-order" data-title="网络杀戮链" data-desc="按正确的顺序排列这些步骤 （点击下方或↓）."><script type="application/json">
+  <h3>攻击剖析：Cyber Kill Chain</h3>
+  <p>复杂攻击并非一蹴而就。在 Lockheed Martin 提出的模型中，它分为七个阶段，防御者的目标是<b>尽可能早地</b>切断链条。请将各阶段排序：</p>
+  <div class="w-order" data-title="Cyber Kill Chain" data-desc="将各阶段按正确顺序排列（拖动或点击 ↑ ↓）。"><script type="application/json">
   ["搜索：收集有关员工，域名和开放服务的信息","装备：制造爆炸物和有害物","传递：网络鱼邮件，USB，受感染的更新","开发：利用漏洞来执行代码","设置：系统固，后门","控制通道 （C2）： 与攻击服务器的连接","目标：窃取数据，加密或破坏"]
   </script></div>
-  <div class="callout info"><span class="ct">与并行计算相关</span><p>在侦察阶段，攻击者可以扫描整个IPv4地址域 （约为43亿个地址）. 据报道，ZMap和masscan等开放式检索工具在良好的道上能够完成这一任务大约一小时或更快 - - 这需要同时发送大量的请求. 在攻击者之前，它必须平行扫描自己的网络并找到脆弱的服务.</p></div>
+  <div class="callout info"><span class="ct">与并行计算的联系</span><p>在侦察阶段，攻击者可能扫描整个 IPv4 地址空间（约 43 亿个地址）。据报道，ZMap 和 masscan 等公开的研究工具在带宽良好时大约一小时甚至更快即可完成——靠的是并行发送海量请求。防御者也应如此：并行扫描自己的网络，在攻击者之前发现存在漏洞的服务。</p></div>
 </section>
 
-<section class="sec" data-toc="影响国家和基础设施" data-sub="主题 4.2">
-  <h2>网络攻击对国家，组织和关键基础设施的影响</h2>
-  <p class="lead-p">网络攻击不仅会导致服务器被破坏，还可能损害金钱，信任，安全甚至是生命.</p>
+<section class="sec" data-toc="对国家和基础设施的影响" data-sub="主题 4.2">
+  <h2>网络攻击对国家、组织和关键基础设施的影响</h2>
+  <p class="lead-p">网络攻击的后果并不止于“一台被攻破的服务器”。它可能影响资金、信任、安全，甚至人的生命。</p>
 
-  <div class="table-wrap"><div class="cap">表4.2 影响级别</div>
-  <table><thead><tr><th>标志符号</th><th>直接影响</th><th>间接影响</th></tr></thead><tbody>
-    <tr><td>国家</td><td>关闭公共服务门户，泄露机密文件</td><td>公民信任下降，选举和公众论受到压力，外交危机</td></tr>
-    <tr><td>组织</td><td>停工，恢复费用，要求支付</td><td>失去了客户，罚款，股价下跌，保险费用上</td></tr>
-    <tr><td>关键基础设施</td><td>停电，停水和停气;交通停止</td><td>对医院，通信和银行系统的连锁影响;</td></tr>
+  <div class="table-wrap"><div class="cap">表 4.2. 影响层级</div>
+  <table><thead><tr><th>目标</th><th>直接影响</th><th>间接影响</th></tr></thead><tbody>
+    <tr><td>国家</td><td>政务服务门户停摆、机密文件泄露</td><td>公众信任下降、对选举和舆论施压、外交危机</td></tr>
+    <tr><td>组织</td><td>业务停顿、恢复成本、赎金要求</td><td>客户流失、罚款、股价下跌、保费上涨</td></tr>
+    <tr><td>关键基础设施</td><td>电力、供水、供气中断；交通瘫痪</td><td>对医院、通信、银行系统运转产生连锁影响；威胁民众安全</td></tr>
   </tbody></table></div>
 
-  <h3>为什么保护基础设施变得越来越困难？</h3>
+  <h3>IT 与 OT：为什么基础设施更难防护？</h3>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-kompyuter: IT（办公网络）</h4><ul>
-      <li>优先级：隐私 → 整体性 → 可用性</li>
-      <li>设备每3到5年都会被更换，也很频繁.</li>
-      <li>重新加载 普通情况</li>
+      <li>优先级：机密性 → 完整性 → 可用性</li>
+      <li>设备每 3–5 年更换一次，补丁频繁</li>
+      <li>重启是常事</li>
     </ul></div>
     <div class="card"><h4 style="margin-top:0">:ik-zavod: OT（工业过程）</h4><ul>
-      <li>优先级： <b>存在和物理安全性</b> 第一个</li>
-      <li>控制器可以运行数十年，你必须停止这个过程才能安装子.</li>
-      <li>旧的协议 （例如 Modbus） 最初没有被设计为身份验证</li>
+      <li>优先级：<b>可用性和人身安全</b>第一</li>
+      <li>控制器运行数十年，安装补丁需要停止生产过程</li>
+      <li>旧协议（例如 Modbus）在设计之初就没有认证机制</li>
     </ul></div>
   </div>
 
-  <h3>形效应：各行业相互关联</h3>
-  <p>停电意味着水，通讯塔，医院和自动取款机也会停止运行 （除非备用发电机启动）. 将这些关系图形化并查看攻击到达了哪些部门. <b>跨图表搜索</b> 这就是BFS的计算方法.</p>
+  <h3>级联效应：各部门相互依赖</h3>
+  <p>如果能源中断，水泵、通信基站、医院和 ATM 也会停摆（直到备用发电机启动）。这些依赖关系可以用图来表示，攻击会波及哪些部门可以通过<b>图搜索</b>（BFS）计算出来。</p>
   <figure class="fig">
-    <svg viewBox="0 0 700 230" role="img" aria-label="重要基础设施部门之间的联系图">
+    <svg viewBox="0 0 700 230" role="img" aria-label="关键基础设施各部门的依赖关系图">
       <defs><marker id="m04-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
       <g stroke="#7FA89C" stroke-width="1.6" fill="none" marker-end="url(#m04-ar)">
         <path d="M120 112L222 48"/><path d="M120 115L222 115"/><path d="M120 118L222 185"/><path d="M300 48L398 48"/><path d="M300 115L398 115"/><path d="M300 185L398 185"/><path d="M300 52L398 108"/><path d="M478 48L568 108"/><path d="M478 115L568 115"/><path d="M120 110C200 10 420 0 398 40"/>
       </g>
       <g font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">
         <rect x="20" y="92" width="100" height="44" rx="10" fill="rgba(251,113,133,.18)" stroke="#FB7185"/><text x="70" y="119" fill="#E6F4EF">能源</text>
-        <rect x="222" y="26" width="78" height="44" rx="10" fill="rgba(34,227,160,.12)" stroke="#22E3A0"/><text x="261" y="53" fill="#E6F4EF">电信公司</text>
+        <rect x="222" y="26" width="78" height="44" rx="10" fill="rgba(34,227,160,.12)" stroke="#22E3A0"/><text x="261" y="53" fill="#E6F4EF">电信</text>
         <rect x="222" y="93" width="78" height="44" rx="10" fill="rgba(34,227,160,.12)" stroke="#22E3A0"/><text x="261" y="120" fill="#E6F4EF">水的</text>
-        <rect x="222" y="163" width="78" height="44" rx="10" fill="rgba(34,227,160,.12)" stroke="#22E3A0"/><text x="261" y="190" fill="#E6F4EF">传输层</text>
+        <rect x="222" y="163" width="78" height="44" rx="10" fill="rgba(34,227,160,.12)" stroke="#22E3A0"/><text x="261" y="190" fill="#E6F4EF">传输</text>
         <rect x="398" y="26" width="80" height="44" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="438" y="53" fill="#E6F4EF">金融</text>
-        <rect x="398" y="93" width="80" height="44" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="438" y="120" fill="#E6F4EF">公共卫生</text>
-        <rect x="398" y="163" width="80" height="44" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="438" y="190" fill="#E6F4EF">贸易</text>
-        <rect x="568" y="93" width="120" height="44" rx="10" fill="rgba(251,191,36,.12)" stroke="#FBBF24"/><text x="628" y="120" fill="#E6F4EF">公共服务</text>
+        <rect x="398" y="93" width="80" height="44" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="438" y="120" fill="#E6F4EF">医疗</text>
+        <rect x="398" y="163" width="80" height="44" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="438" y="190" fill="#E6F4EF">商贸</text>
+        <rect x="568" y="93" width="120" height="44" rx="10" fill="rgba(251,191,36,.12)" stroke="#FBBF24"/><text x="628" y="120" fill="#E6F4EF">政务服务</text>
       </g>
     </svg>
-    <figcaption><b>图 4.1 这里</b> 简化关系图：箭头表示A不起作用，影响B （学习模型）</figcaption>
+    <figcaption><b>图 4.1.</b> 简化的依赖关系图：箭头表示“如果 A 失效，就会影响 B”（教学模型）</figcaption>
   </figure>
-  <div class="w-py" id="py-1" data-title="任务： 一个级联冲击计算器" data-stdin="telekom" data-rows="22" data-desc="输入被攻击的部门名称，然后按字母顺序排列出所有受影响的部门 （除了它自己），如：  受影响者： a，b，c 和  数量： k . 如果没有人受到影响，那么  受影响： 不存在.">
+  <div class="w-py" id="py-1" data-title="任务：级联影响计算器" data-stdin="telekom" data-rows="22" data-desc="输入受攻击部门的名称。按字母顺序输出影响沿图从它出发所能到达的所有部门（不包括它自身），格式为“Ta’sirlanganlar: a, b, c”和“Soni: k”。如果没有任何部门受影响，输出“Ta’sirlanganlar: yo‘q”。">
   <script type="text/plain" class="kod">
 bog = {
     "energetika": ["suv", "telekom", "sogliq", "transport", "moliya"],
@@ -789,33 +789,33 @@ else:
     print("Ta’sirlanganlar: yo‘q")
 print("Soni:", len(korilgan))
   </script></div>
-  <div class="callout tip"><span class="ct">分布式分析</span><p>在实体国家模型中，图表上有成千上万个物体 （电站，站，数据中心），如果......则会有数百个.每个场景都是独立的.它们在集群中是并行的.这是在安全分析中直接应用并行计算.</p></div>
+  <div class="callout tip"><span class="ct">分布式分析</span><p>在真实的国家级模型中，图里有成千上万个对象（变电站、泵站、数据中心），需要计算数百个“如果……会怎样”的情景。每个情景彼此独立——可在集群上并行计算。这是并行计算在安全分析中的直接应用。</p></div>
 </section>
 
-<section class="sec" data-toc="勒索软件与现实情况" data-sub="主题 4.3">
-  <h2>勒索软件和其他网络攻击在网络战争中的作用和实际情况</h2>
-  <p class="lead-p">下面的情形已经被广泛研究，并经过了大量开源分析. 你不需要背诵这些数字 - - 重要的是你在每一个情况中利用了哪些漏洞，以及从中吸取了什么教训.</p>
+<section class="sec" data-toc="勒索软件与真实案例" data-sub="主题 4.3">
+  <h2>勒索软件及其他网络攻击在网络战中的作用与真实案例</h2>
+  <p class="lead-p">以下案例已被广泛研究，公开资料中有详细分析。不必背诵数字——重要的是每个案例利用了什么漏洞，以及从中得到了什么教训。</p>
 
-  <div class="table-wrap"><div class="cap">表 4.3 . 著名的案例和教训</div>
-  <table><thead><tr><th>状态</th><th>发生了什么？</th><th>输入/输出路径</th><th>一个重要的教训</th></tr></thead><tbody>
-    <tr><td><b>爱沙尼亚，2007年</b></td><td>针对政府机构，银行和媒体网站的DDoS攻击持续了数周.</td><td>分布的尸网络</td><td>数字国家需要DDoS保护和国际合作;随后在塔林成立了北约网络防御中心 （CCDCOE）</td></tr>
-    <tr><td><b>在Stux</b> （确定于2010年）</td><td>网络武器影响了伊朗纳坦兹的控制缩中心机Siemens PLC</td><td>通过USB传输到隔离网络; 多个零日弱点</td><td>空隙 （air gap） 不是绝对的保护;网络攻击可能会破坏物理设备</td></tr>
-    <tr><td><b>乌克兰能源，2015年12月</b></td><td>三家配电公司通过SCADA关闭了站，数十万消费者停电数小时.</td><td>网络鱼 （BlackEnergy），被盗帐户信息，远程管理</td><td>信息技术和OT细分，远程访问MFA，手动控制的计划</td></tr>
-    <tr><td><b>没有WannaCry</b>， 2017年5月</td><td>勒索软件虫已经在150多个国家/地区加密了计算机; 英国的卫生系统 （NHS） 受到了严重影响</td><td>没有锁定的SMBv1 （MS17-010，EternalBlue）</td><td>封锁是及时的; 删除过期协议; 偶然发现的域名kill switch减缓了传播</td></tr>
-    <tr><td><b>没有Petia</b>， 2017 年 6 月</td><td>伪装成勒索软件，但实际上是无法恢复的数据破坏程序 （wiper）;国际物流和制药公司遭受了数十亿美元损失.</td><td>更新乌克兰的M.E.Doc会计软件 （供应链），然后使用EternalBlue和被盗管理员帐户数据传播</td><td>供应链风险; 平面 （无细分） 网络可能在一小时内完全受损</td></tr>
-    <tr><td><b>殖民的管道</b>， 2021 年 5 月</td><td>美国一家大型燃油管道运营商因勒索软件而停止了几天的供应，作为预防措施;付出了一笔赎金，其中一部分后来被执法部门收回.</td><td>错过的非MFA VPN帐户密码 （来自DarkSide团队）</td><td>一个密码 + 没有MFA = 关闭重要基础设施; IT攻击可能会迫使OT也停机</td></tr>
+  <div class="table-wrap"><div class="cap">表 4.3. 著名案例与教训</div>
+  <table><thead><tr><th>状态</th><th>发生了什么？</th><th>入侵/传播途径</th><th>主要教训</th></tr></thead><tbody>
+    <tr><td><b>爱沙尼亚，2007 年</b></td><td>针对政府机构、银行和媒体网站、持续数周的 DDoS 攻击</td><td>分布式僵尸网络</td><td>数字化国家需要 DDoS 防护和国际合作；后来在塔林成立了北约网络防御中心（CCDCOE）</td></tr>
+    <tr><td><b>Stuxnet</b>（2010 年发现）</td><td>影响伊朗纳坦兹铀浓缩离心机控制用 Siemens PLC 的网络武器</td><td>经 USB 进入隔离网络；利用多个零日漏洞</td><td>“气隙”（air gap）并非绝对防护；网络攻击能够损坏实体设备</td></tr>
+    <tr><td><b>乌克兰电网，2015 年 12 月</b></td><td>三家配电公司的变电站经由 SCADA 被切断，数十万用户停电数小时</td><td>网络钓鱼（BlackEnergy）、被盗账户凭据、远程控制</td><td>IT 与 OT 分段、远程访问启用 MFA、切换到手动控制的预案</td></tr>
+    <tr><td><b>WannaCry</b>，2017 年 5 月</td><td>勒索蠕虫加密了 150 多个国家的计算机；英国国家医疗服务体系（NHS）受到严重影响</td><td>未打补丁的 SMBv1（MS17-010、EternalBlue）</td><td>及时打补丁；停用过时协议；偶然发现的“紧急开关”（kill switch）域名减缓了传播</td></tr>
+    <tr><td><b>NotPetya</b>，2017 年 6 月</td><td>伪装成勒索软件、实为使数据无法恢复的擦除器（wiper）；多家跨国物流和制药企业受损，损失估计达数十亿美元</td><td>通过乌克兰 M.E.Doc 会计软件的更新（供应链），随后利用 EternalBlue 和窃取的管理员凭据扩散</td><td>供应链风险；扁平（未分段）的网络可能在一小时内被全部感染</td></tr>
+    <tr><td><b>Colonial Pipeline</b>，2021 年 5 月</td><td>美国一家大型燃油管道运营商因勒索软件出于预防考虑停运管道数天；支付了赎金，其中一部分后来由执法机构追回</td><td>未启用 MFA 的 VPN 账户口令泄露（DarkSide 团伙）</td><td>一个口令 + 未启用 MFA = 关键基础设施停运；针对 IT 的攻击可能迫使 OT 也停止运行</td></tr>
   </tbody></table></div>
 
-  <h3>勒索软件在网络战争中的作用是什么？</h3>
+  <h3>勒索软件在网络战中扮演什么角色？</h3>
   <div class="grid c2">
-    <div class="feature"><div class="ic">1</div><h4>一个面具</h4><p>恶作剧被描述为"简单的窃行为"，这使得归因变得更加困难.</p></div>
-    <div class="feature"><div class="ic">2</div><h4>代理权力</h4><p>勒索软件作为服务 （RaaS） 的团队可以攻击符合国家利益的目标，而官方联系则被拒绝.</p></div>
-    <div class="feature"><div class="ic">3</div><h4>经济压力</h4><p>造成社会恐慌和经济损失.</p></div>
-    <div class="feature"><div class="ic">4</div><h4>平行冲击</h4><p>由于加密在数百个服务器上同时运行， 一旦被发现就很少有时间停止.</p></div>
+    <div class="feature"><div class="ic">1</div><h4>伪装</h4><p>把破坏活动伪装成“普通勒索”（NotPetya）——这增加了归因难度。</p></div>
+    <div class="feature"><div class="ic">2</div><h4>代理力量</h4><p>勒索软件即服务（RaaS）团伙可能攻击符合某国利益的目标，而官方否认与之有任何联系。</p></div>
+    <div class="feature"><div class="ic">3</div><h4>经济施压</h4><p>燃油、医疗、物流停摆会引发社会恐慌和经济损失。</p></div>
+    <div class="feature"><div class="ic">4</div><h4>并行打击</h4><p>加密在数百台服务器上同时启动，因此发现之后留给阻止它的时间非常少。</p></div>
   </div>
 
-  <h3>模拟器：虫在传播，你能阻止它吗？</h3>
-  <p>这里有160台计算机的网络，其中包括4个部门 （办公室，会计，服务器和操作系统）. 虫出现在一台PC上，每一步每个受感染的节点都被攻击. <b>在平行</b> 通过调整区分，细分和检测速度来试图"安静" NotePetia 的情景.</p>
+  <h3>模拟器：网络中的蠕虫——你能阻止它吗？</h3>
+  <p>下面是一个由 4 个部门（办公室、财务、服务器、OT）组成、共有 160 台计算机的网络。蠕虫出现在一台计算机上，每一步中每个受感染节点都会<b>并行地</b>尝试多个邻居。调整已打补丁比例、网络分段和检测速度，试着让 NotPetya 场景“平息下来”。</p>
   <div class="card" id="m04-net">
     <style>
       #m04-net .m04-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px;margin-bottom:10px}
@@ -833,19 +833,19 @@ print("Soni:", len(korilgan))
     </style>
     <h4 style="margin-top:0">:ik-tarmoq: 蠕虫传播模拟器</h4>
     <div class="m04-ctl">
-      <div><label>已关闭的计算机： <span class="m04-v m04-pv">30%</span></label><input type="range" class="m04-p" min="0" max="95" value="30" aria-label="包装的份额"></div>
-      <div><label>扫描次数： <span class="m04-v m04-kv">3</span></label><input type="range" class="m04-k" min="1" max="6" value="3" aria-label="扫描次数"></div>
-      <div><label>SOC 检测和隔离阶段： <span class="m04-v m04-dv">没有</span></label><input type="range" class="m04-d" min="0" max="10" value="0" aria-label="检测阶段"></div>
+      <div><label>已打补丁的计算机：<span class="m04-v m04-pv">30%</span></label><input type="range" class="m04-p" min="0" max="95" value="30" aria-label="已打补丁比例"></div>
+      <div><label>每步扫描次数：<span class="m04-v m04-kv">3</span></label><input type="range" class="m04-k" min="1" max="6" value="3" aria-label="扫描次数"></div>
+      <div><label>SOC 检测与隔离步数：<span class="m04-v m04-dv">无</span></label><input type="range" class="m04-d" min="0" max="10" value="0" aria-label="检测步数"></div>
       <div style="display:flex;flex-direction:column;gap:6px;justify-content:center">
-        <label class="m04-chk"><input type="checkbox" class="m04-seg"> 网络细分 （区间过）</label>
-        <label class="m04-chk"><input type="checkbox" class="m04-ks"> 杀死开关 （类似于WannaCry）</label>
+        <label class="m04-chk"><input type="checkbox" class="m04-seg"> 网络分段（部门间过滤）</label>
+        <label class="m04-chk"><input type="checkbox" class="m04-ks"> “紧急开关”（如 WannaCry 中的 kill switch）</label>
       </div>
     </div>
     <canvas class="m04-cv" width="640" height="320"></canvas>
-    <div class="m04-lg"><span><i style="background:#2A3B42"></i>清洁的</span><span><i style="background:#22E3A0"></i>贴在上面的</span><span><i style="background:#FB7185"></i>损坏的</span><span><i style="background:#FBBF24"></i>隔离的</span></div>
+    <div class="m04-lg"><span><i style="background:#2A3B42"></i>干净</span><span><i style="background:#22E3A0"></i>已打补丁</span><span><i style="background:#FB7185"></i>已感染</span><span><i style="background:#FBBF24"></i>已隔离</span></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary m04-run" type="button">:ik-ijro: 开始攻击</button><button class="btn sm m04-reset" type="button">:ik-takror: 重来</button></div>
-    <div class="m04-st"><div>步骤<b class="m04-s1">0</b></div><div>损坏的<b class="m04-s2">0</b></div><div>网络受损<b class="m04-s3">0</b></div><div>已受保护<b class="m04-s4">0</b></div></div>
-    <div class="m04-msg">选择设置并点击"启动攻击".</div>
+    <div class="m04-st"><div>步数<b class="m04-s1">0</b></div><div>已感染<b class="m04-s2">0</b></div><div>OT 已感染<b class="m04-s3">0</b></div><div>受保护<b class="m04-s4">0</b></div></div>
+    <div class="m04-msg">选择参数后点击“开始攻击”。</div>
   </div>
   <script>
   (function(){
@@ -891,15 +891,15 @@ print("Soni:", len(korilgan))
     label(); reset();
   })();
   </script>
-  <div class="w-trials" data-title="模拟器实验：先预测"><script type="application/json">
+  <div class="w-trials" data-title="模拟器实验：先作出预测"><script type="application/json">
   [{"t":"Faqat yamoq","task":"<p>从30%增加到80%，分段和SOC都打开了.</p>","predict":{"q":"伤亡人数的变化是什么？","o":["剧烈减少虫耗尽燃料","Deyarli o‘zgarmaydi","Ko‘payadi","只有上网受损"],"a":0},"result":"死亡人数大幅下降.","why":"就像流行病学一样：当弱点较少时，每一个受感染的节点都很难找到新的，传播也会被杀."},
    {"t":"Segmentatsiya","task":"<p>关闭30%，启动细分.</p>","predict":{"q":"那么，OT 部门呢？","o":["大多数幸存者或少受伤害","首先受到影响","分区不会改变任何东西","机器人将关闭"],"a":0},"result":"在许多情况下，脑电阻会存活下来.","why":"区间过器可以减缓扩散：攻击者必须单独突破每一个边界，因此在IT和OT之间建立了一个固定的边界 （DMZ）."},
    {"t":"Tez aniqlash","task":"<p>将SOC隔离步骤设置为3.</p>","predict":{"q":"Natija?","o":["损失可能会更小","什么都不会改变","Zararlanganlar ko‘payadi","虫很快就消失了，没有一个人受伤"],"a":0},"result":"虽然损失很小，但并非零.","why":"虫的扩散速度是指数级的：每次延迟攻击都会增加损害的几倍，因此 SIEM 的实时并行分析日志非常重要."}]
   </script></div>
 
-  <h3>DDoS： 分布攻击的分布式响应</h3>
-  <p>在DDoS攻击中，攻击流量会通过多个区域的传感器 （CDN节点，边界路由器），每个传感器都会收集自己的日志. <b>结合起来</b> 这也就是 map-reduce： 传感器map，中心reduce.</p>
-  <div class="w-py" id="py-2" data-title="任务： 从传感器日志中查找 DDoS 来源" data-stdin="1000\n6\n10.0.0.5 600\n10.0.0.7 120\n10.0.0.5 500\n10.0.0.9 999\n10.0.0.9 1\n10.0.0.7 30" data-rows="18" data-desc="1 行 边界 T， 2 行 记录数为 n，然后是n行 ip请求 （来自不同传感器，一个IP可以多次）.计算每个 IP 的总请求.以减少的顺序排列出所有 ≥ T 的 IPs，如 IP字母等于总和，则按ip total的方式排列出来.如果没有此类 IP，则表示  未发现攻击.">
+  <h3>DDoS：以分布式响应应对分布式攻击</h3>
+  <p>DDoS 期间，攻击流量会经过许多地区的传感器（CDN 节点、边界路由器）。每个传感器收集自己的日志，然后在中心<b>合并</b>，确定需要封禁的来源。这同样是 map-reduce：传感器是 map，中心是 reduce。</p>
+  <div class="w-py" id="py-2" data-title="任务：从传感器日志中找出 DDoS 来源" data-stdin="1000\n6\n10.0.0.5 600\n10.0.0.7 120\n10.0.0.5 500\n10.0.0.9 999\n10.0.0.9 1\n10.0.0.7 30" data-rows="18" data-desc="第 1 行是阈值 T，第 2 行是记录数 n，随后是 n 行“ip so‘rovlar”（来自不同传感器，同一 IP 可能出现多次）。计算每个 IP 的请求总数。将总数 ≥ T 的 IP 按总数降序（总数相同按 IP 字母顺序）以“ip jami”的格式输出。如果没有这样的 IP，输出“Hujum aniqlanmadi”。">
   <script type="text/plain" class="kod">
 T = int(input())
 n = int(input())
@@ -926,42 +926,42 @@ for s, ip in hujum:
 </section>
 
 <section class="sec" data-toc="降低风险" data-sub="主题 4.4">
-  <h2>降低网络攻击风险并完善国家和组织的网络安全措施</h2>
-  <p class="lead-p">没有一个单一的防护盾.防御是建立在三个层面上：国家，部门和个人组织.</p>
+  <h2>降低网络战风险，完善国家和组织的网络安全措施</h2>
+  <p class="lead-p">对抗网络战并没有唯一的“盾牌”。防护要在三个层面构建：国家、网络（行业部门）和单个组织。</p>
 
-  <h3>国家级措施</h3>
+  <h3>国家层面的措施</h3>
   <ul>
-    <li><b>法律法</b> 乌兹别克斯坦于2022年通过了"网络安全法"，确定国家在网络安全领域的政策，授权机构，网络安全主体的权利和义务以及保护重要信息基础设施对象的要求.</li>
-    <li><b>国家CERT/CSIRT</b> 计算机事件响应中心：发出警报，共享威胁信息和协调事件.</li>
-    <li><b>重要基础设施的目录和要求</b> 哪些物体是重要的，它们的强制性保护，审计和事件报告程序.</li>
-    <li><b>训练和人员</b> 国家和国际网络演习，专家培训.</li>
-    <li><b>国际合作</b> 威胁情报交换，跨境调查.</li>
+    <li><b>立法</b>——乌兹别克斯坦于 2022 年通过《网络安全法》。该法规定了网络安全领域的国家政策、主管机关、网络安全主体的权利和义务以及关键信息基础设施的防护要求。</li>
+    <li><b>国家 CERT/CSIRT</b>——计算机事件响应中心：发布预警、共享威胁信息、协调事件处置。</li>
+    <li><b>关键基础设施登记册与要求</b>——哪些设施属于关键设施，其强制性防护、审计以及事件报告流程。</li>
+    <li><b>演练与人才</b>——国家级和国际网络演习、专业人才培养。</li>
+    <li><b>国际合作</b>——共享威胁情报、开展跨境调查。</li>
   </ul>
 
-  <h3>在组织层面：NIST网络安全框架</h3>
-  <p>该框架由美国国家标准与技术研究所 （NIST） 开发，在全球范围内广泛应用.它的2.0版本 （2024） 有六个功能：</p>
-  <div class="table-wrap"><div class="cap">表4.4 . 网络战争背景下的NIST CSF 2.0功能和实例</div>
+  <h3>组织层面：NIST Cybersecurity Framework</h3>
+  <p>由美国国家标准与技术研究院（NIST）制定的这一框架在全球广泛应用。其 2.0 版（2024 年）由六项功能组成：</p>
+  <div class="table-wrap"><div class="cap">表 4.4. NIST CSF 2.0 功能及网络战背景下的示例</div>
   <table><thead><tr><th>函数</th><th>内容</th><th>示例</th></tr></thead><tbody>
-    <tr><td>管理器</td><td>战略，角色，政策和供应链风险</td><td>在领导层任命网络风险负责人</td></tr>
-    <tr><td>标识 （Identify）</td><td>资产，风险和关联清单</td><td>所有的 OT 设备和远程接入点库存</td></tr>
-    <tr><td>保护：</td><td>访问控制，培训和数据保护</td><td>在所有远程访问中，MFA，IT/OT 分段</td></tr>
-    <tr><td>检测 （搜索）</td><td>监测，发现异常</td><td>SIEM，在OT流量中的IDS，24/7SOC</td></tr>
-    <tr><td>响应 （回答）</td><td>事件管理，通信和分析</td><td>针对勒索软件的操作计划 （playbook）</td></tr>
-    <tr><td>恢复 （复原）</td><td>恢复计划，结论</td><td>在线备份恢复，手动操作练习</td></tr>
+    <tr><td>Govern（治理）</td><td>战略、角色、政策、供应链风险</td><td>在管理层指定网络风险责任人</td></tr>
+    <tr><td>Identify（识别）</td><td>资产、风险、依赖关系清单</td><td>清点所有 OT 设备和远程接入点</td></tr>
+    <tr><td>Protect（保护）</td><td>访问控制、培训、数据保护</td><td>所有远程访问启用 MFA，IT/OT 分段</td></tr>
+    <tr><td>Detect（检测）</td><td>监控、异常检测</td><td>SIEM、对 OT 流量部署 IDS、24/7 SOC</td></tr>
+    <tr><td>Respond（响应）</td><td>事件管理、沟通、分析</td><td>针对勒索软件的现成处置预案（playbook）</td></tr>
+    <tr><td>Recover（恢复）</td><td>恢复计划、经验总结</td><td>从离线备份恢复、演练手动控制模式</td></tr>
   </tbody></table></div>
-  <div class="w-match" data-title="这个符号属于哪个NIST函数？"><script type="application/json">
+  <div class="w-match" data-title="该措施属于哪项 NIST 功能？"><script type="application/json">
   [["列出所有 PLC 和 SCADA 服务器","Identify"],["在VPN上使用MFA","Protect"],["在 OT 网络上使用 IDS 监控异常 Modbus 命令","Detect"],["在发现勒索软件时断开网段","Respond"],["从线下备份恢复和训练服务器","Recover"],["负责网络安全的领导和政策批准","Govern"]]
   </script></div>
 
-  <h3>现代化方法</h3>
+  <h3>现代方法</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">:ik-qulf: Zero Trust（零信任）</h4><p>没有自动信任，总是检查：网络中的用户也会在每个请求中进行身份验证和授权. 这使得像NotPetya这样的单一网络难以跨越.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-globus: 威胁情报共享</h4><p>在一个组织中发现的恶意IP，域名和IoC很快就会传播到其他组织.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-baza: 大数据分析</h4><p>SIEM和EDR系统每天在分布式集群中并行处理数十亿个事件 （例如Apache Kafka流，Spark等工具）.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-takror: 演练与恢复</h4><p>攻击不是"如果"，而是"何时". 不断测试恢复计划是网络战争中生存的保证.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qulf: Zero Trust（零信任）</h4><p>“绝不自动信任，始终验证”：即使是网络内部的用户，每个请求也都要经过认证和授权。这使 NotPetya 那样“在扁平网络中横冲直撞”变得困难。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-globus: 威胁情报共享</h4><p>在一个组织中发现的恶意 IP、域名和文件哈希（IoC）会迅速分发给其他组织——防御本身也成为一个分布式网络。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-baza: 大数据分析</h4><p>SIEM 和 EDR 系统在分布式集群上每天并行处理数十亿个事件（例如使用 Apache Kafka 数据流、Spark 等工具）。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-takror: 演练与恢复</h4><p>攻击不是“是否”会发生，而是“何时”发生的问题。定期演练恢复计划是在网络战环境中生存的保证。</p></div>
   </div>
 
-  <div class="w-py" id="py-3" data-title="分布SIEM： 警报的相关性" data-desc="三个不同的端子的事件将被合并到一个表中. 如果同一IP在多个节点上发生了可疑行为，它会发出相关性警报. 试着把边框更改为3. 10.1.1.4 为什么收到了警告？ 这可能是假阳性信号 （false positive），还是攻击者通过VPN入侵了OT？ 分析师可能会要求什么额外的信息？">
+  <div class="w-py" id="py-3" data-title="分布式 SIEM：告警关联分析" data-desc="来自三个不同节点的事件合并到一张表中。如果同一 IP 在多个节点上有可疑行为，就会产生关联告警。试着把 CHEGARA 改为 3。10.1.1.4 为什么收到告警——这可能是误报（false positive），还是一个通过 VPN 登录并向 OT 写入数据的攻击者？分析员会要求哪些补充信息？">
   <script type="text/plain" class="kod">
 tugunlar = {
     "vpn-gw":    ["185.0.2.10 login_fail", "185.0.2.10 login_fail", "10.1.1.4 login_ok"],
@@ -994,24 +994,24 @@ for ip, iz in sorted(ip_tugun.items()):
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误想法</th><th>为什么错？</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>任何大型攻击 网络战争</td><td>许多大型攻击都是纯粹的犯罪，</td><td>分析行为者，目标和后果;注意归因</td></tr>
-    <tr><td>隔离 （空隙） 网络不会被破坏</td><td>Stuxnet 是通过 USB 访问的</td><td>接收运营商的监控，OT监测</td></tr>
-    <tr><td>NotPetya 一个简单的勒索软件</td><td>没有返回付款信息; wiper 正在执行</td><td>唯一可靠的数据返回方式是线下备份</td></tr>
-    <tr><td>可以像IT一样将OT拼接在一起</td><td>阻止这一过程是危险且昂贵的</td><td>补偿措施：细分，监控，规划技术窗口</td></tr>
-    <tr><td>一个VPN密码 小问题</td><td>Colonial Pipeline 的运行是通过没有MFA的账户启动的</td><td>在所有远程访问中删除MFA，不使用的帐户</td></tr>
-    <tr><td>通过一个强大的服务器阻止DDoS</td><td>分布式攻击超过了单点容量</td><td>分布式保护：CDN，任何播放，提供商过</td></tr>
+    <tr><td>“任何大规模攻击都是网络战”</td><td>许多大型攻击纯属犯罪行为，为了钱</td><td>分析行为体、目标和后果；归因要谨慎</td></tr>
+    <tr><td>“隔离（air gap）网络无法被攻破”</td><td>Stuxnet 就是通过 USB 进入的</td><td>管控可移动介质、监控 OT</td></tr>
+    <tr><td>“NotPetya 只是普通的勒索软件”</td><td>支付赎金也拿不回数据；实际上它是擦除器（wiper）</td><td>找回数据的唯一可靠途径是离线备份</td></tr>
+    <tr><td>“OT 可以像 IT 一样打补丁”</td><td>停止生产过程既危险又昂贵</td><td>补偿性措施：网络分段、监控、计划内维护窗口</td></tr>
+    <tr><td>“一个 VPN 口令是小事”</td><td>Colonial Pipeline 事件正是从一个未启用 MFA 的账户开始的</td><td>所有远程访问启用 MFA，停用不再使用的账户</td></tr>
+    <tr><td>“用一台强大的服务器就能抵挡 DDoS”</td><td>分布式攻击超出了单一节点的承受能力</td><td>分布式防御：CDN、anycast、与运营商联合过滤</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
-    <li>网络战争是国家 （或代理） 用网络手段对政治/军事目的进行的打击;没有明确的国际定义.</li>
-    <li>原因是：数字上，廉价，被拒绝的可能性，距离和速度.</li>
-    <li>杀戮链：情报 → 武器 → 传递 → 开发 → 安装 → C2 → 目标.</li>
-    <li>在网络中，可用性和物理安全是第一位的; 层影响取决于部门.</li>
-    <li>原因：Stuxnet 空气不足;WannaCry 补丁;NotPetya 供应链和细分;Colonial MFA.</li>
-    <li>保护：法律和CERT，NIST CSF （政府，识别，保护，检测，响应，恢复），零信任，并行SIEM分析.</li>
+    <li>网络战是国家（或其代理人）出于政治/军事目的、通过网络手段施加的影响；目前没有严格的国际定义。</li>
+    <li>成因：数字依赖、成本低、可否认性、距离与速度。</li>
+    <li>Kill Chain：侦察 → 武器化 → 投递 → 利用 → 安装 → C2 → 达成目标。</li>
+    <li>在 OT 中可用性和人身安全第一；各部门相互关联——级联效应。</li>
+    <li>教训：Stuxnet——仅靠气隙不够；WannaCry——打补丁；NotPetya——供应链与网络分段；Colonial——MFA。</li>
+    <li>防护：法律与 CERT、NIST CSF（Govern、Identify、Protect、Detect、Respond、Recover）、零信任、并行 SIEM 分析。</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-uy:</span><b>在你家里</b>电、水和移动通信是相互依赖的关键基础设施。它们每一个背后都有SCADA和网络。</div>
@@ -1046,45 +1046,45 @@ for ip, iz in sorted(ip_tugun.items()):
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>什么是暴动，有没有一个严格的国际定义？</summary><p>国家或其代表人为政治/军事目的而使用网络手段对另一个国家施加影响.没有确定的国际定义;塔林指南被广泛引用作为专家分析.</p></details>
-    <details class="qa"><summary>给出一下导致网络冲突的几大原因.</summary><p>由于社会对数字化的依赖，攻击的低成本和不对称性，以及归因难度，距离和速度等因素导致了否认的可能性.</p></details>
-    <details class="qa"><summary>网络犯罪，网络间活动，黑客行为和网络战争的区别是什么？</summary><p>动机：金钱;保密信息;意识形态宣传;国家战略目标 （破坏，压力）.</p></details>
-    <details class="qa"><summary>描述网络杀戮链的各个阶段，以及它对辩护人的意义.</summary><p>情报，武器装备，运输，使用，安装，C2，实现目标.越早断开链条，伤害就越小.</p></details>
-    <details class="qa"><summary>为什么OT系统比IT更难保护？</summary><p>长时间使用，需要停止处理以进行合，没有身份验证的旧协议，以及存在和物理安全的优先级.</p></details>
-    <details class="qa"><summary>什么是级联效应？举个例子.</summary><p>一个行业的停产会导致其他相关行业的关闭：能源 → 水，通讯，医院，支付系统.</p></details>
-    <details class="qa"><summary>2015年斯图赫尼特和乌克兰的事件有哪些教训？</summary><p>防空不是绝对的保护，网络攻击可能会影响物理设备;需要IT/OT细分，远程访问MFA和手动控制计划.</p></details>
-    <details class="qa"><summary>勒索软件在网络战争中扮演了什么角色？</summary><p>伪装破坏 （NotPetya），通过代理团体进行否认的压力，并因关闭重要服务而造成经济和社会损害.</p></details>
-    <details class="qa"><summary>如何降低国家层面的网络战争风险？</summary><p>立法 （乌兹别克斯坦2022年"网络安全法"），国家CERT，关键基础设施要求和审计，演习，人力资源，国际合作.</p></details>
-    <details class="qa"><summary>如何利用并行和分布式计算来应对网络战争？</summary><p>通过分布式传感器和SIEM日志的并行分析，DDoS分发过，在集群中模拟级别场景，快速交换威胁情报.</p></details>
+    <details class="qa"><summary>你如何理解网络战？它是否有严格的国际定义？</summary><p>国家或代表国家行事者出于政治/军事目的、通过网络手段对他国施加影响。目前没有严格一致的国际定义；《塔林手册》作为专家分析被广泛引用。</p></details>
+    <details class="qa"><summary>列举网络战产生的主要原因。</summary><p>社会对数字系统的依赖、攻击的低成本与不对称性、归因困难带来的可否认性、距离与速度。</p></details>
+    <details class="qa"><summary>网络犯罪、网络间谍活动、黑客行动主义和网络战有何区别？</summary><p>按动机区分：金钱；机密信息；意识形态表态；国家的战略目标（破坏、施压）。</p></details>
+    <details class="qa"><summary>说出 Cyber Kill Chain 的各阶段，并解释它对防御者的意义。</summary><p>侦察、武器化、投递、利用、安装、C2、达成目标。越早切断链条，损失越小。</p></details>
+    <details class="qa"><summary>为什么保护 OT 系统比保护 IT 更难？</summary><p>使用寿命长、打补丁需要停止生产过程、旧协议缺少认证、可用性和人身安全优先。</p></details>
+    <details class="qa"><summary>什么是级联效应？请举例说明。</summary><p>一个部门瘫痪导致依赖它的其他部门停摆：能源 → 水泵、通信、医院、支付系统。</p></details>
+    <details class="qa"><summary>从 Stuxnet 和 2015 年乌克兰事件中可以得到哪些教训？</summary><p>气隙并非绝对防护，网络攻击能够影响实体设备；必须做好 IT/OT 分段、远程访问启用 MFA，并准备手动控制预案。</p></details>
+    <details class="qa"><summary>勒索软件在网络战中可能扮演什么角色？</summary><p>掩盖破坏行为（NotPetya）、通过代理团体进行可否认的施压、通过瘫痪关键服务造成经济和社会损害。</p></details>
+    <details class="qa"><summary>国家层面有哪些降低网络战风险的措施？</summary><p>立法（乌兹别克斯坦 2022 年《网络安全法》）、国家 CERT、关键基础设施要求与审计、演练、人才、国际合作。</p></details>
+    <details class="qa"><summary>并行与分布式计算在应对网络战中如何应用？</summary><p>对分布式传感器和 SIEM 日志进行并行分析、分布式过滤 DDoS、在集群上并行模拟级联情景、快速共享威胁情报。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题 （8小时）： <b>平行和分布式处理大量的安全数据</b>.</p>
-  <p>根据本报告，请： （1） 在您的情形或场景中对开放源进行简短分析 （按Kill Chain级别;引用来源，仅从可信来源获取数据）; （2） 确定需要哪些日志和大约规模来识别此类攻击. （3） 绘制日志的并行处理图 （传感器 → 队列 → 并行工作者 → 相对应 → SOC）; （4） 将课堂中的DDoS或SIEM相对应程序扩展到您自己的场景.</p>
-  <div class="w-variant" data-title="个人任务：情况或场景"><script type="application/json">
+  <p>课程大纲中的自主学习题目（8 学时）：<b>“海量安全数据的并行与分布式处理”</b>。</p>
+  <p>请结合本讲完成：针对你所分配题目中的事件或情景，(1) 基于公开资料撰写简短分析（按 Kill Chain 各阶段；注明来源，数字只取自可靠来源）；(2) 论证检测此类攻击需要哪些日志及其大致数据量；(3) 绘制日志并行处理方案图（传感器 → 队列 → 并行工作单元 → 关联分析 → SOC）；(4) 根据你的情景扩展课上的 DDoS 或 SIEM 关联分析程序。</p>
+  <div class="w-variant" data-title="个人作业：事件或情景"><script type="application/json">
   ["爱沙尼亚2007年：对政府网站的 DDoS","Stuxnet：针对OT系统的网络武器","乌克兰能源2015：通过SCADA关闭","WannaCry 2017： 勒索软件虫和我们的健康","NotPetya 2017： 通过供应链进行清除","殖民管道2021：VPN密码和燃料","条件场景：地区供水企业感染勒索软件","条件场景：对机场检查系统进行DDoS和网络鱼","条件场景：对城市地铁信号系统的OT攻击","条件场景： credential stuffing 分发给银行支付系统","条件场景：电信运营商受到供应链攻击","条件场景：攻击医院网络中的医疗图像服务器"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>杀戮链的分析，事实与消息来源得到证实</td><td>1,5</td></tr>
-    <tr><td>需要的日志和大小</td><td>1</td></tr>
-    <tr><td>平行处理方案正确且易于理解</td><td>1,5</td></tr>
-    <tr><td>应用程序扩展可以运行并被解释</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>按 Kill Chain 进行分析，事实有来源佐证</td><td>1,5</td></tr>
+    <tr><td>所需日志及其数据量有依据</td><td>1</td></tr>
+    <tr><td>并行处理方案正确、清晰</td><td>1,5</td></tr>
+    <tr><td>程序扩展可以运行并有说明</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>在线播放</b>战略目标是国家级的网络攻击，与犯罪，间和黑客行为有着鲜明的界限.</div>
-    <div><b>原因</b>数字上，价格低廉，否定的可能性，距离和速度.</div>
-    <div><b>杀死链</b>尽可能早地延长七步链.</div>
-    <div><b>基础设施</b>在互联网中，存在率第一; 部门相互关联，影响力逐渐扩大.</div>
-    <div><b>情况</b>2015年乌克兰的Stuxnet，WannaCry，NotPetya和Colonial Pipeline 封锁，细分，MFA以及供应链方面的教训.</div>
-    <div><b>保护</b>法律和CERT，NIST CSF 2.0，零信任，线下备份和训练.</div>
-    <div><b>一致性</b>虫和尸网络同时进行攻击，答案应该是分发传感器和并行SIEM分析.</div>
+    <div><b>网络战</b>具有战略目标的国家级网络行动；与犯罪、间谍活动和黑客行动主义的界限模糊。</div>
+    <div><b>成因</b>数字依赖、成本低、可否认性、距离与速度。</div>
+    <div><b>Kill Chain</b>七个阶段——尽可能早地切断链条。</div>
+    <div><b>基础设施</b>OT 中可用性第一；各部门相互关联，影响以级联方式扩散。</div>
+    <div><b>案例</b>Stuxnet、乌克兰 2015、WannaCry、NotPetya、Colonial Pipeline——关于补丁、网络分段、MFA 和供应链的教训。</div>
+    <div><b>防护</b>法律与 CERT、NIST CSF 2.0、零信任、离线备份与演练。</div>
+    <div><b>并行性</b>蠕虫和僵尸网络并行发起攻击——应对手段同样应是分布式传感器和并行 SIEM 分析。</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "pth", "title": "Information security in distributed computing systems: problems and problem tasks", "lead": "Protecting a single server is locking a single door. A distributed system is a building with hundreds of doors and windows and rooms that constantly “talk” to each other: nodes exchange messages over a network, copies of data live in different places, there is no common clock, and any node can go down or lie at any moment. In this lesson you will analyse the specific security problems of distributed computing systems — the CIA triad, quorum and Byzantine faults, authentication, sessions, access control and secure communication — using simulators and Python in the browser.", "duration": "2 academic hours (80 minutes)", "goals": ["Describe a distributed computing system and explain how its features (transparency, scalability, partial failure, no common clock) affect security.", "you can analyse confidentiality, integrity and availability problems through replication, quorum (R + W > N) and the Byzantine bound (n ≥ 3f + 1)", "You can estimate the annual downtime by calculating whether k-of-n replicated systems exist.", "You can find the different blocks by comparing replicas in parallel with a Merkle tree idea.", "You can identify and take action on authentication, session, access control, and secure connection issues (token theft, replay, lateral movement, distributed rate limit).", "You'll be able to explain the essence of emerging technologies such as zero trust, confidential computing, homomorphic encryption, and post-quantum cryptography."], "plan": ["definition, characteristics and basic safety requirements of distributed computing systems", "Confidentiality, integrity and availability issues in distributed computing systems", "Problems with authentication, session management, access control and secure communication", "Prospective directions of ensuring information security in distributed , cloud and other modern computing environments"], "file": "08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "pth", "title": "Information security in distributed computing systems: problems and problem tasks", "lead": "Protecting a single server is locking a single door. A distributed system is a building with hundreds of doors and windows and rooms that constantly “talk” to each other: nodes exchange messages over a network, copies of data live in different places, there is no common clock, and any node can go down or lie at any moment. In this lesson you will analyse the specific security problems of distributed computing systems — the CIA triad, quorum and Byzantine faults, authentication, sessions, access control and secure communication — using simulators and Python in the browser.", "duration": "2 academic hours (80 minutes)", "goals": ["define a distributed computing system and explain how its properties (transparency, scalability, partial failure, absence of a global clock) affect security", "analyse confidentiality, integrity and availability problems through replication, quorum (R + W > N) and the Byzantine bound (n ≥ 3f + 1)", "calculate the availability of a k-of-n replicated system and estimate the yearly downtime", "compare replicas in parallel using the hash tree (Merkle) idea and find differing blocks", "identify problems of authentication, sessions, access control and secure communication (token theft, replay, lateral movement, distributed rate limiting) and choose countermeasures", "explain the essence of promising directions such as Zero Trust, confidential computing, homomorphic encryption and post-quantum cryptography"], "plan": ["The concept, features and main security requirements of distributed computing systems", "Problems of ensuring confidentiality, integrity and availability in distributed computing systems", "Problems related to authentication, session management, access control and secure communication", "Promising directions for information security in distributed, cloud and other modern computing environments"], "file": "08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">08</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>Describe a distributed computing system and explain how its features (transparency, scalability, partial failure, no common clock) affect security.</li><li>you can analyse confidentiality, integrity and availability problems through replication, quorum (R + W > N) and the Byzantine bound (n ≥ 3f + 1)</li><li>You can estimate the annual downtime by calculating whether k-of-n replicated systems exist.</li><li>You can find the different blocks by comparing replicas in parallel with a Merkle tree idea.</li><li>You can identify and take action on authentication, session, access control, and secure connection issues (token theft, replay, lateral movement, distributed rate limit).</li><li>You'll be able to explain the essence of emerging technologies such as zero trust, confidential computing, homomorphic encryption, and post-quantum cryptography.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>definition, characteristics and basic safety requirements of distributed computing systems</li><li>Confidentiality, integrity and availability issues in distributed computing systems</li><li>Problems with authentication, session management, access control and secure communication</li><li>Prospective directions of ensuring information security in distributed , cloud and other modern computing environments</li></ol></div></div><div class="pyto"><p>The main rule of this lesson is: <b>do not trust the network</b>It's designed so that every message can be stolen, altered, delayed or not delivered at all - so your system survives in real life.</p></div></section>
-<div class="hook"><b class="q">Who would notice if one of the 500 servers started lying?</b><p>When you click a pay or pay-per-click button, your request is processed not on one computer but across dozens of services: an API gateway, an authentication service, anti-fraud checks, account balances, notifications... Each of which resides in multiple copies (replicas) on different servers. And if you're wondering what the problem is, one of these copies has been hacked and it's giving false balance information or the network is splitting in two and they're not even aware of each other.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>define a distributed computing system and explain how its properties (transparency, scalability, partial failure, absence of a global clock) affect security</li><li>analyse confidentiality, integrity and availability problems through replication, quorum (R + W > N) and the Byzantine bound (n ≥ 3f + 1)</li><li>calculate the availability of a k-of-n replicated system and estimate the yearly downtime</li><li>compare replicas in parallel using the hash tree (Merkle) idea and find differing blocks</li><li>identify problems of authentication, sessions, access control and secure communication (token theft, replay, lateral movement, distributed rate limiting) and choose countermeasures</li><li>explain the essence of promising directions such as Zero Trust, confidential computing, homomorphic encryption and post-quantum cryptography</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept, features and main security requirements of distributed computing systems</li><li>Problems of ensuring confidentiality, integrity and availability in distributed computing systems</li><li>Problems related to authentication, session management, access control and secure communication</li><li>Promising directions for information security in distributed, cloud and other modern computing environments</li></ol></div></div><div class="pyto"><p>The main rule of this lesson: <b>do not trust the network</b>. Design on the assumption that any message may be stolen, altered, delayed or never arrive at all — then your system will survive in real life.</p></div></section>
+<div class="hook"><b class="q">If one of 500 servers starts “lying”, who will notice?</b><p>When you press the payment button in Payme or Click, your request is processed not on one computer but in a chain of dozens of services: the API gateway, the authentication service, the anti-fraud check, the account balance, notifications… Each of them lives in several copies (replicas) on different servers. Now imagine that one of these copies has been hacked and is returning a fake answer about the balance. Or the network has split in two and the two halves are withdrawing money unaware of each other. Today’s lesson is about exactly such problems, peculiar to distributed systems.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">First, try to remember the meaning of a term and then click on it to check.</p>
+  <p class="lead-p">First recall the meaning of the term yourself, then tap the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Distributed system","d":"A collection of independent computers (nodes) that appear to the user as a single coherent system, communicating only over a network (Tanenbaum definition)."},
@@ -664,32 +664,32 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Concept and requirements" data-sub="Topic 8.1">
-  <h2>definition, characteristics and basic safety requirements of distributed computing systems</h2>
-  <p class="lead-p">When you open an Instagram feed, the images come from your nearest CDN node, the annotations come from one data center, and the ads come from another service. <b>hide the complexity</b>.</p>
+<section class="sec" data-toc="Concepts and requirements" data-sub="Topic 8.1">
+  <h2>The concept, features and main security requirements of distributed computing systems</h2>
+  <p class="lead-p">When you open your Instagram feed, pictures come from the CDN node nearest to you, comments from one data center, and ads from another service. To you it is one app — and that is the main goal of a distributed system: <b>hiding complexity</b>.</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Distributed computing system</strong> A network is a collection of independent computers that interact only by exchanging messages over the network, without shared memory and common clock, which appears to the user as a single coherent system. <b>Parallels</b> In a parallel system, the processors usually share common memory and one clock, whereas in a distributed system each node is independent and connected only by messages.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p>A <strong>distributed computing system</strong> is a set of independent computers that cooperate only by exchanging messages over a network, have no shared memory and no global clock, and appear to the user as a single coherent system. How it differs from a <b>parallel</b> system: in a parallel system the processors usually share memory and one clock, while in a distributed system every node is independent and connected only through messages.</p></div>
 
-  <h3>Key Features and Their Safety Cost</h3>
-  <div class="table-wrap"><div class="cap">Table 8.1 Distributed system features and security questions they raise</div>
-  <table><thead><tr><th>Property</th><th>Description</th><th>Security effects</th></tr></thead><tbody>
-    <tr><td>Sharing of resources</td><td>Files, computing power, services shared by multiple users</td><td>You need to control exactly who can access what (authorization)</td></tr>
-    <tr><td>Transparency</td><td>Location, replication, failure hidden from the user</td><td>Hidden is also hidden from control: the information remains unknown where it resides</td></tr>
-    <tr><td>Concurrency</td><td>Thousands of queries running on different nodes at the same time</td><td>Race condition: money won twice, promo code used twice</td></tr>
-    <tr><td>Scalability</td><td>Adding a new node increases power</td><td>Each new node a new attack point; it is difficult to maintain consistency in settings</td></tr>
-    <tr><td>Partial failure</td><td>Some of it's broken, some of it's working.</td><td>You have to distinguish between a Flying and a Lying node</td></tr>
-    <tr><td>No common clock</td><td>Each node clock is unique, slightly different.</td><td>Token duration, sequence of logs, replay protection is clock synchronized</td></tr>
-    <tr><td>The heterogeneity</td><td>Various OSes, languages and providers</td><td>Prisons, libraries and vulnerabilities are also diverse A single policy is difficult</td></tr>
+  <h3>Main properties and their “security price”</h3>
+  <div class="table-wrap"><div class="cap">Table 8.1. Properties of distributed systems and the security questions they raise</div>
+  <table><thead><tr><th>Feature</th><th>Contents</th><th>Consequence for security</th></tr></thead><tbody>
+    <tr><td>Resource sharing</td><td>Files, computing power and services are open to many users</td><td>Who can access what must be precisely controlled (authorization)</td></tr>
+    <tr><td>Transparency (transparency)</td><td>Location, replication and failures are hidden from the user</td><td>What is hidden is also hidden from oversight: it becomes unclear where the data is</td></tr>
+    <tr><td>Concurrency (concurrency)</td><td>Thousands of requests are executed at the same time on different nodes</td><td>Race conditions: money debited twice, a promo code used twice</td></tr>
+    <tr><td>Scalability</td><td>Capacity is increased by adding new nodes</td><td>Every new node is a new attack point; keeping settings identical is hard</td></tr>
+    <tr><td>Partial failure</td><td>One part fails while the rest keeps working</td><td>A “dead” node must be distinguished from a “lying” one</td></tr>
+    <tr><td>Absence of a global clock</td><td>Each node has its own clock, differing slightly</td><td>Token lifetime, log order and replay protection depend on clock synchronization</td></tr>
+    <tr><td>Heterogeneity</td><td>Different operating systems, languages and providers</td><td>Patches, libraries and vulnerabilities differ too — a uniform policy is difficult</td></tr>
   </tbody></table></div>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 300" role="img" aria-label="Distributed system architecture: clients, API gateways, microservices, replicas and trust boundaries">
+    <svg viewBox="0 0 720 300" role="img" aria-label="Distributed system architecture: clients, API gateway, microservices, replicas and trust boundaries">
       <defs><marker id="m08-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
       <g font-family="JetBrains Mono, monospace" font-size="11">
         <rect x="8" y="24" width="120" height="252" rx="12" fill="rgba(251,113,133,.06)" stroke="#FB7185" stroke-dasharray="6 4"/><text x="68" y="42" text-anchor="middle" fill="#FB7185">Internet</text>
         <rect x="150" y="24" width="130" height="252" rx="12" fill="rgba(251,191,36,.06)" stroke="#FBBF24" stroke-dasharray="6 4"/><text x="215" y="42" text-anchor="middle" fill="#FBBF24">Threshold</text>
-        <rect x="302" y="24" width="250" height="252" rx="12" fill="rgba(34,227,160,.06)" stroke="#22E3A0" stroke-dasharray="6 4"/><text x="427" y="42" text-anchor="middle" fill="#22E3A0">Cluster of services</text>
-        <rect x="574" y="24" width="138" height="252" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8" stroke-dasharray="6 4"/><text x="643" y="42" text-anchor="middle" fill="#38BDF8">The data (replica)</text>
+        <rect x="302" y="24" width="250" height="252" rx="12" fill="rgba(34,227,160,.06)" stroke="#22E3A0" stroke-dasharray="6 4"/><text x="427" y="42" text-anchor="middle" fill="#22E3A0">Service cluster</text>
+        <rect x="574" y="24" width="138" height="252" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8" stroke-dasharray="6 4"/><text x="643" y="42" text-anchor="middle" fill="#38BDF8">Data (replicas)</text>
         <g fill="#E6F4EF" text-anchor="middle">
           <rect x="22" y="80" width="92" height="34" rx="8" fill="#0D171C" stroke="#FB7185"/><text x="68" y="101">phone</text>
           <rect x="22" y="180" width="92" height="34" rx="8" fill="#0D171C" stroke="#FB7185"/><text x="68" y="201">browser</text>
@@ -698,45 +698,45 @@ code{color:var(--accent)}
           <rect x="440" y="66" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="488" y="86">payment</text>
           <rect x="320" y="200" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="368" y="220">balans</text>
           <rect x="440" y="200" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="488" y="220">message</text>
-          <rect x="596" y="70" width="94" height="30" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="643" y="90">DB-1 is</text>
+          <rect x="596" y="70" width="94" height="30" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="643" y="90">DB-1</text>
           <rect x="596" y="135" width="94" height="30" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="643" y="155">DB-2</text>
-          <rect x="596" y="200" width="94" height="30" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="643" y="220">DB-3 is</text>
+          <rect x="596" y="200" width="94" height="30" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="643" y="220">DB-3</text>
         </g>
         <g stroke="#7FA89C" stroke-width="1.4" fill="none" marker-end="url(#m08-ar)">
           <path d="M114 97L160 140"/><path d="M114 197L160 160"/><path d="M268 140L318 86"/><path d="M268 156L318 214"/><path d="M416 82L438 82"/><path d="M416 216L438 216"/><path d="M536 82L594 85"/><path d="M416 210C480 180 540 160 594 152"/>
         </g>
         <g stroke="#38BDF8" stroke-dasharray="3 3" fill="none"><path d="M643 100L643 133"/><path d="M643 165L643 198"/></g>
-        <g fill="#A6C3BA" font-size="10"><text x="120" y="122">TLS</text><text x="275" y="104">mTLS</text><text x="275" y="196">token</text><text x="650" y="122">and sinx.</text><text x="650" y="187">and sinx.</text></g>
-        <text x="360" y="268" text-anchor="middle" fill="#A6C3BA" font-size="10">each arrow network message: may be listened to, modified, delayed</text>
+        <g fill="#A6C3BA" font-size="10"><text x="120" y="122">TLS</text><text x="275" y="104">mTLS</text><text x="275" y="196">token</text><text x="650" y="122">sync.</text><text x="650" y="187">sync.</text></g>
+        <text x="360" y="268" text-anchor="middle" fill="#A6C3BA" font-size="10">every arrow is a network message: it can be eavesdropped, altered, delayed</text>
       </g>
     </svg>
-    <figcaption><b>Figure 8.1 is shown below.</b> Distributed payment system: each zone boundary and each arrow separate security checkpoint</figcaption>
+    <figcaption><b>Figure 8.1.</b> A distributed payment system: every zone boundary and every arrow is a separate security control point</figcaption>
   </figure>
 
-  <h3>The eight error hypothesis of distributed computing</h3>
-  <p>In the 1990s, engineers at Sun Microsystems (L. Peter Deutsch and colleagues) compiled a list of eight assumptions that programmers make unconsciously when writing distributed systems.</p>
+  <h3>The eight “fallacies” of distributed computing</h3>
+  <p>In the 1990s engineers at Sun Microsystems (L. Peter Deutsch and colleagues) compiled a list of eight assumptions that programmers unconsciously make when writing distributed systems. Each of them is a source of security holes:</p>
   <div class="grid c2">
     <div class="card"><ol style="margin:0">
-      <li>The network is secure.</li><li>The delay is zero.</li><li>The capacity is infinite.</li><li><b>The network is secure.</b></li>
+      <li>The network is reliable.</li><li>Latency is zero.</li><li>Bandwidth is infinite.</li><li><b>The network is secure.</b></li>
     </ol></div>
     <div class="card"><ol start="5" style="margin:0">
-      <li>The topology is constant.</li><li>There's one administrator.</li><li>The data transfer is free.</li><li>The network is one-sexed.</li>
+      <li>Topology does not change.</li><li>There is one administrator.</li><li>Transport cost is zero.</li><li>The network is homogeneous.</li>
     </ol></div>
   </div>
-  <p>For example, hypothesis 4 (network-safe) would result in unencrypted traffic between internal services; hypothesis 6 (single administrator) different teams setting up different settings and inadvertently breaking each other's security; hypothesis 5 a newly added node being left out of the old security rules.</p>
+  <p>For example, assumption 4 (the network is secure) leads to not encrypting traffic between internal services; assumption 6 (one administrator) leads to different teams applying different settings and unknowingly breaking each other’s protection; assumption 5 leads to a newly added node being left outside the old security rules.</p>
 
-  <h3>Basic safety requirements</h3>
-  <div class="table-wrap"><div class="cap">Table 8.2 . Security requirements for a distributed system</div>
+  <h3>Main security requirements</h3>
+  <div class="table-wrap"><div class="cap">Table 8.2. Security requirements for a distributed system</div>
   <table><thead><tr><th>Requirement</th><th>Question</th><th>Mechanism in a distributed system</th></tr></thead><tbody>
-    <tr><td>Confidentiality</td><td>Can only authorized people see the information?</td><td>TLS/mTLS, storage encryption and key management (KMS)</td></tr>
-    <tr><td>Integrity</td><td>Is the data consistent across routes and replicas?</td><td>MAC/HMAC, digital signature, hash trees and consensus</td></tr>
-    <tr><td>Availability</td><td>Will the service work when you need it?</td><td>Replication, quorum, load balancing, and DDoS protection are also included.</td></tr>
-    <tr><td>Authenticity</td><td>Is the message really from a claimed lineage?</td><td>Certificates (PKI), Kerberos, and signed tokens</td></tr>
-    <tr><td>Authorization</td><td>Is this subject authorized to do this action?</td><td>RBAC/ABAC, central policy, principle of least right</td></tr>
-    <tr><td>Accountability</td><td>Will it be proven who did what, when?</td><td>Centralized, immutable logs with NTP time synchronization</td></tr>
+    <tr><td>Confidentiality</td><td>Is the data seen only by those permitted?</td><td>TLS/mTLS, encryption at rest, key management (KMS)</td></tr>
+    <tr><td>Integrity</td><td>Has the data remained unchanged in transit and in the replicas?</td><td>MAC/HMAC, digital signature, hash trees, consensus</td></tr>
+    <tr><td>Availability</td><td>Does the service work when needed?</td><td>Replication, quorum, load balancing, DDoS protection</td></tr>
+    <tr><td>Authenticity</td><td>Is the message really from the claimed node?</td><td>Certificates (PKI), Kerberos, signed tokens</td></tr>
+    <tr><td>Authorization</td><td>Is this subject entitled to perform this action?</td><td>RBAC/ABAC, central policy, the principle of least privilege</td></tr>
+    <tr><td>Accountability (Accountability)</td><td>Can it be proven who did what and when?</td><td>Centralized, immutable logs, time synchronization (NTP)</td></tr>
   </tbody></table></div>
 
-  <div class="callout info"><span class="ct">Related to parallel computing</span><p>Distributed is not only a problem, it's also a defense mechanism. SIEM collects terabytes of logs per day and cannot analyze them on a single server Logs are fragmented into chunks that can be shared across dozens of nodes. <b>parallel to</b> And the attackers also use parallelism, where a botnet is mapping thousands of endpoints at once, so it's important to have that same level of protection.</p></div>
+  <div class="callout info"><span class="ct">Connection with parallel computing</span><p>Being distributed is not only a problem but also a weapon of defence. A SIEM that collects terabytes of logs a day cannot analyze them on one server — the logs are split into parts and processed in <b>parallel</b> on dozens of nodes (map-reduce). At the same time the attacker also uses parallelism: a botnet cracks passwords from thousands of nodes at once. That is why the defence must be “on the same scale”.</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 8.1"><script type="application/json">
   [{"s":"Distributed system nodes typically share memory and a common clock.","a":false,"e":"Instead, the nodes are independent but communicate with each other and have slightly different clocks."},
@@ -746,30 +746,30 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="The problems of the CIA" data-sub="Topic 8.2">
-  <h2>Confidentiality, integrity and availability issues in distributed computing systems</h2>
-  <p class="lead-p">On a single server, the CIA triad has three distinct functions. In a distributed system they all interact: you make more copies to increase availability; it increases privacy risk; you enhance consistency; it decreases availability.</p>
+<section class="sec" data-toc="CIA problems" data-sub="Topic 8.2">
+  <h2>Problems of ensuring confidentiality, integrity and availability in distributed computing systems</h2>
+  <p class="lead-p">On a single server the CIA triad is three separate tasks. In a distributed system they “pull against” each other: to raise availability you add copies — the confidentiality risk grows; you strengthen consistency — availability drops.</p>
 
   <div class="grid c3">
-    <div class="feature"><div class="ic">C from</div><h4>Confidentiality issues</h4><p>Data is constantly moving between nodes; every replica, backup and cache has a breaking point; encryption keys must be securely distributed to hundreds of nodes; logs leave confidential information behind.</p></div>
-    <div class="feature"><div class="ic">I to</div><h4>Problems of goodness</h4><p>Message in transit modification (MITM); replicas that are different from each other; broken node false response (Byzantine error); concurrent record collision.</p></div>
-    <div class="feature"><div class="ic">The</div><h4>Availability issues</h4><p>DDoS; network split; single weak point (SPOF) that stops the entire chain; cascading failure one slow service consumes resources of others.</p></div>
+    <div class="feature"><div class="ic">C from</div><h4>Confidentiality problems</h4><p>Data is constantly moving between nodes; every replica, backup and cache is a leak point; encryption keys must be distributed securely to hundreds of nodes; sensitive data is left behind in logs.</p></div>
+    <div class="feature"><div class="ic">I to</div><h4>Integrity problems</h4><p>A message altered in transit (MITM); replicas diverging from each other; a compromised node giving fake answers (Byzantine fault); conflicting concurrent writes.</p></div>
+    <div class="feature"><div class="ic">The</div><h4>Availability problems</h4><p>DDoS; network partition; one weak link (SPOF) stopping the whole chain; cascading failure — one slow service ties up the resources of others.</p></div>
   </div>
 
-  <h3>Replication and quorum: R + W &gt; and N</h3>
-  <p>Save the data in N replicas. Write is considered successful when W replica confirms and read if R replica responds. If <b>R + W &gt; N</b> This is the idea of an adjustable quorum, used in systems such as Amazon Dynamo (2007) and Apache Cassandra.</p>
-  <div class="table-wrap"><div class="cap">Table 8.3 Quorum settings for N = 3</div>
-  <table><thead><tr><th>W is</th><th>R is</th><th>R + W &gt; What?</th><th>Result</th></tr></thead><tbody>
-    <tr><td>1</td><td>1</td><td>no</td><td>Fastest, but can read outdated data</td></tr>
-    <tr><td>2</td><td>2</td><td>ha</td><td>Balance: read and write will work even if one node is removed</td></tr>
-    <tr><td>3</td><td>1</td><td>ha</td><td>Fast read, but stops writing if one node is removed (availability decreases)</td></tr>
+  <h3>Replication and quorum: R + W &gt; N</h3>
+  <p>Let the data be stored in N replicas. A write succeeds when W replicas confirm it, and a read when R replicas respond. If <b>R + W &gt; N</b>, the set of replicas read is bound to intersect the set written — so the read sees the latest write. This is the idea of the tunable quorum used in systems such as Amazon Dynamo (2007) and Apache Cassandra.</p>
+  <div class="table-wrap"><div class="cap">Table 8.3. Quorum settings for N = 3</div>
+  <table><thead><tr><th>W is</th><th>R is</th><th>R + W &gt; N?</th><th>Result</th></tr></thead><tbody>
+    <tr><td>1</td><td>1</td><td>no</td><td>Fastest, but stale data may be read</td></tr>
+    <tr><td>2</td><td>2</td><td>ha</td><td>Balanced: writing and reading work even if one node is down</td></tr>
+    <tr><td>3</td><td>1</td><td>ha</td><td>Reads are fast, but writing stops if one node is down (availability drops)</td></tr>
   </tbody></table></div>
 
-  <h3>Byzantine errors: n ≥ 3f + 1</h3>
-  <p>In 1982, L. Lamport, R. Shostak and M. Piz described the "problem of Byzantine generals": how do loyalists arrive when some generals are traitors and send different messages to different generals? <b>and f</b> to withstand a betrayal of at least <b>3f + 1</b> This is why protocols like PBFT can handle 1 broken node with 4 nodes, 2 broken nodes with 7 nodes.</p>
+  <h3>Byzantine faults: n ≥ 3f + 1</h3>
+  <p>In 1982 L. Lamport, R. Shostak and M. Pease described the “Byzantine Generals Problem”: if some generals are traitors and send different messages to different generals, how do the loyal ones agree? The proven result: with unsigned messages, tolerating <b>f</b> traitors requires at least <b>3f + 1</b> participants. That is why protocols such as PBFT tolerate 1 compromised node with 4 nodes and 2 with 7 nodes. For simple crash faults a majority vote — 2f + 1 nodes — is enough (Raft, Paxos).</p>
 
   <h3>Interactive: quorum and Byzantine simulator</h3>
-  <p>There are N replicas below. Click the bottom to change position: <b>healthy</b> → <b>off</b> → <b>Byzantine</b> (false answer) Then click Write and Read several times. Because of network latency, the write will only reach random node W, while the read will get a response from random node R. If you turn on Signature Checker, each recording is signed with HMAC and the false reply is discarded.</p>
+  <p>Below are N replicas. Click a node to change its state: <b>healthy</b> → <b>down</b> → <b>Byzantine</b> (answers falsely). Then press “Write” and “Read” several times. Because of network delays a write reaches only W random nodes, and a read receives answers from R random nodes. If “Signature check” is enabled, every write is signed with HMAC and the fake answer is discarded.</p>
   <div class="card" id="m08-kv">
     <style>
       #m08-kv .m08-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:6px 0}
@@ -792,9 +792,9 @@ code{color:var(--accent)}
     <h4 style="margin-top:0">:ik-server: Replicas, quorum and false knot</h4>
     <div class="m08-row">
       <label>N = number <b class="m08-vn">5</b> <input type="range" min="3" max="9" value="5" class="m08-sn" aria-label="Number of replicas"></label>
-      <label>W = <b class="m08-vw">3</b> <input type="range" min="1" max="5" value="3" class="m08-sw" aria-label="Quorum of writers"></label>
-      <label>R is <b class="m08-vr">3</b> <input type="range" min="1" max="5" value="3" class="m08-sr" aria-label="Quorum of readers"></label>
-      <label><input type="checkbox" class="m08-sig"> Signature checking (HMAC)</label>
+      <label>W = <b class="m08-vw">3</b> <input type="range" min="1" max="5" value="3" class="m08-sw" aria-label="Write quorum"></label>
+      <label>R is <b class="m08-vr">3</b> <input type="range" min="1" max="5" value="3" class="m08-sr" aria-label="Read quorum"></label>
+      <label><input type="checkbox" class="m08-sig"> Signature check (HMAC)</label>
     </div>
     <div class="m08-nodes"></div>
     <div class="m08-row">
@@ -865,17 +865,17 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <div class="w-trials" data-title="Experience in the simulator"><script type="application/json">
+  <div class="w-trials" data-title="Experiment in the simulator"><script type="application/json">
   [{"t":"Kvorum yetmasa","task":"<p>N = 5, W = 1, R = 1. Uch marta «Yozish», so‘ng «20 marta o‘qish»ni bosing.</p>","predict":{"q":"Nima kuzatiladi?","o":["Multiple readings return an outdated value","All read correct","Rejected recording","All readings are false"],"a":0},"result":"Usually more than 20 OLD PEOPLE.","why":"R + W = 2 ≤ 5: o‘qilgan tugun so‘nggi yozuvni olmagan bo‘lishi ehtimoli katta. Ma’lumot «yo‘qolmagan», lekin izchillik buzilgan — bank balansida bu ikki marta pul yechishga olib kelishi mumkin."},
    {"t":"If the quorum condition is met","task":"<p>Endi W = 3, R = 3 qiling, «Yozish» va «20 marta o‘qish».</p>","predict":{"q":"How many readings are out of date?","o":["0","Taxminan yarmi","Hammasi","Faqat 1–2 ta"],"a":0},"result":"All readings are OFF.","why":"3 + 3 = 6 &gt; 5: har qanday 3 ta o‘qilgan tugun 3 ta yozilgan tugun bilan kamida bittada kesishadi, eng katta versiya esa so‘nggisi."},
    {"t":"Yolg‘onchi tugun","task":"<p>Double-click R2 to switch it to Byzantine mode. Signature check is open. Write, then Read 20 times.</p>","predict":{"q":"Nima bo‘ladi?","o":["SOXTA gains value each time R2 logs in","Nothing changes","Rejected recording","Only outdated values"],"a":0},"result":"A lot of SOXTA results.","why":"The Byzantine node claimed a very large version number and the newest version wins rule selected it."},
    {"t":"A signature is helpful","task":"<p>In the same situation, turn on HMAC and read it again 20 times.</p>","predict":{"q":"Soxta o‘qishlar?","o":["0 ga tushadi","O‘zgarmaydi","Ko‘payadi","All are rejected"],"a":0},"result":"LATER results are lost.","why":"Yozuvni faqat kalitga ega yozuvchi imzolaydi; buzilgan replika to‘g‘ri imzo yasay olmaydi, shuning uchun uning javobi tashlanadi. Kriptografik yaxlitlik + kvorum birgalikda ishlaydi. Ba’zan bitta-ikkita ESKIRGAN natija chiqishi mumkin: tashlangan javob kvorumni amalda kichraytiradi — shuning uchun BFT tizimlarda kvorumlar kattaroq olinadi (masalan, 3f + 1 tugundan 2f + 1 ta javob). (Bu yerda yozuvchi ishonchli deb faraz qilingan; to‘liq BFT protokollar yozuvchini ham tekshiradi.)"}]
   </script></div>
 
-  <h3>Calculate the availability: k-of-n system</h3>
-  <p>Let each node run independently with probability p. The system runs if there are at least k nodes running, in which case the existence is calculated by a binomial distribution:</p>
-  <div class="callout note"><span class="ct">Formula</span><p>A = Σ<sub>i=k..n</sub> C ((n, i) · p<sup>and</sup> · (1 − p)<sup>n − i</sup>; &nbsp; annual outage ≈ (1 − A) × 8760 hours. The independence assumption is important: if all the replicas are in a single data center or a single vulnerable library, they will collapse together and real availability will be much lower than the formula indicates.</p></div>
-  <div class="w-py" id="py-1" data-title="The k-of-n availability calculator" data-stdin="3\n2\n0.99" data-rows="12" data-desc="Input: n (number of replicas), k (minimum number that must work), p (presence of a single node, e.g., 0.99). Output: Capacity: X% (4 rooms) and Annual outage: Y hours (2 rooms).">
+  <h3>Calculating availability: a k-of-n system</h3>
+  <p>Let each node work independently with probability p. The system works if at least k nodes work. Then availability is calculated with the binomial distribution:</p>
+  <div class="callout note"><span class="ct">Formula</span><p>A = Σ<sub>i=k..n</sub> C(n, i) · p<sup>i</sup> · (1 − p)<sup>n − i</sup>; &nbsp; yearly downtime ≈ (1 − A) × 8760 hours. The independence assumption matters: if all replicas are in one data center or depend on one weak library, they “fall” together and real availability is far lower than the formula shows.</p></div>
+  <div class="w-py" id="py-1" data-title="k-of-n availability calculator" data-stdin="3\n2\n0.99" data-rows="12" data-desc="Input: n (number of replicas), k (the minimum number that must be working), p (availability of one node, e.g. 0.99). Output: «Mavjudlik: X%» (4 decimals) and «Yillik to‘xtash: Y soat» (2 decimals).">
   <script type="text/plain" class="kod">
 from math import comb
 n = int(input())
@@ -893,11 +893,11 @@ A = sum(comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k, n + 1))
 print(f"Mavjudlik: {A * 100:.4f}%")
 print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
   </script></div>
-  <div class="callout warn"><span class="ct">Attention</span><p>Test 4: from 4 tubers <b>all of them</b> if it is not supposed to work (e.g., the data has been split into 4 pieces and there are no copies), the system is worse than a single server! Sharing does not automatically increase availability <b>excess</b> It increases redundancy.</p></div>
+  <div class="callout warn"><span class="ct">Attention</span><p>Test 4: if <b>all</b> 4 of 4 nodes must work (for example, the data is split into 4 parts with no copies), the system is even worse than a single server! Distribution does not raise availability by itself — <b>redundancy</b> (redundancy) does.</p></div>
 
-  <h3>Parallel verification of replica integrity</h3>
-  <p>Is the replica in two data centers identical? It's expensive to send and compare entire terabytes of data. <b>hash tree</b> It uses the idea of data being broken down into blocks, each block having a hash. <b>parallel to</b> If the roots match, nothing is sent; if they don't, only different blocks are synchronized.</p>
-  <div class="w-py" id="py-2" data-title="Anti-entropy: finding the different blocks" data-stdin="4\nalfa\nbeta\ngamma\ndelta\nalfa\nbeta\nGAMMA\ndelta" data-rows="18" data-desc="Input: n, then the n blocks of replica A, then the n blocks of replica B. Compute the SHA-256 hash of each block with map() (a step that can run in parallel). Root = SHA-256(all block hashes concatenated in order). If the roots are equal, print «Ildiz xeshlari mos: replikalar bir xil», otherwise «Ildiz xeshlari farq qiladi», «Farqli bloklar: i j …» (from 1) and «Yuboriladi: m/n blok».">
+  <h3>Checking replica integrity in parallel</h3>
+  <p>Are the replicas in two data centers identical? Sending terabytes of data in full to compare them is expensive. Systems such as Dynamo and Cassandra use the idea of a <b>hash tree (Merkle tree)</b>: the data is split into blocks, the hash of each block is computed in <b>parallel</b> (the blocks do not depend on each other — an ideally parallel problem), then a root hash is built from the hashes. If the roots match, nothing is sent; if not, only the differing blocks are synchronized.</p>
+  <div class="w-py" id="py-2" data-title="Anti-entropy: finding differing blocks" data-stdin="4\nalfa\nbeta\ngamma\ndelta\nalfa\nbeta\nGAMMA\ndelta" data-rows="18" data-desc="Input: n, then the n blocks of replica A, then the n blocks of replica B. Compute the SHA-256 hash of each block with map() (a step that can run in parallel). Root = SHA-256(all block hashes concatenated in order). If the roots are equal, print «Ildiz xeshlari mos: replikalar bir xil», otherwise «Ildiz xeshlari farq qiladi», «Farqli bloklar: i j …» (from 1) and «Yuboriladi: m/n blok».">
   <script type="text/plain" class="kod">
 import hashlib
 n = int(input())
@@ -933,22 +933,22 @@ else:
 </section>
 
 <section class="sec" data-toc="Authentication and sessions" data-sub="Topic 8.3">
-  <h2>Problems with authentication, session management, access control and secure communication</h2>
-  <p class="lead-p">You log in to one site, and it remembers you. In a distributed system, your "logged-in" status is transmitted between dozens of services. Each transmission represents an opportunity for theft, counterfeiting or reuse.</p>
+  <h2>Problems related to authentication, session management, access control and secure communication</h2>
+  <p class="lead-p">You log in on one site — it remembers you. In a distributed system dozens of services pass your “remembered” state to one another. Every hand-over is an opportunity to steal, forge or reuse it.</p>
 
-  <div class="table-wrap"><div class="cap">Table 8.4 Four areas: common problems and solutions</div>
-  <table><thead><tr><th>Field</th><th>Distributed system-specific problem</th><th>Main countermeasure</th></tr></thead><tbody>
-    <tr><td>Authentication</td><td>Each service has multiple login passwords; services do not recognize each other; service account passwords remain in configuration files</td><td>Central identification provider (SSO: OIDC/SAML), Kerberos, mTLS and short-term certificates for services, MFA</td></tr>
-    <tr><td>Sessions</td><td>In which node is the session stored? Revocation is difficult if a token is stolen; due to time differences, expiration checks are incorrect</td><td>Short-term access token + revolving refresh token, central session storage or cancellation list, binding of the token to a key (DPoP, mTLS-bound)</td></tr>
-    <tr><td>Access control is</td><td>The policy is different for each service; chalkash wakili (confused deputy): the service fulfills a user request with its broad authority</td><td>Central policy engine, RBAC/ABAC <code>aud</code> and <code>scope</code> the minimum number of</td></tr>
-    <tr><td>Secure connection</td><td>Internal traffic is not encrypted; certificates expire; MITM</td><td>TLS 1.3 / mTLS all over the place (service mesh), automatically converting certificates , message-level signing</td></tr>
+  <div class="table-wrap"><div class="cap">Table 8.4. Four areas: typical problems and solutions</div>
+  <table><thead><tr><th>Field</th><th>Problem specific to distributed systems</th><th>Main measure</th></tr></thead><tbody>
+    <tr><td>Authentication</td><td>A separate login for every service multiplies passwords; services do not recognize each other; service account passwords remain in configuration files</td><td>Central identity provider (SSO: OIDC/SAML), Kerberos, mTLS and short-lived certificates for services, MFA</td></tr>
+    <tr><td>Sessions</td><td>On which node is the session stored? If a token is stolen, revoking it (revocation) is hard; because of clock differences expiry is checked incorrectly</td><td>Short-lived access token + rotating refresh token, central session store or revocation list, binding the token to a key (DPoP, mTLS-bound)</td></tr>
+    <tr><td>Access control</td><td>The policy differs from service to service; the “confused deputy”: a service executes a user’s request with its own broad rights</td><td>Central policy (policy engine), RBAC/ABAC, checking the <code>aud</code> and <code>scope</code> in the token, least privilege</td></tr>
+    <tr><td>Secure communication</td><td>Internal traffic is unencrypted; certificates expire; MITM</td><td>TLS 1.3 / mTLS everywhere (service mesh), automatic certificate rotation, message-level signatures</td></tr>
   </tbody></table></div>
 
-  <h3>Kerberos and token: central trust</h3>
-  <p>Created at MIT in the 1980s <b>The Kerberos</b> Authenticates a distributed network without sending the password over the network: the user receives a temporary ticket from the Key Distribution Center (KDC) and presents this ticket to services. Windows Active Directory domains still use Kerberos. Kerberos requires strict time synchronization (usually up to 5 minutes difference allowed) this is a practical version of the problem of no common clock.</p>
-  <p>It ' s the same idea in modern webs and microservices <b>signed token</b> Authentication services sign the token, while other services only provide signature, duration and intended recipient (<code>aud</code>The advantage is that you don't have to go to the central database (it will be scaled).</p>
+  <h3>Kerberos and tokens: central trust</h3>
+  <p><b>Kerberos</b>, created at MIT in the 1980s, authenticates in a distributed network without sending the password over the network: the user obtains a temporary “ticket” from the key distribution center (KDC) and presents this ticket to services. Windows Active Directory domains still use Kerberos today. Kerberos requires strict time synchronization (a difference of up to 5 minutes is usually allowed) — a practical manifestation of the “no global clock” problem.</p>
+  <p>In the modern web and microservices the same idea is implemented with a <b>signed token</b>: the authentication service signs the token, and other services check only the signature, the expiry and the intended audience (<code>aud</code>). The advantage is that no call to a central database is needed (it scales). The drawback is that it is hard to “take back” a token before it expires.</p>
 
-  <div class="w-py" id="py-3" data-title="Verify signed token" data-stdin="k1\n1600\n4\naziz.admin.1700.238c68bf2146bbcd\naziz.admin.1700.efae1f61b4096681\nmalika.user.1500.b205b6bbfa75d777\nbuzuq-token" data-rows="20" data-desc="Token: user.rol.duration.signature, signature = HMAC-SHA256{key, user.roll.duration) the first 16 characters of hexadecimal representation. input: key, current time (integer), m, then m tokens. for each one: number of bits is not 4 → RAD: format; signature does not match → RAD otherwise OK user role. Check the signature against hmac.compare_digest">
+  <div class="w-py" id="py-3" data-title="Verifying a signed token" data-stdin="k1\n1600\n4\naziz.admin.1700.238c68bf2146bbcd\naziz.admin.1700.efae1f61b4096681\nmalika.user.1500.b205b6bbfa75d777\nbuzuq-token" data-rows="20" data-desc="Token: «foydalanuvchi.rol.muddat.imzo» (user.role.expiry.signature), where imzo = the first 16 characters of the hex form of HMAC-SHA256(key, «foydalanuvchi.rol.muddat»). Input: key, current time (integer), m, then m tokens. For each: number of parts is not 4 → «RAD: format»; signature does not match → «RAD: imzo»; muddat ≤ current time → «RAD: muddat»; otherwise «OK foydalanuvchi rol». Compare the signature with hmac.compare_digest.">
   <script type="text/plain" class="kod">
 import hmac, hashlib
 kalit = input()
@@ -979,11 +979,11 @@ for _ in range(m):
     else:
         print("OK", user, rol)
   </script></div>
-  <div class="callout tip"><span class="ct">Why compare_digest?</span><p>Regularly <code>==</code> stops at the first differential; by measuring response time millions of times (a distributed botnet can do this in parallel), an attacker could find a signature mark that <b>side channel attack over time</b> (timing attack) <code>hmac.compare_digest</code> And in line 2, the attacker saw that he had "transferred" a normal user's signature to his admin role, so it covered his admin role as well.</p></div>
+  <div class="callout tip"><span class="ct">Why compare_digest?</span><p>An ordinary <code>==</code> stops at the first differing character; by measuring the response time millions of times (a distributed botnet can do this in parallel), an attacker can find the signature character by character — this is a <b>timing side-channel attack</b> (timing attack). <code>hmac.compare_digest</code> always takes the same time. In line 2 the attacker tried to “transfer” an ordinary user’s signature to the admin role — the signature covers the role too, so the forgery was caught.</p></div>
 
-  <h3>Distributed rate limit: stealth of a parallel attack</h3>
-  <p>Simple password protection Block after 5 failed attempts. But if the login service works on 4 nodes and each node has its own <b>local name</b> The load balancer distributes the requests to the nodes, and the attacker gets four times as many attempts. <b>common</b> (e.g., in a central cache service, with atomic magnification) which leads to the problem of synchronization and race state (the subject of independent work).</p>
-  <div class="w-py" id="py-4" data-title="Local and Global Calculator" data-stdin="4\n5\n1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4" data-rows="14" data-desc="Input: K (number of nodes), L (limit), followed by which node in the sequence has been attempted (1..K). In local mode, each node passes its counter to L; in global mode, the common counter passes it to L. Local: X attempt passed, Global: Y attempt passed, and Attacker gain: X - Y">
+  <h3>Distributed rate limiting: the cunning of a parallel attack</h3>
+  <p>A simple defence against password guessing is “block after 5 failed attempts”. But what if the login service runs on 4 nodes and each node keeps its own <b>local</b> counter? The load balancer spreads requests across the nodes and the attacker gets 4 times as many attempts. The counter must be <b>shared</b> (for example, in a central cache service with atomic increment) — and that leads to the problem of synchronization and race conditions (an independent work topic).</p>
+  <div class="w-py" id="py-4" data-title="Local and global counters" data-stdin="4\n5\n1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4" data-rows="14" data-desc="Input: K (number of nodes), L (limit), then on one line which node each attempt hit (1..K). In local mode each node lets through up to L with its own counter; in global mode a shared counter lets through up to L. Output «Lokal: X urinish o‘tdi», «Global: Y urinish o‘tdi», «Hujumchi foydasi: X - Y».">
   <script type="text/plain" class="kod">
 K = int(input())
 L = int(input())
@@ -1006,8 +1006,8 @@ print(f"Global: {otdi_g} urinish o‘tdi")
 print("Hujumchi foydasi:", otdi_l - otdi_g)
   </script></div>
 
-  <h3>Interactive: attack and defense matrix</h3>
-  <p>A distributed application is being attacked in six typical ways. <b>completely blocked</b>, of which only <b>softening</b> and which one <b>open</b> Each small action adds cost and complexity, so try to maximize the impact with as few actions as possible.</p>
+  <h3>Interactive: attack and defence matrix</h3>
+  <p>A distributed application is facing six typical attacks. Switch countermeasures on and off and watch which attack is <b>fully blocked</b>, which is only <b>mitigated</b> and which stays <b>open</b>. Each measure, however small, adds cost and complexity — try to get the widest coverage with the fewest measures.</p>
   <div class="card" id="m08-ss">
     <style>
       #m08-ss .m08-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}
@@ -1051,26 +1051,26 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
     draw();
   })();
   </script>
-  <div class="w-quiz" data-title="Analyze the Situation"><script type="application/json">
+  <div class="w-quiz" data-title="Analyze the situation"><script type="application/json">
   [{"q":"The Buyurtma service took the user's token and asked for other user information from the Ombor service with its extensive service account.","o":["Confused deputy Access control issue","Replay hujumi","DDoS","Steganografiya"],"a":0,"e":"The service has misused its privilege on behalf of the user. Solution Pass the user context (token exchange, scope) to the end and verify at each stage."},
    {"q":"The two servers have a time difference of 7 minutes, and Kerberos is rejecting tickets.","o":["Time out of sync exceeded allowable difference","Parol noto‘g‘ri","Certificate expired","DNS xatosi"],"a":0,"e":"Kerberos replay himoyasi uchun vaqt belgilaridan foydalanadi; odatiy ruxsat etilgan farq — 5 daqiqa. Yechim — NTP orqali sinxronlash."},
    {"q":"Traffic between microservices is not encrypted on the intranet.","o":["«Tarmoq xavfsiz»","Delay is zero","«Topologiya o‘zgarmaydi»","Capacity is unlimited"],"a":0,"e":"If an attacker is able to enter the perimeter, they can easily listen in on unencrypted internal traffic."}]
   </script></div>
 </section>
 
-<section class="sec" data-toc="Prospective directions" data-sub="Topic 8.4">
-  <h2>Prospective directions of ensuring information security in distributed , cloud and other modern computing environments</h2>
-  <p class="lead-p">The perimeter model has been eroded in the age of cloud, remote work and microservices: there is no such thing as an "in-between", so security moves to the data itself, every request, and even computation.</p>
-  <div class="table-wrap"><div class="cap">Table 8.5: Prospects for growth</div>
-  <table><thead><tr><th>Field of study</th><th>Idea</th><th>Relation to parallel / distributed computing</th></tr></thead><tbody>
-    <tr><td><b>Zero Trust is</b> (NIST SP 800-207) This is the</td><td>Each request is separately authenticated and authorized; network location does not provide trust; micro-segmentation</td><td>Policy decision policy mechanisms must be distributed and scalable at each request</td></tr>
-    <tr><td><b>Confidential calculation</b></td><td>The data is encrypted in a hardware-protected enclave (TEE: Intel SGX, AMD SEV, ARM CCA) even during processing</td><td>Cloud provider administrator cannot read memory Secure parallel computing on unrelated nodes</td></tr>
-    <tr><td><b>Homomorphic encryption</b></td><td>Calculation over encrypted data without opening it (complete homomorphic schema K. Gentry, 2009)</td><td>Very hard computing: GPUs and parallel accelerators are actively being researched for practical speed</td></tr>
-    <tr><td><b>Secure multi-party computing (MPC)</b></td><td>Multiple organizations calculate aggregate scores without disclosing their data</td><td>Naturally distributed protocol: nodes exchange only encrypted portions</td></tr>
-    <tr><td><b>Federated training</b></td><td>The model is read where the data is, only parameters are sent to the center</td><td>Parallel training on thousands of devices; new threat Infected updates</td></tr>
-    <tr><td><b>Postquantized cryptography</b></td><td>Algorithms that are resilient to quantum computing; NIST has published FIPS 203, 204, 205 standards (ML-KEM, ML-DSA, SLH-DSA) in August 2024</td><td>Larger keys and signatures Replacing TLS/mTLS in hundreds of nodes is a massive migration task</td></tr>
-    <tr><td><b>SOC based on SI</b></td><td>Detecting anomalies with machine learning, automatic response (SOAR)</td><td>Parallel analysis of the flow of logs in real time on distributed systems (such as Kafka, Spark)</td></tr>
-    <tr><td><b>Supply Chain Security</b></td><td>Check for SBOMs, signed builds, and dependencies</td><td>A vulnerability in one library can spread to thousands of systems (Log4Shell, CVE-2021-44228, December 2021 is a good example)</td></tr>
+<section class="sec" data-toc="Promising directions" data-sub="Topic 8.4">
+  <h2>Promising directions for information security in distributed, cloud and other modern computing environments</h2>
+  <p class="lead-p">The perimeter (“castle wall”) model has crumbled in the age of cloud, remote work and microservices: there is no such place as “inside” any more. That is why security is “moving” to the data itself, to every request and even to the computation process.</p>
+  <div class="table-wrap"><div class="cap">Table 8.5. Promising directions</div>
+  <table><thead><tr><th>Area</th><th>Idea</th><th>Link with parallel / distributed computing</th></tr></thead><tbody>
+    <tr><td><b>Zero Trust</b> (NIST SP 800-207)</td><td>Every request is authenticated and authorized separately; location on the network grants no trust; micro-segmentation</td><td>A policy decision on every request — the policy engines must be distributed and scalable</td></tr>
+    <tr><td><b>Confidential computing</b></td><td>Data stays encrypted even while being processed, in a hardware-protected enclave (TEE: Intel SGX, AMD SEV, ARM CCA)</td><td>Even the cloud provider’s administrator cannot read the memory — safe parallel computing on other people’s nodes</td></tr>
+    <tr><td><b>Homomorphic encryption</b></td><td>Computing on encrypted data without decrypting it (fully homomorphic scheme — C. Gentry, 2009)</td><td>Very heavy computation: GPUs and parallel accelerators are being actively researched to reach practical speeds</td></tr>
+    <tr><td><b>Secure multi-party computation (MPC)</b></td><td>Several organizations compute a joint result without revealing their own data</td><td>A naturally distributed protocol: nodes exchange only encrypted shares</td></tr>
+    <tr><td><b>Federated learning</b></td><td>The model is trained where the data is, and only parameters are sent to the center</td><td>Parallel training on thousands of devices; a new risk — “poisoned” updates</td></tr>
+    <tr><td><b>Post-quantum cryptography</b></td><td>Algorithms resistant to quantum computers; in August 2024 NIST published the FIPS 203, 204, 205 standards (ML-KEM, ML-DSA, SLH-DSA)</td><td>Keys and signatures are larger — replacing TLS/mTLS on hundreds of nodes is a huge migration task</td></tr>
+    <tr><td><b>AI-based SOC</b></td><td>Anomaly detection with machine learning, automated response (SOAR)</td><td>Parallel real-time analysis of log streams in distributed systems (such as Kafka, Spark)</td></tr>
+    <tr><td><b>Supply chain security</b></td><td>SBOM, signed builds, dependency checking</td><td>A vulnerability in one library spreads to thousands of systems (Log4Shell of December 2021, CVE-2021-44228, is a clear example)</td></tr>
   </tbody></table></div>
 
   <div class="callout info"><span class="ct">The Uzbekistan context</span><p>The Law “On Cybersecurity” (2022) sets general requirements such as protecting cybersecurity entities and critical information infrastructure facilities and responding to cyber incidents. When designing cloud and distributed services, such legal requirements (as well as personal data legislation) are considered alongside technical ones — this topic was covered in detail in Lecture 7 and continues in Lecture 9 on the federated cloud.</p></div>
@@ -1079,7 +1079,7 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
   [["The attacker hacked in via VPN, giving everyone free access to the server.","Zero Trust and micro-segmentation"],["The cloud administrator can view the client ' s data in memory","Confidential computing (TEE enclave)"],["Two banks try to find common fraudsters without disclosing their clients","Secure multi-party computing (MPC)"],["You need to compute statistics on encrypted medical data","Gomomorf shifrlash"],["The quantum computer of the future could unlock today ' s recorded traffic","Post-quantum cryptography (ML-KEM) is used"],["We don &amp; apos; t know which of our systems has the vulnerability in this library .","SBOM and Supply Chain Control"]]
   </script></div>
 
-  <div class="w-order" data-title="How is a Zero Trust request investigated?" data-desc="Repeat the steps from request to permission."><script type="application/json">
+  <div class="w-order" data-title="How is a request checked under Zero Trust?" data-desc="Arrange the steps from the arrival of the request to the granting of permission."><script type="application/json">
   ["Request is coming (user + device + resource)","Identification is confirmed (SSO + MFA)","The condition of the installation is checked (buildings, EDR)","The policy mechanism makes decisions based on context (role, time, place, level of risk)","Only necessary resources are allowed, for a short period of time.","Behavior is monitored and logged during the session"]
   </script></div>
 </section>
@@ -1087,25 +1087,25 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Internal network Secure, does not require encryption</td><td>An attacker who has crossed the perimeter reads and modifies all traffic</td><td>mTLS is everywhere, Zero Trust</td></tr>
-    <tr><td>Increase the number of replicas and assume that availability increases automatically</td><td>All replicas in one zone One power outage turns them all off</td><td>Independent fault zones (different data centers, different providers)</td></tr>
-    <tr><td>Adjusting the quorum to crash error only and ignoring a broken node</td><td>One false replica spreads false data</td><td>Cryptographic signature/MAC, BFT protocols (n ≥ 3f + 1) is also supported</td></tr>
-    <tr><td>Long-term (one month, one year) tokens</td><td>The stolen token is valid for a long time, cannot be revoked</td><td>A short access token + refresh rotation + list of cancellations</td></tr>
-    <tr><td>Local rate limit at each node</td><td>The attacker gets K times as many attempts</td><td>General atomic counter or sticky routing</td></tr>
-    <tr><td>In the Token <code>aud</code> not check</td><td>Token assigned to one service will work for another</td><td>Each service will only accept its own token</td></tr>
-    <tr><td>Do not synchronize clocks</td><td>Tokens are incorrectly rejected or assumed to be expired, logs messy</td><td>UTC time stamps in NTP, logs</td></tr>
+    <tr><td>“The internal network is safe, encryption is not necessary”</td><td>An attacker who has passed the perimeter reads and alters all traffic</td><td>mTLS everywhere, Zero Trust</td></tr>
+    <tr><td>Thinking that availability rises automatically by increasing the number of replicas</td><td>All replicas in one zone — a single power cut takes them all down</td><td>Independent failure zones (different data centers, different providers)</td></tr>
+    <tr><td>Tuning the quorum only to crash faults and ignoring compromised nodes</td><td>One lying replica spreads fake data</td><td>Cryptographic signature/MAC, BFT protocols (n ≥ 3f + 1)</td></tr>
+    <tr><td>Long-lived (a month, a year) tokens</td><td>A stolen token works for a long time and cannot be revoked</td><td>Short access token + refresh rotation + revocation list</td></tr>
+    <tr><td>A local rate limit on every node</td><td>The attacker gets K times as many attempts</td><td>A shared atomic counter or “sticky” routing</td></tr>
+    <tr><td>Not checking the <code>aud</code> in the token</td><td>A token issued for one service works in another</td><td>Each service accepts only tokens intended for it</td></tr>
+    <tr><td>Not synchronizing clocks</td><td>Tokens are wrongly rejected or expired ones are accepted, logs are in disorder</td><td>NTP, UTC timestamps in logs</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>Distributed system: independent nodes + only messaging + no common clock; a single system from the outside.</li>
-    <li>Each of the properties (transparency, parallelism, scaling, partial failure) raises its own security question.</li>
-    <li>Quorum is R + W &gt; N read sees the last entry; Byzantine errors to n ≥ 3f + 1 and signatures.</li>
-    <li>It's the overallocation of availability, not the distribution itself; independent fault zones are required.</li>
-    <li>Session/token: short term, signature, audit, keyed in, canceled; rate limit global.</li>
-    <li>The future: Zero Trust, TEE, homomorphic encryption, MPC, post-quantum cryptography and SOCs powered by AI.</li>
+    <li>Distributed system: independent nodes + only message exchange + no global clock; a single system from outside.</li>
+    <li>Each of the properties (transparency, concurrency, scale, partial failure) raises its own security question.</li>
+    <li>Quorum: R + W &gt; N — a read sees the latest write; against Byzantine faults — n ≥ 3f + 1 and signatures.</li>
+    <li>Redundancy raises availability, not distribution itself; independent failure zones are essential.</li>
+    <li>Session/token: short lifetime, signature, aud, binding to a key, revocation; rate limit — global.</li>
+    <li>The future: Zero Trust, TEE, homomorphic encryption, MPC, post-quantum cryptography, AI-based SOC.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-karta:</span><b>Payment app</b>The balance is in several replicas; to avoid deducting twice, writes are protected by a quorum and a transaction.</div>
@@ -1140,53 +1140,53 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Describe a distributed computing system and how it differs from parallel systems.</summary><p>A collection of independent computers that only communicate with each other, without shared memory or clock; it appears to the user as a single system. In parallel (SMP) systems, processors typically share common memory and clock.</p></details>
-    <details class="qa"><summary>What security concerns do the transparency and partial-failure features pose?</summary><p>Transparency hides the location of data makes it harder to enforce controls and legal requirements. In a partial failure, you have to distinguish between a dead node and one that is lying.</p></details>
-    <details class="qa"><summary>List the basic security requirements for a distributed system.</summary><p>Privacy, integrity, presence, authenticity, authorization and accountability.</p></details>
-    <details class="qa"><summary>R + W &gt; What does the N condition guarantee, and at what cost?</summary><p>The read set intersects with the write set last entry seen. Cost: As W or R increases, delay increases and availability decreases as nodes are released.</p></details>
-    <details class="qa"><summary>How is a Byzantine error different from an ordinary deletion? what does n ≥ 3f + 1 mean?</summary><p>A Byzantine node will respond incorrectly or maliciously. f ta needs at least 3f + 1 nodes to withstand such a node (unsigned message model).</p></details>
-    <details class="qa"><summary>Why is there less than one server in a system that should run 4 out of 4?</summary><p>The probability is p4 each additional condition reduces the probability. &lt; n) increases.</p></details>
-    <details class="qa"><summary>What's the benefit of signed tokens, and what's the problem with them?</summary><p>The advantage is checked in every service without a central database, scaled well. The problem is that it's hard to cancel until the expiration date; if it gets stolen, it will continue to be used.</p></details>
-    <details class="qa"><summary>Explain the distributed rate limit problem and suggest a solution.</summary><p>If each node runs a local counter, the attacker gets K × L attempts. Solution Routing to one node per atomic counter (central cache), or user.</p></details>
-    <details class="qa"><summary>What's the problem with a public representative?</summary><p>A broad-rights service performs an action on behalf of the user that exceeds his or her permissions. Solution User context transfer, scope and audit, minimum permissions.</p></details>
-    <details class="qa"><summary>How will Zero Trust and confidential computing change the security of a distributed system?</summary><p>Zero Trust verifies each request by disabling trust in the network location; while confidential computing protects data enclosed during processing reduces the need to rely on third-party infrastructure.</p></details>
+    <details class="qa"><summary>Define a distributed computing system and distinguish it from a parallel system.</summary><p>A set of independent computers that cooperate only by exchanging messages, with no shared memory or clock; it appears to the user as a single system. In a parallel (SMP) system the processors usually share memory and a clock.</p></details>
+    <details class="qa"><summary>What security problems do transparency and partial failure give rise to?</summary><p>Transparency hides the location of data — oversight and meeting legal requirements become harder. With partial failure you have to distinguish a node that is down from one that is lying.</p></details>
+    <details class="qa"><summary>List the main security requirements for a distributed system.</summary><p>Confidentiality, integrity, availability, authenticity, authorization, accountability (audit, non-repudiation).</p></details>
+    <details class="qa"><summary>What does the condition R + W &gt; N guarantee, and at what price?</summary><p>The read set intersects the write set — the latest write is visible. The price: as W or R grows, latency increases and availability drops when nodes are down.</p></details>
+    <details class="qa"><summary>How does a Byzantine fault differ from a simple crash? What does n ≥ 3f + 1 mean?</summary><p>A Byzantine node gives wrong or malicious answers. To tolerate f such nodes, at least 3f + 1 nodes are needed (the model of unsigned messages).</p></details>
+    <details class="qa"><summary>Why is a system in which 4 out of 4 must work less available than a single server?</summary><p>Availability equals p⁴ — every additional condition reduces the probability. Redundancy (k &lt; n) raises availability.</p></details>
+    <details class="qa"><summary>What is the advantage and the main problem of signed tokens?</summary><p>The advantage — they are verified in every service without a central database and scale well. The problem — they are hard to revoke before expiry; if stolen, they keep being used.</p></details>
+    <details class="qa"><summary>Explain the distributed rate limit problem and propose a solution.</summary><p>If each node keeps a local counter, the attacker gets K × L attempts. The solution is a shared atomic counter (central cache), or routing by user to one node.</p></details>
+    <details class="qa"><summary>What is the “confused deputy” problem?</summary><p>A service with broad rights performs, on behalf of a user, an action that exceeds the user’s rights. The solution is passing on the user context, checking scope and aud, and least privilege.</p></details>
+    <details class="qa"><summary>How do Zero Trust and confidential computing change the security of distributed systems?</summary><p>Zero Trust removes trust based on location in the network and checks every request; confidential computing protects data in an enclave even during processing — the need to trust other people’s infrastructure decreases.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program (10 hours): <b>Use of GPUs and high performance computing technologies in information security. Security, fault tolerance and modern cybersecurity issues in distributed systems</b>.</p>
+  <p>Independent work topic from the course syllabus (10 hours): <b>“Using GPU and high-performance computing technologies in information security. Security, fault tolerance and modern cybersecurity issues in distributed systems”</b>.</p>
   <p>Do this in connection with this lecture:</p>
   <ol class="num-list">
-    <li>Draw an architectural scheme (nodes, replicas, confidence limits) for your version of the system and write down the requirements in Table 8.2.</li>
-    <li>Select a replication setting (N, W, R) and use the formula k-of-n to calculate availability and annual downtime; base zones of failure.</li>
-    <li>List at least 6 problems and fixes for authentication, session, access control, and connectivity.</li>
-    <li><b>Resistance to errors:</b> How many Byzantines or dead buttons can the system withstand?</li>
-    <li><b>The GPU/HPC part is:</b> How do you hack passwords on your system? Explain in your own words the difference between fast hash (SHA-256) and slow hash (bcrypt/Argon2) for a GPU-enabled attacker.</li>
+    <li>Draw the architecture diagram (nodes, replicas, trust boundaries) for the system in your variant and write out the requirements according to Table 8.2.</li>
+    <li>Choose a replication setting (N, W, R), calculate the availability and yearly downtime with the k-of-n formula, and justify the failure zones.</li>
+    <li>Present in a table at least 6 problems and countermeasures for authentication, sessions, access control and communication.</li>
+    <li><b>Fault tolerance:</b> how many Byzantine or crashed nodes can the system withstand? Show it with a calculation.</li>
+    <li><b>GPU/HPC part:</b> how are the passwords in your system hashed? Explain in your own words the difference between a fast hash (SHA-256) and a slow hash (bcrypt/Argon2) for an attacker with GPUs (do not quote specific speed figures without a source).</li>
   </ol>
-  <div class="w-variant" data-title="Individual assignment: distributed system"><script type="application/json">
+  <div class="w-variant" data-title="Individual assignment: a distributed system"><script type="application/json">
   ["Electronic magazine of the University (servers in 3 branches)","Online tracking system of city buses","Mobile application and microservices of the Bank","Online marketplace (sellers and buyers)","Telemedicine platform (video communication with a doctor or nurse)","Utility payments portal","Warehouse management system of a logistics company","Network of online game servers","Calling a taxi","Electronic library and repository","Cloud platform for smart home devices","Authentication service for the portal of state services"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Architectural schematics and security requirements are complete</td><td>1</td></tr>
-    <tr><td>Quorum and availability calculations are correct, fault zones are justified</td><td>1,5</td></tr>
-    <tr><td>Authentication, session, access control, connection issues and measures</td><td>1,5</td></tr>
-    <tr><td>Error-tolerance and GPU/slow hash analysis, with sources cited</td><td>1</td></tr>
+    <tr><td>Architecture diagram and security requirements are complete</td><td>1</td></tr>
+    <tr><td>Quorum and availability calculations are correct, failure zones are justified</td><td>1,5</td></tr>
+    <tr><td>Problems and countermeasures for authentication, sessions, access control and communication</td><td>1,5</td></tr>
+    <tr><td>Analysis of fault tolerance and GPU/slow hashes, sources cited</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Defined</b>Independent nodes, just messaging, no common clock a single system from the outside.</div>
-    <div><b>Attribute = query</b>Transparency, parallelism, scaling and partial failure -- each is a new security challenge.</div>
-    <div><b>Conflict with the CIA</b>More copy high availability, but a large crushing surface; strong consistency low availability.</div>
-    <div><b>Quorum and BFT</b>R + W &gt; N gives the consistency; false knots need n ≥ 3f + 1 and a cryptographic signature.</div>
-    <div><b>Availability math</b>The k-of-n formula solves for redundant and independent fault zones.</div>
-    <div><b>Identity and session</b>SSO, mTLS, short signed tokens, aud, cancel, global rate limit.</div>
-    <div><b>In the future</b>Zero Trust, TEE, homomorphic encryption, MPC, post-quantum cryptography, and SOCs that are based on AI.</div>
-    <div><b>Parallelism two-sided weapon</b>The attacker attacks in parallel with the botnet; the defender processes logs and hashes in parallel.</div>
+    <div><b>Definition</b>Independent nodes, only message exchange, no global clock — a single system from outside.</div>
+    <div><b>Property = question</b>Transparency, concurrency, scale and partial failure — each is a new security problem.</div>
+    <div><b>CIA conflict</b>More copies — high availability but a large leak surface; strong consistency — low availability.</div>
+    <div><b>Quorum and BFT</b>R + W &gt; N gives consistency; against lying nodes you need n ≥ 3f + 1 and cryptographic signatures.</div>
+    <div><b>The mathematics of availability</b>The k-of-n formula: redundancy and independent failure zones are what decide.</div>
+    <div><b>Identity and session</b>SSO, mTLS, short signed tokens, aud, revocation, global rate limit.</div>
+    <div><b>The future</b>Zero Trust, TEE, homomorphic encryption, MPC, post-quantum cryptography, AI-based SOC.</div>
+    <div><b>Parallelism is a double-edged weapon</b>The attacker attacks in parallel with a botnet; the defender processes logs and hashes in parallel.</div>
   </div>
 </section>
 <section class="final" id="natija">

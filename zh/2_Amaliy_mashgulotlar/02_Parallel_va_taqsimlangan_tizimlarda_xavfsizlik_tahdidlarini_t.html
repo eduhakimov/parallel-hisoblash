@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "pth", "title": "分析并行与分布式系统中的安全威胁。识别并分类分布式系统的安全威胁。发现系统组件中的漏洞并评估潜在的攻击向量。分析影响机密性、完整性和可用性的威胁。针对已识别的威胁制定相应的防护措施", "lead": "今天你扮演威胁建模者（threat modeler）。针对大学的分布式日志分析平台“UniLog”，你将阅读数据流图，按STRIDE对威胁分类，在CVSS计算器中评估漏洞，建立风险矩阵，并通过合并来自多个节点的日志发现分布式密码攻击。最后制定一份计算残余风险的防护方案。", "duration": "2 个学时（80 分钟）", "goals": ["识别威胁，漏洞，攻击向量和风险等概念并使用它们来建模威胁.", "您可以对数据流图 （DFD） 元素进行 STRIDE 威胁识别和分类", "能够根据开放端口和CVSS v3.1向量评估组件漏洞", "您可以使用风险矩阵来分析威胁对隐私，完整性和可用性的影响", "通过将多个节点日志组合 （map-reduce） 来识别分布式攻击", "您可以选择对威胁的保护措施，并计算剩余风险"], "plan": ["在并行和分布式系统中分析安全威胁", "识别和分类流动系统的安全威胁", "在系统组件中发现漏洞和评估潜在的攻击矢量", "分析影响隐私，完整性和存在的威胁", "针对发现的威胁 ，制定相应的保护措施"], "file": "02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "pth", "title": "分析并行与分布式系统中的安全威胁。识别并分类分布式系统的安全威胁。发现系统组件中的漏洞并评估潜在的攻击向量。分析影响机密性、完整性和可用性的威胁。针对已识别的威胁制定相应的防护措施", "lead": "今天你扮演威胁建模者（threat modeler）。针对大学的分布式日志分析平台“UniLog”，你将阅读数据流图，按STRIDE对威胁分类，在CVSS计算器中评估漏洞，建立风险矩阵，并通过合并来自多个节点的日志发现分布式密码攻击。最后制定一份计算残余风险的防护方案。", "duration": "2 个学时（80 分钟）", "goals": ["区分威胁、漏洞、攻击向量和风险等概念，并运用威胁建模流程", "按 STRIDE 识别并分类数据流图（DFD）各元素面临的威胁", "根据开放端口和CVSS v3.1向量评估组件漏洞", "用风险矩阵分析威胁对机密性、完整性和可用性的影响", "通过合并多个节点的日志（map-reduce）发现分布式攻击", "为威胁选择防护措施并计算剩余风险"], "plan": ["分析并行与分布式系统中的安全威胁", "识别并分类分布式系统面临的安全威胁", "识别系统组件中的漏洞并评估潜在攻击向量", "分析影响机密性、完整性和可用性的威胁", "针对已识别的威胁制定相应防护措施"], "file": "02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">02</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>识别威胁，漏洞，攻击向量和风险等概念并使用它们来建模威胁.</li><li>您可以对数据流图 （DFD） 元素进行 STRIDE 威胁识别和分类</li><li>能够根据开放端口和CVSS v3.1向量评估组件漏洞</li><li>您可以使用风险矩阵来分析威胁对隐私，完整性和可用性的影响</li><li>通过将多个节点日志组合 （map-reduce） 来识别分布式攻击</li><li>您可以选择对威胁的保护措施，并计算剩余风险</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在并行和分布式系统中分析安全威胁</li><li>识别和分类流动系统的安全威胁</li><li>在系统组件中发现漏洞和评估潜在的攻击矢量</li><li>分析影响隐私，完整性和存在的威胁</li><li>针对发现的威胁 ，制定相应的保护措施</li></ol></div></div><div class="pyto"><p>构建一个威胁模型只需要问四个问题 （A. Shostack）： <b>1)</b> 我们在建造什么？ <b>2)</b> 什么可能会出错？ <b>3)</b> 我们该怎么做呢？ <b>4)</b> 我们做得好吗？今天，我们将在每一节中回答其中一个问题.</p></div></section>
-<div class="hook"><b class="q">攻击者比你更了解你的系统吗？</b><p>很多时候，是的.程序员从"应该如何运行"的角度来看系统，而攻击者则从"如何破坏"的角度来看它.在分布式系统中，这种差异更大：数十个节点，队列，API，仓库 - 每一个都是门.模拟威胁 - 是通过攻击者的视角去观察攻击者之前的艺术.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>区分威胁、漏洞、攻击向量和风险等概念，并运用威胁建模流程</li><li>按 STRIDE 识别并分类数据流图（DFD）各元素面临的威胁</li><li>根据开放端口和CVSS v3.1向量评估组件漏洞</li><li>用风险矩阵分析威胁对机密性、完整性和可用性的影响</li><li>通过合并多个节点的日志（map-reduce）发现分布式攻击</li><li>为威胁选择防护措施并计算剩余风险</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>分析并行与分布式系统中的安全威胁</li><li>识别并分类分布式系统面临的安全威胁</li><li>识别系统组件中的漏洞并评估潜在攻击向量</li><li>分析影响机密性、完整性和可用性的威胁</li><li>针对已识别的威胁制定相应防护措施</li></ol></div></div><div class="pyto"><p>建立威胁模型只需四个问题（A. Shostack）：<b>1)</b>我们在构建什么？<b>2)</b>可能出什么问题？<b>3)</b>对此我们要做什么？<b>4)</b>我们做得好吗？今天每一节回答其中一个问题。</p></div></section>
+<div class="hook"><b class="q">攻击者比你更了解你的系统吗？</b><p>常常如此。开发者从“它应该如何运行”的角度看系统，攻击者则从“它可能如何被攻破”的角度看。在分布式系统中这一差距更大：几十个节点、队列、API、存储——每一个都是一扇门。威胁建模就是抢在攻击者之前，用他的眼睛审视系统的艺术。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"Tahdid (threat)","d":"潜在的事件或动作可能会损害资产：数据盗窃，服务中断."},
    {"t":"Zaiflik (vulnerability)","d":"导致威胁的缺陷：未安装程序，弱密码，开放端口和错误配置."},
@@ -661,30 +661,30 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="引言和理论" data-sub="主题 2.1">
-  <h2>在并行和分布式系统中分析安全威胁</h2>
-  <p class="lead-p">威胁分析不是随机的攻击，而是一个反复发生的过程.在项目开始时进行它很便宜，但在启动后却非常昂贵.</p>
+<section class="sec" data-toc="导入与理论" data-sub="主题 2.1">
+  <h2>分析并行与分布式系统中的安全威胁</h2>
+  <p class="lead-p">威胁分析不是随意的“头脑风暴”，而是可重复的流程。在项目初期做代价很低，上线之后再做就非常昂贵。</p>
 
-  <div class="table-wrap"><div class="cap">表2.1 风险建模过程</div>
-  <table><thead><tr><th>步骤</th><th>问题</th><th>结果</th></tr></thead><tbody>
-    <tr><td>1. 描述系统</td><td>我们在建造什么？</td><td>资产清单，DFD，信任范围</td></tr>
-    <tr><td>2. 识别威胁</td><td>什么可能会出错？</td><td>STRIDE 的威胁列表</td></tr>
-    <tr><td>3 ， 评估</td><td>哪一个最危险？</td><td>CVSS，概率 × 影响矩阵</td></tr>
-    <tr><td>4. 其他</td><td>我们该怎么办？</td><td>减轻，转移 （保险），接收和销毁</td></tr>
-    <tr><td>5 ， 检查</td><td>我们做得好吗？</td><td>pentest，剩余风险，审查</td></tr>
+  <div class="table-wrap"><div class="cap">表2.1 威胁建模流程</div>
+  <table><thead><tr><th>单步</th><th>问题</th><th>结果</th></tr></thead><tbody>
+    <tr><td>1. 描述系统</td><td>我们在构建什么？</td><td>资产清单、DFD、信任边界</td></tr>
+    <tr><td>2. 识别威胁</td><td>可能出什么问题？</td><td>按 STRIDE 列出的威胁清单</td></tr>
+    <tr><td>3. 评估</td><td>哪一个最危险？</td><td>CVSS、可能性 × 影响矩阵</td></tr>
+    <tr><td>4. 应对措施</td><td>我们做什么？</td><td>缓解、转移（保险）、接受、消除</td></tr>
+    <tr><td>5. 验证</td><td>我们做得好吗？</td><td>渗透测试、剩余风险、复审</td></tr>
   </tbody></table></div>
 
   <h3>STRIDE 与 CIA 的关系</h3>
-  <div class="table-wrap"><div class="cap">表2.2 STRIDE：威胁类型 → 破坏性特征 → 主要措施</div>
+  <div class="table-wrap"><div class="cap">表2.2 STRIDE：威胁类型 → 被破坏的属性 → 主要对策</div>
   <table><thead><tr><th>字母</th><th>威胁</th><th>被破坏的属性</th><th>主要措施</th></tr></thead><tbody>
-    <tr><td><b>S</b></td><td>伪造  表示自己是别人</td><td>认证时间</td><td>强大的身份验证，MFA，mTLS</td></tr>
-    <tr><td><b>T</b></td><td>修改数据</td><td>完整性</td><td>电子签名，门禁控制</td></tr>
-    <tr><td><b>R</b></td><td>拒绝操作</td><td>不可否认性</td><td>保护的审计期刊，签名</td></tr>
-    <tr><td><b>I</b></td><td>信息披露 删除</td><td>机密性</td><td>密码，最少的权限</td></tr>
-    <tr><td><b>D</b></td><td>拒绝服务 停止服务</td><td>可用性</td><td>限制，缩放，过和备份</td></tr>
-    <tr><td><b>E</b></td><td>特权的升级</td><td>授权</td><td>最低的优惠，隔离</td></tr>
+    <tr><td><b>S</b></td><td>Spoofing——冒充他人</td><td>真实性</td><td>强认证、MFA、mTLS</td></tr>
+    <tr><td><b>T</b></td><td>Tampering——篡改数据</td><td>完整性</td><td>HMAC、数字签名、访问控制</td></tr>
+    <tr><td><b>R</b></td><td>Repudiation——抵赖操作</td><td>不可否认性</td><td>受保护的审计日志、签名</td></tr>
+    <tr><td><b>I</b></td><td>Information disclosure——信息泄露</td><td>机密性</td><td>加密、最小权限</td></tr>
+    <tr><td><b>D</b></td><td>Denial of service——拒绝服务</td><td>是否有货</td><td>限流、扩容、过滤、冗余</td></tr>
+    <tr><td><b>E</b></td><td>Elevation of privilege——权限提升</td><td>授权</td><td>最小权限、隔离、补丁</td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">分布系统特定的</span><p>在并行和分布式环境中 ， 添加更多问题到经典的 STRIDE 清单： <b>拜占庭结</b> （损坏的节点给出了错误结果T） <b>竞赛情况</b> （平行流绕过许可检查  E）， <b>租户之间的交换</b> （一般机器，卡什I） <b>连锁故障</b> （一个节点在后面拉着其他节点 D） <b>分布式攻击</b> （尸网络，多个IP的密码泄露）</p></div>
+  <div class="callout info"><span class="ct">分布式系统特有</span><p>在并行与分布式环境中，经典 STRIDE 清单还要补充一些问题：<b>拜占庭节点</b>（被感染节点给出虚假结果——T）、<b>竞态条件</b>（并行线程绕过权限检查——E）、<b>租户间泄露</b>（共享硬件、缓存——I）、<b>级联故障</b>（一个节点拖垮其他节点——D）、<b>分布式攻击</b>（僵尸网络、从大量 IP 进行口令喷洒——S、D）。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"一个不正常的 Windows 服务器就是一个威胁.","a":false,"e":"这是一个漏洞. 威胁是它被利用的事件 （比如勒索软件）."},
    {"s":"这与STRIDE的R不可抗拒性质有所不同.","a":true,"e":"拒绝 （Repudiation） 是指主体可以否认某种行为，因为没有可靠的证据."},
@@ -694,8 +694,8 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="威胁分类" data-sub="主题 2.2">
-  <h2>识别和分类流动系统的安全威胁</h2>
-  <p class="lead-p">分析对象 <b>在UniLog中</b>：一个平台，可以在并行工作中收集和分析大学分支机构的服务器日志. 点击图中的每个元素，然后按STRIDE字母对其威胁进行分类.</p>
+  <h2>识别并分类分布式系统面临的安全威胁</h2>
+  <p class="lead-p">分析对象是 <b>UniLog</b>：一个收集大学各部门服务器日志、并用并行工作节点进行分析的平台。点击示意图中的每个元素，按 STRIDE 字母对其威胁进行分类。</p>
 
   <div class="card" id="a02-str">
     <style>
@@ -717,20 +717,20 @@ code{color:var(--accent)}
     <div class="a02-g">
       <svg class="a02-dfd" viewBox="0 0 460 330" role="img" aria-label="UniLog 数据流图">
         <g font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
-          <rect x="150" y="8" width="302" height="314" rx="12" fill="none" stroke="#FB7185" stroke-dasharray="6 4"/><text x="300" y="316" fill="#FB7185" font-size="10">值得信赖的： UniLog 集群</text>
+          <rect x="150" y="8" width="302" height="314" rx="12" fill="none" stroke="#FB7185" stroke-dasharray="6 4"/><text x="300" y="316" fill="#FB7185" font-size="10">信任边界：UniLog 集群</text>
           <g stroke="#6B8880" stroke-width="1.6" fill="none"><path d="M118 60 L170 60"/><path d="M290 60 L330 60"/><path d="M380 82 L380 128"/><path d="M380 170 L380 214"/><path d="M330 236 L262 236"/><path d="M226 60 L226 214"/></g>
           <g fill="#A6C3BA" font-size="9"><text x="144" y="52">HTTPS</text><text x="310" y="52">log</text><text x="398" y="108">任务</text><text x="398" y="195">结果</text><text x="296" y="228">操作</text><text x="242" y="140">查询</text></g>
-          <g class="a02-el" data-i="0"><rect x="10" y="38" width="108" height="44" fill="rgba(56,189,248,.1)" stroke="#38BDF8"/><text x="64" y="58" fill="#38BDF8">用户</text><text x="64" y="72" fill="#A6C3BA" font-size="9">外部对象</text></g>
-          <g class="a02-el" data-i="1"><ellipse cx="230" cy="60" rx="60" ry="24" fill="rgba(34,227,160,.1)" stroke="#22E3A0"/><text x="230" y="58" fill="#22E3A0">API 道</text><text x="230" y="72" fill="#A6C3BA" font-size="9">进程</text></g>
+          <g class="a02-el" data-i="0"><rect x="10" y="38" width="108" height="44" fill="rgba(56,189,248,.1)" stroke="#38BDF8"/><text x="64" y="58" fill="#38BDF8">用户</text><text x="64" y="72" fill="#A6C3BA" font-size="9">外部实体</text></g>
+          <g class="a02-el" data-i="1"><ellipse cx="230" cy="60" rx="60" ry="24" fill="rgba(34,227,160,.1)" stroke="#22E3A0"/><text x="230" y="58" fill="#22E3A0">API 网关</text><text x="230" y="72" fill="#A6C3BA" font-size="9">处理过程</text></g>
           <g class="a02-el" data-i="2"><rect x="330" y="38" width="110" height="44" rx="4" fill="rgba(251,191,36,.1)" stroke="#FBBF24"/><text x="385" y="58" fill="#FBBF24">消息队列</text><text x="385" y="72" fill="#A6C3BA" font-size="9">数据流</text></g>
-          <g class="a02-el" data-i="3"><ellipse cx="380" cy="150" rx="66" ry="22" fill="rgba(34,227,160,.1)" stroke="#22E3A0"/><text x="380" y="148" fill="#22E3A0">工作节点</text><text x="380" y="161" fill="#A6C3BA" font-size="9">过程 ×N</text></g>
+          <g class="a02-el" data-i="3"><ellipse cx="380" cy="150" rx="66" ry="22" fill="rgba(34,227,160,.1)" stroke="#22E3A0"/><text x="380" y="148" fill="#22E3A0">工作节点</text><text x="380" y="161" fill="#A6C3BA" font-size="9">处理过程 ×N</text></g>
           <g class="a02-el" data-i="4"><rect x="330" y="214" width="110" height="44" fill="rgba(167,139,250,.1)" stroke="#A78BFA"/><text x="385" y="234" fill="#A78BFA">事件数据库</text><text x="385" y="248" fill="#A6C3BA" font-size="9">ombor</text></g>
           <g class="a02-el" data-i="5"><rect x="160" y="214" width="102" height="44" fill="rgba(167,139,250,.1)" stroke="#A78BFA"/><text x="211" y="234" fill="#A78BFA">审计日志</text><text x="211" y="248" fill="#A6C3BA" font-size="9">ombor</text></g>
         </g>
       </svg>
       <div>
-        <div class="a02-sc">分数： 0 / 0</div>
-        <div class="a02-list"><p style="color:var(--text-2)">点击图中的元素.</p></div>
+        <div class="a02-sc">得分：0 / 0</div>
+        <div class="a02-list"><p style="color:var(--text-2)">请点击示意图中的元素。</p></div>
       </div>
     </div>
   </div>
@@ -779,18 +779,18 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>STRIDE-每元素规则</h3>
-  <p>每个 DFD 元素类型通常只包含特定的 STRIDE 类别 （微软的做法）. 这一规则可以帮助系统计算威胁：</p>
-  <div class="table-wrap"><div class="cap">表2.3. 元素类型 → 相关威胁类别</div>
+  <h3>STRIDE-per-element 规则</h3>
+  <p>每类 DFD 元素通常只对应特定的 STRIDE 类别（Microsoft 的做法）。这一规则有助于系统地列举威胁：</p>
+  <div class="table-wrap"><div class="cap">表2.3 元素类型 → 相关威胁类别</div>
   <table><thead><tr><th>元素</th><th>时间：</th><th>在</th><th>时间：</th><th>第一个</th><th>没有</th><th>没有</th></tr></thead><tbody>
-    <tr><td>外部对象</td><td>✓</td><td></td><td>✓</td><td></td><td></td><td></td></tr>
-    <tr><td>过程</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>外部实体</td><td>✓</td><td></td><td>✓</td><td></td><td></td><td></td></tr>
+    <tr><td>进程</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
     <tr><td>数据存储</td><td></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
     <tr><td>数据流</td><td></td><td>✓</td><td></td><td>✓</td><td>✓</td><td></td></tr>
   </tbody></table></div>
 
-  <h3>自主任务（2.2）</h3>
-  <div class="w-py" id="py-1" data-title="1. 关于STRIDE的统计" data-desc="在第一个行中，有n个字母 （HARF  S，T，R，I，D或E）.在每一类的数目中，按S T R I D E的顺序排列出一个数字：k，最后是最多的一位：HARF （如果相同的话，则以STRIDE的顺序排列第一位）." data-stdin="5\nSoxta token;S\nDDoS;D\nLog o‘zgartirish;T\nBotnet;D\nCookie o‘g‘irlash;S">
+  <h3>独立任务（2.2）</h3>
+  <div class="w-py" id="py-1" data-title="1. STRIDE 统计" data-desc="第一行为 n，接着是 n 行“tahdid;HARF”（威胁;字母）（HARF 为 S、T、R、I、D 或 E）。按 S T R I D E 顺序以“S: k”形式输出各类别数量，最后输出“Eng ko‘p: HARF”（并列时取 STRIDE 顺序中靠前者）。" data-stdin="5\nSoxta token;S\nDDoS;D\nLog o‘zgartirish;T\nBotnet;D\nCookie o‘g‘irlash;S">
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
@@ -807,7 +807,7 @@ eng = max("STRIDE", key=lambda h: sana[h])
 print("Eng ko‘p:", eng)
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="2 ， 每个元素的 STRIDE" data-desc="在第一个行中，列出n个名称类型 （类型：外部，流程，仓库，流）. 按表2.3对每个元素的名称：字母 （字母以STRIDE顺序排列，没有点数，例如SR）. 最后是检查的威胁总数：k （字母总数）." data-stdin="4\nbrauzer tashqi\napi jarayon\nbaza ombor\nkafka oqim">
+  <div class="w-py" id="py-2" data-title="2. STRIDE-per-element" data-desc="第一行为 n，接着是 n 行“nom tur”（名称、类型）（tur 取 tashqi、jarayon、ombor、oqim，即外部实体、处理过程、存储、数据流）。按表2.3对每个元素输出“nom: harflar”（字母按 STRIDE 顺序，不加逗号，如 SR）。最后输出“Jami tekshiriladigan tahdidlar: k”（字母总数）。" data-stdin="4\nbrauzer tashqi\napi jarayon\nbaza ombor\nkafka oqim">
   <script type="text/plain" class="kod">
 n = int(input())
 qoida = {"tashqi": "SR", "jarayon": "STRIDE", "ombor": "TRID", "oqim": "TID"}
@@ -825,19 +825,19 @@ print("Jami tekshiriladigan tahdidlar:", jami)
   </script></div>
 </section>
 
-<section class="sec" data-toc="漏洞和攻击向量" data-sub="主题 2.3">
-  <h2>在系统组件中发现漏洞和评估潜在的攻击矢量</h2>
-  <p class="lead-p">风险可能是"什么"，弱点可能是"什么". 在分布式系统中，寻找漏洞也是一样的：扫描仪可以同时检查数百个节点，然后将结果集中在一个中心.</p>
+<section class="sec" data-toc="漏洞与攻击向量" data-sub="主题 2.3">
+  <h2>识别系统组件中的漏洞并评估潜在攻击向量</h2>
+  <p class="lead-p">威胁是“可能发生什么”，漏洞是“为什么可能发生”。在分布式系统中，漏洞查找也是并行的：扫描器同时检查数百个节点，结果在中心汇总。</p>
 
-  <h3>攻击密码： 开放的端口</h3>
-  <div class="table-wrap"><div class="cap">表2.4 . 具有网络开放风险的服务 （示例）</div>
+  <h3>攻击面：开放端口</h3>
+  <div class="table-wrap"><div class="cap">表2.4 暴露到网络上有风险的服务（示例）</div>
   <table><thead><tr><th>端口</th><th>服务</th><th>为什么危险？</th></tr></thead><tbody>
-    <tr><td>21, 23</td><td>FTP，电话网络</td><td>密码和信息将以打开文本传送</td></tr>
-    <tr><td>445</td><td>SMB</td><td>像WannaCry这样的虫是通过SMB传播的</td></tr>
-    <tr><td>3389</td><td>RDP</td><td>最喜欢的密码攻击目标</td></tr>
-    <tr><td>6379, 9200, 27017</td><td>雷迪斯，弹性搜索，MongoDB</td><td>如果设置错误 ，则不需要身份验证 可能导致大量数据泄露</td></tr>
+    <tr><td>21, 23</td><td>FTP、Telnet</td><td>口令和数据以明文传输</td></tr>
+    <tr><td>445</td><td>SMB</td><td>WannaCry 之类的蠕虫正是通过 SMB 传播的</td></tr>
+    <tr><td>3389</td><td>RDP</td><td>口令猜测攻击最爱的目标</td></tr>
+    <tr><td>6379, 9200, 27017</td><td>Redis、Elasticsearch、MongoDB</td><td>若配置不当会在无认证状态下对外开放——许多数据泄露由此而起</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-3" data-title="3 ， 攻击机密审计" data-desc="在第一个行里有n个端口，接着是n个 端口port1，port2，.... 有关的端口： 21， 23， 445， 3389， 6379， 9200， 27017. 如果每个节点都有危险端口，那么端口： XAVF 23，445 （以上升顺序），否则端口： ok. 最后是危险端口总数： k." data-stdin="3\nweb01 80,443,22\ndb01 5432,6379\nold01 23,21,445">
+  <div class="w-py" id="py-3" data-title="3. 攻击面审计" data-desc="第一行为 n（节点数），接着是 n 行“tugun port1,port2,…”（节点、端口）。危险端口：21、23、445、3389、6379、9200、27017。对每个节点，若有危险端口输出“tugun: XAVF 23,445”（升序），否则输出“tugun: ok”。最后输出“Xavfli portlar jami: k”。" data-stdin="3\nweb01 80,443,22\ndb01 5432,6379\nold01 23,21,445">
   <script type="text/plain" class="kod">
 XAVFLI = {21, 23, 445, 3389, 6379, 9200, 27017}
 n = int(input())
@@ -858,8 +858,8 @@ for _ in range(n):
 print("Xavfli portlar jami:", jami)
   </script></div>
 
-  <h3>弱点评估： CVSS v3.1</h3>
-  <p>CVSS的基本指标由八个标准组成： <b>攻击向量</b> （AV 网络，邻网，本地，物理）， <b>攻击的复杂性</b> （AC） 的 <b>要求的优惠</b> （PR） 的 <b>用户参与</b> （UI） 的 <b>范围：</b> （S 是否会影响其他组件） 和 <b>对C，I和A的影响</b>. 结果将转换为质量级别： 0不存在，0.13.9低，4.06.9中等，7.08.9高，9.010.0关键. （CVSS v4.0于2023年发布，但v3.1仍然广泛使用.）</p>
+  <h3>漏洞评估：CVSS v3.1</h3>
+  <p>CVSS 基础（base）评分由八项指标计算得出：<b>攻击向量</b>（AV——网络、邻接网络、本地、物理）、<b>攻击复杂度</b>（AC）、<b>所需权限</b>（PR）、<b>用户交互</b>（UI）、<b>影响范围</b>（S——漏洞是否影响其他组件）以及<b>对 C、I、A 的影响</b>。结果换算为定性等级：0——无，0.1–3.9——低，4.0–6.9——中，7.0–8.9——高，9.0–10.0——严重。（CVSS v4.0 已于2023年发布，但 v3.1 仍被广泛使用。）</p>
 
   <div class="card" id="a02-cvss">
     <style>
@@ -876,10 +876,10 @@ print("Xavfli portlar jami:", jami)
     </style>
     <h4 style="margin-top:0">:ik-kalkulyator: CVSS v3.1基础评分计算器</h4>
     <div class="a02-pr">
-      <button type="button" data-v="AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">执行未经身份验证的远程代码</button>
-      <button type="button" data-v="AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N">倒置的 MSS</button>
-      <button type="button" data-v="AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H">增加本地优惠</button>
-      <button type="button" data-v="AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H">远程的 DoS</button>
+      <button type="button" data-v="AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">无需认证的远程代码执行</button>
+      <button type="button" data-v="AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N">反射型 XSS</button>
+      <button type="button" data-v="AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H">本地权限提升</button>
+      <button type="button" data-v="AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H">远程 DoS</button>
     </div>
     <div class="a02-cg"></div>
     <div class="a02-out"><span class="a02-n">—</span><div style="flex:1 1 220px"><div class="a02-s" style="font:700 1rem var(--f-mono)"></div><div class="a02-v"></div></div><div class="a02-bar"><i></i></div></div>
@@ -911,13 +911,13 @@ print("Xavfli portlar jami:", jami)
   })();
   </script>
 
-  <div class="w-trials" data-title="在计算器上测试： 先预测"><script type="application/json">
+  <div class="w-trials" data-title="用计算器尝试：先预测"><script type="application/json">
   [{"t":"Tarmoqdan fizikka","task":"<p>选择\"未经身份验证地执行远程代码\"的预设，然后将 AV 从 N 改为 P （物理）.</p>","predict":{"q":"蜂蜜会发生什么变化？","o":["从 9.8 降至 6.8","O‘zgarmaydi","10 ga chiqadi","0 ga tushadi"],"a":0},"result":"6,8 (O‘rta)","why":"如果需要实体访问，就会大大降低运行概率：从0.85下降到0.2的AV系数."},
    {"t":"Ko‘lam o‘zgarishi","task":"<p>再使用RCE预设，将S从U改为C.</p>","predict":{"q":"Natija?","o":["10,0","9,8","8,1","7,5"],"a":0},"result":"10,0 (Kritik)","why":"当漏洞影响到其组件之外 （比如从容器到主机），范围会改变，得分也会增加."},
    {"t":"Faqat mavjudlik","task":"<p>选择一个不同的 DoS 前置.</p>","predict":{"q":"Og‘irlik toifasi?","o":["Yuqori (7,5)","Kritik","Past","中"],"a":0},"result":"7,5 (Yuqori)","why":"C和I不受影响，但在没有网络身份验证的情况下可以终止服务."}]
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="4 ， 通过CVSS矢量获得分数" data-desc="在一行中，选择 CVSS v3.1 矢量 （例如 AV：N/AC：L/PR：N/UI：N/S：U/C：H/I：H/A：H）. 计算分数并取出 X.X 分类 （分类：无，低，中，高，关键）. 公式： ISS = 1−（1−C） （（1−I） （（1−A）; S：U 的 Impact = 6.42·ISS， S：C 的 7.52·（ISS−0.029） − 3.25·（ISS−0.02） ^15; Expl = 8.22·AV·AC·PR·UI; 如果 Impact ≤ 0，则 0 否则，将roundup （（min （（Impact+Expl，10）） （S：C的总和乘以1.08））. 在代码中给出了系数和圆形." data-stdin="AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">
+  <div class="w-py" id="py-4" data-title="4. 由 CVSS 向量计算评分" data-desc="一行给出 CVSS v3.1 向量（例如 AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H）。计算评分并输出“X.X Toifa”（Toifa 即类别：Yo‘q、Past、O‘rta、Yuqori、Kritik）。公式：ISS = 1−(1−C)(1−I)(1−A)；S:U 时 Impact = 6.42·ISS，S:C 时为 7.52·(ISS−0.029) − 3.25·(ISS−0.02)^15；Expl = 8.22·AV·AC·PR·UI；若 Impact ≤ 0 则为 0；否则 roundup(min(Impact+Expl, 10))（S:C 时和值乘以 1.08）。系数和 roundup 函数在代码中给出。" data-stdin="AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">
   <script type="text/plain" class="kod">
 import math
 
@@ -979,19 +979,19 @@ print(f"{s:.1f} {t}")
   </script></div>
 </section>
 
-<section class="sec" data-toc="对中央情报局的影响" data-sub="主题 2.4">
-  <h2>分析影响隐私，完整性和存在的威胁</h2>
-  <p class="lead-p">每个威胁都会对CIA的某一特征造成打击，但攻击程度取决于资产. 学生成绩数据库的完整性是最重要的，考试日测试系统的可用性是最重要的，医疗卡的隐私也是最重要的.</p>
+<section class="sec" data-toc="对 CIA 的影响" data-sub="主题 2.4">
+  <h2>分析影响机密性、完整性和可用性的威胁</h2>
+  <p class="lead-p">每种威胁都会打击 CIA 中的某项属性，但损害程度取决于资产。对学生成绩数据库，完整性最重要；对考试当天的测试系统是可用性；对病历则是机密性。</p>
 
   <h3>风险矩阵</h3>
-  <div class="table-wrap"><div class="cap">表2.5 概率 × 影响 （15） 矩阵和风险级别</div>
-  <table><thead><tr><th>球数 （L×I）</th><th>度</th><th>操作</th></tr></thead><tbody>
-    <tr><td>1–4</td><td>低</td><td>可以接受，可以观察</td></tr>
-    <tr><td>5–9</td><td>中</td><td>规划措施</td></tr>
-    <tr><td>10–14</td><td>高</td><td>尽快采取措施，通知管理层</td></tr>
-    <tr><td>15–25</td><td>关键的</td><td>立即采取措施</td></tr>
+  <div class="table-wrap"><div class="cap">表2.5 可能性 × 影响（1–5）矩阵与风险等级</div>
+  <table><thead><tr><th>分值（L×I）</th><th>度</th><th>操作</th></tr></thead><tbody>
+    <tr><td>1–4</td><td>低</td><td>可接受，持续观察</td></tr>
+    <tr><td>5–9</td><td>中</td><td>按计划采取措施</td></tr>
+    <tr><td>10–14</td><td>高</td><td>尽快采取措施，通报管理层</td></tr>
+    <tr><td>15–25</td><td>严重</td><td>立即采取措施</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-5" data-title="5 ， 危险名册" data-desc="在第一个行中，有n个危险;L;I列 （L， I  1.5）. 计算风险= L×I和等级 （2.5表），然后按降低风险的顺序 （如果等于） 将危险：风险 （等级） 减去." data-stdin="4\nDDoS;4;4\nLog o‘zgartirish;2;5\nCookie o‘g‘irlash;3;3\nFizik o‘g‘irlik;1;3">
+  <div class="w-py" id="py-5" data-title="5. 风险登记册" data-desc="第一行为 n，接着是 n 行“tahdid;L;I”（威胁;L;I）（L、I 取 1..5）。计算风险 = L×I 及其等级（表2.5），按风险从高到低（并列时按输入顺序）输出“tahdid: xavf (Daraja)”。" data-stdin="4\nDDoS;4;4\nLog o‘zgartirish;2;5\nCookie o‘g‘irlash;3;3\nFizik o‘g‘irlik;1;3">
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
@@ -1014,9 +1014,9 @@ for nom, x in sorted(reestr, key=lambda t: -t[1]):
     print(f"{nom}: {x} ({daraja(x)})")
   </script></div>
 
-  <h3>检测分布式攻击：密码喷雾</h3>
-  <p>攻击者不会在一个帐户中使用多个密码， <b>多账户一个-两个密码</b> 第七十五条 <b>从多个IP地址</b> 每个服务器都会在自己的日志中看到一个或两个错误，并没有注意到任何事情.只要将所有节点的日志整合 （reduce），每个帐户 <b>不同的IP</b>只有当你认为有过一次攻击时，才会出现攻击. 这是一种威胁到隐私 （占用账户） 和存在 （封锁帐户）.</p>
-  <div class="w-py" id="py-6" data-title="6. 分布式日志相关性" data-desc="在第一个行中，请列出 n 个连接的 IP 地址 （结果为 OK/FAIL），然后在最后一行列出 k 个连接的IP 地址 （结果是 OK/FAIL）. 请计算每个登录地址中的 FAIL 的正确IP 地址数量. 以字母顺序排列最多k个登录地址：以 login： m 个 IP 地址形式;否则会发现无攻击." data-stdin="7\nsrv1 10.1.1.1 aziz FAIL\nsrv2 10.1.1.2 aziz FAIL\nsrv3 10.1.1.3 aziz FAIL\nsrv1 10.1.1.4 malika FAIL\nsrv2 10.1.1.1 aziz FAIL\nsrv3 10.2.2.2 malika OK\nsrv1 10.1.1.5 aziz FAIL\n3">
+  <h3>检测分布式攻击：口令喷洒（password spraying）</h3>
+  <p>攻击者不是对一个账户尝试很多口令，而是用<b>一两个口令尝试很多账户</b>，并且来自<b>大量 IP 地址</b>。每台服务器在自己的日志里只看到一两次错误，毫无察觉。只有合并所有节点的日志（reduce），统计每个账户被多少个<b>不同 IP</b>尝试过，攻击才会显现——它威胁机密性（账户被接管）和可用性（账户被锁定）。</p>
+  <div class="w-py" id="py-6" data-title="6. 分布式日志关联分析" data-desc="第一行为 n，接着是 n 行“tugun ip login natija”（节点、IP、登录名、结果）（natija：OK/FAIL），最后一行为 k。跨所有节点统计每个登录名出现 FAIL 的不同 IP 数。按字母顺序以“login: m ta IP”输出该数不少于 k 的登录名；若没有，输出“Hujum aniqlanmadi”。" data-stdin="7\nsrv1 10.1.1.1 aziz FAIL\nsrv2 10.1.1.2 aziz FAIL\nsrv3 10.1.1.3 aziz FAIL\nsrv1 10.1.1.4 malika FAIL\nsrv2 10.1.1.1 aziz FAIL\nsrv3 10.2.2.2 malika OK\nsrv1 10.1.1.5 aziz FAIL\n3">
   <script type="text/plain" class="kod">
 n = int(input())
 yozuvlar = [input().split() for _ in range(n)]
@@ -1039,26 +1039,26 @@ else:
     print("Hujum aniqlanmadi")
   </script></div>
 
-  <div class="w-match" data-title="威胁 → 主要受损特征"><script type="application/json">
+  <div class="w-match" data-title="威胁 → 主要受损的属性"><script type="application/json">
   [["事件数据库的备份已打开","机密性"],["受到损害的员工给出虚假结果","Yaxlitlik"],["尸网络填补了 API  шлюз","Mavjudlik"],["不能记录管理员的操作","不可否认性"],["从容器上升到主机","Avtorizatsiya (imtiyoz)"]]
   </script></div>
 </section>
 
-<section class="sec" data-toc="防护措施" data-sub="标题 2.5">
-  <h2>针对发现的威胁 ，制定相应的保护措施</h2>
-  <p class="lead-p">我们有四种不同的危险态度： <b>软化</b> （使用框） <b>进行</b> （保险，外包）， <b>通过</b> （风险低，措施昂贵） 和 <b>删除</b> （放弃危险功能）. 选择该工具后 <b>剩余风险</b> 这就是我的生活.</p>
+<section class="sec" data-toc="防护措施" data-sub="主题 2.5">
+  <h2>针对已识别的威胁制定相应防护措施</h2>
+  <p class="lead-p">应对风险有四种方式：<b>缓解</b>（采取措施）、<b>转移</b>（保险、外包）、<b>接受</b>（风险低而措施成本高）以及<b>消除</b>（放弃有风险的功能）。选定措施后，再计算<b>剩余风险</b>。</p>
 
-  <div class="table-wrap"><div class="cap">表2.6 UniLog 的保护计划 （示例）</div>
+  <div class="table-wrap"><div class="cap">表 2.6 UniLog 防护计划（示例）</div>
   <table><thead><tr><th>威胁</th><th>STRIDE</th><th>措施</th><th>类型</th></tr></thead><tbody>
-    <tr><td>伪造的 JWT</td><td>时间：</td><td>强制检查签名和期限，转钥匙</td><td>预防</td></tr>
-    <tr><td>DDoS</td><td>没有</td><td>速度限制，CDN/WAF，自动调整</td><td>预防 + 回应</td></tr>
-    <tr><td>受到损害的工人</td><td>在</td><td>随机重复计算，结果签名</td><td>检测</td></tr>
-    <tr><td>收听频道</td><td>第一个</td><td>TLS 1.3 和 mTLS</td><td>预防</td></tr>
-    <tr><td>退出容器</td><td>没有</td><td>没有root的容器，seccomp/AppArmor和</td><td>预防</td></tr>
-    <tr><td>编辑日志</td><td>在T，R</td><td>append-only日志，哈希链，实时传输到SIEM</td><td>检测</td></tr>
+    <tr><td>伪造的 JWT</td><td>时间：</td><td>强制校验签名和有效期，密钥轮换</td><td>预防</td></tr>
+    <tr><td>DDoS</td><td>没有</td><td>限流、CDN/WAF、自动扩缩容</td><td>预防 + 响应</td></tr>
+    <tr><td>被攻陷的工作节点</td><td>在</td><td>随机重复计算、对结果签名</td><td>检测</td></tr>
+    <tr><td>信道窃听</td><td>第一个</td><td>TLS 1.3、mTLS</td><td>预防</td></tr>
+    <tr><td>容器逃逸</td><td>没有</td><td>无 root 容器、seccomp/AppArmor、安全补丁</td><td>预防</td></tr>
+    <tr><td>篡改日志</td><td>T, R</td><td>仅追加日志、哈希链、实时传送到 SIEM</td><td>检测</td></tr>
   </tbody></table></div>
 
-  <div class="w-py" id="py-7" data-title="7 ， 抗拒DDoS攻击" data-desc="输入 （每个单行）：机器人数B，一个机器人的请求/s速率r，一个服务器的复制容量c （请求/s），复制数n，过效率 （WAF） f （%;攻击流量的百分比被丢弃）. 到达服务器的流量 = B·r·（100−f）/100. 如果它不超过n·c，则给出 Bratosh，否则是不足： 需要至少X个副本 （x=圆上）. 在第一行，流量：T查询/s （整数）" data-stdin="20000\n50\n100000\n4\n70">
+  <div class="w-py" id="py-7" data-title="7. 抗 DDoS 能力" data-desc="输入（每项单独占一行）：僵尸主机数量 B、单个僵尸主机的请求速率 r（请求/秒）、单个服务器副本的处理能力 c（请求/秒）、副本数量 n、过滤器（WAF）的有效率 f（%；即被丢弃的攻击流量百分比）。到达服务器的流量 = B·r·(100−f)/100。如果它不超过 n·c，输出“Bardosh beradi”，否则输出“Yetarli emas: kamida X replika kerak”（X 为向上取整值）。第一行输出“Trafik: T so‘rov/s”（整数）。" data-stdin="20000\n50\n100000\n4\n70">
   <script type="text/plain" class="kod">
 import math
 B = int(input())
@@ -1083,7 +1083,7 @@ else:
     print(f"Yetarli emas: kamida {math.ceil(trafik / c)} replika kerak")
   </script></div>
 
-  <div class="w-order" data-title="构建威胁模型的程序"><script type="application/json">
+  <div class="w-order" data-title="建立威胁模型的步骤"><script type="application/json">
   ["确定资产及其价值","绘制DFD并设置可靠边界","为每个元素计算STRIDE威胁","发现漏洞并使用CVSS/危险矩阵进行评估","选择子并计算残留风险","使用Pentest检查和更新模型"]
   </script></div>
 </section>
@@ -1091,20 +1091,20 @@ else:
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>威胁，脆弱和危险的混合</td><td>错误的优先级： 开放端口写为威胁</td><td>漏洞 → 威胁利用它 → 风险 = L × I</td></tr>
-    <tr><td>仅考虑外部攻击者</td><td>内部人员，受损的节点和供应链被遗忘</td><td>在内部绘制信任边界</td></tr>
-    <tr><td>将CVSS分数视为一个威胁</td><td>不考虑环境和资产价值</td><td>CVSS + 资产重要性 + 使用可能性</td></tr>
-    <tr><td>单独分析每个节点的日志</td><td>没有分布式攻击 （喷射，下方和慢扫描）</td><td>中央SIEM的相关性</td></tr>
-    <tr><td>运用边框后将风险计算为0</td><td>虚假的安宁</td><td>计算和监测残留风险</td></tr>
-    <tr><td>一次构建威胁模型</td><td>添加新的组件和 API 会使模型过时</td><td>在每次更改时重新审核</td></tr>
+    <tr><td>混淆威胁、漏洞和风险</td><td>优先级错误：把“开放端口”写成威胁</td><td>漏洞 → 威胁利用它 → 风险 = L × I</td></tr>
+    <tr><td>只考虑外部攻击者</td><td>忽略了内部人员、被攻陷的节点和供应链</td><td>在系统内部也要划定信任边界</td></tr>
+    <tr><td>把 CVSS 评分当作风险</td><td>未考虑运行环境和资产价值</td><td>CVSS + 资产重要性 + 被利用的可能性</td></tr>
+    <tr><td>单独分析每个节点的日志</td><td>看不到分布式攻击（密码喷洒、低速慢扫）</td><td>由 SIEM 集中做关联分析</td></tr>
+    <tr><td>认为采取措施后风险就为 0</td><td>虚假的安全感</td><td>计算并持续监控剩余风险</td></tr>
+    <tr><td>威胁模型只建一次</td><td>一旦新增组件和 API，模型就过时了</td><td>每次变更后重新审查</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>管理层：剩余风险和保护计划</h3>
-    <p>给出每个威胁的概率L，影响I （15） 和计划措施的有效性e （%）.初始风险R = L×I，剩余风险R′ = R·（100−e） / 100 （精度为1次）.以减少R′的方式列出威胁 （如果等于），则以号：R -> R′形式.然后是可接受的： k/n （R′ ≤ 4） 和最危险的残留威胁为  主要：名称. <span class="xp">+ 50 XP 的时间</span></p>
+    <h3>Boss 关卡：剩余风险与防护计划</h3>
+    <p>对每个威胁给出可能性 L、影响 I（1–5）以及计划措施的有效率 e（%）。初始风险 R = L×I，剩余风险 R′ = R·(100−e)/100（保留 1 位小数）。按 R′ 从大到小（相等时按输入顺序）以“nom: R -> R′”的格式输出各威胁。然后输出“Qabul qilinadigan: k/n”（R′ ≤ 4 的威胁个数），并为剩余风险最高的威胁输出“Ustuvor: nom”。<span class="xp">+50 XP</span></p>
     <div class="w-py" id="py-8" data-title="剩余风险" data-stdin="4\nDDoS;4;4;75\nSoxta JWT;3;5;90\nZararlangan ishchi;2;5;40\nKanalni tinglash;3;4;95" data-rows="14">
     <script type="text/plain" class="kod">
 n = int(input())
@@ -1130,7 +1130,7 @@ print("Ustuvor:", t[0][0])
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"攻击者删除了其审计日记中的记录  STRIDE 的基本值为：","o":["改 （并导致拒绝）","Spoofing","Information disclosure","权限提升"],"a":0,"e":"Jurnalni o‘zgartirish — T; oqibatda amalni isbotlab bo‘lmaydi — R."},
    {"q":"根据STRIDE-per-element规则，哪些类别属于数据流？","o":["T, I, D","S, R","S, T, R, I, D, E","T, R, I, D"],"a":0,"e":"在流中，信息可以被修改，读取或停止."},
    {"q":"AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H vektorining CVSS v3.1 balli:","o":["9,8","10,0","7,5","8,8"],"a":0,"e":"在没有传统身份验证的情况下执行远程代码."},
@@ -1142,48 +1142,48 @@ print("Ustuvor:", t[0][0])
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>通过示例区分威胁，弱点，攻击向量和危险.</summary><p>漏洞是开放的 Redis 端口;威胁是盗窃数据;攻击向量是直接连接到互联网;风险是可能发生的 ×损害.</p></details>
-    <details class="qa"><summary>威胁模型的过程有哪些步骤？</summary><p>系统描述 （资产，DFD），威胁识别 （STRIDE），评估 （CVSS，矩阵），措施，检查和更新.</p></details>
-    <details class="qa"><summary>每个字母的 STRIDE 代表什么特征？</summary><p>C是真实性，T是完整性，R是不可否认性，I是隐私，D是存在性，E是授权.</p></details>
-    <details class="qa"><summary>什么是自信的界限，为什么它很重要？</summary><p>这是一个信任度波动的线，当数据跨越这条线时必须进行检查.</p></details>
-    <details class="qa"><summary>哪些指标决定了CVSS的基本分数？</summary><p>影响AV，AC，PR，UI，S和C，I，A.结果为010，质量类别：没有，低，中，高，关键.</p></details>
-    <details class="qa"><summary>分布式系统有哪些额外的威胁？</summary><p>拜占庭结节，竞赛状态，租户间的分支，式故障，多源攻击 （botnet，喷雾）.</p></details>
-    <details class="qa"><summary>危险的四种反应是什么？</summary><p>软化，转移，接收，销毁 （放弃危险活动）.</p></details>
-    <details class="qa"><summary>什么是剩余风险，它是如何计算的？</summary><p>应用措施后的剩余风险;在简化模型中 ， R′ = R·（1 − 效率）.</p></details>
+    <details class="qa"><summary>举例区分威胁、漏洞、攻击向量和风险这几个概念。</summary><p>漏洞是开放的 Redis 端口；威胁是数据被窃取；攻击向量是从互联网直接连接；风险是其发生的可能性 × 损失。</p></details>
+    <details class="qa"><summary>威胁建模过程包括哪些阶段？</summary><p>描述系统（资产、DFD）、识别威胁（STRIDE）、评估（CVSS、风险矩阵）、制定措施、验证与更新。</p></details>
+    <details class="qa"><summary>STRIDE 的每个字母分别对应哪个安全属性？</summary><p>S——身份真实性，T——完整性，R——不可否认性，I——机密性，D——可用性，E——授权。</p></details>
+    <details class="qa"><summary>什么是信任边界？它为什么重要？</summary><p>它是信任级别发生变化的分界线；数据越过这条线时必须接受检查——大多数威胁就出现在这里。</p></details>
+    <details class="qa"><summary>CVSS 基础评分由哪些指标决定？</summary><p>AV、AC、PR、UI、S 以及对 C、I、A 的影响。结果为 0–10，定性等级分为：无、低危、中危、高危、严重。</p></details>
+    <details class="qa"><summary>分布式系统特有哪些额外威胁？</summary><p>拜占庭节点、竞态条件、租户间侧信道、级联故障、多源攻击（僵尸网络、密码喷洒）。</p></details>
+    <details class="qa"><summary>请说出应对风险的四种方式。</summary><p>缓解、转移、接受、消除（放弃有风险的活动）。</p></details>
+    <details class="qa"><summary>什么是剩余风险？如何计算？</summary><p>采取措施之后仍然存在的风险；在简化模型中 R′ = R·(1 − 有效率)。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>信息安全中的并行计算：IDS/IPS，SIEM和网络监控</b> （8 小时）</p>
+  <p>课程大纲中的自主学习题目：<b>“信息安全中的并行计算：IDS/IPS、SIEM 与网络监控”</b>（8 学时）。</p>
   <ol class="num-list">
-    <li>绘制您选择的系统的 DFD，设定可信度边界，并按 STRIDE-per-element编写至少 10 个威胁.</li>
-    <li>给出风险矩阵和CVSS向量 （如果存在漏洞） 对5个最严重的威胁，并计算措施和剩余风险.</li>
-    <li>系统中的IDS/IPS和SIEM如何 <b>平行 的</b> 描述传感器，分流和关联节点的运作方式;如第6题中所示：哪些分布式攻击只采用了相关联方法.</li>
+    <li>为你所在变体的系统绘制 DFD，标出信任边界，并按 STRIDE-per-element 写出至少 10 个威胁。</li>
+    <li>针对最危险的 5 个威胁，给出风险矩阵和（如存在漏洞）CVSS 向量，列出措施并计算剩余风险。</li>
+    <li>说明系统中的 IDS/IPS 和 SIEM 如何<b>并行</b>工作：传感器、数据流划分、关联分析节点；仿照任务 6，指出哪种分布式攻击只有靠关联分析才能发现。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["大学HEMIS门户网站及其分布式数据库","移动银行应用程序和微服务","城市智能灯光网络 （IoT节点）","在线考试平台 （与代理）","医疗中心的云电子卡系统","出租车订购服务 （司机和乘客附件）","提供者的 DNS 服务器集群","Kriptovalyuta birjasi","国家服务门户 （通过ID访问）","企业邮件和文件交换","视频监控摄像头和中央存储","科学GPU集群 （学生任务）"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>DFD 正确，确定了置信边界， ≥10 STRIDE 威胁</td><td>2</td></tr>
-    <tr><td>危险矩阵和CVSS正确，剩余风险已计</td><td>1</td></tr>
-    <tr><td>IDS/SIEM并行架构和相关性示例</td><td>1</td></tr>
-    <tr><td>举报有序，措施合理</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>DFD 正确，标出信任边界，STRIDE 威胁 ≥10 个</td><td>2</td></tr>
+    <tr><td>风险矩阵和 CVSS 正确，已计算剩余风险</td><td>1</td></tr>
+    <tr><td>IDS/SIEM 并行架构和关联分析示例</td><td>1</td></tr>
+    <tr><td>报告条理清晰，措施有依据</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>进程</b>描述 → 威胁 → 评估 → 措施 → 检查.</div>
-    <div><b>STRIDE</b>它们包括：S-真实性，T-隐私，R-证据，I-保密性，D-存在，E-偏好.</div>
-    <div><b>每个元素</b>外部：SR，过程：STRIDE，仓库：TRID，流量：TID.</div>
-    <div><b>攻击密码</b>开放的端口，API，信任边界平行扫描进行审核.</div>
-    <div><b>CVSS</b>AV，AC，PR，UI，S，C/I/A → 010; 9.0+ 关键值.</div>
-    <div><b>危险情况</b>一个L × I矩阵; 资产的价值是重要的.</div>
-    <div><b>相关性</b>分散攻击只能在所有节点的日志都被加在一起时出现.</div>
-    <div><b>其他部分</b>软化，传递，接受，消灭;观察剩余的危险.</div>
+    <div><b>流程</b>描述 → 威胁 → 评估 → 措施 → 验证。</div>
+    <div><b>STRIDE</b>S——身份真实性，T——完整性，R——举证，I——机密性，D——可用性，E——权限。</div>
+    <div><b>Per-element</b>外部实体：SR，进程：STRIDE，数据存储：TRID，数据流：TID。</div>
+    <div><b>攻击面</b>开放端口、API、信任边界——用并行扫描进行审计。</div>
+    <div><b>CVSS</b>AV、AC、PR、UI、S、C/I/A → 0–10；9.0 及以上为严重。</div>
+    <div><b>风险</b>L × I 矩阵；资产价值很重要。</div>
+    <div><b>关联分析</b>只有把所有节点的日志汇总起来，才能看出分布式攻击。</div>
+    <div><b>措施</b>缓解、转移、接受、消除；持续关注剩余风险。</div>
   </div>
 </section>
 <section class="final" id="natija">

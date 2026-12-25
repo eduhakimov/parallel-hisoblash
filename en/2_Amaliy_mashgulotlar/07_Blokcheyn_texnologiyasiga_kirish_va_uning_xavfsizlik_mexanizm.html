@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "pth", "title": "Introduction to blockchain technology and its security mechanisms. Studying the structure and operating principle of a simple blockchain network. Analyzing the interrelation of blocks, transactions and cryptographic hashes. Studying the role of the consensus mechanism in blockchain security. Evaluating the main security properties of a blockchain system through a practical example", "lead": "Today you are the engineer of a small blockchain network. In Python you will compute a block hash, mine a nonce to build a chain of blocks, write a validator that checks chain validity, then test a 51% attack and Byzantine nodes in the consensus lab. Finally you assess the security of a real scenario — a university diploma registry — and in the boss level write parallel mining by splitting the nonce range among several workers.", "duration": "2 academic hours (80 minutes)", "goals": ["you can compute a block hash in the «index|previous hash|data|nonce» format and mine a block with Proof of Work", "You can build a chain of blocks and write a validator that checks it for hash, complexity, and connectivity.", "You can analyze the relationship between blocks, transactions and hashes through the effects of changes", "You can calculate the worst chain rule, PoS validator selection and BFT quorum", "In the simulator, you can measure the probability of a 51 percent attack using Monte Carlo methods and compare it to Nakamoto's estimate.", "You can write a program that digs the nonce interval in parallel to the workers and analyzes the acceleration"], "plan": ["Access to blockchain technology and its security mechanisms", "Study the structure and principle of operation of a simple blockchain network", "Analyzing the interconnectedness of block, transaction and cryptographic hashes", "Studying the role of consensus mechanism in blockchain security", "Assessment of the main security features of blockchain system by practical example"], "file": "07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "pth", "title": "Introduction to blockchain technology and its security mechanisms. Studying the structure and operating principle of a simple blockchain network. Analyzing the interrelation of blocks, transactions and cryptographic hashes. Studying the role of the consensus mechanism in blockchain security. Evaluating the main security properties of a blockchain system through a practical example", "lead": "Today you are the engineer of a small blockchain network. In Python you will compute a block hash, mine a nonce to build a chain of blocks, write a validator that checks chain validity, then test a 51% attack and Byzantine nodes in the consensus lab. Finally you assess the security of a real scenario — a university diploma registry — and in the boss level write parallel mining by splitting the nonce range among several workers.", "duration": "2 academic hours (80 minutes)", "goals": ["compute a block hash in the «index|previous hash|data|nonce» format and mine a block with Proof of Work", "build a chain of blocks and write a validator that checks it for hash, difficulty and linkage", "analyse the relationship between blocks, transactions and hashes through the effect of changes", "apply the heaviest chain rule and compute PoS validator selection and the BFT quorum", "measure the probability of a 51% attack in a simulator with the Monte Carlo method and compare it with the Nakamoto estimate", "write a parallel mining program that splits the nonce range among workers and analyse the speed-up"], "plan": ["Introduction to blockchain technology and its security mechanisms", "Studying the structure and operating principle of a simple blockchain network", "Analysing the relationship between blocks, transactions and cryptographic hashes", "Studying the role of the consensus mechanism in blockchain security", "Evaluating the main security properties of a blockchain system with a practical example"], "file": "07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can compute a block hash in the «index|previous hash|data|nonce» format and mine a block with Proof of Work</li><li>You can build a chain of blocks and write a validator that checks it for hash, complexity, and connectivity.</li><li>You can analyze the relationship between blocks, transactions and hashes through the effects of changes</li><li>You can calculate the worst chain rule, PoS validator selection and BFT quorum</li><li>In the simulator, you can measure the probability of a 51 percent attack using Monte Carlo methods and compare it to Nakamoto's estimate.</li><li>You can write a program that digs the nonce interval in parallel to the workers and analyzes the acceleration</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Access to blockchain technology and its security mechanisms</li><li>Study the structure and principle of operation of a simple blockchain network</li><li>Analyzing the interconnectedness of block, transaction and cryptographic hashes</li><li>Studying the role of consensus mechanism in blockchain security</li><li>Assessment of the main security features of blockchain system by practical example</li></ol></div></div><div class="pyto"><p>The big question today is: <b>Why do I believe in this chain?</b> After each task, write the answer in a single sentence: hash, complexity, connection or consensus Which one protected you?</p></div></section>
-<div class="hook"><b class="q">Who can fake your diploma?</b><p>Imagine this: hashes of all the graduates' diplomas are written on a blockchain maintained by four universities. The employer uploads the diploma file, and the system checks the hash against the registry. What happens if an attacker breaks one node and changes the record? Today, we're not going to guess the answer, but we'll do it with code and a simulator.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>compute a block hash in the «index|previous hash|data|nonce» format and mine a block with Proof of Work</li><li>build a chain of blocks and write a validator that checks it for hash, difficulty and linkage</li><li>analyse the relationship between blocks, transactions and hashes through the effect of changes</li><li>apply the heaviest chain rule and compute PoS validator selection and the BFT quorum</li><li>measure the probability of a 51% attack in a simulator with the Monte Carlo method and compare it with the Nakamoto estimate</li><li>write a parallel mining program that splits the nonce range among workers and analyse the speed-up</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Introduction to blockchain technology and its security mechanisms</li><li>Studying the structure and operating principle of a simple blockchain network</li><li>Analysing the relationship between blocks, transactions and cryptographic hashes</li><li>Studying the role of the consensus mechanism in blockchain security</li><li>Evaluating the main security properties of a blockchain system with a practical example</li></ol></div></div><div class="pyto"><p>Today’s main question: <b>“why do I trust this chain?”</b> After each task, write the answer in one sentence: hash, difficulty, linkage or consensus: which one protected you?</p></div></section>
+<div class="hook"><b class="q">Who can forge your diploma?</b><p>Imagine: hashes of the diplomas of ADU graduates are written into a blockchain run by four university nodes. An employer uploads a diploma file, and the system compares its hash with the registry. What happens if an attacker compromises one node and changes a record? And if two nodes? Today we find the answer not by guessing but with code and a simulator.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -662,25 +662,25 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Theory notes" data-sub="Topic 7.1">
-  <h2>Access to blockchain technology and its security mechanisms</h2>
-  <p class="lead-p">In lesson 5, you learned about the history of blockchain, its types, block structure, and major attacks, putting together all the mechanisms and formulas that are needed to make it work.</p>
-  <div class="table-wrap"><div class="cap">Table 7.1 Blockchain security mechanisms and the property they protect</div>
+  <h2>Introduction to blockchain technology and its security mechanisms</h2>
+  <p class="lead-p">In Lecture 5 you met the history, types and block structure of blockchain and the main attacks. Let us gather the mechanisms and formulas needed for the practical class in one place.</p>
+  <div class="table-wrap"><div class="cap">Table 7.1. Blockchain security mechanisms and the properties they protect</div>
   <table><thead><tr><th>Mechanism</th><th>How it works</th><th>Protects</th></tr></thead><tbody>
-    <tr><td>Chain of cache</td><td>Each block stores the previous block ' s cache</td><td>The benefit: changing the history will be noticeable</td></tr>
-    <tr><td>Mercury root</td><td>All transactions are stored in a single root hash</td><td>Integrity of transactions within a block</td></tr>
-    <tr><td>Digital signature</td><td>Each transaction is executed with the owner ' s private key</td><td>Authentication, not denial</td></tr>
-    <tr><td>PoW or PoS</td><td>Right to block against work or collateral</td><td>The Sybil Offensive, a low-cost rewriting of history</td></tr>
-    <tr><td>P2P replication</td><td>Full copy on each full node</td><td>Availability, no single point of failure</td></tr>
-    <tr><td>Economic incentives</td><td>Reward and commission make honest mining profitable</td><td>Deactivate the attack</td></tr>
+    <tr><td>Hash chain</td><td>Each block stores the hash of the previous block</td><td>Integrity: changing history becomes noticeable</td></tr>
+    <tr><td>Merkle root</td><td>All transactions are combined into a single root hash</td><td>Integrity of the transactions inside a block</td></tr>
+    <tr><td>Digital signature</td><td>Every transaction, with the owner’s private key</td><td>Authentication, non-repudiation</td></tr>
+    <tr><td>PoW / PoS</td><td>The right to add a block is earned with work or a stake</td><td>Sybil attacks, cheap rewriting of history</td></tr>
+    <tr><td>P2P replication</td><td>A full copy on every full node</td><td>Availability, no single point of failure</td></tr>
+    <tr><td>Economic incentives</td><td>Rewards and fees make honest mining profitable</td><td>Making an attack unprofitable</td></tr>
   </tbody></table></div>
-  <div class="table-wrap"><div class="cap">Table 7.2: Operating formulas</div>
-  <table><thead><tr><th>Indicator</th><th>Formula</th><th>Example</th></tr></thead><tbody>
-    <tr><td>Block hash (in the class)</td><td>SHA-256(«index|previous|data|nonce»)</td><td><code>1|00b6…|Ali Vali 5|64</code></td></tr>
-    <tr><td>Success of one attempt</td><td>p = 16<sup>-d is</sup></td><td>d = 3 → 1/4096</td></tr>
-    <tr><td>Average Attempts</td><td>E = 16<sup>and d</sup></td><td>where d = 4 → 65 536</td></tr>
-    <tr><td>Block is</td><td>W = 16<sup>and d</sup>; chain case collected</td><td>3 of d = 2 blocks → 768</td></tr>
-    <tr><td>BFT resistance</td><td>and f<sub>max is</sub> = (n − 1)/3, the quorum Q is 2f<sub>max is</sub> + 1</td><td>n = 7 → f = 2 , Q = 5</td></tr>
-    <tr><td>Parallel excavation</td><td>T{\displaystyle T} ≈ T{\displaystyle T}} / K (mean), where S = 1/{\displaystyle s+ (1−s) /K</td><td>K = 8 , s = 0.05 → 5.9 times</td></tr>
+  <div class="table-wrap"><div class="cap">Table 7.2. Formulas for the practical class</div>
+  <table><thead><tr><th>Characteristic</th><th>Formula</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Block hash (in our lesson)</td><td>SHA-256(«index|previous|data|nonce»)</td><td><code>1|00b6…|Ali Vali 5|64</code></td></tr>
+    <tr><td>Success of one attempt</td><td>p = 16<sup>−d</sup></td><td>d = 3 → 1/4096</td></tr>
+    <tr><td>Average number of attempts</td><td>E = 16<sup>d</sup></td><td>d = 4 → 65,536</td></tr>
+    <tr><td>Block “work”</td><td>W = 16<sup>d</sup>; chain work is the sum</td><td>3 blocks with d = 2 → 768</td></tr>
+    <tr><td>BFT tolerance</td><td>f<sub>max</sub> = ⌊(n − 1)/3⌋, quorum Q = 2f<sub>max</sub> + 1</td><td>n = 7 → f = 2, Q = 5</td></tr>
+    <tr><td>Parallel mining</td><td>T(K) ≈ T(1)/K (on average), Amdahl: S = 1/(s + (1 − s)/K)</td><td>K = 8, s = 0.05 → 5.9 times</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"d = 2 bo‘lganda o‘rtacha 256 ta urinish kerak.","a":true,"e":"16² = 256."},
@@ -690,30 +690,30 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Network architecture" data-sub="Topic 7.2">
-  <h2>Study the structure and principle of operation of a simple blockchain network</h2>
-  <p class="lead-p">Four universities -- Andijan, Namangan, Fergana and Tashkent -- have a common registry of diplomas, each with one node.</p>
+<section class="sec" data-toc="Network structure" data-sub="Topic 7.2">
+  <h2>Studying the structure and operating principle of a simple blockchain network</h2>
+  <p class="lead-p">Four universities (Andijan, Namangan, Fergana and Tashkent) run a shared diploma registry. Each has one node. First we program what a single node does.</p>
   <figure class="fig">
-    <svg viewBox="0 0 600 220" role="img" aria-label="P2P network with four nodes">
+    <svg viewBox="0 0 600 220" role="img" aria-label="A P2P network of four nodes">
       <g stroke="#22E3A0" stroke-width="2" opacity=".55"><line x1="120" y1="60" x2="480" y2="60"/><line x1="120" y1="60" x2="120" y2="170"/><line x1="480" y1="60" x2="480" y2="170"/><line x1="120" y1="170" x2="480" y2="170"/><line x1="120" y1="60" x2="480" y2="170"/><line x1="480" y1="60" x2="120" y2="170"/></g>
       <g font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">
-        <circle cx="120" cy="60" r="34" fill="#0B1418" stroke="#22E3A0" stroke-width="2"/><text x="120" y="57" fill="#22E3A0">Andijan</text><text x="120" y="73" fill="#A7B4BC" font-size="11">the node A</text>
-        <circle cx="480" cy="60" r="34" fill="#0B1418" stroke="#22E3A0" stroke-width="2"/><text x="480" y="57" fill="#22E3A0">Namangan</text><text x="480" y="73" fill="#A7B4BC" font-size="11">the node B</text>
-        <circle cx="120" cy="170" r="34" fill="#0B1418" stroke="#22E3A0" stroke-width="2"/><text x="120" y="167" fill="#22E3A0">Fergana</text><text x="120" y="183" fill="#A7B4BC" font-size="11">the node C</text>
-        <circle cx="480" cy="170" r="34" fill="#0B1418" stroke="#22E3A0" stroke-width="2"/><text x="480" y="167" fill="#22E3A0">Tashkent</text><text x="480" y="183" fill="#A7B4BC" font-size="11">the node D</text>
-        <rect x="235" y="98" width="130" height="36" rx="8" fill="#FBBF2422" stroke="#FBBF24"/><text x="300" y="121" fill="#FBBF24">the register × 4</text>
+        <circle cx="120" cy="60" r="34" fill="#0B1418" stroke="#22E3A0" stroke-width="2"/><text x="120" y="57" fill="#22E3A0">Andijan</text><text x="120" y="73" fill="#A7B4BC" font-size="11">node A</text>
+        <circle cx="480" cy="60" r="34" fill="#0B1418" stroke="#22E3A0" stroke-width="2"/><text x="480" y="57" fill="#22E3A0">Namangan</text><text x="480" y="73" fill="#A7B4BC" font-size="11">node B</text>
+        <circle cx="120" cy="170" r="34" fill="#0B1418" stroke="#22E3A0" stroke-width="2"/><text x="120" y="167" fill="#22E3A0">Fergana</text><text x="120" y="183" fill="#A7B4BC" font-size="11">node C</text>
+        <circle cx="480" cy="170" r="34" fill="#0B1418" stroke="#22E3A0" stroke-width="2"/><text x="480" y="167" fill="#22E3A0">Tashkent</text><text x="480" y="183" fill="#A7B4BC" font-size="11">node D</text>
+        <rect x="235" y="98" width="130" height="36" rx="8" fill="#FBBF2422" stroke="#FBBF24"/><text x="300" y="121" fill="#FBBF24">registry × 4</text>
       </g>
     </svg>
-    <figcaption><b>Figure 7.1 is shown below.</b> A fully interconnected four-node network: a complete copy of the registry at each node, with new blocks distributed to all neighbors</figcaption>
+    <figcaption><b>Figure 7.1.</b> A fully connected network of four nodes: each node holds a full copy of the registry, and a new block is sent to all neighbours</figcaption>
   </figure>
 
-  <h3>Sample task. one node work cycle</h3>
+  <h3>Worked task. The work cycle of one node</h3>
   <ol class="steps">
-    <li><div class="st-title">Accept the transaction</div><p>It receives the entire transaction (e.g., ADU-2026-0147 diploma hash = 9f2c...), checks its signature, and puts it into a mempool.</p></li>
-    <li><div class="st-title">Compiling the block candidate</div><p>The index is the last block plus 1, the previous hash is the last block's hash, and data is transactions.</p></li>
-    <li><div class="st-title">Mining</div><p>nonce = 0, 1, 2, ... hash <code>"0" * d</code> I'm going to start with the first one.</p></li>
-    <li><div class="st-title">Distribution and verification</div><p>A block is sent to a neighbor; each one recalculates the hash, checking for complexity and verifying that the previous hash has been linked.</p></li>
-    <li><div class="st-title">Add to Chain</div><p>When all are verified, the block is added to the end of the ledger, deleting relevant transactions from the mempool.</p></li>
+    <li><div class="st-title">Accepting a transaction</div><p>The node receives a transaction (for example, “diploma hash of ADU-2026-0147 = 9f2c…”), verifies its signature and puts it into the mempool.</p></li>
+    <li><div class="st-title">Building a candidate block</div><p>Index = last block + 1, previous hash = the last block’s hash, data = the transactions.</p></li>
+    <li><div class="st-title">Mining</div><p>nonce = 0, 1, 2, … until the hash starts with <code>"0" * d</code>.</p></li>
+    <li><div class="st-title">Broadcasting and verification</div><p>The block is sent to the neighbours; each recomputes the hash and checks the difficulty and the link to the previous hash.</p></li>
+    <li><div class="st-title">Adding to the chain</div><p>If all checks pass, the block is added to the end of the registry and the corresponding transactions are removed from the mempool.</p></li>
   </ol>
   <pre class="code"><span class="code-cap">Block hash format used in the lesson</span><span class="tb">import</span> hashlib
 matn = <span class="ts">f"{indeks}|{oldingi}|{malumot}|{nonce}"</span>
@@ -725,7 +725,7 @@ xesh = hashlib.sha256(matn.encode()).hexdigest()   <span class="tc"># 64 ta hex 
   </script></div>
 
   <h3>Independent tasks</h3>
-  <div class="w-py" id="py-1" data-title="1 , Block hash" data-stdin="1\nabc\nAli Vali 5\n42" data-rows="10" data-desc="Input (each in a separate row): index, previous hash, data, nonce. Extract the first 16 characters of SHA-256 ((index hsioldhsiladma'data hsilagnonce)">
+  <div class="w-py" id="py-1" data-title="1. Block hash" data-stdin="1\nabc\nAli Vali 5\n42" data-rows="10" data-desc="Input (each on a separate line): index, previous hash, data, nonce. Print the first 16 characters of SHA-256(«indeks|oldingi|ma’lumot|nonce»).">
   <script type="text/plain" class="kod">
 import hashlib
 i = input()
@@ -745,7 +745,7 @@ h = hashlib.sha256(f"{i}|{prev}|{data}|{nonce}".encode()).hexdigest()
 print(h[:16])
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="2 , Proof of Work" data-stdin="2\nabc\nGul Ali 1\n2" data-rows="12" data-desc="Input: index, previous hash, data, complexity d. Search from nonce = 0 until the hash starts with 0·d. Subtract nonce: N and hash: the first 16 characters.">
+  <div class="w-py" id="py-2" data-title="2. Mining a block (Proof of Work)" data-stdin="2\nabc\nGul Ali 1\n2" data-rows="12" data-desc="Input: index, previous hash, data, difficulty d. Starting from nonce = 0, search until the hash begins with «0»·d. Print “nonce: N” and “xesh: dastlabki 16 belgi”.">
   <script type="text/plain" class="kod">
 import hashlib
 i = input()
@@ -772,7 +772,7 @@ print("nonce:", nonce)
 print("xesh:", h[:16])
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="3.Construction of the chain" data-stdin="2\n3\nGenezis\nAli Vali 5\nVali Gul 2" data-rows="14" data-desc="Input: d, the number of blocks is n, then there are n data items. The indices start at 0, and the hash before genesis is 64 0. Dig each block to get index nonce hash12; the hash before the next block is full 64-digit hash.">
+  <div class="w-py" id="py-3" data-title="3. Building the chain" data-stdin="2\n3\nGenezis\nAli Vali 5\nVali Gul 2" data-rows="14" data-desc="Input: d, number of blocks n, then n data items. Indices start at 0, the previous hash of the genesis block is 64 «0» characters. Mine each block and print “indeks nonce xesh12”; the previous hash of the next block is the full 64-character hash.">
   <script type="text/plain" class="kod">
 import hashlib
 d = int(input())
@@ -799,19 +799,19 @@ for i in range(n):
   </script></div>
 </section>
 
-<section class="sec" data-toc="Block, transaction and hash" data-sub="Topic 7.3">
-  <h2>Analyzing the interconnectedness of block, transaction and cryptographic hashes</h2>
-  <p class="lead-p">Each hash in the chain is bound to multiple objects. Knowing which check will run first when a field changes is the key to writing a validator.</p>
-  <div class="table-wrap"><div class="cap">Table 7.3 Change and the check that holds it</div>
-  <table><thead><tr><th>What the attacker changed</th><th>What goes wrong first</th><th>What an attacker needs to do to hide it</th></tr></thead><tbody>
-    <tr><td>The block data (transaction) is</td><td>Saved hash does not match recalculated hash</td><td>Recalculate the hash</td></tr>
-    <tr><td>Calculated data + hash</td><td>New hash does not satisfy the complexity condition</td><td>Re-digging the block (average 16<sup>and d</sup> attempted)</td></tr>
-    <tr><td>Re-excavate the block</td><td>The previous hash field of the next block does not match</td><td>Re-excavate all subsequent blocks</td></tr>
-    <tr><td>Re-excavated the entire tail</td><td>Its chain is different from other knots and requires less work</td><td>Drilling faster than the current network 51 % capacity</td></tr>
+<section class="sec" data-toc="Block, transaction, hash" data-sub="Topic 7.3">
+  <h2>Analysing the relationship between blocks, transactions and cryptographic hashes</h2>
+  <p class="lead-p">Every hash in the chain is “tied” to several things. Knowing which check turns “red” first when a given field changes is the key to writing a validator.</p>
+  <div class="table-wrap"><div class="cap">Table 7.3. A change and the check that catches it</div>
+  <table><thead><tr><th>What the attacker changed</th><th>What breaks first</th><th>What the attacker must do to “hide” it</th></tr></thead><tbody>
+    <tr><td>Block data (a transaction)</td><td>The stored hash does not match the recomputed one</td><td>Recompute the hash</td></tr>
+    <tr><td>Recomputed the data + hash</td><td>The new hash does not satisfy the difficulty condition</td><td>Re-mine the block (16<sup>d</sup> attempts on average)</td></tr>
+    <tr><td>Re-mined the block</td><td>The “previous hash” field of the next block does not match</td><td>Re-mine all subsequent blocks</td></tr>
+    <tr><td>Re-mined the whole tail</td><td>His chain differs from that of the other nodes and has accumulated less work</td><td>Mine faster than the honest network: 51% of the power</td></tr>
   </tbody></table></div>
-  <p>As you can see, the validator's verification procedure follows exactly this table: <b>1)</b> the hash is recalculated, <b>2)</b> complexity is checked, <b>3)</b> the previous hash connection is checked. Checks are block-independent (check 3 only reads a neighboring block's hash), so you can break down the long chain into chunks <b>parallel testing</b> And that's exactly how it accelerates when a new node joins the network and downloads millions of blocks.</p>
+  <p>As you can see, the order of the validator’s checks matches this table exactly: <b>1)</b> the hash is recomputed, <b>2)</b> the difficulty is checked, <b>3)</b> the link to the previous hash is checked. The checks are independent block by block (check 3 only reads the neighbouring block’s hash), so a long chain can be split into chunks and <b>verified in parallel</b>: this is exactly how it is sped up when a new node joins the network and downloads millions of blocks.</p>
 
-  <div class="w-py" id="py-4" data-title="4 , Chain validator" data-stdin="2\n3\n0|0000000000000000000000000000000000000000000000000000000000000000|Genezis|198|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2\n1|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2|Ali Vali 5|64|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76\n2|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76|Vali Gul 2|90|00ea037c3430864864af7c696bdeff79aad2239f8049181466cd9aec8ee9a6a5" data-rows="22" data-desc="Input: d, n, followed by the sequence of n index series preceding the hash's data value. Check blocks in order: (1) the recalculated hash is stored otherwise HATO i is not a matching hash; (2) the hash starts with 0·d otherwise the complexity of HATO i has not been completed; (3) the previous hash is equal to the previous block's hash (64 0 for genesis) otherwise ERROR i chain broken. Stop at first error. Otherwise CHANGE WILL HAPPEN.">
+  <div class="w-py" id="py-4" data-title="4. Chain validator" data-stdin="2\n3\n0|0000000000000000000000000000000000000000000000000000000000000000|Genezis|198|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2\n1|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2|Ali Vali 5|64|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76\n2|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76|Vali Gul 2|90|00ea037c3430864864af7c696bdeff79aad2239f8049181466cd9aec8ee9a6a5" data-rows="22" data-desc="Input: d, n, then n lines “indeks|oldingi|ma’lumot|nonce|xesh”. Check the blocks in order: (1) the recomputed hash equals the stored one, otherwise “XATO i xesh mos emas”; (2) the hash starts with «0»·d, otherwise “XATO i murakkablik bajarilmagan”; (3) the previous hash equals the preceding block’s hash (64 «0» for the genesis), otherwise “XATO i zanjir uzilgan”. Stop at the first error. If there are no errors, print “ZANJIR YAROQLI”.">
   <script type="text/plain" class="kod">
 import hashlib
 d = int(input())
@@ -847,27 +847,27 @@ for b in bloklar:
 if not xato:
     print("ZANJIR YAROQLI")
   </script></div>
-  <div class="callout tip"><span class="ct">Analysis</span><p>The four tests of the validator model four different attackers: dangasa (who only altered data), half-finished (who recalculated the hash but did not dig it), hardworking, but alone (who dug back a single block, not its tail) and an honest chain.</p></div>
-  <div class="w-quiz" data-title="5. What test will prove to be effective?"><script type="application/json">
+  <div class="callout tip"><span class="ct">Analysis</span><p>The validator’s four tests model four different attackers: the “lazy” one (changed only the data), the “half-finished” one (recomputed the hash but did not mine), the “hard-working but lonely” one (re-mined one block but not the tail), and an honest chain. Each corresponds to a row in the table.</p></div>
+  <div class="w-quiz" data-title="5. Which check catches it?"><script type="application/json">
   [{"q":"The attacker changed the sum in block 2 and recalculated the hash, but didn't dig.","o":["ERROR 2 Complexity not performed","ERROR 2 hash is not compatible","ERROR 3 Chain is broken","ZANJIR YAROQLI"],"a":0,"e":"The hash is now calculated correctly, but it doesn't start with zeros."},
    {"q":"The attacker completely re-excavated block two, and didn't touch block three.","o":["ERROR 3 Chain is broken","ERROR 2 hash is not compatible","ZANJIR YAROQLI","ERROR 2 Complexity not performed"],"a":0,"e":"The old hash field of block 3 preserves the old block 2 hash."},
    {"q":"The block data is unchanged, but the nonce area has been changed.","o":["ERROR i hash is not compatible","ZANJIR YAROQLI","ERROR Chain is broken","Hech narsa"],"a":0,"e":"Nonce is also part of the hash row."}]
   </script></div>
 </section>
 
-<section class="sec" data-toc="Consensus role" data-sub="Topic 7.4">
-  <h2>Studying the role of consensus mechanism in blockchain security</h2>
-  <p class="lead-p">The validator checks for correctness within a single node, but if the nodes don't trust each other and two different right blocks appear at the same time, which one goes into the registry?</p>
-  <div class="table-wrap"><div class="cap">Table 7.4 - Comparison of consensus mechanisms from a security point of view</div>
-  <table><thead><tr><th>Mechanism</th><th>Who will add the block</th><th>Endurance limit</th><th>Concluding</th><th>Main risk</th></tr></thead><tbody>
-    <tr><td>PoW (Bitcoin) is</td><td>The first excavator to find a matching hash</td><td>Offensive player &lt; 50 percent of the computing power</td><td>Possible (increases with confirmations)</td><td>51%, concentration of excavators, energy</td></tr>
-    <tr><td>PoS (Ethereum)</td><td>A randomly selected validator proportional to the collateral</td><td>Larger portion of the pledge is allowed (for finality 2⁄3)</td><td>The economic finality</td><td>Concentration of stake, nothing at stake (reduced by slashing)</td></tr>
-    <tr><td>PBFT</td><td>The leader suggests a two-step vote</td><td>and f &lt; n / 3 Byzantine end</td><td>Immediately (deterministic)</td><td>The number of messages in a multiple node O(n2), the leader attack</td></tr>
-    <tr><td>Shelf</td><td>Elected Leader</td><td>Stopping failures only (not Byzantine)</td><td>Immediately</td><td>False button resistant only in a trusted environment</td></tr>
+<section class="sec" data-toc="The role of consensus" data-sub="Topic 7.4">
+  <h2>Studying the role of the consensus mechanism in blockchain security</h2>
+  <p class="lead-p">The validator checks correctness inside one node. But if the nodes do not trust each other and two different “correct” blocks appear at the same time, which one enters the registry? That is the task of consensus.</p>
+  <div class="table-wrap"><div class="cap">Table 7.4. Comparing consensus mechanisms from a security point of view</div>
+  <table><thead><tr><th>Mechanism</th><th>Who adds the block</th><th>Tolerance limit</th><th>Finality</th><th>Main risk</th></tr></thead><tbody>
+    <tr><td>PoW (Bitcoin)</td><td>The miner who first finds a suitable hash</td><td>Attacker &lt; 50% of computing power</td><td>Probabilistic (grows with confirmations)</td><td>51%, centralisation of mining pools, energy</td></tr>
+    <tr><td>PoS (Ethereum)</td><td>A validator chosen at random in proportion to stake</td><td>A large share of the stake is honest (⅔ for finality)</td><td>Economic finality</td><td>Stake concentration, “nothing at stake” (reduced by slashing)</td></tr>
+    <tr><td>PBFT</td><td>A leader proposes, two-phase voting</td><td>f &lt; n/3 Byzantine nodes</td><td>Immediate (deterministic)</td><td>The number of messages is O(n²) with many nodes, attacks on the leader</td></tr>
+    <tr><td>Raft</td><td>An elected leader</td><td>Crash faults only (not Byzantine)</td><td>Immediately</td><td>Not tolerant of a lying node: only for a trusted environment</td></tr>
   </tbody></table></div>
 
-  <h3>The consensus laboratory</h3>
-  <p><b>Panel one.</b> Select the attacker's power ratio q and the confirmations that the trader expects z. The simulator plays the attack race 3000 times (with each new block q being the attacker's probability) and compares its success rate with Nakamoto's formula. <b>Panel two.</b> Click the buttons, make them Byzantine (false), and check that the PBFT quorum is secure.</p>
+  <h3>Consensus lab</h3>
+  <p><b>Panel 1.</b> Choose the attacker’s power share q and the number of confirmations z the merchant waits for. The simulator plays the attack race 3000 times (each new block belongs to the attacker with probability q) and compares the success rate with Nakamoto’s formula. <b>Panel 2.</b> Click the nodes to make them Byzantine (lying) and test the safety of the PBFT quorum.</p>
   <div class="card" id="a07-kons">
     <style>
       #a07-kons .a07-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
@@ -885,22 +885,22 @@ if not xato:
       #a07-kons svg.a07-sv{width:100%;max-width:360px;display:block;margin:0 auto;cursor:pointer}
     </style>
     <h4 style="margin-top:0">:ik-tarozi: Consensus lab</h4>
-    <div class="a07-tabs"><button type="button" class="btn sm primary" data-t="pow">1 . PoW: the offensive race</button><button type="button" class="btn sm" data-t="bft">2 . PBFT: Byzantine knots</button></div>
+    <div class="a07-tabs"><button type="button" class="btn sm primary" data-t="pow">1. PoW: the attack race</button><button type="button" class="btn sm" data-t="bft">2. PBFT: Byzantine nodes</button></div>
     <div class="a07-p on" data-p="pow">
       <div class="a07-ctl">
-        <label>The attacker ' s share q: <b class="a07-qv">25</b> % <input type="range" class="a07-q" min="5" max="45" step="5" value="25"></label>
-        <label>Confirmations from <select class="a07-z"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>8</option><option>10</option></select></label>
+        <label>Attacker share q: <b class="a07-qv">25</b> % <input type="range" class="a07-q" min="5" max="45" step="5" value="25"></label>
+        <label>Confirmations z <select class="a07-z"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>8</option><option>10</option></select></label>
         <button type="button" class="btn sm primary a07-run">3000 races</button>
       </div>
       <div class="a07-res"></div>
-      <div class="a07-out a07-o1">Click on the 3000 races button.</div>
+      <div class="a07-out a07-o1">Press the “3000 races” button.</div>
     </div>
     <div class="a07-p" data-p="bft">
       <div class="a07-ctl">
-        <label>Number of tubes n <select class="a07-n"><option>4</option><option>5</option><option selected>7</option><option>10</option><option>13</option></select></label>
-        <button type="button" class="btn sm a07-clr">Resolve all</button>
+        <label>Number of nodes n <select class="a07-n"><option>4</option><option>5</option><option selected>7</option><option>10</option><option>13</option></select></label>
+        <button type="button" class="btn sm a07-clr">Make all honest</button>
       </div>
-      <svg class="a07-sv" viewBox="0 0 300 300" role="img" aria-label="PBFT nodes are"></svg>
+      <svg class="a07-sv" viewBox="0 0 300 300" role="img" aria-label="PBFT nodes"></svg>
       <div class="a07-out a07-o2"></div>
     </div>
   </div>
@@ -948,13 +948,13 @@ if not xato:
     drawB();
   })();
   </script>
-  <div class="w-trials" data-title="Predict in the lab"><script type="application/json">
+  <div class="w-trials" data-title="Make a prediction in the lab"><script type="application/json">
   [{"t":"Tasdiqlar ko‘paysa","task":"<p>1-panel: q = 25 %. Avval z = 1, keyin z = 6 bilan ishga tushiring.</p>","predict":{"q":"How will the success of the attack change?","o":["Decreases sharply (from tens of percent to a few percent)","Deyarli o‘zgarmaydi","Oshadi","Exactly equal to zero"],"a":0},"result":"z = 1 da taxminan har ikkinchi poyga, z = 6 da esa bir necha foiz (Nakamoto bahosi ≈ 5 %).","why":"When an attacker is behind by z blocks, the probability of him catching up decreases to (q/p) ^z."},
    {"t":"q yarimga yaqinlashsa","task":"<p>q = 45 %, z = 10.</p>","predict":{"q":"Natija?","o":["Attacks are often successful despite multiple confirmations","The attack is almost impossible","Aniq 50 %","0 %"],"a":0},"result":"Ehtimol 60–70 % atrofida.","why":"q/p = 0,82 — 1 ga yaqin, shuning uchun ortda qolish deyarli «unutiladi». Taqsimlanganlik yo‘qolsa, tasdiqlar ham yordam bermaydi."},
    {"t":"Uchinchi yolg‘onchi","task":"<p>2-panel: n = 7. Ikki tugunni, keyin uchinchisini Vizantiya qiling.</p>","predict":{"q":"When is the security breach?","o":["3-tugun qo‘shilganda","1-tugundayoq","Hech qachon","When there are only 7"],"a":0},"result":"f = 3 &gt; f_max = 2 — xavfsizlik va jonlilik buziladi.","why":"n = 7 uchun 2Q − n − f = 10 − 7 − 3 = 0: kvorumlar kesishmasida birorta ham halol tugun kafolatlanmaydi."}]
   </script></div>
 
-  <div class="w-py" id="py-5" data-title="6. Select the heaviest chain" data-stdin="2\nhalol 2 2 2 2 2\nhujumchi 3 3" data-rows="12" data-desc="Input: number of partitions k, then k row num d1 d2 ... (complexity of each block). Block work 16^d. For each partition name: m block, job=W, last Selected: name (most jobs; if equal the name comes first in alphabetical order).">
+  <div class="w-py" id="py-5" data-title="6. Choosing the heaviest chain" data-stdin="2\nhalol 2 2 2 2 2\nhujumchi 3 3" data-rows="12" data-desc="Input: number of forks k, then k lines “nom d1 d2 …” (the difficulty of each block). Block work is 16^d. For each fork print “nom: m blok, ish=W”, and at the end “Tanlandi: nom” (the most work; on a tie, the name that comes first alphabetically).">
   <script type="text/plain" class="kod">
 k = int(input())
 eng = None
@@ -975,9 +975,9 @@ for _ in range(k):
         eng = (ish, nom)
 print("Tanlandi:", eng[1])
   </script></div>
-  <div class="callout warn"><span class="ct">Attention</span><p>In the first test, the network selects an attacker's chain! So in real networks, complexity is checked by each node as a rule: the attacker can not declare any desired level of complexity. Our simplified model does not have this check exactly such gaps should be found in the security estimate.</p></div>
+  <div class="callout warn"><span class="ct">Attention</span><p>In the first test the network chose the attacker’s chain! That is why in real networks difficulty is checked by every node according to the rule: an attacker cannot “declare” whatever difficulty he likes. Our simplified model lacks this check, and a security assessment must find exactly such gaps.</p></div>
 
-  <div class="w-py" id="py-6" data-title="7 . Quorum of the PBFT" data-stdin="10\n4" data-rows="10" data-desc="Input: the number of nodes n and the actual number of Byzantine nodes f. f_max: X, kvorum: Q subtract then RESPECTIVE if f ≤ f_max otherwise RESPECTIONAL: agreement is not guaranteed">
+  <div class="w-py" id="py-6" data-title="7. PBFT quorum" data-stdin="10\n4" data-rows="10" data-desc="Input: number of nodes n and the actual number of Byzantine nodes f. Print “f_max: X”, “kvorum: Q”, then “XAVFSIZ” if f ≤ f_max, otherwise “XAVF: kelishuv kafolatlanmaydi”.">
   <script type="text/plain" class="kod">
 n = int(input())
 f = int(input())
@@ -996,7 +996,7 @@ else:
     print("XAVF: kelishuv kafolatlanmaydi")
   </script></div>
 
-  <div class="w-py" id="py-7" data-title="8.PoS: selecting a validator by pledge" data-stdin="3\nAli 50\nVali 30\nGul 20\nblok\n5" data-rows="16" data-desc="Enter: number of validators n, number of rows nom bet, row of seeds, number of slots m. For each slot s (1..m), r = int ((SHA-256 (seed + str))), 16) mod total_bet; add the validators in a given order and get r &lt; Choose the first number that is a sum. slot s: name">
+  <div class="w-py" id="py-7" data-title="8. PoS: choosing a validator by stake" data-stdin="3\nAli 50\nVali 30\nGul 20\nblok\n5" data-rows="16" data-desc="Input: number of validators n, n lines “nom garov”, a seed string, number of slots m. For each slot s (1..m), r = int(SHA-256(seed + str(s)), 16) mod jami_garov; adding up the stakes of the validators in the given order, choose the first one for which r &lt; the sum. Print “slot s: nom”.">
   <script type="text/plain" class="kod">
 import hashlib
 n = int(input())
@@ -1028,23 +1028,23 @@ for slot in range(1, m + 1):
             print(f"slot {slot}: {nom}")
             break
   </script></div>
-  <p><b>The discussion:</b> In Test 1, the lowest betting Flower got 4 out of 5 slots it's random; as more slots are added, the stakes get closer to the wager (Law of Large Numbers). No validator in Real PoS should be able to predict and change the seed otherwise he will choose a suitable seed. Therefore, seeds are collected from the contributions of many participants in a distributed manner (e.g., RANDAO).</p>
+  <p><b>Discussion:</b> in test 1 Gul, with the smallest stake, got 4 of the 5 slots. This is chance; as the number of slots grows, the shares approach the stakes (law of large numbers). In real PoS no validator must be able to know the seed in advance or change it, otherwise he would pick a favourable one. So the seed is assembled in a distributed way from the contributions of many participants (for example, RANDAO).</p>
 </section>
 
-<section class="sec" data-toc="Assessment of safety" data-sub="Topic 7.5">
-  <h2>Assessment of the main security features of blockchain system by practical example</h2>
-  <p class="lead-p">Now we're going to apply this knowledge to a real-world scenario: Valley University Graduate Directory (conditional) 4 university buttons, PoW (d = 4), one block each day.</p>
-  <h3>Sample assignment . Assessment sheet</h3>
-  <div class="table-wrap"><div class="cap">Table 7.5 . Evaluation of the security of the diploma register</div>
-  <table><thead><tr><th>Property</th><th>Question</th><th>Finding</th><th>Grade</th></tr></thead><tbody>
-    <tr><td>Integrity</td><td>Can the entry be changed without permission?</td><td>The hash string and validator capture the change</td><td>Good</td></tr>
-    <tr><td>The resilience of consensus</td><td>How many nodes are broken, and the system is fooled?</td><td>Just 4 nodes, PoW: one university can take up most of the power with a large GPU cluster</td><td>Weak</td></tr>
-    <tr><td>Consensus type compatibility</td><td>Are the participants known?</td><td>Yes PBFT (n = 4 → f = 1) is more suitable and energy-saving for the consortium than PoW</td><td>Improved</td></tr>
-    <tr><td>Authentication</td><td>Who can add text?</td><td>If the transactions are not signed, any node adds a fake diploma</td><td>Critical</td></tr>
-    <tr><td>Confidentiality</td><td>Does the registry include personal information?</td><td>Only the file hash should be stored, not the F.I.S</td><td>Requirement</td></tr>
-    <tr><td>Availability</td><td>What if you lose a node?</td><td>The remaining 3 are working; 1 PBFT is fault-tolerant</td><td>Good</td></tr>
+<section class="sec" data-toc="Security assessment" data-sub="Topic 7.5">
+  <h2>Evaluating the main security properties of a blockchain system with a practical example</h2>
+  <p class="lead-p">Now we apply the knowledge gathered to a real scenario: the “Diploma registry of the Valley universities” (hypothetical): 4 university nodes, PoW (d = 4), one block per day.</p>
+  <h3>Worked task. Assessment sheet</h3>
+  <div class="table-wrap"><div class="cap">Table 7.5. Security assessment of the diploma registry</div>
+  <table><thead><tr><th>Feature</th><th>Question</th><th>Finding</th><th>Grade</th></tr></thead><tbody>
+    <tr><td>Integrity</td><td>Can a record be changed secretly?</td><td>The hash chain and the validator catch the change</td><td>Good</td></tr>
+    <tr><td>Consensus tolerance</td><td>How many nodes must be compromised to fool the system?</td><td>Just 4 nodes, PoW: one university with a large GPU cluster could gain majority power</td><td>Weak</td></tr>
+    <tr><td>Suitability of the consensus type</td><td>Are the participants known?</td><td>Yes: for a consortium PBFT (n = 4 → f = 1) suits better than PoW and saves energy</td><td>Improvement</td></tr>
+    <tr><td>Authentication</td><td>Who can add a record?</td><td>If transactions are not signed, any node can add a fake diploma</td><td>Critical</td></tr>
+    <tr><td>Confidentiality</td><td>Is there personal data in the registry?</td><td>Only the file hash should be stored, not the full name</td><td>Requirement</td></tr>
+    <tr><td>Availability</td><td>What if one node goes down?</td><td>The other 3 keep working; PBFT tolerates 1 failure</td><td>Good</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-8" data-title="9 . Assess the risk of double spending" data-stdin="30\n6" data-rows="14" data-desc="Input: the maximum excavator contribution q (%) and expected validations z. Subtract P from Nakamoto ' s formula as P = ... with 6 digits (when q ≥ 50%). Then estimate: P &lt; 0.001 Price: YUQORI, P &lt; 0.05 Cost: MIDDLE, otherwise Cost: PAST.">
+  <div class="w-py" id="py-8" data-title="9. Assessing the risk of double spending" data-stdin="30\n6" data-rows="14" data-desc="Input: the largest miner’s share q (%) and the number of confirmations z expected. Print P by Nakamoto’s formula with 6 decimal places as “P = …” (1 if q ≥ 50%). Then the rating: P &lt; 0.001 is “Baho: YUQORI”, P &lt; 0.05 is “Baho: O‘RTA”, otherwise “Baho: PAST”.">
   <script type="text/plain" class="kod">
 import math
 q = float(input()) / 100
@@ -1073,7 +1073,7 @@ elif P < 0.05:
 else:
     print("Baho: PAST")
   </script></div>
-  <div class="w-quiz" data-title="10 . Measures of improvement"><script type="application/json">
+  <div class="w-quiz" data-title="10. Improvement measures"><script type="application/json">
   [{"q":"What's the most critical flaw in your transcript?","o":["Transactions are not signed False entry may be added","Block excavated daily","SHA-256 ishlatiladi","There are 4 nodes"],"a":0,"e":"If it is not possible to prove who added the inscription, then integrity is meaningless: the false inscription remains unchanged."},
    {"q":"Which consensus is best suited for a particular consortium of participants?","o":["PBFT","Ochiq PoW","Konsensussiz","Raft only (although Byzantine failures are expected)"],"a":0,"e":"There are no known knots, no deterministic finiteness, and no energy expenditure."},
    {"q":"What should be written in the registry?","o":["Hash of the diploma file and signature of the university","Full personal information of the student","PDF file of the degree","Talaba paroli"],"a":0,"e":"Xesh tekshirishga yetarli va shaxsiy ma’lumotni oshkor qilmaydi; blokcheyndan ma’lumotni o‘chirib bo‘lmaydi."}]
@@ -1083,27 +1083,27 @@ else:
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>The hash <code>f"{i}{prev}{data}{nonce}"</code> construction without separator</td><td>1+23 and 12+3 give the same row ambiguity attack</td><td>Separator or fixed-length fields</td></tr>
-    <tr><td>Verify only the previous cache in Validator</td><td>Data has been changed, but the link passes the correct block</td><td>Triple check: hash, complexity and linkage</td></tr>
-    <tr><td>The Hashes <code>h[:12]</code> Comparison with</td><td>It is much easier to find conflicts in a truncated hash</td><td>Always full 64 characters</td></tr>
-    <tr><td><code>nonce</code> not returning to 0 in the loop</td><td>The next block is started from the wrong nonce (the tests don ' t match)</td><td>For each block <code>nonce = 0</code></td></tr>
-    <tr><td>Counting the number of blocks in Longest chain</td><td>Select a long chain with fewer jobs</td><td>Select by Total Job</td></tr>
-    <tr><td>Construction of a BFT network with n = 3 nodes</td><td>No one can endure the Byzantine collapse</td><td>At least n = 3f + 1 = 4</td></tr>
+    <tr><td>Building the hash input as <code>f"{i}{prev}{data}{nonce}"</code> with no separator</td><td>«1»+«23» and «12»+«3» give the same string: an ambiguity attack</td><td>A separator or fixed-length fields</td></tr>
+    <tr><td>Checking only the previous hash in the validator</td><td>A block with altered data but correct linkage gets through</td><td>All three checks: hash, difficulty, linkage</td></tr>
+    <tr><td>Comparing hashes by <code>h[:12]</code></td><td>Finding a collision in a truncated hash is far easier</td><td>Always the full 64 characters</td></tr>
+    <tr><td>Not resetting <code>nonce</code> to 0 inside the loop</td><td>Mining of the next block starts from the wrong nonce (tests do not match)</td><td><code>nonce = 0</code> for every block</td></tr>
+    <tr><td>Counting blocks for the “longest chain”</td><td>A long chain with little work gets chosen</td><td>Choose by total work</td></tr>
+    <tr><td>Building a BFT network with n = 3 nodes</td><td>It tolerates not even one Byzantine node</td><td>At least n = 3f + 1 = 4</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: digging in a nonce interval that is parallel</h3>
-    <p>There are K GPUs in the excavator farm. <b>to continuous intervals</b> divided: i-working (out of 0) <code>[i·R, (i+1)·R)</code> checks the range. hash: <code>SHA-256(ma’lumot + str(nonce))</code>, starting with condition 0·d. <span class="xp">+ 60 XP</span></p>
+    <h3>Boss level: parallel mining by splitting the nonce range</h3>
+    <p>A mining farm has K workers (GPUs). The nonce space is divided into <b>contiguous ranges</b>: worker i (from 0) checks the range <code>[i·R, (i+1)·R)</code>. Hash: <code>SHA-256(ma’lumot + str(nonce))</code>, the condition is that it starts with «0»·d. Input: data, d, K, R. <span class="xp">+60 XP</span></p>
     <ul>
-      <li>Each worker in his own time <b>the first</b> searches for the corresponding nonce: <code>ishchi i: nonce N (s qadam)</code>, where s is the number of steps from the beginning of the interval (from 1); if not <code>worker i: not found</code>.</li>
-      <li>All the workers are working at the same time, so winner <b>minimum step</b> the worker who did (smaller digit if equal): <code>Winner: worker i, nonce N</code>.</li>
-      <li><code>Step by step: X</code> the number of steps it would take for a single worker to search from 0 (the smallest nonce found + 1); <code>Parallel qadam: Y</code>; <code>Tezlanish: X/Y</code> (2 room).</li>
-      <li>No one found <code>Topilmadi: oraliqni kengaytiring</code>.</li>
+      <li>Each worker searches its range for the <b>first</b> suitable nonce: <code>ishchi i: nonce N (s qadam)</code>, where s is the number of steps from the start of the range (from 1); if none is found, <code>ishchi i: topilmadi</code>.</li>
+      <li>All workers run at the same time, so the winner is the one that took <b>the fewest steps</b> (on a tie, the lower number): <code>G‘olib: ishchi i, nonce N</code>.</li>
+      <li><code>Ketma-ket qadam: X</code>: how many steps a single worker searching from 0 would need (smallest nonce found + 1); <code>Parallel qadam: Y</code>; <code>Tezlanish: X/Y</code> (2 decimal places).</li>
+      <li>If nobody finds one, print <code>Topilmadi: oraliqni kengaytiring</code>.</li>
     </ul>
-    <div class="w-py" id="py-9" data-title="Parallel excavation farm" data-stdin="blok-7\n3\n4\n3000" data-rows="24">
+    <div class="w-py" id="py-9" data-title="Parallel mining farm" data-stdin="blok-7\n3\n4\n3000" data-rows="24">
     <script type="text/plain" class="kod">
 import hashlib
 data = input()
@@ -1140,7 +1140,7 @@ else:
     print(f"Parallel qadam: {off + 1}")
     print(f"Tezlanish: {(eng_kichik + 1) / (off + 1):.2f}")
     </script></div>
-    <p><b>The discussion:</b> 4 workers gave 10.8 times the acceleration superlinear! This is lucky: The matching nonce randomly appeared near the beginning of interval 4. On average, the acceleration is ≈ K because the matching nonces are distributed at random. In simulation 5 the workers were able to calculate <b>in turn</b> (0, K, 2K...) where the acceleration is always exactly ≈ K. Which mode of being is more convenient in terms of load balancing, communication between workers (stop others when detected), and end-of-range? For real ASICs, the nonce field (32 bits) runs out too quickly so miners change other block template fields (such as an additional nonce in a coinbase transaction).</p>
+    <p><b>Discussion:</b> 4 workers gave a 10.8-fold speed-up: “superlinear”! That is luck: the suitable nonce happened to fall near the start of range 4. On average the speed-up is ≈ K, because suitable nonces are distributed randomly. In the Lecture 5 simulator the workers took nonces <b>in turns</b> (0, K, 2K…), and there the speed-up is always exactly ≈ K. Which splitting method is more convenient in terms of load balance, communication between workers (the signal to stop the others once found) and the range running out? For real ASICs the nonce field (32 bits) runs out very quickly, so miners also change other fields of the block template (for example, the extra nonce in the coinbase transaction).</p>
   </div>
 </section>
 
@@ -1158,29 +1158,29 @@ else:
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>How does a blockchain token work?</summary><p>It accepts and verifies the transaction, puts it into a mempool, creates a block candidate, digs (or expects to be selected), distributes the block, checks other blocks and adds them to the chain.</p></details>
-    <details class="qa"><summary>Why do we put a separator between the squares in the slicing row?</summary><p>Otherwise, a different combination of squares might give the same row and an attacker would change the value to keep the hash.</p></details>
-    <details class="qa"><summary>What three checks does the validator perform, and what attack do they catch?</summary><p>Hash recalculation (data change), complexity (unmined block), linkage (further blocks are not mined).</p></details>
-    <details class="qa"><summary>How can we parallelize a chain check?</summary><p>Each block's hash and complexity checks are independent; link checking requires only the hash of a neighboring block. The chain is broken into pieces, given to workers, and boundary links are checked at the end.</p></details>
-    <details class="qa"><summary>Why is the chain rule of least resistance better than that of longest chain?</summary><p>Security is not about the number of blocks, it's about the work that goes into them; otherwise you could build a long chain quickly with lighter blocks.</p></details>
-    <details class="qa"><summary>Where does the n ≥ 3f + 1 condition in PBFT come from?</summary><p>At the intersection of two quorums (2f + 1) there are at least f + 1 nodes, at least one of which is valid no double decision; however, an n − f valid node can assemble a quorum.</p></details>
-    <details class="qa"><summary>Why is seed important when choosing a validator in PoS?</summary><p>A validator who can predict or control the seed provides a convenient selection; therefore, it is distributed and assembled in a manipulation-resistant manner.</p></details>
-    <details class="qa"><summary>What flaws were found in the example of a diploma registry, and how are they fixed?</summary><p>Powers are low and PoW is incompatible → PBFT; transactions are unsigned → university signatures; personal data → cache only.</p></details>
+    <details class="qa"><summary>What work cycle does a blockchain node perform?</summary><p>It accepts and verifies a transaction, puts it into the mempool, builds a candidate block, mines it (or waits to be chosen), broadcasts the block, and verifies others’ blocks and adds them to the chain.</p></details>
+    <details class="qa"><summary>Why is a separator placed between the fields in the string being hashed?</summary><p>Otherwise different field combinations can give the same string, and an attacker changes the meaning while keeping the hash.</p></details>
+    <details class="qa"><summary>Which three checks does the validator perform and which attack do they catch?</summary><p>Recomputing the hash (data change), difficulty (an unmined block), linkage (subsequent blocks not re-mined).</p></details>
+    <details class="qa"><summary>How can chain verification be parallelised?</summary><p>The hash and difficulty check of each block is independent; the linkage check needs only the neighbouring block’s hash. The chain is split into chunks and given to workers, and the links at the boundaries are checked at the end.</p></details>
+    <details class="qa"><summary>Why is the heaviest chain rule more correct than the “longest chain”?</summary><p>Security rests on the work spent, not on the number of blocks; otherwise one could quickly make light blocks and build a long chain.</p></details>
+    <details class="qa"><summary>Where does the PBFT condition n ≥ 3f + 1 come from?</summary><p>The intersection of two quorums (2f + 1) contains at least f + 1 nodes, at least one of them honest, so two different decisions are not accepted; at the same time the n − f honest nodes can form a quorum.</p></details>
+    <details class="qa"><summary>Why is the seed important when choosing a validator in PoS?</summary><p>A validator who knows the seed in advance or can control it secures a favourable choice; so it is assembled in a distributed, manipulation-resistant way.</p></details>
+    <details class="qa"><summary>In the diploma registry example, which weaknesses were found and how are they fixed?</summary><p>Few nodes and unsuitable PoW → PBFT; unsigned transactions → university signatures; personal data → store only hashes.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program (6 hours): <b>Methods of developing parallel algorithms and parallelizing problems</b>.</p>
-  <p>Link this exercise to: (1) a node diagram and consensus selection for the blockchain application of your choice (founded); (2) combining assignments 3 and 4 from the lesson program with your own data to build a 5-block chain and show 3 types of breaches in the validator; (3) Draw a parallelisation scheme for the chain check or excavation task: division method (in sequence or intervals), connection (stop when found), load balance, Amdal estimate; (4) complete an evaluation sheet such as Table 7.5.</p>
-  <div class="w-variant" data-title="Individual assignment: the blockchain app"><script type="application/json">
+  <p>Independent study topic from the course syllabus (6 hours): <b>“Developing parallel algorithms and methods for parallelising problems”</b>.</p>
+  <p>Complete it in connection with this practical class: for the blockchain application in your variant (1) a node diagram and a (justified) choice of consensus; (2) combine the programs of tasks 3 and 4 from the lesson, build a 5-block chain with your own data and show 3 kinds of tampering in the validator; (3) draw up a parallelisation scheme for chain verification or mining: splitting method (in turns or ranges), communication (stopping once found), load balance, Amdahl estimate; (4) fill in an assessment sheet like Table 7.5.</p>
+  <div class="w-variant" data-title="Individual task: a blockchain application"><script type="application/json">
   ["Register of diplomas from universities (5 universities)","Follow-up of batches of the drug (manufacturer, warehouse, pharmacy)","Cotton cluster supply chain","History of the distance travelled by car (STO and UTI)","Interbank clearing consortium","Integrity of SIEM logs (three SOCs)","Elections of student councils","Real estate cadastral records","Copyrighted time stamps (music studios)","P2P trading of electricity (mahalla solar panels)","Register of results of laboratory tests (clinics)","Tender offers for public procurement"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Reef schemes and consensus selection based</td><td>1</td></tr>
-    <tr><td>5 blockchains and 3 breaches shown in validator</td><td>1,5</td></tr>
-    <tr><td>Schematic of the parallelism, Amdal value, load balance</td><td>1,5</td></tr>
+    <tr><td>The node diagram and the choice of consensus are justified</td><td>1</td></tr>
+    <tr><td>A 5-block chain and 3 kinds of tampering are shown in the validator</td><td>1,5</td></tr>
+    <tr><td>Parallelisation scheme, Amdahl estimate, load balance</td><td>1,5</td></tr>
     <tr><td>Assessment sheet and improvement measures</td><td>1</td></tr>
   </tbody></table></div>
 </section>
@@ -1188,13 +1188,13 @@ else:
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>The block hash</b>A string with a denominator, full 64 characters; any change in the nonce changes the hash entirely.</div>
-    <div><b>PoW</b>The average is 16^d effort; each additional zero increases the work by 16.</div>
-    <div><b>The Validator</b>Hash → complexity → linkage; each catches the other attacker.</div>
-    <div><b>The consensus</b>The heaviest chain; PBFT: n ≥ 3f + 1, quorum 2f + 1; PoS: selection proportional to the stake.</div>
-    <div><b>51 %</b>The probability of an attack decreases with validation, but at q → 50%, even validation doesn't help.</div>
-    <div><b>Rate it</b>While goodwill is great, unsigned access and false consensus can make the whole system weaker.</div>
-    <div><b>Parallel excavation</b>Dividing a nonce by an area gives the mean acceleration ≈ K; in this particular case, it's just luck.</div>
+    <div><b>Block hash</b>A string with separators, the full 64 characters; if the nonce changes, the hash changes completely.</div>
+    <div><b>PoW</b>16^d attempts on average; each extra zero multiplies the work by 16.</div>
+    <div><b>Validator</b>Hash → difficulty → linkage; each catches a different attacker.</div>
+    <div><b>Consensus</b>Heaviest chain; PBFT: n ≥ 3f + 1, quorum 2f + 1; PoS: selection in proportion to stake.</div>
+    <div><b>51%</b>The probability of an attack falls with confirmations, but as q → 50% even confirmations do not help.</div>
+    <div><b>Assessment</b>Even with good integrity, unsigned entry and the wrong consensus make the whole system weak.</div>
+    <div><b>Parallel mining</b>Splitting the nonce space gives ≈ K speed-up on average; in an individual case luck decides.</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "amaliy", "num": 1, "prog": "pth", "title": "信息安全中的并行与分布式计算入门。确定并行与分布式计算环境的主要组成部分。研究分布式系统各节点之间的数据交换和计算过程。搭建简单的分布式计算环境并观察其运行。确定系统中可能出现的基本安全要求", "lead": "今天你是一个小型SOC集群的“架构师”：组建由主节点和工作节点构成的分布式环境，在其中分工完成日志分析和密码哈希搜索，观察节点间的消息，“关掉”一个节点，在链路上放置MITM攻击者并观察HMAC如何抓住它。最后为系统列出一份安全需求清单。", "duration": "2 个学时（80 分钟）", "goals": ["您可以确定并绘制平行和分布式环境的组件 （端子，网络，存储，规划，监控）", "在 masterworker 模型中 ，您可以编写算法来分离数据并将结果组合起来", "您可以使用α + m/β模型来计算传输时间", "在模拟器上观察分布式计算，分析故障和攻击的后果", "您可以使用HMAC检查节点结果的完整性", "您可以为简单的分布式系统构建基于 CIA 的安全要求"], "plan": ["进入信息安全的并行和分布式计算", "确定并行和分布式计算环境的基本组件", "学习分布式系统节点之间的数据交换和计算过程", "创建简单的分布式计算环境并监控其运行", "确定系统可能出现的基本安全要求"], "file": "01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "amaliy", "num": 1, "prog": "pth", "title": "信息安全中的并行与分布式计算入门。确定并行与分布式计算环境的主要组成部分。研究分布式系统各节点之间的数据交换和计算过程。搭建简单的分布式计算环境并观察其运行。确定系统中可能出现的基本安全要求", "lead": "今天你是一个小型SOC集群的“架构师”：组建由主节点和工作节点构成的分布式环境，在其中分工完成日志分析和密码哈希搜索，观察节点间的消息，“关掉”一个节点，在链路上放置MITM攻击者并观察HMAC如何抓住它。最后为系统列出一份安全需求清单。", "duration": "2 个学时（80 分钟）", "goals": ["识别并行与分布式环境的组件（节点、网络、存储、调度器、监控）并在示意图中标出", "编写 master–worker 模型中数据分块与结果汇总的算法", "用 α + m/β 模型计算消息传输时间", "在模拟器中观察分布式计算，分析故障和攻击的后果", "用 HMAC 检查来自各节点结果的完整性", "为简单的分布式系统制定基于 CIA 的安全要求"], "plan": ["信息安全中的并行与分布式计算导论", "识别并行与分布式计算环境的主要组件", "研究分布式系统节点之间的数据交换与计算过程", "搭建简单的分布式计算环境并观察其运行", "确定系统中可能出现的主要安全要求"], "file": "01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">01</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以确定并绘制平行和分布式环境的组件 （端子，网络，存储，规划，监控）</li><li>在 masterworker 模型中 ，您可以编写算法来分离数据并将结果组合起来</li><li>您可以使用α + m/β模型来计算传输时间</li><li>在模拟器上观察分布式计算，分析故障和攻击的后果</li><li>您可以使用HMAC检查节点结果的完整性</li><li>您可以为简单的分布式系统构建基于 CIA 的安全要求</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>进入信息安全的并行和分布式计算</li><li>确定并行和分布式计算环境的基本组件</li><li>学习分布式系统节点之间的数据交换和计算过程</li><li>创建简单的分布式计算环境并监控其运行</li><li>确定系统可能出现的基本安全要求</li></ol></div></div><div class="pyto"><p>操作规则： 在分布式系统中 <b>不要盲目相信任何消息</b>对于每一个结果 ，请问三个问题：是谁发送的 （真实性）？在路上是否有变化 （独特性）？及时到达 （存在） ？</p></div></section>
-<div class="hook"><b class="q">四台电脑能比一个快四倍吗？</b><p>在大学的SOC实验室里，每晚要检查4000万条日志.一个服务器需要8个小时.他们把四台计算机连接到网络上，分工 - 结果是2.5小时，而不是2小时.另外，一台电脑在半路中失踪了，另一台的结果...可疑地小. 今天，你正是用自己的手来解决这些问题.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>识别并行与分布式环境的组件（节点、网络、存储、调度器、监控）并在示意图中标出</li><li>编写 master–worker 模型中数据分块与结果汇总的算法</li><li>用 α + m/β 模型计算消息传输时间</li><li>在模拟器中观察分布式计算，分析故障和攻击的后果</li><li>用 HMAC 检查来自各节点结果的完整性</li><li>为简单的分布式系统制定基于 CIA 的安全要求</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>信息安全中的并行与分布式计算导论</li><li>识别并行与分布式计算环境的主要组件</li><li>研究分布式系统节点之间的数据交换与计算过程</li><li>搭建简单的分布式计算环境并观察其运行</li><li>确定系统中可能出现的主要安全要求</li></ol></div></div><div class="pyto"><p>实践课守则：在分布式系统中<b>不要盲目相信任何消息</b>。对每个结果问三个问题：是谁发的（真实性）？途中是否被改动（完整性）？是否按时到达（可用性）？</p></div></section>
+<div class="hook"><b class="q">4台计算机比1台快4倍吗？</b><p>大学的 SOC 实验室里，一份4000万行的日志需要在夜里检查完。一台服务器要跑8小时。实验员把四台计算机联网分工——结果用了2.5小时，而不是2小时。更糟的是，一台计算机半途“卡死”，另一台返回的结果则……小得可疑。今天你要亲手解决的正是这些问题。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"主工 （管理员）","d":"一个节点 （master） 将工作分成几块，并收集结果，而另一个节点 （worker） 会计算这些碎片."},
    {"t":"分区 （chunk， partition）","d":"提供给员工的一些数据：日志文件行，候选密码范围，图像集."},
@@ -661,19 +661,19 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="引言和理论" data-sub="主题 1.1">
-  <h2>进入信息安全的并行和分布式计算</h2>
-  <p class="lead-p">在第1讲中，我们看到了攻击者和防御者的平行作用.实际上，我们是站在防守的边：为SOC建立一个小型分布式计算环境并使其安全.</p>
-  <div class="table-wrap"><div class="cap">表1.1 . 需要操作的公式和概念</div>
-  <table><thead><tr><th>是什么？</th><th>公式 / 规则</th><th>示例</th></tr></thead><tbody>
-    <tr><td>加速和效率</td><td><code>S = T₁/T_N</code>, <code>E = S/N</code></td><td>8小时 → 2.5小时，N=4：S=3.2，E=80%</td></tr>
-    <tr><td>进行手术</td><td><code>S = 1/((1−p) + p/N)</code></td><td>p = 0.95，N = 4 → S ≈ 3.48 这样就没有什么问题了</td></tr>
-    <tr><td>消息传输时间 （霍克尼模型）</td><td><code>T = α + m/β</code></td><td>α = 2 ms，m = 10 MB，β = 100 MB/s → 102 ms 这就是我们现在所说的</td></tr>
-    <tr><td>区块分发</td><td>把n个元素给P：每一个n/P，剩余的第一个+1</td><td>10个 → 3名工人： 4，3，3</td></tr>
-    <tr><td>循环分配</td><td>i-element → 工作元素 <code>i mod P</code></td><td>密码： 0， 3， 6... → 1 的工作</td></tr>
-    <tr><td>有效性检查</td><td><code>teg = HMAC-SHA256(K, xabar)</code>，  一定时间</td><td><code>hmac.compare_digest(a, b)</code></td></tr>
+<section class="sec" data-toc="导入与理论" data-sub="主题 1.1">
+  <h2>信息安全中的并行与分布式计算导论</h2>
+  <p class="lead-p">在第1讲中你已看到，并行算力既为攻击者服务，也为防守者服务。在实践课上我们站在防守方：为 SOC 搭建一个小型分布式计算环境并使其安全。</p>
+  <div class="table-wrap"><div class="cap">表1.1 实践课所需的公式与概念</div>
+  <table><thead><tr><th>内容</th><th>公式/规则</th><th>示例</th></tr></thead><tbody>
+    <tr><td>加速比与效率</td><td><code>S = T₁/T_N</code>, <code>E = S/N</code></td><td>8小时 → 2.5小时，N = 4：S = 3.2，E = 80%</td></tr>
+    <tr><td>阿姆达尔</td><td><code>S = 1/((1−p) + p/N)</code></td><td>p = 0.95，N = 4 → S ≈ 3.48</td></tr>
+    <tr><td>消息传输时间（Hockney 模型）</td><td><code>T = α + m/β</code></td><td>α = 2 ms，m = 10 MB，β = 100 MB/s → 102 ms</td></tr>
+    <tr><td>块划分</td><td>将 n 个元素分给 P 个工作节点：每个分 ⌊n/P⌋ 个，余数让前几个各 +1</td><td>10个 → 3个节点：4、3、3</td></tr>
+    <tr><td>轮询（round-robin）分配</td><td>元素 i → 工作节点 <code>i mod P</code></td><td>口令：0、3、6……→ 工作节点1</td></tr>
+    <tr><td>完整性检查</td><td><code>teg = HMAC-SHA256(K, xabar)</code>，恒定时间比较</td><td><code>hmac.compare_digest(a, b)</code></td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">在浏览器中了解 Python</span><p>这个页面上的Python不能启动真正的流和进程.所以我们将并行 <b>模拟方式</b> 工作人员的逻辑就像集群一样，只是依次执行. 在1.4下面给出了如何在您的计算机上运行真正的并行代码的指令.</p></div>
+  <div class="callout info"><span class="ct">关于浏览器中的 Python</span><p>本页面的 Python（Pyodide）无法启动真正的线程和进程。因此我们对并行进行<b>模拟</b>：工作节点的逻辑与集群上完全一致，只是依次执行。在你的计算机上运行真正并行代码的说明见1.4节。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"如果四个相同的节点加速度为3.2 时，效率是80%.","a":true,"e":"E = S/N = 3,2/4 = 0,8."},
    {"s":"在分布式系统中，节点通过共享的RAM来交换信息.","a":false,"e":"突是单独的计算机，只能通过网络消息传输."},
@@ -683,41 +683,41 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="环境组件" data-sub="主题 1.2">
-  <h2>确定并行和分布式计算环境的基本组件</h2>
-  <p class="lead-p">任何一个分布式环境 - - Hadoop集群，云中的 SIEM或区块链网络 - - 都是基于相同的构件.了解这些构件是安全审计的第一步：如果你不知道自己在保护什么，你就无法保护它.</p>
+  <h2>识别并行与分布式计算环境的主要组件</h2>
+  <p class="lead-p">任何分布式环境——Hadoop 集群、云上 SIEM 或区块链网络——都由同样的“砖块”搭成。认识它们是安全审计的第一步：不知道自己在保护什么，就无法保护它。</p>
 
   <figure class="fig">
-    <svg viewBox="0 0 700 250" role="img" aria-label="分布式计算环境组件">
+    <svg viewBox="0 0 700 250" role="img" aria-label="分布式计算环境的组件">
       <g font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">
-        <rect x="20" y="20" width="150" height="54" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="95" y="44" fill="#38BDF8">客户端 / 分析</text><text x="95" y="62" fill="#A6C3BA" font-size="11">发送任务</text>
-        <rect x="250" y="20" width="200" height="54" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="350" y="44" fill="#22E3A0">主编程</text><text x="350" y="62" fill="#A6C3BA" font-size="11">它们会分开，散布和收集</text>
-        <rect x="530" y="20" width="150" height="54" rx="10" fill="rgba(251,191,36,.12)" stroke="#FBBF24"/><text x="605" y="44" fill="#FBBF24">监控</text><text x="605" y="62" fill="#A6C3BA" font-size="11">心跳，日志</text>
-        <rect x="120" y="120" width="460" height="34" rx="10" fill="rgba(255,255,255,.05)" stroke="#E6F4EF" stroke-dasharray="5 4"/><text x="350" y="142" fill="#E6F4EF">网络 （TCP/IP，RPC，消息队列） 通过TLS进行保护</text>
+        <rect x="20" y="20" width="150" height="54" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="95" y="44" fill="#38BDF8">客户端/分析员</text><text x="95" y="62" fill="#A6C3BA" font-size="11">提交任务</text>
+        <rect x="250" y="20" width="200" height="54" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="350" y="44" fill="#22E3A0">Master/调度器</text><text x="350" y="62" fill="#A6C3BA" font-size="11">拆分、分发、汇总</text>
+        <rect x="530" y="20" width="150" height="54" rx="10" fill="rgba(251,191,36,.12)" stroke="#FBBF24"/><text x="605" y="44" fill="#FBBF24">监控</text><text x="605" y="62" fill="#A6C3BA" font-size="11">心跳（heartbeat）、日志、SIEM</text>
+        <rect x="120" y="120" width="460" height="34" rx="10" fill="rgba(255,255,255,.05)" stroke="#E6F4EF" stroke-dasharray="5 4"/><text x="350" y="142" fill="#E6F4EF">网络（TCP/IP、RPC、消息队列）——用 TLS 保护</text>
         <g fill="rgba(34,227,160,.1)" stroke="#22E3A0"><rect x="40" y="186" width="120" height="44" rx="10"/><rect x="200" y="186" width="120" height="44" rx="10"/><rect x="360" y="186" width="120" height="44" rx="10"/><rect x="520" y="186" width="140" height="44" rx="10"/></g>
-        <g fill="#E6F4EF"><text x="100" y="213">工作人员： 1</text><text x="260" y="213">工作人员2</text><text x="420" y="213">工作人员3</text><text x="590" y="206">分布式</text><text x="590" y="222">存储 （HDFS， S3）</text></g>
+        <g fill="#E6F4EF"><text x="100" y="213">工作节点1</text><text x="260" y="213">工作节点2</text><text x="420" y="213">工作节点3</text><text x="590" y="206">分布式</text><text x="590" y="222">存储（HDFS、S3）</text></g>
         <g stroke="#6B8880" stroke-width="2"><line x1="170" y1="47" x2="250" y2="47"/><line x1="450" y1="47" x2="530" y2="47"/><line x1="350" y1="74" x2="350" y2="120"/><line x1="100" y1="154" x2="100" y2="186"/><line x1="260" y1="154" x2="260" y2="186"/><line x1="420" y1="154" x2="420" y2="186"/><line x1="590" y1="154" x2="590" y2="186"/></g>
       </g>
     </svg>
-    <figcaption><b>图1.1 这里</b> 简单分布式计算环境的组件</figcaption>
+    <figcaption><b>图1.1</b> 简单分布式计算环境的组件</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">表1.2. 组件，功能和相关风险</div>
-  <table><thead><tr><th>组件</th><th>作用</th><th>真实例子</th><th>主要风险</th></tr></thead><tbody>
-    <tr><td>计算节点</td><td>在CPU/GPU内核上计算片段</td><td>服务器，VM，容器和GPU卡</td><td>返回错误的结果</td></tr>
-    <tr><td>规划员 （大师）</td><td>分配任务，排队，重试</td><td>在 Slurm，YARN，Kubernetes 和 Spark 驱动程序中</td><td>单一故障点;如果占有 ，则整个集群</td></tr>
-    <tr><td>通信层</td><td>消息，RPC，队列</td><td>MPI，gRPC，卡夫卡，拉比特MQ</td><td>听，伪造和重复</td></tr>
-    <tr><td>分布式存储</td><td>输入数据和结果</td><td>HDFS，Ceph，S3 没有</td><td>开放的存储器，未经授权更改</td></tr>
-    <tr><td>标识和密钥</td><td>确认谁是谁</td><td>Kerberos，PKI/证书， 存储库</td><td>假设你锁 → 伪造任意一个节点</td></tr>
-    <tr><td>监控</td><td>状态，心跳，日志，警告</td><td>普罗米修斯，欧盟委员会</td><td>通过删除/暂停日志来隐藏权限</td></tr>
+  <div class="table-wrap"><div class="cap">表1.2 组件、职责及其特有风险</div>
+  <table><thead><tr><th>组件</th><th>作用</th><th>实际例子</th><th>主要风险</th></tr></thead><tbody>
+    <tr><td>计算节点</td><td>在 CPU/GPU 核心上计算数据块</td><td>服务器、虚拟机、容器、GPU 卡</td><td>被感染的节点返回虚假结果</td></tr>
+    <tr><td>调度器（master）</td><td>任务拆分、排队、重试</td><td>Slurm、YARN、Kubernetes、Spark driver</td><td>单点故障；一旦被控——整个集群沦陷</td></tr>
+    <tr><td>通信层</td><td>消息、RPC、队列</td><td>MPI、gRPC、Kafka、RabbitMQ</td><td>窃听、伪造、重放</td></tr>
+    <tr><td>分布式存储</td><td>输入数据与结果</td><td>HDFS、Ceph、S3</td><td>对外敞开的存储、未授权修改</td></tr>
+    <tr><td>身份与密钥</td><td>确认谁是谁</td><td>Kerberos、PKI/证书、Vault</td><td>密钥泄露 → 可冒充任意节点</td></tr>
+    <tr><td>监控</td><td>状态、心跳、日志、告警</td><td>Prometheus、ELK、SIEM</td><td>通过删除/停止日志来掩盖痕迹</td></tr>
   </tbody></table></div>
 
-  <h3>典型任务：库存集群资源</h3>
+  <h3>示范任务：集群资源清点</h3>
   <ol class="steps">
-    <li><div class="st-title">收集数据</div><p>每个节点的名称和内核数 （在Linux上） <code>nproc</code>在Windows中 <code>echo %NUMBER_OF_PROCESSORS%</code>).</p></li>
-    <li><div class="st-title">计算总功率</div><p>总核是理论上的平行度. 最强的节点是策划者的候选者 （但从安全角度来看，最好把主单独保护起来）.</p></li>
-    <li><div class="st-title">过方式</div><p>确定至少有k个核的节点数，用于较为复杂的任务 （如稳定分析）.</p></li>
+    <li><div class="st-title">收集数据</div><p>记录每个节点的名称和核心数（Linux 用 <code>nproc</code>，Windows 用 <code>echo %NUMBER_OF_PROCESSORS%</code>）。</p></li>
+    <li><div class="st-title">计算总算力</div><p>核心总数即理论并行度。最强的节点可作调度器的候选（不过从安全角度看，master 最好单独部署并加以保护）。</p></li>
+    <li><div class="st-title">筛选</div><p>对重型任务（如隐写分析），确定核心数不少于 k 的节点数量。</p></li>
   </ol>
-  <div class="w-py" id="py-1" data-title="1. 集群清单" data-desc="第一个行是n个，接下来是n个号核的列，最后一行是k个. 输出： 全部核： X， 最强： 名 （Y）  （如果等于第一个出现）， k+核节点： Z." data-stdin="4\nsoc-01 8\nsoc-02 16\ngpu-01 32\nsoc-03 8\n16">
+  <div class="w-py" id="py-1" data-title="1. 集群清点" data-desc="第一行为 n，接着是 n 行“nom yadro”（名称、核心数），最后一行为 k。输出：“Jami yadro: X”、“Eng kuchli: nom (Y)”（并列时取先出现者）、“k+ yadroli tugunlar: Z”。" data-stdin="4\nsoc-01 8\nsoc-02 16\ngpu-01 32\nsoc-03 8\n16">
   <script type="text/plain" class="kod">
 n = int(input())
 tugunlar = []
@@ -744,32 +744,32 @@ print(f"Eng kuchli: {eng[0]} ({eng[1]})")
 print("k+ yadroli tugunlar:", sum(1 for _, y in tugunlar if y >= k))
   </script></div>
 
-  <div class="w-match" data-title="组件 → 真实工具"><script type="application/json">
+  <div class="w-match" data-title="组件 → 实际工具"><script type="application/json">
   [["Rejalashtiruvchi","Slurm, Kubernetes"],["通信层","MPI，gRPC，卡夫卡"],["分布式存储","HDFS, Ceph"],["Identifikatsiya","Kerberos 和 PKI 的证书"],["Monitoring","Prometheus, SIEM"]]
   </script></div>
 </section>
 
 <section class="sec" data-toc="数据交换" data-sub="主题 1.3">
-  <h2>学习分布式系统节点之间的数据交换和计算过程</h2>
-  <p class="lead-p">分布式计算是计算+通信. 通信不是免费的：每条消息需要延迟 （α） 和传输时间 （m/β）. 此外，正是通讯频道是攻击者最有利的目标.</p>
+  <h2>研究分布式系统节点之间的数据交换与计算过程</h2>
+  <p class="lead-p">分布式计算就是“计算 + 通信”。通信不是免费的：每条消息都要付出延迟（α）和传输时间（m/β）。此外，通信信道本身正是攻击者最顺手的目标。</p>
 
-  <h3>主要的连接模式</h3>
-  <div class="table-wrap"><div class="cap">1.3表 集体通信操作 （MPI术语）</div>
-  <table><thead><tr><th>操作</th><th>作用是什么？</th><th>在SOC中的示例</th></tr></thead><tbody>
-    <tr><td>发送 / 回收</td><td>从一个结节到另一个结节</td><td>将工作结果发送给大师</td></tr>
-    <tr><td>broadcast</td><td>一个值所有</td><td>所有传感器都需要新的IDS签名</td></tr>
-    <tr><td>scatter</td><td>让我们把它分成几个大块，每个有一个.</td><td>将日志文件行分为工作者</td></tr>
-    <tr><td>gather</td><td>每个按一个</td><td>部分账户转移到</td></tr>
-    <tr><td>reduce</td><td>随着积累的作用 （积累，最大）</td><td>所有员工的FAIL总和</td></tr>
+  <h3>基本通信模式</h3>
+  <div class="table-wrap"><div class="cap">表1.3 集合通信操作（MPI 术语）</div>
+  <table><thead><tr><th>操作</th><th>作用是什么？</th><th>SOC 中的例子</th></tr></thead><tbody>
+    <tr><td>send / recv</td><td>从一个节点到一个节点</td><td>工作节点把结果发给 master</td></tr>
+    <tr><td>broadcast</td><td>一个值发给所有节点</td><td>把新的 IDS 特征下发给所有传感器</td></tr>
+    <tr><td>scatter</td><td>数组切分成块，每个节点分一块</td><td>日志文件的行分给各工作节点</td></tr>
+    <tr><td>gather</td><td>从每个节点各取一份——汇到一个节点</td><td>部分计数汇总到 master</td></tr>
+    <tr><td>reduce</td><td>收集的同时做运算（求和、max）</td><td>所有工作节点 FAIL 数量之和</td></tr>
   </tbody></table></div>
 
-  <h3>模拟任务. 分解和传输时间</h3>
+  <h3>示范任务：分块与传输时间</h3>
   <ol class="steps">
-    <li><div class="st-title">已被禁用</div><p>给n个元素的P工作者： <code>q, r = divmod(n, P)</code>第一个工人从 q+1 得到，其余的人则从 q 获得.所以分数的差异不会超过 1.</p></li>
-    <li><div class="st-title">计算边框</div><p>i是工作开始前的总和;结束 = 头数 + 体积 - 1 .</p></li>
-    <li><div class="st-title">估算连接的价格</div><p>发送每个分片： <code>α + m/β</code>. 如果所有的消息都连续经过一个道，它们的时间就会被加起来.</p></li>
+    <li><div class="st-title">按块划分</div><p>将 n 个元素分给 P 个工作节点：<code>q, r = divmod(n, P)</code>；前 r 个节点各分 q+1 个，其余各分 q 个。这样各块大小相差不超过1。</p></li>
+    <li><div class="st-title">计算边界</div><p>第 i 个节点的起点是之前各块大小之和；终点 = 起点 + 大小 − 1。</p></li>
+    <li><div class="st-title">估算通信代价</div><p>发送每个数据块：<code>α + m/β</code>。如果所有消息经同一信道顺序传输，时间就要累加。</p></li>
   </ol>
-  <div class="w-trace" data-title="逐步进行封锁">
+  <div class="w-trace" data-title="按块划分的分步演示">
   <script type="text/plain" class="kod">
 n, P = 10, 3
 q, r = divmod(n, P)
@@ -780,7 +780,7 @@ for i in range(P):
     boshi += hajm
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="2. 散布：块边界" data-desc="输入：n （元素数，从0到n−1） 和P （工人）. 分布区块并取出每个工人的子i：a-b （h） . 如果空的部分是 （n < P），那么子i：空." data-stdin="10\n3">
+  <div class="w-py" id="py-2" data-title="2. Scatter：分块边界" data-desc="输入：n（元素个数，编号 0 到 n−1）和 P（工作节点数）。按块划分，对每个节点输出“ishchi i: a-b (h ta)”。若分到空块（n < P），输出“ishchi i: bo‘sh”。" data-stdin="10\n3">
   <script type="text/plain" class="kod">
 n = int(input())
 P = int(input())
@@ -800,7 +800,7 @@ for i in range(P):
     boshi += hajm
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="3. 连接成本 （α + m/β）" data-desc="输入：α （ms），β （MB/s），每个片子的大小为m （MB），每条单行 k 的片子数量 （可以是分数，k 是整数）. 片子通过一个通道连续发送. 输出：  一个消息： X ms和  总数： Y ms （2间房）." data-stdin="2\n100\n10\n4">
+  <div class="w-py" id="py-3" data-title="3. 通信代价（α + m/β）" data-desc="输入：α（ms）、β（MB/s）、每块大小 m（MB）、块数 k——各占一行（可以是小数，k 为整数）。各数据块经同一信道依次发送。输出：“Bitta xabar: X ms”和“Jami: Y ms”（保留2位小数）。" data-stdin="2\n100\n10\n4">
   <script type="text/plain" class="kod">
 alfa = float(input())
 beta = float(input())
@@ -817,12 +817,12 @@ bitta = alfa + m / beta * 1000
 print(f"Bitta xabar: {bitta:.2f} ms")
 print(f"Jami: {bitta * k:.2f} ms")
   </script></div>
-  <div class="callout tip"><span class="ct">小结</span><p>测试二：每千条微信只需要半秒钟的时间来获取1KB数据，而这几乎都是延迟. <b>集成 （批量）</b> 但如果我们把它们聚合在一起，这会延迟检测时间 - - 这也是一种安全隐患.</p></div>
+  <div class="callout tip"><span class="ct">小结</span><p>看测试2：1000条小消息为了1 KB数据“吃掉”了半秒——几乎全是延迟。因此 SIEM 代理会把日志<b>攒成批次（batch）</b>发送。但攒批会推迟事件的发现时间——这同样是一种安全权衡。</p></div>
 </section>
 
-<section class="sec" data-toc="组织环境" data-sub="主题 1.4">
-  <h2>创建简单的分布式计算环境并监控其运行</h2>
-  <p class="lead-p">现在我们将主人和四个员工的环境设置在模拟器中.任务：计算八个日志区中的可疑记录，然后发送给每一个员工，结果返回到主人.先观察一下没有任何变化，再添加故障和攻击.</p>
+<section class="sec" data-toc="搭建环境" data-sub="主题 1.4">
+  <h2>搭建简单的分布式计算环境并观察其运行</h2>
+  <p class="lead-p">现在我们在模拟器中“启动”由一个 master 和4个工作节点组成的环境。任务：统计8个日志块中的可疑记录。每个块发给一个工作节点，结果返回 master。先不做任何改动进行观察，然后加入故障和攻击。</p>
 
   <div class="card" id="a01-net">
     <style>
@@ -840,17 +840,17 @@ print(f"Jami: {bitta * k:.2f} ms")
     <h4 style="margin-top:0">:ik-tarmoq: SOC集群模拟器：master + 4个工作节点</h4>
     <canvas class="a01-cv" width="720" height="300"></canvas>
     <div class="a01-ctl">
-      <label><input type="checkbox" class="a01-f"> 员工退出3个工作</label>
-      <label><input type="checkbox" class="a01-m"> 在工作频道2上MITM攻击者</label>
-      <label><input type="checkbox" class="a01-h"> 在HMAC检查</label>
+      <label><input type="checkbox" class="a01-f"> 工作节点3故障</label>
+      <label><input type="checkbox" class="a01-m"> 工作节点2信道上的 MITM 攻击者</label>
+      <label><input type="checkbox" class="a01-h"> HMAC 校验</label>
       <label><input type="checkbox" class="a01-t"> TLS 加密</label>
     </div>
     <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn sm primary a01-go">:ik-ijro: 运行</button><button type="button" class="btn sm a01-rs">:ik-takror: 重来</button></div>
     <div class="a01-g">
-      <div><div class="a01-h">专业日志</div><div class="a01-log" aria-live="polite"></div></div>
-      <div><div class="a01-h">第四个SNIFFERI （工作2通道）</div><div class="a01-snf"></div></div>
+      <div><div class="a01-h">MASTER 日志</div><div class="a01-log" aria-live="polite"></div></div>
+      <div><div class="a01-h">攻击者嗅探器（工作节点2的信道）</div><div class="a01-snf"></div></div>
     </div>
-    <div class="a01-res">结果还没有.</div>
+    <div class="a01-res">暂无结果。</div>
   </div>
   <script>
   (function(){
@@ -864,7 +864,7 @@ print(f"Jami: {bitta * k:.2f} ms")
     function reset(){
       if(raf) cancelAnimationFrame(raf); raf=null;
       st={t:0,queue:[0,1,2,3,4,5,6,7],msgs:[],wk:[0,1,2,3].map(function(i){return {busy:-1,until:0,dead:false,sent:0,bad:false};}),done:{},total:0,fin:false,suspect:{}};
-      logEl.textContent=''; snf.textContent=''; res.textContent='结果还没有.'; draw();
+      logEl.textContent=''; snf.textContent=''; res.textContent='暂无结果。'; draw();
     }
     function tag(v){ return ((v*2654435761)>>>0).toString(16).slice(0,8); }
     function send(from,to,kind,chunk,val){ st.msgs.push({from:from,to:to,kind:kind,chunk:chunk,val:val,p:0,tag:tag(val+chunk*1000),tampered:false}); }
@@ -934,17 +934,17 @@ print(f"Jami: {bitta * k:.2f} ms")
   })();
   </script>
 
-  <h3>监视计划</h3>
+  <h3>观察计划</h3>
   <ol class="steps">
-    <li><div class="st-title">清洁启动</div><p>关掉所有的标记，然后启动它们. 看看日志中的碎片是如何分布的，看哪个工人最快. 它必须正确.</p></li>
-    <li><div class="st-title">故障</div><p>工人3退出工作打开它. 主人心跳等待时间结束后，他会将工人3标记为死者并把碎片交给另一个工人.结果是正确的，但这增加了时间 <b>存在</b> 让我们一起学习.</p></li>
-    <li><div class="st-title">MITM 攻击</div><p>现在只需要启动MITM. 在Sniffer中，攻击者可以打开所有任务和结果 （<b>隐私权</b> 输入值被打破了） 并将结果替换为 0. 主人不会注意到这一点最终的计算是错误的 （<b>整体性</b> （本文已删除）</p></li>
-    <li><div class="st-title">HMAC</div><p>MITM+HMAC：将被改的结果丢弃，并将其转移给另一个员工. 效果已恢复，但 sniffer 的数据仍然是可用的.</p></li>
-    <li><div class="st-title">TLS</div><p>MITM+TLS：攻击者只能看到加密的记录;由于加密验证，任何修改的尝试都将被拒绝. 现在既保证了隐私，也保证了整体性.</p></li>
+    <li><div class="st-title">干净运行</div><p>取消所有勾选后运行。在日志中观察数据块如何分配、哪个节点更快。结果应当正确。</p></li>
+    <li><div class="st-title">故障</div><p>开启“工作节点3故障”。心跳超时后，master 将节点3标记为已死，并把它的块交给其他节点。结果正确，但耗时更长——这就是<b>可用性</b>与容错。</p></li>
+    <li><div class="st-title">MITM 攻击</div><p>现在只开启“MITM”。在嗅探器中，攻击者明文读到所有任务和结果（<b>机密性</b>被破坏），并把结果替换为0。master 毫无察觉——最终统计错误（<b>完整性</b>被破坏）。</p></li>
+    <li><div class="st-title">HMAC</div><p>MITM + HMAC：被篡改的结果遭拒绝，该块交给另一个节点。完整性恢复了，但嗅探器中数据仍然是明文。</p></li>
+    <li><div class="st-title">TLS</div><p>MITM + TLS：攻击者只能看到加密记录；由于采用认证加密，篡改企图会被拒绝。现在机密性和完整性都得到了保障。</p></li>
   </ol>
 
-  <h3>在您的计算机上运行真实并行</h3>
-  <p>下面的代码来自Python标准库 <code>multiprocessing</code> 您可以在实时操作中使用它 （不是浏览器，而是您的计算机）. <code>parallel_log.py</code> 存储并运行在终端：</p>
+  <h3>在你的计算机上进行真正的并行运行</h3>
+  <p>下面的代码借助 Python 标准库中的 <code>multiprocessing</code> 在真实进程中运行（不是在浏览器里，而是在你自己的计算机上）。将文件保存为 <code>parallel_log.py</code> 并在终端中运行：</p>
   <pre class="code"><span class="code-cap">parallel_log.py</span><span class="tk">from</span> multiprocessing <span class="tk">import</span> Pool, cpu_count
 <span class="tk">import</span> random, time
 
@@ -961,19 +961,19 @@ print(f"Jami: {bitta * k:.2f} ms")
         sP = <span class="tb">sum</span>(pool.map(tekshir, bolaklar))    <span class="tc"># reduce</span>
     tP = time.perf_counter() - t0
     <span class="tb">print</span>(<span class="ts">f"1 jarayon: {t1:.2f} s, {P} jarayon: {tP:.2f} s, S = {t1/tP:.2f}"</span>, s1 == sP)</pre>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>终端 实际启动</span></div><pre>python parallel_log.py
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>terminal——真实运行</span></div><pre>python parallel_log.py
 # klasterda MPI bilan (mpi4py o‘rnatilgan bo‘lsa):
 mpiexec -n 4 python mpi_log.py</pre></div>
-  <div class="callout warn"><span class="ct">注意</span><p>因此，加速度可能远低于P：将数据序列化也需要时间. 测量并记录这项实践的Amdahl效应.</p></div>
+  <div class="callout warn"><span class="ct">注意</span><p>结果中的加速比可能远小于 P：把数据复制到各进程（序列化）同样要花时间。这就是实践中的阿姆达尔效应——请测量并写进报告。</p></div>
 
-  <div class="w-trials" data-title="在模拟器上测试： 先预测"><script type="application/json">
+  <div class="w-trials" data-title="在模拟器中尝试：先预测"><script type="application/json">
   [{"t":"Ishchi 3 o‘chadi","task":"<p>只有启动\"员工3下班\".</p>","predict":{"q":"结果会是什么？","o":["是的，但稍后","Noto‘g‘ri","Tizim to‘xtaydi","Tezroq"],"a":0},"result":"结果是，时间增加了.","why":"主机在等待时间过去了后重新分配了该块. 分布系统的强度是  对部分故障的承受能力."},
    {"t":"MITM, himoyasiz","task":"<p>只需要打开MITM.</p>","predict":{"q":"主人是否会感觉到这种破坏？","o":["没有，错误的总和被接受","Ha, darhol","Ishchi 2 o‘chadi","结果是两倍"],"a":0},"result":"实际上，攻击者几乎没有留下任何痕迹.","why":"没有优秀度检查：主任可以随意接受任何数字."},
    {"t":"MITM + HMAC","task":"<p>启动MITM和HMAC.</p>","predict":{"q":"嗅探器可以看到什么？","o":["打开文本 + hmac标签","只有加密的记录","Hech narsa","Faqat vazifalar"],"a":0},"result":"数据仍然可见，但结果被丢弃了.","why":"HMAC 验证的是完整性和源，而不是隐私. 隐私需要加密 （TLS）."}]
   </script></div>
 
-  <h3>独立任务 （1.4）</h3>
-  <div class="w-py" id="py-4" data-title="4. 分布密码哈希搜索" data-desc="输入：第 1 行是目标 SHA-256 哈希 （hex），第二行是员工数量 P，第三行是用probel分隔的候选人密码. 候选人被分配为轮回组 （i-候选人 → worker i mod P + 1），每个工作者按顺序检查自己的名单 （1步=1个候选人）. 最短步骤的工人 （小号等于） 的结果是 已找到：密码，工人X，按步骤Y;如果没有找到，则 未找到." data-stdin="30ed565494bd0b529ad309779f4a6f42251dfc538ede50495cc1eec107fa4c51\n3\nparol 123456 qwerty qalqon2026 admin andijon">
+  <h3>自主练习（1.4）</h3>
+  <div class="w-py" id="py-4" data-title="4. 分布式口令哈希搜索" data-desc="输入：第1行为目标 SHA-256 哈希（十六进制），第2行为工作节点数 P，第3行为以空格分隔的候选口令。候选口令按轮询方式分配（第 i 个候选 → 节点 i mod P + 1），每个节点按顺序检查自己的列表（1步 = 1个候选）。将用最少步数找到结果的节点（并列时取编号小者）按“Topildi: parol, ishchi X, qadam Y”输出；若未找到，输出“Topilmadi”。" data-stdin="30ed565494bd0b529ad309779f4a6f42251dfc538ede50495cc1eec107fa4c51\n3\nparol 123456 qwerty qalqon2026 admin andijon">
   <script type="text/plain" class="kod">
 import hashlib
 maqsad = input().strip()
@@ -1001,7 +1001,7 @@ else:
     print("Topilmadi")
   </script></div>
 
-  <div class="w-py" id="py-5" data-title="5. 负载平衡 （视觉方法）" data-desc="输入：第1行是P （工作人员），第2行是任务周期 （整数）.按下降的顺序排列任务，并将每项任务分配给目前最少负载的工作者 （小于）.每个工作者的负载都取出工 i： X，最后取出Makespan： Y （最大负载）." data-stdin="3\n7 3 5 2 8 4">
+  <div class="w-py" id="py-5" data-title="5. 负载均衡（贪心法）" data-desc="输入：第1行为 P（工作节点数），第2行为各任务时长（整数）。将任务按降序排序，每个任务分给当前负载最小的节点（并列时取编号小者）。以“ishchi i: X”输出每个节点的负载，最后输出“Makespan: Y”（最大负载）。" data-stdin="3\n7 3 5 2 8 4">
   <script type="text/plain" class="kod">
 P = int(input())
 vazifalar = list(map(int, input().split()))
@@ -1021,27 +1021,27 @@ print("Makespan:", max(yuk))
 </section>
 
 <section class="sec" data-toc="安全要求" data-sub="主题 1.5">
-  <h2>确定系统可能出现的基本安全要求</h2>
-  <p class="lead-p">在模拟器中看到的每个问题都是一个安全要求. 需求必须是明确的，可检查和可衡量的：无论是"安全"，还是"不安全"，所有服务器与主机之间的通信都将使用TLS 1.3进行加密，并通过相互认证.</p>
+  <h2>确定系统中可能出现的主要安全要求</h2>
+  <p class="lead-p">你在模拟器中看到的每个问题，都对应一条安全要求。要求必须明确、可验证、可度量：不是“要安全”，而是“工作节点与 master 之间的所有消息用 TLS 1.3 加密，并通过证书双向认证”。</p>
 
-  <div class="table-wrap"><div class="cap">表1.4. 简单SOC集群的安全要求 （示例）</div>
-  <table><thead><tr><th>№</th><th>要求</th><th>特性</th><th>如何进行检查？</th></tr></thead><tbody>
-    <tr><td>T1</td><td>在加入集群之前 ，每个节点都需要通过mTLS认证</td><td>认证时间</td><td>没有证书的节点连接将被拒绝</td></tr>
-    <tr><td>T2</td><td>所有的终端邮件都使用TLS 1.3进行加密</td><td>机密性</td><td>在流量分析中没有开放文本</td></tr>
-    <tr><td>T3</td><td>每个结果都需要HMAC或签名，以及反复的数字 （nonce）</td><td>完整性</td><td>已更改/重复的消息将被拒绝</td></tr>
-    <tr><td>T4</td><td>心跳每 5 秒一次;如果不到 3 次，则将节点移除并重新分配任务.</td><td>可用性</td><td>删除节点并测试</td></tr>
-    <tr><td>T5</td><td>员工只能阅读自己的部分 （最小权限）</td><td>机密性</td><td>向其他部门申请  403</td></tr>
-    <tr><td>T6</td><td>所有主人和工人的行为都会被记录在一个不可更改的中央日志中.</td><td>可追责性</td><td>试图删除该期刊会显示警告</td></tr>
-    <tr><td>T7</td><td>检查重要的结果至少2个独立工作者 （对受损的基因）</td><td>完整性</td><td>如果结果不匹配 ， 警告</td></tr>
+  <div class="table-wrap"><div class="cap">表1.4 简单 SOC 集群的安全要求（示例）</div>
+  <table><thead><tr><th>№</th><th>要求</th><th>特性</th><th>如何验证？</th></tr></thead><tbody>
+    <tr><td>T1</td><td>每个节点加入集群前须通过证书认证（mTLS）</td><td>真实性</td><td>无证书节点的连接被拒绝</td></tr>
+    <tr><td>T2</td><td>节点间所有消息用 TLS 1.3 加密</td><td>机密性</td><td>流量分析中看不到明文</td></tr>
+    <tr><td>T3</td><td>每个结果附带 HMAC 或签名以及防重放编号（nonce）发送</td><td>完整性</td><td>被篡改/重放的消息遭拒绝</td></tr>
+    <tr><td>T4</td><td>每5秒一次心跳；连续3次未收到则剔除节点并重新分配任务</td><td>是否有货</td><td>通过关闭节点来测试</td></tr>
+    <tr><td>T5</td><td>工作节点只能读取自己的数据块（最小权限）</td><td>机密性</td><td>访问其他数据块——403</td></tr>
+    <tr><td>T6</td><td>master 和工作节点的所有操作都写入集中式不可篡改日志</td><td>可追责性</td><td>删除日志的企图会触发告警</td></tr>
+    <tr><td>T7</td><td>重要结果至少在2个独立节点上复核（防范被感染节点）</td><td>完整性</td><td>结果不一致——告警</td></tr>
   </tbody></table></div>
 
-  <h3>样本任务：使用HMAC检查结果的完整性</h3>
+  <h3>示范任务：用 HMAC 检查结果完整性</h3>
   <ol class="steps">
-    <li><div class="st-title">一般密钥</div><p>主机和工作人员预先拥有K密钥 （实际上是通过证书或KMS）.</p></li>
-    <li><div class="st-title">创建工作标签</div><p><code>teg = HMAC-SHA256(K, "natija=15")</code>; 消息和标签一起发送 （这里是标签的第一个16个十六进制符）.</p></li>
-    <li><div class="st-title">主检查</div><p>他自己也算了， <code>hmac.compare_digest</code> 如果不匹配，则会被拒绝.</p></li>
+    <li><div class="st-title">共享密钥</div><p>master 和工作节点预先持有密钥 K（实际中通过证书或 KMS 下发）。</p></li>
+    <li><div class="st-title">工作节点生成标签</div><p><code>teg = HMAC-SHA256(K, "natija=15")</code>；消息与标签一起发送（此处为简洁起见取标签前16个十六进制字符）。</p></li>
+    <li><div class="st-title">master 进行验证</div><p>它自行计算同样的标签，用 <code>hmac.compare_digest</code> 比较。不一致则拒绝该消息。</p></li>
   </ol>
-  <div class="w-py" id="py-6" data-title="在HMAC中使用">
+  <div class="w-py" id="py-6" data-title="HMAC 示例">
   <script type="text/plain" class="kod">
 import hmac, hashlib
 
@@ -1058,7 +1058,7 @@ for kelgan in ["natija=15", "natija=51", "natija=15 "]:
     print(f"{kelgan!r:14} ->", "OK" if ok else "BUZILGAN")
   </script></div>
 
-  <div class="w-py" id="py-7" data-title="6. HMAC 检查员" data-desc="输入：第1行为键 （文本），第二行为n，然后是n个消息列.标签 HMAC-SHA256 （（key， message） 是十六进制形态的前16个符号.每一行要OK或BUZILGAN，最后要数值：k/n." data-stdin="a01\n3\nnatija=15|028f559a6150e11e\nnatija=17|028f559a6150e11e\nnatija=7|294ebd0d48841182">
+  <div class="w-py" id="py-7" data-title="6. HMAC 校验器" data-desc="输入：第1行为密钥（文本），第2行为 n，然后是 n 行“xabar|teg”（消息|标签）。标签为 HMAC-SHA256(密钥, 消息) 十六进制表示的前16个字符。对每一行输出“OK”或“BUZILGAN”，最后输出“Ishonchli: k/n”。" data-stdin="a01\n3\nnatija=15|028f559a6150e11e\nnatija=17|028f559a6150e11e\nnatija=7|294ebd0d48841182">
   <script type="text/plain" class="kod">
 import hmac, hashlib
 kalit = input().encode()
@@ -1081,7 +1081,7 @@ for _ in range(n):
 print(f"Ishonchli: {ok}/{n}")
   </script></div>
 
-  <div class="w-py" id="py-8" data-title="7 ， 心跳监测员" data-desc="输入：第1行是当前时间T （s） 和等待值D （s），第二行是n，然后是最后的_heartbeat_time数列. T − 时间> D 的节点是死亡的. 在输入顺序中，选择落：活或落：死 （X s） 退出，在结束时选择存在率：Y% （存活节点比例，整体百分比，向下圆）." data-stdin="100 15\n4\nw1 95\nw2 80\nw3 85\nw4 60">
+  <div class="w-py" id="py-8" data-title="7. 心跳监控器" data-desc="输入：第1行为当前时间 T（秒）和超时阈值 D（秒），第2行为 n，然后是 n 行“tugun oxirgi_heartbeat_vaqti”（节点、最后一次心跳时间）。T − 时间 > D 的节点为死节点。按输入顺序输出“tugun: TIRIK”或“tugun: O‘LIK (X s)”，最后输出“Mavjudlik: Y%”（存活节点占比，整数百分比，向下取整）。" data-stdin="100 15\n4\nw1 95\nw2 80\nw3 85\nw4 60">
   <script type="text/plain" class="kod">
 T, D = map(int, input().split())
 n = int(input())
@@ -1102,7 +1102,7 @@ for _ in range(n):
 print(f"Mavjudlik: {tirik * 100 // n}%")
   </script></div>
 
-  <div class="w-order" data-title="添加安全节点的过程" data-desc="列出安全地将新工作节点添加到集群的步骤."><script type="application/json">
+  <div class="w-order" data-title="安全添加节点的流程" data-desc="请将安全地向集群添加新工作节点的步骤按顺序排列。"><script type="application/json">
   ["更新整个操作系统并使用安全设置默认","发行个人密钥和证书 （PKI）","通过mTLS连接主并进行身份验证","赋予最少特权角色 （仅限自己的部分）","连接监控代理并检查心跳","测试任务结果与其他节点的结果进行比较"]
   </script></div>
 </section>
@@ -1110,21 +1110,21 @@ print(f"Mavjudlik: {tirik * 100 // n}%")
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td><code>n // P</code> 分享，然后忘记其余的</td><td>最后的元素无关任何人 日志不会被检查</td><td><code>divmod</code> 剩余的第一批工人+1</td></tr>
-    <tr><td>标签： <code>==</code> 标签： 城市</td><td>基于时间的侧通道攻击概率</td><td><code>hmac.compare_digest</code></td></tr>
-    <tr><td>认为HMAC是加密的</td><td>留言将保持开放状态</td><td>为了保密，使用TLS/AES-GCM</td></tr>
-    <tr><td>时限过小</td><td>缓慢但健康的节点被释放为"死"，这两次工作.</td><td>timeout ≈预期时间 + 备份</td></tr>
-    <tr><td>对工作结果充满信心</td><td>损坏的节点返回错误结果</td><td>重复检查重要结果 （T7）</td></tr>
-    <tr><td>将密钥写入代码</td><td>所有标签都是假的</td><td>存储密钥在保密库中</td></tr>
+    <tr><td>用 <code>n // P</code> 划分而忘记余数</td><td>末尾的元素无人处理——部分日志记录没有被检查</td><td>使用 <code>divmod</code>，余数让前几个节点各 +1</td></tr>
+    <tr><td>用 <code>==</code> 比较标签</td><td>可能遭受时间侧信道攻击</td><td><code>hmac.compare_digest</code></td></tr>
+    <tr><td>误以为 HMAC 是加密</td><td>消息仍是明文</td><td>机密性要靠 TLS/AES-GCM</td></tr>
+    <tr><td>超时时间设得太小</td><td>缓慢但健康的节点被当作“死节点”剔除，工作被重复执行</td><td>超时 ≈ 预期时间 + 余量</td></tr>
+    <tr><td>完全信任工作节点的结果</td><td>被感染的节点给出虚假结果</td><td>对重要结果做复核（T7）</td></tr>
+    <tr><td>把密钥写进代码</td><td>代码一旦泄露，所有标签都可被伪造</td><td>将密钥保存在密钥库中</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>总裁级别： 可靠</h3>
-    <p>主人从工人们那里得到了部分结果，如： ishchiN：son 济州集团. 键： <code>soc-kalit</code>，标签  HMAC-SHA256 hex 的前 16 个符号 （消息  下载之前的部分）. 拒绝未经过 HMAC 的结果，将其余的集合. 输出： 被删除： worker2，worker4 （按键+probel;如果没有，则需要重新计算： k 分子） <span class="xp">+ 50 XP 的时间</span></p>
-    <div class="w-py" id="py-9" data-title="值得信赖的" data-stdin="4\nishchi1:42|e953895eb2dd9215\nishchi2:71|464403fb617e0659\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|30f66d53a2bc33e1" data-rows="14">
+    <h3>Boss 关卡：可靠的 reduce</h3>
+    <p>master 从工作节点收到形如“ishchiN:son|teg”（节点 N : 数值 | 标签）的部分结果。密钥：<code>soc-kalit</code>，teg 为 HMAC-SHA256 十六进制的前16个字符（消息是“|”之前的部分）。丢弃未通过 HMAC 校验的结果，对其余求和。输出：“Rad etildi: ishchi2, ishchi4”（按输入顺序，用逗号+空格分隔；没有则输出“Rad etildi: yo‘q”）、“Jami: X”、“Qayta hisoblash kerak: k ta bo‘lak”。<span class="xp">+50 XP</span></p>
+    <div class="w-py" id="py-9" data-title="可靠的 reduce" data-stdin="4\nishchi1:42|e953895eb2dd9215\nishchi2:71|464403fb617e0659\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|30f66d53a2bc33e1" data-rows="14">
     <script type="text/plain" class="kod">
 import hmac, hashlib
 K = b"soc-kalit"
@@ -1155,7 +1155,7 @@ print(f"Qayta hisoblash kerak: {len(rad)} ta bo‘lak")
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"如果我们把13个元素分为4个工作区块，那么这个区块的尺寸是：","o":["4, 3, 3, 3","3, 3, 3, 4","4, 4, 4, 1","3, 3, 3, 3"],"a":0,"e":"divmod(13, 4) = (3, 1): birinchi ishchi 4 ta, qolganlari 3 tadan."},
    {"q":"α = 1 ms, β = 100 MB/s, m = 50 MB. Uzatish vaqti:","o":["501 ms","51 ms","0,5 ms","5001 ms"],"a":0,"e":"1 + 50/100·1000 = 501 ms."},
    {"q":"在模拟器中，在MITM+HMAC模式下，哪个特性仍然被破坏？","o":["机密性","Yaxlitlik","Mavjudlik","Hech biri"],"a":0,"e":"虽然HMAC提供了完整性，但通讯需要TLS才能实现开放保密."},
@@ -1167,48 +1167,48 @@ print(f"Qayta hisoblash kerak: {len(rad)} ta bo‘lak")
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>列出分布式计算环境的基本组件.</summary><p>计算节点，计划器 （master），连接层，分布式存储，身份和密钥管理，监控.</p></details>
-    <details class="qa"><summary>什么是Master Worker模式的优缺点？</summary><p>优点：简单，易于管理. 缺点：主是唯一的失败点和攻击目标，对许多员工来说可能会成为一个麻烦.</p></details>
-    <details class="qa"><summary>分散，聚集和减少的区别？</summary><p>Scatter 将一个数组分成几部分; gather 从每一点的值中加到一个结; reduce 同时执行集合和最大值.</p></details>
-    <details class="qa"><summary>霍克尼模型 （T = α + m/β） 表示什么？</summary><p>消息传输时间是初始延迟和容量与传输率的比值;在微信中，α占主导地位，因此分类很有用.</p></details>
-    <details class="qa"><summary>什么时候可以使用区块和轮回分发？</summary><p>如果需要连接块的相邻元素 （时间间隔日志）. 如果环绕式的元素是独立的，并且复杂度不均 （候选密码），则负载会更平坦.</p></details>
-    <details class="qa"><summary>当模拟器中的节点失效时，系统是如何恢复的？</summary><p>主人 heartbeat/结果 等待时间过后，他将节点标记为已死，并将其部分返回队列中交给其他工人.</p></details>
-    <details class="qa"><summary>HMAC 和 TLS 提供哪些功能？</summary><p>HMAC 整合性和源认证 （基于共享密钥）; TLS 1.3 隐私，整合性和服务器 （mTLS 中双向） 认证.</p></details>
-    <details class="qa"><summary>为什么标签 <code>hmac.compare_digest</code> 现在的世界</summary><p>简单的 <code>==</code> 在第一个差异符号上可以停止 通过响应时间，标签可以进行比特式预测 （timing attack）. compare_digest将运行在恒定的时间内.</p></details>
+    <details class="qa"><summary>列举分布式计算环境的主要组件。</summary><p>计算节点、调度器（master）、通信层、分布式存储、身份与密钥管理、监控。</p></details>
+    <details class="qa"><summary>master–worker 模型的优缺点？</summary><p>优点：简单、负载易于管理。缺点：master 是单点故障和攻击目标，节点多时会成为瓶颈。</p></details>
+    <details class="qa"><summary>scatter、gather 和 reduce 操作有何区别？</summary><p>scatter——将数组分块下发；gather——从每个节点收集数值到一个节点；reduce——在收集的同时执行运算（求和、max）。</p></details>
+    <details class="qa"><summary>Hockney 模型（T = α + m/β）说明了什么？</summary><p>消息传输时间由启动延迟和“数据量/带宽”两部分组成；小消息中 α 占主导，因此攒批发送更划算。</p></details>
+    <details class="qa"><summary>块划分和轮询分配分别在什么时候使用？</summary><p>块划分——相邻元素需要一起处理时（同一时间段的日志）。轮询——元素相互独立且复杂度不均时（候选口令），负载更均衡。</p></details>
+    <details class="qa"><summary>模拟器中节点故障后，系统是如何恢复的？</summary><p>心跳/结果等待超时后，master 将该节点标记为死节点，把它的数据块放回队列并分给另一个节点。</p></details>
+    <details class="qa"><summary>HMAC 和 TLS 分别提供哪些安全属性？</summary><p>HMAC——完整性和来源真实性（基于共享密钥）；TLS 1.3——机密性、完整性以及服务器认证（mTLS 中为双向认证）。</p></details>
+    <details class="qa"><summary>为什么要用 <code>hmac.compare_digest</code> 比较标签？</summary><p>普通的 <code>==</code> 可能在第一个不同字符处停止——攻击者就能根据响应时间逐位猜出标签（计时攻击）。compare_digest 以恒定时间运行。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>定义的计算系统，它们的架构和操作原理</b> （6 小时）</p>
+  <p>课程大纲中的自主学习主题：<b>“分布式计算系统、其体系结构与工作原理”</b>（6学时）。</p>
   <ol class="num-list">
-    <li>绘制您选择的系统组件图 （如图1） 并以表 1.2 的形式为每个组件列出任务和主要风险.</li>
-    <li>在课堂上 <code>parallel_log.py</code> 在你的计算机上运行一个，两个，四个和所有的核心，然后创建加速度和效率图表.</li>
-    <li>为系统形成至少6个可检查的安全要求 （如表1.4）.</li>
+    <li>画出你题目中系统的组件示意图（仿照图1.1），并按表1.2的形式写出每个组件的职责和主要风险。</li>
+    <li>在你的计算机上分别用1、2、4个及全部核心运行课上的 <code>parallel_log.py</code>，制作加速比与效率表。</li>
+    <li>为系统制定至少6条可验证的安全要求（仿照表1.4）。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["大学HEMIS系统的日志分析集群 （3名工作人员）","银行欺诈侦测服务：实时检查交易","城市视频监控系统：摄像头 → 数算节点 → 中心","在线商店折扣日订单处理集群","在云端检查文件的 Antivirus 工具","提供商的DDoS流量过节点","在GPU集群中进行密码审计 （检查公司密码的稳定性）","医疗中心：分布式存储患者数据","电子邮件门户：垃圾邮件和网络鱼过器集群","加密货币交易所：订单簿和钱包服务","Davlat portali (my.gov.uz kabi): autentifikatsiya va xizmatlar tugunlari","科学计算集群 （Slurm）： 执行学生任务"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>组件图表完整且准确，并注明了危险</td><td>2</td></tr>
-    <tr><td>测量加速的数据来自实际运行并进行了分析</td><td>1</td></tr>
-    <tr><td>安全要求明确，可检查， CIA 认证.</td><td>1</td></tr>
-    <tr><td>报告有序，结论是合理的</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>组件示意图完整正确，标明了风险</td><td>2</td></tr>
+    <tr><td>加速比数据来自真实运行并经过分析</td><td>1</td></tr>
+    <tr><td>安全要求明确、可验证，覆盖 CIA</td><td>1</td></tr>
+    <tr><td>报告条理清晰，结论有依据</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>组件：</b>子，主机，通信，存储，识别和监控都是不同的威胁.</div>
-    <div><b>分享：</b>用块 （分量，余数+1） 或循环组合;使用 reduce 进行组装.</div>
-    <div><b>联系价格</b>T = α + m/β：小消息会导致延迟.</div>
-    <div><b>没有平衡</b>利的方法 （最大任务 → 最空的工作人员） 会减少产量.</div>
-    <div><b>无效性</b>心跳 + 截止时间 + 再分配 = 可用性.</div>
-    <div><b>频道保护</b>这里有HMAC 整体，TLS 隐私+整体，mTLS 相互认证.</div>
-    <div><b>对工作者的信任</b>对损坏的基因进行重复计算，并获得最小权益.</div>
-    <div><b>要求：</b>美国中央情报局的指令是：T1T7.</div>
+    <div><b>组件</b>节点、master、通信、存储、身份认证、监控——每一个都是单独的风险来源。</div>
+    <div><b>划分</b>块划分（divmod，余数 +1）或轮询；用 reduce 汇总。</div>
+    <div><b>通信代价</b>T = α + m/β：小消息被延迟“吞没”。</div>
+    <div><b>均衡</b>贪心法（最大任务 → 最空闲节点）可缩短 makespan。</div>
+    <div><b>故障</b>心跳 + 超时 + 重新分配 = 可用性。</div>
+    <div><b>信道防护</b>HMAC——完整性，TLS——机密性 + 完整性，mTLS——双向认证。</div>
+    <div><b>对工作节点的信任</b>防范被感染节点——重复计算和最小权限。</div>
+    <div><b>要求</b>明确、可验证、按 CIA 划分：T1–T7。</div>
   </div>
 </section>
 <section class="final" id="natija">

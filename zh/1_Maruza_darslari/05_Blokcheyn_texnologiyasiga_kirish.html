@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "pth", "title": "区块链技术入门", "lead": "同一本账簿同时在一千台计算机上记录，而要改动其中一个数字需要超过全世界一半的算力——这就是区块链。本讲你将学习区块链如何诞生、有哪些类型和层次、区块与交易如何连接成哈希链，以及这项技术能抵御哪些攻击、又对哪些攻击脆弱。每一步你都会在模拟器中看到并行与分布式计算如何工作。", "duration": "2 个学时（80 分钟）", "goals": ["描述区块链的概念，以及它从1991年时代码到比特币和以太坊的发展过程.", "您可以根据特征和应用区块链的范围对比开放式，私有型，合伙型和混合型区块链.", "你可以在Python中构建一个哈希链，解释区块标题字段，默克尔根和交易生命周期.", "通过将孔子间隔除以工人 ，你可以计算出 Proof of Work 的挖掘过程是如何平行化的 ，以及 Amdal 法则的边界", "通过对51%的攻击，双重支出，Sybil和智能合约漏洞等威胁进行评估，您可以使用Nakamoto公式来计算攻击的可能性.", "您可以批判性地评估区块链的实际应用和前景 （扩展，量子威胁，能量）"], "plan": ["区块链技术的概念，它的起源和发展史", "区块链的主要特征，类型和架构", "区块，交易和分布式注册表的操作机制", "区块链技术的安全特性，应用领域和发展前景"], "file": "05_Blokcheyn_texnologiyasiga_kirish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "pth", "title": "区块链技术入门", "lead": "同一本账簿同时在一千台计算机上记录，而要改动其中一个数字需要超过全世界一半的算力——这就是区块链。本讲你将学习区块链如何诞生、有哪些类型和层次、区块与交易如何连接成哈希链，以及这项技术能抵御哪些攻击、又对哪些攻击脆弱。每一步你都会在模拟器中看到并行与分布式计算如何工作。", "duration": "2 个学时（80 分钟）", "goals": ["给区块链下定义，并解释它从 1991 年时间戳构想到 Bitcoin 和 Ethereum 的发展阶段", "从特性和应用场景两方面比较公有链、私有链、联盟链和混合链", "解释区块头字段、Merkle 根和交易的生命周期，并用 Python 构建哈希链", "计算 Proof of Work 挖矿如何通过在工作单元之间划分 nonce 范围实现并行化，以及 Amdahl 定律给出的上限", "评估 51 % 攻击、双重支付、Sybil 攻击和智能合约漏洞等威胁，并用中本聪公式计算攻击成功的概率", "批判性地评估区块链的实际应用领域与前景（扩容、量子威胁、能源）"], "plan": ["区块链技术的概念、起源与发展历史", "区块链的主要特性、类型与体系结构", "区块、交易与分布式账本的工作机制", "区块链技术的安全特性、应用领域与发展前景"], "file": "05_Blokcheyn_texnologiyasiga_kirish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -642,19 +642,19 @@ code{color:var(--accent)}
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>描述区块链的概念，以及它从1991年时代码到比特币和以太坊的发展过程.</li><li>您可以根据特征和应用区块链的范围对比开放式，私有型，合伙型和混合型区块链.</li><li>你可以在Python中构建一个哈希链，解释区块标题字段，默克尔根和交易生命周期.</li><li>通过将孔子间隔除以工人 ，你可以计算出 Proof of Work 的挖掘过程是如何平行化的 ，以及 Amdal 法则的边界</li><li>通过对51%的攻击，双重支出，Sybil和智能合约漏洞等威胁进行评估，您可以使用Nakamoto公式来计算攻击的可能性.</li><li>您可以批判性地评估区块链的实际应用和前景 （扩展，量子威胁，能量）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>区块链技术的概念，它的起源和发展史</li><li>区块链的主要特征，类型和架构</li><li>区块，交易和分布式注册表的操作机制</li><li>区块链技术的安全特性，应用领域和发展前景</li></ol></div></div><div class="pyto"><p>区块链是"不可更改的"，这意味着变化很快就会被发现，而且隐藏起来也非常昂贵. 在每个模拟器中，你只需要测量一下这个成本：多少哈希，多少节点，几秒钟.</p></div></section>
-<div class="hook"><b class="q">哪一个是可靠的：一台银行服务器，还是1万个陌生人的计算机？</b><p>你通过Click向朋友转账了.这个记录被一个你信任的组织数据库存储.现在想象一下：没有中心，在全球成千上万台计算机上同时运行"帐户"，每台都检查着其他电脑. 这就是自2009年以来运行的比特币网络的结构， 今天我们将把建立这种信任的东西分解为密码哈希，分布式副本和并行计算.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>给区块链下定义，并解释它从 1991 年时间戳构想到 Bitcoin 和 Ethereum 的发展阶段</li><li>从特性和应用场景两方面比较公有链、私有链、联盟链和混合链</li><li>解释区块头字段、Merkle 根和交易的生命周期，并用 Python 构建哈希链</li><li>计算 Proof of Work 挖矿如何通过在工作单元之间划分 nonce 范围实现并行化，以及 Amdahl 定律给出的上限</li><li>评估 51 % 攻击、双重支付、Sybil 攻击和智能合约漏洞等威胁，并用中本聪公式计算攻击成功的概率</li><li>批判性地评估区块链的实际应用领域与前景（扩容、量子威胁、能源）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>区块链技术的概念、起源与发展历史</li><li>区块链的主要特性、类型与体系结构</li><li>区块、交易与分布式账本的工作机制</li><li>区块链技术的安全特性、应用领域与发展前景</li></ol></div></div><div class="pyto"><p>在区块链中，“不可篡改”的意思是“一改就会立刻被发现，而要掩盖它代价极高”。请在每个模拟器中测量这个代价：多少次哈希、多少个节点、多少秒。</p></div></section>
+<div class="hook"><b class="q">谁更值得信任：银行的一台服务器，还是一万台陌生人的计算机？</b><p>你通过 Click 给朋友转了一笔钱。这条记录保存在某一家机构的数据库里，你信任它。现在想象一下：没有任何中心，而“账本”同时在遍布全球的数千台计算机上记录，每台计算机都在核对其他计算机。自 2009 年运行至今的 Bitcoin 网络正是这样构建的。今天我们来逐一拆解是什么造就了这种信任——密码学哈希、分布式副本和并行计算竞赛。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <p class="lead-p">首先，请记住这个词的意思，然后点击查看.</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"Blokcheyn (blockchain)","d":"区块是通过加密哈希连接的分布式目录，在多个节点上复制并由共识更新."},
    {"t":"分布式目录 （DLT）","d":"区块链是一种DLT，它是对多个独立的节点进行同步存储的记录库."},
    {"t":"Kriptografik xesh","d":"从任意长度的数据中生成固定的长度指纹的一边函数 （例如，SHA-256  256位）."},
    {"t":"区块标题","d":"版本，前面的区块，默克尔根，时间符号，复杂度和nonsense字段. 这就是被除的部分."},
-   {"t":"Merkle树","d":"一个二元树，它可以将两个交易散列连接到一个根的散列中. 改变一个交易就会改变根."},
+   {"t":"Merkle 树","d":"一个二元树，它可以将两个交易散列连接到一个根的散列中. 改变一个交易就会改变根."},
    {"t":"Nonce","d":"一次性数. 在 PoW 中，挖掘者会不断地更改 nonce 直到 header hash 满足了需求."},
    {"t":"Konsensus","d":"不信任的节点在一个统一的注册表状态下达成协议： PoW，PoS，PBFT等."},
    {"t":"工作证明 （PoW）","d":"工作证明：加块权限授予了完成大计算 （发现子哈希） 的键."},
@@ -665,46 +665,46 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="概念与历史" data-sub="主题5.1">
-  <h2>区块链技术的概念，它的起源和发展史</h2>
-  <p class="lead-p">区块链不是一个新的数据库，而是三种古老思想的结合： <b>一个哈希链</b> (1991), <b>证明工作</b> （1997 年） 和 <b>分布共识</b>2008年，它首次在一个系统中使用.</p>
+  <h2>区块链技术的概念、起源与发展历史</h2>
+  <p class="lead-p">区块链并不是一种新数据库，而是三个已有思想的结合：<b>哈希链</b>（1991）、<b>工作量证明</b>（1997）和<b>分布式共识</b>。2008 年，它们首次在一个系统中被一起使用。</p>
 
-  <div class="callout def"><span class="ct">定义</span><p><strong>区块链</strong> （英语） <i>一个区块链</i>俄罗斯语 <i>区块链</i>） 记录被分成块，每个块包含前一个块的加密哈希，在许多独立节点上复制，新块只能根据共识规则添加 <b>只有可添加的</b> （append-only） 分布式目录</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>区块链</strong>（英语 <i>blockchain</i>，俄语 <i>блокчейн</i>）是一种<b>只能追加</b>（append-only）的分布式账本：记录被打包成区块，每个区块包含前一区块的密码学哈希，账本在众多独立节点上复制，新区块只能按照共识规则添加。</p></div>
 
-  <p>定义中的每个字都具有安全功能：</p>
+  <p>定义中的每个词都承担着一项安全任务：</p>
   <div class="grid c3">
-    <div class="feature"><div class="ic">1</div><h4>缓冲链</h4><p>完整性：如果更改旧记录，所有后续链接都会被打破 <b>显著地消失</b> （不存在的）.</p></div>
-    <div class="feature"><div class="ic">2</div><h4>多重复制</h4><p>可用性：如果一个节点失效或损坏，其他节点都会继续运行 没有单一故障点.</p></div>
-    <div class="feature"><div class="ic">3</div><h4>达成共识</h4><p>在不确定性环境中达成共识：没有人可以单独创造历史，这需要网络的多数.</p></div>
+    <div class="feature"><div class="ic">1</div><h4>哈希链</h4><p>完整性（integrity）：一旦旧记录被改动，其后的所有链接都会断裂——改动会<b>被发现</b>（tamper-evident，防篡改可察觉）。</p></div>
+    <div class="feature"><div class="ic">2</div><h4>多副本</h4><p>可用性（availability）：即使某个节点停机或被破坏，其他节点仍照常运行——没有单点故障。</p></div>
+    <div class="feature"><div class="ic">3</div><h4>共识</h4><p>在不可信环境中达成一致：任何人都无法单独书写历史，必须得到网络多数的同意。</p></div>
   </div>
 
   <h3>发展历史</h3>
-  <div class="table-wrap"><div class="cap">表5.1. 导致区块链的关键阶段</div>
+  <div class="table-wrap"><div class="cap">表 5.1. 通向区块链的主要里程碑</div>
   <table><thead><tr><th>年</th><th>事件</th><th>对安全的贡献</th></tr></thead><tbody>
-    <tr><td>1979</td><td>拉尔夫·默克尔提出了哈希树的概念</td><td>用单个root散列检查大集合完整性</td></tr>
-    <tr><td>1991</td><td>斯图尔特·哈伯和W. Scott Stornetta建议使用一个散列链对文档进行数字时间标记</td><td>将文档日期设置为不可更改的</td></tr>
-    <tr><td>1992</td><td>他们将Merkle树添加到图表</td><td>有效地将多个文档放在一个块中</td></tr>
-    <tr><td>1997</td><td>亚当·贝克  Hashcash （反垃圾邮件工作证明）</td><td>通过价值化运动来限制滥用</td></tr>
-    <tr><td>2008</td><td>作者以Satoshi Nakamoto为名发布了一篇文章： 比特币：一个点对点电子现金系统</td><td>无中心地解决双重支出问题</td></tr>
-    <tr><td>2009年1月3日</td><td>挖掘了比特币的第一个基因块</td><td>开放区块链的实际运行</td></tr>
-    <tr><td>2013–2015</td><td>维塔利克·布特林推出以太坊;网络将在2015年启动</td><td>智能合约可编程区块链 （包括新的攻击密码）</td></tr>
-    <tr><td>2015–2016</td><td>由Linux基金会主办的Hyperledger项目; 企业授权区块链</td><td>识别节点，PBFT家族中的共识</td></tr>
-    <tr><td>2022 年 （九月）</td><td>以太坊通过The Merge从 PoW 转向 Proof of Stake</td><td>能源消耗急剧下降; 安全依赖于经济保障</td></tr>
+    <tr><td>1979</td><td>Ralph Merkle 提出哈希树的构想</td><td>用一个根哈希校验大型数据集合的完整性</td></tr>
+    <tr><td>1991</td><td>Stuart Haber 和 W. Scott Stornetta 提出用哈希链给文件加盖数字时间戳</td><td>使文件日期无法被“倒填”篡改</td></tr>
+    <tr><td>1992</td><td>他们在方案中加入了 Merkle 树</td><td>把大量文件高效地放入一个区块</td></tr>
+    <tr><td>1997</td><td>Adam Back——Hashcash（用于反垃圾邮件的工作量证明）</td><td>通过让操作“变贵”来限制滥用——PoW 的前身</td></tr>
+    <tr><td>2008</td><td>化名中本聪（Satoshi Nakamoto）的作者发表论文《Bitcoin: A Peer-to-Peer Electronic Cash System》</td><td>在无中心的情况下解决双重支付问题</td></tr>
+    <tr><td>2009（1 月 3 日）</td><td>Bitcoin 的第一个区块——创世区块——被挖出</td><td>公有区块链正式投入实际运行</td></tr>
+    <tr><td>2013–2015</td><td>Vitalik Buterin 提出 Ethereum；该网络于 2015 年上线</td><td>智能合约——可编程区块链（同时也带来新的攻击面）</td></tr>
+    <tr><td>2015–2016</td><td>Linux Foundation 旗下的 Hyperledger 项目；企业级许可链</td><td>节点身份可识别，采用 PBFT 系列共识算法</td></tr>
+    <tr><td>2022（9 月）</td><td>Ethereum 通过“The Merge”从 PoW 转向 Proof of Stake</td><td>能耗急剧下降；安全性依赖经济质押</td></tr>
   </tbody></table></div>
 
-  <div class="callout info"><span class="ct">你知道吗？</span><p>比特币的基因块上刻有当天"泰士报" （The Times） 关于救助银行的标题，这同时也证明了"区块在此之前从未被挖掘过"，并指向了一个集中式金融系统.</p></div>
+  <div class="callout info"><span class="ct">你知道吗？</span><p>Bitcoin 的创世区块中写入了当天《泰晤士报》（The Times）关于救助银行的标题。它既是“该区块不会早于这一日期被挖出”的时间证明，也是对中心化金融体系的影射。</p></div>
 
-  <h3>双重消费问题</h3>
-  <p>如果tanga只是一个文件，它可以同时发送到两个商店. 在传统的系统中，银行数据库会处理这个问题. <b>已被公开处理的日期</b> 编写历史的过程会在计算上非常昂贵， 网络多数决定谁先进.</p>
+  <h3>双重支付问题</h3>
+  <p>数字文件是可以复制的。如果“硬币”只是一个文件，就能同时发给两家商店。在传统系统中，这个问题由银行数据库解决。中本聪的方案是：所有交易都记入一个<b>公开排序的历史</b>，改写这段历史在计算上代价极高。谁在先，由网络多数决定。</p>
 
-  <h3>与并行计算相关</h3>
-  <p>区块链是科学中的一个活生生的例子，它包含了并行计算和分布式计算的几乎所有概念：</p>
-  <div class="table-wrap"><div class="cap">表5.2. 区块链和并行/分布式计算</div>
-  <table><thead><tr><th>自主学习课程</th><th>区块链中的样子</th></tr></thead><tbody>
-    <tr><td>数据并行性</td><td>在挖掘中 ，nonce空间被分成数千个核心和ASIC芯片  embarrassingly parallel问题</td></tr>
-    <tr><td>基于消息的模式</td><td>突通过P2P网络进行交易和散发区块</td></tr>
-    <tr><td>复制性和错误耐用性</td><td>每个完整的节点都会存储一个完整的注册表副本</td></tr>
-    <tr><td>同步和协调</td><td>共识  分布式系统中的实际解决协议问题</td></tr>
-    <tr><td>阿姆达尔定律</td><td>检查签名是并行的，但对块进行排序仍然是一个连续部分</td></tr>
+  <h3>与并行计算的联系</h3>
+  <p>区块链是本课程的一个“活”例子。并行与分布式计算的几乎所有概念都能在其中找到：</p>
+  <div class="table-wrap"><div class="cap">表 5.2. 区块链与并行/分布式计算</div>
+  <table><thead><tr><th>概念（来自自主学习题目）</th><th>在区块链中的体现</th></tr></thead><tbody>
+    <tr><td>数据并行（data parallelism）</td><td>挖矿时 nonce 范围被划分给数千个核心和 ASIC 芯片——这是一个“易并行”（embarrassingly parallel）问题</td></tr>
+    <tr><td>基于消息传递的模型</td><td>P2P 网络中的节点以“流言”（gossip）方式传播交易和区块</td></tr>
+    <tr><td>复制与容错</td><td>每个全节点保存账本的完整副本</td></tr>
+    <tr><td>同步与一致</td><td>共识是分布式系统一致性问题的实际解决方案</td></tr>
+    <tr><td>阿姆达尔定律</td><td>签名验证可并行进行，但区块排序仍是串行部分</td></tr>
   </tbody></table></div>
 
   <div class="w-tf" data-title="快速检查：主题5.1"><script type="application/json">
@@ -715,91 +715,91 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="属性，类型，架构" data-sub="主题5.2">
-  <h2>区块链的主要特征，类型和架构</h2>
-  <p class="lead-p">虽然大学证书，银行间交易和公开的加密货币都可能是区块链，但是它们对谁写什么和谁读什么有着截然不同的影响.</p>
+<section class="sec" data-toc="特性、类型、体系结构" data-sub="主题5.2">
+  <h2>区块链的主要特性、类型与体系结构</h2>
+  <p class="lead-p">大学文凭登记册、银行间结算和公开的加密货币——这三者都可以是区块链，但对“谁来写、谁来读”这个问题，它们的回答截然不同。</p>
 
   <h3>主要特点</h3>
-  <div class="table-wrap"><div class="cap">表5.3 . 区块链特征及其价格</div>
-  <table><thead><tr><th>特性</th><th>返回什么</th><th>什么是</th></tr></thead><tbody>
-    <tr><td>不集中 （decentralization）</td><td>没有单一控制器和单一故障点</td><td>速度缓慢，网络流量大</td></tr>
-    <tr><td>不变性 （更确切地说是改证据）</td><td>无法隐藏地更改历史记录</td><td>不能删除错误记录 仅是新的修复记录</td></tr>
-    <tr><td>透明度：</td><td>任何人都可以查看目录 （开放网络）</td><td>隐私问题：总和地址是公开的</td></tr>
-    <tr><td>伪名</td><td>地址  不是个体，来自密钥的标识符</td><td>通过分析交易图表可以识别个人身份，而不是匿名.</td></tr>
-    <tr><td>加密验证</td><td>每笔交易都必须由其所有者的数字签名</td><td>如果私钥丢失 ， 资金也会永远消失</td></tr>
+  <div class="table-wrap"><div class="cap">表 5.3. 区块链的特性及其代价</div>
+  <table><thead><tr><th>特性</th><th>带来什么</th><th>付出什么代价</th></tr></thead><tbody>
+    <tr><td>去中心化（decentralization）</td><td>没有单一管理者，也没有单点故障</td><td>达成一致速度慢，网络流量大</td></tr>
+    <tr><td>不可篡改性（immutability，更确切地说是 tamper-evidence，即篡改可察觉）</td><td>历史无法被悄悄篡改</td><td>错误记录无法删除——只能追加新的更正记录</td></tr>
+    <tr><td>透明性</td><td>任何人都可以核查账本（在公开网络中）</td><td>隐私问题：金额和地址对所有人可见</td></tr>
+    <tr><td>假名性</td><td>地址不是真实身份，而是由密钥派生的标识符</td><td>通过分析交易图可以识别出个人身份——这并不是匿名！</td></tr>
+    <tr><td>密码学确认</td><td>每笔交易都带有所有者的数字签名</td><td>私钥一旦丢失，资金也就永远丢失</td></tr>
   </tbody></table></div>
 
-  <h3>区块链类型</h3>
+  <h3>区块链的类型</h3>
   <div class="tabs">
-    <div class="tab" data-label="Ochiq (public)"><p><b>没有权限</b> （无权限）：任何人都可以打开，阅读，编写节点并参与共识. 比特币，以太坊等. 防范Sybil攻击： PoW或PoS：投票量度不仅取决于"头数"，而是计算能力和注.</p></div>
-    <div class="tab" data-label="Xususiy (private)"><p>一个组织的管理：它决定谁是节点，谁可以阅读. 快速，但几乎没有分散性 - 它的主要优势在于易于审计的固定期刊. 比如企业内部审计杂志.</p></div>
-    <div class="tab" data-label="Konsorsium"><p>多个组织 （例如银行或大学） 共同管理. 结论是已知的和识别的，共识通常来自PBFT家族. 例如：基于Hyperledger Fabric的供应链网络.</p></div>
-    <div class="tab" data-label="Gibrid"><p>部分数据在私有网络上被定，而这些数据的哈希则被定到开放式区块链上. 这种结合了隐私和公众监控的能力.</p></div>
+    <div class="tab" data-label="Ochiq (public)"><p><b>无许可链</b>（permissionless）：任何人都可以运行节点、读取、写入并参与共识。例如：Bitcoin、Ethereum。抵御 Sybil 攻击的手段是 PoW 或 PoS：投票权不按“人头数”衡量，而按算力或质押衡量。</p></div>
+    <div class="tab" data-label="Xususiy (private)"><p>由单一组织管理：由它决定谁可以成为节点、谁可以读取。速度快，但几乎没有去中心化——优势主要在于便于审计的不可篡改日志。例如：企业内部审计日志。</p></div>
+    <div class="tab" data-label="Konsorsium"><p>由多个组织（例如银行或大学）共同管理。节点已知且身份可识别，共识算法通常属于 PBFT 系列。例如：基于 Hyperledger Fabric 的供应链网络。</p></div>
+    <div class="tab" data-label="Gibrid"><p>部分数据保存在私有网络中，其哈希则“锚定”（anchor）到公有链上。隐私性与公开可验证性得以兼顾。</p></div>
   </div>
-  <div class="table-wrap"><div class="cap">表5.4 类型对比</div>
-  <table><thead><tr><th>标准</th><th>开放</th><th>联盟</th><th>私有</th></tr></thead><tbody>
-    <tr><td>谁可以参与</td><td>任何一个人</td><td>被评选的组织</td><td>单一组织</td></tr>
-    <tr><td>通常的共识</td><td>在 PoW，PoS</td><td>，拉夫特 （+签名）</td><td>拉夫特，帕克索</td></tr>
+  <div class="table-wrap"><div class="cap">表 5.4. 各类型对比</div>
+  <table><thead><tr><th>评分标准</th><th>开放</th><th>联盟链</th><th>私有</th></tr></thead><tbody>
+    <tr><td>参与者</td><td>任何人</td><td>经挑选的组织</td><td>单一组织</td></tr>
+    <tr><td>常用共识</td><td>PoW、PoS</td><td>PBFT、Raft（+ 签名）</td><td>Raft、Paxos</td></tr>
     <tr><td>速度</td><td>低–中</td><td>高</td><td>最高</td></tr>
-    <tr><td>主要的威胁</td><td>51% 的攻击， Sybil 智能合约错误</td><td>参与者达成协议 （聚会），钥匙被盗</td><td>内部人员，中央管理员</td></tr>
+    <tr><td>主要威胁</td><td>51 % 攻击、Sybil、智能合约漏洞</td><td>参与者串通（合谋）、密钥被盗</td><td>内部人员、中心管理员</td></tr>
   </tbody></table></div>
 
   <h3>分层架构</h3>
   <figure class="fig">
-    <svg viewBox="0 0 640 300" role="img" aria-label="区块链架构层">
+    <svg viewBox="0 0 640 300" role="img" aria-label="区块链体系结构的层次">
       <g font-family="IBM Plex Sans, sans-serif" font-size="14">
-        <rect x="20" y="10" width="600" height="38" rx="8" fill="#22E3A022" stroke="#22E3A0"/><text x="40" y="34" fill="#22E3A0" font-weight="700">附加层</text><text x="250" y="34" fill="#A7B4BC">钱包，DAP，供应链和注册表</text>
-        <rect x="20" y="56" width="600" height="38" rx="8" fill="#38BDF822" stroke="#38BDF8"/><text x="40" y="80" fill="#38BDF8" font-weight="700">协议层</text><text x="250" y="80" fill="#A7B4BC">智能合约，脚本，虚拟机</text>
-        <rect x="20" y="102" width="600" height="38" rx="8" fill="#FBBF2422" stroke="#FBBF24"/><text x="40" y="126" fill="#FBBF24" font-weight="700">层面的图形</text><text x="250" y="126" fill="#A7B4BC">区块奖金，佣金和押注</text>
-        <rect x="20" y="148" width="600" height="38" rx="8" fill="#FB718522" stroke="#FB7185"/><text x="40" y="172" fill="#FB7185" font-weight="700">一致层</text><text x="250" y="172" fill="#A7B4BC">在 PoW，PoS，PBFT，Raft</text>
-        <rect x="20" y="194" width="600" height="38" rx="8" fill="#A78BFA22" stroke="#A78BFA"/><text x="40" y="218" fill="#A78BFA" font-weight="700">网络层</text><text x="250" y="218" fill="#A7B4BC">提供和检查P2P，八，区块链</text>
-        <rect x="20" y="240" width="600" height="50" rx="8" fill="#5EEAD422" stroke="#5EEAD4"/><text x="40" y="270" fill="#5EEAD4" font-weight="700">数据层</text><text x="250" y="262" fill="#A7B4BC">区块链，哈希链，默克尔树</text><text x="250" y="281" fill="#A7B4BC">数字签名，时间标记</text>
+        <rect x="20" y="10" width="600" height="38" rx="8" fill="#22E3A022" stroke="#22E3A0"/><text x="40" y="34" fill="#22E3A0" font-weight="700">应用层</text><text x="250" y="34" fill="#A7B4BC">钱包、DApp、供应链、登记系统</text>
+        <rect x="20" y="56" width="600" height="38" rx="8" fill="#38BDF822" stroke="#38BDF8"/><text x="40" y="80" fill="#38BDF8" font-weight="700">合约层</text><text x="250" y="80" fill="#A7B4BC">智能合约、脚本、虚拟机</text>
+        <rect x="20" y="102" width="600" height="38" rx="8" fill="#FBBF2422" stroke="#FBBF24"/><text x="40" y="126" fill="#FBBF24" font-weight="700">激励层</text><text x="250" y="126" fill="#A7B4BC">区块奖励、手续费、质押（stake）</text>
+        <rect x="20" y="148" width="600" height="38" rx="8" fill="#FB718522" stroke="#FB7185"/><text x="40" y="172" fill="#FB7185" font-weight="700">共识层</text><text x="250" y="172" fill="#A7B4BC">PoW、PoS、PBFT、Raft</text>
+        <rect x="20" y="194" width="600" height="38" rx="8" fill="#A78BFA22" stroke="#A78BFA"/><text x="40" y="218" fill="#A78BFA" font-weight="700">网络层</text><text x="250" y="218" fill="#A7B4BC">P2P、gossip、区块传播与验证</text>
+        <rect x="20" y="240" width="600" height="50" rx="8" fill="#5EEAD422" stroke="#5EEAD4"/><text x="40" y="270" fill="#5EEAD4" font-weight="700">数据层</text><text x="250" y="262" fill="#A7B4BC">区块、哈希链、Merkle 树、</text><text x="250" y="281" fill="#A7B4BC">数字签名、时间戳</text>
       </g>
     </svg>
-    <figcaption><b>图 5.1 这里</b> 区块链的六层模型：每个层都有自己的安全机制和攻击密码</figcaption>
+    <figcaption><b>图 5.1.</b> 区块链六层模型：每一层都有自己的安全机制和攻击面</figcaption>
   </figure>
-  <p>在网络层 ，这种平行性最明显：当一个新的区块到来时 ，每个节点都会在它上的成千上万个交易签名. <b>独立运行</b> 验证这个任务的速度几乎是线性的. 比特币核心这样的客户端可以在多个线程中执行脚本和签名检查.</p>
+  <p>并行性在网络层表现得最明显：新区块到达时，每个节点会对其中数千个交易签名<b>彼此独立地</b>进行验证——这项任务的速度随核心数量几乎线性提升。Bitcoin Core 这样的客户端也用多个线程执行脚本和签名验证。</p>
 
-  <div class="w-match" data-title="情况和区块链类型"><script type="application/json">
+  <div class="w-match" data-title="场景与区块链类型"><script type="application/json">
   [["任何人都可以挖掘的加密货币","Ochiq (public)"],["10家银行的互换账目","Konsorsium"],["一个工厂的内部审计期刊","Xususiy (private)"],["医生记录是封闭的，他们的表格是开放的.","Gibrid"]]
   </script></div>
 </section>
 
-<section class="sec" data-toc="区块和交易" data-sub="主题 5.3">
-  <h2>区块，交易和分布式注册表的操作机制</h2>
-  <p class="lead-p">现在让我们来看一下这个问题：区块链里面的内容，网络上的交易情况以及为什么只要改变一个字母就会扭曲整个链.</p>
+<section class="sec" data-toc="区块与交易" data-sub="主题 5.3">
+  <h2>区块、交易与分布式账本的工作机制</h2>
+  <p class="lead-p">现在我们来看看“引擎盖下面”：区块里有什么、交易如何在网络中传递，以及为什么改动一个字母就会让整条链“变红”。</p>
 
   <h3>区块结构</h3>
   <figure class="fig">
-    <svg viewBox="0 0 660 230" role="img" aria-label="三个连接块">
+    <svg viewBox="0 0 660 230" role="img" aria-label="三个相连的区块">
       <defs><marker id="m05ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#22E3A0"/></marker></defs>
       <g font-family="JetBrains Mono, monospace" font-size="12">
-        <rect x="10" y="20" width="190" height="190" rx="10" fill="#0B1418" stroke="#22E3A0"/><text x="105" y="42" text-anchor="middle" fill="#22E3A0" font-weight="700">区块N-1</text>
-        <text x="22" y="70" fill="#A7B4BC">上一个哈希： 7a1c...</text><text x="22" y="92" fill="#A7B4BC">默克尔的根是3f9e...</text><text x="22" y="114" fill="#A7B4BC">时间： 1714...</text><text x="22" y="136" fill="#A7B4BC">murakkablik</text><text x="22" y="158" fill="#A7B4BC">没有： 48 213</text><text x="22" y="192" fill="#FBBF24">哈希值为 0000b4e2...</text>
+        <rect x="10" y="20" width="190" height="190" rx="10" fill="#0B1418" stroke="#22E3A0"/><text x="105" y="42" text-anchor="middle" fill="#22E3A0" font-weight="700">区块 N-1</text>
+        <text x="22" y="70" fill="#A7B4BC">前一哈希：7a1c…</text><text x="22" y="92" fill="#A7B4BC">Merkle 根：3f9e…</text><text x="22" y="114" fill="#A7B4BC">时间：1714…</text><text x="22" y="136" fill="#A7B4BC">murakkablik</text><text x="22" y="158" fill="#A7B4BC">nonce：48 213</text><text x="22" y="192" fill="#FBBF24">哈希：0000b4e2…</text>
         <rect x="235" y="20" width="190" height="190" rx="10" fill="#0B1418" stroke="#22E3A0"/><text x="330" y="42" text-anchor="middle" fill="#22E3A0" font-weight="700">区块 N</text>
-        <text x="247" y="70" fill="#FBBF24">上一个哈希： 0000b4e2...</text><text x="247" y="92" fill="#A7B4BC">默克尔的根：c051...</text><text x="247" y="114" fill="#A7B4BC">时间： 1714...</text><text x="247" y="136" fill="#A7B4BC">murakkablik</text><text x="247" y="158" fill="#A7B4BC">没有： 9 917</text><text x="247" y="192" fill="#38BDF8">哈希：00059fc9...</text>
-        <rect x="460" y="20" width="190" height="190" rx="10" fill="#0B1418" stroke="#22E3A0"/><text x="555" y="42" text-anchor="middle" fill="#22E3A0" font-weight="700">块N+1</text>
-        <text x="472" y="70" fill="#38BDF8">上一个哈希是00059fc9...</text><text x="472" y="92" fill="#A7B4BC">默克尔的根是8d27...</text><text x="472" y="114" fill="#A7B4BC">时间： 1714...</text><text x="472" y="136" fill="#A7B4BC">murakkablik</text><text x="472" y="158" fill="#A7B4BC">没有： 218</text><text x="472" y="192" fill="#A7B4BC">哈希：00042eaa... 这是一个很好的方法.</text>
+        <text x="247" y="70" fill="#FBBF24">前一哈希：0000b4e2…</text><text x="247" y="92" fill="#A7B4BC">Merkle 根：c051…</text><text x="247" y="114" fill="#A7B4BC">时间：1714…</text><text x="247" y="136" fill="#A7B4BC">murakkablik</text><text x="247" y="158" fill="#A7B4BC">nonce：9 917</text><text x="247" y="192" fill="#38BDF8">哈希：00059fc9…</text>
+        <rect x="460" y="20" width="190" height="190" rx="10" fill="#0B1418" stroke="#22E3A0"/><text x="555" y="42" text-anchor="middle" fill="#22E3A0" font-weight="700">区块 N+1</text>
+        <text x="472" y="70" fill="#38BDF8">前一哈希：00059fc9…</text><text x="472" y="92" fill="#A7B4BC">Merkle 根：8d27…</text><text x="472" y="114" fill="#A7B4BC">时间：1714…</text><text x="472" y="136" fill="#A7B4BC">murakkablik</text><text x="472" y="158" fill="#A7B4BC">nonce：218</text><text x="472" y="192" fill="#A7B4BC">哈希：00042eaa…</text>
         <line x1="200" y1="188" x2="233" y2="70" stroke="#22E3A0" stroke-width="2" marker-end="url(#m05ar)"/>
         <line x1="425" y1="188" x2="458" y2="70" stroke="#22E3A0" stroke-width="2" marker-end="url(#m05ar)"/>
       </g>
     </svg>
-    <figcaption><b>图 5.2 这里</b> 每个区块的标题都包含了前一个区块的哈希 ，因此这些区块形成了一个链</figcaption>
+    <figcaption><b>图 5.2.</b> 每个区块头中都包含前一区块的哈希——因此区块形成一条“链”</figcaption>
   </figure>
-  <div class="table-wrap"><div class="cap">表5.5 . 比特币块标题字段 （共80个字节）</div>
+  <div class="table-wrap"><div class="cap">表 5.5. Bitcoin 区块头字段（共 80 字节）</div>
   <table><thead><tr><th>字段</th><th>容量</th><th>作用</th></tr></thead><tbody>
-    <tr><td>版本</td><td>4 个字节</td><td>使用的规则集</td></tr>
-    <tr><td>上一个区块的缓存</td><td>32 个字节</td><td>链条连接器 历史整体性</td></tr>
-    <tr><td>默克尔的根</td><td>32 个字节</td><td>区块中的所有交易的唯一指纹</td></tr>
-    <tr><td>时间戳</td><td>4 个字节</td><td>区块创建时间</td></tr>
-    <tr><td>复杂度目标 （位）</td><td>4 个字节</td><td>小应该是多少</td></tr>
-    <tr><td>没有</td><td>4 个字节</td><td>挖掘者可以选择的数量</td></tr>
+    <tr><td>版本</td><td>4 字节</td><td>使用的是哪套规则</td></tr>
+    <tr><td>前一区块哈希</td><td>32 字节</td><td>链的连接环节——保证历史的完整性</td></tr>
+    <tr><td>Merkle 根</td><td>32 字节</td><td>区块中所有交易的唯一“指纹”</td></tr>
+    <tr><td>时间戳</td><td>4 字节</td><td>区块创建的大致时间</td></tr>
+    <tr><td>难度目标（bits）</td><td>4 字节</td><td>哈希值必须“小”到什么程度</td></tr>
+    <tr><td>Nonce</td><td>4 字节</td><td>由矿工选取的数</td></tr>
   </tbody></table></div>
-  <p>比特币标题 <b>两个SHA-256</b> 复杂度每 2016 个块就会被调整一次，因此平均区块时间大约是 10 分钟不管有多少挖掘者加入网络.</p>
+  <p>Bitcoin 对区块头做<b>两次 SHA-256</b> 哈希，并要求结果小于目标值。难度每 2016 个区块调整一次，使平均出块时间保持在约 10 分钟——无论有多少矿工加入网络。</p>
 
-  <h3>自动构建链</h3>
-  <p>在Python的 <code>hashlib</code> 下面的代码将三个块连接成一个链. 运行它，然后把第二个块的总和从5增加到50并观察哪些哈希发生了变化.</p>
-  <div class="w-py" id="py-1" data-title="链： 一个数字改变了一切" data-desc="需要515秒才能在首次启动时加载Python.">
+  <h3>亲手构建哈希链</h3>
+  <p>Python 的 <code>hashlib</code> 模块在浏览器中同样可用。下面的代码把三个“区块”连成一条链。先运行它，然后把第 2 个区块中的金额从 5 改为 50，观察哪些哈希发生了变化。</p>
+  <div class="w-py" id="py-1" data-title="哈希链：一个数字改变一切" data-desc="首次运行时，加载 Python 需要 5–15 秒。">
   <script type="text/plain" class="kod">
 import hashlib
 
@@ -814,8 +814,8 @@ for i, data in enumerate(bloklar, 1):
     oldingi = h
   </script></div>
 
-  <h3>交互式块研究员</h3>
-  <p>下一个链中的每个块的哈希 <code>SHA-256(raqam + oldingi xesh + ma’lumot + nonce)</code> 这样计算. 块 <b>有效的</b>， 如果是哈希 <code>000</code> 区块 2 的代码是什么？ 然后尝试使用"挖掘"按来修改链接，并计算试验次数.</p>
+  <h3>交互式区块浏览器</h3>
+  <p>在下面的链中，每个区块的哈希按 <code>SHA-256(编号 + 前一哈希 + 数据 + nonce)</code> 计算。如果哈希以 <code>000</code> 开头，且“前一哈希”字段确实等于前一区块的哈希，该区块就是<b>有效的</b>。改动第 2 个区块中的文字——会发生什么？然后试着用“挖矿”按钮“修复”这条链，并统计尝试次数。</p>
   <div class="card" id="m05-bx">
     <style>
       #m05-bx .m05-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
@@ -832,7 +832,7 @@ for i, data in enumerate(bloklar, 1):
       #m05-bx .m05-bar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
     </style>
     <h4 style="margin-top:0">:ik-kubik: 区块浏览器（难度：“000”）</h4>
-    <div class="m05-bar"><button type="button" class="btn sm primary m05-all">挖掘所有</button><button type="button" class="btn sm m05-reset">原始状态</button></div>
+    <div class="m05-bar"><button type="button" class="btn sm primary m05-all">全部重新挖矿</button><button type="button" class="btn sm m05-reset">初始状态</button></div>
     <div class="m05-row"></div>
     <div class="m05-log"></div>
   </div>
@@ -875,24 +875,24 @@ for i, data in enumerate(bloklar, 1):
     init();
   })();
   </script>
-  <div class="callout warn"><span class="ct">注意</span><p>你在自己的电脑上立即修复了这个链，因为它的复杂性只有3个零 （平均4096次尝试）. 在一个真正的比特币网络中，全世界的挖掘者共同计算大量的哈希值，你必须更快地添加新的区块. 这就是改变历史的代价.</p></div>
+  <div class="callout warn"><span class="ct">注意</span><p>你在自己的计算机上瞬间就“修好”了链，因为难度只有 3 个零（平均 4096 次尝试）。在真实的 Bitcoin 网络中，全世界的矿工为一个区块共同计算数量极其庞大的哈希，而你还必须比他们更快地添加新区块。篡改历史的代价正体现在这里。</p></div>
 
-  <h3>交易生命周期</h3>
+  <h3>交易的生命周期</h3>
   <ol class="steps">
-    <li><div class="st-title">创建和签名</div><p>用户的钱包进行交易 <b>个人密钥</b> 签名是证据，证明这笔钱是由谁发送的. 这样做可以让你感觉到它来自哪里 - - 比特币和以太坊中的ECDSA在secp256k1曲线上;比特币中也有Schnorr签名.</p></li>
-    <li><div class="st-title">分发 （间）</div><p>交易会发送到邻近的节点，而这些节点又发送到自己的节点. 在几秒钟内，它就能传输到网络中的大部分区域.</p></li>
-    <li><div class="st-title">检查和记忆库</div><p>每个节点都会独立地检查签名是否正确，资金是否充足以及之前没有使用过哪些东西. 正确的交易被送到mempool中.</p></li>
-    <li><div class="st-title">添加到一个区块</div><p>挖掘者 （或验证器） 从mempool中选择交易 （通常是高佣金），计算默克尔根，并构建一个区块候选.</p></li>
-    <li><div class="st-title">达成共识</div><p>在PoW中，挖掘者会寻找合适的子; 将第一个找到的区块发送到网络上.</p></li>
-    <li><div class="st-title">接收和验证</div><p>每个区块都需要一个"确认"，而大笔交易通常需要多次确认.</p></li>
+    <li><div class="st-title">创建与签名</div><p>用户钱包构造交易并用<b>私钥</b>签名（Bitcoin 和 Ethereum 使用 secp256k1 曲线上的 ECDSA；Bitcoin 还支持 Schnorr 签名）。签名证明“这笔钱确实是所有者本人发出的”。</p></li>
+    <li><div class="st-title">传播（gossip）</div><p>交易发送给相邻节点，相邻节点再发给它们的邻居。几秒钟内它就传到网络的大部分节点——这是一种基于消息传递的分布式模型。</p></li>
+    <li><div class="st-title">验证与内存池</div><p>每个节点独立验证：签名是否正确、余额是否充足、是否此前未被花费。有效的交易进入内存池（mempool）。</p></li>
+    <li><div class="st-title">打包进区块</div><p>矿工（或验证者）从内存池中挑选交易（通常选手续费较高的），计算 Merkle 根并组装候选区块。</p></li>
+    <li><div class="st-title">共识</div><p>在 PoW 中，矿工搜索合适的 nonce；最先找到者将区块广播到网络。</p></li>
+    <li><div class="st-title">接受与确认</div><p>节点验证区块后将其添加到链的末端。之后每增加一个区块，就多一次“确认”（confirmation）。对大额交易通常要等待若干次确认。</p></li>
   </ol>
-  <div class="w-order" data-title="排序交易的路径"><script type="application/json">
+  <div class="w-order" data-title="将交易的流转步骤排序"><script type="application/json">
   ["钱包使用私钥签署交易","交易在 P2P 网络上传播","团队检查签名和资产负债表并添加到mempool","挖掘者选择交易，然后计算默克尔根","挖掘器找到一个合适的块并将其分发","子检查块并将其加入链"]
   </script></div>
 
-  <h3>Merkle树</h3>
-  <p>一个区块可能有成千上万的交易，但只有一个是32字节. <b>根的哈希</b> 它的根是：每笔交易都被加密，然后把这些加密组合在一起再加密一次，如果它是一个奇数，那么最后一个就会重复. <b>独立运行</b> 是每个平面都是平行的.</p>
-  <div class="w-py" id="py-2" data-title="第1个任务. 默克尔根" data-stdin="4\ntx1\ntx2\ntx3\ntx4" data-rows="14" data-desc="第一行是n，然后是n条交易文本。每个叶子是SHA-256(文本)的hex表示；两两配对的哈希为SHA-256(左_hex + 右_hex)。某一层元素个数为奇数时，最后一个元素重复一次。输出根哈希的前16个字符。">
+  <h3>Merkle 树</h3>
+  <p>一个区块里可能有数千笔交易，但区块头中只保存它们的一个 32 字节的<b>根哈希</b>。根哈希这样得到：先对每笔交易做哈希，再将哈希两两合并后再次哈希；若数量为奇数，则复制最后一个（Bitcoin 的规则）。同一层的各对<b>彼此独立</b>——因此每一层都可以并行计算。</p>
+  <div class="w-py" id="py-2" data-title="任务 1. Merkle 根" data-stdin="4\ntx1\ntx2\ntx3\ntx4" data-rows="14" data-desc="第一行是n，然后是n条交易文本。每个叶子是SHA-256(文本)的hex表示；两两配对的哈希为SHA-256(左_hex + 右_hex)。某一层元素个数为奇数时，最后一个元素重复一次。输出根哈希的前16个字符。">
   <script type="text/plain" class="kod">
 import hashlib
 
@@ -921,7 +921,7 @@ while len(sath) > 1:
 print(sath[0][:16])
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="任务二：链条" data-stdin="3\nAli Vali 5\nVali Gul 2\nGul Ali 1" data-rows="12" data-desc="给出n和n个区块的数据。初始“前一哈希”为64个“0”。每个区块的哈希：SHA-256(前一哈希 + 数据)。对每个区块按“i 哈希12”的格式输出（哈希的前12个字符）。">
+  <div class="w-py" id="py-3" data-title="任务 2. 链的哈希值" data-stdin="3\nAli Vali 5\nVali Gul 2\nGul Ali 1" data-rows="12" data-desc="给出n和n个区块的数据。初始“前一哈希”为64个“0”。每个区块的哈希：SHA-256(前一哈希 + 数据)。对每个区块按“i 哈希12”的格式输出（哈希的前12个字符）。">
   <script type="text/plain" class="kod">
 import hashlib
 n = int(input())
@@ -942,11 +942,11 @@ for i in range(1, n + 1):
 </section>
 
 <section class="sec" data-toc="安全与前景" data-sub="主题 5.4">
-  <h2>区块链技术的安全特性，应用领域和发展前景</h2>
-  <p class="lead-p">区块链的安全性建立在三个支柱之上： <b>密码学</b> （盖章和签名） <b>在线服务</b> （复制） 和 <b>经济激励</b> 每个柱子都有自己的弱点.</p>
+  <h2>区块链技术的安全特性、应用领域与发展前景</h2>
+  <p class="lead-p">区块链安全依托三大支柱：<b>密码学</b>（哈希与签名）、<b>分布式</b>（多副本）和<b>经济激励</b>（使攻击更无利可图）。每根支柱都有各自的薄弱点。</p>
 
-  <h3>挖掘  平行计算</h3>
-  <p>挖掘PoW是盲目寻找合适的子. 每个尝试都是独立的，所以任务理想地平行： <code>W</code> 一个工作区块的第一个代码是 0， W， 2W，...;第二个： 1， W+1，...）. 但是构建区块模板，重新计算默克尔根并分配找到的区块是一个连续部分. 阿姆达尔定律： <code>S(W) = 1 / (s + (1 − s)/W)</code>， 在这里 <code>s</code> 连续部分的比例.</p>
+  <h3>挖矿——一场并行计算竞赛</h3>
+  <p>PoW 挖矿是对合适 nonce 的“盲目”搜索。每次尝试都与其他尝试无关，因此任务可以理想地并行化：<code>W</code> 个工作单元轮流划分 nonce（第 1 个单元：0、W、2W、……；第 2 个单元：1、W+1、……）。但构造区块模板、重新计算 Merkle 根和广播找到的区块属于串行部分。Amdahl 定律：<code>S(W) = 1 / (s + (1 − s)/W)</code>，其中 <code>s</code> 是串行部分所占比例。</p>
   <div class="card" id="m05-pm">
     <style>
       #m05-pm .m05-ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:10px;font-size:.88rem}
@@ -961,13 +961,13 @@ for i in range(1, n + 1):
     <h4 style="margin-top:0">:ik-tez: 并行挖矿竞赛</h4>
     <div class="m05-ctl">
       <label>区块数据 <input type="text" class="m05-d" value="blok-7"></label>
-      <label>工作人员 W <select class="m05-W"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>
-      <label>一个零 <select class="m05-z"><option>2</option><option selected>3</option><option>4</option></select></label>
-      <label>连续部分 s <select class="m05-s"><option value="0">0 %</option><option value="0.05" selected>5 %</option><option value="0.1">10 %</option><option value="0.25">25 %</option></select></label>
-      <button type="button" class="btn sm primary m05-go">开始挖掘</button>
+      <label>工作单元数 W <select class="m05-W"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>
+      <label>零的个数 <select class="m05-z"><option>2</option><option selected>3</option><option>4</option></select></label>
+      <label>串行比例 s <select class="m05-s"><option value="0">0 %</option><option value="0.05" selected>5 %</option><option value="0.1">10 %</option><option value="0.25">25 %</option></select></label>
+      <button type="button" class="btn sm primary m05-go">开始挖矿</button>
     </div>
     <div class="m05-ws"></div>
-    <div class="m05-out">选择设置，然后点击"开始挖掘".</div>
+    <div class="m05-out">选择参数后点击“开始挖矿”按钮。</div>
   </div>
   <script>
   (function(){
@@ -986,29 +986,29 @@ for i in range(1, n + 1):
     });
   })();
   </script>
-  <div class="w-trials" data-title="在赛道上的实验"><script type="application/json">
+  <div class="w-trials" data-title="竞赛实验"><script type="application/json">
   [{"t":"工作人员增加一倍","task":"<p>«blok-7», 3 ta nol, s = 0 %. W = 4 va W = 8 bilan ishga tushiring.</p>","predict":{"q":"如何改变并行步数？","o":["大约减小一倍","O‘zgarmaydi","增加一倍","Nolga tushadi"],"a":0},"result":"从2480步降至1240步左右.","why":"寻找nonce是独立的尝试，因此工作将按员工数量分配."},
    {"t":"连续部分效果","task":"<p>W = 16, s = 25 % ni tanlang.</p>","predict":{"q":"那么，我们将用什么方法加速度呢？","o":["3,4 marta atrofida","16 marta","25 marta","1 marta"],"a":0},"result":"1 / (0,25 + 0,75/16) ≈ 3,37 marta.","why":"Ketma-ket qism (blok shabloni, tarqatish) parallellashmaydi va tezlanishni 1/s = 4 marta bilan cheklaydi."},
    {"t":"Murakkablikni oshirish","task":"<p>让我们把零数增加到3个.</p>","predict":{"q":"平均尝试数的变化是多少？","o":["增长了大约16倍","2 baravar oshadi","O‘zgarmaydi","4 baravar kamayadi"],"a":0},"result":"每一个额外的减小了0的可能性16倍.","why":"Bitta hex belgisi 16 ta qiymat oladi; «0» chiqish ehtimoli 1/16."}]
   </script></div>
-  <div class="callout tip"><span class="ct">GPU 和 ASIC 的不同</span><p>比特币挖矿的历史是平行计算本身的进化：首先是一个普通CPU，然后是一千个核心的GPU，接着是FPGA，最后是专门的ASIC芯片，只能计算SHA-256. 同样的GPU并行性也被用于选择密码，因此故意使用慢的bcrypt或Argon2哈希函数来存储密码 （它们会使单次尝试更昂贵并且耗费大量内存，从而降低GPU优势）.</p></div>
+  <div class="callout tip"><span class="ct">GPU 与 ASIC</span><p>Bitcoin 挖矿史本身就是并行计算的演进史：起初用普通 CPU，后来用拥有数千核心的 GPU，再到 FPGA，最后是只计算 SHA-256 的专用 ASIC 芯片。同样的 GPU 并行能力也被用于破解口令——因此存储口令时要使用刻意“缓慢”的哈希函数 bcrypt 或 Argon2（它们让每次尝试代价高昂，并通过占用内存削弱 GPU 的优势）。</p></div>
 
-  <h3>安全特性和攻击</h3>
-  <div class="table-wrap"><div class="cap">表5.6 主要攻击和防御机制</div>
-  <table><thead><tr><th>攻击</th><th>实质</th><th>保护 / 限制</th></tr></thead><tbody>
-    <tr><td>51 % hujum</td><td>占有计算能力 （或抵押权） 的多数，建立反链并取消交易</td><td>较大和分布式的挖掘池，等待更长时间的验证;小网络更脆弱</td></tr>
-    <tr><td>二次支出 （double spend）</td><td>发送相同的资金到两个地方，然后取消其中一个</td><td>增加验证数量 （纳卡莫托计算在下方）</td></tr>
-    <tr><td>塞比尔袭击</td><td>通过打开多个假节点来获取选票</td><td>声音不是以节点数来衡量，而是通过工作或注</td></tr>
-    <tr><td>在 Eclipse 攻击中</td><td>通过只连接受害者节点与攻击者的节点，使其盲</td><td>从多个来源连接，限制连接数量</td></tr>
-    <tr><td>智能合约的弱点</td><td>通过代码错误 （例如重新入口重返） 窃取资金</td><td>经过代码审计，形式验证和测试的库</td></tr>
-    <tr><td>隐私密钥被盗</td><td>网络鱼，恶意软件和交易所攻击</td><td>设备钱包，多签名，分开钥匙</td></tr>
+  <h3>安全特性与攻击</h3>
+  <div class="table-wrap"><div class="cap">表 5.6. 主要攻击与防护机制</div>
+  <table><thead><tr><th>攻击</th><th>实质</th><th>防护 / 限制</th></tr></thead><tbody>
+    <tr><td>51 % hujum</td><td>掌控多数算力（或质押），构建另一条链并撤销交易</td><td>庞大且分散的矿工群体、等待更多确认；小型网络更脆弱</td></tr>
+    <tr><td>双重支付（double spend）</td><td>把同一笔资金发往两处，之后再让其中一笔作废</td><td>增加确认次数（见下文中本聪的计算）</td></tr>
+    <tr><td>Sybil 攻击</td><td>建立大量虚假节点以夺取投票权</td><td>投票权不按节点数量衡量，而按工作量或质押衡量</td></tr>
+    <tr><td>Eclipse（日蚀）攻击</td><td>让受害节点只连接到攻击者的节点，使其“失明”</td><td>从多种来源建立连接、限制连接数量</td></tr>
+    <tr><td>智能合约漏洞</td><td>利用代码缺陷（例如重入——reentrancy）盗取资金</td><td>代码审计、形式化验证、经过充分测试的库</td></tr>
+    <tr><td>私钥被盗</td><td>网络钓鱼、恶意软件、交易所被攻破</td><td>硬件钱包、多重签名、分开保管密钥</td></tr>
   </tbody></table></div>
-  <div class="callout bad"><span class="ct">现实情况： 2016年</span><p>在以太坊的DAO投资合约中，攻击者利用了重新入口漏洞出大约360万ETH. 社区的大多数人支持硬分叉，使历史回到过去，不赞成的人继续使用旧链作为Ethereum Classic. 区块链注册表没有被破坏 错误 <b>在合同法典中</b> 这是一个好消息.</p></div>
+  <div class="callout bad"><span class="ct">真实案例：The DAO，2016 年</span><p>攻击者利用 Ethereum 上 The DAO 投资合约的重入（reentrancy）漏洞，转走了约 360 万 ETH。社区多数支持通过硬分叉“回滚”历史，不赞同者则以 Ethereum Classic 的名义延续旧链。教训是：区块链账本并没有被攻破——错误出在<b>合约代码中</b>。</p></div>
 
-  <h3>攻击的可能性： 纳卡莫托公式</h3>
-  <p>在比特币中攻击者的权力占比 <code>q</code> 和哈拉尔节点的份额 <code>p = 1 − q</code> 在商人 <code>z</code> 在等待验证后，攻击者仍然有机会到达. 攻击者在这段时间内可以挖掘的块数量取决于普阿森分布 （λ = z·q/p）：</p>
+  <h3>攻击成功概率：中本聪公式</h3>
+  <p>Bitcoin 论文计算了这样一个概率：当攻击者的算力占比为 <code>q</code>、诚实节点占比为 <code>p = 1 − q</code> 时，在商家等待了 <code>z</code> 次确认之后，攻击者仍能追上的概率。在这段时间内攻击者能挖出的区块数服从泊松分布（λ = z·q/p）：</p>
   <pre class="code"><span class="code-cap">Nakamoto 公式</span>P = 1 − Σ<sub>k=0..z</sub> (λ<sup>k</sup> e<sup>−λ</sup> / k!) · (1 − (q/p)<sup>z−k</sup>),   q ≥ p bo‘lsa P = 1</pre>
-  <div class="w-py" id="py-4" data-title="任务3 攻击者追赶的可能性" data-stdin="0.1\n6" data-rows="14" data-desc="输入：q（小数）和z（整数）。按中本聪公式输出P，保留4位小数：print(f&quot;{P:.4f}&quot;)。若q ≥ 0.5则为1.0000。">
+  <div class="w-py" id="py-4" data-title="任务 3. 攻击者追上的概率" data-stdin="0.1\n6" data-rows="14" data-desc="输入：q（小数）和z（整数）。按中本聪公式输出P，保留4位小数：print(f&quot;{P:.4f}&quot;)。若q ≥ 0.5则为1.0000。">
   <script type="text/plain" class="kod">
 import math
 q = float(input())
@@ -1032,7 +1032,7 @@ else:
         P -= puasson * (1 - (q / p) ** (z - k))
 print(f"{P:.4f}")
   </script></div>
-  <p>这意味着，如果攻击者拥有10%的安全验证能力，那么在6次验证后就有不到千分之一的机会.但是当他们获得45%的安全验证时，即使是10次也不足够. <b>经过分配</b> 它们也会有所影响.</p>
+  <p>结果的含义：如果攻击者拥有 10 % 的算力，6 次确认后追上的概率连千分之一都不到。但若算力达到 45 %，即使 10 次确认也不够。安全性既取决于确认次数，也取决于网络的<b>分散程度</b>。</p>
 
   <h3>应用领域</h3>
   <div class="hayot">
@@ -1043,38 +1043,38 @@ print(f"{P:.4f}")
     <div><span class="e">:ik-qalqon:</span><b>网络安全</b>保证日志完整性：SIEM记录的哈希写入链中，攻击者无法抹去痕迹。</div>
     <div><span class="e">:ik-kalit:</span><b>数字身份</b>去中心化标识符（DID）和可验证凭证。</div>
   </div>
-  <p>自2018年以来，乌兹别克斯坦也通过了有关加密资产流通和区块链技术的法律规定. <b>区块链真的需要解决这个问题吗？</b> 如果所有参与者都信任一个组织，那么简单的签名和备份数据库便宜且更快.</p>
+  <p>乌兹别克斯坦自 2018 年起也出台了一系列规范加密资产流通和区块链技术的法律文件。但作为工程师，一定要问一句：<b>这个问题真的需要区块链吗？</b>如果所有参与方都信任同一个组织，一个普通的、带签名且有备份的数据库会更便宜、更快。</p>
 
-  <h3>发展前景和问题</h3>
+  <h3>发展前景与问题</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">:ik-osish: 扩容</h4><p>开放区块链可以执行有限数量的交易.解决方案：二层 （Layer 2闪电，卷轴），sharding （将分册划成平行部分） 分布式计算的经典理念）.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-ogoh: 量子威胁</h4><p>肖尔的算法可以在足够大的量子计算机上破解ECDSA签名;格罗弗的算法将二次加快哈希搜索. 答案是计划转向后量子签名算法.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-quyosh: 能源</h4><p>由于 PoW 使用大量的电力，以太坊转向 PoS 后宣布其能耗降低了数级.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-qulf: 隐私</h4><p>零知识证明：在不打开数据的情况下证明信息的正确性.它们很难计算，因此 GPU 和并行计算可以加快.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-osish: 扩容</h4><p>公有链每秒能处理的交易数量有限。解决办法：第二层（Layer 2——Lightning、rollup）和分片（sharding，把账本划分为并行的部分——分布式计算的经典思想）。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-ogoh: 量子威胁</h4><p>在足够大的量子计算机上，Shor 算法能够破解 ECDSA 签名；Grover 算法可使哈希搜索获得平方级加速。应对之策是制定向后量子签名算法迁移的计划。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-quyosh: 能源</h4><p>PoW 消耗大量电力。据公布，Ethereum 转向 PoS 之后，其能耗降低了几个数量级。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qulf: 隐私</h4><p>零知识证明（zero-knowledge proofs）：在不公开信息的情况下证明其正确性。其计算量很大，因此借助 GPU 和并行计算来加速。</p></div>
   </div>
 </section>
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误观念</th><th>实际上</th></tr></thead><tbody>
-    <tr><td>区块链 = 比特币</td><td>比特币是区块链上的第一个应用程序. 区块链有公共技术，私人和联盟类型.</td></tr>
-    <tr><td>链上的数据是正确的</td><td>区块链只记录 <b>没有变更</b> 如果输入是错误的，那么它也会被认为是错误的.</td></tr>
-    <tr><td>比特币是匿名的</td><td>名：所有交易都是公开的，地址可以通过分析来识别.</td></tr>
-    <tr><td>同一个密码</td><td>密码是单向的，无钥匙的，不可逆转.加密可以通过重置 （键）.</td></tr>
-    <tr><td>越多的挖掘者，块就越快</td><td>复杂性会自动增加，而安全性则会提高.</td></tr>
-    <tr><td>更多的核心 无限速度</td><td>一个连续的部分 （排序，扩散） 根据阿姆达尔定律限制了加速.</td></tr>
+    <tr><td>“区块链 = Bitcoin”</td><td>Bitcoin 是区块链的第一个应用。区块链是一种通用技术，还有私有链和联盟链等类型。</td></tr>
+    <tr><td>“写入区块链的数据就是正确的”</td><td>区块链只保证记录<b>事后没有被改动</b>。如果输入时就写入了假信息，它也会成为不可篡改的假信息（“预言机问题”）。</td></tr>
+    <tr><td>“Bitcoin 是匿名的”</td><td>它是假名制的：所有交易公开，通过分析地址可以识别出个人身份。</td></tr>
+    <tr><td>“哈希和加密是一回事”</td><td>哈希是单向的、无需密钥且不可逆。加密是可逆的（凭密钥）。</td></tr>
+    <tr><td>“矿工越多，出块越快”</td><td>难度会自动提高——平均出块时间保持不变，只是安全性提升。</td></tr>
+    <tr><td>“核心越多，速度就无限快”</td><td>串行部分（排序、传播）按 Amdahl 定律限制了加速比。</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
-    <li>区块链=散列+多重复制+共识.记录只能被添加.</li>
-    <li>历史：默克尔 （1979），新闻Stornetta （1991），Hashcash （1997），比特币 （2008/2009），以太坊 （2015），合并 （2022）.</li>
-    <li>类型：开放，私有，联盟和混合. 层次：信息，网络，共识，激励，合同和应用.</li>
-    <li>标题：版本，前面的哈希，默克尔根，时间，复杂度，等号. 如果一个字母被改变了，所有后来的块都会丢失.</li>
-    <li>挖掘是理想的平行，但连续部分给出了阿姆达尔边界.</li>
-    <li>主要威胁：51%，双重消费，Sybil，Eclipse，智能合约漏洞和钥匙被盗.</li>
+    <li>区块链 = 哈希链 + 多副本 + 共识。记录只能追加。</li>
+    <li>历史：Merkle（1979）、Haber–Stornetta（1991）、Hashcash（1997）、Bitcoin（2008/2009）、Ethereum（2015）、The Merge（2022）。</li>
+    <li>类型：公有链、私有链、联盟链、混合链。层次：数据层、网络层、共识层、激励层、合约层、应用层。</li>
+    <li>区块头：版本、前一哈希、Merkle 根、时间、难度、nonce。只要改动一个字母，其后的所有区块都会失效。</li>
+    <li>挖矿可以理想地并行化，但串行部分决定了 Amdahl 上限。</li>
+    <li>主要威胁：51 %、双重支付、Sybil、eclipse、智能合约漏洞、密钥被盗。</li>
   </ol></div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
   [{"s":"默克尔根取决于区块中的所有交易.","a":true,"e":"当一个交易被改变时，从它的根到叶子的所有哈希都会发生变化."},
@@ -1088,7 +1088,7 @@ print(f"{P:.4f}")
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="第5讲总测验"><script type="application/json">
-  [{"q":"区块链的连接区域是什么？","o":["上一个区块的缓存","Nonce","时间戳","版本"],"a":0,"e":"每个标题都保留了前一个块的哈希."},
+  [{"q":"区块链的连接区域是什么？","o":["前一区块哈希","Nonce","时间戳","版本"],"a":0,"e":"每个标题都保留了前一个块的哈希."},
    {"q":"比特币的文章发表在哪一年？","o":["2008","2009","1991","2015"],"a":0,"e":"这篇文章是2008年，基因组是在2009年1月3日."},
    {"q":"对于一个集团区块链来说，最典型的共识家族是什么？","o":["像PBFT这样的BFT协议","Faqat PoW","Konsensus yo‘q","只有按投票人数打开"],"a":0,"e":"结核已被识别，因此BFT协议是有效的."},
    {"q":"如果木头上有5个交易，那么在第一层 （比特币规则） 中会有多少对被？","o":["3 ta","2 ta","5 ta","4 ta"],"a":0,"e":"5个奇数最后一个重复： 6个元素， 3对."},
@@ -1104,46 +1104,46 @@ print(f"{P:.4f}")
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>定义区块链，并将其与普通数据库区分开来.</summary><p>这是一个只能被添加的目录，它包含了与缓存相关的块，可以在多个节点上复制，并通过共识更新. 在一个简单的数据库中，只有管理员才能修改记录，并且可能不会被发现.</p></details>
-    <details class="qa"><summary>区块链的历史思想是什么？</summary><p>默克尔的树 （1979），新闻Stornet上的时间符号链 （1991），Hashcash证明了事实 （1997），Nakamoto的比特币论文 （2008）.</p></details>
-    <details class="qa"><summary>什么是双重消费问题，它如何解决？</summary><p>两种数字货币的使用. 所有交易都由一个公共模式和历史重写成本 （PoW/PoS） 来解决.</p></details>
-    <details class="qa"><summary>公开区块链，私有区块链和联盟区块链的区别在哪里？</summary><p>谁可以参与，共识的类型，速度和主要威胁：公开所有人，PoW/PoS;联盟特定组织，BFT;私有单一组织.</p></details>
-    <details class="qa"><summary>区块标题有哪些字段，它们的功能是什么？</summary><p>版本，前一个区块链哈希，默克尔根 （交易的整体性），时间符号，复杂性的目标，nonce （PoW）.</p></details>
-    <details class="qa"><summary>为什么我们需要默克尔树，它是如何平行？</summary><p>它将多个交易聚合到一个根哈希中，并允许你通过简短的证明来检查单一事务是否存在在块中. 一层中的对是独立的，因此每个层都会被平行地哈希.</p></details>
-    <details class="qa"><summary>在平行挖掘PoW时，阿姆达尔定律的限制是什么？</summary><p>寻找nonce是理想的平行，但是构建一个块模板和分发等连续部分s限制了加速1 / s.</p></details>
-    <details class="qa"><summary>51% 的攻击是什么？</summary><p>取消自己的交易 （双重支出） 可以阻止别人的交易;但不能通过伪造别人签名来窃取他们的钱.</p></details>
-    <details class="qa"><summary>区块链的三个应用领域，以及每个领域的安全优势.</summary><p>证书注册表 （检测伪造），供应链 （监控出入口），日志完整性 （攻击者无法删除其痕迹）.</p></details>
-    <details class="qa"><summary>区块链的发展面临的主要挑战是什么？</summary><p>规模化，电力耗费 （PoW），量子计算机威胁，隐私和智能合约安全性.</p></details>
+    <details class="qa"><summary>给区块链下定义，并将其与普通数据库区分开来。</summary><p>由哈希相连的区块组成、在多个节点上复制、通过共识更新的只追加账本。在普通数据库中，单一管理员就能改动记录，且可能无人察觉。</p></details>
+    <details class="qa"><summary>说出通向区块链的主要历史思想。</summary><p>Merkle 树（1979）、Haber–Stornetta 时间戳链（1991）、Hashcash 工作量证明（1997）、中本聪的 Bitcoin 论文（2008）。</p></details>
+    <details class="qa"><summary>什么是双重支付问题？它是如何解决的？</summary><p>即把一枚数字“硬币”在两处花掉。解决办法是对所有交易进行唯一的公开排序，并使改写历史代价高昂（PoW/PoS）。</p></details>
+    <details class="qa"><summary>公有链、私有链和联盟链有何区别？</summary><p>区别在于谁能参与、共识类型、速度和主要威胁：公有链——所有人，PoW/PoS；联盟链——经挑选的组织，BFT；私有链——单一组织。</p></details>
+    <details class="qa"><summary>区块头中有哪些字段？它们的作用是什么？</summary><p>版本、前一区块哈希（链接成链）、Merkle 根（交易完整性）、时间戳、难度目标、nonce（PoW）。</p></details>
+    <details class="qa"><summary>为什么需要 Merkle 树？它如何并行化？</summary><p>它把大量交易汇总为一个根哈希，并可用简短的证明验证某笔交易是否在区块中。同一层的各对相互独立，因此每一层都能并行哈希。</p></details>
+    <details class="qa"><summary>Amdahl 定律对 PoW 挖矿的并行化施加了什么限制？</summary><p>nonce 搜索是理想的并行任务，但构造区块模板、广播等串行部分 s 将加速比限制在 1/s 以内。</p></details>
+    <details class="qa"><summary>51 % 攻击能做到什么，又做不到什么？</summary><p>它可以撤销自己的交易（双重支付）、阻止他人的交易；但无法伪造他人的签名、盗取他人的钱。</p></details>
+    <details class="qa"><summary>说出区块链的三个应用领域及其在各领域带来的安全益处。</summary><p>学历证书登记（识别伪造）、供应链（追溯来源）、日志完整性（攻击者无法抹除痕迹）。</p></details>
+    <details class="qa"><summary>区块链发展面临的主要问题有哪些？</summary><p>扩容、能源消耗（PoW）、量子计算机威胁、隐私以及智能合约安全。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题 （6小时）： <b>定义的计算系统，它们的架构和操作原理</b>.</p>
-  <p>根据本文，分析区块链解决方案作为一个分布式系统： （1） 区块链的类型和选择理由; （2） 节点数量及其作用以及网络拓结构 （模式）; （3） 共识机制以及它具有哪些抗故障/攻击能力. （4） 哪些计算是并行运行的 （签名验证，默克尔，挖掘/验证） 和Amdal估值; （5） 是否需要区块链？基于这个问题的答案. 在课堂上用您的选项数据启动哈希链和Merkel应用程序.</p>
-  <div class="w-variant" data-title="个人任务：区块链应用领域"><script type="application/json">
+  <p>课程大纲中的自主学习主题（6学时）：<b>“分布式计算系统、其体系结构与工作原理”</b>。</p>
+  <p>请结合本讲完成：把你所分配题目领域中的区块链方案作为分布式系统进行分析：（1）区块链类型及选择依据；（2）节点、节点的角色和数量、网络拓扑（示意图）；（3）共识机制及其能抵御哪些故障/攻击；（4）哪些计算可以并行化（签名验证、Merkle、挖矿/验证）以及阿姆达尔估算；（5）对“是否需要区块链？”给出有依据的回答。用你题目的数据运行课上的哈希链和 Merkle 程序。</p>
+  <div class="w-variant" data-title="个人作业：区块链应用领域"><script type="application/json">
   ["检查大学文凭和证书的注册表","从种植到出口的供应链","药房网络中药品批发的监控","房地产所有权变更目录","银行间跨境支付联盟","保证SIEM日志完整性的系统","电子投票 （学生会选举）","存储汽车行驶距离 （probeg） 的历史","医院间的医学记录入口期刊","国家采购招标的透明度","知识产权 （音乐，设计） 作者时间标志","在能源系统中销售太阳能电池板的剩余能量"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>选择类型和架构图 （节点，角色，拓）</td><td>1,5</td></tr>
-    <tr><td>共识和威胁分析 （至少4个威胁）</td><td>1,5</td></tr>
-    <tr><td>平行分析和安达尔估值</td><td>1</td></tr>
-    <tr><td>软件的结果和"我们需要区块链吗？"</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>类型选择与架构示意图（节点、角色、拓扑）</td><td>1,5</td></tr>
+    <tr><td>共识与威胁分析（至少4种威胁）</td><td>1,5</td></tr>
+    <tr><td>并行化分析与阿姆达尔估算</td><td>1</td></tr>
+    <tr><td>程序运行结果与“是否需要区块链？”的结论</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>三个列</b>一个散列 （独特性），多副本 （存在），共识 （一致性）.</div>
-    <div><b>日期：</b>1979年1997年的想法在2008年融入了比特币;2015年以太坊，2022年 PoS.</div>
-    <div><b>类型</b>公开，私有，联盟，混合型 - 每个都有自己的威胁模式.</div>
-    <div><b>一个区块</b>标题：前面的哈希，默克尔根，时间，复杂度，小子. 一个变化需要重新挖掘整个尾巴.</div>
-    <div><b>平行挖掘</b>寻找nonce是理想的平行;一个连续部分给出了Amdal边界.</div>
-    <div><b>攻击情况</b>51%的使用者，双重消费，Sybil，日食，交易失误，钥匙被盗.</div>
-    <div><b>验证时间</b>纳卡莫托的公式： q &lt; 风险会随着证据的增加而呈指数级下降.</div>
-    <div><b>工程师问题</b>区块链不适用于每一个问题：如果没有可信参与者，那么最简单的基础就足够了.</div>
+    <div><b>三大支柱</b>哈希链（完整性）、多副本（可用性）、共识（达成一致）。</div>
+    <div><b>历史</b>1979–1997年的思想于2008年在比特币中汇聚；2015年——以太坊，2022年——转向 PoS。</div>
+    <div><b>类型</b>公有链、私有链、联盟链、混合链——各有自己的威胁模型。</div>
+    <div><b>区块</b>区块头：前一区块哈希、默克尔根、时间、难度、nonce。改动一处，之后的整条链都必须重新挖矿。</div>
+    <div><b>并行挖矿</b>nonce 搜索可以理想地并行；串行部分决定了阿姆达尔上限。</div>
+    <div><b>攻击</b>51% 攻击、双重支付、女巫攻击、日蚀攻击、合约漏洞、密钥被盗。</div>
+    <div><b>确认数</b>中本聪公式：当 q &lt; p 时，风险随确认数呈指数下降。</div>
+    <div><b>工程师之问</b>并非每个问题都需要区块链：如果不存在互不信任的参与方，普通数据库就足够了。</div>
   </div>
 </section>
 <section class="final" id="natija">

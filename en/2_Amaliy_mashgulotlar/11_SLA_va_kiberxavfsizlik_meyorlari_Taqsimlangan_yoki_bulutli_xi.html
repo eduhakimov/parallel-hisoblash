@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/11_SLA_va_kiberxavfsizlik_meyorlari_Taqsimlangan_yoki_bulutli_xi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/11_SLA_va_kiberxavfsizlik_meyorlari_Taqsimlangan_yoki_bulutli_xi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/11_SLA_va_kiberxavfsizlik_meyorlari_Taqsimlangan_yoki_bulutli_xi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/11_SLA_va_kiberxavfsizlik_meyorlari_Taqsimlangan_yoki_bulutli_xi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/11_SLA_va_kiberxavfsizlik_meyorlari_Taqsimlangan_yoki_bulutli_xi.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "pth", "title": "SLA and cybersecurity standards. Studying the main components of an SLA document for a distributed or cloud service. Identifying the requirements for service quality and security. Defining the confidentiality, availability, data protection and incident response requirements within an SLA. Developing a sample SLA that includes the security requirements for a given service", "lead": "Today you represent the security department that is concluding an SLA with a provider for the university’s cloud learning platform. First you write a program that checks the contents of an SLA document, then calculate availability and the error budget, latency percentiles, compliance with incident response times, compensation and RPO/RTO. Finally you prepare a model SLA with security requirements in the SLA builder, and in the boss level combine data from monitoring probes in several regions and identify a real outage by “majority vote”.", "duration": "2 academic hours (80 minutes)", "goals": ["you can list the mandatory sections of a distributed or cloud service SLA document and automatically check for completeness", "You can calculate the monthly budget of availability and error , taking into account planned work", "From the delay measurements in different regions, you can calculate the correct global p95 and explain the \"percentage mean\" error.", "You can assess SLA compliance for incident response and resolution times, MTTR, RPO/RTO, and compensation", "You can turn your privacy, availability, data protection and incident response requirements into SLA clauses that measure", "You can combine the results of distributed monitoring probes with a majority rule to calculate global availability."], "plan": ["SLA and cybersecurity standards", "Learn the key components of an SLA document for a distributed or cloud service", "Determining the requirements for quality and safety of services", "Establish confidentiality, availability, data protection and incident response requirements within the SLA", "Development of a model SLA for the given service , including security requirements"], "file": "11_SLA_va_kiberxavfsizlik_meyorlari_Taqsimlangan_yoki_bulutli_xi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A11", "kind": "amaliy", "num": 11, "prog": "pth", "title": "SLA and cybersecurity standards. Studying the main components of an SLA document for a distributed or cloud service. Identifying the requirements for service quality and security. Defining the confidentiality, availability, data protection and incident response requirements within an SLA. Developing a sample SLA that includes the security requirements for a given service", "lead": "Today you represent the security department that is concluding an SLA with a provider for the university’s cloud learning platform. First you write a program that checks the contents of an SLA document, then calculate availability and the error budget, latency percentiles, compliance with incident response times, compensation and RPO/RTO. Finally you prepare a model SLA with security requirements in the SLA builder, and in the boss level combine data from monitoring probes in several regions and identify a real outage by “majority vote”.", "duration": "2 academic hours (80 minutes)", "goals": ["list the mandatory sections of an SLA document for a distributed or cloud service and check automatically that the document is complete", "calculate monthly availability and the error budget, taking scheduled maintenance into account", "calculate the correct global p95 from latency measurements in different regions and explain the “average of percentiles” mistake", "assess SLA compliance on incident response and resolution times, MTTR, RPO/RTO and compensation", "turn requirements for confidentiality, availability, data protection and incident response into measurable SLA clauses", "combine the results of distributed monitoring probes by majority rule and calculate global availability"], "plan": ["SLA and cybersecurity standards", "To study the main components of an SLA document for a distributed or cloud service", "To define requirements for service quality and security", "To specify confidentiality, availability, data protection and incident response requirements within an SLA", "To develop a sample SLA for a given service that includes security requirements"], "file": "11_SLA_va_kiberxavfsizlik_meyorlari_Taqsimlangan_yoki_bulutli_xi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">11</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can list the mandatory sections of a distributed or cloud service SLA document and automatically check for completeness</li><li>You can calculate the monthly budget of availability and error , taking into account planned work</li><li>From the delay measurements in different regions, you can calculate the correct global p95 and explain the "percentage mean" error.</li><li>You can assess SLA compliance for incident response and resolution times, MTTR, RPO/RTO, and compensation</li><li>You can turn your privacy, availability, data protection and incident response requirements into SLA clauses that measure</li><li>You can combine the results of distributed monitoring probes with a majority rule to calculate global availability.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>SLA and cybersecurity standards</li><li>Learn the key components of an SLA document for a distributed or cloud service</li><li>Determining the requirements for quality and safety of services</li><li>Establish confidentiality, availability, data protection and incident response requirements within the SLA</li><li>Development of a model SLA for the given service , including security requirements</li></ol></div></div><div class="pyto"><p>Consider a check test for each item in the SLA: <b>Who measures, how does he measure and what happens if it is broken?</b> If there's one question that doesn't have an answer, then is just a pretty sentence.</p></div></section>
-<div class="hook"><b class="q">We guarantee 99.9% How do you verify that?</b><p>During the test session, the platform was down for 40 minutes. The provider reported availability of 100% during month. How? It turns out that the outage was marked as "planned maintenance work", and the provider's own monitoring checked only from one data center. Without a measurement method, exceptions and independent monitoring written into the SLA, even the most beautiful percentage is no guarantee of anything.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>list the mandatory sections of an SLA document for a distributed or cloud service and check automatically that the document is complete</li><li>calculate monthly availability and the error budget, taking scheduled maintenance into account</li><li>calculate the correct global p95 from latency measurements in different regions and explain the “average of percentiles” mistake</li><li>assess SLA compliance on incident response and resolution times, MTTR, RPO/RTO and compensation</li><li>turn requirements for confidentiality, availability, data protection and incident response into measurable SLA clauses</li><li>combine the results of distributed monitoring probes by majority rule and calculate global availability</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>SLA and cybersecurity standards</li><li>To study the main components of an SLA document for a distributed or cloud service</li><li>To define requirements for service quality and security</li><li>To specify confidentiality, availability, data protection and incident response requirements within an SLA</li><li>To develop a sample SLA for a given service that includes security requirements</li></ol></div></div><div class="pyto"><p>Devise an “acceptance test” for every SLA clause: <b>who measures it, how is it measured, and what happens if it is breached?</b> If even one question has no answer, the clause is just a nice sentence.</p></div></section>
+<div class="hook"><b class="q">“We guarantee 99.9%” — how would you check that?</b><p>During the exam session the platform was down for 40 minutes. Yet the provider’s report says “availability over the month — 100%”. How? It turned out that the outage had been labelled “scheduled maintenance”, and the provider’s own monitoring checked from just one data centre. If an SLA does not spell out the measurement method, the exclusions and independent monitoring, even the most impressive percentage guarantees nothing.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -663,17 +663,17 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Topic 11.1">
   <h2>SLA and cybersecurity standards</h2>
-  <p class="lead-p">In lesson 7, you learned about the types of SLAs, the table of "nine", the mathematics of replications and the normative documentation.</p>
-  <div class="table-wrap"><div class="cap">Table 11.1 - Operating formulas for the</div>
-  <table><thead><tr><th>Indicator</th><th>Formula</th><th>Example</th></tr></thead><tbody>
-    <tr><td>Reporting period (minutes)</td><td>D = days × 1440 − planned work</td><td>30 days, 120 minutes plan → 43 080</td></tr>
-    <tr><td>Availability</td><td>A = (D - disconnects) / D × 100</td><td>55 minutes off → 99.872 %</td></tr>
-    <tr><td>Budget of error</td><td>B = D × (1 − SLO)</td><td>99.9% → 43.1 seconds</td></tr>
-    <tr><td>MTTR</td><td>Σ ((recovery − clarification) / n</td><td>average by incidents</td></tr>
-    <tr><td>Performance of the RPO</td><td>the reserve interval ≤ RPO</td><td>hourly backup, RPO 15 minutes. → is broken</td></tr>
-    <tr><td>p95</td><td>0,95·n-element in the sorted array</td><td>20 measure → 19th element</td></tr>
+  <p class="lead-p">In Lecture 7 you met the types of SLA, the table of “nines”, the mathematics of replicas and the regulatory documents. Let us collect the formulas needed for practical work.</p>
+  <div class="table-wrap"><div class="cap">Table 11.1. Formulas for the practical</div>
+  <table><thead><tr><th>Characteristic</th><th>Formula</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Reporting period (minutes)</td><td>D = days × 1440 − scheduled maintenance</td><td>30 days, 120 min scheduled → 43,080</td></tr>
+    <tr><td>Availability</td><td>A = (D − downtime) / D × 100</td><td>55 min of downtime → 99.872%</td></tr>
+    <tr><td>Error budget</td><td>B = D × (1 − SLO)</td><td>99.9% → 43.1 min</td></tr>
+    <tr><td>MTTR</td><td>Σ(recovery − detection) / n</td><td>average over incidents</td></tr>
+    <tr><td>Meeting the RPO</td><td>backup interval ≤ RPO</td><td>hourly backups, RPO 15 min → violated</td></tr>
+    <tr><td>p95</td><td>element number ⌈0.95·n⌉ in the sorted list</td><td>20 measurements → 19th element</td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">The normative basis</span><p>Security clauses in an SLA do not arise in a vacuum: The Cybersecurity Act (2022) sets out obligations to respond to incidents and protect critical information infrastructure, The Personal Data Act specifies requirements for data protection and storage space; ISO/IEC 20000-1 describes the SLA management process, while ISO/IEC 27001, 27017 and 27018 describe the control measures required of a cloud provider.</p></div>
+  <div class="callout info"><span class="ct">Regulatory basis</span><p>The security clauses of an SLA do not appear out of nowhere: the Law “On Cybersecurity” (2022) sets obligations to respond to incidents and to protect critical information infrastructure, and the Law “On Personal Data” sets requirements on data protection and storage location; ISO/IEC 20000-1 describes the SLA management process, while ISO/IEC 27001, 27017 and 27018 describe the controls to demand from a cloud provider. An SLA is the contract that turns these requirements into concrete numbers.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"If planned work is not restricted by the SLA, a provider can designate any outage as planned.","a":true,"e":"Therefore, the maximum window duration, time and date of announcement will be recorded."},
    {"s":"The average of the three regions' p95 values is global p95.","a":false,"e":"Percentiles cannot be averaged You need to combine raw data or histograms (Task 3)."},
@@ -682,29 +682,29 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="SLA composition" data-sub="Topic 11.2">
-  <h2>Learn the key components of an SLA document for a distributed or cloud service</h2>
-  <p class="lead-p">A good SLA is not a long document, but one that doesn't leave any important questions unanswered.</p>
-  <div class="table-wrap"><div class="cap">Table 11.2 . Sections of the SLA (operation template)</div>
+<section class="sec" data-toc="What an SLA contains" data-sub="Topic 11.2">
+  <h2>To study the main components of an SLA document for a distributed or cloud service</h2>
+  <p class="lead-p">A good SLA is not a “long” document but one that leaves no important question unanswered. In practical work we use a template of 12 mandatory sections.</p>
+  <div class="table-wrap"><div class="cap">Table 11.2. SLA sections (practical template)</div>
   <table><thead><tr><th>Code</th><th>Section</th><th>Key question</th></tr></thead><tbody>
-    <tr><td>tavsif</td><td>Service description and boundaries</td><td>What exactly is included, and what isn't?</td></tr>
-    <tr><td>mavjudlik</td><td>Availability SLO and measurement method</td><td>What percentage, what period, who and where?</td></tr>
-    <tr><td>unumdorlik</td><td>Delay, throughput</td><td>How much p95/p99 for which queries?</td></tr>
-    <tr><td>qollab</td><td>Support channels and hours of operation</td><td>How do you reach out, 24/7?</td></tr>
-    <tr><td>insident</td><td>Response to security incidents</td><td>Priority levels, response/response time and reporting period</td></tr>
-    <tr><td>rto_rpo</td><td>Backup and restore</td><td>RTO, RPO, backup frequency and recovery tests</td></tr>
-    <tr><td>encryption</td><td>Data protection</td><td>Encryption while in transit and storage, who has the keys</td></tr>
-    <tr><td>location</td><td>Location and deletion of data</td><td>In which country, what happens when a contract expires?</td></tr>
-    <tr><td>audit</td><td>Audit rights and certificates</td><td>Can the customer verify, what certificates are there?</td></tr>
-    <tr><td>kompensatsiya</td><td>Compensation and Fines</td><td>What is the return if SLO is violated?</td></tr>
-    <tr><td>istisnolar</td><td>Exceptions are</td><td>Planned work, force majeure, fault of the customer</td></tr>
-    <tr><td>report</td><td>Monitoring and reporting</td><td>How often, in what format?</td></tr>
+    <tr><td>tavsif</td><td>Service description and boundaries</td><td>What exactly is provided, and what is not included?</td></tr>
+    <tr><td>mavjudlik</td><td>Availability SLO and measurement method</td><td>What percentage, over what period, who measures it and from where?</td></tr>
+    <tr><td>unumdorlik</td><td>Latency, throughput</td><td>What p95/p99, and for which requests?</td></tr>
+    <tr><td>qollab</td><td>Support channels and working hours</td><td>How do you get in touch, and is it 24/7?</td></tr>
+    <tr><td>insident</td><td>Security incident response</td><td>Severity levels, response/resolution times, notification deadline</td></tr>
+    <tr><td>rto_rpo</td><td>Backup and recovery</td><td>RTO, RPO, backup frequency, recovery tests</td></tr>
+    <tr><td>encryption</td><td>Data protection</td><td>Encryption in transit and at rest, who holds the keys</td></tr>
+    <tr><td>joylashuv</td><td>Data location and deletion</td><td>In which country, and what happens when the contract ends?</td></tr>
+    <tr><td>audit</td><td>Audit rights and certificates</td><td>Can the customer check, and which certificates are held?</td></tr>
+    <tr><td>kompensatsiya</td><td>Compensation and penalties</td><td>How much is refunded if an SLO is breached?</td></tr>
+    <tr><td>istisnolar</td><td>Exclusions</td><td>Scheduled maintenance, force majeure, customer’s fault</td></tr>
+    <tr><td>report</td><td>Monitoring and reporting</td><td>How often, and in what format?</td></tr>
   </tbody></table></div>
-  <div class="w-order" data-title="Stages of SLA preparation" data-desc="Put the steps in logical order.">
+  <div class="w-order" data-title="Stages of preparing an SLA" data-desc="Put the steps in logical order.">
   <script type="application/json">
   ["Identify the service and its importance to business","Selecting SLI from a user perspective","Agreeing SLO values and measurement methods","Writing security, incident and recovery items","Establishment of compensation, exemptions and reporting procedures","Sign and review regularly"]
   </script></div>
-  <div class="w-py" id="py-1" data-title="1 . Verify the completeness of SLA" data-stdin="tavsif mavjudlik unumdorlik qollab kompensatsiya istisnolar hisobot" data-rows="12" data-desc="Input: the section codes (with spaces) present in a single row of the document. Compare with the mandatory list in Table 11.2 for each of the 12 codes. Complete: k/12, then Insufficient because not all are available: code (in table order); if all are SLA complete">
+  <div class="w-py" id="py-1" data-title="1. Checking SLA completeness" data-stdin="tavsif mavjudlik unumdorlik qollab kompensatsiya istisnolar hisobot" data-rows="12" data-desc="Input: one line with the codes of the sections present in the document (separated by spaces). Compare them with the mandatory list of 12 codes in the order of Table 11.2. Print «To‘liqlik: k/12», then «Yetishmaydi: kod» for each missing one (in table order); if all are present, «SLA to‘liq».">
   <script type="text/plain" class="kod">
 MAJBURIY = ["tavsif", "mavjudlik", "unumdorlik", "qollab", "insident", "rto_rpo", "shifrlash", "joylashuv", "audit", "kompensatsiya", "istisnolar", "hisobot"]
 bor = set(input().split())
@@ -721,21 +721,21 @@ for b in yoq:
 if not yoq:
     print("SLA to‘liq")
   </script></div>
-  <p><b>The analysis:</b> The document in Test 1 is the common classic SLA: there's availability, support and compensation, but <b>All five sections on security</b> No. Under this SLA, the provider might not tell you that there was a data breach at all.</p>
+  <p><b>Analysis:</b> the document in Test 1 is a common “classic” SLA: it has availability, support and compensation, but <b>all five security-related sections</b> are missing. Under such an SLA the provider may never tell you at all that data has leaked.</p>
 </section>
 
-<section class="sec" data-toc="Quality and safety requirements" data-sub="Topic 11.3">
-  <h2>Determining the requirements for quality and safety of services</h2>
-  <p class="lead-p">In order for a demand to be measurable, the first thing we do is select an indicator (SLI) that measures it. In this section, we'll learn how to calculate two of the most important SLI availability and latency correctly.</p>
-  <div class="table-wrap"><div class="cap">Table 11.3 Demand is → SLI is → SLO</div>
-  <table><thead><tr><th>Demand (with words)</th><th>SLI</th><th>SLO</th></tr></thead><tbody>
-    <tr><td>The platform should always be up and running</td><td>Proportion of successful probe inspections</td><td>≥ 99.9% during the month</td></tr>
-    <tr><td>Must be fast to work</td><td>Page response time p95</td><td>≤ 300ms</td></tr>
-    <tr><td>Should be safe</td><td>Time to patch critical vulnerabilities</td><td>CVSS ≥ 9.0 within 72 hours</td></tr>
-    <tr><td>Reporting an attack</td><td>Time from detection to message</td><td>P1 Within 1 hour</td></tr>
-    <tr><td>Do not lose data</td><td>The age of the last successful backup</td><td>≤ 15 minutes (RPO)</td></tr>
+<section class="sec" data-toc="Quality and security requirements" data-sub="Topic 11.3">
+  <h2>To define requirements for service quality and security</h2>
+  <p class="lead-p">For a requirement to be measurable, you first choose the indicator that measures it (the SLI). In this section we learn to calculate the two most important SLIs — availability and latency — correctly.</p>
+  <div class="table-wrap"><div class="cap">Table 11.3. Requirement → SLI → SLO</div>
+  <table><thead><tr><th>Requirement (in words)</th><th>SLI</th><th>SLO</th></tr></thead><tbody>
+    <tr><td>“The platform must always work”</td><td>Share of successful probe checks</td><td>≥ 99.9% over the month</td></tr>
+    <tr><td>“It must be fast”</td><td>Page response time p95</td><td>≤ 300 ms</td></tr>
+    <tr><td>“It must be secure”</td><td>Time to patch critical vulnerabilities</td><td>CVSS ≥ 9.0 — within 72 hours</td></tr>
+    <tr><td>“Tell us if there is an attack”</td><td>Time from detection to notification</td><td>P1 — within 1 hour</td></tr>
+    <tr><td>“Do not lose data”</td><td>Age of the last successful backup</td><td>≤ 15 minutes (RPO)</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-2" data-title="2 . Monthly budget of availability and error" data-stdin="30\n99.9\n3\nuzilish 25\nreja 120\nuzilish 30" data-rows="14" data-desc="Input: number of days, SLO (%), n, followed by the nth row minute of schedule cancellation. Planned work is subtracted from the period. Capacity: x % (3 rooms), Error budget: B minutes, spent: U (B 1 room), then SLO performed or SLO violated.">
+  <div class="w-py" id="py-2" data-title="2. Monthly availability and error budget" data-stdin="30\n99.9\n3\nuzilish 25\nreja 120\nuzilish 30" data-rows="14" data-desc="Input: number of days, SLO (%), n, then n lines «reja|uzilish daqiqa». Scheduled maintenance is excluded from the period. Print «Mavjudlik: x %» (3 decimal places), «Xato byudjeti: B daqiqa, sarflandi: U» (B — 1 decimal place), then «SLO bajarildi» or «SLO buzildi».">
   <script type="text/plain" class="kod">
 kun = int(input())
 slo = float(input())
@@ -766,14 +766,14 @@ print(f"Mavjudlik: {A:.3f} %")
 print(f"Xato byudjeti: {byudjet:.1f} daqiqa, sarflandi: {uzilish}")
 print("SLO bajarildi" if A >= slo else "SLO buzildi")
   </script></div>
-  <div class="w-trials" data-title="Test work: the effect of exceptions"><script type="application/json">
+  <div class="w-trials" data-title="Experiment: the effect of exclusions"><script type="application/json">
   [{"t":"If disconnection is set to scheduled","task":"<p>In test 1, change the row down 25 to outline 25.</p>","predict":{"q":"How will the outcome of SLO change?","o":["A broken SLO will be converted to completed","O‘zgarmaydi","Mavjudlik pasayadi","Error budget increases and SLO breaks"],"a":0},"result":"The break lasts 30 minutes 43 minutes of the budget.","why":"The definition of exceptions is the most contentious area in an SLA: the right to designate a disconnection as planned should be limited (advance announcement, maximum duration, night-only window)."},
    {"t":"31 kunlik oy","task":"<p>See test 3: 31 days, SLO 99.95%, with 22 minutes of downtime.</p>","predict":{"q":"Natija?","o":["A lot of work done Budget 22.3 minutes","Buzildi","Byudjet 43 daqiqa","Mavjudlik 100 %"],"a":0},"result":"99.951 % is 0.3 minutes above the limit.","why":"The budget depends on the length of the month, which is why an SLA specifies a reporting period (calendar month or 30-day rolling window)."}]
   </script></div>
 
-  <h3>Delay: correctly combine distributed measurements</h3>
-  <p>The platform is monitored by the Tashkent, Andijan and Nukus probes. Each probe calculates its own p95. Averaging them to find global p95 is a classic error: the percentile is not a linear function. The correct way is to combine raw measurements (or histograms) and recalculate the percentile. This is the general rule of distributed aggregation: The sum of the numbers, you can add the minimum and maximum from the fractions, but not the median or percentile.</p>
-  <div class="w-py" id="py-3" data-title="3 . By area p95" data-stdin="3\nToshkent 40 42 45 41 39 44 43 40 41 120\nAndijon 60 65 62 70 61 64 66 63 300 68\nNukus 90 95 92 99 91 94 93 97 96 98" data-rows="14" data-desc="Input: K, followed by the row K area ms1 ms2 .... p95 = 0.95·n-element in the sorted list (counting from 1). for each region area: p95=X ms, then the mean of p95s: Y ms (1 room) and Global p95: Z ms when all dimensions are combined.">
+  <h3>Latency: combining distributed measurements correctly</h3>
+  <p>The platform is watched by probes in Tashkent, Andijan and Nukus. Each probe calculates its own p95. Averaging them to find the global p95 is a classic mistake: a percentile is not a linear function. The right way is to merge the raw measurements (or histograms) and recalculate the percentile. This is a general rule of distributed aggregation: sum, count, minimum and maximum can be combined from parts, whereas the median and percentiles cannot.</p>
+  <div class="w-py" id="py-3" data-title="3. p95 by region" data-stdin="3\nToshkent 40 42 45 41 39 44 43 40 41 120\nAndijon 60 65 62 70 61 64 66 63 300 68\nNukus 90 95 92 99 91 94 93 97 96 98" data-rows="14" data-desc="Input: K, then K lines «hudud ms1 ms2 …». p95 = element number ⌈0,95·n⌉ of the sorted list (counting from 1). For each region print «hudud: p95=X ms», then «p95 lar o‘rtachasi: Y ms» (1 decimal place) and «Global p95: Z ms» with all the measurements merged.">
   <script type="text/plain" class="kod">
 import math
 def p95(x):
@@ -804,17 +804,17 @@ print(f"Global p95: {p95(hammasi)} ms")
   </script></div>
 </section>
 
-<section class="sec" data-toc="Confidentiality, availability and incident" data-sub="Topic 11.4">
-  <h2>Establish confidentiality, availability, data protection and incident response requirements within the SLA</h2>
-  <p class="lead-p">Now, for each of the four directions, we write specific items and calculate their performance.</p>
+<section class="sec" data-toc="Confidentiality, availability, incidents" data-sub="Topic 11.4">
+  <h2>To specify confidentiality, availability, data protection and incident response requirements within an SLA</h2>
+  <p class="lead-p">Now we write specific clauses for each of the four areas and calculate how well they are met.</p>
   <div class="tabs">
-    <div class="tab" data-label="Maxfiylik"><ul><li>The data is encrypted with AES-256 when stored in TLS 1.2 or higher (recommended TLS 1.3) on the path.</li><li>The encryption keys are in the client-controlled KMS; access by provider personnel is only with the permission and log of the client.</li><li>Provider employees signed NDAs, with preferential access to MFA.</li><li>A list of subprocessors is made public, with changes notified in advance.</li></ul></div>
-    <div class="tab" data-label="Mavjudlik"><ul><li>Monthly availability ≥ 99.9%, measured from at least 3 sites with independent synthetic monitoring.</li><li>Scheduled work: ≤ 4 hours per month, only at 01:0005:00 with 72 hours notice.</li><li>Planned work during the exam session is prohibited.</li><li>DDoS protection is provided by the provider.</li></ul></div>
-    <div class="tab" data-label="Ma’lumotlarni himoyalash"><ul><li>Personal data are stored on servers located in the territory of the Republic of Uzbekistan.</li><li>Back up: every 15 minutes (RPO ≤ 15 min.), RTO ≤ 4 hours, with a recovery test performed quarterly.</li><li>The data will be returned within 30 days of the end of the contract and confirmed by an act that it has been deleted.</li></ul></div>
-    <div class="tab" data-label="Insidentlar"><ul><li>Priority levels: P1 (service downtime or data loss), P2, P3, P4.</li><li>The answer is P1 15 minutes, P2 1 hour, P3 4 hours, and P4 1 business day.</li><li>If a personal data breach is detected written notice to the customer within 24 hours and initial report.</li><li>Root cause analysis (RCA) at 5 business days after P1 .</li></ul></div>
+    <div class="tab" data-label="Maxfiylik"><ul><li>Data is encrypted in transit with TLS 1.2 or higher (TLS 1.3 recommended) and at rest with AES-256.</li><li>Encryption keys are held in a customer-managed KMS; provider staff have access only with the customer’s permission and with logging.</li><li>Provider staff have signed NDAs; privileged access requires MFA.</li><li>The list of subcontractors (sub-processors) is disclosed, and changes to it are announced in advance.</li></ul></div>
+    <div class="tab" data-label="Mavjudlik"><ul><li>Monthly availability ≥ 99.9%, measured by independent synthetic monitoring from at least 3 regions.</li><li>Scheduled maintenance: ≤ 4 hours a month, only between 01:00 and 05:00, announced 72 hours in advance.</li><li>Scheduled maintenance is prohibited during the exam session.</li><li>DDoS protection is provided by the provider.</li></ul></div>
+    <div class="tab" data-label="Ma’lumotlarni himoyalash"><ul><li>Personal data is stored on servers located in the territory of the Republic of Uzbekistan.</li><li>Backups: every 15 minutes (RPO ≤ 15 min), RTO ≤ 4 hours, a recovery test every quarter.</li><li>When the contract ends, the data is returned within 30 days and its deletion is confirmed by a signed certificate.</li></ul></div>
+    <div class="tab" data-label="Insidentlar"><ul><li>Severity levels: P1 (the service is completely down or data has leaked), P2, P3, P4.</li><li>Response: P1 — 15 min, P2 — 1 hour, P3 — 4 hours, P4 — 1 business day.</li><li>If a personal data leak is detected, the customer receives written notice and a preliminary report within 24 hours.</li><li>After a P1, a root cause analysis (RCA) within 5 business days.</li></ul></div>
   </div>
 
-  <div class="w-py" id="py-4" data-title="4 . Terms of response to incidents" data-stdin="4\nI1 P1 0 10 200\nI2 P1 100 130 400\nI3 P2 50 100 600\nI4 P3 0 200 2000" data-rows="16" data-desc="Input: n, followed by n rows of id degree detected response solution (in minutes). Answer limit: P1 15, P2 60, P3 240, P4 1440; resolution limit: P1 240, P2 480, P3 2880, P4 10080. For each violation, id degree delayed response: X minute and/or id degree delaying solution: Y minute (actual duration in X, Y ). Finally Defractions: k and MTTR: m minutes (currently − known mean, 1 room).">
+  <div class="w-py" id="py-4" data-title="4. Incident response deadlines" data-stdin="4\nI1 P1 0 10 200\nI2 P1 100 130 400\nI3 P2 50 100 600\nI4 P3 0 200 2000" data-rows="16" data-desc="Input: n, then n lines «id daraja aniqlandi javob hal» (in minutes). Response limit: P1 15, P2 60, P3 240, P4 1440; resolution limit: P1 240, P2 480, P3 2880, P4 10080. For each breach print «id daraja javob kechikdi: X daqiqa» and/or «id daraja hal qilish kechikdi: Y daqiqa» (X, Y are the actual durations). At the end print «Buzilishlar: k» and «MTTR: m daqiqa» (the average of hal − aniqlandi, 1 decimal place).">
   <script type="text/plain" class="kod">
 JAVOB = {"P1": 15, "P2": 60, "P3": 240, "P4": 1440}
 HAL = {"P1": 240, "P2": 480, "P3": 2880, "P4": 10080}
@@ -844,7 +844,7 @@ print("Buzilishlar:", buzilish)
 print(f"MTTR: {tiklash / n:.1f} daqiqa")
   </script></div>
 
-  <div class="w-py" id="py-5" data-title="5 . Compensation accounting" data-stdin="99.95\n12000000" data-rows="10" data-desc="Input: monthly availability A (%) and monthly payment in sums . Points: A ≥ 99.9 0 %; 99.0 ≤ A &lt; 99.9 10 %; 95.0 ≤ A &lt; 99.0 25 %; A &lt; 95.0 100 %. Compensation: p% and Amount: S (whole, payment × p // 100).">
+  <div class="w-py" id="py-5" data-title="5. Calculating compensation" data-stdin="99.95\n12000000" data-rows="10" data-desc="Input: monthly availability A (%) and monthly fee (soum). Tiers: A ≥ 99.9 — 0%; 99.0 ≤ A &lt; 99.9 — 10%; 95.0 ≤ A &lt; 99.0 — 25%; A &lt; 95.0 — 100%. Print «Kompensatsiya: p %» and «Summa: S» (an integer, to‘lov × p // 100).">
   <script type="text/plain" class="kod">
 A = float(input())
 tolov = int(input())
@@ -866,7 +866,7 @@ print(f"Kompensatsiya: {foiz} %")
 print("Summa:", tolov * foiz // 100)
   </script></div>
 
-  <div class="w-py" id="py-6" data-title="6 . Inspection of RPO and RTO" data-stdin="60\n240\n60\n180\n1000" data-rows="12" data-desc="Input (in minutes): RPO, RTO, backup interval (backups are taken in 0, interval, 2·interval...minutes), time measured during the recovery test, time of occurrence. Last backup: t, Lost data: x minute, RPO: Performed if possible (range ≤ RPO), RTO: Performed if not possible (recovery ≤ RTO).">
+  <div class="w-py" id="py-6" data-title="6. RPO and RTO check" data-stdin="60\n240\n60\n180\n1000" data-rows="12" data-desc="Input (in minutes): RPO, RTO, backup interval (backups are taken at minutes 0, interval, 2·interval…), the time measured in a recovery test, the time of the incident. Print «Oxirgi zaxira: t», «Yo‘qotilgan ma’lumot: x daqiqa», «RPO: bajarildi|buzilishi mumkin» (interval ≤ RPO), «RTO: bajarildi|buzildi» (recovery ≤ RTO).">
   <script type="text/plain" class="kod">
 rpo = int(input())
 rto = int(input())
@@ -889,12 +889,12 @@ print("Yo‘qotilgan ma’lumot:", yoqotish, "daqiqa")
 print("RPO:", "bajarildi" if oraliq <= rpo else "buzilishi mumkin")
 print("RTO:", "bajarildi" if tiklash <= rto else "buzildi")
   </script></div>
-  <div class="callout tip"><span class="ct">Parallel recovery</span><p>One of the most powerful ways to achieve RTO is parallel recovery: a large database can be restored in chunks (shards) on multiple servers at once, or failovered into an existing backup area. Remember the formula T = h + S/k·t in operation 5.</p></div>
+  <div class="callout tip"><span class="ct">Parallel recovery</span><p>One of the most powerful ways to meet an RTO is to parallelise recovery: restore a large database in pieces (shards) to several servers at once, or switch to a standby region that is ready and waiting (failover). But Amdahl’s law applies here too: detecting the incident, making the decision and verifying the result form the sequential part. Recall the formula T = h + ⌈S/k⌉·t from Practical class 5.</p></div>
 </section>
 
-<section class="sec" data-toc="Model SLA is" data-sub="subject 11.5">
-  <h2>Development of a model SLA for the given service , including security requirements</h2>
-  <p class="lead-p">All the calculations are done. Now we compile them into a document. The constructor below will generate an SLA text from your parameters and check for consistency e.g., 99.99% availability in one region, or alert if RPO is less than reserve interval.</p>
+<section class="sec" data-toc="Sample SLA" data-sub="Topic 11.5">
+  <h2>To develop a sample SLA for a given service that includes security requirements</h2>
+  <p class="lead-p">All the calculations are ready. Now we assemble them into a document. The builder below composes the SLA text from your parameters and checks them for consistency — for example, it warns you about 99.99% availability in a single region, or an RPO smaller than the backup interval.</p>
   <div class="card" id="a11-sla">
     <style>
       #a11-sla .a11-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:start}
@@ -916,17 +916,17 @@ print("RTO:", "bajarildi" if tiklash <= rto else "buzildi")
         <label>Service <input type="text" data-k="xizmat" value="ADU masofaviy ta’lim platformasi"></label>
         <label>Provider <input type="text" data-k="prov" value="«BulutUZ» MChJ (shartli)"></label>
         <label>Availability SLO <select data-k="slo"><option>99.5</option><option selected>99.9</option><option>99.95</option><option>99.99</option></select></label>
-        <label>Number of territories <select data-k="hudud"><option selected>1</option><option>2</option><option>3</option></select></label>
-        <label>Delay p95 (ms) <select data-k="p95"><option>200</option><option selected>300</option><option>500</option><option value="yo‘q">no</option></select></label>
-        <label>Back up time (min) <select data-k="zax"><option>5</option><option selected>15</option><option>60</option><option>1440</option></select></label>
+        <label>Number of regions <select data-k="hudud"><option selected>1</option><option>2</option><option>3</option></select></label>
+        <label>Latency p95 (ms) <select data-k="p95"><option>200</option><option selected>300</option><option>500</option><option value="yo‘q">no</option></select></label>
+        <label>Backup interval (min) <select data-k="zax"><option>5</option><option selected>15</option><option>60</option><option>1440</option></select></label>
         <label>RPO (min) <select data-k="rpo"><option>5</option><option selected>15</option><option>60</option><option>1440</option></select></label>
         <label>RTO (hours) <select data-k="rto"><option>1</option><option selected>4</option><option>24</option></select></label>
-        <label>P1 answer (min.) <select data-k="p1"><option selected>15</option><option>60</option><option>240</option></select></label>
-        <label>Message about a breach (hours) <select data-k="xabar"><option>12</option><option selected>24</option><option>72</option><option value="yo‘q">no</option></select></label>
-        <label>Encryption <select data-k="shifr"><option value="toliq" selected>client key when + is stored on the path</option><option value="provayder">provider key when + is stored on the path</option><option value="yolda">only on the road</option><option value="yoq">not specified</option></select></label>
-        <label>Location of data <select data-k="joy"><option value="uz" selected>Uzbekistan</option><option value="xorij">foreign data center</option><option value="yoq">not specified</option></select></label>
-        <label>Patch critical weakness (hours) <select data-k="yamoq"><option>24</option><option selected>72</option><option>720</option><option value="yo‘q">no</option></select></label>
-        <label>Right to audit <select data-k="audit"><option value="ha" selected>Yes, once a year + certificates</option><option value="yoq">no</option></select></label>
+        <label>P1 response (min) <select data-k="p1"><option selected>15</option><option>60</option><option>240</option></select></label>
+        <label>Leak notification (hours) <select data-k="xabar"><option>12</option><option selected>24</option><option>72</option><option value="yo‘q">no</option></select></label>
+        <label>Encryption <select data-k="shifr"><option value="toliq" selected>in transit + at rest, customer key</option><option value="provayder">in transit + at rest, provider key</option><option value="yolda">in transit only</option><option value="yoq">not specified</option></select></label>
+        <label>Data location <select data-k="joy"><option value="uz" selected>Uzbekistan</option><option value="xorij">foreign data centre</option><option value="yoq">not specified</option></select></label>
+        <label>Critical vulnerability patching (hours) <select data-k="yamoq"><option>24</option><option selected>72</option><option>720</option><option value="yo‘q">no</option></select></label>
+        <label>Audit rights <select data-k="audit"><option value="ha" selected>yes, once a year + certificates</option><option value="yoq">no</option></select></label>
         <div class="a11-m"><div></div></div>
         <div class="a11-w"></div>
       </div>
@@ -975,43 +975,43 @@ print("RTO:", "bajarildi" if tiklash <= rto else "buzildi")
     w.addEventListener('input',build); w.addEventListener('change',build); build();
   })();
   </script>
-  <div class="w-trials" data-title="Experience in the constructor"><script type="application/json">
+  <div class="w-trials" data-title="Experiment in the builder"><script type="application/json">
   [{"t":"To‘rtta to‘qqiz","task":"<p>Increase the SLO to 99.99%, keeping the number of regions at 1.</p>","predict":{"q":"What does the designer say?","o":["This is not realistic with one region Warning","Hammasi joyida","Kompensatsiya 0 bo‘ladi","Hujjat yaratilmaydi"],"a":0},"result":"Ogohlantirish chiqadi; ruxsat etilgan uzilish oyiga ≈ 4,3 daqiqa.","why":"One area common point of failure (electric, network, natural disaster). High availability requires a distributed architecture (1 − (1 − a) n in paper 7)."},
    {"t":"Backup and RPO","task":"<p>Make the backup time 60 minutes, and the RPO time 15 minutes.</p>","predict":{"q":"Muammo bormi?","o":["Yes In the worst case , 60 minutes of data is lost","Yo‘q","RTO only breaks","Automatically corrects the document"],"a":0},"result":"RPO not executed warning.","why":"The promise (RPO) must match the technical capability (reserve frequency) Calculation in Task 6."}]
   </script></div>
-  <h3>Formation of a model SLA</h3>
+  <h3>Finalising the sample SLA</h3>
   <ul class="checklist">
-    <li data-pts="1">All 12 sections are available (checked with the 1st assignment program).</li>
-    <li data-pts="1">For each SLO, the method and source of measurement are written (who, from where, at what frequency).</li>
-    <li data-pts="1">Privacy and data protection clauses: encryption, keys, location, deletion.</li>
-    <li data-pts="1">Incidents: levels of importance, response/response times, time to report a breach, RCA.</li>
-    <li data-pts="1">Designer warnings have been eliminated or accepted as justified.</li>
+    <li data-pts="1">All 12 sections are present (checked with the program from Task 1).</li>
+    <li data-pts="1">For every SLO the measurement method and source are stated (who, from where, how often).</li>
+    <li data-pts="1">Confidentiality and data protection clauses: encryption, keys, location, deletion.</li>
+    <li data-pts="1">Incidents: severity levels, response/resolution times, leak notification deadline, RCA.</li>
+    <li data-pts="1">The builder’s warnings have been resolved, or accepted with a justification.</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Measure availability with internal provider monitoring</td><td>User-reported outages will not be considered</td><td>Independent, multiregional synthetic monitoring</td></tr>
-    <tr><td>Do not restrict planned work</td><td>Any disconnection becomes plan</td><td>Duration, window of time, date of publication</td></tr>
-    <tr><td>Averaging the regions p95</td><td>Incorrect global index</td><td>Merge raw data or histograms</td></tr>
-    <tr><td>Write RPO to a lower frequency than the backup</td><td>A Promise That Cannot Be Fulfilled</td><td>The reserve interval is ≤ RPO</td></tr>
-    <tr><td>Just write the response time, not the call time.</td><td>The provider is fast accepting, but it takes days to fix</td><td>Both terms, in order of importance</td></tr>
-    <tr><td>Confidence in one probe result</td><td>The probe ' s own network problem is Cancellation</td><td>Multi-zone and majority rule (Boss level)</td></tr>
+    <tr><td>Measuring availability with the provider’s internal monitoring</td><td>Outages that users saw are not counted</td><td>Independent synthetic monitoring from multiple regions</td></tr>
+    <tr><td>Putting no limits on scheduled maintenance</td><td>Any outage can become “scheduled”</td><td>Duration, time window, notice period</td></tr>
+    <tr><td>Averaging the regions’ p95 values</td><td>A wrong global figure</td><td>Merge the raw data or histograms</td></tr>
+    <tr><td>Writing an RPO smaller than the backup frequency allows</td><td>A promise that cannot be kept</td><td>Backup interval ≤ RPO</td></tr>
+    <tr><td>Stating only the “response time” and not the “resolution time”</td><td>The provider “accepts” quickly but takes days to fix</td><td>Both deadlines, by severity</td></tr>
+    <tr><td>Trusting the result of a single probe</td><td>A network problem of the probe itself is counted as an “outage”</td><td>Several probes and a majority rule (Boss level)</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: distributed monitoring and majority rule</h3>
-    <p>The platform is checked every minute by probes from K regions. Each probe sends its results as a string of 1 (working) and 0 (no response). One probe's 0 could be a problem in its own network, so <b>global disconnect</b> The minute given by more than half of the probes is 0.Input: K, number of minutes T, row K this row. <span class="xp">+ 60 XP</span></p>
+    <h3>Boss level: distributed monitoring and the majority rule</h3>
+    <p>The platform is checked every minute by probes in K regions. Each probe sends its results as a string of «1» (up) and «0» (no response). A «0» from a single probe may be a problem in its own network, so a <b>global outage</b> is a minute in which more than half of the probes reported «0». Input: K, the number of minutes T, K lines «hudud qator». <span class="xp">+60 XP</span></p>
     <ul>
-      <li>For each probe (map): <code>hudud: x %</code> its existence (2 rooms).</li>
-      <li>Reduce: number of 0s per minute·2 &gt; K is global disconnect. <code>Global outage: one minute</code>.</li>
+      <li>For each probe (map): <code>hudud: x %</code> — its own availability (2 decimal places).</li>
+      <li>Reduce: for each minute, if the number of «0»s·2 &gt; K, it is a global outage. <code>Global uzilish: u daqiqa</code>.</li>
       <li><code>Global mavjudlik: y %</code> (2 room).</li>
     </ul>
-    <div class="w-py" id="py-7" data-title="SLA monitoring with multiple regions" data-stdin="3\n10\nToshkent 1111001111\nAndijon 1111000111\nFrankfurt 1110111111" data-rows="18">
+    <div class="w-py" id="py-7" data-title="Multi-region SLA monitoring" data-stdin="3\n10\nToshkent 1111001111\nAndijon 1111000111\nFrankfurt 1110111111" data-rows="18">
     <script type="text/plain" class="kod">
 K = int(input())
 T = int(input())
@@ -1037,7 +1037,7 @@ A = (T - ishlamagan) / T * 100
 print("Global uzilish:", ishlamagan, "daqiqa")
 print(f"Global mavjudlik: {A:.2f} %")
     </script></div>
-    <p><b>The discussion:</b> In test 1, the Andijan probe gave 3 minutes, and in Tashkent 2 minutes 0, but the global disconnect was only 2 minutes when both probes simultaneously gave 0. This is an illustration of the quorum principle in distributed systems (a family with a BFT quorum in Approach 7) monitoring. The question is: if an attacker breaks one probe, does it change the overall outcome? What about K = 5?How do you write this rule into the measurement method section of SLA?</p>
+    <p><b>Discussion:</b> in Test 1 the Andijan probe reported «0» for 3 minutes and the Tashkent probe for 2 minutes, but the global outage lasted only 2 minutes — exactly the minutes when both probes reported «0» at once. In Test 2, with two probes, a tied vote (1 to 1) does not count as an outage — an even number of probes creates ambiguity. This is how the quorum principle of distributed systems (from the same family as the BFT quorum in Practical class 7) shows up in monitoring. Question: if an attacker compromises one probe, can they change the global result? And with K = 5? How would you write this rule into the “measurement method” section of the SLA?</p>
   </div>
 </section>
 
@@ -1055,43 +1055,43 @@ print(f"Global mavjudlik: {A:.2f} %")
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Count the mandatory sections of a cloud service SLA.</summary><p>, along with their descriptions, availability, performance, support, incidents, backup and recovery, encryption, location, audit, compensation, exceptions, reporting.</p></details>
-    <details class="qa"><summary>How are SLI, SLO and error budget related?</summary><p>SLI measure, SLO its target value, error budget 1 − the amount of failure allowed by SLO; budget expenditure controls the rate of change.</p></details>
-    <details class="qa"><summary>How does scheduled work affect inventory and how is it constrained by the SLA?</summary><p>Excluded from the period; therefore, their maximum duration, time window, notice period and prohibited periods are recorded.</p></details>
-    <details class="qa"><summary>Why can't we average percentiles?</summary><p>A percentile is a position in a sorted distribution; it's not linear across the pieces.</p></details>
-    <details class="qa"><summary>Give examples of privacy and data protection SLA clauses.</summary><p>Encryption in transit and storage, customer keys, logging of staff access, data location, deletion after contract expiration, and the deed.</p></details>
-    <details class="qa"><summary>How do you write incident response requirements?</summary><p>Priority levels (P1P4), response and resolution times for each, duration and channel of data breach notification, RCA reporting duration.</p></details>
-    <details class="qa"><summary>How is the performance of RPO and RTO checked?</summary><p>RPO in terms of the reserve interval and age at last successful reserve; RTO in terms of time measured in routine recovery tests.</p></details>
-    <details class="qa"><summary>Why is the majority rule necessary in multi-territory monitoring?</summary><p>So that a network problem or failure of one probe does not give false positives; this is an application of the quorum idea in distributed systems.</p></details>
+    <details class="qa"><summary>List the mandatory sections of a cloud service SLA.</summary><p>Description, availability, performance, support, incidents, backup and recovery, encryption, location, audit, compensation, exclusions, reporting.</p></details>
+    <details class="qa"><summary>How are the SLI, the SLO and the error budget related?</summary><p>The SLI is the measurement, the SLO is its target value, and the error budget is the amount of failure that 1 − SLO allows; how fast the budget is spent governs the pace of changes.</p></details>
+    <details class="qa"><summary>How does scheduled maintenance affect the availability calculation, and how is it limited in an SLA?</summary><p>It is excluded from the period; therefore its maximum duration, time window, notice period and blackout periods are written down.</p></details>
+    <details class="qa"><summary>Why can’t percentiles be averaged?</summary><p>A percentile is a position in a sorted distribution; it is not linear across the parts. To combine them you need the raw data or histograms.</p></details>
+    <details class="qa"><summary>Give examples of SLA clauses on confidentiality and data protection.</summary><p>Encryption in transit and at rest, customer keys, logging of staff access, data location, deletion after the contract ends with a certificate.</p></details>
+    <details class="qa"><summary>How are incident response requirements written?</summary><p>Severity levels (P1–P4), response and resolution times for each, the deadline and channel for notifying a data leak, the deadline for the RCA report.</p></details>
+    <details class="qa"><summary>How is compliance with RPO and RTO checked?</summary><p>RPO — by the backup interval and the age of the last successful backup; RTO — by the time measured in regular recovery tests.</p></details>
+    <details class="qa"><summary>Why is a majority rule needed in multi-region monitoring?</summary><p>So that a network problem or compromise of a single probe does not produce a false outage; this is the quorum idea of distributed systems applied to monitoring.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program (8 hours): <b>Application of clustered, grid and cloud computing technologies in information security</b>.</p>
-  <p>Link this practice to: (1) the service architecture (territories, replicas, distribution of responsibility) and realistic SLOs derived from it for your choice of cloud or cluster service; (2) a 13-item model SLA using an SLA constructor all warnings are eliminated or justified; (3) A sample monthly report with a measurement method and 24 task programs for each SLO; (4) Run the Boss level program with K = 5 probes and 60 minutes of data that you have created to demonstrate the advantage of majority rule.</p>
-  <div class="w-variant" data-title="Individual assignment: cloud or cluster service"><script type="application/json">
+  <p>Independent work topic from the course syllabus (8 hours): <b>“Application of cluster, grid and cloud computing technologies in information security”</b>.</p>
+  <p>Complete the following in connection with this practical for the cloud or cluster service in your variant: (1) the service architecture (regions, replicas, division of responsibility) and the realistic SLOs that follow from it; (2) a sample 13-clause SLA built with the SLA builder — all warnings resolved or justified; (3) the measurement method for each SLO and a sample monthly report produced with the programs from Tasks 2–4; (4) run the Boss level program with K = 5 probes and 60 minutes of data you have made up yourself, and show the advantage of the majority rule.</p>
+  <div class="w-variant" data-title="Individual assignment: a cloud or cluster service"><script type="application/json">
   ["University distance education platform (LMS)","Online exam and proctoring service","Hospital electronic medical card cloud","Cluster for processing of bank cards","Backend of the portal of state services","SIEM service in the cloud for SOC","Save the video archive in the cloud","Electronic document circulation SaaS system","Lease of scientific computing cluster (HPC)","Online store and payment gateway","The IoT sensor data platform","The Backup-as-a-Service service is"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Architecture and realistic SLOs are based</td><td>1</td></tr>
-    <tr><td>A typical SLA is complete, with security items measurable</td><td>2</td></tr>
-    <tr><td>Monthly report calculated with programs</td><td>1</td></tr>
-    <tr><td>Analysis of the multi-zonal monitoring</td><td>1</td></tr>
+    <tr><td>The architecture and realistic SLOs are justified</td><td>1</td></tr>
+    <tr><td>The sample SLA is complete and its security clauses are measurable</td><td>2</td></tr>
+    <tr><td>The monthly report is calculated with the programs</td><td>1</td></tr>
+    <tr><td>Analysis of multi-probe monitoring</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Section 12</b>The security components (incident, RTO/RPO, encryption, location, audit) are often overlooked.</div>
-    <div><b>Availability</b>Planned jobs are eliminated so they're strictly limited.</div>
-    <div><b>Budget of error</b>B = D × (1 − SLO); 99.9% ≈ 43 minutes/month.</div>
-    <div><b>Percentages are</b>In distributed measurements, p95 cannot be averaged.</div>
-    <div><b>Incidents</b>Response and resolution times, message bouncing, RCA are all in the number.</div>
-    <div><b>RPO or RTO</b>Meets the promised technical capability: reserve interval ≤ RPO, while recovery test ≤ RTO.</div>
-    <div><b>Monitoring of</b>Multi-area probes and majority rule separate the true break.</div>
+    <div><b>12 sections</b>The security sections (incidents, RTO/RPO, encryption, location, audit) are often forgotten.</div>
+    <div><b>Availability</b>Scheduled maintenance is excluded — which is why it is strictly limited.</div>
+    <div><b>Error budget</b>B = D × (1 − SLO); 99.9% ≈ 43 minutes a month.</div>
+    <div><b>Percentiles</b>With distributed measurements, p95 values cannot be averaged.</div>
+    <div><b>Incidents</b>Response and resolution times, leak notification, RCA — each stated in numbers.</div>
+    <div><b>RPO/RTO</b>The promise matches technical capability: backup interval ≤ RPO, recovery in testing ≤ RTO.</div>
+    <div><b>Monitoring</b>Probes in several regions and a majority rule single out real outages.</div>
   </div>
 </section>
 <section class="final" id="natija">

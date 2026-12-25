@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/13_Federatsiyalangan_bulutli_muhitlarda_xavfsizlik_Federatsiyala.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/13_Federatsiyalangan_bulutli_muhitlarda_xavfsizlik_Federatsiyala.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/13_Federatsiyalangan_bulutli_muhitlarda_xavfsizlik_Federatsiyala.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/13_Federatsiyalangan_bulutli_muhitlarda_xavfsizlik_Federatsiyala.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/13_Federatsiyalangan_bulutli_muhitlarda_xavfsizlik_Federatsiyala.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "pth", "title": "Security in federated cloud environments. Studying the components and interactions of a federated cloud environment. Analyzing the security of resource and data exchange between several cloud providers. Studying authentication, authorization and data protection mechanisms in a federated environment. Identifying and assessing security problems that arise in inter-cloud cooperation", "lead": "Today you are the security engineer of “EduFed”, a fictional education federation that unites three cloud providers (a local data centre, a global cloud and the university’s private cloud) with a single identity. You will map the federation components and trust relationships, check data transfer between providers, catch “forged” tokens in a federated token verification simulator and find hidden trust paths in cross-cloud cooperation. In the boss level you check a large transfer in parallel with several workers.", "duration": "2 academic hours (80 minutes)", "goals": ["You can map federated cloud components (IDPs, service providers, brokers, key management, communication channels) and the trust relationships between them.", "you can check the inter-provider data transfer by hash manifest and classification policy", "You can perform signature, iss, aud, exp, nonce checks of SAML/OIDC tokens in the app", "You can safely map IDP groups into local roles and prevent over-privileging.", "You can calculate the transitive closure of inter-cloud trust to detect hidden trust paths", "You can divide a large transmission into blocks and check its integrity in parallel."], "plan": ["Security in federated cloud environments", "Studying the components and interconnections of a federated cloud environment", "Analyze the security of resource and data exchange between multiple cloud providers", "Learn about authentication, authorization and data protection in a federated environment", "Identifying and assessing security issues arising from inter-cloud interoperability"], "file": "13_Federatsiyalangan_bulutli_muhitlarda_xavfsizlik_Federatsiyala.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A13", "kind": "amaliy", "num": 13, "prog": "pth", "title": "Security in federated cloud environments. Studying the components and interactions of a federated cloud environment. Analyzing the security of resource and data exchange between several cloud providers. Studying authentication, authorization and data protection mechanisms in a federated environment. Identifying and assessing security problems that arise in inter-cloud cooperation", "lead": "Today you are the security engineer of “EduFed”, a fictional education federation that unites three cloud providers (a local data centre, a global cloud and the university’s private cloud) with a single identity. You will map the federation components and trust relationships, check data transfer between providers, catch “forged” tokens in a federated token verification simulator and find hidden trust paths in cross-cloud cooperation. In the boss level you check a large transfer in parallel with several workers.", "duration": "2 academic hours (80 minutes)", "goals": ["map the components of a federated cloud (IdP, service providers, broker, key management, communication channels) and the trust relationships between them", "check data transfer between providers against a hash manifest and a classification policy", "implement signature, iss, aud, exp and nonce checks for SAML/OIDC tokens in a program", "map IdP groups to local roles safely and prevent privilege escalation", "compute the transitive closure of cross-cloud trust and uncover hidden trust paths", "split a large transfer into blocks and verify its integrity in parallel"], "plan": ["Security in federated cloud environments", "To study the components of a federated cloud environment and how they interact", "To analyse the security of resource and data exchange between several cloud providers", "To study authentication, authorization and data protection mechanisms in a federated environment", "To identify and assess the security problems that arise in cross-cloud cooperation"], "file": "13_Federatsiyalangan_bulutli_muhitlarda_xavfsizlik_Federatsiyala.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">13</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can map federated cloud components (IDPs, service providers, brokers, key management, communication channels) and the trust relationships between them.</li><li>you can check the inter-provider data transfer by hash manifest and classification policy</li><li>You can perform signature, iss, aud, exp, nonce checks of SAML/OIDC tokens in the app</li><li>You can safely map IDP groups into local roles and prevent over-privileging.</li><li>You can calculate the transitive closure of inter-cloud trust to detect hidden trust paths</li><li>You can divide a large transmission into blocks and check its integrity in parallel.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Security in federated cloud environments</li><li>Studying the components and interconnections of a federated cloud environment</li><li>Analyze the security of resource and data exchange between multiple cloud providers</li><li>Learn about authentication, authorization and data protection in a federated environment</li><li>Identifying and assessing security issues arising from inter-cloud interoperability</li></ol></div></div><div class="pyto"><p>The most dangerous word in the Federation is "automatic". Auto-trust, auto-role, auto-transfer... Write down who guarantees what at each automatic step and which logs remain.</p></div></section>
-<div class="hook"><b class="q">Once logged in, you're on all three clouds.</b><p>Logging in to multiple government services with OneID, or logging into dozens of sites with your Google account the everyday look and feel of federated ID. Now imagine if one of the providers doesn't check for a dedicated "who" field in the token, or automatically turns an "admin" group into a local administrator.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>map the components of a federated cloud (IdP, service providers, broker, key management, communication channels) and the trust relationships between them</li><li>check data transfer between providers against a hash manifest and a classification policy</li><li>implement signature, iss, aud, exp and nonce checks for SAML/OIDC tokens in a program</li><li>map IdP groups to local roles safely and prevent privilege escalation</li><li>compute the transitive closure of cross-cloud trust and uncover hidden trust paths</li><li>split a large transfer into blocks and verify its integrity in parallel</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Security in federated cloud environments</li><li>To study the components of a federated cloud environment and how they interact</li><li>To analyse the security of resource and data exchange between several cloud providers</li><li>To study authentication, authorization and data protection mechanisms in a federated environment</li><li>To identify and assess the security problems that arise in cross-cloud cooperation</li></ol></div></div><div class="pyto"><p>The most dangerous word in federation is “automatic”. Automatic trust, automatic role, automatic migration… For every automatic step, keep writing down who vouches for it, what is checked and which log remains.</p></div></section>
+<div class="hook"><b class="q">You logged in once — and got into three clouds. Convenient! For an attacker too.</b><p>Getting into several government services through OneID, or into dozens of sites with your Google account, is federated identity in everyday life. It is the same in a federation of universities: with a single login a student enters the local LMS, the video lessons in a global cloud and the research computing cluster in a private cloud. Now imagine that one of the providers does not check the “intended audience” field of the token. Or that it automatically turns an “admin” group into a local administrator. Today we find holes like these.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -664,21 +664,21 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Theory notes" data-sub="Topic 13.1">
   <h2>Security in federated cloud environments</h2>
   <p class="lead-p">In Lecture 9 we saw the federated architecture and the problems of distribution. Let us gather the checking rules needed for practice.</p>
-  <div class="table-wrap"><div class="cap">Table 13.1: Verification of federated tokens: the minimum list</div>
+  <div class="table-wrap"><div class="cap">Table 13.1. Verifying a federated token: the minimum checklist</div>
   <table><thead><tr><th>Check</th><th>Question</th><th>If skipped</th></tr></thead><tbody>
-    <tr><td>Signed</td><td>Is the token signed with a trusted IDP key? Is the algorithm expected (e.g., RS256), not none?</td><td>Any claim (role, user) can be falsified</td></tr>
-    <tr><td>iss</td><td>Is the provider listed as a trusted IP?Is the key from this same IP metadata?</td><td>Accepting the token provided by an attacker &amp; apos; s own IdP</td></tr>
-    <tr><td>aud</td><td>Was the token issued for that service?</td><td>Token received for another service will work here</td></tr>
-    <tr><td>exp / nbf</td><td>Hasn ' t the deadline expired (taking into account the time difference)?</td><td>Old, stolen tokens are working</td></tr>
-    <tr><td>nonce / jti</td><td>Has this token been used before?</td><td>Captured token is resent (replay)</td></tr>
+    <tr><td>Signature</td><td>Is the token signed with a trusted IdP’s key? Is the algorithm the expected one (for example, RS256) and not “none”?</td><td>Any claim (role, user) can be forged</td></tr>
+    <tr><td>iss</td><td>Is the issuer on the list of trusted IdPs? Was the key taken from the metadata of this particular IdP?</td><td>A token issued by the attacker’s own IdP is accepted</td></tr>
+    <tr><td>aud</td><td>Was the token issued for this particular service?</td><td>A token obtained for another service works here</td></tr>
+    <tr><td>exp / nbf</td><td>Has it not expired (allowing for clock skew)?</td><td>Old, stolen tokens work</td></tr>
+    <tr><td>nonce / jti</td><td>Has this token not been used before?</td><td>An intercepted token is sent again (replay)</td></tr>
   </tbody></table></div>
-  <div class="table-wrap"><div class="cap">Table 13.2 . SAML and OIDC in short</div>
-  <table><thead><tr><th>Aspect</th><th>SAML 2.0 is</th><th>OpenID Connect</th></tr></thead><tbody>
-    <tr><td>Format</td><td>XML assertion and signature</td><td>The JSON (JWT) ID token is</td></tr>
-    <tr><td>Normal use</td><td>Corporate and university SSO, legacy systems</td><td>Web, mobile apps and APIs</td></tr>
-    <tr><td>Typical errors</td><td>XML signature verification is incorrect (signature in one part, data in another)</td><td>alg / aud / nonce not checked, passing the token at the URL</td></tr>
+  <div class="table-wrap"><div class="cap">Table 13.2. SAML and OIDC in brief</div>
+  <table><thead><tr><th>Aspect</th><th>SAML 2.0</th><th>OpenID Connect</th></tr></thead><tbody>
+    <tr><td>Format</td><td>XML assertion, XML signature</td><td>JSON (JWT) ID token</td></tr>
+    <tr><td>Typical use</td><td>Corporate and university SSO, legacy systems</td><td>Web and mobile applications, APIs</td></tr>
+    <tr><td>Common mistakes</td><td>Verifying the XML signature incorrectly (the signature covers one part, the data comes from another)</td><td>Not checking alg / aud / nonce, passing the token in the URL</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">Real state</span><p>In an attack method called Golden SAML, the attacker steals a token signature key of the IdP and creates a fake ID on behalf of any user that all services in the federation accept as valid. The IDP signature key is the federation's most valuable asset, and it should be kept in HSM.</p></div>
+  <div class="callout warn"><span class="ct">A real case</span><p>In an attack technique known as “Golden SAML”, the attacker steals the IdP’s token-signing key and fabricates a fake assertion in the name of any user — and every service in the federation accepts it as genuine. The use of this technique was noted in the investigation of the 2020 SolarWinds supply chain attack. The conclusion: the IdP signing key is the most valuable asset of a federation and must be kept in an HSM.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"If the token signature is correct, it's not necessary to verify iss and aud.","a":false,"e":"A signature confirms who signed it, to whom it is addressed and not whether we believe in it."},
    {"s":"nonce is used against a replay attack.","a":true,"e":"A nonce that has been used once is not accepted a second time."},
@@ -687,60 +687,60 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Components and Connections" data-sub="Topic 13.2">
-  <h2>Studying the components and interconnections of a federated cloud environment</h2>
-  <p class="lead-p">Before we can secure the Federation, we need to see it in its entirety: who trusts whom, where data flows from and where keys reside.</p>
+<section class="sec" data-toc="Components and connections" data-sub="Topic 13.2">
+  <h2>To study the components of a federated cloud environment and how they interact</h2>
+  <p class="lead-p">Before making a federation secure you have to see all of it: who trusts whom, where data flows from and to, where the keys are.</p>
 
-  <h3>A sample assignment. EduFed map</h3>
+  <h3>Sample task. The EduFed map</h3>
   <ol class="steps">
-    <li><div class="st-title">Participants</div><p>EduFed is an IDP (university SSO); P1 is a local data center (LMS, student database); P2 is a global cloud (video tutorials, CDN); P3 is a university private cloud (GPU cluster, academic data); federation broker; KMS (at each provider and client's HSM).</p></li>
-    <li><div class="st-title">Trusted contacts</div><p>P1, P2, P3 EduFed trusts the IdP (SAML/OIDC metadata shared). P3 additionally trusts the IdP of a partner research center. The broker logs into all providers' APIs with a service account.</p></li>
-    <li><div class="st-title">The data streams</div><p>P1 → P2: class videos (open); P1 → P3: anonymized statistics of grades (internal); P3 → P2: archive of academic results; backups from P1 to P3 (personal data!).</p></li>
-    <li><div class="st-title">Marking of dangerous points</div><p>This is a single-point IdP, broker service account (broad rights), inter-provider channels, personal data backup, and transitive trust through partnered IdPs.</p></li>
+    <li><div class="st-title">Participants</div><p>EduFed IdP (the universities’ SSO); P1 — a local data centre (LMS, student database); P2 — a global cloud (video lessons, CDN); P3 — the university’s private cloud (GPU cluster, research data); a federation broker; KMS (at each provider, plus the customer’s HSM).</p></li>
+    <li><div class="st-title">Trust relationships</div><p>P1, P2 and P3 trust the EduFed IdP (SAML/OIDC metadata has been exchanged). P3 additionally trusts the IdP of a partner research centre. The broker accesses the APIs of all providers with a service account.</p></li>
+    <li><div class="st-title">Data flows</div><p>P1 → P2: lesson videos (public); P1 → P3: anonymised grade statistics (internal); P3 → P2: archive of research results; backups — from P1 to P3 (personal data!).</p></li>
+    <li><div class="st-title">Marking the danger points</div><p>The IdP (a single point), the broker’s service account (broad privileges), the channels between providers, the backup containing personal data, transitive trust through the partner IdP.</p></li>
   </ol>
   <figure class="fig">
-    <svg viewBox="0 0 720 260" role="img" aria-label="EduFed federation: IDPs, three providers, brokers and data streams">
+    <svg viewBox="0 0 720 260" role="img" aria-label="The EduFed federation: IdP, three providers, broker and data flows">
       <defs><marker id="a13-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
       <g font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
-        <rect x="290" y="14" width="140" height="44" rx="10" fill="#0D171C" stroke="#A78BFA"/><text x="360" y="34" fill="#A78BFA">EduFed IdP</text><text x="360" y="50" font-size="10" fill="#A6C3BA">SSO and MFA</text>
-        <rect x="30" y="120" width="170" height="64" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="115" y="144" fill="#38BDF8">P1 local DC</text><text x="115" y="164" font-size="10" fill="#A6C3BA">LMS database for students</text>
+        <rect x="290" y="14" width="140" height="44" rx="10" fill="#0D171C" stroke="#A78BFA"/><text x="360" y="34" fill="#A78BFA">EduFed IdP</text><text x="360" y="50" font-size="10" fill="#A6C3BA">SSO + MFA</text>
+        <rect x="30" y="120" width="170" height="64" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="115" y="144" fill="#38BDF8">P1 local DC</text><text x="115" y="164" font-size="10" fill="#A6C3BA">LMS · student DB</text>
         <rect x="275" y="120" width="170" height="64" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="360" y="144" fill="#38BDF8">P2 global cloud</text><text x="360" y="164" font-size="10" fill="#A6C3BA">video · CDN</text>
-        <rect x="520" y="120" width="170" height="64" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="605" y="144" fill="#38BDF8">P3 private cloud</text><text x="605" y="164" font-size="10" fill="#A6C3BA">GPU cluster · academic database</text>
-        <rect x="560" y="14" width="140" height="44" rx="10" fill="#0D171C" stroke="#FB7185"/><text x="630" y="34" fill="#FB7185">Partner is IdP</text><text x="630" y="50" font-size="10" fill="#A6C3BA">scientific center</text>
-        <rect x="275" y="210" width="170" height="36" rx="10" fill="#0D171C" stroke="#22E3A0"/><text x="360" y="232" fill="#22E3A0">Broker of the Federation</text>
+        <rect x="520" y="120" width="170" height="64" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="605" y="144" fill="#38BDF8">P3 private cloud</text><text x="605" y="164" font-size="10" fill="#A6C3BA">GPU cluster · research DB</text>
+        <rect x="560" y="14" width="140" height="44" rx="10" fill="#0D171C" stroke="#FB7185"/><text x="630" y="34" fill="#FB7185">Partner IdP</text><text x="630" y="50" font-size="10" fill="#A6C3BA">research centre</text>
+        <rect x="275" y="210" width="170" height="36" rx="10" fill="#0D171C" stroke="#22E3A0"/><text x="360" y="232" fill="#22E3A0">Federation broker</text>
         <g stroke="#A78BFA" stroke-dasharray="4 3" fill="none"><path d="M330 58L130 118"/><path d="M360 58L360 118"/><path d="M390 58L590 118"/></g>
         <path d="M630 58L620 118" stroke="#FB7185" stroke-dasharray="4 3" fill="none"/>
         <g stroke="#7FA89C" stroke-width="1.4" fill="none" marker-end="url(#a13-ar)"><path d="M200 140L273 140"/><path d="M200 172C330 196 420 196 518 172"/><path d="M520 140L447 140"/></g>
         <g stroke="#22E3A0" stroke-width="1.2" fill="none"><path d="M300 210L160 186"/><path d="M360 210L360 186"/><path d="M420 210L560 186"/></g>
-        <g font-size="9" fill="#A6C3BA"><text x="237" y="134">video</text><text x="360" y="202">backed up (personal!)</text><text x="483" y="134">archive</text></g>
+        <g font-size="9" fill="#A6C3BA"><text x="237" y="134">video</text><text x="360" y="202">backup (personal!)</text><text x="483" y="134">archive</text></g>
       </g>
     </svg>
-    <figcaption><b>Figure 13.1 is shown below.</b> EduFed: dot confidence (identification), arrow data flow, green broker control channel; red external partner IdP</figcaption>
+    <figcaption><b>Figure 13.1.</b> EduFed: dashed line — trust (identity), arrow — data flow, green — broker control channel; red — external partner IdP</figcaption>
   </figure>
 
   <h3>Independent tasks</h3>
-  <div class="w-match" data-title="1 . Component and safety function"><script type="application/json">
+  <div class="w-match" data-title="1. Component and its security task"><script type="application/json">
   [["EduFed IdP","Authenticates the user (MFA) and returns a signed token"],["Federatsiya metama’lumotlari","Confidently exchanges public keys and addresses of IPs and SPs"],["Broker","Yukni provayderlarga taqsimlaydi; uning xizmat hisobi eng kam huquq bilan cheklanishi kerak"],["HSM / client KMS","Stores encryption and signature keys in hardware protection (BYOK/HYOK)"],["Provayderlararo kanal","Transmission is encrypted with TLS/IPsec, verified by a hash manifest"],["Federatsiya SIEM’i","Correlates all provider and IdP logs in a single time scale"]]
   </script></div>
-  <div class="w-order" data-title="2 . OIDC authorization code flow" data-desc="The student logs into the video platform at P2 with an EduFed account."><script type="application/json">
+  <div class="w-order" data-title="2. OIDC authorization code flow" data-desc="A student signs in to the video platform in P2 with an EduFed account. Put the steps in order."><script type="application/json">
   ["The student opens the P2 video platform it routes to IdP (with client_id, redirect_uri, state, nonce)","Student passes the MFA at EduFed IdP","IdP returns a one-time authorization code to P2 through the browser","The P2 server sends the code directly to IdP's token address and receives an ID token","Verifies that the P2 ID is a token: signature, iss, aud, exp, nonce","Map attributes to a local role and log in"]
   </script></div>
 </section>
 
-<section class="sec" data-toc="Inter-provider exchanges" data-sub="Topic 13.3">
-  <h2>Analyze the security of resource and data exchange between multiple cloud providers</h2>
-  <p class="lead-p">When data moves from one cloud to another , there are three questions: who sees it in transit (privacy), is the information exactly where it was sent (privacy) and can it get there at all (politics and law)?</p>
+<section class="sec" data-toc="Exchange between providers" data-sub="Topic 13.3">
+  <h2>To analyse the security of resource and data exchange between several cloud providers</h2>
+  <p class="lead-p">When data moves from one cloud to another, there are three questions: who sees it on the way (confidentiality), is what arrived exactly what was sent (integrity), and may it go there at all (policy and law)?</p>
 
-  <h3>Sample assignment. P1 → P3 transmission of the reserve</h3>
+  <h3>Sample task. Backup transfer P1 → P3</h3>
   <ol class="steps">
-    <li><div class="st-title">Classified</div><p>The backup contains personal data of students → class personal: only to the provider in Uzbekistan, only encrypted.</p></li>
-    <li><div class="st-title">Encryption and keys</div><p>The data in P1 is encrypted with a key from the university HSM (HYOK), channel TLS.</p></li>
-    <li><div class="st-title">Integrity</div><p>The sender creates a SHA-256 hash list (manifest) for each file and signs it.</p></li>
-    <li><div class="st-title">Accountability</div><p>The extension's start, end, size, manifest hash are in both the provider log and the federation SIEM.</p></li>
+    <li><div class="st-title">Classification</div><p>The backup contains students’ personal data → class “personal”: only to a provider in Uzbekistan, and only encrypted.</p></li>
+    <li><div class="st-title">Encryption and keys</div><p>The data is encrypted in P1 with a key from the university’s HSM (HYOK), the channel uses TLS. P3 stores only encrypted blocks.</p></li>
+    <li><div class="st-title">Integrity</div><p>The sender compiles a list of SHA-256 hashes for every file (a manifest) and signs it. The receiver rehashes each file and compares it with the manifest.</p></li>
+    <li><div class="st-title">Accountability</div><p>The start and end of the transfer, its size and the manifest hash are recorded in the logs of both providers and in the federation SIEM.</p></li>
   </ol>
 
   <h3>Independent tasks</h3>
-  <div class="w-py" id="py-1" data-title="3 . Verification of the extension manifest" data-stdin="4\ntalabalar aa7488da\nbaholar 3e5b8478\njadval 3034381d\nfayllar 7e7ed215\n4\ntalabalar talabalar\nbaholar BAHOLAR\njadval jadval\nloglar loglar" data-rows="20" data-desc="Input: n, followed by the manifest's row n file hash8 (hash8 SHA-256 hex first 8 characters); m, followed by the accepted m rows of file content. for each file in the manifest order, OK file, BUZILGEN file or NOT file (not accepted); then ORTIQCHA file for files not in the manifest in the accepted order. Finally, either Edit accepted (all OK, no redundancy) or Edit rejected.">
+  <div class="w-py" id="py-1" data-title="3. Checking a transfer manifest" data-stdin="4\ntalabalar aa7488da\nbaholar 3e5b8478\njadval 3034381d\nfayllar 7e7ed215\n4\ntalabalar talabalar\nbaholar BAHOLAR\njadval jadval\nloglar loglar" data-rows="20" data-desc="Input: n, then n manifest lines «fayl xesh8» (xesh8 is the first 8 characters of the SHA-256 hex); m, then m received lines «fayl mazmun». For each file in manifest order print «OK fayl», «BUZILGAN fayl» or «YO‘Q fayl» (not received); then, in the order received, «ORTIQCHA fayl» for files not in the manifest. At the end print «Uzatma yaroqli» (all OK, nothing extra) or «Uzatma rad etildi».">
   <script type="text/plain" class="kod">
 import hashlib
 n = int(input())
@@ -783,9 +783,9 @@ for fayl in tartib:
         yaroqli = False
 print("Uzatma yaroqli" if yaroqli else "Uzatma rad etildi")
   </script></div>
-  <div class="callout tip"><span class="ct">Why is the manifesto being signed?</span><p>If an attacker can replace both the transmission and the manifest, hash checking is useless it will write new hashes. The manifest is signed with a sender's key (or HMAC), so not only the hashes but also the manifest itself can be checked.</p></div>
+  <div class="callout tip"><span class="ct">Why is the manifest signed?</span><p>If an attacker can replace both the transfer and the manifest, a hash check is useless — they simply write in the new hashes. The manifest is signed with the sender’s key (or with HMAC), so that not only the hashes but the manifest itself can be verified.</p></div>
 
-  <div class="w-py" id="py-2" data-title="4 . Extension policy" data-stdin="5\nvideo ochiq P1 P2 yoq\nzaxira shaxsiy P1 P3 ha\nstatistika ichki P1 P2 yoq\nmijozlar shaxsiy P1 P2 ha\nmodel maxfiy P3 P1 ha" data-rows="18" data-desc="Providers: P1 (UZ, trust 3), P2 (XO, 5), P3 (UZ, 4). input: n, followed by n rows name class source icon cipher (class: open/internal/private/confidential; code: yes/no). the rules are in this order: unencrypted and class not public → CONFIDENT name: unencrypt; personal and icon not UZ → Confident name: residency; Confidential and icon trust is less than 4 → RESPONSIBLE name: untrusted; otherwise RELIGIBLE name.">
+  <div class="w-py" id="py-2" data-title="4. Transfer policy" data-stdin="5\nvideo ochiq P1 P2 yoq\nzaxira shaxsiy P1 P3 ha\nstatistika ichki P1 P2 yoq\nmijozlar shaxsiy P1 P2 ha\nmodel maxfiy P3 P1 ha" data-rows="18" data-desc="Providers: P1 (UZ, trust 3), P2 (XO, 5), P3 (UZ, 4). Input: n, then n lines «nom sinf manba nishon shifr» (sinf: ochiq/ichki/shaxsiy/maxfiy; shifr: ha/yoq). Rules in this order: not encrypted and the class is not «ochiq» → «TAQIQ nom: shifrlanmagan»; «shaxsiy» and the destination is not UZ → «TAQIQ nom: rezidentlik»; «maxfiy» and the destination’s trust is below 4 → «TAQIQ nom: ishonch past»; otherwise «RUXSAT nom». At the end print «Ruxsat: a, taqiq: b».">
   <script type="text/plain" class="kod">
 P = {"P1": ("UZ", 3), "P2": ("XO", 5), "P3": ("UZ", 4)}
 n = int(input())
@@ -815,15 +815,15 @@ for _ in range(n):
         r += 1
 print(f"Ruxsat: {r}, taqiq: {t}")
   </script></div>
-  <div class="callout info"><span class="ct">Related to parallel computing</span><p>If a terabyte of cache is hashed in one stream, it will take hours. So files (or large blocks of files) are hashed on multiple cores at once and manifests are assembled from block-by-block hashes. The same idea applies to the Boss level.</p></div>
+  <div class="callout info"><span class="ct">Connection with parallel computing</span><p>If a terabyte backup is hashed in a single stream, it takes hours. That is why the files (or the blocks of a large file) are hashed simultaneously on many cores and the manifest is assembled from the block hashes. The same idea appears in the Boss level.</p></div>
 </section>
 
 <section class="sec" data-toc="Authentication and authorization" data-sub="Topic 13.4">
-  <h2>Learn about authentication, authorization and data protection in a federated environment</h2>
-  <p class="lead-p">In a federation, authentication is done by the ISP, but token verification and authorization are separate tasks for each service.</p>
+  <h2>To study authentication, authorization and data protection mechanisms in a federated environment</h2>
+  <p class="lead-p">In a federation the IdP performs authentication, but verifying the token and authorization are each service’s own job. One forgotten check in one service opens a hole into the whole federation.</p>
 
-  <h3>Interactive: federated token checker</h3>
-  <p>Seven tokens were received by the P2 video platform: one genuine, six different attacks. On the left side select which checks the service will perform. The table shows whether each token is accepted and this decision is correct. Click on the token to see its claims.</p>
+  <h3>Interactive: federated token verifier</h3>
+  <p>Seven tokens have arrived at the P2 video platform: one genuine and six different attacks. On the left, choose which checks the service performs. The table shows whether each token is accepted and whether that decision is correct. Click a token to see its claims.</p>
   <div class="card" id="a13-fed">
     <style>
       #a13-fed .a13-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:16px;align-items:start}
@@ -877,13 +877,13 @@ print(f"Ruxsat: {r}, taqiq: {t}")
     draw();
   })();
   </script>
-  <div class="w-trials" data-title="Experience with an examiner"><script type="application/json">
+  <div class="w-trials" data-title="Experiment with the verifier"><script type="application/json">
   [{"t":"Faqat imzo","task":"<p>Enable only the Symbo check.</p>","predict":{"q":"How many fake tokens will be accepted anyway?","o":["4 ta","0 ta","6 ta","1 ta"],"a":0},"result":"4 of them: expired, for another service, foreign IDPs, resubmitted.","why":"All of them have a valid signature signature token, which only confirms that the token has not been compromised. An anonymous IdP token is also correctly signed with its key: if the service blinds the key from the iss address in the token, this attack will work without iss verification."},
    {"t":"Hammasi yoqilgan","task":"<p>Turn on the checkout.</p>","predict":{"q":"Will the real token be accepted?","o":["Yes 7/7 correct decision","No excess hardness","Only if the nonce is deleted","Only if the audio is deleted"],"a":0},"result":"7/7.","why":"Properly configured checks do not interfere with the legitimate user. Using ready-made, tested libraries and rigorously configuring them (list of expected alg, iss, aud) is important Writing a check manually is error prone."}]
   </script></div>
 
   <h3>Independent tasks</h3>
-  <div class="w-py" id="py-3" data-title="5 . ID token checker is" data-stdin="idp.edufed.uz idp.ilm.uz\nvideo-p2\n1000\n5\nidp.edufed.uz video-p2 1600 n1 ok\nidp.edufed.uz lms-p1 1600 n2 ok\nidp.hujum.example video-p2 1600 n3 ok\nidp.edufed.uz video-p2 1600 n1 ok\nidp.ilm.uz video-p2 900 n4 ok" data-rows="20" data-desc="Input: trusted IDs (in a row), service name (aud), current time, n, followed by n rows iss aud exp nonce signature (signature: ok/bad). Order of verification: signature → iss → aud → exp (exp ≤ now expired) → nonce (if seen on previously accepted token). For each token i: ACCEPT or i: RAD (cause), cause: signature / iss / aud / exp / replay. the accepted token's nonce is remembered.">
+  <div class="w-py" id="py-3" data-title="5. ID token verifier" data-stdin="idp.edufed.uz idp.ilm.uz\nvideo-p2\n1000\n5\nidp.edufed.uz video-p2 1600 n1 ok\nidp.edufed.uz lms-p1 1600 n2 ok\nidp.hujum.example video-p2 1600 n3 ok\nidp.edufed.uz video-p2 1600 n1 ok\nidp.ilm.uz video-p2 900 n4 ok" data-rows="20" data-desc="Input: trusted IdPs (on one line), service name (aud), current time, n, then n lines «iss aud exp nonce imzo» (imzo: ok/bad). Order of checks: signature → iss → aud → exp (exp ≤ now means expired) → nonce (if it has been seen in a previously accepted token). For each token print «i: QABUL» or «i: RAD (sabab)», where sabab is: imzo / iss / aud / exp / replay. The nonce of an accepted token is remembered.">
   <script type="text/plain" class="kod">
 ishonchli = set(input().split())
 men = input()
@@ -922,7 +922,7 @@ for i in range(1, n + 1):
         print(f"{i}: QABUL")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="6.Mapping attributes to roles" data-stdin="4\nidp.edufed.uz students talaba\nidp.edufed.uz staff oqituvchi\nidp.edufed.uz it-admins admin\nidp.ilm.uz researchers tadqiqotchi\n4\nidp.edufed.uz aziz students\nidp.ilm.uz nodira researchers,it-admins\nidp.edufed.uz bek staff,it-admins\nidp.hujum.example x it-admins" data-rows="20" data-desc="Input: r, then rta rule idp group role (the role is only given to that group from the same IdP); k, then kta entry idp user group1,group2,.... For each entry: If IdP does not meet any rules user: untrusted IdP; otherwise matching roles (alphabetical, non-recurring) user: rol1,rol2; User: no role, access denied.">
+  <div class="w-py" id="py-4" data-title="6. Mapping attributes to roles" data-stdin="4\nidp.edufed.uz students talaba\nidp.edufed.uz staff oqituvchi\nidp.edufed.uz it-admins admin\nidp.ilm.uz researchers tadqiqotchi\n4\nidp.edufed.uz aziz students\nidp.ilm.uz nodira researchers,it-admins\nidp.edufed.uz bek staff,it-admins\nidp.hujum.example x it-admins" data-rows="20" data-desc="Input: r, then r rules «idp guruh rol» (a role is given only to that group coming from that IdP); k, then k logins «idp foydalanuvchi guruh1,guruh2,…». For each login: if the IdP appears in no rule — «foydalanuvchi: ishonchsiz IdP»; otherwise the matching roles (alphabetically, without duplicates) «foydalanuvchi: rol1,rol2»; if no role matches — «foydalanuvchi: rol yo‘q, kirish rad».">
   <script type="text/plain" class="kod">
 r = int(input())
 qoida = {}
@@ -952,32 +952,32 @@ for _ in range(k):
     else:
         print(f"{user}: rol yo‘q, kirish rad")
   </script></div>
-  <div class="callout warn"><span class="ct">The Key Point</span><p>In test 1, a rare partner came from IdP with the group it-admins, but not an admin: the rule is tied to the pair IdP + group. If mapping only looks at the name of the group (wherever it-admin comes from it's admin), any administrator in the partner organization will also be an administrator on your system. This is the classic privilege escalation error in federations.</p></div>
+  <div class="callout warn"><span class="ct">An important point</span><p>In Test 1 nodira arrived from the partner IdP with the “it-admins” group but did not become an admin: the rule is tied to the IdP + group pair. If the mapping looked only at the group name (“it-admins” from anywhere means admin), any administrator in the partner organisation would also be an administrator in your system. This is the classic privilege escalation mistake in federations.</p></div>
 </section>
 
-<section class="sec" data-toc="Inter-cloud issues are" data-sub="subject 13.5">
-  <h2>Identifying and assessing security issues arising from inter-cloud interoperability</h2>
-  <p class="lead-p">Each provider can be differently vulnerable. <b>at the place of attachment</b> Chains of trust, different policies, responsibility that no one has.</p>
+<section class="sec" data-toc="Cross-cloud problems" data-sub="Topic 13.5">
+  <h2>To identify and assess the security problems that arise in cross-cloud cooperation</h2>
+  <p class="lead-p">Each provider may be secure on its own. Problems most often arise <b>where they join</b>: chains of trust, differing policies, responsibility that belongs to “nobody”.</p>
 
-  <h3>A sample assignment. EduFed list of problems</h3>
-  <div class="table-wrap"><div class="cap">Table 13.3 Intercloud problems and estimates (E probability, T effect, 15)</div>
+  <h3>Sample task. EduFed problem register</h3>
+  <div class="table-wrap"><div class="cap">Table 13.3. Cross-cloud problems and their assessment (E — likelihood, T — impact, 1–5)</div>
   <table><thead><tr><th>Problem</th><th>E and</th><th>T by</th><th>Risk</th><th>Countermeasure</th></tr></thead><tbody>
-    <tr><td>Theft of an IdP signature key (Golden SAML type attack)</td><td>2</td><td>5</td><td>10</td><td>HSM, key rotation, IdP in a separately protected segment</td></tr>
-    <tr><td>Transient trust through partner IP</td><td>3</td><td>4</td><td>12</td><td>Group mapping of IdP + , audit of trust pathways</td></tr>
-    <tr><td>Broad access to the brokerage service account</td><td>3</td><td>5</td><td>15</td><td>Minimum rights, short-term keys, log of actions</td></tr>
-    <tr><td>Different lengths of time for providers to keep logs (7 days in P2)</td><td>4</td><td>3</td><td>12</td><td>Minimum term in the federation SLA, central SIEM</td></tr>
-    <tr><td>Personal data backup to the wrong provider</td><td>2</td><td>5</td><td>10</td><td>Automated policy review (task 4), and classification</td></tr>
-    <tr><td>It is unclear who was responsible for the incident</td><td>3</td><td>4</td><td>12</td><td>RACI matrix, a common incident response plan</td></tr>
+    <tr><td>Theft of the IdP signing key (a Golden SAML type of attack)</td><td>2</td><td>5</td><td>10</td><td>HSM, key rotation, the IdP in a specially protected segment</td></tr>
+    <tr><td>Transitive trust through the partner IdP</td><td>3</td><td>4</td><td>12</td><td>Mapping by IdP + group, audit of trust paths</td></tr>
+    <tr><td>Broad privileges of the broker’s service account</td><td>3</td><td>5</td><td>15</td><td>Least privilege, short-lived keys, action logs</td></tr>
+    <tr><td>Different log retention periods across providers (7 days in P2)</td><td>4</td><td>3</td><td>12</td><td>A minimum period in the federation SLA, a central SIEM</td></tr>
+    <tr><td>A backup with personal data goes to the wrong provider</td><td>2</td><td>5</td><td>10</td><td>Automatic policy check (Task 4), classification labels</td></tr>
+    <tr><td>Unclear who is responsible during an incident</td><td>3</td><td>4</td><td>12</td><td>A RACI matrix, a joint incident response plan</td></tr>
   </tbody></table></div>
 
   <h3>Independent tasks</h3>
-  <div class="w-quiz" data-title="7. What is the problem?"><script type="application/json">
+  <div class="w-quiz" data-title="7. Where is the problem?"><script type="application/json">
   [{"q":"The P3 partner trusts the ICP, and the ICP trusts the ICP of a foreign university.","o":["Unplanned transitive trust","DDoS","Replikatsiya xatosi","Kvorum buzilishi"],"a":0,"e":"An unauthorized user logged in through the trust chain."},
    {"q":"P2 logs are already deleted (7 days stored) in the incident investigation, while P1 has 90 days.","o":["Inconsistency of inter-provider policies","Side channel attack","Token replay","Rezidentlik buzilishi"],"a":0,"e":"We need a federal minimum logging requirement."},
    {"q":"A key for a brokerage account has been leaked to an open repository on GitHub.","o":["Ability to manage three-party provider resources","Delete only one video","No key is encrypted","Only the price increases"],"a":0,"e":"The broker has access to everything the minimum permissions and keys must be kept in a secret repository."}]
   </script></div>
 
-  <div class="w-py" id="py-5" data-title="8 . Transient trust paths" data-stdin="4\nP1 EduFed\nP3 EduFed\nP3 Ilm\nIlm Xorij" data-rows="18" data-desc="Input: m, then the row A B m directly depends on A B. Calculate a transitive closure (Warshall algorithm). There is no direct but there are pairs (A ≠ B) in the closure BILVOSITA:&gt; Exit in the form of B, ending with Hidden paths: k.">
+  <div class="w-py" id="py-5" data-title="8. Hidden (transitive) trust paths" data-stdin="4\nP1 EduFed\nP3 EduFed\nP3 Ilm\nIlm Xorij" data-rows="18" data-desc="Input: m, then m lines «A B» — A trusts B directly. Compute the transitive closure (Warshall’s algorithm). Print the pairs that are not direct but are in the closure (A ≠ B) in alphabetical order in the form «BILVOSITA: A -&gt; B», and at the end «Yashirin yo‘llar: k».">
   <script type="text/plain" class="kod">
 m = int(input())
 juft = [tuple(input().split()) for _ in range(m)]
@@ -1007,34 +1007,34 @@ for a in tugun:
             k += 1
 print("Yashirin yo‘llar:", k)
   </script></div>
-  <div class="callout note"><span class="ct">Related to parallel computing</span><p>The outer loop (k) of the Warshall algorithm is sequential, but in each k-step all pairs (i, j) are updated independently matrix rows are distributed among processors and considered parallel.</p></div>
+  <div class="callout note"><span class="ct">Connection with parallel computing</span><p>The outer loop of Warshall’s algorithm (k) is sequential, but at each step k all pairs (i, j) are updated independently of one another — the matrix rows are divided among processors and computed in parallel. The trust graph of large federations with thousands of IdPs and services can be analysed this way.</p></div>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Verify only token signature</td><td>Expired, re-purposed, resent tokens will expire</td><td>signed + iss + aud + exp + nonce</td></tr>
-    <tr><td>Get the signature key from the address in the token</td><td>An attacker creates a correctly signed token with their ID</td><td>Keys only from pre-configured metadata</td></tr>
-    <tr><td>Mapping by group name (regardless of IDP)</td><td>Partner organization administrator You also have an administrator</td><td>IdP + group pair, default deny</td></tr>
-    <tr><td>Do not sign the hash manifest</td><td>The attacker replaces the manifest with data</td><td>Signing the manifest or HMAC</td></tr>
-    <tr><td>Assessing trust based on direct relationships only</td><td>Transient paths are used by strangers</td><td>Regular auditing of transitive closure</td></tr>
-    <tr><td>Right to all things at the expense of a broker</td><td>One keystroke the entire federation is manually</td><td>Minimum rights, temporary keys, and private storage</td></tr>
+    <tr><td>Checking only the token signature</td><td>Expired tokens, tokens meant for another service and replayed tokens get through</td><td>signature + iss + aud + exp + nonce</td></tr>
+    <tr><td>Taking the signing key from an address given in the token</td><td>The attacker creates a “correctly signed” token with their own IdP</td><td>Keys only from metadata agreed in advance</td></tr>
+    <tr><td>Mapping by group name (regardless of the IdP)</td><td>An administrator of the partner organisation is an administrator in yours too</td><td>The IdP + group pair, default deny</td></tr>
+    <tr><td>Not signing the hash manifest</td><td>The attacker replaces the manifest along with the data</td><td>Signing the manifest, or HMAC</td></tr>
+    <tr><td>Assessing trust by direct links only</td><td>Outsiders get in through transitive paths</td><td>Auditing the transitive closure regularly</td></tr>
+    <tr><td>Giving the broker’s service account the right to “everything”</td><td>If one key leaks, the whole federation is in the attacker’s hands</td><td>Least privilege, short-lived keys, a secrets vault</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: parallel verification of a large transmission</h3>
-    <p>The backup sent from P1 to P3 is divided into blocks. <b>K</b> Input: K, n number of blocks, then n rows <code>id content expected8</code> (id 1..n, expected8 the first 8 characters of expected hash). <span class="xp">+ 60 XP</span></p>
+    <h3>Boss level: verifying a large transfer in parallel</h3>
+    <p>The backup sent from P1 to P3 is split into blocks. The receiver distributes the blocks among <b>K</b> workers and compares the SHA-256 hash of each with the manifest. Input: K, the number of blocks n, then n lines <code>id mazmun kutilgan8</code> (id is 1..n, kutilgan8 is the first 8 characters of the expected hash). <span class="xp">+60 XP</span></p>
     <ul>
-      <li>The block size is n / K; the i-worker takes consecutive blocks. <code>working i: m block, x error</code>.</li>
-      <li><b>The map:</b> each worker calculates the actual hash of their block and returns errors. <b>Reduce:</b> Combine the results.</li>
-      <li>If it ' s an incorrect block <code>The broken blocks are: id1 , id2 ...</code> (in ascending order), otherwise <code>No blocks are broken</code>.</li>
-      <li><code>Ildiz: …</code> all blocks <b>is valid</b> SHA-256 hash, first 16 characters of the line where hashes are connected in id order (acceptance trace for comparison at next audit).</li>
-      <li>Last row: <code>Extension accepted</code> or <code>Extension rejected: Request block k again</code>.</li>
+      <li>The chunk size is ⌈n / K⌉; worker i takes consecutive blocks. For each worker print <code>ishchi i: m blok, x xato</code>.</li>
+      <li><b>Map:</b> each worker computes the actual hashes of its blocks and returns the errors. <b>Reduce:</b> merge the results.</li>
+      <li>If there are bad blocks, print <code>Buzilgan bloklar: id1 id2 …</code> (in ascending order), otherwise <code>Buzilgan bloklar yo‘q</code>.</li>
+      <li><code>Ildiz: …</code> — the first 16 characters of the SHA-256 hash of the string obtained by concatenating the <b>actual</b> hashes of all blocks in id order (a fingerprint of what was received — for comparison at the next audit).</li>
+      <li>Last line: <code>Uzatma qabul qilindi</code> or <code>Uzatma rad etildi: k blok qayta so‘ralsin</code>.</li>
     </ul>
-    <div class="w-py" id="py-6" data-title="Parallel integrity checking" data-stdin="3\n6\n1 talabalar aa7488da\n2 BAHOLAR 3e5b8478\n3 jadval 3034381d\n4 fayllar 00000000\n5 loglar 7a6d672b\n6 arxiv 93112796" data-rows="26">
+    <div class="w-py" id="py-6" data-title="Parallel integrity check" data-stdin="3\n6\n1 talabalar aa7488da\n2 BAHOLAR 3e5b8478\n3 jadval 3034381d\n4 fayllar 00000000\n5 loglar 7a6d672b\n6 arxiv 93112796" data-rows="26">
     <script type="text/plain" class="kod">
 import hashlib, math
 K = int(input())
@@ -1094,7 +1094,7 @@ if buzilgan:
 else:
     print("Uzatma qabul qilindi")
     </script></div>
-    <p><b>The discussion:</b> the blocks are hashed independently, so with K workers the hashing portion is accelerated by about K times; but the disk read and network speed can be consecutively tor knot (Amdal's law). Why do we have to wait for all the workers to finish in order to compute a root? In a Merkle tree (Lecture 8) is it possible to arrange the roots parallel across the tree?</p>
+    <p><b>Discussion:</b> the blocks are hashed independently, so with K workers the hashing part speeds up about K times; however, disk reads and network speed may remain a sequential bottleneck (Amdal’s law). Why must you wait for all workers to finish before computing the root? In a Merkle tree (Lecture 8), can the root also be assembled in parallel up the tree?</p>
   </div>
 </section>
 
@@ -1112,43 +1112,43 @@ else:
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Count the main components of a federated cloud and the connections between them.</summary><p>The IDP, service providers (SP/RP), the broker, metadata, KMS/HSM, inter-provider channels, SIEM; connections trust, data flow, control channel.</p></details>
-    <details class="qa"><summary>What's the difference between SAML and OIDC?</summary><p>SAML XML assertion and signature, corporate SSO; OIDC JWT ID token on OAuth 2.0, web and mobile apps.</p></details>
-    <details class="qa"><summary>What claims are mandatory checks on the federal token, and why?</summary><p>Signature (not broken), iss (trustee), aud (for this service), exp (expired), nonce/jti (not used again).</p></details>
-    <details class="qa"><summary>How is integrity ensured in inter-provider transmission?</summary><p>Manifest the hashes of each file/block, sign the manifest, re-hash it at reception and compare; re-ask for broken blocks.</p></details>
-    <details class="qa"><summary>What are the rules for a disclosure policy?</summary><p>By classification: encryption requirement, residency (personal data only in the country), provider trust level, allowed routes.</p></details>
-    <details class="qa"><summary>What privileges will an error in mapping attributes lead to?</summary><p>If the group name becomes a role on any IdP, then either your friend's or someone else's admin group on an IdP will be your admin.</p></details>
-    <details class="qa"><summary>What is transitive trust, and how do you define it?</summary><p>Unplanned trust across the chain; calculate the transitive closure (Warshall) of a trust graph to find pairs that are not directly.</p></details>
-    <details class="qa"><summary>In parallel testing of a large transmission, which parts are paralleled and which are not?</summary><p>Block hashing parallel; read/grid from disk, combine the results and calculate root hash sequentially or partially parallel.</p></details>
+    <details class="qa"><summary>List the main components of a federated cloud and the connections between them.</summary><p>IdP, service providers (SP/RP), broker, metadata, KMS/HSM, channels between providers, SIEM; connections — trust (identity), data flow, control channel.</p></details>
+    <details class="qa"><summary>What is the difference between SAML and OIDC?</summary><p>SAML — XML assertions and XML signatures, corporate SSO; OIDC — a JWT ID token on top of OAuth 2.0, web and mobile applications.</p></details>
+    <details class="qa"><summary>Which claims must be checked in a federated token, and why?</summary><p>Signature (not tampered with), iss (trusted issuer), aud (for this service), exp (validity period), nonce/jti (not reused).</p></details>
+    <details class="qa"><summary>How is integrity ensured in a transfer between providers?</summary><p>A manifest of file/block hashes, signing the manifest, rehashing and comparing on receipt; requesting damaged blocks again.</p></details>
+    <details class="qa"><summary>Which rules does a data transfer policy contain?</summary><p>By classification: the encryption requirement, residency (personal data only within the country), the provider’s trust level, permitted directions.</p></details>
+    <details class="qa"><summary>What privilege escalation does a mistake in attribute mapping lead to?</summary><p>If a group name becomes a role regardless of the IdP, an “admin” group in a partner or foreign IdP becomes admin in your system.</p></details>
+    <details class="qa"><summary>What is transitive trust and how do you detect it?</summary><p>Unplanned trust through a chain; compute the transitive closure of the trust graph (Warshall) and find the pairs that are not direct.</p></details>
+    <details class="qa"><summary>When a large transfer is verified in parallel, which parts are parallelised and which are not?</summary><p>Hashing the blocks is parallel; disk reads/network, merging the results and computing the root hash are sequential or only partly parallel.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program (8 hours): <b>Data exchange and resource allocation in distributed systems</b>.</p>
-  <p>In conjunction with this exercise, do the following: (1) outline a schema of components and trust/data streams for your federation option; (2) write a classification and transmission policy for at least 6 data streams and test it against Task 4 software; (3) develop rules for token testing and attribute mapping. (4) evaluate hidden paths by computing the transitive closure of a confidence graph; (5) <b>part of the exchange of information:</b> Create a scheme for dividing the large transmission into K parallel streams (block size, manifest, redirection of broken blocks, channel speed limit) and install Boss level software on your computer <code>concurrent.futures</code> Run a real parallel with K = 1, 2, 4 and measure the time for K = 1, 2, 4.</p>
-  <div class="w-variant" data-title="Individual assignment: the federation"><script type="application/json">
+  <p>Independent study topic from the course syllabus (8 hours): <b>“Data exchange and resource allocation in distributed systems”</b>.</p>
+  <p>Complete the following in connection with this practical: (1) for the federation in your variant, draw a diagram of the components and the trust/data flows; (2) write a classification and transfer policy for at least 6 data flows and check it with the program from Task 4; (3) develop rules for token verification and attribute mapping; (4) compute the transitive closure of the trust graph and assess the hidden paths; (5) <b>data exchange part:</b> design a scheme for splitting a large transfer into K parallel streams (block size, manifest, resending damaged blocks, channel speed limit), run the Boss level program truly in parallel on your computer with <code>concurrent.futures</code> and measure the time for K = 1, 2, 4.</p>
+  <div class="w-variant" data-title="Individual assignment: a federation"><script type="application/json">
   ["Federation of medical institutions (hospitals, laboratories and insurance)","Interbank payment and exchange of KYC data","GPU-Cluster Federation of Universities and scientific centers","Portal of state services and departmental systems","Logistics: carriers, warehouses and customs","Urban transport: payment operator, cameras and dispatchers","E-commerce: marketplays, payment systems and delivery","Energy: producer, network operator and billing","Roaming and SMS-shutdown exchange of telecom operators","Education: schools, test centers, ministry analytics","Insurance companies and automobile services","Tourism: hotels, airlines and booking services"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Schema of federation, trust and information flows</td><td>1</td></tr>
-    <tr><td>Extension policy, token verification and mapping rules (software-checked)</td><td>1,5</td></tr>
-    <tr><td>Transient trust analysis and the register of problems</td><td>1</td></tr>
-    <tr><td>Parallel transmission scheme and measurement results, estimated by Amdal</td><td>1,5</td></tr>
+    <tr><td>Federation diagram, trust and data flows</td><td>1</td></tr>
+    <tr><td>Transfer policy, token verification and mapping rules (checked with a program)</td><td>1,5</td></tr>
+    <tr><td>Transitive trust analysis and problem register</td><td>1</td></tr>
+    <tr><td>Parallel transfer scheme and measurement results, Amdahl estimate</td><td>1,5</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>The map</b>The ISP, the providers, the brokers, the keys, the channels, SIEM and the trust and data flows between them.</div>
-    <div><b>Extended</b>Classification → policy → encryption (BYOK/HYOK) → signed hash manifesto → log.</div>
-    <div><b>The Token</b>Signature + iss + aud + exp + nonce if one is dropped, a hole in the federation.</div>
-    <div><b>Mapping</b>By the pair of role IdP + group, default deny.</div>
-    <div><b>Transient trust</b>Closing a trust graph opens up hidden paths.</div>
-    <div><b>Convergence points</b>The problems are among providers: policy inconsistency, brokers' rights, uncertainty about liability.</div>
-    <div><b>Parallel checking</b>The blocks are hashed independently; the merge and root reduce stages.</div>
+    <div><b>Map</b>IdP, providers, broker, keys, channels, SIEM — and the trust and data flows between them.</div>
+    <div><b>Transfer</b>Classification → policy → encryption (BYOK/HYOK) → signed hash manifest → log.</div>
+    <div><b>Token</b>signature + iss + aud + exp + nonce — leave one out and there is a hole in the federation.</div>
+    <div><b>Mapping</b>Roles by the IdP + group pair, default deny.</div>
+    <div><b>Transitive trust</b>The closure of the trust graph reveals hidden paths.</div>
+    <div><b>Junction points</b>Problems lie between providers: mismatched policies, broker privileges, unclear responsibility.</div>
+    <div><b>Parallel verification</b>Blocks are hashed independently; merging and the root are the reduce stage.</div>
   </div>
 </section>
 <section class="final" id="natija">

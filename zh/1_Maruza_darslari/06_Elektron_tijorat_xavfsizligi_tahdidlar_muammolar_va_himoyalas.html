@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "pth", "title": "电子商务安全：威胁、问题与防护方法", "lead": "按下“购买”按钮后的一秒内会发生几十件事：检查购物车、银行卡数据变成令牌、银行索要短信验证码、商店收到签名消息。在这条链条的任何环节都可能“潜伏”着诈骗者。本讲你将学习<b>电子商务架构</b>、其特有的威胁（盗刷卡、账户接管、网页盗刷脚本、机器人）、<b>支付与密码的保护</b>以及安全软件的<b>生命周期</b>。在模拟器中，你将计算数千块GPU同时运算要多久能找出密码，亲眼看到为什么需要bcrypt和Argon2。", "duration": "2 个学时（80 分钟）", "goals": ["解释电子商务系统的特性和多层架构 （前台，API，支付，数据）", "您可以对电子商务特有的威胁进行分类 （如卡丁，ATO，凭证填充，网络皮，机器人和促销滥用）", "解释卡支付的参与者，代币化，3D Secure和PCI DSS的作用", "您可以编写应用程序来检查Luhn算法和HMAC签名的支付数据完整性", "通过计算 GPU 的并行密码选择速度，您可以选择正确的存储密码算法", "您可以逐步使用安全生命周期模型 （Secure SDLC）"], "plan": ["电子商务的概念，其主要特征和架构", "在电子商务系统中出现的安全威胁和问题", "确保电子支付，用户数据和交易的安全", "电子商务安全的方法和安全生命周期模型"], "file": "06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "pth", "title": "电子商务安全：威胁、问题与防护方法", "lead": "按下“购买”按钮后的一秒内会发生几十件事：检查购物车、银行卡数据变成令牌、银行索要短信验证码、商店收到签名消息。在这条链条的任何环节都可能“潜伏”着诈骗者。本讲你将学习<b>电子商务架构</b>、其特有的威胁（盗刷卡、账户接管、网页盗刷脚本、机器人）、<b>支付与密码的保护</b>以及安全软件的<b>生命周期</b>。在模拟器中，你将计算数千块GPU同时运算要多久能找出密码，亲眼看到为什么需要bcrypt和Argon2。", "duration": "2 个学时（80 分钟）", "goals": ["解释电子商务系统的特点及其多层架构（前端、API、支付、数据）", "对电子商务特有的威胁进行分类（盗卡测试、ATO、撞库、网页侧录、机器人与促销滥用）", "解释银行卡支付的参与方以及令牌化、3-D Secure 和 PCI DSS 的作用", "编写用 Luhn 算法和 HMAC 签名校验支付数据完整性的程序", "计算 GPU 上并行破解口令的速度，并为口令存储选择正确的算法", "分阶段应用安全生命周期模型（Secure SDLC）"], "plan": ["电子商务的概念、主要特点与架构", "电子商务系统中出现的安全威胁与问题", "保障电子支付、用户数据和交易的安全", "电子商务安全保障方法与安全生命周期模型"], "file": "06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -642,13 +642,13 @@ code{color:var(--accent)}
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>解释电子商务系统的特性和多层架构 （前台，API，支付，数据）</li><li>您可以对电子商务特有的威胁进行分类 （如卡丁，ATO，凭证填充，网络皮，机器人和促销滥用）</li><li>解释卡支付的参与者，代币化，3D Secure和PCI DSS的作用</li><li>您可以编写应用程序来检查Luhn算法和HMAC签名的支付数据完整性</li><li>通过计算 GPU 的并行密码选择速度，您可以选择正确的存储密码算法</li><li>您可以逐步使用安全生命周期模型 （Secure SDLC）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>电子商务的概念，其主要特征和架构</li><li>在电子商务系统中出现的安全威胁和问题</li><li>确保电子支付，用户数据和交易的安全</li><li>电子商务安全的方法和安全生命周期模型</li></ol></div></div><div class="pyto"><p>问题不在于"你有吗？"而是"你的密码库是否会被设计出来. <b>一个攻击者能用上千个GPU来破解密码吗？</b> 这取决于你的算法.</p></div></section>
-<div class="hook"><b class="q">为什么商店不应该知道你的密码？</b><p>如果在线商店存储密码是开放式的，或者使用快速哈希 （MD5，简单 SHA-256），那么数据库漏洞发生的那一天，攻击者每秒就会在一个现代视频卡上测试数十亿个选项. 视频卡上的数千个核心 - 最强大的并行计算工具 - 在这里发挥了攻击者的作用. 正确选择的秒哈希几乎可以消除这种优势，今天我们将用数字来证明这一点.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释电子商务系统的特点及其多层架构（前端、API、支付、数据）</li><li>对电子商务特有的威胁进行分类（盗卡测试、ATO、撞库、网页侧录、机器人与促销滥用）</li><li>解释银行卡支付的参与方以及令牌化、3-D Secure 和 PCI DSS 的作用</li><li>编写用 Luhn 算法和 HMAC 签名校验支付数据完整性的程序</li><li>计算 GPU 上并行破解口令的速度，并为口令存储选择正确的算法</li><li>分阶段应用安全生命周期模型（Secure SDLC）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>电子商务的概念、主要特点与架构</li><li>电子商务系统中出现的安全威胁与问题</li><li>保障电子支付、用户数据和交易的安全</li><li>电子商务安全保障方法与安全生命周期模型</li></ol></div></div><div class="pyto"><p>设计时要假定口令数据库总有一天会泄露。那时问题不是“泄露了吗？”，而是<b>“攻击者即使拥有成千上万块 GPU，能找出口令吗？”</b>。答案取决于你选用的算法。</p></div></section>
+<div class="hook"><b class="q">为什么商店不应该知道你的口令？</b><p>如果网店以明文或快速哈希（MD5、普通 SHA-256）保存口令，那么在数据库泄露当天，攻击者用一块现代显卡每秒就能尝试数十亿个候选口令。显卡的成千上万个核心——并行计算最强大的武器——在这里站在攻击者一边。而选对了“慢”哈希，几乎能抵消这一优势。今天我们就用数字来证明。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <p class="lead-p">首先，请记住这个词的意思，然后点击查看.</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"电子商务（e-commerce）","d":"通过电子网络销售和购买商品和服务，包括目录，订单，支付和交货管理."},
    {"t":"支付网关（payment gateway）","d":"这是一个服务，可以在商店和银行/支付系统之间安全地传输卡片或钱包."},
@@ -665,35 +665,35 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="电子商务架构" data-sub="主题 6.1">
-  <h2>电子商务的概念，其主要特征和架构</h2>
-  <p class="lead-p">在第3讲中，我们讨论了电子商务. <b>电子商务</b>让我们仔细看一下：从目录到付款的过程，以及安全在每个步骤中的作用.</p>
+  <h2>电子商务的概念、主要特点与架构</h2>
+  <p class="lead-p">第3讲中我们从整体上了解了电子商务活动。现在更仔细地看看其中“离钱最近”的部分——<b>电子商务交易</b>：从商品目录到支付的路径，以及每一步的安全任务。</p>
 
-  <div class="callout def"><span class="ct">定义</span><p><strong>电子商务</strong> 通过互联网和其他电子网络购买和销售商品和服务的活动：展示产品，接收订单，支付，管理交货和提供服务.</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>电子商务</strong>是通过互联网及其他电子网络买卖商品和服务的活动：展示商品、接收订单、处理支付、管理配送并提供服务。</p></div>
 
   <h3>主要特点</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">24/7</div><h4>不连续性</h4><p>这家商店是24小时开放的，每一分钟就会有销售损失.</p></div>
-    <div class="feature"><div class="ic">∞</div><h4>规模</h4><p>一个网站服务于整个国家 （和世界），股票的负载急剧上升.</p></div>
-    <div class="feature"><div class="ic">UZS</div><h4>现金流</h4><p>每一笔交易都是金融交易，因此成为骗子的目标.</p></div>
-    <div class="feature"><div class="ic">ID</div><h4>个人信息</h4><p>姓名，电话，地址和购物记录都是法律要求的.</p></div>
-    <div class="feature"><div class="ic">API</div><h4>集成</h4><p>支付，交付，短信和分析都是外部服务与信任的边界.</p></div>
-    <div class="feature"><div class="ic">∥</div><h4>分布式</h4><p>微服务和多台服务器：同时处理数千个任务.</p></div>
+    <div class="feature"><div class="ic">24/7</div><h4>连续性</h4><p>商店昼夜营业——每停机一分钟都是销售损失。</p></div>
+    <div class="feature"><div class="ic">∞</div><h4>规模</h4><p>一个网站服务全国（乃至全世界），促销期间负载急剧上升。</p></div>
+    <div class="feature"><div class="ic">UZS</div><h4>资金流</h4><p>每一次操作都是一笔金融交易，因而是欺诈者的目标。</p></div>
+    <div class="feature"><div class="ic">ID</div><h4>个人数据</h4><p>姓名、电话、地址、购买记录——法律要求对其加以保护。</p></div>
+    <div class="feature"><div class="ic">API</div><h4>集成</h4><p>支付、配送、短信、分析——每一项都是外部服务，也是一条信任边界。</p></div>
+    <div class="feature"><div class="ic">∥</div><h4>分布式</h4><p>微服务与多台服务器：同一时刻数千个订单并行处理。</p></div>
   </div>
 
-  <h3>层架构和支付参与者</h3>
+  <h3>分层架构与支付参与方</h3>
   <figure class="fig">
-    <svg viewBox="0 0 720 250" role="img" aria-label="卡支付参与者和信息流">
+    <svg viewBox="0 0 720 250" role="img" aria-label="银行卡支付的参与方与数据流">
       <defs><marker id="m06-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
       <g font-family="JetBrains Mono, monospace" font-size="11.5" text-anchor="middle">
-        <rect x="8" y="95" width="92" height="56" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="54" y="119" fill="#E6F4EF">买家</text><text x="54" y="137" fill="#A6C3BA" font-size="10">浏览器/应用程序</text>
-        <rect x="130" y="95" width="100" height="56" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="180" y="119" fill="#E6F4EF">商店</text><text x="180" y="137" fill="#A6C3BA" font-size="10">在前方 + API</text>
-        <rect x="262" y="95" width="104" height="56" rx="10" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="314" y="119" fill="#E6F4EF">支付网关</text><text x="314" y="137" fill="#A6C3BA" font-size="10">标记， 3DS</text>
-        <rect x="398" y="95" width="92" height="56" rx="10" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="444" y="119" fill="#E6F4EF">一个方形</text><text x="444" y="137" fill="#A6C3BA" font-size="10">商店银行</text>
-        <rect x="522" y="95" width="92" height="56" rx="10" fill="rgba(251,191,36,.14)" stroke="#FBBF24"/><text x="568" y="119" fill="#E6F4EF">地图系统</text><text x="568" y="137" fill="#A6C3BA" font-size="10">protsessing</text>
-        <rect x="630" y="95" width="84" height="56" rx="10" fill="rgba(251,191,36,.14)" stroke="#FBBF24"/><text x="672" y="119" fill="#E6F4EF">发行人</text><text x="672" y="137" fill="#A6C3BA" font-size="10">买家银行</text>
+        <rect x="8" y="95" width="92" height="56" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="54" y="119" fill="#E6F4EF">买家</text><text x="54" y="137" fill="#A6C3BA" font-size="10">浏览器/应用</text>
+        <rect x="130" y="95" width="100" height="56" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="180" y="119" fill="#E6F4EF">商店</text><text x="180" y="137" fill="#A6C3BA" font-size="10">前端 + API</text>
+        <rect x="262" y="95" width="104" height="56" rx="10" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="314" y="119" fill="#E6F4EF">支付网关</text><text x="314" y="137" fill="#A6C3BA" font-size="10">令牌、3DS</text>
+        <rect x="398" y="95" width="92" height="56" rx="10" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="444" y="119" fill="#E6F4EF">收单机构</text><text x="444" y="137" fill="#A6C3BA" font-size="10">商户的银行</text>
+        <rect x="522" y="95" width="92" height="56" rx="10" fill="rgba(251,191,36,.14)" stroke="#FBBF24"/><text x="568" y="119" fill="#E6F4EF">卡组织</text><text x="568" y="137" fill="#A6C3BA" font-size="10">protsessing</text>
+        <rect x="630" y="95" width="84" height="56" rx="10" fill="rgba(251,191,36,.14)" stroke="#FBBF24"/><text x="672" y="119" fill="#E6F4EF">发卡行</text><text x="672" y="137" fill="#A6C3BA" font-size="10">买家的银行</text>
         <text x="115" y="88" fill="#A6C3BA" font-size="10">TLS</text><text x="246" y="88" fill="#A6C3BA" font-size="10">token</text><text x="382" y="88" fill="#A6C3BA" font-size="10">授权请求</text>
-        <text x="360" y="225" fill="#FB7185" font-size="11">3-D Secure：发行人直接向购买者请求确认 （SMS-code / 附件）</text>
-        <text x="250" y="40" fill="#22E3A0" font-size="11">结果： HMAC 签名的 webhook → 商店</text>
+        <text x="360" y="225" fill="#FB7185" font-size="11">3-D Secure：发卡行直接向买家请求确认（短信验证码/应用）</text>
+        <text x="250" y="40" fill="#22E3A0" font-size="11">结果：经 HMAC 签名的 webhook → 商店</text>
       </g>
       <g stroke="#7FA89C" stroke-width="1.6" fill="none" marker-end="url(#m06-ar)">
         <path d="M100 123H128"/><path d="M230 123H260"/><path d="M366 123H396"/><path d="M490 123H520"/><path d="M614 123H628"/>
@@ -701,15 +701,15 @@ code{color:var(--accent)}
         <path d="M314 95C314 50 190 50 182 93" stroke="#22E3A0"/>
       </g>
     </svg>
-    <figcaption><b>图 6.1 这里</b> 卡支付链 （通用化）：商店不会存储卡号，而会以签名邮件的方式获取结果</figcaption>
+    <figcaption><b>图6.1</b> 银行卡支付链路（概括示意）：商店自身不保存卡号，支付结果以签名消息的形式接收</figcaption>
   </figure>
-  <div class="table-wrap"><div class="cap">表6.1 架构层和安全功能</div>
+  <div class="table-wrap"><div class="cap">表6.1 架构层次与安全任务</div>
   <table><thead><tr><th>层</th><th>组件</th><th>主要安全任务</th></tr></thead><tbody>
-    <tr><td>呈现 （前）</td><td>网站，移动应用程序，CDN</td><td>TLS，内容安全政策 （CSP），脚本完整性，机过器</td></tr>
-    <tr><td>业务逻辑 （API）</td><td>目录，购物篮，订单，促销，用户服务</td><td>认证，授权，输入验证，限制请求频率</td></tr>
-    <tr><td>支付</td><td>门，3DS，一个Webhook接收器</td><td>代币化，签名检查，idempotent性，PCI GSS的要求</td></tr>
-    <tr><td>数据</td><td>数据库，缓存，文件存储，备份</td><td>加密，密码配置，访问权限和备份</td></tr>
-    <tr><td>监控</td><td>日志，SIEM，反欺诈系统</td><td>实时并行检测异常</td></tr>
+    <tr><td>表示层（前端）</td><td>网站、移动应用、CDN</td><td>TLS、内容安全策略（CSP）、脚本完整性、机器人过滤</td></tr>
+    <tr><td>业务逻辑（API）</td><td>目录、购物车、订单、促销、用户服务</td><td>身份认证、授权、输入校验、请求速率限制</td></tr>
+    <tr><td>支付</td><td>网关、3DS、webhook 接收端</td><td>令牌化、签名验证、幂等性、PCI DSS 要求</td></tr>
+    <tr><td>数据</td><td>数据库、缓存、文件存储、备份</td><td>加密、口令哈希、访问权限、备份</td></tr>
+    <tr><td>监控</td><td>日志、SIEM、反欺诈系统</td><td>实时并行检测异常</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="快速检测：主题 6.1"><script type="application/json">
   [{"s":"发行银行就是发行人.","a":true,"e":"这家银行与商店合作."},
@@ -718,44 +718,44 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="威胁和挑战" data-sub="主题 6.2">
-  <h2>在电子商务系统中出现的安全威胁和问题</h2>
+<section class="sec" data-toc="威胁与问题" data-sub="主题 6.2">
+  <h2>电子商务系统中出现的安全威胁与问题</h2>
   <p class="lead-p">第3讲中的常见攻击（phishing、malware、ransomware）同样威胁电子商务。但网上交易有其特有的“产业化”欺诈类型——它们常常非法利用合法功能。</p>
 
-  <div class="table-wrap"><div class="cap">表6.2 . 电子商务特有的威胁</div>
-  <table><thead><tr><th>威胁</th><th>如何工作</th><th>平行作用</th><th>基本防护</th></tr></thead><tbody>
-    <tr><td><b>凭证填充</b></td><td>使用来自其他网站的登录密码进行大众登录</td><td>尸网络试图通过数千个IP并行</td><td>MFA，检查错误的密码，发现机器人，限制尝试</td></tr>
-    <tr><td><b>获得账户 （ATO）</b></td><td>存入账户中的奖金，保存的卡片，使用地址</td><td>—</td><td>在新设备上进行额外的验证，会话监控</td></tr>
-    <tr><td><b>编辑</b></td><td>通过小额支付测试被盗卡</td><td>并行测试多个卡</td><td>3-D Secure，速度限制和欺诈评分</td></tr>
-    <tr><td><b>网页浏览</b> （使用Magecart的方式）</td><td>恶意JavaScript被添加到支付页面，窃取卡的数据</td><td>—</td><td>CSP，脚本整合性 （SRI），外部脚本控制，网关支付页面</td></tr>
-    <tr><td><b>机器人和skalping</b></td><td>机器人以秒数购买受限商品</td><td>数千个并行查询</td><td>机器人管理，排队系统，一个账户限制</td></tr>
-    <tr><td><b>滥用促销活动和奖金</b></td><td>通过多个假账户获得新用户奖金</td><td>自动登录</td><td>设备指纹，电话验证，商业规则</td></tr>
-    <tr><td><b>价格/数量操纵</b></td><td>变更的价格或数量 （−1个！）</td><td>—</td><td>仅在服务器上计算价格，检查输入</td></tr>
-    <tr><td><b>赛事状态 （race condition）</b></td><td>通过并行请求同时使用同一个促销或平衡</td><td>平行查询 攻击本身</td><td>交易，锁定和权威钥匙</td></tr>
+  <div class="table-wrap"><div class="cap">表6.2 电子商务特有的威胁</div>
+  <table><thead><tr><th>威胁</th><th>工作原理</th><th>并行性的作用</th><th>基本防护</th></tr></thead><tbody>
+    <tr><td><b>撞库（credential stuffing）</b></td><td>用其他网站泄露的账号口令批量登录</td><td>僵尸网络从数千个 IP 并行尝试</td><td>MFA、检查已泄露口令、机器人检测、限制尝试次数</td></tr>
+    <tr><td><b>账户接管（ATO）</b></td><td>盗用被入侵账户中的积分、已保存的卡和地址</td><td>—</td><td>新设备登录时追加验证、会话监控</td></tr>
+    <tr><td><b>盗卡测试（carding）</b></td><td>用小额支付测试盗来的银行卡</td><td>大量卡片被并行测试</td><td>3-D Secure、速率限制、欺诈评分</td></tr>
+    <tr><td><b>网页侧录</b>（Magecart 手法）</td><td>在支付页面植入恶意 JavaScript，窃取银行卡数据</td><td>—</td><td>CSP、脚本完整性（SRI）、管控外部脚本、将支付页面交给网关</td></tr>
+    <tr><td><b>机器人与“黄牛抢购”</b></td><td>机器人在几秒内抢光限量商品</td><td>数千个并行请求</td><td>机器人管理、排队系统、单账户限购</td></tr>
+    <tr><td><b>促销与奖励滥用</b></td><td>用大量虚假账户领取“新用户”奖励</td><td>自动化注册</td><td>设备指纹、手机验证、业务规则</td></tr>
+    <tr><td><b>价格/数量篡改</b></td><td>篡改请求中的价格或数量（−1件！）</td><td>—</td><td>价格仅在服务器端计算、校验输入</td></tr>
+    <tr><td><b>竞态条件（race condition）</b></td><td>用同时发出的并行请求把一个优惠码或一笔余额使用两次</td><td>并行请求本身就是攻击</td><td>事务、锁、幂等键</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">平行是双面的剑</span><p>竞赛状态 （race condition） 是平行编程的经典错误.如果服务器没有核对"是否有足够的平衡？"和"脱离平衡"，那么同时发送的 10 个请求都可能通过检查. 这是一个关于自主学习中的问题，它涉及到 "流域，线程和管理". 这与"同步方法"有关，并将在实践课程6中在模拟器上展示.</p></div>
+  <div class="callout warn"><span class="ct">并行是一把双刃剑</span><p>竞态条件是并行编程的经典错误。如果服务器没有把“余额是否足够？”的检查和“从余额扣款”的操作原子地执行，同时发出的10个请求可能全部通过检查。该主题与自主学习主题“进程、线程及其管理。同步方法”直接相关，并将在实践课6中用模拟器演示。</p></div>
 
-  <div class="w-quiz" data-title="找到适合情况的威胁"><script type="application/json">
+  <div class="w-quiz" data-title="找出与情境对应的威胁"><script type="application/json">
   [{"q":"在一个小时内，有3000个不同的卡片向我发送了1000苏姆的赎金申请.","o":["Karding","Veb-skimming","Promo suiiste’moli","Ransomware"],"a":0,"e":"卡的标志是为了测试一张小额卡的活力."},
    {"q":"商店的支付页面发现了分析脚本被修改，将卡片空间值传送到未知域.","o":["Veb-skimming","Credential stuffing","DDoS","Narx manipulyatsiyasi"],"a":0,"e":"这是一个带入前层的恶意JS  Magecart式攻击."},
    {"q":"从不同的IP来尝试登录，每次都会有不同的登录方式，成功率很小，但不等于零.","o":["Credential stuffing","Karding","Skalping","SQL in’ektsiya"],"a":0,"e":"破解的密码是因为用户在其他网站重复使用了密码."}]
   </script></div>
 </section>
 
-<section class="sec" data-toc="支付和数据安全" data-sub="主题 6.3">
-  <h2>确保电子支付，用户数据和交易的安全</h2>
-  <p class="lead-p">我们保护三个目标： <b>付款信息</b> （卡片，钱包） <b>用户信息</b> （密码，个人信息） 和 <b>一个交易</b> 这就是我们所说的"不重复".</p>
+<section class="sec" data-toc="支付与数据安全" data-sub="主题 6.3">
+  <h2>保障电子支付、用户数据和交易的安全</h2>
+  <p class="lead-p">我们要保护三个对象：<b>支付数据</b>（银行卡、钱包）、<b>用户数据</b>（口令、个人数据）和<b>交易</b>（金额、状态、不可重复）。</p>
 
-  <h3>1. 支付信息</h3>
+  <h3>1. 支付数据</h3>
   <ul>
-    <li><b>TLS</b> 在所有页面和API中; HSTS是强制性的.</li>
-    <li><b>代币化</b> 卡的号码保留在支付公司，而商店则使用代币.</li>
-    <li><b>3D 安全</b> 直接认证发行人的买家;大大降低了卡的效率.</li>
-    <li><b>在PCI DSS中</b> 对处理卡数据的要求：网络细分，加密，访问控制，日志登录，定期检查.对于一个不接受卡数据的商店来说，需求范围更为狭窄.</li>
+    <li><b>TLS</b>——用于所有页面和 API；通过 HSTS 强制启用。</li>
+    <li><b>令牌化</b>——卡号留在支付服务商处，商店只使用令牌。</li>
+    <li><b>3-D Secure</b>——由发卡行直接验证买家；使盗卡测试的成功率大幅下降。</li>
+    <li><b>PCI DSS</b>——针对处理银行卡数据者的要求：网络分段、加密、访问控制、日志记录、定期检查。对于自身不接收卡数据的商店，要求范围要小得多。</li>
   </ul>
-  <p>快速捕捉输入的卡号中的随机错误 （单个数字被写错或两个相邻数字交换） <b>卢恩的算法</b> 这不是一个安全工具，而是用来验证输入的正确性.</p>
-  <div class="callout def"><span class="ct">卢恩的算法</span><p>从右到左：每第二个数字加倍;如果结果大于9，则减去9. 如果所有数字的总和被10除以，那么是正确的. 例如，试验号码 <code>4111 1111 1111 1111</code> 通过检查.</p></div>
-  <div class="w-py" id="py-1" data-title="任务：卢恩检查" data-stdin="4111 1111 1111 1111" data-rows="16" data-desc="输入卡号 （可能有空格）.删除空格后，行只包含数字，长度为1319且通过卢恩检查时是 对，否则是 不正确.">
+  <p>为了快速发现输入卡号时的偶然错误（某一位数字输错或相邻两位颠倒），银行卡号使用基于 <b>Luhn 算法</b>的校验位。它不是安全手段，而是输入正确性检查——但每个支付表单都有它。</p>
+  <div class="callout def"><span class="ct">Luhn 算法</span><p>从右向左：每隔一位数字乘以2；若结果大于9，则减去9。如果所有数字之和能被10整除，卡号就是有效的。例如，测试卡号 <code>4111 1111 1111 1111</code> 能通过校验。</p></div>
+  <div class="w-py" id="py-1" data-title="任务：Luhn 校验" data-stdin="4111 1111 1111 1111" data-rows="16" data-desc="输入一个卡号（可能含有空格）。去掉空格后，如果字符串只由数字组成、长度为13–19且通过 Luhn 校验，则输出“To‘g‘ri”，否则输出“Noto‘g‘ri”。">
   <script type="text/plain" class="kod">
 s = input().replace(" ", "")
 # 1) faqat raqammi va uzunligi 13..19 mi?
@@ -778,9 +778,9 @@ else:
     print("To‘g‘ri" if jami % 10 == 0 else "Noto‘g‘ri")
   </script></div>
 
-  <h3>2. 交易完整性：签名的webhook</h3>
-  <p>付款完成后，服务提供商会发送一个消息 （webhook），告诉店铺"订单1001已付款".如果店铺不检查这个信息，攻击者可以发送这样的请求，把商品变成免费的. 防护 <b>在HMAC-SHA256中</b> 签名：提供商和商店共享密钥;提供商从消息体中计算出签名，而商店也会这样做.</p>
-  <div class="w-py" id="py-2" data-title="任务：验证 webhook 的签名" data-stdin="k2\nok\n2ce93aed042803591f155c9e98b8933f29e03787b09933b9d9814dcfc0ca31c5" data-rows="14" data-desc="三行：密钥，消息体和来自的签名 （可能是大小写）. 计算HMAC-SHA256，如果匹配的话输出&quot;真实签名&quot;，否则输出&quot;假签名&quot;. 使用 hmac.compare_digest进行对比.">
+  <h3>2. 交易完整性：签名 webhook</h3>
+  <p>支付完成后，服务商会向商店发送一条“订单1001已支付”的消息（webhook）。如果商店不验证这条消息，攻击者就可以自己发送这样的请求，让商品免费变成“已支付”。防护手段是 <b>HMAC-SHA256</b> 签名：服务商与商店拥有共享密钥；服务商根据消息正文计算签名，商店用同样方式计算后进行比对。</p>
+  <div class="w-py" id="py-2" data-title="任务：验证 webhook 签名" data-stdin="k2\nok\n2ce93aed042803591f155c9e98b8933f29e03787b09933b9d9814dcfc0ca31c5" data-rows="14" data-desc="三行输入：密钥、消息正文、收到的签名（十六进制，字母大小写均可）。计算 HMAC-SHA256，若一致则输出“Imzo to‘g‘ri”，否则输出“Imzo soxta”。比较时请使用 hmac.compare_digest。">
   <script type="text/plain" class="kod">
 import hmac, hashlib
 kalit = input()
@@ -797,10 +797,10 @@ imzo = input().strip().lower()
 hisob = hmac.new(kalit.encode(), tana.encode(), hashlib.sha256).hexdigest()
 print("Imzo to‘g‘ri" if hmac.compare_digest(hisob, imzo) else "Imzo soxta")
   </script></div>
-  <div class="callout tip"><span class="ct">为什么要使用 compare_digest？</span><p>简单的 <code>==</code> 停在第一个分辨的标志上;通过多次测量响应时间，攻击者可以从字符到字符猜出他的签名 （时刻攻击）. <code>compare_digest</code> 在实时的时间内进行比较. <b>时间标记</b> 和第 <b>密钥的使用</b> 必须是，以避免重播旧的已签名消息.</p></div>
+  <div class="callout tip"><span class="ct">为什么用 compare_digest？</span><p>普通的 <code>==</code> 在第一个不同的字符处就停止；攻击者多次测量响应时间，便可逐字符猜出签名（计时攻击）。<code>compare_digest</code> 以恒定时间进行比较。此外，消息中还应包含<b>时间戳</b>和<b>幂等键</b>，使重发旧的签名消息（重放）无法得逞。</p></div>
 
-  <h3>3. 用户密码：选择GPU和并行</h3>
-  <p>保存密码的唯一正确方法 <b>添加盐，故意缓慢</b>为什么要"慢"？因为如果基准被出，攻击者会对每一个选项进行哈希.GPU可以同时对数千个核心进行哈希 - - 这是一个理想的并行任务 （每个候选密码都是独立的）.防御者的唯一答案是 - - 让计算单一的哈希变得更加昂贵.</p>
+  <h3>3. 用户口令：GPU 与并行破解</h3>
+  <p>存储口令唯一正确的方式是<b>加盐（salt）的、故意放慢的哈希</b>。为什么要“慢”？因为数据库一旦泄露，攻击者会对每个候选口令做哈希并比对。GPU 在数千个核心上同时计算哈希——这一任务可以理想地并行（每个候选口令彼此独立）。防守方唯一的应对就是让计算一次哈希的代价变高。</p>
   <div class="card" id="m06-gpu">
     <style>
       #m06-gpu .m06-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 16px}
@@ -822,31 +822,31 @@ print("Imzo to‘g‘ri" if hmac.compare_digest(hisob, imzo) else "Imzo soxta")
     </style>
     <h4 style="margin-top:0">:ik-kalit: 并行密码破解计算器</h4>
     <div class="m06-g">
-      <div><label>标记集</label><select class="m06-cs">
-        <option value="10">只有数字 （10）</option>
-        <option value="26">小拉丁字母 （26）</option>
-        <option value="36">小字母 + 数字 （36）</option>
-        <option value="62" selected>大小写 + 数字 （62）</option>
-        <option value="95">+ 特殊标志 （95）</option>
+      <div><label>字符集</label><select class="m06-cs">
+        <option value="10">仅数字（10）</option>
+        <option value="26">小写拉丁字母（26）</option>
+        <option value="36">小写字母 + 数字（36）</option>
+        <option value="62" selected>大小写字母 + 数字（62）</option>
+        <option value="95">+ 特殊字符（95）</option>
       </select></div>
-      <div><label>密码长度： <span class="m06-v m06-lv">8</span></label><input type="range" class="m06-l" min="4" max="16" value="8" aria-label="密码长度"></div>
-      <div><label>缓冲算法</label><select class="m06-al">
-        <option value="0">MD5 （快速哈希）</option>
-        <option value="1">SHA-256 没有盐 （快速哈希）</option>
-        <option value="2" selected>PBKDF2-SHA256，600，000次的代时间</option>
-        <option value="3">bcrypt，成本为 12</option>
-        <option value="4">Argon2id （需要内存）</option>
+      <div><label>口令长度：<span class="m06-v m06-lv">8</span></label><input type="range" class="m06-l" min="4" max="16" value="8" aria-label="口令长度"></div>
+      <div><label>哈希算法</label><select class="m06-al">
+        <option value="0">MD5（快速哈希）</option>
+        <option value="1">SHA-256，无盐（快速哈希）</option>
+        <option value="2" selected>PBKDF2-SHA256，600 000 次迭代</option>
+        <option value="3">bcrypt，cost 12</option>
+        <option value="4">Argon2id（内存困难型）</option>
       </select></div>
-      <div><label>GPU 的数量 （平行）： <span class="m06-v m06-gv">1</span></label><input type="range" class="m06-g2" min="0" max="12" value="0" aria-label="GPU 的数量"></div>
+      <div><label>GPU 数量（并行）：<span class="m06-v m06-gv">1</span></label><input type="range" class="m06-g2" min="0" max="12" value="0" aria-label="GPU 数量"></div>
     </div>
     <div class="m06-res">
-      <div>选项数量<b class="m06-r1">—</b></div>
+      <div>候选总数<b class="m06-r1">—</b></div>
       <div>总速度<b class="m06-r2">—</b></div>
-      <div>最坏情况时间<b class="m06-r3">—</b></div>
-      <div>平均 （一半）<b class="m06-r4">—</b></div>
+      <div>最坏情况耗时<b class="m06-r3">—</b></div>
+      <div>平均耗时（一半）<b class="m06-r4">—</b></div>
     </div>
     <div class="m06-bars"></div>
-    <p class="m06-note">速度： <b>有条件的</b> 实际值取决于硬件，应用程序和算法的参数.计算只是为了使用粗暴力：如果密码在您编写的密码词典中，它会立即被找到.</p>
+    <p class="m06-note">这些速度是<b>示意性的数量级</b>（按一块现代 GPU 取整，用于教学）：实际数值取决于硬件、软件和算法参数。计算仅针对穷举（暴力破解）：如果口令在已泄露口令字典中，瞬间就能找到。</p>
   </div>
   <script>
   (function(){
@@ -874,12 +874,12 @@ print("Imzo to‘g‘ri" if hmac.compare_digest(hisob, imzo) else "Imzo soxta")
     upd();
   })();
   </script>
-  <div class="w-trials" data-title="在计算器上的实践"><script type="application/json">
+  <div class="w-trials" data-title="用计算器做实验"><script type="application/json">
   [{"t":"长度还是复杂性？","task":"<p>MD5，1个GPU. 首先比较95字符，长度为8，然后是26字符 （小写），长度为12.</p>","predict":{"q":"哪一个能忍受更长时间？","o":["12个小字母","8个复杂的符号","Bir xil","两者都在一秒钟内"],"a":0},"result":"26^12 ≈ 9,5 × 10^16 > 95^8 ≈ 6,6 × 10^15","why":"长的密码短语可能比较强大，而简单的密码则更难."},
    {"t":"GPU’larni ko‘paytirish","task":"<p>62个字符，8个长度，MD5. 将GPU的数量从1增加到1000.</p>","predict":{"q":"时间是如何变化的？","o":["减少了大约1000倍","O‘zgarmaydi","2 marta kamayadi","Oshadi"],"a":0},"result":"时间缩短了近1000倍.","why":"选择密码是令人尬的平行任务：几乎没有连续部分，因此阿姆达尔定律中的 p ≈ 1 和加速线性."},
    {"t":"Algoritmni almashtirish","task":"<p>62个字符，8个长度，1000个GPU. 从MD5转换为bcrypt-12.</p>","predict":{"q":"Nima bo‘ladi?","o":["时间加快了千万倍","什么都不会改变","Vaqt kamayadi","GPU 完全无法计算 bcrypt"],"a":0},"result":"几年，而不是几秒钟 （即使有1000个 GPU！）.","why":"防守者只能在登录时计算一次0.10.3秒，而攻击者需要计算数十亿次. 缓慢的哈希对防御者的好处是不对称."}]
   </script></div>
-  <div class="w-py" id="py-3" data-tez data-title="快速和缓慢的哈希： 我们会测量" data-desc="浏览器中的Python速度较慢，但看起来相对比较慢.试用ITER 5000和50000.浏览器Python没有hashlib.pbkdf2_hmac，所以我们通过HMAC编写PBKDF2 （在本地计算机上hashlib.p b k d f 2 _ h m c） 就得到了相同的结果）.">
+  <div class="w-py" id="py-3" data-tez data-title="快哈希与慢哈希：实测一下" data-desc="浏览器中的 Python 较慢，但比例仍然看得出来。试着把 ITER 设为 5000 和 50000。浏览器版 Python 没有 hashlib.pbkdf2_hmac，所以我们用 HMAC 自己实现了 PBKDF2（在本地计算机上，hashlib.pbkdf2_hmac 给出完全相同的结果）。">
   <script type="text/plain" class="kod">
 import hashlib, hmac, time, os
 
@@ -910,18 +910,18 @@ print(f"PBKDF2 ({ITER} iteratsiya): {sekin*1000:.1f} millisoniya")
 print(f"Bitta parolni sinash {sekin/tez:,.0f} marta qimmatlashdi")
 print("Saqlanadigan yozuv: pbkdf2_sha256$" + str(ITER) + "$" + tuz.hex() + "$" + xesh.hex()[:32] + "...")
   </script></div>
-  <div class="callout info"><span class="ct">个人信息</span><p>乌兹别克斯坦的"个人信息法" （2019年） 规定了收集，存储和保护个人数据的程序;随后的修订要求将乌兹别克斯坦公民的个人数据存储在国内服务器上. 因此，在电子商务项目中，数据存储和备份的位置也是法律要求.</p></div>
+  <div class="callout info"><span class="ct">个人数据</span><p>在乌兹别克斯坦，《个人数据法》（2019年）规定了个人数据的收集、存储和保护办法；后续修订增加了将乌兹别克斯坦公民个人数据存储在境内服务器上的要求。因此，在电子商务项目中，数据存储和备份在何处也是一项法律要求。</p></div>
 </section>
 
-<section class="sec" data-toc="方法和生命周期" data-sub="主题 6.4">
-  <h2>电子商务安全的方法和安全生命周期模型</h2>
-  <p class="lead-p">安全性不能在项目结束时被置.它是从一个想法到关闭系统的每一阶段构建的. <b>安全软件开发生命周期</b> 这就是所谓的安全SDLC.</p>
+<section class="sec" data-toc="方法与生命周期" data-sub="主题 6.4">
+  <h2>电子商务安全保障方法与安全生命周期模型</h2>
+  <p class="lead-p">安全无法在项目末尾“外挂”上去。从想法诞生之日到系统下线之日，每个阶段都要建设安全——这称为<b>安全软件开发生命周期</b>（Secure SDLC）。</p>
 
-  <h3>方法组</h3>
+  <h3>方法分组</h3>
   <div class="grid c3">
-    <div class="card"><h4 style="margin-top:0">:ik-sozlama: 技术类</h4><ul><li>这里是TLS，HSTS，CSP，SRI</li><li>WAF，机器人管理</li><li>代币化，加密，缓慢的哈希</li><li>MFA，会话保护</li></ul></div>
-    <div class="card"><h4 style="margin-top:0">:ik-hujjat: 组织类</h4><ul><li>安全政策，角色</li><li>事件响应计划</li><li>供应商的监管</li><li>员工培训</li></ul></div>
-    <div class="card"><h4 style="margin-top:0">:ik-tarozi: 法律与规范类</h4><ul><li>PCI DSS （卡片数据）</li><li>个人数据立法</li><li>ISO/IEC 27001 （信息安全管理系统）</li><li>消费者的权利</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-sozlama: 技术类</h4><ul><li>TLS、HSTS、CSP、SRI</li><li>WAF、机器人管理、速率限制</li><li>令牌化、加密、慢哈希</li><li>MFA、会话保护</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-hujjat: 组织类</h4><ul><li>安全策略、角色</li><li>事件响应计划</li><li>供应商管控</li><li>员工培训</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-tarozi: 法律与规范类</h4><ul><li>PCI DSS（银行卡数据）</li><li>个人数据相关法律</li><li>ISO/IEC 27001（信息安全管理体系）</li><li>消费者权益</li></ul></div>
   </div>
 
   <h3>安全生命周期模型</h3>
@@ -929,58 +929,58 @@ print("Saqlanadigan yozuv: pbkdf2_sha256$" + str(ITER) + "$" + tuz.hex() + "$" +
     <svg viewBox="0 0 700 250" role="img" aria-label="安全软件开发生命周期">
       <defs><marker id="m06-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22E3A0"/></marker></defs>
       <circle cx="350" cy="125" r="92" fill="none" stroke="rgba(34,227,160,.35)" stroke-width="2" stroke-dasharray="6 5"/>
-      <text x="350" y="120" text-anchor="middle" font-family="Rajdhani, sans-serif" font-size="20" fill="#22E3A0">安全的 SDLC</text>
-      <text x="350" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#A6C3BA">不断地重复</text>
+      <text x="350" y="120" text-anchor="middle" font-family="Rajdhani, sans-serif" font-size="20" fill="#22E3A0">Secure SDLC</text>
+      <text x="350" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#A6C3BA">持续循环</text>
       <g font-family="JetBrains Mono, monospace" font-size="11.5" text-anchor="middle" fill="#E6F4EF">
-        <rect x="285" y="8" width="130" height="34" rx="9" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="350" y="30">1. 要求</text>
-        <rect x="470" y="48" width="140" height="34" rx="9" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="540" y="70">2 ， 项目 + STRIDE</text>
-        <rect x="490" y="150" width="140" height="34" rx="9" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="560" y="172">3 ， 安全代码</text>
+        <rect x="285" y="8" width="130" height="34" rx="9" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="350" y="30">1. 需求</text>
+        <rect x="470" y="48" width="140" height="34" rx="9" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="540" y="70">2. 设计 + STRIDE</text>
+        <rect x="490" y="150" width="140" height="34" rx="9" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="560" y="172">3. 安全编码</text>
         <rect x="285" y="208" width="130" height="34" rx="9" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="350" y="230">4. 测试</text>
         <rect x="70" y="150" width="140" height="34" rx="9" fill="rgba(251,191,36,.14)" stroke="#FBBF24"/><text x="140" y="172">5. 部署</text>
-        <rect x="90" y="48" width="140" height="34" rx="9" fill="rgba(251,113,133,.14)" stroke="#FB7185"/><text x="160" y="70">6 ， 使用</text>
+        <rect x="90" y="48" width="140" height="34" rx="9" fill="rgba(251,113,133,.14)" stroke="#FB7185"/><text x="160" y="70">6. 运维</text>
       </g>
       <g stroke="#22E3A0" stroke-width="1.6" fill="none" marker-end="url(#m06-ar2)">
         <path d="M415 28Q470 30 495 46"/><path d="M560 82Q575 115 565 148"/><path d="M490 175Q440 215 417 222"/><path d="M285 225Q220 215 185 186"/><path d="M135 150Q120 115 150 84"/><path d="M230 60Q260 30 283 27"/>
       </g>
     </svg>
-    <figcaption><b>图 6.2 这里</b> 安全生命周期：操作事件和新威胁将再次回归需求</figcaption>
+    <figcaption><b>图6.2</b> 安全生命周期：运维中的事件和新威胁又回到需求阶段</figcaption>
   </figure>
-  <div class="table-wrap"><div class="cap">图表6.3 . 安全活动的各个阶段</div>
+  <div class="table-wrap"><div class="cap">表6.3 各阶段的安全活动</div>
   <table><thead><tr><th>阶段</th><th>活动</th><th>电子商务示例</th></tr></thead><tbody>
-    <tr><td>要求</td><td>确定安全和标准要求</td><td>不要将卡数据传输到商店服务器，使用 Argon2id 的密码</td></tr>
-    <tr><td>设计</td><td>威胁建模 （STRIDE），信任边界</td><td>网络 （Webhook） 外部不可信访问：签名 + 权限</td></tr>
-    <tr><td>编码</td><td>安全编码规则，代码审查 （code review）， SAST</td><td>在服务器上计算参数的SQL</td></tr>
-    <tr><td>测试</td><td>DAST，透测试，关联扫描仪</td><td>竞赛测试 ，并行查询促销代码</td></tr>
-    <tr><td>部署</td><td>安全配置，隐私管理</td><td>API 密钥不是在代码中，而是保密</td></tr>
-    <tr><td>使用情况</td><td>监控，补丁，事件响应，备份</td><td>欺诈评分和实时SIEM</td></tr>
-    <tr><td>取消使用</td><td>安全删除数据，取消访问</td><td>删除旧测试服务器上的客户数据库</td></tr>
+    <tr><td>需求</td><td>确定安全与合规要求</td><td>“卡数据不得进入商店服务器”“口令使用 Argon2id”</td></tr>
+    <tr><td>设计</td><td>威胁建模（STRIDE）、信任边界</td><td>webhook 是不可信的外部输入：签名 + 幂等性</td></tr>
+    <tr><td>编码</td><td>安全编码规范、代码评审（code review）、SAST</td><td>参数化 SQL、在服务器端计算价格</td></tr>
+    <tr><td>测试</td><td>DAST、渗透测试、依赖项扫描</td><td>用并行请求对优惠码做竞态测试</td></tr>
+    <tr><td>部署</td><td>安全配置、密钥管理</td><td>API 密钥不写在代码里，而放在密钥库中</td></tr>
+    <tr><td>运维</td><td>监控、补丁、事件响应、备份</td><td>实时欺诈评分与 SIEM</td></tr>
+    <tr><td>下线（decommission）</td><td>安全销毁数据、撤销访问权限</td><td>删除遗留在旧测试服务器上的客户数据库</td></tr>
   </tbody></table></div>
-  <div class="w-order" data-title="生命周期阶段" data-desc="请将步骤按正确顺序排列。"><script type="application/json">
+  <div class="w-order" data-title="生命周期各阶段" data-desc="请将步骤按正确顺序排列。"><script type="application/json">
   ["确定安全要求","威胁建模和安全设计","安全编码与代码分析","安全测试 （SAST，DAST，pentest）","安全部署和配置","监控，补丁和事件响应","安全退出系统并删除数据"]
   </script></div>
-  <div class="callout info"><span class="ct">运营中的并行分析</span><p>大型商店的反欺诈系统必须在几千万秒内评估每个付款：设备，IP地址，购买历史，速度规则. 数千笔付款同时到达分数服务可以并行运行多个副本，而标记被存储在分布式缓存中. 延迟和吞吐量与安全性一样重要.</p></div>
+  <div class="callout info"><span class="ct">运维中的并行分析</span><p>大型商店的反欺诈系统必须在几十毫秒内评估每笔支付：设备、IP、购买记录、频率规则。成千上万笔支付同时到来——评分服务以多个副本并行运行，特征保存在分布式缓存中。在这里，延迟（latency）和吞吐量（throughput）与安全本身同样重要。</p></div>
 </section>
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>用MD5/SHA-256保存密码，没有盐</td><td>如果被破解， GPU 很快就能找到;相同的密码会产生相同的哈希.</td><td>阿尔贡2id，bcrypt或足够代的PBKDF2 + 稀有盐</td></tr>
-    <tr><td>从浏览器输入的值获取价格</td><td>换成更低的价格</td><td>仅在服务器上计算价格和折扣</td></tr>
-    <tr><td>接受未签名的 Webhook</td><td>虚假的收到消息</td><td>HMAC检查，时间标记，失能</td></tr>
-    <tr><td>检查平衡，然后用两个单独的查询来解答</td><td>在并行查询中进行两次解答 （race condition）</td><td>原子交易或锁定</td></tr>
-    <tr><td>支付页面有很多外部脚本</td><td>网页浏览的危险</td><td>将CSP，SRI和支付表格发布到提供商页面</td></tr>
-    <tr><td>Luhn检查可以保护您的卡</td><td>卢恩只检测到错误的拼写，而不是欺诈.</td><td>3-D Secure和欺诈评分</td></tr>
+    <tr><td>用 MD5/SHA-256、不加盐存储口令</td><td>一旦泄露，用 GPU 很快就能破解；相同的口令产生相同的哈希</td><td>Argon2id、bcrypt 或迭代次数足够的 PBKDF2 + 唯一盐值</td></tr>
+    <tr><td>以浏览器传来的值作为价格</td><td>篡改金额低价购买</td><td>价格和折扣仅在服务器端计算</td></tr>
+    <tr><td>接收未签名的 webhook</td><td>伪造的“已支付”消息</td><td>HMAC 校验、时间戳、幂等性</td></tr>
+    <tr><td>用两个独立查询“先检查、后扣款”处理余额</td><td>并行请求导致重复扣款（竞态条件）</td><td>原子事务或加锁</td></tr>
+    <tr><td>支付页面上大量外部脚本</td><td>网页侧录风险</td><td>CSP、SRI、将支付表单放到服务商页面</td></tr>
+    <tr><td>“Luhn 校验能保护银行卡”</td><td>Luhn 只能发现输入错误，防不了欺诈</td><td>3-D Secure 与欺诈评分</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
-    <li>电子商务层：front → API → 支付 → 数据 → 监控;每个都有自己的保护.</li>
-    <li>具体的威胁包括：凭证填充，ATO，卡丁，网络爬虫，机器人，宣传滥用和竞争条件.</li>
-    <li>付款方式：TLS+代币化+3-D安全+PCI DSS;结果是一个HMAC签名的webhook.</li>
-    <li>密码的选择是理想的平行式GPU攻击器;答案是盐缓慢哈希 （Argon2id，bcrypt，PBKDF2）.</li>
-    <li>安全SDLC：要求 → 设计 （STRIDE） → 代码 → 测试 → 引入 → 使用 → 发布.</li>
+    <li>电子商务各层：前端 → API → 支付 → 数据 → 监控；每一层都有自己的防护。</li>
+    <li>特有威胁：撞库、ATO、盗卡测试、网页侧录、机器人、促销滥用、竞态条件。</li>
+    <li>支付：TLS + 令牌化 + 3-D Secure + PCI DSS；结果是经 HMAC 签名的 webhook。</li>
+    <li>口令破解可以理想地并行——GPU 是攻击者的武器；应对之道是加盐慢哈希（Argon2id、bcrypt、PBKDF2）。</li>
+    <li>Secure SDLC：需求 → 设计（STRIDE）→ 编码 → 测试 → 部署 → 运维 → 下线。</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-karta:</span><b>支付时</b>银行应用里的“请确认支付”请求就是3-D Secure。如果不是你本人在购物，绝对不要确认。</div>
@@ -1015,45 +1015,45 @@ print("Saqlanadigan yozuv: pbkdf2_sha256$" + str(ITER) + "$" + tuz.hex() + "$" +
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>电子商务的几个主要特点.</summary><p>连续性 （24/7），规模，资金流动，个人数据处理，大量的外部集成，分布式架构.</p></details>
-    <details class="qa"><summary>电子商务架构的层次和安全功能是什么？</summary><p>接口 （TLS，CSP，机器人过器），API （身份验证，授权，输入检查，限速），付款 （代币化，签名，idempotent性），数据 （加密，哈希，权利），监控 （SIEM，欺诈评分）.</p></details>
-    <details class="qa"><summary>卡支付有哪些参与者？</summary><p>买家，商店，支付道/提供者，银行代理，卡片支付系统 （处理），发行银行.</p></details>
-    <details class="qa"><summary>凭证填充和卡片的区别在哪里？</summary><p>凭证填充 （Credential stuffing） 是使用已破解的登录密码来访问账户;卡丁 （carding） 是利用被盗的信用卡数据进行测试和操作. 这两种方式都是尸网络平行完成的.</p></details>
-    <details class="qa"><summary>如何避免网络爬虫？</summary><p>内容安全政策 （CSP），脚本完整性 （SRI），最小化和控制外部脚本，在支付提供商页面上放置卡片表格.</p></details>
-    <details class="qa"><summary>卢恩算法是如何工作的，它有什么作用？</summary><p>从右边每两个数字加倍 （9大于9减去9），总和必须被10除.它捕捉了随机的拼写错误，并没有防止欺诈行为.</p></details>
-    <details class="qa"><summary>如何确保Webhook的安全？</summary><p>HMAC 签名和实时对比，时间标记和短有效期，免权密钥 （反转发），仅使用HTTPS.</p></details>
-    <details class="qa"><summary>为什么快速哈希不适合密码？</summary><p>这些密码在 GPU 上是每秒数以十亿计的;由于密码选择完全平行，因此许多 GPU 时间将被线性地缩短.缓慢且耗费内存的哈希会使每个尝试变得更加昂贵.</p></details>
-    <details class="qa"><summary>描述安全生命周期模型的阶段.</summary><p>要求，设计 （威胁建模），安全编码，测试，实施，操作 （监控，补丁，事件响应），安全释放系统.</p></details>
-    <details class="qa"><summary>如何在电子商务中产生和消除竞争条件？</summary><p>如果检查和更改是单独的，非原子操作，那么并行请求将在两者之间. 解决方案是数据库中的交易，锁定或条件更新以及idempotent密钥.</p></details>
+    <details class="qa"><summary>列举电子商务的主要特点。</summary><p>连续性（24/7）、规模、资金流、处理个人数据、大量外部集成、分布式架构。</p></details>
+    <details class="qa"><summary>电子商务架构分为哪些层？各层的安全任务是什么？</summary><p>前端（TLS、CSP、机器人过滤）、API（身份认证、授权、输入校验、速率限制）、支付（令牌化、签名、幂等性）、数据（加密、哈希、权限）、监控（SIEM、欺诈评分）。</p></details>
+    <details class="qa"><summary>银行卡支付有哪些参与方？</summary><p>买家、商店、支付网关/服务商、收单银行、银行卡支付系统（处理中心）、发卡银行。</p></details>
+    <details class="qa"><summary>撞库和盗卡测试有什么区别？</summary><p>撞库是用泄露的账号口令登录账户；盗卡测试是验证并使用盗来的银行卡数据。两者都借助僵尸网络并行实施。</p></details>
+    <details class="qa"><summary>如何防范网页侧录？</summary><p>内容安全策略（CSP）、脚本完整性（SRI）、尽量减少并管控外部脚本、将银行卡表单放在支付服务商的页面上。</p></details>
+    <details class="qa"><summary>Luhn 算法如何工作？它有什么用途？</summary><p>从右起每隔一位数字乘以2（大于9则减9），总和必须能被10整除。它能发现偶然的输入错误，但不能防范欺诈。</p></details>
+    <details class="qa"><summary>保障 webhook 安全需要哪些措施？</summary><p>HMAC 签名并以恒定时间比对、时间戳与较短的有效期、幂等键（防止重发）、仅使用 HTTPS。</p></details>
+    <details class="qa"><summary>为什么快速哈希不适合用于口令？</summary><p>它们在 GPU 上每秒可计算数十亿次；由于口令破解完全可以并行，GPU 越多，耗时就线性缩短。慢哈希和内存困难型哈希则让每次尝试的代价变高。</p></details>
+    <details class="qa"><summary>说出安全生命周期模型的各个阶段。</summary><p>需求、设计（威胁建模）、安全编码、测试、部署、运维（监控、打补丁、事件响应）、系统安全下线。</p></details>
+    <details class="qa"><summary>电子商务中的竞态条件是如何产生的？又如何消除？</summary><p>如果检查与修改是两个独立的非原子操作，并行请求就会“插入”两者之间。解决办法是数据库事务、加锁或条件更新，以及幂等键。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题 （10小时）： <b>使用GPU和高性能计算技术进行信息安全. 分布式系统的安全性，故障处理能力和现代网络安全问题</b>.</p>
-  <p>与本讲座联系起来：为您选择的电子商务系统选择 （1） 密码策略和存储算法 ，并使用本课程中的计算器在图表中显示 1，100 和 10，000 GPU 的攻击性; （2） 解释为什么GPU在密码选择，加密和加密任务 （SIMD，千个核心，独立任务） 中是有效的; （3） 绘制出支付链图表，并记录如何确保每个节点的故障处理 （备份节点，重复请求，idempotence）; （4） 在安全SDLC上制定简要计划.</p>
-  <div class="w-variant" data-title="个人任务：电子商务系统"><script type="application/json">
+  <p>课程大纲中的自主学习主题（10学时）：<b>“GPU 与高性能计算技术在信息安全中的应用。分布式系统中的安全、容错与现代网络安全问题”</b>。</p>
+  <p>请结合本讲完成：针对你题目中的电子商务系统，（1）选择口令策略和存储算法，并用课上的计算器以表格展示面对拥有 1、100 和 10 000 块 GPU 的攻击者时的抵抗能力；（2）解释为什么 GPU 在口令破解、哈希和加密任务中效率高（SIMD、成千上万个核心、相互独立的任务）；（3）画出支付链路示意图，并说明每个环节如何保证容错（备用节点、请求重试、幂等性）；（4）按 Secure SDLC 制定简要计划。</p>
+  <div class="w-variant" data-title="个人作业：电子商务系统"><script type="application/json">
   ["在线商店 （卡片和定期付款）","服装市场 （批发商，退货服务）","食品配送附件 （钱包和奖金）","数字内容商店 （游戏密钥，订阅）","航空券销售 （高额交易）","药房在线订单 （处方资料）","书籍和学习课程平台","音乐会门票 （限制货物，靴子危险）","汽车零部件B2B商店","送花和礼物服务","电子产品的闪销网站","农业产品批发平台"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>密码政策和算法选择基于计算</td><td>1,5</td></tr>
-    <tr><td>正确解释了GPU和并行计算在安全方面的作用</td><td>1</td></tr>
-    <tr><td>支付链方案和安全措施</td><td>1,5</td></tr>
-    <tr><td>安全的SDLC计划是明确和可选的</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>口令策略和算法选择有计算依据</td><td>1,5</td></tr>
+    <tr><td>正确解释了 GPU 和并行计算在安全中的作用</td><td>1</td></tr>
+    <tr><td>支付链路示意图与容错措施</td><td>1,5</td></tr>
+    <tr><td>Secure SDLC 计划具体且符合题目</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>电子商务</b>这是一个分布式的系统，包含前线，API，支付，数据和监控层.</div>
-    <div><b>特定的威胁</b>凭证充填，ATO，卡丁，网络爬虫，机器人，宣传滥用，比赛条件.</div>
-    <div><b>支付保护</b>通过TLS，代币化，3D安全，PCI DSS和HMAC签名的网络.</div>
-    <div><b>Luhn ≠ 安全性</b>检查号码捕获的是拼写错误，而不是欺诈行为.</div>
-    <div><b>GPU 的不对称性</b>选择一个密码是理想的平行;它会让缓慢的哈希攻击者花上数千年的时间.</div>
-    <div><b>安全的 SDLC</b>安全性是从需求到产品的每一个阶段构建出来的.</div>
-    <div><b>根据</b>卡数据  PCI DSS，个人信息 国家法律要求.</div>
+    <div><b>电子商务</b>由前端、API、支付、数据和监控各层组成的分布式系统。</div>
+    <div><b>特有威胁</b>撞库、ATO、盗卡测试、网页侧录、机器人、促销滥用、竞态条件。</div>
+    <div><b>支付防护</b>TLS、令牌化、3-D Secure、PCI DSS 和经 HMAC 签名的 webhook。</div>
+    <div><b>Luhn ≠ 安全</b>校验位能发现输入错误，防不了欺诈。</div>
+    <div><b>GPU 不对称</b>口令破解可理想并行；加盐慢哈希能把攻击者“甩”到几千年之后。</div>
+    <div><b>Secure SDLC</b>从需求到下线，每个阶段都要建设安全。</div>
+    <div><b>法律</b>银行卡数据——PCI DSS；个人数据——国家法律要求。</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "pth", "title": "分布式系统中保障网络安全的方法。识别并分析分布式系统中现有的安全机制。组织身份认证（authentication）和授权（authorization）机制。保护系统节点之间的数据并应用安全通信方法。评估分布式系统的安全水平并制定改进措施", "lead": "今天你是虚构的大学支付与成绩平台“UniPay”的安全工程师。系统由微服务组成：API网关、身份认证、订单、支付、数据库和SIEM。先审计现有机制并并行分析日志，再评估密码抵御GPU攻击的强度、校验JWT令牌、编写RBAC/ABAC规则、检查证书链，并在Zero Trust模拟器中阻止攻击。在Boss关卡中，你将把密码审计分给多个工作节点并行完成。", "duration": "2 个学时（80 分钟）", "goals": ["通过对分布式系统组件的安全机制进行审计，以发现漏洞.", "通过 map-reduce 将日志拆分成小块，并将攻击符号进行平行搜索", "根据密码空间和GPU速度，您可以计算快速和缓慢 （PBKDF2，bcrypt，Argon2） 的哈希值", "通过检查 JWT （HS256） 代币的签名和期限，您可以编程基于 RBAC 和 ABAC 的授权规则", "通过检查mTLS证书链，您可以在模拟器中根据Zero Trust的策略来阻止攻击.", "通过权衡安全水平，可以按优先级排列改进措施"], "plan": ["在分布式系统中确保网络安全的方法", "识别和分析分布式系统中的安全机制", "组织身份验证和授权机制", "保护系统节点之间的数据并采用安全通信方法", "评估分布式系统的安全水平并制定改进措施"], "file": "10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "pth", "title": "分布式系统中保障网络安全的方法。识别并分析分布式系统中现有的安全机制。组织身份认证（authentication）和授权（authorization）机制。保护系统节点之间的数据并应用安全通信方法。评估分布式系统的安全水平并制定改进措施", "lead": "今天你是虚构的大学支付与成绩平台“UniPay”的安全工程师。系统由微服务组成：API网关、身份认证、订单、支付、数据库和SIEM。先审计现有机制并并行分析日志，再评估密码抵御GPU攻击的强度、校验JWT令牌、编写RBAC/ABAC规则、检查证书链，并在Zero Trust模拟器中阻止攻击。在Boss关卡中，你将把密码审计分给多个工作节点并行完成。", "duration": "2 个学时（80 分钟）", "goals": ["按组件审计分布式系统现有的安全机制并找出不足", "把日志分块，用 map-reduce 方法并行搜索攻击迹象", "根据密码空间和 GPU 速度，计算快速与慢速哈希（PBKDF2、bcrypt、Argon2）的影响", "校验 JWT（HS256）令牌的签名和有效期，并编写基于 RBAC 和 ABAC 的授权规则", "验证 mTLS 证书链，并在模拟器中论证 Zero Trust 的各项措施能阻止哪种攻击", "用加权指标评估安全水平，并按优先级对改进措施排序"], "plan": ["分布式系统网络安全的保障方法", "识别并分析分布式系统中现有的安全机制", "建立身份认证和授权机制", "保护系统节点间的数据并采用安全通信方法", "评估分布式系统的安全水平并制定改进措施"], "file": "10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>通过对分布式系统组件的安全机制进行审计，以发现漏洞.</li><li>通过 map-reduce 将日志拆分成小块，并将攻击符号进行平行搜索</li><li>根据密码空间和GPU速度，您可以计算快速和缓慢 （PBKDF2，bcrypt，Argon2） 的哈希值</li><li>通过检查 JWT （HS256） 代币的签名和期限，您可以编程基于 RBAC 和 ABAC 的授权规则</li><li>通过检查mTLS证书链，您可以在模拟器中根据Zero Trust的策略来阻止攻击.</li><li>通过权衡安全水平，可以按优先级排列改进措施</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在分布式系统中确保网络安全的方法</li><li>识别和分析分布式系统中的安全机制</li><li>组织身份验证和授权机制</li><li>保护系统节点之间的数据并采用安全通信方法</li><li>评估分布式系统的安全水平并制定改进措施</li></ol></div></div><div class="pyto"><p>今天的原则是： <b>你是谁？你能做些什么呢？在路上有谁会听到你的声音呢？</b> 三个问题是针对三个机制的：身份验证，授权和安全连接. 对于每个服务和每个道，必须有三种答案.</p></div></section>
-<div class="hook"><b class="q">我们有防火墙，那么我们安全吗？</b><p>虽然UniPay的外墙很坚固，但是攻击者通过旧的订单服务库进入了内部.在内，服务器相互信任：没有加密，无法检查代码，任何服务器都可以访问数据库.在一小时之内，攻击者已经进入了支付数据库. 今天的实践是从一个""和"毒"模式转向一个零信任模型， 检查每一个请求.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>按组件审计分布式系统现有的安全机制并找出不足</li><li>把日志分块，用 map-reduce 方法并行搜索攻击迹象</li><li>根据密码空间和 GPU 速度，计算快速与慢速哈希（PBKDF2、bcrypt、Argon2）的影响</li><li>校验 JWT（HS256）令牌的签名和有效期，并编写基于 RBAC 和 ABAC 的授权规则</li><li>验证 mTLS 证书链，并在模拟器中论证 Zero Trust 的各项措施能阻止哪种攻击</li><li>用加权指标评估安全水平，并按优先级对改进措施排序</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>分布式系统网络安全的保障方法</li><li>识别并分析分布式系统中现有的安全机制</li><li>建立身份认证和授权机制</li><li>保护系统节点间的数据并采用安全通信方法</li><li>评估分布式系统的安全水平并制定改进措施</li></ol></div></div><div class="pyto"><p>今天的原则：<b>“你是谁？”“你能做什么？”“路上谁能听到？”</b>——三个问题对应三种机制：身份认证、授权和安全通信。每个服务、每条通道都必须对这三个问题给出答案。</p></div></section>
+<div class="hook"><b class="q">有了防火墙，我们就安全了吗？</b><p>UniPay 的外墙很坚固。但攻击者通过订单服务里的一个旧版库钻了进来。而在内部，服务之间无条件互相信任：没有加密，不校验令牌，任何服务都能访问数据库。一个小时后，攻击者就摸到了支付数据库。今天的实践内容是从“城堡与护城河”模型转向逐一检查每个请求的 Zero Trust 模型。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"Autentifikatsiya (AuthN)","d":"主体身份验证：密码，MFA，证书，Kerberos签证和代币."},
    {"t":"Avtorizatsiya (AuthZ)","d":"是否有权执行此操作 （RBAC，ABAC）."},
@@ -662,18 +662,18 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="理论提示" data-sub="主题 10.1">
-  <h2>在分布式系统中确保网络安全的方法</h2>
-  <p class="lead-p">在第7讲中，你了解了分布式系统的安全要求，安全连接和SLA. 这里我们将为实践绘制机制图：每个机制回答哪些问题以及它们在哪里.</p>
-  <div class="table-wrap"><div class="cap">表10.1 . 机制图 （防护）</div>
-  <table><thead><tr><th>层</th><th>机理</th><th>防范哪种威胁</th></tr></thead><tbody>
-    <tr><td>用户登录</td><td>密码+MFA，缓慢的KDF存储，限制尝试</td><td>使用密码，填充凭证和网络鱼</td></tr>
-    <tr><td>会话和 API</td><td>OAuth 2.0 / OIDC，短暂的JWT，更新代币</td><td>窃取代币，盗用会话</td></tr>
-    <tr><td>服务间</td><td>mTLS，服务标识符，每次请求的令牌检查</td><td>窃听，假服务，横向运动</td></tr>
-    <tr><td>授权</td><td>RBAC/ABAC，最小权限， 禁止使用</td><td>提升权利，IDOR</td></tr>
-    <tr><td>网络</td><td>微细分，防护墙，限速</td><td>横向攻击，DDoS</td></tr>
-    <tr><td>监控</td><td>中央日志，分布式IDS，SIEM相关性</td><td>没有发现的攻击</td></tr>
+  <h2>分布式系统网络安全的保障方法</h2>
+  <p class="lead-p">在第7讲中，你们已经了解了分布式系统的安全要求、安全通信和 SLA。这里我们为实践绘制一张机制地图：每种机制回答哪个问题、部署在什么位置。</p>
+  <div class="table-wrap"><div class="cap">表 10.1 机制地图（纵深防御）</div>
+  <table><thead><tr><th>层</th><th>机制</th><th>防范哪种威胁</th></tr></thead><tbody>
+    <tr><td>用户登录</td><td>密码 + MFA，用慢速 KDF 存储，限制尝试次数</td><td>密码猜测、撞库、网络钓鱼</td></tr>
+    <tr><td>会话与 API</td><td>OAuth 2.0 / OIDC、短期 JWT、刷新令牌</td><td>令牌窃取、会话劫持</td></tr>
+    <tr><td>服务之间</td><td>mTLS、服务身份标识、每个请求都校验令牌</td><td>窃听、伪造服务、横向移动</td></tr>
+    <tr><td>授权</td><td>RBAC/ABAC、最小权限、“默认拒绝”</td><td>权限提升、IDOR</td></tr>
+    <tr><td>网络</td><td>微分段、防火墙、速率限制</td><td>横向移动、DDoS</td></tr>
+    <tr><td>监控</td><td>集中日志、分布式 IDS、SIEM 关联分析</td><td>未被发现的攻击</td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">关于 Kerberos 和 OAuth 的提醒</span><p>企业网络 （Active Directory） 中的经典分布式身份验证 <b>在 Kerberos 中</b>：用户从KDC获得一次门票 （TGT），然后获得服务门票以访问服务器. 密码不会在网络上传输. 在Web和移动世界中 <b>OAuth 2.0 提供</b> （许可） 及其上述 <b>OpenID 连接</b> 授权服务器发出一个临时的访问令牌，然后服务器可以检查它.</p></div>
+  <div class="callout info"><span class="ct">关于 Kerberos 和 OAuth 的说明</span><p>在企业网络（Active Directory）中，经典的分布式身份认证是 <b>Kerberos</b>：用户只需从 KDC 领取一次票据（TGT），之后再领取服务票据访问各个服务——密码不会在网络上传输。在 Web 和移动领域则使用 <b>OAuth 2.0</b>（授权）以及构建在它之上的 <b>OpenID Connect</b>（身份）：授权服务器签发短期访问令牌，各服务对其进行校验。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"在 Kerberos 中，用户密码会发送给每个服务器.","a":false,"e":"服务器只能查看机票，而不是通过网络发送密码."},
    {"s":"mTLS 验证了服务，但并没有决定它有权做什么.","a":true,"e":"这个授权函数需要一个 RBAC/ABAC 策略."},
@@ -682,17 +682,17 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="分析机制" data-sub="主题 10.2">
-  <h2>识别和分析分布式系统中的安全机制</h2>
-  <p class="lead-p">审计总是从清单开始：有哪些服务器，他们怎么说话，以及每个服务器上设置了什么保护.</p>
-  <h3>样本任务. UniPay 的清单</h3>
+<section class="sec" data-toc="机制分析" data-sub="主题 10.2">
+  <h2>识别并分析分布式系统中现有的安全机制</h2>
+  <p class="lead-p">审计总是从资产清点开始：有哪些服务，它们如何通信，每个服务启用了哪些防护。</p>
+  <h3>示例任务：UniPay 资产清点</h3>
   <ol class="steps">
-    <li><div class="st-title">服务列表</div><p>门户 （外部访问），授权 （代币），订单，支付，报告，数据库和SIEM.</p></li>
-    <li><div class="st-title">每个服务三个问题</div><p>流量是加密的 （TLS）？ 请求者被验证了吗？ 行为记录在审计日志中吗？</p></li>
-    <li><div class="st-title">自动组装配置</div><p>在现实系统中，这些数据是通过脚本从Kubernetes的宣言，服务网策略和云配置收集到的.</p></li>
-    <li><div class="st-title">缺点和优先权</div><p>缺陷列表在第10.5节中进行了权重评估.</p></li>
+    <li><div class="st-title">服务清单</div><p>gateway（外部入口）、auth（令牌）、orders、payments、reports、数据库、SIEM。</p></li>
+    <li><div class="st-title">对每个服务提三个问题</div><p>流量是否加密（TLS）？请求方是否经过身份认证？操作是否写入审计日志？</p></li>
+    <li><div class="st-title">自动采集配置</div><p>在真实系统中，这些信息由脚本从 Kubernetes 清单、服务网格策略和云配置中采集，而不是靠手工整理。</p></li>
+    <li><div class="st-title">缺陷与优先级</div><p>缺陷清单将纳入 10.5 节的加权评估。</p></li>
   </ol>
-  <div class="w-py" id="py-1" data-title="1. 配置审计" data-stdin="4\ngateway tls=ha auth=ha log=ha\norders tls=yoq auth=ha log=yoq\npayments tls=ha auth=yoq log=ha\nreports tls=yoq auth=yoq log=yoq" data-rows="14" data-desc="输入：n行和n行 servis tls=无服务 auth=无服务 log=无服务. 每个服务的 servis：缺点 （序列为：没有TLS，没有身份验证，没有审计记录，有句号和空格） 或 servis：OK. 最后是 缺点：k.">
+  <div class="w-py" id="py-1" data-title="1. 配置审计" data-stdin="4\ngateway tls=ha auth=ha log=ha\norders tls=yoq auth=ha log=yoq\npayments tls=ha auth=yoq log=ha\nreports tls=yoq auth=yoq log=yoq" data-rows="14" data-desc="输入：n，以及 n 行 «servis tls=ha|yoq auth=ha|yoq log=ha|yoq»。对每个服务输出 «servis: kamchiliklar»（顺序为 «TLS yo‘q»、«autentifikatsiya yo‘q»、«audit logi yo‘q»，用逗号和空格分隔）或 «servis: OK»。最后输出 «Kamchiliklar: k»。">
   <script type="text/plain" class="kod">
 n = int(input())
 jami_kam = 0
@@ -722,9 +722,9 @@ for _ in range(n):
 print("Kamchiliklar:", jami_kam)
   </script></div>
 
-  <h3>分布IDS：并行扫描日志</h3>
-  <p>UniPay每天记录数百万个请求.SIEM无法在一个流中对它们进行扫描，因此日志被分为K个工作人员 （map），每个工作人员在自己的区块上计算攻击符号，收集结果 （reduce）.这是独立学习中的IDS/IPS，SIEM和网络监控主题的实用版本.</p>
-  <div class="w-py" id="py-2" data-title="2 ，并行日志扫描器" data-stdin="3\n7\n10.0.0.5 /login 401\n10.0.0.5 /login 401\n10.0.0.7 /kurs?id=1&#x27;OR1=1 200\n10.0.0.9 /../../etc/passwd 404\n10.0.0.5 /login 200\n10.0.0.8 /baho 200\n10.0.0.7 /api?q=&#x27; 500" data-rows="18" data-desc="输入： K，n，然后 n 行ip路 status. 分数大小是n/K. 符号： 如果路上有'或转换为大写字母时OR1=1，则SQLi;如果../，则穿越式;状态是401 401. 每个员工的i： m行，警告 a （a 三个符号的总和），然后SQLi x，traversal y，401 z.">
+  <h3>分布式 IDS：并行扫描日志</h3>
+  <p>UniPay 每天记录数百万条请求。SIEM 用单一数据流根本扫描不过来，因此把日志分给 K 个工作节点（map），每个节点统计自己那一块中的攻击特征，再汇总结果（reduce）。这就是自主学习主题“IDS/IPS、SIEM 与网络监控”的实践形式。</p>
+  <div class="w-py" id="py-2" data-title="2. 并行日志扫描器" data-stdin="3\n7\n10.0.0.5 /login 401\n10.0.0.5 /login 401\n10.0.0.7 /kurs?id=1&#x27;OR1=1 200\n10.0.0.9 /../../etc/passwd 404\n10.0.0.5 /login 200\n10.0.0.8 /baho 200\n10.0.0.7 /api?q=&#x27; 500" data-rows="18" data-desc="输入：K、n，然后是 n 行 «ip yo‘l status»。分块大小为 ⌈n/K⌉。特征：路径中含有 «'»，或转成大写后含有 «OR1=1»，记为 SQLi；含有 «../» 记为 traversal；状态码 401 记为 «401»。对每个工作节点输出 «ishchi i: m qator, ogohlantirish a»（a 为三种特征之和），然后输出 «SQLi x»、«traversal y»、«401 z»。">
   <script type="text/plain" class="kod">
 K = int(input())
 n = int(input())
@@ -757,15 +757,15 @@ for i in range(K):
 for k in jami:
     print(k, jami[k])
   </script></div>
-  <div class="callout warn"><span class="ct">基于签名的识别边界</span><p>寻找普通行是指代码攻击 （<code>%27</code> 是'的URL代码） 并在无害请求中提供虚假警告.真正的IDS （如Snort，Suricata，Zeek） 使用规范化，协议分析和规则引擎;像Suricata这样的系统可以将流量并行处理到多个流中.</p></div>
+  <div class="callout warn"><span class="ct">基于特征签名的检测有何局限</span><p>简单的字符串匹配会漏掉经过编码的攻击（<code>%27</code> 是 «'» 的 URL 编码），还会对无害请求误报。真实的 IDS（Snort、Suricata、Zeek）会使用归一化、协议分析和规则引擎；像 Suricata 这样的系统还用多个线程并行处理流量。</p></div>
 </section>
 
-<section class="sec" data-toc="AuthN 和 AuthZ" data-sub="主题 10.3">
-  <h2>组织身份验证和授权机制</h2>
-  <p class="lead-p">如何存储密码，如何检查代币以及哪些规则决定了谁可以做什么.</p>
-  <h3>密码和GPU：为什么需要缓慢的哈希</h3>
-  <p>如果数据库被破坏，攻击者将获取密码的哈希并开始在线选择. 这是一个理想的平行：每个GPU核检查其候选人. 对于MD5或NTLM等快速哈希，一个现代GPU可以进行数十亿次尝试; 虽然bcrypt，script和Argon2的故意缓慢尝试数量减少了几次序列，但Argon2需要更多的内存来限制GPU并行性.</p>
-  <div class="w-py" id="py-3" data-title="3. 密码区和GPU农场" data-stdin="62\n8\n10000000000\n8" data-rows="12" data-desc="输入：字母大小 N，密码长度 L，一个 GPU 的速度 （可以是分数），GPU 数量 G. 全面查看时间： 组合： N^L， 时间： ... s和 年份： ... （两者都在：3g 格式下），如果年份 ≥100，则为 兄弟，否则为 Zaif.">
+<section class="sec" data-toc="AuthN 与 AuthZ" data-sub="主题 10.3">
+  <h2>建立身份认证和授权机制</h2>
+  <p class="lead-p">密码如何存储、令牌如何校验、哪条规则决定谁能做什么——通过三个任务来掌握。</p>
+  <h3>密码与 GPU：为什么需要“慢”哈希</h3>
+  <p>一旦数据库泄露，攻击者就能拿到密码哈希并开始离线猜解。这个问题可以完美并行：每个 GPU 核心各自验证自己的候选密码。对 MD5 或 NTLM 这类快速哈希，一块现代 GPU 每秒可尝试数十亿次；而 bcrypt、scrypt 和 Argon2 是有意设计得很慢的，尝试次数会降低几个数量级，Argon2 还要求占用大量内存，从而限制了 GPU 的并行度。</p>
+  <div class="w-py" id="py-3" data-title="3. 密码空间与 GPU 集群" data-stdin="62\n8\n10000000000\n8" data-rows="12" data-desc="输入：字母表大小 N、密码长度 L、单块 GPU 的速度（次/秒，可以是小数）、GPU 数量 G。针对遍历整个密码空间所需的时间，输出 «Kombinatsiyalar: N^L»、«Vaqt: … s» 和 «Yil: …»（两者都用 :.3g 格式），然后若年数 ≥ 100 输出 «Bardoshli»，否则输出 «Zaif»。">
   <script type="text/plain" class="kod">
 N = int(input())
 L = int(input())
@@ -787,16 +787,16 @@ print(f"Vaqt: {soniya:.3g} s")
 print(f"Yil: {yil:.3g}")
 print("Bardoshli" if yil >= 100 else "Zaif")
   </script></div>
-  <div class="w-trials" data-title="解释结果"><script type="application/json">
+  <div class="w-trials" data-title="解读结果"><script type="application/json">
   [{"t":"8 个字符，快速哈希","task":"<p>测试1：62个字母，8个字符，8个GPU，每一个10个<sup>10</sup> 尝试/秒</p>","predict":{"q":"需要多长时间来考虑所有选项？","o":["不到一个小时","几年后","Asrlar","几天"],"a":0},"result":"≈2730秒，大约是45分钟.","why":"62⁸ ≈ 2,2·10¹⁴; 8·10¹⁰ urinish/s bilan bu bir soatga ham yetmaydi. Tez xesh + qisqa parol = zaif."},
    {"t":"同一个密码，缓慢的哈希","task":"<p>3 测试：速度 10<sup>4</sup> 尝试/秒 （缓慢的KDF）</p>","predict":{"q":"结果会有什么不同？","o":["超过86年 100万倍慢","速度减慢一倍","O‘zgarmaydi","Tezroq bo‘ladi"],"a":0},"result":"≈ 86.5年 （但我们的极限是100年还是Zaif）.","why":"Har urinish qimmatlashsa, parallellik foydasi ham shuncha kamayadi. Lekin uzunroq parol (L = 12) fazoni yanada ko‘proq oshiradi — eng yaxshisi ikkalasi birga."}]
   </script></div>
 
-  <h3>JWT： 签名和期限</h3>
+  <h3>JWT：签名与有效期</h3>
   <pre class="code"><span class="code-cap">JWT 结构</span>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9 . eyJzdWIiOiJheml6Iiwicm9sZSI6InRhbGFiYSIsImV4cCI6MTgwMDAwMDAwMH0 . &lt;imzo&gt;
 <span class="tc"># sarlavha (alg, typ)            yuk: {"sub":"aziz","role":"talaba","exp":1800000000}     HMAC-SHA256(sir, sarlavha.yuk)</span></pre>
-  <p>只有使用base64url编码的内容 <b>没有加密</b>安全签名：如果攻击者将角色更改为管理员，那么签名就会失效. 检查过程：首先是签名，然后是期限 （exp），然后是角色.</p>
-  <div class="w-py" id="py-4" data-title="4. JWT （HS256） 检查器" data-stdin="ADU-sir\neyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJheml6Iiwicm9sZSI6InRhbGFiYSIsImV4cCI6MTgwMDAwMDAwMH0.8TvAQylpe2os1n3kzYrn4JOoRUvvOQkA2RIjjeB_ndo\n1750000000" data-rows="16" data-desc="输入：密码，令牌，当前时间 （Unix秒）.签名 = base64url（HMAC-SHA256 （（密码，标题.重）） =你. 如果不匹配，则是RAD：签名错误;如果当前时间≥exp，则是RAD：&quot;过期&quot;;否则是YAROUQLI sub role.">
+  <p>载荷只是用 base64url 编码——<b>并没有加密</b>：任何人都能读到。安全性靠签名保证：如果攻击者把角色改成“admin”，签名就对不上了。检查顺序是：先验签名，再查有效期（exp），最后看角色。</p>
+  <div class="w-py" id="py-4" data-title="4. JWT（HS256）校验器" data-stdin="ADU-sir\neyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJheml6Iiwicm9sZSI6InRhbGFiYSIsImV4cCI6MTgwMDAwMDAwMH0.8TvAQylpe2os1n3kzYrn4JOoRUvvOQkA2RIjjeB_ndo\n1750000000" data-rows="16" data-desc="输入：密钥、令牌、当前时间（Unix 秒）。签名 = base64url(HMAC-SHA256(sir, «sarlavha.yuk»))，不带 «=»。若不匹配，输出 «RAD: imzo xato»；若当前时间 ≥ exp，输出 «RAD: muddati o‘tgan»；否则输出 «YAROQLI sub role»。">
   <script type="text/plain" class="kod">
 import base64, hmac, hashlib, json
 def b64d(s):
@@ -826,10 +826,10 @@ else:
     else:
         print("YAROQLI", yuk["sub"], yuk["role"])
   </script></div>
-  <div class="callout bad"><span class="ct">经典的 JWT 错误</span><p><b>没有</b> 一些旧的图书馆接受了无签名代币; <b>替换算法</b> 使用公钥作为HMAC密码，并指定HS256而不是RS256; <b>弱密码</b> 可以在线选择GPU的短HS256密码.保护：服务器端严格定义预期算法，长随机密码或不对称签名，短exp.</p></div>
+  <div class="callout bad"><span class="ct">经典的 JWT 错误</span><p><b>alg: none</b>——某些旧版库会接受没有签名的令牌；<b>算法替换</b>——把 RS256 改成 HS256，拿公钥当 HMAC 密钥使用；<b>弱密钥</b>——过短的 HS256 密钥可以用 GPU 离线暴力破解。防护措施：在服务器端严格固定预期的算法，使用足够长的随机密钥或非对称签名，并设置较短的 exp。</p></div>
 
-  <h3>RBAC + ABAC 在</h3>
-  <div class="w-py" id="py-5" data-title="5 ， 授权引擎" data-stdin="3\ntalaba baho_korish\noqituvchi baho_korish baho_qoyish\nbuxgalter tolov_korish tolov_tasdiq\n3\naziz talaba\nmalika oqituvchi\nsardor buxgalter\n5\naziz baho_qoyish 10\nmalika baho_qoyish 22\nsardor tolov_tasdiq 11\nsardor tolov_tasdiq 20\nhacker baho_korish 12" data-rows="20" data-desc="输入： r和r行 rol权限1权限2...; u和u行 用户角色; q和q行 用户活动时间. 顺序： 未知用户  姓名 操作需要：未知用户; 没有角色权限  ... 操作： 没有角色权限; 操作开始时为 刀，时间 ≤ 9 小时 &lt; 18岁以上  ...要求：工作时间外;否则，只需行驶许可.">
+  <h3>RBAC + ABAC</h3>
+  <div class="w-py" id="py-5" data-title="5. 授权引擎" data-stdin="3\ntalaba baho_korish\noqituvchi baho_korish baho_qoyish\nbuxgalter tolov_korish tolov_tasdiq\n3\naziz talaba\nmalika oqituvchi\nsardor buxgalter\n5\naziz baho_qoyish 10\nmalika baho_qoyish 22\nsardor tolov_tasdiq 11\nsardor tolov_tasdiq 20\nhacker baho_korish 12" data-rows="20" data-desc="输入：r 及 r 行 «rol ruxsat1 ruxsat2 …»；u 及 u 行 «foydalanuvchi rol»；q 及 q 行 «foydalanuvchi amal soat»。按顺序判断：用户不存在——«nom amal TAQIQ: noma’lum foydalanuvchi»；角色没有该权限——«… TAQIQ: rolda ruxsat yo‘q»；操作名以 «tolov» 开头且小时不满足 9 ≤ soat &lt; 18——«… TAQIQ: ish vaqtidan tashqari»；否则输出 «nom amal RUXSAT»。">
   <script type="text/plain" class="kod">
 r = int(input())
 rollar = {}
@@ -872,11 +872,11 @@ for _ in range(q):
   </script></div>
 </section>
 
-<section class="sec" data-toc="安全连接" data-sub="主题 10.4">
-  <h2>保护系统节点之间的数据并采用安全通信方法</h2>
-  <p class="lead-p">服务之间的每一条线都是潜在的攻击路径.现在我们将UniPay重建为零信任，并试验哪些措施可以阻止哪些攻击.</p>
-  <h3>零信任模拟器</h3>
-  <p>启动或关闭工具，选择攻击情景并点击"攻击"，或者同时尝试所有情形.请注意：有些措施仅限于 <b>确定</b>没有人能阻止;有些人则会在意想不到的时刻抵制攻击.</p>
+<section class="sec" data-toc="安全通信" data-sub="主题 10.4">
+  <h2>保护系统节点间的数据并采用安全通信方法</h2>
+  <p class="lead-p">服务之间的每一条连线都是潜在的攻击路径。现在我们按 Zero Trust 重建 UniPay，并通过实验检验哪项措施能阻止哪种攻击。</p>
+  <h3>Zero Trust 模拟器</h3>
+  <p>开启或关闭各项措施，选择一个攻击场景并点击“攻击”按钮，也可以一次测试所有场景。请注意：有些措施只能<b>发现</b>攻击而不能阻止；还有些措施防的并不是你预想的那种攻击。</p>
   <div class="card" id="a10-zt">
     <style>
       #a10-zt .a10-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
@@ -890,20 +890,20 @@ for _ in range(q):
     <h4 style="margin-top:0">:ik-qalqon: UniPay：Zero Trust实验室</h4>
     <div class="a10-g">
       <div class="a10-c">
-        <b style="font:700 .85rem var(--f-mono);color:var(--accent)">其他部分</b>
-        <label><input type="checkbox" value="mfa"> MFA （用户输入）</label>
-        <label><input type="checkbox" value="rate"> 查询限制</label>
-        <label><input type="checkbox" value="mtls"> mTLS 服务间</label>
-        <label><input type="checkbox" value="jwt"> 在每个服务上检查代币</label>
-        <label><input type="checkbox" value="short"> 短期代币 + 一次性货币</label>
-        <label><input type="checkbox" value="seg"> 微细分 （仅允许对）</label>
-        <label><input type="checkbox" value="siem"> 中央SIEM的相关性</label>
+        <b style="font:700 .85rem var(--f-mono);color:var(--accent)">防护措施</b>
+        <label><input type="checkbox" value="mfa"> MFA（用户登录）</label>
+        <label><input type="checkbox" value="rate"> 限制尝试次数 / 请求数</label>
+        <label><input type="checkbox" value="mtls"> 服务间 mTLS</label>
+        <label><input type="checkbox" value="jwt"> 每个服务都校验令牌</label>
+        <label><input type="checkbox" value="short"> 短期令牌 + 一次性 nonce</label>
+        <label><input type="checkbox" value="seg"> 微分段（仅允许指定的服务对）</label>
+        <label><input type="checkbox" value="siem"> SIEM 集中关联分析</label>
         <select class="a10-s" aria-label="攻击场景"></select>
-        <div class="a10-bt"><button type="button" class="btn sm primary a10-go">攻击</button><button type="button" class="btn sm a10-all">所有的场景</button></div>
+        <div class="a10-bt"><button type="button" class="btn sm primary a10-go">攻击</button><button type="button" class="btn sm a10-all">全部场景</button></div>
       </div>
       <svg class="a10-sv" viewBox="0 0 420 300" role="img" aria-label="UniPay 服务"></svg>
     </div>
-    <div class="a10-o">选择一个小组，然后开始攻击.</div>
+    <div class="a10-o">选择防护措施，然后发起攻击。</div>
   </div>
   <script>
   (function(){
@@ -943,15 +943,15 @@ for _ in range(q):
     draw(null,'#22E3A0');
   })();
   </script>
-  <div class="w-trials" data-title="请在模拟器中预测"><script type="application/json">
+  <div class="w-trials" data-title="在模拟器中先做预测"><script type="application/json">
   [{"t":"mTLS和横向运动","task":"<p>只要启动mTLS，然后尝试第四种情景.</p>","predict":{"q":"Natija?","o":["Hujum muvaffaqiyatli","To‘xtatildi","Sekinlashtirildi","模拟器返回错误"],"a":0},"result":"Muvaffaqiyatli.","why":"这份被破坏的订单证书是正确的. mTLS 确认了\"谁在说话\"，而不是它是否可访问，这是一个细分和授权功能."},
    {"t":"代币检查和被盗的代币","task":"<p>让每个服务器都启动代币检查，然后尝试第五种情景.</p>","predict":{"q":"Natija?","o":["成功的代币是有效的","To‘xtatildi","Sekinlashtirildi","自动取消令牌"],"a":0},"result":"Muvaffaqiyatli.","why":"如果签名和期限正确，代币就会被接受. 短期内，需要将nonce或token与设备连接 （例如mTLS）."},
    {"t":"Barcha choralar","task":"<p>启动所有操作，然后点击\"全部场景\".</p>","predict":{"q":"如何获得最高分数？","o":["没有 仅对DDoS进行缓解","Ha, 14/14","没有，所有成功.","是的，由于SIEM"],"a":0},"result":"13 / 14.","why":"应用层措施无法完全阻止针对可用性的攻击——这是 SLA 以及与服务商协议的问题（第 7 讲，实践课 11）。"}]
   </script></div>
 
-  <h3>检查mTLS证书链</h3>
-  <p>在mTLS中 ，每个服务连接都会显示证书链： <b>服务器 → 中间 CA → 根 CA</b>接收者会对每个节点进行验证.在真正的验证中，我们将加密检查每一个签名; 我们可以编程它的逻辑部分为期限，谁发出链接和可靠根.</p>
-  <div class="w-py" id="py-6" data-title="6. 证书链" data-stdin="RootUZ\n100\n3\napi.adu.uz OraliqCA 50 200\nOraliqCA RootUZ 10 400\nRootUZ RootUZ 1 1000" data-rows="14" data-desc="输入：可靠根的名称，当前日期 （整数），n行，接着是n行 命名者开始结束 （从服务到root）. 序列：如果没有日间间距离 RAD：名字过期;如果提供者不等于下一行的名字 RAD：名称链断裂;如果最后一个证书不是自发的可靠根 没有可靠的根.如果它们都是正确的，那么就很可靠了.">
+  <h3>验证 mTLS 证书链</h3>
+  <p>在 mTLS 中，每个服务在建立连接时都会出示证书链：<b>服务 → 中间 CA → 根 CA</b>。接收方逐环进行检查。真实的验证会用密码学方法核验每一个签名；这里我们只编程实现其中的逻辑部分——有效期、“谁签发了谁”的链接关系以及受信任的根。</p>
+  <div class="w-py" id="py-6" data-title="6. 证书链" data-stdin="RootUZ\n100\n3\napi.adu.uz OraliqCA 50 200\nOraliqCA RootUZ 10 400\nRootUZ RootUZ 1 1000" data-rows="14" data-desc="输入：受信任根的名称、当前日期（整数）、n，然后是 n 行 «nom beruvchi boshlanish tugash»（从服务到根）。按顺序判断：日期不在有效区间内——«RAD: nom muddati yaroqsiz»；签发者与下一行的名称不一致——«RAD: nom zanjiri uzilgan»；最后一个证书不是自签发的受信任根——«RAD: ishonchli ildiz emas»。全部正确则输出 «ISHONCHLI»。">
   <script type="text/plain" class="kod">
 ildiz = input()
 bugun = int(input())
@@ -982,19 +982,19 @@ print(xulosa)
   </script></div>
 </section>
 
-<section class="sec" data-toc="评估和完善" data-sub="第十五题">
+<section class="sec" data-toc="评估与改进" data-sub="主题 10.5">
   <h2>评估分布式系统的安全水平并制定改进措施</h2>
-  <p class="lead-p">审计结果并不是说"一切都不好"， <b>编号</b> 和第 <b>排序的计划</b>首先采取的措施降低了风险.</p>
-  <div class="table-wrap"><div class="cap">表 10.2 . UniPay 的示例权重</div>
-  <table><thead><tr><th>措施</th><th>重量 （15）</th><th>基础</th></tr></thead><tbody>
-    <tr><td>MFA</td><td>5</td><td>凭证填充和网络鱼是最常见的入口</td></tr>
-    <tr><td>线下备份</td><td>5</td><td>唯一的勒索软件恢复保证</td></tr>
+  <p class="lead-p">审计的结果不是“一切都很糟”这样的结论，而是一个<b>数字</b>和一份<b>排好优先级的计划</b>：先落实哪项措施能让风险下降得最多。</p>
+  <div class="table-wrap"><div class="cap">表 10.2 UniPay 加权指标示例</div>
+  <table><thead><tr><th>措施</th><th>权重（1–5）</th><th>基础</th></tr></thead><tbody>
+    <tr><td>MFA</td><td>5</td><td>撞库和网络钓鱼是最常见的入侵途径</td></tr>
+    <tr><td>离线备份</td><td>5</td><td>勒索软件攻击后恢复数据的唯一保障</td></tr>
     <tr><td>mTLS</td><td>4</td><td>内部窃听和伪造服务</td></tr>
-    <tr><td>SIEM</td><td>4</td><td>缩短攻击检测时间</td></tr>
-    <tr><td>控制带</td><td>4</td><td>通过已知漏洞访问</td></tr>
-    <tr><td>微细分</td><td>3</td><td>限制横向移动范围</td></tr>
+    <tr><td>SIEM</td><td>4</td><td>缩短发现攻击所需的时间</td></tr>
+    <tr><td>补丁管理</td><td>4</td><td>通过已知漏洞入侵</td></tr>
+    <tr><td>微分段</td><td>3</td><td>限制横向移动的范围</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-7" data-title="7 ，安全级别和优先措施" data-stdin="6\nMFA 5 ha\nmTLS 4 yoq\nSIEM 4 ha\nZaxira 5 yoq\nSegmentatsiya 3 yoq\nYamoqlar 4 ha" data-rows="14" data-desc="输入：n行和n行小重量/总重量×100.等级=当前的措施重量/总重量的×100：大重量：x% （1室）.价值：≥85  价值：高，≥60 价值：中，否则 价值：低.然后根据未实施的措施重量最大 （同名字母） 最多3个图形：名称重量.">
+  <div class="w-py" id="py-7" data-title="7. 安全等级与优先措施" data-stdin="6\nMFA 5 ha\nmTLS 4 yoq\nSIEM 4 ha\nZaxira 5 yoq\nSegmentatsiya 3 yoq\nYamoqlar 4 ha" data-rows="14" data-desc="输入：n，以及 n 行 «chora vazn ha|yoq»。安全水平 = 已落实措施的权重之和 / 总权重 × 100：«Daraja: x %»（保留 1 位小数）。评级：≥ 85 为 «Baho: YUQORI»，≥ 60 为 «Baho: O‘RTA»，否则为 «Baho: PAST»。然后在尚未落实的措施中按权重从大到小（权重相同按名称字母顺序）最多输出 3 项，格式为 «Ustuvor: nom vazn»。">
   <script type="text/plain" class="kod">
 n = int(input())
 jami = 0
@@ -1027,7 +1027,7 @@ else:
 for v, nom in sorted(yoqlar)[:3]:
     print("Ustuvor:", nom, -v)
   </script></div>
-  <div class="w-order" data-title="排列一个改进计划" data-desc="实现 UniPay 的逻辑推广序列 （从快速 ，廉价到复杂）.">
+  <div class="w-order" data-title="为改进计划排序" data-desc="UniPay 合理的落实顺序（从见效快、成本低的措施到较复杂的措施）。">
   <script type="application/json">
   ["所有管理员和用户的MFA","离线备份和恢复测试","中央日志和SIEM相关性规则","跨服务mTLS （通过服务网）","微细分和每个服务端的代币检查","定期进行透测试和再评估"]
   </script></div>
@@ -1036,26 +1036,26 @@ for v, nom in sorted(yoqlar)[:3]:
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>仅在网关上验证授权</td><td>从内部的请求可以访问所有内容</td><td>每个服务自行检查</td></tr>
-    <tr><td>将 JWT 负载视为私密</td><td>个人信息在代币内保持开放</td><td>只有必要的索赔在上传; 机密信息在服务器</td></tr>
-    <tr><td>首先检查期限，然后检查签名</td><td>根据虚假代币中的信息做出决定</td><td>首先签名，然后内容</td></tr>
-    <tr><td>存储密码使用简单或快速缓冲</td><td>选择几小时内完成的 GPU</td><td>每个用户的Argon2id / bcrypt / PBKDF2 + 盐</td></tr>
-    <tr><td>检查是否已被禁用 （默认允许）</td><td>新的操作将自动打开</td><td>默认拒绝</td></tr>
-    <tr><td>在日志扫描中忽略分段边框</td><td>不能显示分为两部分的连续攻击</td><td>按密钥 （IP） 分类或重组相关性</td></tr>
+    <tr><td>只在 gateway 上检查授权</td><td>来自内部的请求可以访问一切</td><td>每个服务自行校验</td></tr>
+    <tr><td>以为 JWT 载荷是保密的</td><td>个人数据在令牌中明文传递</td><td>载荷中只放必要的声明；敏感数据留在服务器端</td></tr>
+    <tr><td>先查有效期，后验签名</td><td>依据伪造令牌中的数据作出决定</td><td>先验签名，再看内容</td></tr>
+    <tr><td>密码存储不加盐或使用快速哈希</td><td>GPU 集群几小时内就能破解</td><td>Argon2id / bcrypt / PBKDF2 + 每个用户单独加盐</td></tr>
+    <tr><td>“检查哪些不被允许”（default allow）</td><td>新增的操作会自动处于开放状态</td><td>默认拒绝（default deny）</td></tr>
+    <tr><td>日志扫描器忽略分块边界</td><td>被拆到两个分块中的连续攻击无法被发现</td><td>按键（IP）分块，或在 reduce 阶段做关联分析</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>在Boss level：并行执行密码审计</h3>
-    <p>UniPay 安全团队正在寻找其用户的弱密码 （允许进行内部审计）. <code>PBKDF2-HMAC-SHA256(parol, tuz, it)</code> 字典K被分成每个工人的等部分 （m/K）;每一个工人可以把自己的部分 <b>所有的</b> 输入：K，it，u，tu 行名单hesh_hex，m，m个词. <span class="xp">+ 60 XP 的时间</span></p>
+    <h3>Boss level：并行执行密码审计</h3>
+    <p>UniPay 安全团队想找出自家用户的弱密码（经授权开展的内部审计）。密码以 <code>PBKDF2-HMAC-SHA256(parol, tuz, it)</code> 的形式存储。字典按相等的分块（⌈m/K⌉）分给 K 个工作节点；每个节点把自己的分块用于<b>所有</b>账户（某账户一旦匹配成功，就不再为该账户尝试剩余的单词）。输入：K、it、u、u 行 «nom tuz xesh_hex»、m、m 个单词。<span class="xp">+60 XP</span></p>
     <ul>
-      <li>每个工人： <code>ishchi i: s urinish</code> （执行的PBKDF2账户数量）</li>
-      <li>Reduce：以初始顺序排列帐户 <code>ZAIF: nom -&gt; parol (ishchi i)</code> （如果有多个员工 ，最小的数字是）.</li>
+      <li>对每个工作节点输出：<code>ishchi i: s urinish</code>（已执行的 PBKDF2 计算次数）。</li>
+      <li>Reduce：账户按输入顺序排列，对破解出的账户输出 <code>ZAIF: nom -&gt; parol (ishchi i)</code>（若多个节点都找到，取编号最小者）。</li>
       <li>最后 <code>Topildi: k / u</code>.</li>
     </ul>
-    <div class="w-py" id="py-8" data-title="进行并行密码审计" data-stdin="3\n1000\n4\naziz s1 76a8b3cb167f3ca61b6ef66c33596041e3e5ba4beba0facec1a03f82d63a6535\nmalika s2 566f6dea37a9333d3c9a751f5bbf4be25592b283b3511e037d61d520598e8b53\nsardor s3 603b4283ca263592f1af24385d0902f2a7d3a874b2044e9c94aa0d9fa71622b4\nnodira s4 359949c127594d43a1c05127be789faecbdca54956be20e98a2c13092d1042fc\n10\n123456\npassword\nqwerty\nadmin\n111111\nandijon\nandijon2007\ntoshkent\nsalom123\nparol" data-rows="24">
+    <div class="w-py" id="py-8" data-title="并行密码审计" data-stdin="3\n1000\n4\naziz s1 76a8b3cb167f3ca61b6ef66c33596041e3e5ba4beba0facec1a03f82d63a6535\nmalika s2 566f6dea37a9333d3c9a751f5bbf4be25592b283b3511e037d61d520598e8b53\nsardor s3 603b4283ca263592f1af24385d0902f2a7d3a874b2044e9c94aa0d9fa71622b4\nnodira s4 359949c127594d43a1c05127be789faecbdca54956be20e98a2c13092d1042fc\n10\n123456\npassword\nqwerty\nadmin\n111111\nandijon\nandijon2007\ntoshkent\nsalom123\nparol" data-rows="24">
     <script type="text/plain" class="kod">
 import hashlib
 K = int(input())
@@ -1096,13 +1096,13 @@ for nom, tuz, xesh in hisoblar:
         print(f"ZAIF: {nom} -> {topildi[nom][0]} (ishchi {topildi[nom][1]})")
 print("Topildi:", len(topildi), "/", u)
     </script></div>
-    <p><b>讨论时间：</b> 在k=3时，工作人员尝试了12，15，8次 负载不等，因为在发现的计算中，剩下的单词被丢弃. 最慢的工作人员将确定整个审计的时间 （负载平衡问题）. 如果你的密码从1000增加到600，000 （当前建议的PBKDF2-SHA256是几十万次），那么每一次尝试都会使攻击者和审计人员付出更多代价. 没有字典能找到女王长密码：缓慢哈希 + 长密码，这是最好的防御方法. 只有经过组织管理层的书面许可，才能在自己的系统中进行此类审计.</p>
+    <p><b>讨论：</b>当 K = 3 时，三个节点分别尝试了 12、15 和 8 次——负载并不均衡，因为账户一旦破解，剩余单词就被跳过。最慢的节点决定整个审计的耗时（负载均衡问题）。如果把 it 从 1000 提高到 600 000（现行建议要求 PBKDF2-SHA256 使用数十万次迭代），每次尝试的代价就相应提高同样的倍数——对攻击者和审计者都一样。字典没能找出 Malika 的长密码：慢哈希 + 长密码是最好的防护。重要提示：此类审计只能在取得单位管理层书面许可后，在自己的系统上进行。</p>
   </div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"哪些措施可以阻止一个有效的服务器证书对数据库进行横向操作？","o":["Mikrosegmentatsiya","mTLS","MFA","Rate limiting"],"a":0,"e":"mTLS servisni tasdiqlaydi; ruxsat etilmagan juftlikni segmentatsiya to‘sadi."},
    {"q":"JWT 检查的正确顺序是什么？","o":["签名 → 期限 → 角色","角色 → 期限 → 签名","Faqat muddat","只有读取载入"],"a":0,"e":"没有签名，内容是不可信的."},
    {"q":"盐是什么？","o":["检查预先计算的表格和相同的密码","完全提升GPU速度","Phishingga","DDoS ga"],"a":0,"e":"Tuz har foydalanuvchi xeshini noyob qiladi; sekinlikni esa KDF beradi."},
@@ -1114,43 +1114,43 @@ print("Topildi:", len(topildi), "/", u)
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>在分布式系统中，安全机制的清单是如何进行的？</summary><p>创建服务和道列表，自动收集TLS状态，身份验证，授权，审计日志，并对缺陷进行重视.</p></details>
-    <details class="qa"><summary>在平行记录分析中，map 和 reduce 的作用是什么？</summary><p>Map 是每个工作者在自己的区块中计算的符号; reduce 将结果结合起来，并对各个区块进行关联.</p></details>
-    <details class="qa"><summary>为什么密码需要缓慢的KDF，它对并行攻击有何影响？</summary><p>每次尝试都会变得更加昂贵，GPU并行性将相应地减少优势;Argon2也通过内存需求限制了GPU的并行尝试数量.</p></details>
-    <details class="qa"><summary>JWT是如何构建的，有哪些缺陷可能造成危险？</summary><p>标题.发送.签名;未加密的发送. 有风险：恶意染，算法更改，隐私漏洞，长期存在，无法验证签名.</p></details>
-    <details class="qa"><summary>比较RBAC和ABAC的例子.</summary><p>RBAC： 老师给出评价. ABAC： 会计师只能在9：0018：00通过内部网络确认付款.</p></details>
-    <details class="qa"><summary>什么是mTLS，什么不是？</summary><p>双重身份验证和加密通道，但不提供授权和保护.</p></details>
-    <details class="qa"><summary>如何检查证书链？</summary><p>每个证书的期限，签名和发行人是否符合下一个节点，最终是否有可靠根结尾，以及名称和未被取消.</p></details>
-    <details class="qa"><summary>根据安全评估的结果，如何制定计划？</summary><p>未实施的措施按重量 （降低风险） 和价格排序，快速和廉价的高重量的措施首先执行，然后重新评估.</p></details>
+    <details class="qa"><summary>如何清点分布式系统中的安全机制？</summary><p>先列出服务和通道清单，再自动采集每一项的 TLS、身份认证、授权和审计日志状态，最后对缺陷进行加权评估。</p></details>
+    <details class="qa"><summary>日志分析并行化时，map 和 reduce 阶段分别做什么？</summary><p>Map——每个工作节点在自己的分块中统计特征；reduce——合并结果并做跨分块关联分析。</p></details>
+    <details class="qa"><summary>为什么密码需要慢速 KDF？它对并行攻击有什么影响？</summary><p>它提高了每次尝试的代价，按比例削弱 GPU 并行带来的优势；Argon2 对内存的要求还限制了 GPU 上可并行尝试的数量。</p></details>
+    <details class="qa"><summary>JWT 的结构是怎样的？哪些错误很危险？</summary><p>头部.载荷.签名；载荷并未加密。危险做法：alg none、算法替换、弱密钥、有效期过长、不验证签名。</p></details>
+    <details class="qa"><summary>举例比较 RBAC 和 ABAC。</summary><p>RBAC：“教师可以打分”。ABAC：“会计只能在 9:00–18:00 从内部网络确认付款”。</p></details>
+    <details class="qa"><summary>mTLS 能提供什么，不能提供什么？</summary><p>它提供双向身份认证和加密通道；但不提供授权，也无法防范持有合法证书的已被攻陷的服务。</p></details>
+    <details class="qa"><summary>证书链是如何验证的？</summary><p>检查每个证书的有效期、签名以及签发者是否与下一环一致，链条末端必须是受信任的根，同时还要核对名称并确认未被吊销。</p></details>
+    <details class="qa"><summary>根据安全水平评估结果应制订怎样的计划？</summary><p>将尚未落实的措施按权重（风险降低幅度）和成本排序，先实施见效快、成本低且权重高的措施，然后重新评估。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题 （8小时）： <b>信息安全中的并行计算：IDS/IPS，SIEM和网络监控</b>.</p>
-  <p>结合本练习： （1） 为您选择的分布式系统提供服务和通道图，每个 AuthN/AuthZ/连接机制表; （2） 将任务 2 的日志扫描器扩展到至少 2 个新符号 （例如 SSH， 401 串），并将其转移到 IP 分区，并对比结果. （3） IDS/IPS和SIEM的安装方案：传感器，队列，并行工作者，相关性，SOC; （4） 计算当前和目标安全水平与任务计划7并编写5步改进计划.</p>
-  <div class="w-variant" data-title="个人任务：分布式系统"><script type="application/json">
+  <p>课程大纲中的自主学习题目（8 学时）：<b>“信息安全中的并行计算：IDS/IPS、SIEM 与网络监控”</b>。</p>
+  <p>请结合本次实践，针对你所选题目中的分布式系统完成：（1）服务与通道示意图，以及各自的 AuthN/AuthZ/通信机制表；（2）为任务 2 的日志扫描器增加至少 2 种新特征（如 XSS、连续 401），改为按 IP 分块，并比较结果；（3）IDS/IPS 和 SIEM 的部署示意图：传感器、队列、并行工作节点、关联分析、SOC；（4）用任务 7 的程序计算当前和目标安全水平，并写出 5 步改进计划。</p>
+  <div class="w-variant" data-title="个人作业：分布式系统"><script type="application/json">
   ["大学LMS和评分系统","银行移动应用微服务","城市视频监控网络","在线商店和仓库系统","临床网络的医疗卡服务","出租车平台","国家服务申请接收系统","物流和货物跟踪平台","智能家居 （IoT） 云平台","在线考试和检查系统","公共事业缴费门户","企业电子文件流通系统"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>机械表和图形完整</td><td>1</td></tr>
-    <tr><td>扩展的并行日志扫描器正在运行 ，并且已被解析</td><td>1,5</td></tr>
-    <tr><td>基于IDS/IPS和SIEM的配置方案</td><td>1,5</td></tr>
-    <tr><td>安全级别的计算和完善计划</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>机制表和示意图完整</td><td>1</td></tr>
+    <tr><td>扩展后的并行日志扫描器能正常运行并已完成分析</td><td>1,5</td></tr>
+    <tr><td>IDS/IPS 与 SIEM 部署示意图论证充分</td><td>1,5</td></tr>
+    <tr><td>安全水平计算与改进计划</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>库存时间</b>每个服务和通道：TLS，AuthN，AuthZ，审计日志自动收集.</div>
-    <div><b>没有 IDS</b>记录被分割 （map），符号被缩小 （reduce）; 分割键是重要的.</div>
-    <div><b>使用密码</b>快速的哈希 + GPU = 弱;慢的 KDF + 盐 + 长密码 = 强大.</div>
-    <div><b>JWT</b>首先是签名，接下来是期限和角色;货物没有加密.</div>
-    <div><b>RBAC + ABAC 在</b>默认拒绝，最小权限，环境条件.</div>
-    <div><b>没有信任</b>mTLS提供了身份，分段路径，代币检查权限和SIEM识别.</div>
-    <div><b>评价</b>重量级和优先措施  数字化改进计划.</div>
+    <div><b>资产清点</b>每个服务和通道：TLS、AuthN、AuthZ、审计日志——自动采集。</div>
+    <div><b>并行 IDS</b>日志分块（map），特征汇总（reduce）；分块键很关键。</div>
+    <div><b>密码</b>快速哈希 + GPU = 脆弱；慢速 KDF + 盐 + 长密码 = 牢固。</div>
+    <div><b>JWT</b>先验签名，再查有效期和角色；载荷未加密。</div>
+    <div><b>RBAC + ABAC</b>默认拒绝、最小权限、上下文条件。</div>
+    <div><b>Zero Trust</b>mTLS 保证身份，分段控制路径，令牌校验管住权限，SIEM 负责发现攻击。</div>
+    <div><b>评估</b>加权安全水平和优先措施——量化的改进计划。</div>
   </div>
 </section>
 <section class="final" id="natija">

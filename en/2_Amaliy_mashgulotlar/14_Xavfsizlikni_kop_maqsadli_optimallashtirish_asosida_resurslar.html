@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "pth", "title": "Resource allocation based on multi-objective security optimization. Formulating the resource allocation problem in a federated cloud environment. Defining the criteria for optimizing security, cost, performance and quality of service in resource allocation. Developing an optimal resource allocation model based on multi-objective optimization. Comparing the obtained results by security and efficiency indicators", "lead": "Today you are the optimization engineer of a federation broker. You will formulate as a mathematical model the problem of allocating five workloads (a bank database, a clinic system, an online shop, an insurance CRM and analytics) to four providers, define criteria of security, cost, performance and service quality, find a solution with the Pareto front, the ε-constraint method and TOPSIS, then compare the results by hypervolume and security indicators. In the boss level you split the search into several “islands” and measure how good a front parallel random search finds.", "duration": "2 academic hours (80 minutes)", "goals": ["You can shape the resource allocation in a federated cloud with decision variables, constraints and goal functions", "You can define and normalize criteria for safety, cost, efficiency, and service quality.", "You can check the constraints for a given distribution and write a program that calculates the parameters.", "You can choose a solution from within the front using ε-waiting and TOPSIS", "you can compare the solution sets against a hypervolume index", "You can divide the search into parallel lines and combine local fronts."], "plan": ["Allocation of resources on the basis of multi-purpose optimization of security", "Formulation of the resource allocation issue in a federated cloud environment", "Determination of criteria for optimizing safety, cost, productivity and service quality in the allocation of resources", "Development of an optimal resource allocation model based on multi-target optimization", "Comparison of the obtained results on safety and efficiency indicators"], "file": "14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "pth", "title": "Resource allocation based on multi-objective security optimization. Formulating the resource allocation problem in a federated cloud environment. Defining the criteria for optimizing security, cost, performance and quality of service in resource allocation. Developing an optimal resource allocation model based on multi-objective optimization. Comparing the obtained results by security and efficiency indicators", "lead": "Today you are the optimization engineer of a federation broker. You will formulate as a mathematical model the problem of allocating five workloads (a bank database, a clinic system, an online shop, an insurance CRM and analytics) to four providers, define criteria of security, cost, performance and service quality, find a solution with the Pareto front, the ε-constraint method and TOPSIS, then compare the results by hypervolume and security indicators. In the boss level you split the search into several “islands” and measure how good a front parallel random search finds.", "duration": "2 academic hours (80 minutes)", "goals": ["formulate the resource allocation problem in a federated cloud with decision variables, constraints and objective functions", "define and normalise criteria of security, cost, performance and quality of service", "write a program that checks the constraints and computes the criteria for a given allocation", "choose a solution from the front using the ε-constraint and TOPSIS methods", "compare sets of solutions using the hypervolume indicator", "split a search into parallel “islands” and merge their local fronts"], "plan": ["Resource allocation based on multi-objective security optimisation", "To formulate the resource allocation problem in a federated cloud environment", "To define criteria for optimising security, cost, performance and quality of service in resource allocation", "To develop a model of optimal resource allocation based on multi-objective optimisation", "To compare the results in terms of security and efficiency indicators"], "file": "14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">14</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can shape the resource allocation in a federated cloud with decision variables, constraints and goal functions</li><li>You can define and normalize criteria for safety, cost, efficiency, and service quality.</li><li>You can check the constraints for a given distribution and write a program that calculates the parameters.</li><li>You can choose a solution from within the front using ε-waiting and TOPSIS</li><li>you can compare the solution sets against a hypervolume index</li><li>You can divide the search into parallel lines and combine local fronts.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Allocation of resources on the basis of multi-purpose optimization of security</li><li>Formulation of the resource allocation issue in a federated cloud environment</li><li>Determination of criteria for optimizing safety, cost, productivity and service quality in the allocation of resources</li><li>Development of an optimal resource allocation model based on multi-target optimization</li><li>Comparison of the obtained results on safety and efficiency indicators</li></ol></div></div><div class="pyto"><p>In this exercise, there's not just one "right" answer, but for each of your choices you have to show three things: <b>permitted</b> (expectations) and <b>Pareto-optimal</b> (without a license) and <b>based on</b> (this is exactly the compromise).</p></div></section>
-<div class="hook"><b class="q">The director asks, "How much does the safest option cost? How dangerous is the cheapest option? What's in between?"</b><p>If you answer these three questions with "I think"..., the discussion is over; if you plot all of the permissible choices on a graph, including 10 solutions that have not been proven to be wrong, and the cost of compromise at each step (another 12 million soums - 4 points less risk), the decision will be made in minutes. Today, we're doing exactly that kind of graph and calculation.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>formulate the resource allocation problem in a federated cloud with decision variables, constraints and objective functions</li><li>define and normalise criteria of security, cost, performance and quality of service</li><li>write a program that checks the constraints and computes the criteria for a given allocation</li><li>choose a solution from the front using the ε-constraint and TOPSIS methods</li><li>compare sets of solutions using the hypervolume indicator</li><li>split a search into parallel “islands” and merge their local fronts</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Resource allocation based on multi-objective security optimisation</li><li>To formulate the resource allocation problem in a federated cloud environment</li><li>To define criteria for optimising security, cost, performance and quality of service in resource allocation</li><li>To develop a model of optimal resource allocation based on multi-objective optimisation</li><li>To compare the results in terms of security and efficiency indicators</li></ol></div></div><div class="pyto"><p>In this practical there is no single “right answer”. But for each of your choices you must show three things: the solution is <b>feasible</b> (constraints), <b>Pareto-optimal</b> (nothing is better) and <b>justified</b> (why this particular trade-off).</p></div></section>
+<div class="hook"><b class="q">The director asks: “How much does the most secure option cost? How risky is the cheapest one? What lies in between?”</b><p>If you answer these three questions with “I think…”, the discussion is over. But if you show on a chart all the feasible options, the ten solutions among them that “have not been proved worse”, and the price of the trade-off at every step (“another 12 million soum — 4 points less risk”), the decision is made in a few minutes. Today we prepare exactly such a chart and calculation.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -662,16 +662,16 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Theory notes" data-sub="Topic 14.1">
-  <h2>Allocation of resources on the basis of multi-purpose optimization of security</h2>
-  <p class="lead-p">So we've looked at federation, Pareto dominance and the basic approaches in Figure 9, so let's put all of these formulas together for practice.</p>
-  <div class="table-wrap"><div class="cap">Table 14.1: Operating formulas</div>
+  <h2>Resource allocation based on multi-objective security optimisation</h2>
+  <p class="lead-p">In Lecture 9 we looked at federation, Pareto dominance and the main methods. Let us gather the formulas for practical work in one place.</p>
+  <div class="table-wrap"><div class="cap">Table 14.1. Formulas for the practical</div>
   <table><thead><tr><th>Concept</th><th>Formula</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Domination</td><td>a b ∀i: ai ≤ bi and i: ai &lt; two</td><td>all criteria are minimized</td></tr>
-    <tr><td>Normalization</td><td>f̂ = (f − f)<sub>thousand</sub>) / (f)<sub>max is</sub> - f<sub>thousand</sub>)</td><td>where max = min, f̂ = 0</td></tr>
-    <tr><td>Weighted sum</td><td>S = Σ wi · f̂i, where Σ wi = 1</td><td>small C good</td></tr>
-    <tr><td>ε-expectancy</td><td>min f1, condition: f2 ≤ ε</td><td>also finds the horizontal part of the front</td></tr>
-    <tr><td>TOPSIS</td><td>C = d− / (d+ + d−)</td><td>d+ is the distance to ideal, d− is the distance from worst; greater C is good</td></tr>
-    <tr><td>The hypervolume (2D)</td><td>HV = Σ (x)<sub>i + 1</sub> - xi) · (r<sub>and</sub> - year)</td><td>front is sorted by x,<sub>k + 1</sub> = r<sub>and x</sub></td></tr>
+    <tr><td>Dominance</td><td>a ≺ b ⇔ ∀i: aᵢ ≤ bᵢ and ∃i: aᵢ &lt; bᵢ</td><td>all criteria are minimised</td></tr>
+    <tr><td>Normalization</td><td>f̂ = (f − f<sub>min</sub>) / (f<sub>max</sub> − f<sub>min</sub>)</td><td>if max = min, then f̂ = 0</td></tr>
+    <tr><td>Weighted sum</td><td>S = Σ wᵢ · f̂ᵢ, Σ wᵢ = 1</td><td>a smaller S is better</td></tr>
+    <tr><td>ε-constraint</td><td>min f₁, subject to: f₂ ≤ ε</td><td>also finds the concave part of the front</td></tr>
+    <tr><td>TOPSIS</td><td>C = d⁻ / (d⁺ + d⁻)</td><td>d⁺ — distance to the ideal, d⁻ — distance to the worst; a larger C is better</td></tr>
+    <tr><td>Hypervolume (2D)</td><td>HV = Σ (x<sub>i+1</sub> − xᵢ) · (r<sub>y</sub> − yᵢ)</td><td>the front is sorted by x, x<sub>k+1</sub> = r<sub>x</sub></td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"(narx 170, xavf 30) yechim (narx 170, xavf 30) yechimni dominatsiya qiladi.","a":false,"e":"Equivalent solutions don't dominate each other -- you need at least one significant improvement."},
@@ -681,41 +681,41 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Formulation of the question" data-sub="Topic 14.2">
-  <h2>Formulation of the resource allocation issue in a federated cloud environment</h2>
-  <p class="lead-p">A well-formed problem a half solution. First, we put who (workloads), where to (providers), under what conditions (expectations) and for what purpose (criteria).</p>
+<section class="sec" data-toc="Formulating the problem" data-sub="Topic 14.2">
+  <h2>To formulate the resource allocation problem in a federated cloud environment</h2>
+  <p class="lead-p">A well-formulated problem is half solved. First we put into tables who (the workloads), where (the providers), under what conditions (the constraints) and for what purpose (the criteria).</p>
 
-  <h3>Sample assignment. model data</h3>
+  <h3>Sample task. Model data</h3>
   <div class="grid c2">
-    <div class="table-wrap"><div class="cap">Providers (conditional)</div>
-    <table><thead><tr><th>Provider</th><th>Trust</th><th>The description</th><th>Latency</th><th>Capacity</th><th>The state</th></tr></thead><tbody>
-      <tr><td>P1 local DC</td><td>3</td><td>10</td><td>8 seconds</td><td>7</td><td>UZ</td></tr>
-      <tr><td>P2 global cloud</td><td>5</td><td>16</td><td>45 seconds</td><td>10</td><td>XO</td></tr>
-      <tr><td>P3 private cloud</td><td>4</td><td>22</td><td>5 seconds</td><td>6</td><td>UZ</td></tr>
-      <tr><td>Neighboring region P4</td><td>4</td><td>14</td><td>25 seconds</td><td>6</td><td>XO</td></tr>
+    <div class="table-wrap"><div class="cap">Table 14.2. Providers (hypothetical)</div>
+    <table><thead><tr><th>Provider</th><th>Trust</th><th>Price rate</th><th>Latency</th><th>Capacity</th><th>State</th></tr></thead><tbody>
+      <tr><td>P1 local DC</td><td>3</td><td>10</td><td>8 ms</td><td>7</td><td>UZ</td></tr>
+      <tr><td>P2 global cloud</td><td>5</td><td>16</td><td>45 ms</td><td>10</td><td>XO</td></tr>
+      <tr><td>P3 private cloud</td><td>4</td><td>22</td><td>5 ms</td><td>6</td><td>UZ</td></tr>
+      <tr><td>P4 neighbouring region</td><td>4</td><td>14</td><td>25 ms</td><td>6</td><td>XO</td></tr>
     </tbody></table></div>
-    <div class="table-wrap"><div class="cap">Table 14.3 - Loads of work</div>
-    <table><thead><tr><th>Load of work</th><th>Loaded</th><th>Requirement</th><th>US only</th><th>Class</th></tr></thead><tbody>
+    <div class="table-wrap"><div class="cap">Table 14.3. Workloads</div>
+    <table><thead><tr><th>Workload</th><th>Loaded</th><th>Requirement</th><th>UZ only</th><th>Class</th></tr></thead><tbody>
       <tr><td>Bank</td><td>3</td><td>4</td><td>ha</td><td>moliya</td></tr>
-      <tr><td>The clinic</td><td>2</td><td>3</td><td>ha</td><td>tibbiyot</td></tr>
-      <tr><td>Shop</td><td>3</td><td>2</td><td>no</td><td>sales</td></tr>
+      <tr><td>Clinic</td><td>2</td><td>3</td><td>ha</td><td>tibbiyot</td></tr>
+      <tr><td>Shop</td><td>3</td><td>2</td><td>no</td><td>retail</td></tr>
       <tr><td>Insurance</td><td>2</td><td>3</td><td>no</td><td>moliya</td></tr>
       <tr><td>Analytics</td><td>2</td><td>2</td><td>no</td><td>ilm</td></tr>
     </tbody></table></div>
   </div>
   <ol class="steps">
-    <li><div class="st-title">Decision Variables</div><p>x = (x1, ..., x5), xj ∈ {P1, P2, P3, P4}. The search area is 45 = 1024 options.</p></li>
-    <li><div class="st-title">Strict Restrictions</div><p>(1) trust ((xj) ≥ demand; (2) if there is only UZ, state ((xj) = UZ; (3) load ≤ capacity at each provider; (4) workloads in the same class (bank and insurance) are not at the same provider.</p></li>
-    <li><div class="st-title">Targeted functions (min)</div><p><b>The price</b> = Σ load · tariff ((xj)) (million soums / month); <b>The Danger</b> = Σ load · (6 − confidence ((xj)) + 2 · (number of pairs of workloads that are co-located in a single provider); <b>Delay</b> = Σ load · delay ((xj) / Σ load.</p></li>
-    <li><div class="st-title">Why the risk-taking penalty?</div><p>Multi-tenancy: every stranger neighbour at the same provider means a possibility of being harmed along with them through a side channel, a misconfiguration or a provider breach (Lecture 9). The penalty encourages diversification.</p></li>
+    <li><div class="st-title">Decision variables</div><p>x = (x₁, …, x₅), xⱼ ∈ {P1, P2, P3, P4}. Search space: 4⁵ = 1024 options.</p></li>
+    <li><div class="st-title">Hard constraints</div><p>(1) trust(xⱼ) ≥ requirementⱼ; (2) if “UZ only”, then country(xⱼ) = UZ; (3) at every provider Σ load ≤ capacity; (4) workloads of the same class (bank and insurance) are not placed at one provider.</p></li>
+    <li><div class="st-title">Objective functions (min)</div><p><b>Cost</b> = Σ loadⱼ · rate(xⱼ) (million soum/month); <b>Risk</b> = Σ loadⱼ · (6 − trust(xⱼ)) + 2 · (number of pairs of workloads co-located at one provider); <b>Latency</b> = Σ loadⱼ · latency(xⱼ) / Σ loadⱼ.</p></li>
+    <li><div class="st-title">Why is there a “co-location” penalty in the risk?</div><p>Multi-tenancy: every stranger neighbour at the same provider means a possibility of being harmed along with them through a side channel, a misconfiguration or a provider breach (Lecture 9). The penalty encourages diversification.</p></li>
   </ol>
 
   <h3>Independent tasks</h3>
-  <div class="w-match" data-title="1.Element of the model and example"><script type="application/json">
+  <div class="w-match" data-title="1. Model element and example"><script type="application/json">
   [["Qaror o‘zgaruvchisi","x₃ = P2 — do‘kon global bulutga joylashadi"],["Strict restriction (residency)","The clinic is only available in P1 or P3"],["The strict limitation (sequence)","The total load in P3 does not exceed 6"],["The BrewerNash is strictly limited","Banking and insurance at various providers"],["The target function (security)","Σ load · (6 − confidence) + fine for co-location"],["The target function (responsibility)","Average load delay (ms)"]]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="2 . Verification and evaluation of distribution" data-stdin="P3 P1 P1 P1 P4" data-rows="30" data-desc="Input: 5 providers in a row (for Bank, Clinic, Store, Insurance, Analytics). Extract the breakdowns in this order: ISHONCH for each workload: name and REZIDENTLIC: name; for each provider (P1..P4) if capacity exceeds SIGIM: Pk (weight/capacity) ; for each pair DEVOR: nom1 and nom2.If there is a breakdown, then at the end of The transmission is invalid. Otherwise Price: N, Risk: X, Delay: K ms (1 room) is the default.">
+  <div class="w-py" id="py-1" data-title="2. Checking and scoring an allocation" data-stdin="P3 P1 P1 P1 P4" data-rows="30" data-desc="Input: 5 providers on one line (for Bank, Clinic, Shop, Insurance, Analytics). Print the violations in this order: for each workload «ISHONCH: nom» and «REZIDENTLIK: nom»; for each provider (P1..P4), if its capacity is exceeded, «SIG‘IM: Pk (yuk/sig‘im)»; for each pair «DEVOR: nom1 va nom2». If there is a violation, print «Taqsimot yaroqsiz» at the end. Otherwise print «Narx: N», «Xavf: X», «Kechikish: K ms» (1 decimal place).">
   <script type="text/plain" class="kod">
 P = {"P1": (3, 10, 8, 7, "UZ"), "P2": (5, 16, 45, 10, "XO"),
      "P3": (4, 22, 5, 6, "UZ"), "P4": (4, 14, 25, 6, "XO")}
@@ -766,22 +766,22 @@ else:
   </script></div>
 </section>
 
-<section class="sec" data-toc="Determining the parameters" data-sub="Topic 14.3">
-  <h2>Determination of criteria for optimizing safety, cost, productivity and service quality in the allocation of resources</h2>
-  <p class="lead-p">The criterion is a measurable, repeatable and meaningful number for the decision maker. Safer is not a criterion; Σ load · (6 − confidence) + penalty is a criterion.</p>
+<section class="sec" data-toc="Defining the criteria" data-sub="Topic 14.3">
+  <h2>To define criteria for optimising security, cost, performance and quality of service in resource allocation</h2>
+  <p class="lead-p">A criterion is a number that can be measured, can be reproduced and means something to the decision-maker. The word “safer” is not a criterion; “Σ load · (6 − trust) + penalty” is.</p>
 
-  <h3>Sample assignment .</h3>
-  <div class="table-wrap"><div class="cap">Table 14.4 Four groups of criteria</div>
-  <table><thead><tr><th>Group</th><th>Criterion</th><th>Field of study</th><th>Source</th></tr></thead><tbody>
-    <tr><td>Security</td><td>Risk score (trust, co-location), coverage of encryption and audit</td><td>min / max</td><td>Certificates, audit reports and register of operations 13</td></tr>
-    <tr><td>Cost</td><td>Monthly fee, cost of egress and removal</td><td>min</td><td>tariffs and contracts</td></tr>
-    <tr><td>Performance</td><td>Mean latency, throughput</td><td>min / max</td><td>measurements, test loads</td></tr>
-    <tr><td>Quality of service (QoS)</td><td>Availability of SLA, RTO/RPO, support response time</td><td>max / min</td><td>SLA (process 11)</td></tr>
+  <h3>Sample task. Criteria card</h3>
+  <div class="table-wrap"><div class="cap">Table 14.4. Four groups of criteria</div>
+  <table><thead><tr><th>Group</th><th>Criterion</th><th>Area</th><th>Source</th></tr></thead><tbody>
+    <tr><td>Security</td><td>Risk score (trust, co-location), encryption coverage, audit status</td><td>min / max</td><td>certificates, audit reports, the register from Practical class 13</td></tr>
+    <tr><td>Cost</td><td>Monthly payment, egress, migration cost</td><td>min</td><td>price lists, contracts</td></tr>
+    <tr><td>Performance</td><td>Average latency, throughput</td><td>min / max</td><td>measurements, load tests</td></tr>
+    <tr><td>Quality of service (QoS)</td><td>SLA availability, RTO/RPO, support response time</td><td>max / min</td><td>SLA (Practical class 11)</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">Criterion or constraint?</span><p>Simple rule: if the requirement is violated , the solution <b>not accepted at all</b> is the constraint (residency, minimum confidence, 99.9% in SLA) is good if it's good but can be compromised is the criterion (price, risk score, latency).</p></div>
+  <div class="callout tip"><span class="ct">Criterion or constraint?</span><p>A simple rule: if a solution is <b>not accepted at all</b> when the requirement is violated, it is a constraint (residency, minimum trust, the 99.9% in the SLA). If it is “the better the value, the better”, but a trade-off is possible, it is a criterion (cost, risk score, latency).</p></div>
 
   <h3>Independent tasks</h3>
-  <div class="w-py" id="py-2" data-title="3 . Normalization and weighted sum" data-stdin="0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3" data-rows="16" data-desc="Input: the three weights (price, risk, delay), n, followed by an n-row nom price risk delay. Normalize each criterion in min-max (where max = min is 0), S = Σ w · f̂. The input order is nom: S (3 rooms), then best: nom (smallest S; equal to the previous one).">
+  <div class="w-py" id="py-2" data-title="3. Normalisation and weighted sum" data-stdin="0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3" data-rows="16" data-desc="Input: three weights (cost, risk, latency), n, then n lines «nom narx xavf kechikish». Normalise each criterion with min-max (0 if max = min), S = Σ w · f̂. In input order print «nom: S» (3 decimal places), then «Eng yaxshi: nom» (the smallest S; on a tie, the earlier one).">
   <script type="text/plain" class="kod">
 w = list(map(float, input().split()))
 n = int(input())
@@ -812,19 +812,19 @@ for nom, v in R:
 print("Eng yaxshi:", eng[0])
   </script></div>
 
-  <div class="w-quiz" data-title="4.Classify the food correctly"><script type="application/json">
+  <div class="w-quiz" data-title="4. Classify the criterion correctly"><script type="application/json">
   [{"q":"Bank information is only available from an ISO/IEC 27001 certified provider.","o":["qat’iy cheklov","minimallashtiriladigan mezon","maksimallashtiriladigan mezon","ahamiyatsiz"],"a":0,"e":"If it doesn't, the solution is useless."},
    {"q":"What is the criterion for having an SLA (99.5%, 99.9%, 99.95%)?","o":["Maximized (or −minimized)","Minimallashtiriladigan","Always restrict","Mezon emas"],"a":0,"e":"The minus sign or (100 − A) is used to bring down the minimization."},
    {"q":"What group does the number of migrations fall into?","o":["Cost and safety (every move transmission risk)","Faqat unumdorlik","Faqat QoS","Hech qaysi"],"a":0,"e":"Transfer is both a money and an inter-provider transfer risk (Procedure 13)."}]
   </script></div>
 </section>
 
-<section class="sec" data-toc="Optimal distribution model" data-sub="Topic 14.4">
-  <h2>Development of an optimal resource allocation model based on multi-target optimization</h2>
-  <p class="lead-p">The model is ready: now let's solve it. This gives us the real front, which can be used as a reference to compare methods.</p>
+<section class="sec" data-toc="The optimal allocation model" data-sub="Topic 14.4">
+  <h2>To develop a model of optimal resource allocation based on multi-objective optimisation</h2>
+  <p class="lead-p">The model is ready: now we solve it. In a small problem all 1024 options can be examined — this gives us the “true” front, which serves as a benchmark for comparing methods.</p>
 
-  <h3>Interactive: distribution optimizer</h3>
-  <p>Select a provider for each workload. The panel checks the constraints and calculates the criteria; the graph shows all allowed options (color), Pareto fronts (green) and your solution (yellow ring). <b>The task:</b> Find the Pareto-optimal solution manually, and then compare it with the pre-defined solutions.</p>
+  <h3>Interactive: allocation optimiser</h3>
+  <p>Choose a provider for each workload. The panel checks the constraints and computes the criteria; the chart shows all feasible options (grey), the Pareto front (green) and your solution (yellow ring). <b>Task:</b> find a Pareto-optimal solution by hand, then use the buttons to compare it with ready-made solutions.</p>
   <div class="card" id="a14-opt">
     <style>
       #a14-opt .a14-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
@@ -848,7 +848,7 @@ print("Eng yaxshi:", eng[0])
         </div>
         <div class="a14-out" aria-live="polite"></div>
       </div>
-      <svg class="a14-svg" viewBox="0 0 420 320" role="img" aria-label="Allowed distributions: price and risk graph"></svg>
+      <svg class="a14-svg" viewBox="0 0 420 320" role="img" aria-label="Feasible allocations: cost–risk chart"></svg>
     </div>
   </div>
   <script>
@@ -899,14 +899,14 @@ print("Eng yaxshi:", eng[0])
     draw();
   })();
   </script>
-  <div class="w-trials" data-title="Experience with the Optimizer"><script type="application/json">
+  <div class="w-trials" data-title="Experiment with the optimiser"><script type="application/json">
   [{"t":"How many constraints are there?","task":"<p>Read the number Allowed at the bottom of the panel.</p>","predict":{"q":"How many of the 1024 options pass all constraints?","o":["69 ta","1024 ta","512 ta","5 ta"],"a":0},"result":"69 ta (taxminan 7%).","why":"The security constraints narrow the search area dramatically: the bank only goes down to P3 (trust 4 and UZ), the clinic P1 or P3, capacity and wall also filters extra."},
    {"t":"Arzondan xavfsizgacha","task":"<p>Cheapest, then click the button Most secure.</p>","predict":{"q":"How much extra cost per month would it take to bring the risk down from 37 to 23?","o":["30 mln so‘m","5 mln so‘m","100 mln so‘m","Hech qancha"],"a":0},"result":"164 → 194 million soums: +30 million soums / month, the risk is -14 points.","why":"This is the basic number presented to management: each point of risk costs ~2 million soums on average. Across the front, this price varies: one point of risk in some steps costs 1 million soums and 6 million soums in others (e.g., 182 → 188). Finding the cheapest steps is the main task of the analyst."},
    {"t":"TOPSIS tanlovi","task":"<p>Click TOPSIS and find the result on the graph.</p>","predict":{"q":"Does the TOPSIS solution lie on the cost/risk front?","o":["No it was selected for the third criterion (delay)","Yes, always","U yaroqsiz yechim","It ' s the same thing as the cheapest solution ."],"a":0},"result":"TOPSIS: P3 P1 P3 P1 P4 → price 200, risk 32, delay 9.3 ms price is outside the danger front.","why":"TOPSIS took into account all three criteria, including latency. At 3 criteria, this solution appears to be Pareto-optimal; at 2 criteria, it seems to dominate the graph."}]
   </script></div>
 
   <h3>Independent tasks</h3>
-  <div class="w-py" id="py-3" data-title="5. ε-measure method" data-stdin="30" data-rows="30" data-desc="Input: ε (maximum allowable risk). See all 45 options (itertools.product, in order P1..P4) and select the one with the lowest cost from those that passed the thresholds and had a risk ≤ ε (equal to least risk, then first occurring). Without a solution, there is no solution.">
+  <div class="w-py" id="py-3" data-title="5. The ε-constraint method" data-stdin="30" data-rows="30" data-desc="Input: ε (the maximum permitted risk). Go through all 4⁵ options (itertools.product, in the order P1..P4) and, among those that pass the constraints and have risk ≤ ε, choose the one with the lowest cost (on a tie, the lower risk, then the first encountered). Print «Yechim: P? P? P? P? P?» and «Narx: N, xavf: X, kechikish: K ms»; if there is no solution, «Yechim yo‘q».">
   <script type="text/plain" class="kod">
 import itertools
 P = {"P1": (3, 10, 8, 7, "UZ"), "P2": (5, 16, 45, 10, "XO"),
@@ -965,7 +965,7 @@ else:
     print(f"Narx: {eng[1]}, xavf: {eng[2]}, kechikish: {eng[3]:.1f} ms")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="6 . Final selection with TOPSIS" data-stdin="0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3" data-rows="18" data-desc="Input: weights (price, risk, delay), n, then the n-th row num price risk delay (all are minimized). Vector normalization: rij = vij / √Σvj2; vij = wj · rij. Ideal each column minimum, worst maximum. C = d− / (d+ + d−). Results in descending order of C nom: C (3 rooms; entry sequence if equal), then Description: name.">
+  <div class="w-py" id="py-4" data-title="6. Final choice with TOPSIS" data-stdin="0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3" data-rows="18" data-desc="Input: weights (cost, risk, latency), n, then n lines «nom narx xavf kechikish» (all are minimised). Vector normalisation: rᵢⱼ = vᵢⱼ / √Σvⱼ²; vᵢⱼ = wⱼ · rᵢⱼ. The ideal is the minimum of each column, the worst is the maximum. C = d⁻ / (d⁺ + d⁻). Print the results in descending order of C as «nom: C» (3 decimal places; on a tie, input order), then «Tanlov: nom».">
   <script type="text/plain" class="kod">
 import math
 w = list(map(float, input().split()))
@@ -1000,23 +1000,23 @@ print("Tanlov:", natija[0][0])
   </script></div>
 </section>
 
-<section class="sec" data-toc="Compare the results" data-sub="subject 14.5">
-  <h2>Comparison of the obtained results on safety and efficiency indicators</h2>
-  <p class="lead-p">Different approaches yield different outcomes, and we compare them in a table with safety and efficacy metrics to justify our choice.</p>
+<section class="sec" data-toc="Comparing the results" data-sub="Topic 14.5">
+  <h2>To compare the results in terms of security and efficiency indicators</h2>
+  <p class="lead-p">Different methods give different solutions. We compare them in one table — with security and efficiency indicators — and justify the choice.</p>
 
-  <h3>Sample assignment. Solution table</h3>
-  <div class="table-wrap"><div class="cap">Table 14.5 Solutions by methods (results of full sorting)</div>
-  <table><thead><tr><th>Method</th><th>Distribution (Bank, Clinic, Shop, Insurance and Analytics)</th><th>Price</th><th>Risk</th><th>Latency</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Price only</td><td>P3 P1 P1 P1 P4</td><td>164</td><td>37</td><td>10,1</td><td>cheap, but 3 workloads per P1 co-location penalty</td></tr>
-    <tr><td>Risk only</td><td>P3 P1 P2 P2 P4</td><td>194</td><td>23</td><td>25,5</td><td>the most secure, high latency (global cloud)</td></tr>
-    <tr><td>ε-expectancy (risk is ≤ 30)</td><td>P3 P1 P1 P2 P4</td><td>176</td><td>29</td><td>16,2</td><td>+ 12 million risk - 8 points: good compromise</td></tr>
-    <tr><td>ε-expectancy (risk is ≤ 25)</td><td>P3 P1 P2 P4 P4</td><td>190</td><td>25</td><td>22,2</td><td>closer to safety, cheaper</td></tr>
-    <tr><td>TOPSIS (equal weights, 3 points)</td><td>P3 P1 P3 P1 P4</td><td>200</td><td>32</td><td>9,3</td><td>selected for speed</td></tr>
+  <h3>Sample task. Table of solutions</h3>
+  <div class="table-wrap"><div class="cap">Table 14.5. Solutions by method (results of an exhaustive search)</div>
+  <table><thead><tr><th>Method</th><th>Allocation (Bank, Clinic, Shop, Insurance, Analytics)</th><th>Price</th><th>Risk</th><th>Latency</th><th>Note</th></tr></thead><tbody>
+    <tr><td>Cost only</td><td>P3 P1 P1 P1 P4</td><td>164</td><td>37</td><td>10,1</td><td>cheap, but 3 workloads on P1 — a co-location penalty</td></tr>
+    <tr><td>Risk only</td><td>P3 P1 P2 P2 P4</td><td>194</td><td>23</td><td>25,5</td><td>safest, high latency (global cloud)</td></tr>
+    <tr><td>ε-constraint (risk ≤ 30)</td><td>P3 P1 P1 P2 P4</td><td>176</td><td>29</td><td>16,2</td><td>+12 million — risk −8 points: a good trade-off</td></tr>
+    <tr><td>ε-constraint (risk ≤ 25)</td><td>P3 P1 P2 P4 P4</td><td>190</td><td>25</td><td>22,2</td><td>close to the safest, but cheaper</td></tr>
+    <tr><td>TOPSIS (equal weights, 3 criteria)</td><td>P3 P1 P3 P1 P4</td><td>200</td><td>32</td><td>9,3</td><td>chosen for the sake of speed</td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">How do you justify it?</span><p>No single solution selected <b>policy</b> Choose: risk appetite should not exceed 30 (risk appetite), with the condition that the cheapest → ε-limit, 176 million soums.</p></div>
+  <div class="callout info"><span class="ct">How do you justify it?</span><p>You do not choose a single solution — you choose a <b>policy</b>: “risk must not exceed 30 (risk appetite), and subject to that, the cheapest” → ε-constraint, 176 million soum. This wording is a rule that both the auditor and the finance department understand and that can be checked later.</p></div>
 
   <h3>Independent tasks</h3>
-  <div class="w-py" id="py-5" data-title="Hypervolume: Which algorithm found the best front?" data-stdin="260 60\n4\n164 37\n180 28\n194 23\n200 40\n3\n168 35\n176 29\n192 24" data-rows="20" data-desc="Input: base point rx ry; nA, then the nA points found by algorithm A price risk; points nB and B. Before each set separate the front (throw out the dominants, replicates to one), then compute a 2D hypervolume. A: front k, HV = v, B: front k, HV=v (whole number) and Light: A, Light: B or Teng.">
+  <div class="w-py" id="py-5" data-title="7. Hypervolume: which algorithm found the better front?" data-stdin="260 60\n4\n164 37\n180 28\n194 23\n200 40\n3\n168 35\n176 29\n192 24" data-rows="20" data-desc="Input: the reference point rx ry; nA, then nA points «narx xavf» found by algorithm A; nB and the points of B. First extract the front from each set (discard dominated points, merge duplicates into one), then compute the 2D hypervolume. Print «A: front k, HV = v», «B: front k, HV = v» (an integer) and «Yaxshiroq: A», «Yaxshiroq: B» or «Teng».">
   <script type="text/plain" class="kod">
 rx, ry = map(int, input().split())
 
@@ -1055,9 +1055,9 @@ print(f"A: front {len(A)}, HV = {ha}")
 print(f"B: front {len(B)}, HV = {hb}")
 print("Yaxshiroq: A" if ha > hb else "Yaxshiroq: B" if hb > ha else "Teng")
   </script></div>
-  <div class="callout warn"><span class="ct">Attention</span><p>Hypervolume is dependent on the reference point: it can be used for all comparing sets <b>the same</b> You can't compare HV values from different reference points.</p></div>
+  <div class="callout warn"><span class="ct">Attention</span><p>Hypervolume depends on the reference point: it must be chosen <b>the same</b> for all the sets being compared and slightly worse than any solution. HV values obtained with different reference points cannot be compared.</p></div>
 
-  <div class="w-match" data-title="8. indicator → what it measures"><script type="application/json">
+  <div class="w-match" data-title="8. Indicator → what it measures"><script type="application/json">
   [["Price (million soums / month)","Efficiency: the financial cost"],["Xavf balli","Security: provider trust and co-location"],["O‘rtacha kechikish","Productivity: the user experience"],["Gipervolyum","Quality of the entire front: proximity and coverage combined"],["Number of front points","The variety of compromises presented to the decision maker"],["Share of authorized","How strict the restrictions are"]]
   </script></div>
 </section>
@@ -1065,12 +1065,12 @@ print("Yaxshiroq: A" if ha > hb else "Yaxshiroq: B" if hb > ha else "Teng")
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Writing restriction as major penalty criterion</td><td>If the fine is not enough, a bad solution will be optimal.</td><td>Strict requirements filter</td></tr>
-    <tr><td>Normalize with another set min/max</td><td>Results will not be comparable</td><td>Same set and same boundary</td></tr>
-    <tr><td>Blending of profit and cost criteria in TOPSIS</td><td>The ideal point is on the wrong side</td><td>Specify the direction of each parameter (min/max)</td></tr>
-    <tr><td>Drawing a 3-criterion conclusion from the 2-criterion graph</td><td>Optimal resolution appears dominated</td><td>Write down the criteria on which the front is built</td></tr>
-    <tr><td>Comparing the hypervolume with different reference points</td><td>Incorrect winner</td><td>Single reference point</td></tr>
-    <tr><td>Same random seed on parallel islands</td><td>All islands look for the same solutions Parallelism useless</td><td>Seed for each island</td></tr>
+    <tr><td>Writing a constraint as a “criterion with a large penalty”</td><td>If the penalty is not large enough, an infeasible solution comes out optimal</td><td>Hard requirements are a filter</td></tr>
+    <tr><td>Normalising with the min/max of different sets</td><td>The results become impossible to compare</td><td>The same set and the same bounds</td></tr>
+    <tr><td>Mixing up benefit and cost criteria in TOPSIS</td><td>The ideal point ends up on the wrong side</td><td>Mark the direction (min/max) of every criterion clearly</td></tr>
+    <tr><td>Drawing a 3-criteria conclusion from a 2-criteria chart</td><td>An optimal solution looks “dominated”</td><td>State on which criteria the front was built</td></tr>
+    <tr><td>Comparing hypervolumes computed with different reference points</td><td>A wrong “winner”</td><td>A single reference point</td></tr>
+    <tr><td>The same random seed on parallel islands</td><td>All islands search the same solutions — the parallelism is useless</td><td>A separate seed for each island</td></tr>
   </tbody></table></div>
 </section>
 
@@ -1078,13 +1078,13 @@ print("Yaxshiroq: A" if ha > hb else "Yaxshiroq: B" if hb > ha else "Teng")
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level: random search on parallel islands</h3>
-    <p>In the real world, there are 450 possibilities instead of 45. <b>K</b> Each island evaluates its own random sample, and the inputs are K and S (the number of samples on each island). <span class="xp">+ 70 XP</span></p>
+    <p>In a real problem there are not 4⁵ but 4⁵⁰ options — exhaustive search is impossible. The broker divides the search among <b>K</b> islands (processors), and each island evaluates its own random samples. Input: K and S (the number of samples per island). <span class="xp">+70 XP</span></p>
     <ul>
-      <li>i-mixture (1 piece) of seed: <code>s = 1000 + i</code>. Random number generator (LCG): <code>s = (1103515245 · s + 12345) mod 2³¹</code>; a new s is calculated for each workload , and the provider = <code>P[(s // 65536) % 4]</code>.</li>
-      <li>Each island creates S options, evaluates the ones that are allowed and forms a local front on (cost, risk) (only different (cost, risk) pairs). <code>the island i: r permit, f local front</code>.</li>
-      <li>Reduce: from a combination of local fronts to a global front. <code>Global front: point g</code>.</li>
-      <li>Find the true front with full sort and <code>Haqiqiy frontdan topildi: h/H</code> Let's get this out.</li>
-      <li><code>Gipervolyum: topilgan / haqiqiy</code> reference point (260, 60).</li>
+      <li>The seed of island i (counting from 1) is <code>s = 1000 + i</code>. Random number generator (LCG): <code>s = (1103515245 · s + 12345) mod 2³¹</code>; a new s is computed for every workload, and provider = <code>P[(s // 65536) % 4]</code>.</li>
+      <li>Each island generates S options, evaluates the feasible ones and builds a local front on (cost, risk) (distinct (cost, risk) pairs only). Output: <code>orol i: r ruxsat, f lokal front</code>.</li>
+      <li>Reduce: the global front from the union of the local fronts. <code>Global front: g nuqta</code>.</li>
+      <li>Find the true front by exhaustive search and print <code>Haqiqiy frontdan topildi: h/H</code>.</li>
+      <li><code>Gipervolyum: topilgan / haqiqiy</code> — reference point (260, 60).</li>
     </ul>
     <div class="w-py" id="py-6" data-title="Island model" data-stdin="2\n100" data-rows="30">
     <script type="text/plain" class="kod">
@@ -1160,7 +1160,7 @@ print(f"Global front: {len(G)} nuqta")
 print(f"Haqiqiy frontdan topildi: {len(set(G) & set(H))}/{len(H)}")
 print(f"Gipervolyum: {hv(G) if G else 0} / {hv(H)}")
     </script></div>
-    <p><b>The discussion:</b> As we increase the number of islands (with the same S), the total number of options evaluated increases by K times, but time remains nearly constant because each island works in its own core This is a direct benefit of parallelism. In NSGA-II, islands periodically swap their best solutions (migration) What would this look like in your model and what part does it do sequentially?</p>
+    <p><b>Discussion:</b> as the number of islands grows (with the same S), the total number of options evaluated grows K times, but since each island runs on its own core, the time hardly changes — this is the direct benefit of parallelism. Why are islands that use the same seed of no benefit? In NSGA-II, islands periodically exchange their best solutions (migration) — what would that look like in your model, and which part would it make sequential?</p>
   </div>
 </section>
 
@@ -1178,43 +1178,43 @@ print(f"Gipervolyum: {hv(G) if G else 0} / {hv(H)}")
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What are the elements of allocating resources in a federated cloud?</summary><p>The decision variables (which provider each workload is on), strict constraints (trust, residency, capacity, wall) and objective functions (price, risk, latency, QoS).</p></details>
-    <details class="qa"><summary>Why was the cohabitation penalty added to the hazard criteria?</summary><p>To account for the risk of multiple tenancies (leakage, general failure) and to encourage diversification.</p></details>
-    <details class="qa"><summary>How do you differentiate between a criterion and a constraint?</summary><p>When broken, the solution is invalid constraint; as good as it gets better and acceptable criterion.</p></details>
-    <details class="qa"><summary>How is min-max normalization done, and when is it necessary?</summary><p>(f − min) / ((max − min); before adding the criteria in different units.</p></details>
-    <details class="qa"><summary>What is the advantage of ε-calculation over weighted sum?</summary><p>It also finds solutions on the horizontal part of the front and is expressed in terms of a comprehensible policy like risk ≤ ε.</p></details>
-    <details class="qa"><summary>Count the number of TOPSIS steps.</summary><p>Vector normalization, weighting, determination of ideal and worst points, calculation of distances, C = d−/(d+ + d−), decreasing order.</p></details>
-    <details class="qa"><summary>What does the hypervolume measure and how is it calculated (2D)?</summary><p>The area to be dominated between the front and base point; where the areas of rectangles converge, arranged in a line along the x-axis.</p></details>
-    <details class="qa"><summary>How does the island model parallel, and what are its limitations?</summary><p>Each island searches in an independent processor, the results are combined with a result; constraints part of the sequence of seed diversity, migration and integration.</p></details>
+    <details class="qa"><summary>What elements does the resource allocation problem in a federated cloud consist of?</summary><p>Decision variables (which provider each workload goes to), hard constraints (trust, residency, capacity, separation) and objective functions (cost, risk, latency, QoS).</p></details>
+    <details class="qa"><summary>Why was a co-location penalty added to the risk criterion?</summary><p>To account for multi-tenancy risk (side channels, common failure) and to encourage diversification.</p></details>
+    <details class="qa"><summary>How do you tell a criterion from a constraint?</summary><p>If violating it makes a solution infeasible, it is a constraint; if “the better, the better” and a trade-off is possible, it is a criterion.</p></details>
+    <details class="qa"><summary>How is min-max normalisation done, and when is it needed?</summary><p>(f − min)/(max − min); before adding criteria measured in different units.</p></details>
+    <details class="qa"><summary>What advantage does the ε-constraint method have over the weighted sum?</summary><p>It also finds solutions in the concave part of the front and is expressed as an understandable policy such as “risk ≤ ε”.</p></details>
+    <details class="qa"><summary>List the steps of TOPSIS.</summary><p>Vector normalisation, weighting, determining the ideal and worst points, computing the distances, C = d⁻/(d⁺ + d⁻), sorting in descending order.</p></details>
+    <details class="qa"><summary>What does hypervolume measure, and how is it computed (2D)?</summary><p>The dominated region between the front and the reference point; the front is sorted by x and the areas of the rectangles are summed.</p></details>
+    <details class="qa"><summary>How is the island model parallelised, and what are its limitations?</summary><p>Each island searches on an independent processor and the results are merged with reduce; the limitations are the diversity of seeds, migration and the sequential part, which is the merging.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program (6 hours): <b>Methods of developing parallel algorithms and parallelizing problems</b>.</p>
-  <p>Combine this practice with: (1) a model layout of at least 5 workloads and 34 providers for your option scenario (expectations, 3 criteria); (2) find the front with full sorting, compare ε-expectation and TOPSIS solutions in Table 14.5; (3) <b>the part of parallelisation:</b> Compare two methods of splitting the search space (by index intervals and by islands / random samples) in terms of decomposition , communication (transmission of local fronts), load balancing and reduction; Calculate the expected acceleration for K = 2, 4, 8 by Amdal ' s law and run Boss level on your computer <code>multiprocessing.Pool</code> And then you can run it with the program and measure real-time.</p>
-  <div class="w-variant" data-title="Individual assignment: scenario of allocation"><script type="application/json">
+  <p>Independent study topic from the course syllabus (6 hours): <b>“Developing parallel algorithms and methods for parallelising problems”</b>.</p>
+  <p>Complete the following in connection with this practical: (1) for the scenario in your variant, build a model with at least 5 workloads and 3–4 providers (constraints, 3 criteria); (2) find the front by exhaustive search and compare the ε-constraint and TOPSIS solutions in the form of Table 14.5; (3) <b>parallelisation part:</b> compare two ways of dividing the search space (by index ranges and by islands/random samples) in terms of decomposition, communication (passing local fronts), load balance and the sequential part (reduce); use Amdahl’s law to estimate the expected speedup for K = 2, 4, 8, and run the Boss level program on your computer with <code>multiprocessing.Pool</code> to measure the actual time.</p>
+  <div class="w-variant" data-title="Individual assignment: an allocation scenario"><script type="application/json">
   ["Three bank branch systems + payment gateway + analytics","Network of hospitals: EHR, laboratory, telemedicine and reserve","University: LMS, exam system, academic cluster, library and post office","Online shop: showcase, payment, store, recommendations and logs","The state portal: authentication, appeals, archives and statistics","Logistics: follow-up, routing, customer cabinet, invoicing","Telecom: billing, CRM, SMS gateway and network monitoring","Insurance: policies, claims, fraud analysis and the customer portal","Media: video storage, transcoding, CDN, and subscriptions","Energy: SCADA reporting, billing and forecasting, customer portal","Educational platform: video lessons, tests, payments and analytics","Smart city: camera archives, transportation and parking fees"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>The model is correctly formulated (variables, constraints, criteria)</td><td>1</td></tr>
-    <tr><td>Front found, ε-limit and TOPSIS solutions compared</td><td>1,5</td></tr>
-    <tr><td>Solution selection based on policy</td><td>1</td></tr>
-    <tr><td>Comparison of parallelization methods, Amdal estimates and measurements</td><td>1,5</td></tr>
+    <tr><td>The model is formulated correctly (variables, constraints, criteria)</td><td>1</td></tr>
+    <tr><td>The front is found, and the ε-constraint and TOPSIS solutions are compared</td><td>1,5</td></tr>
+    <tr><td>The choice of solution is justified as a policy</td><td>1</td></tr>
+    <tr><td>Comparison of parallelisation methods, Amdahl estimate and measurements</td><td>1,5</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Formatting</b>Variables + strict constraints + conflicting criteria A good model is a half solution.</div>
-    <div><b>The parameters</b>Safety, cost, productivity, QA: each with a formula and direction to measure.</div>
-    <div><b>Filter by Restrictions</b>69 out of 1024 options remain Security requirements restrict the search.</div>
-    <div><b>Front and center</b>The solution is only within Pareto-optimal solutions; indicate the compromise price by a number.</div>
-    <div><b>Selection methods</b>The ε-expectancy is defined as policy; the TOPSIS approximation to an ideal.</div>
-    <div><b>Compared to</b>Hypervolume measures the quality of an entire front with a single reference point.</div>
-    <div><b>Searching in parallel</b>The islands search independently, the reds unite local fronts; let the seeds be diverse.</div>
+    <div><b>Formulation</b>Variables + hard constraints + conflicting criteria — a good model is half the solution.</div>
+    <div><b>Criteria</b>Security, cost, performance, QoS: each with a measurable formula and a direction.</div>
+    <div><b>Constraints filter</b>Of 1024 options, 69 remain — security requirements narrow the search.</div>
+    <div><b>Front</b>Decide only among Pareto-optimal solutions; show the price of the trade-off in numbers.</div>
+    <div><b>Selection methods</b>ε-constraint is understandable as a policy; TOPSIS chooses by closeness to the ideal.</div>
+    <div><b>Comparison</b>Hypervolume with a single reference point measures the quality of the whole front.</div>
+    <div><b>Parallel search</b>Islands search independently, reduce merges the local fronts; keep the seeds different.</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "pth", "title": "保障区块链中的数据完整性并分析交易。分析区块链中的区块和交易。使用加密哈希检查数据完整性。确定交易被修改时哈希值的变化。从实践角度评估区块链中数据的不可篡改性和交易完整性", "lead": "今天你是区块链审计员。你将分析区块中的交易，重新计算余额以抓住双重支付，通过交易标识符和Merkle证明检查完整性，亲眼看到改动一个字母后哈希值近一半的比特如何“翻转”，并只用几次比较就从数百万条记录中找出被篡改的交易。在Boss关卡中，你将用多个工作节点并行计算Merkle根。", "duration": "2 个学时（80 分钟）", "goals": ["通过对交易量，佣金和资产负债表进行分析，您可以发现二次支出和重复交易.", "通过txid的哈希计算交易标识，您可以找到被破坏的记录", "通过验证默克尔的证明，您可以在不加载整个区块的情况下证明交易存在于该区块中.", "你可以用比特来测量流动效应，并解释哈希对变化的敏感性", "通过比较两个Merckle树，你可以在log2n步骤中找到交易的变化.", "通过哈希和时间计算链断裂的成本，你可以平行运算默克尔根."], "plan": ["在区块链上确保数据完整性和分析交易", "分析区块链中的块和交易", "使用加密哈希验证数据完整性", "检测交易更改时的哈希值变化", "在区块链上实践评估数据不变性和交易完整性"], "file": "08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "pth", "title": "保障区块链中的数据完整性并分析交易。分析区块链中的区块和交易。使用加密哈希检查数据完整性。确定交易被修改时哈希值的变化。从实践角度评估区块链中数据的不可篡改性和交易完整性", "lead": "今天你是区块链审计员。你将分析区块中的交易，重新计算余额以抓住双重支付，通过交易标识符和Merkle证明检查完整性，亲眼看到改动一个字母后哈希值近一半的比特如何“翻转”，并只用几次比较就从数百万条记录中找出被篡改的交易。在Boss关卡中，你将用多个工作节点并行计算Merkle根。", "duration": "2 个学时（80 分钟）", "goals": ["按金额、手续费和余额分析区块中的交易，发现双重花费和重复交易", "用哈希重新计算交易标识（txid），找出被篡改的记录", "验证 Merkle 证明，无需下载整个区块即可证明交易在区块中", "在比特层面测量雪崩效应，解释哈希对改动的敏感性", "比较两棵 Merkle 树，在 log₂n 步内找到被改动的交易", "以哈希次数和时间估算破坏链的代价，并并行计算 Merkle 根"], "plan": ["保障区块链数据完整性与交易分析", "分析区块链中的区块和交易", "用密码学哈希检查数据完整性", "确定交易被修改时哈希值的变化", "从实践角度评估区块链中数据的不可篡改性和交易完整性"], "file": "08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">08</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>通过对交易量，佣金和资产负债表进行分析，您可以发现二次支出和重复交易.</li><li>通过txid的哈希计算交易标识，您可以找到被破坏的记录</li><li>通过验证默克尔的证明，您可以在不加载整个区块的情况下证明交易存在于该区块中.</li><li>你可以用比特来测量流动效应，并解释哈希对变化的敏感性</li><li>通过比较两个Merckle树，你可以在log2n步骤中找到交易的变化.</li><li>通过哈希和时间计算链断裂的成本，你可以平行运算默克尔根.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在区块链上确保数据完整性和分析交易</li><li>分析区块链中的块和交易</li><li>使用加密哈希验证数据完整性</li><li>检测交易更改时的哈希值变化</li><li>在区块链上实践评估数据不变性和交易完整性</li></ol></div></div><div class="pyto"><p>审计人的规则是： <b>没有什么是不可信的，重新计算一切.</b>. 值，平衡值，默克尔根 在你计算的值与保存值相匹配之前写作是可疑.</p></div></section>
-<div class="hook"><b class="q">如何快速地发现一百万个假冒帖子中的一个？</b><p>审计师得到了两份账单，一本是银行账单和一本是分支机构的账单.它们有不同的默克尔根，这意味着某个交易发生了变化.而不是逐步对比百万条记录，如果你沿着默克尔树从山顶走下来，你大约会发现 <b>20个</b> 现在，我们将手写这些整体的方法.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>按金额、手续费和余额分析区块中的交易，发现双重花费和重复交易</li><li>用哈希重新计算交易标识（txid），找出被篡改的记录</li><li>验证 Merkle 证明，无需下载整个区块即可证明交易在区块中</li><li>在比特层面测量雪崩效应，解释哈希对改动的敏感性</li><li>比较两棵 Merkle 树，在 log₂n 步内找到被改动的交易</li><li>以哈希次数和时间估算破坏链的代价，并并行计算 Merkle 根</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>保障区块链数据完整性与交易分析</li><li>分析区块链中的区块和交易</li><li>用密码学哈希检查数据完整性</li><li>确定交易被修改时哈希值的变化</li><li>从实践角度评估区块链中数据的不可篡改性和交易完整性</li></ol></div></div><div class="pyto"><p>审计员的准则：<b>不盲信任何东西，一切重新计算</b>。txid、余额、Merkle 根——只要你自己算出的值与保存的值不一致，该记录就“可疑”。</p></div></section>
+<div class="hook"><b class="q">如何在一百万条记录中快速找出一条假记录？</b><p>审计员拿到了两份登记册副本：银行的和分行的。两者的 Merkle 根不同——说明某处有一笔交易被改过。与其逐一比对一百万条记录，不如沿 Merkle 树从上往下查，大约只需<b>20 次</b>比较（2²⁰ ≈ 100 万）。今天我们亲手实现这种及其他完整性校验方法。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"交易标识符 （txid）","d":"交易内容的哈希. 当内容发生变化时，数据也会发生变化因此它可以同时作为名称和完整性检查."},
    {"t":"流动效果 （雪崩）","d":"一个输入位的变化大约改变了一半的输出位. 这是一个好的哈希函数标志."},
@@ -662,22 +662,22 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="理论提示" data-sub="主题 8.1">
-  <h2>在区块链上确保数据完整性和分析交易</h2>
-  <p class="lead-p">在第7个实践中，我们构建了一个区块链并在区块层面进行了测试. <b>在内</b> 我们开始进行交易.</p>
-  <div class="table-wrap"><div class="cap">表8.1 电力层</div>
-  <table><thead><tr><th>层</th><th>什么是保护</th><th>确定什么</th></tr></thead><tbody>
-    <tr><td>事务</td><td>txid = H （（内容），数字签名</td><td>变更了金额，收件人或发送人;伪造的发送人</td></tr>
-    <tr><td>区块内容</td><td>标题中的 Merkle 根</td><td>交易被添加，删除或更换</td></tr>
-    <tr><td>电源</td><td>标题哈希 + PoW</td><td>标题字段是否已更改</td></tr>
-    <tr><td>链</td><td>上一个区块的缓存</td><td>在历史记录中任意修改</td></tr>
-    <tr><td>网络</td><td>共识，多重复制</td><td>一个节点的 另类日期</td></tr>
+  <h2>保障区块链数据完整性与交易分析</h2>
+  <p class="lead-p">实践课 7 中我们构建了区块链并在区块层面做了检查。今天下探一层——进入区块<b>内部</b>的交易。</p>
+  <div class="table-wrap"><div class="cap">表 8.1 完整性层次</div>
+  <table><thead><tr><th>层</th><th>靠什么保护</th><th>能发现什么</th></tr></thead><tbody>
+    <tr><td>事务</td><td>txid = H(内容)，数字签名</td><td>金额、收款方或付款方被改；伪造付款方</td></tr>
+    <tr><td>区块内容</td><td>区块头中的 Merkle 根</td><td>交易被添加、删除或调换顺序</td></tr>
+    <tr><td>电源</td><td>区块头哈希 + PoW</td><td>区块头字段被改</td></tr>
+    <tr><td>链</td><td>前一区块哈希</td><td>历史中的任何改动</td></tr>
+    <tr><td>网络</td><td>共识、多副本</td><td>单个节点上的“另一版历史”</td></tr>
   </tbody></table></div>
-  <div class="table-wrap"><div class="cap">表8.2 课堂中的格式</div>
+  <div class="table-wrap"><div class="cap">表 8.2 本课使用的格式</div>
   <table><thead><tr><th>对象</th><th>格式</th></tr></thead><tbody>
-    <tr><td>交易行</td><td><code>txid kim kimga summa [komissiya|nonce]</code></td></tr>
-    <tr><td>txid</td><td>SHA-256 （（谁是谁的 ，给谁了，多少钱是谁的） 的前16位</td></tr>
-    <tr><td>标签页</td><td>H（tx文本），对： H （（左_正弦 + 右_正弦）</td></tr>
-    <tr><td>默克尔的证明步骤</td><td><code>L 兄弟节点</code>——兄弟节点在左：H(兄弟 + 当前)；<code>R 兄弟节点</code>——在右：H(当前 + 兄弟)</td></tr>
+    <tr><td>交易字符串</td><td><code>txid kim kimga summa [komissiya|nonce]</code></td></tr>
+    <tr><td>txid</td><td>SHA-256(«kim|kimga|summa|nonce») 的前 16 个字符</td></tr>
+    <tr><td>Merkle 叶节点</td><td>H(交易文本)，成对：H(左_hex + 右_hex)</td></tr>
+    <tr><td>Merkle 证明步骤</td><td><code>L 兄弟节点</code>——兄弟节点在左：H(兄弟 + 当前)；<code>R 兄弟节点</code>——在右：H(当前 + 兄弟)</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"对于一个有1024个交易的区块，默克尔证明是10个哈希.","a":true,"e":"log₂1024 = 10."},
@@ -687,20 +687,20 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="区块和交易" data-sub="主题 8.2">
-  <h2>分析区块链中的块和交易</h2>
-  <p class="lead-p">区块探索器网站会分析区块的交易数量，总额，佣金，最大账户和余额.</p>
-  <h3>模拟任务.块组成</h3>
+<section class="sec" data-toc="区块与交易" data-sub="主题 8.2">
+  <h2>分析区块链中的区块和交易</h2>
+  <p class="lead-p">区块浏览器（block explorer）网站正是这样分析区块的：交易数量、总金额、手续费、最大转账和余额。</p>
+  <h3>示例任务：区块内容</h3>
   <pre class="code"><span class="code-cap">区块 #1042（假设）</span>t1 Ali  Vali 500 2
 t2 Vali Gul  120 1
 t3 Gul  Sami 900 3
 t4 Sami Ali   50 1      <span class="tc"># txid kim kimga summa komissiya</span></pre>
   <ol class="steps">
-    <li><div class="st-title">分离行</div><p><code>input().split()</code>——共5个字段；金额和手续费转换为<code>int</code>。</p></li>
-    <li><div class="st-title">总量</div><p>总量 = 总额 （1570），佣金 = 7 它属于挖掘者 （验证人）.</p></li>
-    <li><div class="st-title">异常情况</div><p>最大的支出 （t3，900），相同的利息，负面的总和，超过资产负债表 审计师的第一个问题</p></li>
+    <li><div class="st-title">解析各行</div><p><code>input().split()</code>——共5个字段；金额和手续费转换为<code>int</code>。</p></li>
+    <li><div class="st-title">聚合统计</div><p>总金额 = 各笔金额之和（1570），手续费 = 7——归矿工（验证者）所有。</p></li>
+    <li><div class="st-title">异常</div><p>最大转账（t3，900）、重复的 txid、负金额、支出超过余额——审计员首先要问的问题。</p></li>
   </ol>
-  <div class="w-py" id="py-1" data-title="1 ， 区块统计" data-stdin="4\nt1 Ali Vali 500 2\nt2 Vali Gul 120 1\nt3 Gul Sami 900 3\nt4 Sami Ali 50 1" data-rows="12" data-desc="输入：n和n行 t支付谁给谁总额佣金. 交易量：n， 体积：S， 佣金：F， 最大的： txid总额 （等于第一个出现）.">
+  <div class="w-py" id="py-1" data-title="1. 区块统计" data-stdin="4\nt1 Ali Vali 500 2\nt2 Vali Gul 120 1\nt3 Gul Sami 900 3\nt4 Sami Ali 50 1" data-rows="12" data-desc="输入：n 以及 n 行“txid kim kimga summa komissiya”。输出“Tranzaksiyalar: n”、“Hajm: S”、“Komissiya: F”、“Eng katta: txid summa”（相等时取最先出现者）。">
   <script type="text/plain" class="kod">
 n = int(input())
 hajm = 0
@@ -729,12 +729,12 @@ print("Komissiya:", komissiya)
 print("Eng katta:", eng[1], eng[0])
   </script></div>
 
-  <div class="w-trials" data-title="试验工作：平衡分析"><script type="application/json">
+  <div class="w-trials" data-title="测试运行：余额分析"><script type="application/json">
   [{"t":"Tartib muhim","task":"<p>最初的资产负债表：王子200. 顺序是：t1 王子→王子300， t2 王子→子600.</p>","predict":{"q":"t2 qabul qilinadimi?","o":["没有，瓦里有500个.","Ha","Faqat qisman — 500","t1 bekor qilinadi"],"a":0},"result":"t2 rad etiladi: 200 + 300 = 500 &lt; 600.","why":"余额按交易顺序计算.如果顺序不同 （t2之前），结果也会是不同的，因此共识一致的顺序."},
    {"t":"Takroriy txid","task":"<p>同样的t1第二次来了.</p>","predict":{"q":"该怎么做？","o":["放弃 这是重播或双重消费","如果资金足够","取消第一个","Summani ikkilantirish"],"a":0},"result":"RAD：重复的时间.","why":"每笔交易只能进行一次，而在以太坊中，这是由计算货币提供的."}]
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="2. 资产负债表验证器 （两次支出）" data-stdin="3\nAli 1000\nVali 200\nGul 0\n5\nt1 Ali Vali 300\nt2 Vali Gul 600\nt3 Ali Gul 700\nt1 Ali Vali 300\nt4 Vali Gul 500" data-rows="18" data-desc="输入： m和m行号余额; n和n行支付谁给谁的金额. 顺序：如果已收到账款之前，该帐户RAD：重复支付; 如果其余额低于总数，则该账户RAD：资金不足;否则更新余额txid OK. 最后按字母顺序排列所有余额号余额.">
+  <div class="w-py" id="py-2" data-title="2. 余额验证器（双重花费）" data-stdin="3\nAli 1000\nVali 200\nGul 0\n5\nt1 Ali Vali 300\nt2 Vali Gul 600\nt3 Ali Gul 700\nt1 Ali Vali 300\nt4 Vali Gul 500" data-rows="18" data-desc="输入：m 以及 m 行“nom balans”；n 以及 n 行“txid kim kimga summa”。按顺序处理：txid 已被接受过则输出“txid RAD: takroriy txid”；付款方余额小于金额则输出“txid RAD: mablag‘ yetarli emas”；否则更新余额并输出“txid OK”。最后按名称字母顺序输出所有余额“nom balans”。">
   <script type="text/plain" class="kod">
 m = int(input())
 balans = {}
@@ -769,13 +769,13 @@ for _ in range(n):
 for nom in sorted(balans):
     print(nom, balans[nom])
   </script></div>
-  <div class="callout info"><span class="ct">平行分析边界</span><p>统计学 （第一个任务） 是理想的平行化：把交易分成K个小块，在每个小块上计算总和，然后加减. <b>取决于顺序</b>：如果我们把同一账户的交易分配给不同的员工，那么"不够"的结论是错误的.现实系统会将帐户分成一个 （一张账户一名员工），或者只能并行执行彼此不相干的交易，这就是分布式数据库中的同步问题.</p></div>
+  <div class="callout info"><span class="ct">并行分析的界限</span><p>统计（任务 1）可以理想地并行：把交易分成 K 块，各块分别求和，最后相加（reduce）。而余额检查（任务 2）<b>依赖顺序</b>：若把同一账户的交易分给不同的工作单元，“余额不足”的结论就会出错。真实系统按账户分区（一个账户对应一个工作单元），或者只并行执行互不相干的交易——这正是分布式数据库中的同步问题。</p></div>
 </section>
 
-<section class="sec" data-toc="用缓冲验证" data-sub="主题 8.3">
-  <h2>使用加密哈希验证数据完整性</h2>
-  <p class="lead-p">哈什回答了两个问题：写作是否改变？ （tx） 和写作在这个块吗？ （默克尔证明）. 我们用几行代码来检查它们.</p>
-  <div class="w-py" id="py-3" data-title="3 ， 重计算价值" data-stdin="3\n1382e47f3670d17e Ali Vali 500 1\n986d3403fcd6018e Vali Gul 120 2\nf5b6dcfe584bab7c Gul Sami 900 3" data-rows="14" data-desc="输入：为每一个n和n行txid谁给谁总额nonce.计算SHA-256的前16个符号 （（kim Nukogahijijecumsumari nonce）;如果与存储的 txid不匹配，则BUZILGAN： txid. 最后全部被破坏了： k.">
+<section class="sec" data-toc="用哈希校验" data-sub="主题 8.3">
+  <h2>用密码学哈希检查数据完整性</h2>
+  <p class="lead-p">哈希能回答两个问题：“记录被改过吗？”（txid）和“记录在这个区块里吗？”（Merkle 证明）。我们用几行代码分别验证。</p>
+  <div class="w-py" id="py-3" data-title="3. 重新计算 txid" data-stdin="3\n1382e47f3670d17e Ali Vali 500 1\n986d3403fcd6018e Vali Gul 120 2\nf5b6dcfe584bab7c Gul Sami 900 3" data-rows="14" data-desc="输入：n 以及 n 行“txid kim kimga summa nonce”。对每一行计算 SHA-256(«kim|kimga|summa|nonce») 的前 16 个字符；与保存的 txid 不一致时输出“BUZILGAN: txid”。最后输出“Jami buzilgan: k”。">
   <script type="text/plain" class="kod">
 import hashlib
 n = int(input())
@@ -798,10 +798,10 @@ for _ in range(n):
 print("Jami buzilgan:", buzilgan)
   </script></div>
 
-  <h3>默克尔证明：SPV客户端是如何工作的</h3>
-  <p>你手机上的轻型钱包并不会加载整个区块链，它只会存储区块的标题，然后问完整的结尾："我的交易是在这个区块吗？" <b>如何证明默克尔的证据</b> 钱包将重新计算根，并与标题中的根进行比较.</p>
+  <h3>Merkle 证明：SPV 客户端如何工作</h3>
+  <p>手机上的轻钱包不会下载整条区块链（数百 GB）。它只保存区块头，并向全节点询问：“我的交易在这个区块里吗？”节点在回答中附上<b>Merkle 证明</b>——从交易到根的路径上的相邻哈希。钱包重新计算根，并与区块头中的根比较。</p>
   <figure class="fig">
-    <svg viewBox="0 0 640 210" role="img" aria-label="默克尔证明方法">
+    <svg viewBox="0 0 640 210" role="img" aria-label="Merkle 证明路径">
       <g font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">
         <rect x="270" y="10" width="100" height="30" rx="7" fill="#FBBF2433" stroke="#FBBF24"/><text x="320" y="30" fill="#FBBF24">根</text>
         <rect x="120" y="70" width="100" height="30" rx="7" fill="#38BDF833" stroke="#38BDF8"/><text x="170" y="90" fill="#38BDF8">H01</text>
@@ -811,11 +811,11 @@ print("Jami buzilgan:", buzilgan)
         <rect x="490" y="172" width="80" height="28" rx="7" fill="#22E3A033" stroke="#22E3A0"/><text x="530" y="191" fill="#22E3A0">tx3</text>
         <g stroke="#A7B4BC" stroke-width="1.5"><line x1="170" y1="70" x2="300" y2="40"/><line x1="470" y1="70" x2="340" y2="40"/><line x1="410" y1="125" x2="455" y2="100"/><line x1="530" y1="125" x2="485" y2="100"/><line x1="530" y1="172" x2="530" y2="155"/></g>
       </g>
-      <g font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#A7B4BC"><text x="20" y="150">证明： [L H2， L H01]</text><text x="20" y="170">钱包计算：H3 = H（tx3），</text><text x="20" y="188">H23 = H（H2 + H3），根 = H （（H01 + H23）</text></g>
+      <g font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#A7B4BC"><text x="20" y="150">证明：[L H2, L H01]</text><text x="20" y="170">钱包计算：H3 = H(tx3)，</text><text x="20" y="188">H23 = H(H2 + H3)，根 = H(H01 + H23)</text></g>
     </svg>
-    <figcaption><b>图 8.1 这里</b> 对 tx3 的证明：蓝色的哈希来自后面，绿色的哈希被钱包计算出来</figcaption>
+    <figcaption><b>图 8.1</b> tx3 的证明：蓝色哈希来自节点，绿色哈希由钱包自己计算</figcaption>
   </figure>
-  <div class="w-py" id="py-4" data-title="4. 检查默克尔的证明" data-stdin="t5\n3\nL a2f1a68a3cf7bab14245ba34e6a348b6822aceb4a9ec7ad04a86c2c93ca1a28a\nR 62e73375386730a44475e34f6ec6b491a0c74470b0ce2c5841c98e95f2ca57d7\nL a79134c800968a0a3abc8ea21812dc7eb31114e472b50d3627b0abb58b07b4c7\n92875584ae6e1202326b6739b0dcfa7cce9f2207fb348918bdd322079408ab80" data-rows="16" data-desc="输入：交易文本、证明步数k、k行“L|R qo‘shni_xesh”、期望的根（64个字符）。h = H(tx)；“L”时h = H(兄弟 + h)，“R”时h = H(h + 兄弟)。输出“ildiz: 前16个字符”，若一致输出“ISBOT TO‘G‘RI”，否则输出“ISBOT XATO”。">
+  <div class="w-py" id="py-4" data-title="4. 验证 Merkle 证明" data-stdin="t5\n3\nL a2f1a68a3cf7bab14245ba34e6a348b6822aceb4a9ec7ad04a86c2c93ca1a28a\nR 62e73375386730a44475e34f6ec6b491a0c74470b0ce2c5841c98e95f2ca57d7\nL a79134c800968a0a3abc8ea21812dc7eb31114e472b50d3627b0abb58b07b4c7\n92875584ae6e1202326b6739b0dcfa7cce9f2207fb348918bdd322079408ab80" data-rows="16" data-desc="输入：交易文本、证明步数k、k行“L|R qo‘shni_xesh”、期望的根（64个字符）。h = H(tx)；“L”时h = H(兄弟 + h)，“R”时h = H(h + 兄弟)。输出“ildiz: 前16个字符”，若一致输出“ISBOT TO‘G‘RI”，否则输出“ISBOT XATO”。">
   <script type="text/plain" class="kod">
 import hashlib
 def H(s):
@@ -843,13 +843,13 @@ ildiz = input()
 print("ildiz:", h[:16])
 print("ISBOT TO‘G‘RI" if h == ildiz else "ISBOT XATO")
   </script></div>
-  <div class="callout warn"><span class="ct">安全敏感性</span><p>比特币在默克尔树中使用偶数层重复最后一个元素的规则允许创建两个相同根的不同交易列表 （CVE-2012-2459） 节点用额外的检查来封闭它.现代方案 （例如，RFC 6962 Certificate Transparency） 将页和内部节点标记为不同的前： <code>H(0x00 ‖ barg)</code>, <code>H(0x01 ‖ chap ‖ o‘ng)</code>. 原因：即使是正确的哈希函数也是错误的 <b>在建筑</b> 它们可能很弱.</p></div>
+  <div class="callout warn"><span class="ct">一个安全细节</span><p>在 Bitcoin 的 Merkle 树中，奇数层复制最后一个元素的规则曾使人能构造出根相同的两份不同交易列表（CVE-2012-2459）——节点通过额外检查堵住了这一漏洞。现代方案（例如 RFC 6962 Certificate Transparency）对叶节点和内部节点使用不同前缀做哈希：<code>H(0x00 ‖ barg)</code>、<code>H(0x01 ‖ 左 ‖ 右)</code>。教训是：即使哈希函数本身正确，放在错误的<b>构造</b>里也可能变得脆弱。</p></div>
 </section>
 
-<section class="sec" data-toc="检测变更" data-sub="主题 8.4">
-  <h2>检测交易更改时的哈希值变化</h2>
-  <p class="lead-p">我们将100换成900. 只有一个字符，只有一些比特. 在 hex 中会有多少位变化？ 在 Merkle 木中哪些节点会减少？</p>
-  <h3>优秀实验室</h3>
+<section class="sec" data-toc="检测改动" data-sub="主题 8.4">
+  <h2>确定交易被修改时哈希值的变化</h2>
+  <p class="lead-p">我们把“100”改成“900”——只是一个字符、区区几个比特。哈希中会有多少位发生变化？Merkle 树中哪些节点会“变红”？</p>
+  <h3>完整性实验室</h3>
   <div class="card" id="a08-lab">
     <style>
       #a08-lab .a08-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
@@ -864,13 +864,13 @@ print("ISBOT TO‘G‘RI" if h == ildiz else "ISBOT XATO")
       #a08-lab h5{margin:16px 0 4px;font:700 .95rem var(--f-mono);color:var(--accent)}
     </style>
     <h4 style="margin-top:0">:ik-qidiruv: 雪崩效应与Merkle树</h4>
-    <h5>1. 两个字符串的比特级</h5>
-    <div class="a08-in"><input type="text" class="a08-a" value="Ali -> Vali: 100" aria-label="原始文字"><input type="text" class="a08-b" value="Ali -> Vali: 900" aria-label="已更改的文本"></div>
+    <h5>1. 比特层面比较两段文本的哈希</h5>
+    <div class="a08-in"><input type="text" class="a08-a" value="Ali -> Vali: 100" aria-label="原始文本"><input type="text" class="a08-b" value="Ali -> Vali: 900" aria-label="修改后的文本"></div>
     <div class="a08-grid"></div>
     <div class="a08-o a08-o1"></div>
-    <h5>2 ， 默克尔树：随意修改交易</h5>
+    <h5>2. Merkle 树：修改任意一笔交易</h5>
     <div class="a08-tx"></div>
-    <svg class="a08-sv" viewBox="0 0 640 230" role="img" aria-label="Merkle树"></svg>
+    <svg class="a08-sv" viewBox="0 0 640 230" role="img" aria-label="Merkle 树"></svg>
     <div class="a08-o a08-o2"></div>
   </div>
   <script>
@@ -907,12 +907,12 @@ print("ISBOT TO‘G‘RI" if h == ildiz else "ISBOT XATO")
     w.querySelector('.a08-tx').addEventListener('input',mk); mk();
   })();
   </script>
-  <div class="w-trials" data-title="在实验室预测"><script type="application/json">
+  <div class="w-trials" data-title="在实验室中做出预测"><script type="application/json">
   [{"t":"Bitta belgi","task":"<p>在第1部分，把100改成900，然后将第二个文本完全等同于第一个.</p>","predict":{"q":"这里有多少个不同的比特？","o":["≈ 128 和文本等于 0","Faqat 1–2 bit","Har doim 256","始终准确 128"],"a":0},"result":"Taxminan 120–140 bit; teng matnlarda 0.","why":"哈希是确定性的 （相同的输入 → 同样的输出），但对小变化有很大的看似随机的响应."},
    {"t":"树上有多少个结？","task":"<p>在第二部分，只改变x5.</p>","predict":{"q":"有多少节点是红色的？","o":["4 个 （叶子 + 2 内部分 + 根）","15 ta","1 ta","8 ta"],"a":0},"result":"4 ta tugun.","why":"Faqat bargdan ildizgacha bo‘lgan yo‘l o‘zgaradi: log₂8 + 1 = 4. Qolgan 11 tugun o‘zgarmaydi — shuning uchun daraxtni qisman qayta hisoblash ham mumkin."}]
   </script></div>
 
-  <div class="w-py" id="py-5" data-title="5. 测量移动效应" data-stdin="Ali Vali 100\nAli Vali 900" data-rows="10" data-desc="输入两行文本. 将两个 SHA-256 哈希转换为整数 （int（hex， 16），做 XOR 并计算 1 比特.  取出不同的比特： k 和  分别： p % （1 位）.">
+  <div class="w-py" id="py-5" data-title="5. 测量雪崩效应" data-stdin="Ali Vali 100\nAli Vali 900" data-rows="10" data-desc="输入两行文本。把两个 SHA-256 哈希转成整数（int(hex, 16)），做 XOR 并统计值为 1 的比特数。输出“Farqli bitlar: k”和“Ulush: p %”（1 位小数）。">
   <script type="text/plain" class="kod">
 import hashlib
 a = input()
@@ -931,7 +931,7 @@ print("Farqli bitlar:", farq)
 print(f"Ulush: {farq / 256 * 100:.1f} %")
   </script></div>
 
-  <div class="w-py" id="py-6" data-title="6. 根据默克尔的变化寻找交易" data-stdin="8\nt0\nt1\nt2\nt3\nt4\nt5\nt6\nt7\nt0\nt1\nt2\nt3\nt4\nt5*\nt6\nt7" data-rows="22" data-desc="输入：n （2的级别），n个原始交易，n个可检查的交易. 在两个树上构建所有的层次. 如果根是相同的，则没有变化.否则，从根下移动：如果j-节点的左子 （2j） 不一样，那么向它转移，否则到右子 （2j+1） 上移动，然后sath s： 取出结 j （s 层次号，页数为 0）. 最后是 变换交易：j和 处理：c （根+每层一个）.">
+  <div class="w-py" id="py-6" data-title="6. 借助 Merkle 树查找被改动的交易" data-stdin="8\nt0\nt1\nt2\nt3\nt4\nt5\nt6\nt7\nt0\nt1\nt2\nt3\nt4\nt5*\nt6\nt7" data-rows="22" data-desc="输入：n（2 的幂）、n 笔原始交易、n 笔待检查交易。构建两棵含全部层级的树。若根相同，输出“O‘zgarish yo‘q”。否则从根向下查找：若节点 j 的左子节点（2j）不同则走向它，否则走向右子节点（2j+1），并输出“sath s: tugun j”（s 为层号，叶节点层为 0）。最后输出“O‘zgargan tranzaksiya: j”和“Solishtirishlar: c”（根 + 每层一次）。">
   <script type="text/plain" class="kod">
 import hashlib
 def H(s):
@@ -975,19 +975,19 @@ else:
     print("O‘zgargan tranzaksiya:", j)
     print("Solishtirishlar:", solishtirish)
   </script></div>
-  <p><b>分析：</b> 每8条记录有4次对比，每100万条记录约21次. 分布式数据库 （如Cassandra和DynamoDB类型的系统） 的复制品之间的区别就在于这个想法 <b>反透与水银树</b> 没有将整个表格传递到网络上，只能交换不同的分支.</p>
+  <p><b>分析：</b>8 条记录需要 4 次比较，一百万条记录 ≈ 21 次。分布式数据库（例如 Cassandra 和 DynamoDB 风格的系统）正是用这一思想查找副本间的差异——<b>基于 Merkle 树的“反熵”</b>：无需在网络上传输整张表，只交换有差异的分支。</p>
 </section>
 
-<section class="sec" data-toc="测定稳定性" data-sub="主题 8.5">
-  <h2>在区块链上实践评估数据不变性和交易完整性</h2>
-  <p class="lead-p">不变的字绝对字.工程师考虑的是代价：攻击者需要计算多少哈希，花费多长时间才能改变k块中的交易？</p>
-  <div class="table-wrap"><div class="cap">表8.3 破裂成本模型</div>
+<section class="sec" data-toc="评估不可篡改性" data-sub="主题 8.5">
+  <h2>从实践角度评估区块链中数据的不可篡改性和交易完整性</h2>
+  <p class="lead-p">“不可篡改”是个绝对化的词。工程师考虑的是代价：要修改第 k 个区块中的交易，攻击者需要计算多少次哈希、花多少时间？</p>
+  <div class="table-wrap"><div class="cap">表 8.3 破坏代价模型</div>
   <table><thead><tr><th>数量级</th><th>公式</th></tr></thead><tbody>
-    <tr><td>可重新挖掘的块 （块1..L，破碎的块k）</td><td>B = L − k + 1 在</td></tr>
-    <tr><td>需要的哈希值 （平均）</td><td>N = B · 16<sup>在</sup></td></tr>
-    <tr><td>时间 （K个平行设备，每个为 H/s）</td><td>t = N / (H · K)</td></tr>
+    <tr><td>需要重新挖的区块（区块 1..L，被篡改区块 k）</td><td>B = L − k + 1</td></tr>
+    <tr><td>所需哈希次数（平均）</td><td>N = B · 16<sup>在</sup></td></tr>
+    <tr><td>时间（K 台并行设备，每台 H 哈希/秒）</td><td>t = N / (H · K)</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-7" data-title="7. 链断的成本" data-stdin="100\n95\n4\n1000000\n1" data-rows="12" data-desc="输入：L，k，d，H （单个设备的速度，hash/s），K （设备数量）. 可挖掘的块：B， 所需的哈希：N， 时间：t s （1位）">
+  <div class="w-py" id="py-7" data-title="7. 破坏链的代价" data-stdin="100\n95\n4\n1000000\n1" data-rows="12" data-desc="输入：L、k、d、H（单台设备速度，哈希/秒）、K（设备数量）。输出“Qayta qaziladigan bloklar: B”、“Kerakli xeshlar: N”、“Vaqt: t s”（1 位小数）。">
   <script type="text/plain" class="kod">
 L = int(input())
 k = int(input())
@@ -1010,39 +1010,39 @@ print("Qayta qaziladigan bloklar:", bloklar)
 print("Kerakli xeshlar:", xesh)
 print(f"Vaqt: {vaqt:.1f} s")
   </script></div>
-  <div class="callout warn"><span class="ct">模型的限制</span><p>在我们的学习链 （d=45） 中，GPU可以在几秒钟内重写几个链. <b>低复杂性的区块链不是固定的</b>在现实网络中，有两个额外的因素： （1） 复杂性如此之高，整个网络平均每块运行10分钟; （2） 攻击者在这段时间内 <b>通过正确的网络</b> 需要，当他重新挖掘时，链条会延长. 所以结论是：常数 =攻击者电源/网络电源的比率，而不是哈希函数本身.</p></div>
-  <h3>模拟评估</h3>
+  <div class="callout warn"><span class="ct">模型的局限</span><p>在我们的教学链（d = 4–5）中，几块 GPU 几秒钟就能重写整条链——因此<b>低难度的区块链并非不可篡改</b>。真实网络还有两个因素：(1) 难度极高，全网平均要花 10 分钟才能出一个区块；(2) 攻击者必须在此期间<b>赶超诚实网络</b>——在他重新挖矿时链仍在不断增长。结论是：不可篡改性取决于攻击者算力与全网算力之比，而不是哈希函数本身。</p></div>
+  <h3>评估示例</h3>
   <ul class="checklist">
-    <li data-pts="1">所有的图片都已重新计算并符合 （第3题）.</li>
-    <li data-pts="1">余额被重复，没有二次消耗和重复 （任务2）.</li>
-    <li data-pts="1">默克尔根与标题中的相同; 对所选交易的证据进行了检查 （任务4）.</li>
-    <li data-pts="1">区块链是有效的 （操作验证器7）.</li>
-    <li data-pts="1">违规成本与攻击者的实际资源进行比较 （任务7）.</li>
+    <li data-pts="1">所有 txid 均已重新计算且一致（任务 3）。</li>
+    <li data-pts="1">余额已重放，无双重花费和重复交易（任务 2）。</li>
+    <li data-pts="1">Merkle 根与区块头一致；所选交易的证明已验证（任务 4）。</li>
+    <li data-pts="1">区块链有效（实践课 7 的验证器）。</li>
+    <li data-pts="1">已将破坏代价与攻击者的实际资源作比较（任务 7）。</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>默克尔对数 <code>H(a) + H(b)</code> 这样做是为了</td><td>长行而不是根，证明失效</td><td><code>H(a_hex + b_hex)</code></td></tr>
-    <tr><td>在证明中混L/R</td><td>正确的证明结果是 RATO</td><td>在左边的L ： <code>H(qo‘shni + h)</code></td></tr>
-    <tr><td>没有交易顺序计算余额</td><td>双重消费将会被遗忘</td><td>按约定方式连续使用</td></tr>
-    <tr><td>将被拒绝的帖子添加到已收到的帖子中</td><td>拒绝最新的真实交易</td><td>仅记住已接受的</td></tr>
-    <tr><td>按十六进制符数取位数</td><td>不超过64的差异，效果测量错误</td><td>256 位的 XOR 和 <code>count("1")</code></td></tr>
+    <tr><td>把 Merkle 节点对取作 <code>H(a) + H(b)</code>（不再次哈希）</td><td>得到的是长字符串而非根，证明无法工作</td><td><code>H(a_hex + b_hex)</code></td></tr>
+    <tr><td>证明中把左右（L/R）两侧弄混</td><td>正确的证明却输出“XATO”</td><td>L 表示相邻节点在左侧：<code>H(相邻节点 + h)</code></td></tr>
+    <tr><td>计算余额时不考虑交易顺序</td><td>双重花费会蒙混过关</td><td>按约定顺序依次应用</td></tr>
+    <tr><td>把被拒绝的 txid 加入“已见过”集合</td><td>之后到达的真实交易会被拒绝</td><td>只记录被接受的交易</td></tr>
+    <tr><td>按 hex 字符来统计比特</td><td>差异最多为 64，效应测量错误</td><td>对 256 位做 XOR 并用 <code>count("1")</code></td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>主层： 计算并行方程</h3>
-    <p>区块中有n个交易 （n是2的等级）. K个工作者将事务分成不连续的小部分，每个小部分都与其次数相同. <b>第四十五条</b> 计算 （map），然后从部分根组中收集总根 （reduce）.输入：n，K，n个事务. <span class="xp">+ 60 XP 的时间</span></p>
+    <h3>Boss 关卡：并行计算 Merkle 根</h3>
+    <p>区块中有 n 笔交易（n 为 2 的幂）。K 个工作单元（K 也是 2 的幂，K ≤ n）把交易分成等长的连续分块，每个单元计算自己分块的<b>子树根</b>（map），再由各子树根汇总出总根（reduce）。输入：n、K、n 笔交易。<span class="xp">+60 XP</span></p>
     <ul>
       <li>每个工人： <code>ishchi i: qism_ildizning dastlabki 12 belgisi</code>.</li>
-      <li><code>根：第16个共同根的标志</code>.</li>
-      <li>与连续计算的根进行比较： <code>MOS</code> 或根据 <code>MOS EMAS</code>.</li>
+      <li><code>ildiz: umumiy ildizning dastlabki 16 belgisi</code>。</li>
+      <li>与顺序计算的根比较后输出：<code>MOS</code> 或 <code>MOS EMAS</code>。</li>
     </ul>
-    <div class="w-py" id="py-8" data-title="平行水星" data-stdin="8\n4\nt0\nt1\nt2\nt3\nt4\nt5\nt6\nt7" data-rows="22">
+    <div class="w-py" id="py-8" data-title="并行 Merkle" data-stdin="8\n4\nt0\nt1\nt2\nt3\nt4\nt5\nt6\nt7" data-rows="22">
     <script type="text/plain" class="kod">
 import hashlib
 def H(s):
@@ -1078,13 +1078,13 @@ ketma = ildiz([H(t) for t in tx])
 print("ildiz:", parallel[:16])
 print("MOS" if parallel == ketma else "MOS EMAS")
     </script></div>
-    <p><b>讨论时间：</b> 如果n=220和K=16，每个工人大约计算了2·216个哈希，而r阶段只有15个连续的子，加速度非常小，接近K. 为什么K和碎片的大小必须是2的？ 如果碎片不符合树木的结 （例如，n=8，K=3），则连接部分链条的结果与连续根不同. 检查一下</p>
+    <p><b>讨论：</b>当 n = 2²⁰、K = 16 时，每个工作单元约计算 2·2¹⁶ 次哈希，而 reduce 阶段只需 15 次——串行部分极小，加速比接近 K。为什么 K 和分块大小必须是 2 的幂？如果分块与树节点不对应（例如 n = 8，K = 3），合并子树根得到的结果就与顺序计算的根不同——请动手验证。</p>
   </div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"在4096个交易区块中，默克尔的证明有多少位数？","o":["12","4096","64","2048"],"a":0,"e":"log₂4096 = 12."},
    {"q":"在SHA-256中，每一个字符的变化平均会改变多少位？","o":["≈ 128","1","8","256"],"a":0,"e":"移动效应大约是半个."},
    {"q":"如何将交易的资产负债平行化？","o":["结果取决于交易的顺序","缓冲速度太慢","不需要 Merkle 树","没有任何问题"],"a":0,"e":"一个账户的交易必须在同一员工身上连续完成."},
@@ -1096,43 +1096,43 @@ print("MOS" if parallel == ketma else "MOS EMAS")
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>区块链的完整性是通过哪些层面和机制实现的？</summary><p>交易 （交付，签名），区块结构 （默克尔根），区块 （标题哈希，PoW），链 （前期哈希），网络 （共识，多副本）.</p></details>
-    <details class="qa"><summary>如何重新估算值？</summary><p>交易内容的任何变化：金额，收件人，发送者，货币.</p></details>
-    <details class="qa"><summary>如何确定双重消费？</summary><p>通过按照约定的顺序运用交易，检查是否有足够的余额和不重复性 （在PTO模型中，没有以前使用过）.</p></details>
-    <details class="qa"><summary>默克尔的论证是什么，为什么它很有效？</summary><p>从叶子到根的路径上的邻域哈希;大小为log2n，因此轻量级客户端可以检查整个块而不需要加载.</p></details>
-    <details class="qa"><summary>什么是流动效应，我们如何测量它？</summary><p>输入的小变化改变了约50%的输出位;这被测量为两个散列在 XOR 中 1 的位数 （哈明距离）.</p></details>
-    <details class="qa"><summary>如何使用Merckle树在两个目录中的变更记录？</summary><p>从根到不同的子：log2n+1比较.</p></details>
-    <details class="qa"><summary>打破链条的代价是多少，我们可以从中得出什么结论？</summary><p>（L − k + 1） · 16^d 哈希和 t = N/（H·K） 时间;依赖于攻击电源与网络电力的比率.</p></details>
-    <details class="qa"><summary>为了计算默克尔根的平行，需要满足什么条件？</summary><p>片段与树木结合 （大小为2的级别）; map 是部分根， reduce 是它们的共同根.</p></details>
+    <details class="qa"><summary>区块链完整性在哪些层次、由哪些机制保障？</summary><p>交易（txid、签名）、区块内容（Merkle 根）、区块（区块头哈希、PoW）、链（前一哈希）、网络（共识、多副本）。</p></details>
+    <details class="qa"><summary>重新计算 txid 能发现哪些改动？</summary><p>交易内容的任何改动：金额、收款方、付款方、nonce。</p></details>
+    <details class="qa"><summary>如何发现双重花费？</summary><p>按约定顺序应用交易，检查余额是否足够、txid 是否重复（在 UTXO 模型中则检查该输出此前是否已被花费）。</p></details>
+    <details class="qa"><summary>什么是 Merkle 证明？它为什么高效？</summary><p>从叶节点到根路径上的相邻哈希；其大小为 log₂n，因此轻客户端无需下载整个区块即可验证。</p></details>
+    <details class="qa"><summary>什么是雪崩效应？如何测量？</summary><p>输入的微小变化会改变 ≈ 50% 的输出比特；用两个哈希 XOR 结果中 1 的个数（汉明距离）来衡量。</p></details>
+    <details class="qa"><summary>如何借助 Merkle 树找出两份登记册中被改动的记录？</summary><p>从根开始向有差异的子节点下行：共 log₂n + 1 次比较。</p></details>
+    <details class="qa"><summary>如何估算破坏链的代价？由此得出什么结论？</summary><p>需要 (L − k + 1)·16^d 次哈希，时间 t = N/(H·K)；不可篡改性取决于攻击者算力与全网算力之比。</p></details>
+    <details class="qa"><summary>并行计算 Merkle 根时必须满足什么条件？</summary><p>分块必须与树节点对应（大小为 2 的幂）；这样 map 得到子树根，reduce 由它们得出总根。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题 （8小时）： <b>平行和分布式处理大量的安全数据</b>.</p>
-  <p>与此实践相结合： （1） 计算你选择的数据集中的至少16条记录的块和值; （2） 用任务3和6修改2条记录并确定 （扩展任务6以发现多个变化）; （3） 用Boss level计算K = 1，2，4，8的默克尔根 ，并测量时间 （<code>time.perf_counter</code>）; （4） 为一百万条记录创建一个平行整合性审计图表：分类，员工，排序，预期加速.</p>
-  <div class="w-variant" data-title="个人任务： 数据集"><script type="application/json">
+  <p>课程大纲中的自主学习题目（8 学时）：<b>“海量安全数据的并行与分布式处理”</b>。</p>
+  <p>请结合本次实践课完成：针对你所在变体的数据集，(1) 构造一个至少含 16 条记录的“区块”并计算其 txid；(2) 修改其中 2 条记录，用任务 3 和任务 6 的程序检测出来（扩展任务 6，使其能找出多处改动）；(3) 用 Boss 关卡程序在 K = 1、2、4、8 下计算 Merkle 根并测量时间（<code>time.perf_counter</code>）；(4) 为含一百万条记录的日志设计并行完整性审计方案：分块、工作单元、reduce、预期加速比。</p>
+  <div class="w-variant" data-title="个人任务：数据集"><script type="application/json">
   ["银行卡之间的转账","大学评价期刊 （科目，学生，分数）","仓库的进出口记录","防火墙日志 （源IP，端口，活动）","电子文件流通 （文件，签名者，日期）","药房的食谱记录","公交车票的付款","公用事业费 （账号，金额，月）","服务器登录日志 （用户，时间，结果）","交付订单","Kriptohamyon tranzaksiyalari","体育比赛结果记录"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>正确配置的块和标签</td><td>1</td></tr>
-    <tr><td>发现了变化，扩展第6项任务</td><td>1,5</td></tr>
-    <tr><td>平行默克尔测量和分析</td><td>1,5</td></tr>
-    <tr><td>基于百万字审计方案</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>区块和 txid 构造正确</td><td>1</td></tr>
+    <tr><td>改动已检测出，任务 6 已扩展</td><td>1,5</td></tr>
+    <tr><td>并行 Merkle 的测量与分析</td><td>1,5</td></tr>
+    <tr><td>百万记录审计方案有理有据</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>层次的使用</b>txid → 默克尔根 → 区块链 → 链条 → 共识.</div>
-    <div><b>分析</b>量和佣金是并行的;平衡检查是依赖于顺序的.</div>
-    <div><b>这里</b>重计算是最简单，最可靠的检查.</div>
-    <div><b>默克尔的证明</b>证明 log2n 的散列在这个区块中.</div>
-    <div><b>移动</b>一个字符 → ≈ 128位;哈希不表示.</div>
-    <div><b>搜索：</b>在log2n + 1的比较中 ，找到曲线上的变化 （反）.</div>
-    <div><b>没有变化</b>攻击成本： （L − k + 1） · 16^d哈希;安全性权力比.</div>
+    <div><b>层次</b>txid → Merkle 根 → 区块哈希 → 链 → 共识。</div>
+    <div><b>分析</b>金额和手续费可并行；余额检查依赖顺序。</div>
+    <div><b>txid</b>重新计算——最简单也最可靠的检查。</div>
+    <div><b>Merkle 证明</b>用 log₂n 个哈希证明“交易在本区块中”。</div>
+    <div><b>雪崩</b>改一个字符 → ≈ 128 位发生变化；哈希不会告诉你“改在哪里”。</div>
+    <div><b>查找</b>沿 Merkle 树用 log₂n + 1 次比较定位改动（反熵）。</div>
+    <div><b>不可篡改性</b>攻击代价：(L − k + 1)·16^d 次哈希；安全性取决于算力之比。</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/02_Steganografiya_va_steganografik_tahlil.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/02_Steganografiya_va_steganografik_tahlil.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/02_Steganografiya_va_steganografik_tahlil.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/02_Steganografiya_va_steganografik_tahlil.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/02_Steganografiya_va_steganografik_tahlil.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M02", "kind": "maruza", "num": 2, "prog": "pth", "title": "隐写术与隐写分析", "lead": "上传到Instagram的一张普通风景照里，可能藏着一整份文件——肉眼完全看不出来。密码学隐藏消息的<b>内容</b>，而隐写术隐藏消息的<b>存在</b>。本课中你将学习在数字图像、音频、文本和网络协议中隐藏数据的方法，揭露它们的隐写分析（视觉攻击、卡方检验、RS分析、机器学习）以及对数百万文件的并行检查。", "duration": "2 个学时（80 分钟）", "goals": ["通过西蒙斯的\"囚犯问题\"模型，你可以区分密码学和数字水标识.", "您可以比较 LSB 替换， LSB 调整， DCT （JPEG） 和其它对象的隐藏方法 （音频，文本，网络）.", "通过分析图像的位数，可以通过视觉攻击来发现隐藏在 LSB 的情况.", "能够解释对值 （PoV） xi-square攻击，RS分析和SRM+分类器方法的概念", "您可以根据容量 （bpp），MSE，PSNR和可辨率的标准来评估石图系统", "您可以设计一个平行分析图像集的大型图像集的方案"], "plan": ["隐藏信息的概念，目的和基本原则", "数字图像和其他数字对象中的隐藏方法", "隐藏数据的识别方法", "隐形图系统的安全性，效率和隐形图分析对信息安全的重要性"], "file": "02_Steganografiya_va_steganografik_tahlil.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M02", "kind": "maruza", "num": 2, "prog": "pth", "title": "隐写术与隐写分析", "lead": "上传到Instagram的一张普通风景照里，可能藏着一整份文件——肉眼完全看不出来。密码学隐藏消息的<b>内容</b>，而隐写术隐藏消息的<b>存在</b>。本课中你将学习在数字图像、音频、文本和网络协议中隐藏数据的方法，揭露它们的隐写分析（视觉攻击、卡方检验、RS分析、机器学习）以及对数百万文件的并行检查。", "duration": "2 个学时（80 分钟）", "goals": ["区分隐写术与密码学和数字水印，并用 Simmons 的“囚徒问题”模型加以解释", "比较 LSB 替换、LSB 匹配、DCT（JPEG）以及其他载体（音频、文本、网络）中的隐藏方法", "分析图像的位平面，通过视觉攻击发现 LSB 嵌入", "解释针对值对（PoV）的卡方攻击、RS 分析以及 SRM+分类器方法的思想", "从容量（bpp）、MSE、PSNR 和可检测性等指标评估隐写系统", "设计对大规模图像集进行并行隐写分析的方案"], "plan": ["隐写术的概念、目标与信息隐藏的基本原则", "在数字图像及其他数字对象中隐藏数据的方法", "隐写分析的概念、任务与隐藏数据检测方法", "隐写系统的安全性与效率，以及隐写分析对信息安全的意义"], "file": "02_Steganografiya_va_steganografik_tahlil.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -642,13 +642,13 @@ code{color:var(--accent)}
   </div>
   <div class="num">02</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>通过西蒙斯的"囚犯问题"模型，你可以区分密码学和数字水标识.</li><li>您可以比较 LSB 替换， LSB 调整， DCT （JPEG） 和其它对象的隐藏方法 （音频，文本，网络）.</li><li>通过分析图像的位数，可以通过视觉攻击来发现隐藏在 LSB 的情况.</li><li>能够解释对值 （PoV） xi-square攻击，RS分析和SRM+分类器方法的概念</li><li>您可以根据容量 （bpp），MSE，PSNR和可辨率的标准来评估石图系统</li><li>您可以设计一个平行分析图像集的大型图像集的方案</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>隐藏信息的概念，目的和基本原则</li><li>数字图像和其他数字对象中的隐藏方法</li><li>隐藏数据的识别方法</li><li>隐形图系统的安全性，效率和隐形图分析对信息安全的重要性</li></ol></div></div><div class="pyto"><p>史蒂芬写作中最重要的问题是： <b>我隐藏了多少？</b> 没有 <b>可以很容易地发现我吗？</b>在模拟器上，增加负载量并观察一下 xi 平方曲线的折. 这是本课最重要的部分.</p></div></section>
-<div class="hook"><b class="q">每张图片都包含13K字节的文字，但是没有人可以看到它.</b><p>每个像素的颜色是0255之间的三个数字 （R，G，B）. 当最小位数变化时，颜色只会改变1/255，人类眼睛永远不会感觉到. 在一个240×150图片中，有108，000个这样的比特. 如果我们把这些比特信息写进去，那么这张照片就是同一幅画，里面是一个机密文件. 但统计学分析也能揭示出同样的问题.今天我们将尝试两种方法.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>区分隐写术与密码学和数字水印，并用 Simmons 的“囚徒问题”模型加以解释</li><li>比较 LSB 替换、LSB 匹配、DCT（JPEG）以及其他载体（音频、文本、网络）中的隐藏方法</li><li>分析图像的位平面，通过视觉攻击发现 LSB 嵌入</li><li>解释针对值对（PoV）的卡方攻击、RS 分析以及 SRM+分类器方法的思想</li><li>从容量（bpp）、MSE、PSNR 和可检测性等指标评估隐写系统</li><li>设计对大规模图像集进行并行隐写分析的方案</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>隐写术的概念、目标与信息隐藏的基本原则</li><li>在数字图像及其他数字对象中隐藏数据的方法</li><li>隐写分析的概念、任务与隐藏数据检测方法</li><li>隐写系统的安全性与效率，以及隐写分析对信息安全的意义</li></ol></div></div><div class="pyto"><p>隐写术中最重要的问题不是<b>“我藏了多少？”</b>，而是<b>“别人有多容易发现我？”</b>。在模拟器中增大嵌入载荷，观察卡方曲线如何“跳升”——这是本课最重要的时刻。</p></div></section>
+<div class="hook"><b class="q">一张图片里藏着 13 KB 的文本，却没有人能看见。这是怎么做到的？</b><p>每个像素的颜色是三个取值在 0–255 之间的数（R、G、B）。如果某个数的最低有效位（LSB）发生变化，颜色只改变 1/255——人眼永远察觉不到。一张 240×150 的图片中有 108 000 个这样的位。如果把消息的各个比特写进去，图片看上去“一模一样”，里面却藏着一份机密文件。然而统计分析能够揭穿这种“一模一样”。今天我们两方面都试一试。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <p class="lead-p">首先，请记住这个词的意思，然后点击查看.</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"Steganografiya","d":"希腊语\"隐藏文字\"：将信息隐藏在一个不引人注目的物体中， <b>已有 的</b> 秘密的艺术和科学."},
    {"t":"Konteyner (cover)","d":"隐藏消息的原始内容包括图像，音频，视频，文本和网络包."},
@@ -664,57 +664,57 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="隐形图的概念" data-sub="主题 2.1">
-  <h2>隐藏信息的概念，目的和基本原则</h2>
-  <p class="lead-p">一个加密的信息会喊着"这里有秘密！" 任何看到它的人都会试图打开或禁止发送. 而石版画则尽量保持隐蔽性， 简单的绘画，简单的歌曲，简单的信件.</p>
+<section class="sec" data-toc="隐写术的概念" data-sub="主题 2.1">
+  <h2>隐写术的概念、目标与信息隐藏的基本原则</h2>
+  <p class="lead-p">加密后的消息仿佛在大喊“这里有秘密！”：看到它的人会试图破解，或者禁止发送。而隐写术则力求完全不引起注意——一张普通的图片、一首普通的歌、一封普通的信。</p>
 
-  <div class="callout def"><span class="ct">定义</span><p><strong>石版画</strong> 一种将秘密信息放置在一个看似无害的物体 （容器） 中，通过公开通道传输，使得第三方无法发现隐藏的通信存在.</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>隐写术</strong>是指将秘密消息嵌入到经公开通信信道传输、看似无害的对象（载体）中，使第三方甚至无法察觉隐蔽通信存在的一系列方法。</p></div>
 
-  <h3>简短的历史记录</h3>
+  <h3>简史</h3>
   <div class="timeline">
-    <div class="tl"><div class="yr">公元前5世纪 · 希罗多德</div><p>希斯提亚把他的头发了，给他写了一封信.当他的头发长大后，他送到阿里斯塔戈尔那里去.德马拉特打破了板的，在木板上写了一封信，然后再用涂上.</p></div>
-    <div class="tl"><div class="yr">1499 · 三</div><p>伊奥根·特里蒂米的"史泰加诺格拉菲亚" （Steganographia） 在1606年出版，使得这个词变得更为普遍.</p></div>
-    <div class="tl"><div class="yr">20 世纪 · 隐形墨水和微点</div><p>在第二次世界大战期间，一页文本被缩小到一个点的尺寸，取代了普通信中的句号.</p></div>
-    <div class="tl"><div class="yr">1983 年 · 西蒙斯</div><p>格兰德·西蒙斯描述了"囚犯问题"，这是现代数字隐形图的理论模型.</p></div>
-    <div class="tl"><div class="yr">1996 · 隐藏信息</div><p>剑桥举办了第一个关于"隐信息"的国际研讨会; R. Anderson 在 "伸展石法界限" （Stretching the Limits of Steganography） 中讨论了石法界限和开放密钥石法概念 （学科课程中的第四文献）.</p></div>
+    <div class="tl"><div class="yr">公元前 5 世纪 · 希罗多德</div><p>希斯提亚埃乌斯剃光一名奴隶的头发，在他头皮上写下消息，等头发长出后派他去见阿里斯塔戈拉斯。而德玛拉托斯则刮去蜡板上的蜡，把消息写在木板上，再重新涂上蜡。</p></div>
+    <div class="tl"><div class="yr">1499 · 特里特米乌斯</div><p>约翰内斯·特里特米乌斯写成《Steganographia》一书（1606 年出版）——“隐写术”这一术语即由此广为流传。</p></div>
+    <div class="tl"><div class="yr">20 世纪 · 隐形墨水与微点</div><p>第二次世界大战中，人们把一页文字缩小到一个点的大小，替换掉普通信件中的某个标点符号。</p></div>
+    <div class="tl"><div class="yr">1983 · Simmons</div><p>G. Simmons 提出了“囚徒问题”——现代数字隐写术的理论模型。</p></div>
+    <div class="tl"><div class="yr">1996 · Information Hiding</div><p>首届“信息隐藏”国际研讨会在剑桥举行；R. Anderson 在论文《Stretching the Limits of Steganography》中讨论了隐写术的极限以及公钥隐写术的构想（课程大纲参考文献 4）。</p></div>
   </div>
 
-  <h3>模型：西蒙斯 囚犯问题</h3>
-  <p>在监狱里，Alice和Bob只能通过信件进行交流，而Wendy是看守.如果Wendy看到任何可疑的东西，她就会切断通信. Alice必须告诉Bob她的逃跑计划，使Wendy在信中只能看到简单的文字.</p>
+  <h3>模型：Simmons 的“囚徒问题”</h3>
+  <p>Alice 和 Bob 身处监狱，只能通过由看守 Wendy（warden）检查的信件交流。Wendy 一旦发现可疑之处就会切断联系。Alice 必须把越狱计划传给 Bob，同时让 Wendy 在信中只看到普通的词句。</p>
   <figure class="fig">
-    <svg viewBox="0 0 700 200" role="img" aria-label="史蒂冈图形系统模型">
+    <svg viewBox="0 0 700 200" role="img" aria-label="隐写系统模型">
       <g font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">
-        <rect x="10" y="30" width="120" height="44" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="70" y="57" fill="#38BDF8">容器C</text>
-        <rect x="10" y="90" width="120" height="44" rx="10" fill="rgba(251,113,133,.12)" stroke="#FB7185"/><text x="70" y="117" fill="#FB7185">消息的标签</text>
-        <rect x="10" y="150" width="120" height="40" rx="10" fill="rgba(251,191,36,.12)" stroke="#FBBF24"/><text x="70" y="175" fill="#FBBF24">关键 是</text>
-        <rect x="170" y="70" width="120" height="64" rx="12" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="230" y="98" fill="#22E3A0">部署</text><text x="230" y="118" fill="#A6C3BA" font-size="11">(C,M,K)</text>
+        <rect x="10" y="30" width="120" height="44" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="70" y="57" fill="#38BDF8">载体 C</text>
+        <rect x="10" y="90" width="120" height="44" rx="10" fill="rgba(251,113,133,.12)" stroke="#FB7185"/><text x="70" y="117" fill="#FB7185">消息 M</text>
+        <rect x="10" y="150" width="120" height="40" rx="10" fill="rgba(251,191,36,.12)" stroke="#FBBF24"/><text x="70" y="175" fill="#FBBF24">密钥 K</text>
+        <rect x="170" y="70" width="120" height="64" rx="12" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="230" y="98" fill="#22E3A0">嵌入</text><text x="230" y="118" fill="#A6C3BA" font-size="11">Emb(C,M,K)</text>
         <g stroke="#6B8880" stroke-width="2" fill="none"><path d="M130 52 L170 86"/><path d="M130 112 L170 102"/><path d="M130 170 L170 122"/><path d="M290 102 L330 102"/><path d="M450 102 L490 102"/></g>
-        <rect x="330" y="60" width="120" height="84" rx="12" fill="rgba(255,255,255,.05)" stroke="#E6F4EF" stroke-dasharray="5 4"/><text x="390" y="88" fill="#E6F4EF">渠道</text><text x="390" y="108" fill="#FBBF24" font-size="12">温迪 （守护者）</text><text x="390" y="126" fill="#A6C3BA" font-size="11">steganaliz</text>
-        <rect x="490" y="70" width="120" height="64" rx="12" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="550" y="98" fill="#22E3A0">打开时间</text><text x="550" y="118" fill="#A6C3BA" font-size="11">时间 （S，K）</text>
+        <rect x="330" y="60" width="120" height="84" rx="12" fill="rgba(255,255,255,.05)" stroke="#E6F4EF" stroke-dasharray="5 4"/><text x="390" y="88" fill="#E6F4EF">渠道</text><text x="390" y="108" fill="#FBBF24" font-size="12">Wendy（看守）</text><text x="390" y="126" fill="#A6C3BA" font-size="11">steganaliz</text>
+        <rect x="490" y="70" width="120" height="64" rx="12" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="550" y="98" fill="#22E3A0">提取</text><text x="550" y="118" fill="#A6C3BA" font-size="11">Ext(S,K)</text>
         <path d="M610 102 L650 102" stroke="#6B8880" stroke-width="2"/><text x="672" y="107" fill="#FB7185">没有</text>
         <text x="310" y="92" fill="#E6F4EF" font-size="12">时间：</text>
       </g>
     </svg>
-    <figcaption><b>图2.1 这里.</b> 隐形图系统：S=Emb（C，M，K） 通过通道，监护人检查它，接收器接收 M =Ext （（S，K）</figcaption>
+    <figcaption><b>图 2.1.</b> 隐写系统：S = Emb(C, M, K) 经信道传输，看守对其进行检查，接收方得到 M = Ext(S, K)</figcaption>
   </figure>
-  <p>守护者可以有三种： <b>负数</b> 只是在观察和怀疑， <b>活动</b> （对每一个可能的物体进行一些改变：压缩，改变尺寸） 和 <b>坏的</b> （通过虚假的隐私信息来欺骗当事人）.</p>
+  <p>看守可以分为三种：<b>被动型</b>（只观察，一有怀疑就中断联系）、<b>主动型</b>（以防万一对对象做轻微改动：压缩、改变尺寸）和<b>恶意型</b>（发送伪造的隐写消息，试图欺骗通信双方）。</p>
 
-  <h3>基本原则和要求</h3>
+  <h3>基本原则与要求</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">:ik-koz:</div><h4>没有被发现</h4><p>视觉，听觉和感知功能 <b>统计学</b> 它们的容器和原装容器之间没有区别.</p></div>
-    <div class="feature"><div class="ic">:ik-quti:</div><h4>容量</h4><p>容器应该包含尽可能多的数据 （bpp，字节）.</p></div>
-    <div class="feature"><div class="ic">:ik-qalqon:</div><h4>稳定性</h4><p>压力，尺寸的变化以及噪音 （尤其是水标） 的传递.</p></div>
+    <div class="feature"><div class="ic">:ik-koz:</div><h4>不可感知性</h4><p>载密对象在视觉、听觉和<b>统计特性</b>上都应与原始载体无法区分。</p></div>
+    <div class="feature"><div class="ic">:ik-quti:</div><h4>容量</h4><p>载体应能容纳尽可能多的数据（bpp、字节）。</p></div>
+    <div class="feature"><div class="ic">:ik-qalqon:</div><h4>稳定性</h4><p>消息在经过压缩、尺寸改变、加噪之后仍应保留下来（对水印尤其如此）。</p></div>
   </div>
-  <p>这三种要求是相互矛盾的：容量增加，隐藏性减少;为了稳定性，加上更多 （编码） 的数据 - 容量下降.这就是在设计每一个系统时考虑的"三角关系". <b>柯克霍夫斯原则</b> 隐藏密钥的算法被认为是攻击者所知道的，而密码则只在密钥中.</p>
+  <p>这三项要求彼此矛盾：容量增大，不可感知性就下降；为了鲁棒性需要加入冗余（编码）数据——容量随之减小。设计任何系统时都要考虑这一“三角权衡”。此外，<b>柯克霍夫原则</b>在隐写术中同样适用：假定算法为攻击者所知，秘密只在于密钥。</p>
 
-  <div class="table-wrap"><div class="cap">表2.1. 隐形图，密码和数字水标</div>
-  <table><thead><tr><th>标准</th><th>密码学</th><th>石版画</th><th>数字水标</th></tr></thead><tbody>
-    <tr><td>什么是隐藏的？</td><td>消息内容</td><td>已有消息</td><td>没有添加所有权符号</td></tr>
-    <tr><td>基本要求</td><td>没有钥匙就不能读</td><td>避免被发现</td><td>无法删除 （稳定性）</td></tr>
-    <tr><td>失败了</td><td>已破解</td><td>发现隐藏的联系</td><td>已删除标签</td></tr>
-    <tr><td>示例</td><td>美国AES-256 RSA</td><td>LSB，F5，S-UNIWARD 在</td><td>电影副本中的隐藏ID</td></tr>
+  <div class="table-wrap"><div class="cap">表 2.1. 隐写术、密码学与数字水印</div>
+  <table><thead><tr><th>评分标准</th><th>密码学</th><th>隐写术</th><th>数字水印</th></tr></thead><tbody>
+    <tr><td>隐藏的是什么？</td><td>消息内容</td><td>消息的存在本身</td><td>什么也不隐藏——而是添加所有权标记</td></tr>
+    <tr><td>主要要求</td><td>没有密钥就无法读取</td><td>无法被察觉</td><td>无法被去除（鲁棒性）</td></tr>
+    <tr><td>失败的情形</td><td>密码被破解</td><td>隐蔽通信的存在被发现</td><td>标记被去除</td></tr>
+    <tr><td>示例</td><td>AES-256, RSA</td><td>LSB, F5, S-UNIWARD</td><td>电影拷贝中的隐形 ID</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">实用规则</span><p>在专业系统中发布消息 <b>首先是加密，然后隐藏</b>这样加密的数据看起来像是随机位，这使得 LSB 位很难与自然噪音区分开来，即使找到消息也无法读取.</p></div>
+  <div class="callout tip"><span class="ct">实用规则</span><p>在专业系统中，消息是<b>先加密、再隐藏</b>的。加密后的数据看起来像随机比特——这使 LSB 位更难与自然噪声区分，而且即使消息被发现也无法读取。</p></div>
 
   <div class="w-tf" data-title="快速检测：主题 2.1"><script type="application/json">
   [{"s":"隐形文字的目的是使信息内容在没有密钥的情况下无法阅读.","a":false,"e":"这就是密码学的目的，它隐藏了信息的存在."},
@@ -724,26 +724,26 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="隐藏方式" data-sub="主题 2.2">
-  <h2>数字图像和其他数字对象中的隐藏方法</h2>
-  <p class="lead-p">数字图像是数字矩阵.在彩色图像中，每个像素有三个字节：R，G，B.隐藏方法主要分为两类： <b>太空领域</b> （改变像素值本身） 和 <b>变更范围</b> （改变DCT，DWT的系数）</p>
+<section class="sec" data-toc="隐藏方法" data-sub="主题 2.2">
+  <h2>在数字图像及其他数字对象中隐藏数据的方法</h2>
+  <p class="lead-p">数字图像是一个数值矩阵。彩色图片中每个像素有三个字节：R、G、B。隐藏方法主要分为两类：<b>空间域</b>（直接修改像素值本身）和<b>变换域</b>（修改 DCT、DWT 系数）。</p>
 
-  <h3>替换 LSB （LSB）</h3>
-  <p>最简单和最常见的方法是将像素字节中的最小位换成消息字节.</p>
+  <h3>LSB 替换（LSB replacement）</h3>
+  <p>最简单、最著名的方法：用消息比特替换像素字节的最低有效位。</p>
   <pre class="code"><span class="code-cap">LSB 替换</span>piksel = 154 = 1001101<b>0</b>₂     xabar biti = 1
 stego  = (154 &amp; 0b11111110) | 1 = 1001101<b>1</b>₂ = 155     <span class="tc"># +1, ko‘zga sezilmaydi</span>
 
 <span class="tc"># ochib olish: bit = piksel &amp; 1</span></pre>
-  <div class="table-wrap"><div class="cap">表2.2. LSB 替换的重要特性</div>
-  <table><thead><tr><th>实际值</th><th>如果 bit = 0</th><th>如果 bit = 1</th><th>小结</th></tr></thead><tbody>
-    <tr><td>偶数 （2k）</td><td>2k （没有变化）</td><td>2k + 1 在</td><td>只有向上</td></tr>
-    <tr><td>没有 （2k+1）</td><td>2k 的值</td><td>2k + 1 （没有变化）</td><td>只有向下</td></tr>
+  <div class="table-wrap"><div class="cap">表 2.2. LSB 替换的一个重要性质</div>
+  <table><thead><tr><th>原始值</th><th>若写入比特 = 0</th><th>若写入比特 = 1</th><th>小结</th></tr></thead><tbody>
+    <tr><td>偶数（2k）</td><td>2k（不变）</td><td>2k + 1</td><td>只会增大</td></tr>
+    <tr><td>奇数（2k+1）</td><td>2k 的值</td><td>2k + 1（不变）</td><td>只会减小</td></tr>
   </tbody></table></div>
-  <p>也就是说，值只能 <b>在对内</b> 交换： 154  155， 200  201，但从来没有 155 → 156. 在随机消息中完全写出时，每个对的两个值都具有相同的概率. 在图表上出现了"平行对". 这就是 xi-square attack 的基础 （2.3课题）.</p>
-  <p><b>在 LSB 匹配 （LSB matching，±1）</b>：如果比特不匹配，则随机加 +1 或 −1. LSB 得到相同的结果，但对不对称性消失了 xi-square 攻击是无效的，但是其他方法 （如图形特征函数，SRM） 会发现它.</p>
+  <p>也就是说，数值只在<b>值对内部</b>互换：154 ↔ 155、200 ↔ 201，但绝不会出现 155 → 156。当用随机消息写满时，每个值对中的两个值变得等概率——直方图中出现“拉平的值对”。卡方攻击正是以这一特征为基础（主题 2.3）。</p>
+  <p><b>LSB 匹配（±1）</b>：如果比特不匹配，就随机给该值加 +1 或 −1。LSB 得到的结果相同，但值对的不对称性消失——卡方攻击失效，不过其他方法（例如直方图特征函数、SRM）仍能察觉。</p>
 
-  <h3>模拟器： LSB隐藏，位平面和 xi-square攻击</h3>
-  <p>下面是一个人造的"风景图". 输入文字，随机选择加载比例 （类似于加密数据）， <b>隐藏一个</b>按一下. 然后切换视图： <b>在 LSB 平面上</b> 和第 <b>不同 × 255</b> 显示隐藏的区域， <b>这里是 xi 平方</b> 美国政府将在西菲尔德对菲茨曼的攻击中获得胜利.</p>
+  <h3>模拟器：LSB 隐藏、位平面与卡方攻击</h3>
+  <p>下面是一张人工生成的“风景”图片。输入一段文字，选择随机载荷（类似加密数据）的比例，然后点击<b>隐藏</b>。接着切换视图：在<b>LSB 平面</b>和<b>差值 ×255</b>模式下，隐藏区域清晰可见，而<b>卡方</b>模式会绘制 Westfeld–Pfitzmann 攻击的结果。</p>
 
   <div class="card" id="m02-lsb">
     <style>
@@ -767,23 +767,23 @@ stego  = (154 &amp; 0b11111110) | 1 = 1001101<b>1</b>₂ = 155     <span class="
         <div class="m02-cap"></div>
         <div class="m02-views">
           <button type="button" data-v="cover" class="on">原始的</button>
-          <button type="button" data-v="stego">这里是Stego</button>
-          <button type="button" data-v="p0">在 LSB 平面上</button>
-          <button type="button" data-v="p7">7 平面</button>
-          <button type="button" data-v="diff">差异 × 255</button>
-          <button type="button" data-v="chi">千平方</button>
-          <button type="button" data-v="hist">图形表格</button>
+          <button type="button" data-v="stego">载密图像</button>
+          <button type="button" data-v="p0">LSB 平面</button>
+          <button type="button" data-v="p7">第 7 位平面</button>
+          <button type="button" data-v="diff">差值 ×255</button>
+          <button type="button" data-v="chi">卡方</button>
+          <button type="button" data-v="hist">直方图</button>
         </div>
       </div>
       <div>
-        <label>隐藏的文本<textarea class="m02-msg" spellcheck="false">聚会地点：布尔堡公园，时间18点.密码是盾.</textarea></label>
-        <label>随机上传 （加密数据） = <b class="m02-rv">0%</b> 从容量上<input type="range" class="m02-r" min="0" max="100" value="0" aria-label="负载占比"></label>
+        <label>隐藏文本<textarea class="m02-msg" spellcheck="false">会面地点：巴布尔公园，18:00。口令是“qalqon”。</textarea></label>
+        <label>随机载荷（加密数据）= 容量的 <b class="m02-rv">0%</b><input type="range" class="m02-r" min="0" max="100" value="0" aria-label="载荷比例"></label>
         <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn sm primary m02-emb">:ik-qulf: 隐藏</button>
           <button type="button" class="btn sm m02-ext">:ik-qulf-ochiq: 提取</button>
           <button type="button" class="btn sm m02-rst">:ik-takror: 原始状态</button>
         </div>
-        <div class="m02-st" aria-live="polite">没有什么是隐藏的.</div>
+        <div class="m02-st" aria-live="polite">尚未隐藏任何内容。</div>
       </div>
     </div>
   </div>
@@ -878,11 +878,11 @@ stego  = (154 &amp; 0b11111110) | 1 = 1001101<b>1</b>₂ = 155     <span class="
     setView('cover');
   })();
   </script>
-  <div class="callout tip"><span class="ct">试验序列</span><p><b>1)</b> 仅隐藏文本并打开Xi-square： 64 字节的消息非常小 ， 曲线几乎完全保持在 0 （微型加载是统计不可见的）. <b>2)</b> 将加载量降低到 50% ，然后再隐藏：p ≈ 1 到图像的一半. <b>3)</b> 100%的时间，整个图像都被认为是"stego". <b>4)</b> 通过图表，可以看到对的平衡情况，但PSNR保持在50dB左右.眼睛看不到任何东西，而统计数据会看到一切.</p></div>
+  <div class="callout tip"><span class="ct">实验步骤</span><p><b>1)</b> 只隐藏文本并打开“卡方”：64 字节的消息非常小——曲线几乎完全停在 0（小载荷在统计上不可见）。<b>2)</b> 把载荷设为 50% 后重新隐藏：直到图片中部都有 p ≈ 1。<b>3)</b> 设为 100% 时，整张图片被判定为“载密”。<b>4)</b> 在“直方图”中观察值对是如何被拉平的。与此同时 PSNR 仍在 50 dB 左右——眼睛什么也察觉不到，统计却能看出一切。</p></div>
 
-  <h3>在 Python 中使用 LSB</h3>
-  <p>在Python中，模拟器中的逻辑是像素的小数组. 代码将每一个符号转换为8位并写入连续像素的 LSB.</p>
-  <div class="w-py" id="py-1" data-title="LSB： 隐藏和打开">
+  <h3>用 Python 实现 LSB</h3>
+  <p>我们用 Python 在一个小型像素数组上查看模拟器的逻辑。代码把每个字符转换为 8 个比特，依次写入连续像素的 LSB。</p>
+  <div class="w-py" id="py-1" data-title="LSB：隐藏与提取">
   <script type="text/plain" class="kod">
 def matn_bitlar(matn):
     return [int(b) for ch in matn.encode("utf-8") for b in format(ch, "08b")]
@@ -910,21 +910,21 @@ print("O'zgargan piksellar:", ozgargan, "/", n)
 print("Ochib olindi:", och(stego, n))
   </script></div>
 
-  <h3>编辑范围： JPEG 和 DCT</h3>
-  <p>图像是8×8块的，而不是像素. <b>DCT 的系数</b> 所以在JPEG中 ，将消息写入量子化系数：JSteg （代码替换LSB），OutGuess （试图修复统计数据），F5 （减小系数模块并通过矩阵编码减少变量）. 空间的 LSB 在 JPEG 中被压缩时会完全消失，因此 LSB 只适用于无损格式 （PNG， BMP）.</p>
-  <p>现代化 <b>适应环境</b> 其他多种方法 （HUGO，WOW，S-UNIWARD） 会计算每个像素的转换成本，并将信息写入复杂纹理区域 （草，树叶），而不是光滑区域 （天空）.</p>
+  <h3>变换域：JPEG 与 DCT</h3>
+  <p>JPEG 图像存储的不是像素，而是 8×8 块的 <b>DCT 系数</b>。因此在 JPEG 中消息写入量化后的系数：JSteg（替换系数的 LSB）、OutGuess（试图恢复统计特性）、F5（减小系数的绝对值，并利用矩阵编码减少改动次数）。空间域 LSB 在重新压缩为 JPEG 时会完全丢失——因此 LSB 只适用于无损格式（PNG、BMP）。</p>
+  <p>现代的<b>内容自适应</b>方法（HUGO、WOW、S-UNIWARD）为每个像素计算“修改代价”，主要把消息写入纹理复杂的区域（草地、树叶），而不改动平滑区域（天空）。</p>
 
   <h3>其他数字对象</h3>
-  <div class="table-wrap"><div class="cap">表2.3 . 隐藏在各种容器中的方法</div>
-  <table><thead><tr><th>容器</th><th>方法</th><th>备注</th></tr></thead><tbody>
-    <tr><td>音频 的</td><td>例如 LSB，回声隐藏，阶段编码，扩展频谱</td><td>人类使用听觉特征</td></tr>
-    <tr><td>视频</td><td>在镜头内，在动作矢量中</td><td>容量大，但压力强</td></tr>
-    <tr><td>文本</td><td>空间数，看不见的Unicode字符 （例如 U+200B），选择同义词</td><td>小小的污垢，可以通过简单的清洗来消除</td></tr>
-    <tr><td>网络协议</td><td>IP ID，TCP地址域，数据包间的时间，DNS查询</td><td>隐藏通道：用于压缩数据和控制尸网络</td></tr>
-    <tr><td>文件结构</td><td>在文件末尾后添加，元数据 （EXIF），多语言文件</td><td>很容易找到，但非常普遍.</td></tr>
+  <div class="table-wrap"><div class="cap">表 2.3. 不同载体中的隐藏方法</div>
+  <table><thead><tr><th>容器</th><th>方法</th><th>说明</th></tr></thead><tbody>
+    <tr><td>音频</td><td>采样值 LSB、回声（echo）隐藏、相位编码、扩频</td><td>利用人耳的听觉特性</td></tr>
+    <tr><td>视频</td><td>帧内、运动矢量中</td><td>容量很大，但压缩很强</td></tr>
+    <tr><td>文本</td><td>空格数量、不可见的 Unicode 字符（例如 U+200B）、同义词选择</td><td>容量小，简单清理即会丢失</td></tr>
+    <tr><td>网络协议</td><td>IP ID、TCP 头部字段、数据包时间间隔、DNS 查询</td><td>隐蔽信道（covert channel）：用于数据外泄和控制僵尸网络</td></tr>
+    <tr><td>文件结构</td><td>在文件末尾之后追加、元数据（EXIF）、多格式（polyglot）文件</td><td>容易发现，但非常普遍</td></tr>
   </tbody></table></div>
 
-  <div class="w-py" id="py-2" data-title="任务： 在 LSB 中打开文本" data-desc="第一个行是分隔的像素值 （数量为8个）. 取每个像素的 LSB，将其转换成 8 个小组 （大位第一） 的 ASCII符号. 当 0 字节出现时，请停顿 （消息结束）. 输出结果文本." data-stdin="128 91 90 128 33 90 200 154 90 65 91 64 201 32 90 129 0 0 0 0 0 0 0 0">
+  <div class="w-py" id="py-2" data-title="任务：从 LSB 中提取文本" data-desc="第一行是用空格分隔的像素值（个数是 8 的倍数）。取每个像素的 LSB，每 8 个分为一组（最高位在前），转换为 ASCII 字符。遇到值为 0 的字节时停止（消息结束）。输出得到的文本。" data-stdin="128 91 90 128 33 90 200 154 90 65 91 64 201 32 90 129 0 0 0 0 0 0 0 0">
   <script type="text/plain" class="kod">
 px = list(map(int, input().split()))
 # LSB larni yig'ing va baytlarga aylantiring
@@ -945,39 +945,39 @@ print(natija)
   </script></div>
 </section>
 
-<section class="sec" data-toc="这里是Steganaliz" data-sub="主题 2.3">
-  <h2>隐藏数据的识别方法</h2>
-  <p class="lead-p">每天有成千上万的照片从公司服务器上传出来. 哪一个隐藏了客户群？ 稳定分析的数字守护者Wendy，他的任务不仅仅是说"有/没有".</p>
+<section class="sec" data-toc="隐写分析" data-sub="主题 2.3">
+  <h2>隐写分析的概念、任务与隐藏数据检测方法</h2>
+  <p class="lead-p">每天有成千上万张图片从公司服务器传到外部。哪一张里藏着客户数据库？隐写分析员就是“数字看守 Wendy”。他的任务并不止于回答“有/没有”。</p>
 
-  <div class="callout def"><span class="ct">定义</span><p><strong>这里是Steganaliz</strong> 发现对象是否有隐藏的消息 （主要任务），以及查明隐藏方式，加载量，消息位置和如果可能的话信息本身.</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>隐写分析</strong>是一个研究领域，其任务是检测对象中是否存在隐藏消息（主要任务），并确定隐藏方法、载荷大小、消息所在位置，以及在可能时恢复消息本身。</p></div>
 
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">步骤分析任务</h4><ol>
-      <li><b>查看更多</b> 干净或是stego （二次分类）.</li>
-      <li><b>数量评估</b> 负载的百分比是多少 （bpp）？</li>
-      <li><b>确定方法</b> LSB，F5，S-UNIWARD...？</li>
-      <li><b>位置设置</b> 信息的像素是多少？</li>
-      <li><b>打开时间</b> 找到密钥并读取消息 （加密分析）.</li>
+    <div class="card"><h4 style="margin-top:0">隐写分析的任务</h4><ol>
+      <li><b>检测</b>——干净还是载密（二分类）。</li>
+      <li><b>定量估计</b>——载荷占百分之多少（bpp）？</li>
+      <li><b>方法识别</b>——是 LSB、F5 还是 S-UNIWARD……？</li>
+      <li><b>定位</b>——消息在哪些像素中？</li>
+      <li><b>提取</b>——找到密钥并读出消息（与密码分析结合）。</li>
     </ol></div>
-    <div class="card"><h4 style="margin-top:0">其他方法</h4><ul>
-      <li><b>目标的</b> 寻找一个特定的算法痕迹： LSB替换为 xi-square，RS，SPA.</li>
-      <li><b>模糊 / 全面 （blind）</b> 不知道算法：它会取出许多统计特征，然后被机器学习分类器将其分为"干净/稳定".</li>
-      <li><b>在视觉上</b> 视觉地看到位平面 （仅用于简单的情况）.</li>
+    <div class="card"><h4 style="margin-top:0">方法思路</h4><ul>
+      <li><b>针对性（targeted）</b>——寻找特定算法的痕迹：针对 LSB 替换的卡方、RS、SPA。</li>
+      <li><b>盲检测 / 通用（blind）</b>——不知道所用算法：提取大量统计特征（feature），由机器学习分类器区分“干净/载密”。</li>
+      <li><b>视觉</b>——用肉眼查看位平面（仅适用于简单情况）。</li>
     </ul></div>
   </div>
 
   <h3>1. 视觉攻击</h3>
-  <p>像在模拟器上所看到的，LBS平面上的自然图片通常会有一些结构 （特别是在光滑的区域），而串行写入的消息则会使其变成噪声.缺点：它不会对杂的照片和随机散射到一些像素的信息起作用.</p>
+  <p>正如你在模拟器中看到的，自然图像的 LSB 平面通常带有一定结构（尤其是平滑区域），而顺序写入的消息会把它变成“白噪声”。缺点是：对噪声较多的照片，或消息分散写入随机像素时无效。</p>
 
-  <h3>2. 偶值的二次攻击 （Westfeld和Pfitzmann，1999）</h3>
-  <p>在 LSB 交换中，值只能在 （2k，2k+1） 内交换，并且当完全写出时，对中的频率是等的.测试：预期频率 <code>e<sub>k</sub> = (h<sub>2k</sub> + h<sub>2k+1</sub>) / 2</code> 第四条第2款</p>
+  <h3>2. 值对卡方攻击（Westfeld 和 Pfitzmann，1999）</h3>
+  <p>在 LSB 替换中，数值只在 (2k, 2k+1) 值对内部互换，当完全写满时，值对内两个值的频数趋于相等。检验方法：取期望频数为 <code>e<sub>k</sub> = (h<sub>2k</sub> + h<sub>2k+1</sub>) / 2</code>，并且</p>
   <pre class="code"><span class="code-cap">PoV 卡方检验</span>χ² = Σ (h[2k] − e_k)² / e_k ,  k = 0 … 127  (e_k > 4 bo‘lganlar)
 p  = 1 − F_χ²(χ², d−1)        <span class="tc"># d — hisobga olingan juftliklar soni</span>
 p ≈ 1  →  juftliklar tekislangan: LSB yashirilgan ehtimoli yuqori
 p ≈ 0  →  toza rasm</pre>
-  <p>这项测试可以找到一个正确的串行消息，并从图像开始计算越来越大的 p 值，同时显示加载限制 （模拟器中的曲线）.</p>
+  <p>该检验能很好地发现顺序写入的消息，并且通过从图像开头起对越来越大的部分计算 p 值，还能显示载荷的边界（模拟器中的曲线）。</p>
 
-  <div class="w-py" id="py-3" data-title="任务： xi平方统计" data-desc="在一行中的直方形值为 h0 h1 h2 ... （偶数）. 对于对 （h0，h1）， （h2，h3）... ，计算e = （a+b） /2;在对 e > 0 的对中，计算x2 = Σ （a−e） 2/e. chi2 = X.XX （2位），如果下一行是x2 < 对的数量，则输出疑问：LSB;否则输出纯 （简化规则）." data-stdin="100 40 80 20 60 30">
+  <div class="w-py" id="py-3" data-title="任务：卡方统计量" data-desc="一行给出直方图的值 h0 h1 h2 …（个数为偶数）。对值对 (h0,h1)、(h2,h3)……令 e = (a+b)/2；对 e > 0 的值对计算 χ² = Σ (a−e)²/e。输出“chi2 = X.XX”（保留 2 位小数），下一行在 χ² < 值对个数时输出“Shubhali: LSB”，否则输出“Toza”（简化规则）。" data-stdin="100 40 80 20 60 30">
   <script type="text/plain" class="kod">
 h = list(map(int, input().split()))
   </script>
@@ -999,31 +999,31 @@ else:
     print("Toza")
   </script></div>
 
-  <h3>3. RS分析 （弗里德里希，戈尔根，杜，2001）</h3>
-  <p>图像被分成小组 （例如4个相邻的像素），并测量每个组的不均度 （相邻差异之和f）.然后对该组应用两种分化： <b>F1 的值</b> （2k  2k+1，也就是反转 LSB） 和 <b>F−1 的值</b> （2k−1  2k）. 不等式 （f） 的增加组 <b>R</b> （常规），减少的群体 <b>S</b> 图像中的R值为<sub>没有</sub> ≈ R 在<sub>-M 的值</sub> 和 S<sub>没有</sub> ≈ S<sub>-M 的值</sub>; 写入 LSB 的时候 ， R<sub>没有</sub> 和 S<sub>没有</sub> 它们相近，R<sub>-M 的值</sub> 和 S<sub>-M 的值</sub> 它们会向外移动. <b>上载量</b> 这种方法还可以找到随机散射的 LSB 记录，在实践课程4中我们将更深入地探讨.</p>
+  <h3>3. RS 分析（Fridrich、Goljan、Du，2001）</h3>
+  <p>把图像划分为小组（例如每组 4 个相邻像素），测量每组的“粗糙度”（相邻差值之和 f）。然后对各组施加两种“翻转”：<b>F₁</b>（2k ↔ 2k+1，即对 LSB 取反）和 <b>F₋₁</b>（2k−1 ↔ 2k）。粗糙度（f）增大的组记为 <b>R</b>（regular，正则组），减小的组记为 <b>S</b>（singular，奇异组）。在干净图像中 R<sub>M</sub> ≈ R<sub>−M</sub> 且 S<sub>M</sub> ≈ S<sub>−M</sub>；随着 LSB 写入增多，R<sub>M</sub> 与 S<sub>M</sub> 彼此靠近，而 R<sub>−M</sub> 与 S<sub>−M</sub> 彼此远离。根据这些曲线还可以估计<b>载荷大小</b>。该方法也能发现随机分散的 LSB 写入，实践课 4 中会更深入地讨论。</p>
 
-  <h3>4. 盲目分析和机器学习</h3>
-  <p>现代实践：从图片中获取大量的统计数据. <b>SRM</b> （Spatial Rich Model，Friedrich and Kodovský，2012） 基于剩余过器计算数以万计的符号.然后将集合分类器或卷积神经网络 （如SRNet等架构） 训练来识别清晰和静态图像.这需要大量的计算. <b>平行和GPU计算</b> 现在，我认为这将是决定性的.</p>
+  <h3>4. 盲隐写分析与机器学习</h3>
+  <p>现代实践是：从图像中提取大量统计特征——例如 <b>SRM</b>（Spatial Rich Model，Fridrich 和 Kodovský，2012）基于残差（residual）滤波器计算数万个特征。然后训练集成分类器或卷积神经网络（例如 SRNet 一类的架构）来区分干净图像和载密图像。这需要巨大的计算量——<b>并行计算和 GPU 计算</b>正是在这里发挥决定性作用。</p>
 
-  <div class="w-match" data-title="方法 → 他的想法"><script type="application/json">
+  <div class="w-match" data-title="方法 → 其思想"><script type="application/json">
   [["Vizual hujum","可视化 LSB 位平衡"],["Xi-kvadrat (PoV)","(2k, 2k+1) juftliklarining tekislanishi"],["RS tahlil","在F1和F−1旋转中，度组的R/S比"],["SRM + klassifikator","多余符号和机器学习 （盲目分析）"],["文件结构分析","文件末尾后的多余字节和元数据"]]
   </script></div>
 </section>
 
-<section class="sec" data-toc="安全与效率" data-sub="主题 2.4">
-  <h2>隐形图系统的安全性，效率和隐形图分析对信息安全的重要性</h2>
-  <p class="lead-p">隐形图像系统有多好？答案取决于三个方面：隐藏的时间 （密度），损坏质量 （破坏性） 和易于检测 （安全性）.</p>
+<section class="sec" data-toc="安全性与效率" data-sub="主题 2.4">
+  <h2>隐写系统的安全性与效率，以及隐写分析对信息安全的意义</h2>
+  <p class="lead-p">一个隐写系统到底有多“好”？答案取决于三个度量：能藏多少（容量）、对质量损害多大（失真）以及有多容易被发现（安全性）。</p>
 
-  <div class="table-wrap"><div class="cap">表2.4 . 测量系统的评估标准</div>
-  <table><thead><tr><th>标准</th><th>度量</th><th>备注</th></tr></thead><tbody>
-    <tr><td>容量</td><td>bpp （位/像素）， 字节; 相对负载</td><td>在24位图像中 ，以1-LSB方法计算理论最大值为3bpp</td></tr>
-    <tr><td>发生故障</td><td><code>MSE = (1/n)·Σ(x−y)²</code>, <code>PSNR = 10·log10(255²/MSE)</code>，SSIM 的</td><td>如果PSNR大约高于40dB，通常不会有明显的差异</td></tr>
-    <tr><td>安全性 （不确定）</td><td>稳定器的失误概率;理论上是容器和stego分布之间的KulbakLeybler距离 （C. Cachin， ε-safety）</td><td>理想情况下 ，稳定器不会比抛硬币更好</td></tr>
-    <tr><td>稳定性</td><td>在压力，尺寸变化和噪声之后的比特误差率 （BER）</td><td>水标的基本标准</td></tr>
-    <tr><td>计算成本</td><td>隐藏/打开时间</td><td>灵活的方法和盲目静止分析重并行</td></tr>
+  <div class="table-wrap"><div class="cap">表 2.4. 隐写系统的评价指标</div>
+  <table><thead><tr><th>评分标准</th><th>度量</th><th>说明</th></tr></thead><tbody>
+    <tr><td>容量</td><td>bpp（比特/像素）、字节；相对载荷</td><td>对 24 位图像，1-LSB 方法的理论最大值为 3 bpp</td></tr>
+    <tr><td>失真</td><td><code>MSE = (1/n)·Σ(x−y)²</code>, <code>PSNR = 10·log10(255²/MSE)</code>，SSIM 的</td><td>PSNR 高于约 40 dB 时，差异通常肉眼无法察觉</td></tr>
+    <tr><td>安全性（不可检测性）</td><td>隐写分析器的错误概率；理论上为载体分布与载密分布之间的 Kullback–Leibler 距离（C. Cachin，ε-安全性）</td><td>理想情况下，隐写分析器的结果不会好于抛硬币</td></tr>
+    <tr><td>稳定性</td><td>经压缩、尺寸改变、加噪后的误比特率（BER）</td><td>水印的主要指标</td></tr>
+    <tr><td>计算成本</td><td>嵌入/提取时间</td><td>自适应方法和盲隐写分析计算量大——需要并行化</td></tr>
   </tbody></table></div>
 
-  <p>一个重要的理论结果 <b>平方根定律</b> （square root law）：如果容器的统计不完全清楚，那么一个n个元素容器可以安全地隐藏大约多少数据 <code>√n</code> 这意味着在更大的图像中，如果我们把太多的线条隐藏起来，那么安全性就会降低.</p>
+  <p>一个重要的理论结果是<b>平方根定律</b>（square root law）：如果载体的统计特性并非完全已知，那么在含 n 个元素的载体中可以安全隐藏的数据量大致与 <code>√n</code> 成正比增长，而不是与 n 成正比。也就是说，在大图像中按“线性”比例藏入更多数据会降低安全性。</p>
 
   <div class="w-trials" data-title="请预测"><script type="application/json">
   [{"t":"完整的LSB记录的PSNR","task":"<p>每个字节的 LSB 记录了一个随机位 （100% 的负载）. 大约一半变化，每一个 ±1 .</p>","predict":{"q":"现在，我们可以问一下PSNR是多少？","o":["≈ 51 dB","≈ 20 dB","≈ 3 dB","∞"],"a":0},"result":"MSE ≈ 0,5 → PSNR = 10·log10(65025/0,5) ≈ 51,1 dB","why":"错误很小：眼睛看不到差异，但统计测试 （xi-square， RS） 可以轻松地发现这样的记录.","more":"因此，PSNR是质量的指标，而不是安全的指标！"},
@@ -1031,18 +1031,18 @@ else:
    {"t":"加密的消息和一个平方","task":"<p>信息先用AES加密，然后用LSB对整个图像进行编码.</p>","predict":{"q":"现在我们来看一下X2攻击的结果.","o":["p ≈ 1 — baribir payqaladi","p ≈ 0 — payqalmaydi","Test ishlamaydi","Xabar o‘qiladi"],"a":0},"result":"p ≈ 1：发现隐藏的事实，但不读取内容.","why":"加密使得比特变得随机，并将这些对等起来. 加密提供了隐私，而不是隐藏性."}]
   </script></div>
 
-  <h3>在信息安全中的重要性</h3>
+  <h3>对信息安全的意义</h3>
   <ul>
-    <li><b>防止数据泄露 （DLP）</b>： 内部破坏者可能会试图在图像或音频中泄露私密文件.</li>
-    <li><b>恶意软件</b>隐藏在图像中的配置，命令或恶意代码被安全研究人员发现;网络过器会跳过普通的图片.</li>
-    <li><b>隐藏的网络通道</b>： 通过DNS请求或包域来控制尸网络.</li>
-    <li><b>数字犯罪学</b>查看已获取的设备上的数百万个文件.</li>
-    <li><b>积极的应用</b>它们包括：版权水印，文档真实性，在审查环境下安全的通信.</li>
+    <li><b>数据防泄漏（DLP）</b>：内部恶意人员可能试图把机密文件藏在图片或音频中带出。</li>
+    <li><b>恶意软件</b>：安全研究人员记录过将配置、指令或恶意代码片段隐藏在图片中的案例；网络过滤器会放行这张“普通图片”。</li>
+    <li><b>隐蔽网络信道</b>：通过 DNS 查询或数据包字段控制僵尸网络。</li>
+    <li><b>数字取证</b>：检查调查中扣押设备里的数百万个文件。</li>
+    <li><b>正面应用</b>：版权水印、文件真实性、审查环境下的安全通信。</li>
   </ul>
 
-  <h3>如何检查数以百万计的图像？</h3>
-  <p>每个图像的检查不依赖于其他图片 <b>尬地平行 （embarrassingly parallel）</b> 问题：p ≈ 1. 在一个集群中，图像集合被分为工作人员 （数据并行），每个工作人员执行符号选和分类，结果则会被集中到中央数据库. 重型符号计算如SRM以及神经网络结论都在GPU上进行. <b>从磁盘和网络读取</b> 这就是I/O.</p>
-  <div class="w-py" id="py-4" data-title="测量并行静止分析时间">
+  <h3>并行隐写分析：如何检查数百万张图片？</h3>
+  <p>每张图片的检查与其他图片互不依赖——这是一个<b>“易并行”（embarrassingly parallel）</b>问题：p ≈ 1。在集群中，图像集合被分给各工作单元（数据并行），每个工作单元完成特征提取和分类，结果汇总到中心数据库。SRM 之类的重型特征计算和神经网络推理在 GPU 上执行。瓶颈通常不在计算，而在<b>磁盘和网络读取</b>（I/O）。</p>
+  <div class="w-py" id="py-4" data-title="估算并行隐写分析的时间">
   <script type="text/plain" class="kod">
 rasmlar = 2_000_000          # tekshiriladigan rasmlar
 t_rasm = 0.040               # 1 rasm uchun belgi ajratish + klassifikatsiya, s (shartli)
@@ -1059,34 +1059,34 @@ for n in [8, 32, 128, 512]:
 p = rasmlar * t_rasm / t1
 print(f"Parallel ulush p = {p:.5f}, Amdahl chegarasi = {1/(1-p):.0f}x")
   </script></div>
-  <div class="callout note"><span class="ct">关联</span><p>这是一个直接的例子，说明了独立学习中的方法： 如何开发并行算法和并行问题. <b>根据数据进行分解</b> （共享图片） <b>根据任务进行分解</b> （标记分离和分类在不同的节点） 和负载平衡.</p></div>
+  <div class="callout note"><span class="ct">关联</span><p>这一计算是自主学习题目“并行算法的设计与问题并行化方法”的直接示例：<b>数据分解</b>（拆分图片）、<b>任务分解</b>（在不同节点上将特征提取和分类组成流水线）以及负载均衡。</p></div>
 </section>
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误想法</th><th>为什么错？</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>PSNR高表示系统安全</td><td>PSNR 仅测量损坏; 51 dB 的完整 LSB 记录会立即被 xi-squared 找到</td><td>通过稳定器的错误来评估安全性</td></tr>
-    <tr><td>还可以将LSB写成JPEG</td><td>在JPEG重压缩时丢失像素 LSB</td><td>用于 JPEG 的 DCT 参数 （F5 等） 或 PNG/BMP</td></tr>
-    <tr><td>隐藏加密的消息是无法检测的</td><td>加密是为了隐藏内容，而不是提供统计权限.</td><td>低负载 + 灵活方式 + 随机关键路径</td></tr>
-    <tr><td>书法和水标记 一个东西</td><td>目标相反：隐私稳定性</td><td>记住 2.1 表</td></tr>
-    <tr><td>Xi-square找到所有方法</td><td>LSB 调整 （±1） 不等同对</td><td>盲目测量 （SRM + 分类器）</td></tr>
-    <tr><td>测量只是一个科学问题</td><td>DLP，恶意软件和隐藏通道 真正的SOC任务</td><td>在边境门口进行自动检查</td></tr>
+    <tr><td>“PSNR 很高，所以系统是安全的”</td><td>PSNR 只衡量失真；51 dB 的 LSB 满载写入用卡方检验立刻就能发现</td><td>用隐写分析器的错误率评价安全性</td></tr>
+    <tr><td>“LSB 也可以写进 JPEG”</td><td>重新进行 JPEG 压缩时像素的 LSB 会丢失</td><td>对 JPEG 使用 DCT 系数（F5 等），或改用 PNG/BMP</td></tr>
+    <tr><td>“隐藏加密后的消息就无法被检测到”</td><td>加密隐藏的是内容，而不是统计痕迹</td><td>低载荷 + 自适应方法 + 依赖密钥的随机路径</td></tr>
+    <tr><td>“隐写术和水印是一回事”</td><td>两者目标相反：隐蔽性 ↔ 鲁棒性</td><td>回顾表 2.1</td></tr>
+    <tr><td>“卡方检验能发现所有方法”</td><td>LSB 匹配（±1）不会使值对趋于均等</td><td>盲隐写分析（SRM + 分类器）</td></tr>
+    <tr><td>“隐写分析只是学术问题”</td><td>DLP、恶意软件和隐蔽信道都是 SOC 的实际工作</td><td>在边界网关上自动检查</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
-    <li>密码学隐藏了内容，而隐蔽学则掩盖了存在;西蒙斯模型：爱丽丝，勃，守护者.</li>
-    <li>需求三角形是隐藏性容量稳定性.</li>
-    <li>替换 LSB： <code>(x &amp; 254) | bit</code>值只能在 （2k， 2k+1） 中交换.</li>
-    <li>视觉分析，二次方程 （PoV），RS，SPA，SRM + ML （盲人）.</li>
-    <li>PSNR是质量，而不是安全性.大数据集稳定分析几乎完全与此并行.</li>
+    <li>密码学隐藏内容，隐写术隐藏存在本身；Simmons 模型：Alice、Bob、看守。</li>
+    <li>要求三角：不可感知性 ↔ 容量 ↔ 鲁棒性。</li>
+    <li>LSB 替换：<code>(x &amp; 254) | bit</code>；数值只在 (2k, 2k+1) 内部互换。</li>
+    <li>隐写分析：视觉、卡方（PoV）、RS、SPA、SRM + ML（盲检测）。</li>
+    <li>PSNR 反映质量，而非安全性。大规模集合的隐写分析几乎是完全可并行的问题。</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-rasm:</span><b>社交网络</b>Instagram和Telegram会重新压缩图片——简单的LSB信息会因此被破坏（主动看守者效应）。</div>
     <div><span class="e">:ik-video:</span><b>电影与流媒体</b>影片拷贝中的隐形水印——用于查找泄露源头。</div>
-    <div><span class="e">:ik-server:</span><b>企业DLP</b>自动检查外发邮件中的图片和文档。</div>
+    <div><span class="e">:ik-server:</span><b>企业 DLP</b>自动检查外发邮件中的图片和文档。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
   [{"s":"在LSB交换中，155可以变成156.","a":false,"e":"155是奇数，只能跌到154，或者不变. 偶数 （154，155） 在内."},
@@ -1116,50 +1116,50 @@ print(f"Parallel ulush p = {p:.5f}, Amdahl chegarasi = {1/(1-p):.0f}x")
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>密码学，数字水标有什么区别？</summary><p>密码使内容无法读取，隐形图掩盖了信息的存在，水印使所有权标记不可删除 （稳定性是基本要求）.</p></details>
-    <details class="qa"><summary>在西蒙斯模型中描述三种类型的守护者.</summary><p>消极的会监视并阻止可疑邮件;积极的会对物体进行一些改变 （热量，尺寸）;恶性的会通过发送虚假的隐私消息来欺骗.</p></details>
-    <details class="qa"><summary>史蒂冈图形系统的三个基本要求及其结合.</summary><p>隐藏性，容量和稳定性. 一个增加了，另一个减少：多位会提高写入权限，而多位则会降低容量以保持稳定性.</p></details>
-    <details class="qa"><summary>换一个 LSB 和调整它 （±1） 的区别？</summary><p>在交换中，LSB直接等于位 （产生对不对称）;在调整时，如果不匹配，则随机添加 ±1  xi-square attack 不能工作.</p></details>
-    <details class="qa"><summary>在 JPEG 图像中，哪里隐藏了数据？举个例子.</summary><p>量子化DCT系数：JSteg，OutGuess，F5 （使用矩阵编码）.</p></details>
-    <details class="qa"><summary>给出隐藏在文本和网络协议中的例子.</summary><p>文本：空格，隐形的Unicode字符，同义词. 网络：IP ID，TCP地址域，数据包间的时间，DNS道化.</p></details>
-    <details class="qa"><summary>那么，何时一个千方位攻击会失效呢？</summary><p>检查对 （2k，2k+1） 的频率等式：p ≈ 1 写在 LSB 上.</p></details>
-    <details class="qa"><summary>解释一下RS分析的概念.</summary><p>根据像素组的光滑度在F1和F−1转换后如何变化，列出R和S组; 在纯图中 ， R<sub>没有</sub>≈R 的<sub>-M 的值</sub>写 LSB 的时候，它们是不同的.</p></details>
-    <details class="qa"><summary>什么标准来衡量一个石家庄系统？</summary><p>容量 （bpp），故障 （MSE，PSNR，SSIM），安全性 （稳定器误差，KL距离），稳定性 （BER），计算成本.</p></details>
-    <details class="qa"><summary>如何将一个大尺寸的样相平行？</summary><p>数据分解：图像被分为工作人员，每个人都独立执行字符分离和分类 （GPU），结果被收集; 序列部分模型加载，合并和I/O.</p></details>
+    <details class="qa"><summary>隐写术、密码学与数字水印有何区别？</summary><p>密码学使内容无法读取，隐写术隐藏消息的存在，水印则添加无法去除的所有权标记（鲁棒性是首要要求）。</p></details>
+    <details class="qa"><summary>描述 Simmons 模型中的三类看守。</summary><p>被动型——进行观察并拦截可疑信件；主动型——对对象做轻微改动（压缩、尺寸）；恶意型——发送伪造的隐写消息进行欺骗。</p></details>
+    <details class="qa"><summary>对隐写系统的三项基本要求及其权衡。</summary><p>不可感知性、容量、鲁棒性。一项提高，另一项就下降：写入的比特多，痕迹就更明显；为鲁棒性增加冗余则会减小容量。</p></details>
+    <details class="qa"><summary>LSB 替换与 LSB 匹配（±1）有何区别？</summary><p>替换法直接把 LSB 置为该比特（出现值对不对称性）；匹配法在不一致时随机加 ±1——卡方攻击失效。</p></details>
+    <details class="qa"><summary>JPEG 图像中的数据藏在哪里？请举例说明相关方法。</summary><p>藏在量化后的 DCT 系数中：JSteg、OutGuess、F5（采用矩阵编码）。</p></details>
+    <details class="qa"><summary>请举例说明文本和网络协议中的隐藏方式。</summary><p>文本：空格、不可见 Unicode 字符、同义词。网络：IP ID、TCP 头部字段、数据包时间间隔、DNS 隧道。</p></details>
+    <details class="qa"><summary>卡方攻击是如何工作的？什么情况下无效？</summary><p>它检验 (2k, 2k+1) 值对的频数是否相等：p ≈ 1 表示 LSB 已被写入。对 LSB 匹配和内容自适应方法无效。</p></details>
+    <details class="qa"><summary>解释 RS 分析的思想。</summary><p>根据像素组的平滑度在 F₁ 和 F₋₁ 翻转后的变化来统计 R 组和 S 组；干净图像中 R<sub>M</sub>≈R<sub>−M</sub>，写入 LSB 后两者分离——据此估计载荷大小。</p></details>
+    <details class="qa"><summary>用哪些指标评价隐写系统？</summary><p>容量（bpp）、失真（MSE、PSNR、SSIM）、安全性（隐写分析器错误率、KL 距离）、鲁棒性（BER）、计算开销。</p></details>
+    <details class="qa"><summary>大规模隐写分析如何并行化？</summary><p>数据分解：图片分给各工作单元，每个单元独立完成特征提取和分类（GPU），结果汇总；串行部分是模型加载、合并和 I/O。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>开发并行算法和并行的方法</b> （6 小时）</p>
+  <p>课程大纲中的自主学习题目：<b>“并行算法的设计与问题并行化方法”</b>（6 学时）。</p>
   <ol class="num-list">
-    <li>制定一个平行化计划，将您的选项分类或分类问题：解构类型 （数据/任务/传送器），员工之间的联系，序列部分.</li>
-    <li>在课堂中，用您的参数来替换代码"平行稳定分析时间评估"，以获得N = 1...512的加速表.</li>
-    <li>在模拟器中，加载10%，50%和100%，然后将PSNR和xi平方的p值记录在表上并得出结论.</li>
+    <li>为你所分配题目中的隐写或隐写分析问题制订并行化方案：分解类型（数据 / 任务 / 流水线）、工作单元之间的通信、串行部分。</li>
+    <li>用你自己的参数修改课上的“估算并行隐写分析的时间”代码，得到 N = 1…512 的加速比表。</li>
+    <li>在模拟器中将载荷分别设为 10%、50%、100%，把 PSNR 和卡方 p 值记入表格并得出结论。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["通过 xi-square测试验证 10000 张 PNG 图像 （每个图片独立）","将一个大 8K 图像划分为边框并行执行 LSB 隐藏","将 1 小时的 WAV 音频文件分成片段并行计算 LSB 数据","企业邮门实时检查输出图片的传送器","在 GPU 计算 SRM 符号并在 CPU 执行分类 （输送机）","平行分析视频流中的每个","在DNS日志中使用map-reduce查找隐藏的道符号","数字犯罪学：检查 500 000 个被扣押磁盘上的文件的文件尾附录","在文本文件中多流查找隐藏的 Unicode 字符","比较同一个图像的不同版本 （如 Telegram，Instagram）","随机地隐藏LSB （按钥匙） 并在多个工作者中执行","创建一个Stego图像库： 5个不同的上传 × 2000张图片，并行生成"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>解构正确选择并如图所示</td><td>2</td></tr>
-    <tr><td>加速表和Amdahl极限的计算</td><td>1</td></tr>
-    <tr><td>模拟器实验结果 （PSNR，p） 在表中</td><td>1</td></tr>
-    <tr><td>结论是有根据的，安全性也是如此.</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>分解方式选择正确，并在示意图中标明</td><td>2</td></tr>
+    <tr><td>计算出加速比表和 Amdahl 上限</td><td>1</td></tr>
+    <tr><td>模拟器实验结果（PSNR、p）列入表格</td><td>1</td></tr>
+    <tr><td>结论有依据，阐明了安全方面</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>目的地</b>隐藏信息的密码学与加密学相结合.</div>
-    <div><b>模型</b>S = Emb(C, M, K)；看守者可以是被动的、主动的或恶意的。</div>
-    <div><b>标签：</b>不知名度 容量 稳定性.</div>
-    <div><b>方法：</b>空间 （LSB，±1），DCT （JSteg，F5），灵活的 （S-UNIWARD）;音频，文本和网络通道.</div>
-    <div><b>在 LSB 的脚印中</b>只有 （2k， 2k+1） 的值是二次进攻的基础.</div>
-    <div><b>这里是Steganaliz</b>视觉，二元四面体，RS，SPA，SRM+ML （盲人）.</div>
-    <div><b>评价</b>bpp，MSE/PSNR 质量;不确定性 安全性;√n定律.</div>
-    <div><b>在平行</b>尬地平行：GPU + 集群，狭窄的 I/O.</div>
+    <div><b>目标</b>隐写术隐藏消息的存在；与密码学结合使用。</div>
+    <div><b>模型</b>S = Emb(C, M, K)；看守分为被动型、主动型或恶意型。</div>
+    <div><b>权衡</b>不可感知性 ↔ 容量 ↔ 鲁棒性。</div>
+    <div><b>方法</b>空间域（LSB、±1）、DCT（JSteg、F5）、自适应（S-UNIWARD）；音频、文本、网络信道。</div>
+    <div><b>LSB 痕迹</b>数值只在 (2k, 2k+1) 值对内部变化——卡方攻击的基础。</div>
+    <div><b>隐写分析</b>视觉、卡方、RS、SPA、SRM + ML（盲检测）。</div>
+    <div><b>评价</b>bpp、MSE/PSNR——质量；不可检测性——安全性；√n 定律。</div>
+    <div><b>并行</b>大规模集合的隐写分析是易并行问题：GPU + 集群，瓶颈在 I/O。</div>
   </div>
 </section>
 <section class="final" id="natija">

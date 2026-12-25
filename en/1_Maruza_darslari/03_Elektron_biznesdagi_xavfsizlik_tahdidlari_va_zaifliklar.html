@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "pth", "title": "Security threats and vulnerabilities in e-business", "lead": "A message arrived on Telegram: “A 1,000,000 soum gift from Uzum — click the link!” One click, and the online shop, the payment system and the buyer’s money are all at risk at once. In this lecture you will learn how <b>electronic business</b> is built, where its weak points are, how phishing, malware, ransomware, spyware, worms and trojans work, and the defence mechanisms. Most importantly, you will see in a simulator how <b>parallel protection</b>, which checks millions of emails and events in seconds, works.", "duration": "2 academic hours (80 minutes)", "goals": ["You can explain the concepts, models (B2B, B2C, C2C, B2G) and stages of development of e-business and e-commerce.", "You'll be able to identify vulnerabilities, threats and risks and classify e-business problems based on the CIA triad and OWASP Top 10.", "You will be able to identify the mechanisms and signs of phishing, malware, ransomware, spyware, worm, and trojan attacks.", "you can write a Python program that evaluates the suspicious link with heuristic rules", "You can select multiple levels of defense in depth, and then order the stages of incident response", "You can use Amdal ' s law to calculate the acceleration obtained from a parallel scan of security data"], "plan": ["The concept of electronic business, its development and role in modern information systems", "Key security issues, vulnerabilities and threats in e-business systems", "Cyberattacks such as phishing, malware, ransomware, spyware, worms and Trojan Horse that target e-business", "Mechanisms for protecting electronic business systems and preventing security threats"], "file": "03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "pth", "title": "Security threats and vulnerabilities in e-business", "lead": "A message arrived on Telegram: “A 1,000,000 soum gift from Uzum — click the link!” One click, and the online shop, the payment system and the buyer’s money are all at risk at once. In this lecture you will learn how <b>electronic business</b> is built, where its weak points are, how phishing, malware, ransomware, spyware, worms and trojans work, and the defence mechanisms. Most importantly, you will see in a simulator how <b>parallel protection</b>, which checks millions of emails and events in seconds, works.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the concepts, models (B2B, B2C, C2C, B2G) and stages of development of e-business and e-commerce", "distinguish between vulnerability, threat and risk and classify e-business problems based on the CIA triad and the OWASP Top 10", "identify how phishing, malware, ransomware, spyware, worm and Trojan attacks work and their signs", "write a Python program that evaluates a suspicious link using heuristic rules", "choose defense in depth mechanisms and put the stages of incident response in order", "calculate, using Amdahl's law, the speedup gained from checking security data in parallel"], "plan": ["The concept of e-business, its development and its place in modern information systems", "The main security problems, vulnerabilities and threats in e-business systems", "Cyberattacks aimed at e-business, such as phishing, malware, ransomware, spyware, worms and Trojan horses", "Mechanisms for protecting e-business systems and preventing security threats"], "file": "03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can explain the concepts, models (B2B, B2C, C2C, B2G) and stages of development of e-business and e-commerce.</li><li>You'll be able to identify vulnerabilities, threats and risks and classify e-business problems based on the CIA triad and OWASP Top 10.</li><li>You will be able to identify the mechanisms and signs of phishing, malware, ransomware, spyware, worm, and trojan attacks.</li><li>you can write a Python program that evaluates the suspicious link with heuristic rules</li><li>You can select multiple levels of defense in depth, and then order the stages of incident response</li><li>You can use Amdal ' s law to calculate the acceleration obtained from a parallel scan of security data</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of electronic business, its development and role in modern information systems</li><li>Key security issues, vulnerabilities and threats in e-business systems</li><li>Cyberattacks such as phishing, malware, ransomware, spyware, worms and Trojan Horse that target e-business</li><li>Mechanisms for protecting electronic business systems and preventing security threats</li></ol></div></div><div class="pyto"><p>The most important question in security is: <b>What if the link is fake?</b>Look at each message with the eyes of an attacker: who sent it, where is it going, what is it asking for and why is it in a hurry?</p></div></section>
-<div class="hook"><b class="q">Why wouldn't an attacker need to hack thousands of servers?</b><p>A large marketplace with hundreds of servers, WAF, encryption and 24/7 monitoring, but an attacker bypasses that. <b>one employee</b> E-business is a chain of technology, people and processes that are as strong as their weakest link. Today we're going to find those links and see how the parallel "guards" protecting them work.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the concepts, models (B2B, B2C, C2C, B2G) and stages of development of e-business and e-commerce</li><li>distinguish between vulnerability, threat and risk and classify e-business problems based on the CIA triad and the OWASP Top 10</li><li>identify how phishing, malware, ransomware, spyware, worm and Trojan attacks work and their signs</li><li>write a Python program that evaluates a suspicious link using heuristic rules</li><li>choose defense in depth mechanisms and put the stages of incident response in order</li><li>calculate, using Amdahl's law, the speedup gained from checking security data in parallel</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of e-business, its development and its place in modern information systems</li><li>The main security problems, vulnerabilities and threats in e-business systems</li><li>Cyberattacks aimed at e-business, such as phishing, malware, ransomware, spyware, worms and Trojan horses</li><li>Mechanisms for protecting e-business systems and preventing security threats</li></ol></div></div><div class="pyto"><p>The most valuable question in security is <b>“What if this link is fake?”</b>. Look at every message through the attacker's eyes: who sent it, where does it lead, what is it asking for and why is it rushing you?</p></div></section>
+<div class="hook"><b class="q">Why does an attacker not need to break into thousands of servers?</b><p>A large marketplace has hundreds of servers, a WAF, encryption and 24/7 monitoring. But the attacker bypasses them all and sends <b>a single employee</b> “Invoice.pdf.exe”, or sends a shopper a fake SMS saying “Your payment has been suspended”. E-business is a chain of technology, people and processes, and a chain is only as strong as its weakest link. Today we will find those links and see how the parallel “guards” that protect them work.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">First, try to memorize the meaning of a term and then click on it to check.</p>
+  <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"E-business","d":"The way an organization conducts business processes (sales, supply, finance, customer service, HR) through digital networks and information systems."},
@@ -665,46 +665,46 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="E-business" data-sub="Topic 3.1">
-  <h2>The concept of electronic business, its development and role in modern information systems</h2>
-  <p class="lead-p">You've ordered from the Grape Market, the site checks to see if it's in stock, you pay with Payme, a courier service gets an order, you get an SMS, accounting writes out the invoice. <b>electronic business</b> It says,</p>
+  <h2>The concept of e-business, its development and its place in modern information systems</h2>
+  <p class="lead-p">You placed an order on Uzum Market: the site checks that the item is in stock, the payment goes through Payme, a task is sent to the courier service, you receive an SMS and the accounting department records the transaction. This is not a single “sale” but the coordinated work of dozens of systems. Such integrated digital processes are called <b>e-business</b>.</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Electronic business</strong> Implementing internal and external business processes of the organization (sales, purchases, supply chain, customer relations, finance, personnel) using Internet, corporate networks and information systems. <strong>Electronic commerce is</strong> E-commerce is the part of e-business that involves buying and selling goods and services online.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>E-business</strong> means carrying out an organisation's internal and external business processes (sales, purchasing, supply chain, customer relations, finance, HR) using the Internet, corporate networks and information systems. <strong>E-commerce</strong> is the part of e-business concerned with buying and selling goods and services online. All e-commerce is e-business, but not the other way round.</p></div>
 
-  <h3>Development stages</h3>
-  <div class="table-wrap"><div class="cap">Table 3.1 - The evolution of electronic business (generalised)</div>
-  <table><thead><tr><th>Stage</th><th>Technology</th><th>What ' s changed</th><th>New security issue</th></tr></thead><tbody>
-    <tr><td>1970s and 1980s</td><td>EDI (Electronic Data Interchange) standard exchange of documents between enterprises</td><td>Orders and invoices without paper</td><td>Closed channels, the risk is mainly internal</td></tr>
-    <tr><td>1990s</td><td>The web, the first online stores, SSL</td><td>B2C trade has become popular</td><td>Protect card information in the network</td></tr>
-    <tr><td>2000s</td><td>Marketplaces and online payment systems</td><td>Millions of sellers and buyers on one platform</td><td>Phishing, SQL injection and card data breaches</td></tr>
-    <tr><td>2010s</td><td>Mobile apps, cloud and API</td><td>Business has moved to smartphones, microservices.</td><td>Mobile Trojans, API vulnerabilities and cloud setup bugs</td></tr>
-    <tr><td>2020s</td><td>Super apps, artificial intelligence, distributed architecture</td><td>Payment, delivery and credit in one application</td><td>Ransomware as a service (RaaS), supply chain attacks, deepfake</td></tr>
+  <h3>Stages of development</h3>
+  <div class="table-wrap"><div class="cap">Table 3.1. The evolution of e-business (generalised)</div>
+  <table><thead><tr><th>Stage</th><th>Technology</th><th>What changed</th><th>New security problem</th></tr></thead><tbody>
+    <tr><td>1970s–80s</td><td>EDI (Electronic Data Interchange) — standard document exchange between companies</td><td>Orders and invoices without paper</td><td>Closed channels, the risk is mainly internal</td></tr>
+    <tr><td>1990s</td><td>The Web, the first online shops, SSL</td><td>B2C trade became popular</td><td>Protecting card data on the network</td></tr>
+    <tr><td>2000s</td><td>Marketplaces, online payment systems</td><td>Millions of sellers and buyers on one platform</td><td>Phishing, SQL injection, card data leaks</td></tr>
+    <tr><td>2010s</td><td>Mobile apps, the cloud, APIs</td><td>Business moved to the smartphone, microservices</td><td>Mobile Trojans, API vulnerabilities, cloud configuration errors</td></tr>
+    <tr><td>2020s</td><td>Super apps, artificial intelligence, distributed architecture</td><td>Payment, delivery and credit in one app</td><td>Ransomware as a service (RaaS), supply chain attacks, deepfakes</td></tr>
   </tbody></table></div>
 
-  <h3>Electronic business models</h3>
+  <h3>E-business models</h3>
   <div class="grid c2">
-    <div class="feature"><div class="ic">B2C</div><h4>Business → consumer</h4><p>Online shopping, food delivery, movie tickets -- the main risks are hacking of customer accounts and credit card information.</p></div>
-    <div class="feature"><div class="ic">B2B</div><h4>Business → business</h4><p>Wholesaling, vending cabinets, supply chain. The main risk is fake invoicing (BEC), access through an affiliate.</p></div>
-    <div class="feature"><div class="ic">C2C</div><h4>Consumer → consumer</h4><p>The main threat: fake pages masquerading as "safe payment", fraudulent shoppers.</p></div>
-    <div class="feature"><div class="ic">B2G</div><h4>Business government</h4><p>Electronic government procurement, tax reporting, my.gov.uz services - the main threats are theft of ERI keys and fake state portals.</p></div>
+    <div class="feature"><div class="ic">B2C</div><h4>Business → consumer</h4><p>Online shops, food delivery, cinema tickets. Main risk: takeover of shopper accounts, card data.</p></div>
+    <div class="feature"><div class="ic">B2B</div><h4>Business → business</h4><p>Wholesale purchasing, seller accounts, supply chain. Main risk: fake invoices (BEC), access through a partner.</p></div>
+    <div class="feature"><div class="ic">C2C</div><h4>Consumer → consumer</h4><p>Classified ad sites. Main risk: fake pages disguised as “secure payment”, fraudulent buyers.</p></div>
+    <div class="feature"><div class="ic">B2G</div><h4>Business ↔ government</h4><p>Electronic public procurement, tax returns, my.gov.uz services. Main risk: theft of digital signature (ERI) keys, fake government portals.</p></div>
   </div>
 
   <h3>Modern e-business architecture is a distributed system</h3>
-  <p>A large e-business platform doesn't run on a single server. Requests increase tenfold during the holiday campaign System <b>is scaled horizontally</b>The problem with this is that it's not possible to have the same number of application servers, and load balancer distributes requests between them. <b>parallel and distributed</b> the system.</p>
+  <p>A large e-business platform does not run on a single server. During a holiday sale the number of requests grows tens of times — the system <b>scales horizontally</b>: the number of identical application servers is increased and a load balancer distributes requests among them. So today's e-business is by nature a <b>parallel and distributed</b> system.</p>
   <figure class="fig">
-    <svg viewBox="0 0 720 270" role="img" aria-label="Distributed architecture of the Electronic Business Platform">
+    <svg viewBox="0 0 720 270" role="img" aria-label="Distributed architecture of an e-business platform">
       <defs><linearGradient id="m03-g1" x1="0" x2="1"><stop offset="0" stop-color="#22E3A0" stop-opacity=".25"/><stop offset="1" stop-color="#38BDF8" stop-opacity=".12"/></linearGradient>
       <marker id="m03-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
       <g font-family="JetBrains Mono, monospace" font-size="12" fill="#E6F4EF">
-        <rect x="10" y="105" width="96" height="56" rx="10" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="58" y="129" text-anchor="middle">Buyer</text><text x="58" y="147" text-anchor="middle" fill="#A6C3BA" font-size="10">the browser / application</text>
-        <rect x="140" y="105" width="96" height="56" rx="10" fill="url(#m03-g1)" stroke="#38BDF8"/><text x="188" y="129" text-anchor="middle">CDN and WAF</text><text x="188" y="147" text-anchor="middle" fill="#A6C3BA" font-size="10">filter, DDoS</text>
-        <rect x="270" y="105" width="96" height="56" rx="10" fill="url(#m03-g1)" stroke="#38BDF8"/><text x="318" y="129" text-anchor="middle">Balancing device</text><text x="318" y="147" text-anchor="middle" fill="#A6C3BA" font-size="10">load balancer</text>
-        <rect x="400" y="30" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="55" text-anchor="middle">App 1</text>
-        <rect x="400" y="83" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="108" text-anchor="middle">App 2</text>
-        <rect x="400" y="136" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="161" text-anchor="middle">Attached ...</text>
-        <rect x="400" y="189" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="214" text-anchor="middle">and the</text>
+        <rect x="10" y="105" width="96" height="56" rx="10" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="58" y="129" text-anchor="middle">Buyer</text><text x="58" y="147" text-anchor="middle" fill="#A6C3BA" font-size="10">browser/app</text>
+        <rect x="140" y="105" width="96" height="56" rx="10" fill="url(#m03-g1)" stroke="#38BDF8"/><text x="188" y="129" text-anchor="middle">CDN + WAF</text><text x="188" y="147" text-anchor="middle" fill="#A6C3BA" font-size="10">filtering, DDoS</text>
+        <rect x="270" y="105" width="96" height="56" rx="10" fill="url(#m03-g1)" stroke="#38BDF8"/><text x="318" y="129" text-anchor="middle">Load balancer</text><text x="318" y="147" text-anchor="middle" fill="#A6C3BA" font-size="10">load balancer</text>
+        <rect x="400" y="30" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="55" text-anchor="middle">Application 1</text>
+        <rect x="400" y="83" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="108" text-anchor="middle">Application 2</text>
+        <rect x="400" y="136" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="161" text-anchor="middle">Application …</text>
+        <rect x="400" y="189" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="214" text-anchor="middle">Application N</text>
         <rect x="560" y="20" width="150" height="44" rx="9" fill="url(#m03-g1)" stroke="#FBBF24"/><text x="635" y="47" text-anchor="middle">Payment gateway</text>
         <rect x="560" y="80" width="150" height="44" rx="9" fill="url(#m03-g1)" stroke="#FBBF24"/><text x="635" y="107" text-anchor="middle">Database</text>
-        <rect x="560" y="140" width="150" height="44" rx="9" fill="url(#m03-g1)" stroke="#FBBF24"/><text x="635" y="167" text-anchor="middle">Queue of messages</text>
+        <rect x="560" y="140" width="150" height="44" rx="9" fill="url(#m03-g1)" stroke="#FBBF24"/><text x="635" y="167" text-anchor="middle">Message queue</text>
         <rect x="560" y="200" width="150" height="44" rx="9" fill="url(#m03-g1)" stroke="#FB7185"/><text x="635" y="227" text-anchor="middle">SIEM / logs</text>
         <g stroke="#7FA89C" stroke-width="1.6" fill="none" marker-end="url(#m03-ar)">
           <path d="M106 133H138"/><path d="M236 133H268"/><path d="M366 125L398 52"/><path d="M366 130L398 104"/><path d="M366 136L398 156"/><path d="M366 141L398 208"/>
@@ -712,9 +712,9 @@ code{color:var(--accent)}
         </g>
       </g>
     </svg>
-    <figcaption><b>Figure 3.1 is shown below.</b> E-business platform: requests are distributed to N parallel application servers, all component logs flow into SIEM</figcaption>
+    <figcaption><b>Figure 3.1.</b> An e-business platform: requests are distributed among N parallel application servers, and the logs of all components flow into the SIEM</figcaption>
   </figure>
-  <div class="callout info"><span class="ct">Related to parallel computing</span><p>Parallelism works two ways in e-business. <b>For business</b>SIEM is a multi-application server that processes thousands of applications at the same time, while SIEM analyzes thousands of events per second in parallel across multiple nodes. <b>For the attacker</b>Security is a race to see who has the most parallel resources and uses them smarter: thousands of devices in a botnet simultaneously choose passwords (credential stuffing) or launch distributed denial-of-service attacks (DDoS).</p></div>
+  <div class="callout info"><span class="ct">Connection with parallel computing</span><p>Parallelism in e-business works both ways. <b>For the business</b>: many application servers process thousands of orders at once, and the SIEM analyses thousands of events per second in parallel on several nodes. <b>For the attacker</b>: thousands of devices in a botnet guess passwords simultaneously (credential stuffing) or “bury” a site under requests (DDoS). Security is a race over whose parallel resources are larger and used more cleverly.</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 3.1"><script type="application/json">
   [{"s":"Any e-business is e-commerce.","a":false,"e":"Instead, e-commerce is the sales side of e-business -- for example, HR is e-business but not e-commerce."},
@@ -725,47 +725,47 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Problems and vulnerabilities" data-sub="Topic 3.2">
-  <h2>Key security issues, vulnerabilities and threats in e-business systems</h2>
-  <p class="lead-p">There are three words that should not be confused when analyzing security: <b>weakness</b> an open window, <b>threats</b> A thief in the night, <b>the risk</b> The probability of a thief breaking through that window and the cost of losing.</p>
+  <h2>The main security problems, vulnerabilities and threats in e-business systems</h2>
+  <p class="lead-p">When analysing security, do not confuse three words: a <b>vulnerability</b> is a window left open, a <b>threat</b> is a burglar prowling at night, and <b>risk</b> is the probability that the burglar gets in through that very window, together with the cost of the loss.</p>
 
-  <h3>The CIA triad: What does e-business have to lose?</h3>
+  <h3>The CIA triad: what can an e-business lose?</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">C from</div><h4>Confidentiality</h4><p>Customer data, card details, pricing policies are not to be disclosed to outsiders; violations: data breaches, fines, reputational loss.</p></div>
-    <div class="feature"><div class="ic">I to</div><h4>Integrity</h4><p>The price, the order amount and the account number must not be changed.</p></div>
-    <div class="feature"><div class="ic">The</div><h4>Availability</h4><p>The site and the payment must be up and running 24/7.Breakdown: One-hour outage due to DDoS or ransomware Lost sales.</p></div>
+    <div class="feature"><div class="ic">C from</div><h4>Confidentiality</h4><p>The shopper database, card data and pricing policy must not be disclosed to outsiders. Violation: data leak, fines, loss of reputation.</p></div>
+    <div class="feature"><div class="ic">I to</div><h4>Integrity</h4><p>Prices, order totals and account numbers must not be altered. Violation: a phone worth 1 000 000 soum is “sold” for 1 000 soum.</p></div>
+    <div class="feature"><div class="ic">The</div><h4>Availability</h4><p>The site and payments must work 24/7. Violation: an hour of downtime due to DDoS or ransomware means lost sales.</p></div>
   </div>
 
-  <h3>Typical sources of vulnerabilities include OWASP Top 10</h3>
-  <p>The list of the most dangerous categories of vulnerabilities in web applications is regularly updated by the international OWASP community. The 2021 edition is widely used to test e-business systems:</p>
-  <div class="table-wrap"><div class="cap">OWASP Top 10 (2021) and examples from e-business</div>
-  <table><thead><tr><th>Code</th><th>Category</th><th>Example from e-business</th></tr></thead><tbody>
-    <tr><td>A01</td><td>Broken Access Control Breach of the access control</td><td>In the URL <code>order_id=1001</code> and <code>1002</code> to see someone's order (IDOR)</td></tr>
-    <tr><td>A02</td><td>Cryptographic Failures cryptographic defects</td><td>Storing passwords with or without MD5, login via HTTP</td></tr>
-    <tr><td>A03</td><td>Injection injection (SQL, command)</td><td>To the search field <code>' OR 1=1 --</code> write and retrieve all the records in the database</td></tr>
-    <tr><td>A04</td><td>Insecure Design Unsecured project</td><td>Unlimited reuse of the promo code</td></tr>
-    <tr><td>A05</td><td>Security Misconfiguration Not properly configured</td><td>The public cloud storage, the default admin password</td></tr>
-    <tr><td>A06</td><td>Vulnerable and Outdated components</td><td>Unlocked CMS Plugin</td></tr>
-    <tr><td>A07</td><td>Identification and Authentication Failures</td><td>Unlimited login attempts You can choose a password</td></tr>
-    <tr><td>A08</td><td>Software and Data Integrity Failures</td><td>Unsigned update or unchecked library</td></tr>
-    <tr><td>A09</td><td>Security Logging and Monitoring Failures</td><td>The attack will go undetected for months because the logs are not collected</td></tr>
-    <tr><td>A10</td><td>Server-Side Request Forgery (SSRF)</td><td>Request internal servers through the Upload image from URL function</td></tr>
+  <h3>Typical sources of vulnerabilities: the OWASP Top 10</h3>
+  <p>The international OWASP community regularly updates the list of the most dangerous vulnerability categories in web applications. The 2021 edition is widely used when checking e-business systems:</p>
+  <div class="table-wrap"><div class="cap">Table 3.2. OWASP Top 10 (2021) and examples in e-business</div>
+  <table><thead><tr><th>Code</th><th>Category</th><th>Example in e-business</th></tr></thead><tbody>
+    <tr><td>A01</td><td>Broken Access Control — violation of access control</td><td>Changing <code>order_id=1001</code> in the URL to <code>1002</code> and viewing someone else's order (IDOR)</td></tr>
+    <tr><td>A02</td><td>Cryptographic Failures — weaknesses in cryptography</td><td>Storing passwords with MD5 or without salt, logging in over HTTP</td></tr>
+    <tr><td>A03</td><td>Injection (SQL, command)</td><td>Typing <code>' OR 1=1 --</code> into the search field and getting all the records in the database</td></tr>
+    <tr><td>A04</td><td>Insecure Design</td><td>The ability to reuse a promo code an unlimited number of times</td></tr>
+    <tr><td>A05</td><td>Security Misconfiguration</td><td>Cloud storage left publicly accessible, a default admin password</td></tr>
+    <tr><td>A06</td><td>Vulnerable and Outdated Components</td><td>An unpatched CMS plugin</td></tr>
+    <tr><td>A07</td><td>Identification and Authentication Failures</td><td>Login attempts are not limited — passwords can be guessed</td></tr>
+    <tr><td>A08</td><td>Software and Data Integrity Failures</td><td>An unsigned update or an unverified library</td></tr>
+    <tr><td>A09</td><td>Security Logging and Monitoring Failures</td><td>An attack goes unnoticed for months because logs are not collected</td></tr>
+    <tr><td>A10</td><td>Server-Side Request Forgery (SSRF)</td><td>Requests to internal servers via the “upload image from URL” function</td></tr>
   </tbody></table></div>
 
-  <h3>Classification of threats: Stride</h3>
-  <p>Developed by Microsoft <b>STRIDE</b> The model classifies threats into six categories and links each to a security feature. For each component of the distributed e-business system (site, API, database, payment gateway), these six questions are asked:</p>
-  <div class="table-wrap"><div class="cap">Table 3.3 The STRIDE model is</div>
-  <table><thead><tr><th>Letter</th><th>Threat</th><th>Property to be deleted</th><th>Example of e-business</th></tr></thead><tbody>
-    <tr><td>S is</td><td>Spoofing Counterfeiting</td><td>Authentication</td><td>Fake bank page, logged in as another customer</td></tr>
-    <tr><td>T by</td><td>Modify the of tampering</td><td>Integrity</td><td>Change the price in the basket in the browser</td></tr>
-    <tr><td>R is</td><td>Repudiation rejection</td><td>Non-repudiation</td><td>I did not place this order No logs</td></tr>
-    <tr><td>I to</td><td>Information disclosure release of information</td><td>Confidentiality</td><td>Whether the base password should be displayed on the error page</td></tr>
-    <tr><td>D. Other</td><td>Denial of service</td><td>Availability</td><td>DDoS on the day of action</td></tr>
-    <tr><td>E and</td><td>Elevation of privilege</td><td>Authorization</td><td>Whether a normal seller can log in to the admin panel</td></tr>
+  <h3>Classifying threats: STRIDE</h3>
+  <p>The <b>STRIDE</b> model developed at Microsoft divides threats into six categories and links each to a security property. These six questions are asked about every component of a distributed e-business system (website, API, database, payment gateway):</p>
+  <div class="table-wrap"><div class="cap">Table 3.3. The STRIDE model</div>
+  <table><thead><tr><th>Letter</th><th>Threat</th><th>Property violated</th><th>E-business example</th></tr></thead><tbody>
+    <tr><td>S is</td><td>Spoofing</td><td>Authentication</td><td>A fake “bank” page, logging in as another shopper</td></tr>
+    <tr><td>T by</td><td>Tampering</td><td>Integrity</td><td>Changing the price in the shopping cart in the browser</td></tr>
+    <tr><td>R is</td><td>Repudiation</td><td>Non-repudiation</td><td>“I did not place this order” — and there are no logs</td></tr>
+    <tr><td>I to</td><td>Information disclosure</td><td>Confidentiality</td><td>A database password showing up on an error page</td></tr>
+    <tr><td>D. Other</td><td>Denial of service</td><td>Availability</td><td>DDoS on the day of a sale</td></tr>
+    <tr><td>E and</td><td>Elevation of privilege</td><td>Authorization</td><td>An ordinary seller getting into the admin panel</td></tr>
   </tbody></table></div>
 
-  <h3>Risk register: numbering of risks</h3>
-  <p>Limited resources: You can't close all vulnerabilities in one day. <b>probability (15) × effect (15)</b> Run the code, and then enter your ratings.</p>
-  <div class="w-py" id="py-1" data-title="The risk register (demo)" data-desc="Add your risk to the list or change scores. 15 and above critical, 814 high, rest medium/low.">
+  <h3>Risk register: ranking risks by numbers</h3>
+  <p>Resources are limited: not every vulnerability can be closed in one day. That is why risks are scored by <b>likelihood (1–5) × impact (1–5)</b> and closed starting with the most dangerous. Run the code, then enter your own scores.</p>
+  <div class="w-py" id="py-1" data-title="Risk register (demo)" data-desc="Add your own risk to the list or change the scores. 15 and above is critical, 8–14 is high, the rest is medium/low.">
   <script type="text/plain" class="kod">
 xavflar = [
     # (nomi, ehtimollik 1-5, ta'sir 1-5)
@@ -797,37 +797,37 @@ for r, nom in reyestr:
   </script></div>
 </section>
 
-<section class="sec" data-toc="Types of cyberattacks" data-sub="Topic 3.3">
-  <h2>Cyberattacks such as phishing, malware, ransomware, spyware, worms and Trojan Horse that target e-business</h2>
-  <p class="lead-p">Each type of attack has its own characteristics: how it enters, how it spreads and what it targets.</p>
+<section class="sec" data-toc="Types of cyberattack" data-sub="Topic 3.3">
+  <h2>Cyberattacks aimed at e-business, such as phishing, malware, ransomware, spyware, worms and Trojan horses</h2>
+  <p class="lead-p">Each type of attack has its own “signature”: how it gets in, how it spreads and what it targets. Telling them apart is the first condition for choosing the right protection.</p>
 
-  <div class="table-wrap"><div class="cap">Table 3.4 - Comparative characteristics of the types of attacks</div>
-  <table><thead><tr><th>Type</th><th>Access path</th><th>Distribution of</th><th>Aim</th><th>Sign in e-business</th></tr></thead><tbody>
-    <tr><td><b>Phishing attacks</b></td><td>E-mail, SMS, messenger or fake site</td><td>Send in bulk or with a banner</td><td>Login, password, card and SMS code</td><td>Complaints from buyers</td></tr>
-    <tr><td><b>Malware and</b> (total) of the</td><td>Attachment, loading and weak service</td><td>Depends on type</td><td>Control, data and money.</td><td>Warnings from antivirus / EDR</td></tr>
-    <tr><td><b>Ransomware</b></td><td>Phishing, RDP/VPN password and other vulnerabilities</td><td>Moving sideways within the network</td><td>Encryption + data theft, fee</td><td>Cannot open files, payment request</td></tr>
-    <tr><td><b>Spyware</b></td><td>Inside the Trojan, a suspicious app</td><td>Usually not multiplying</td><td>Watching: keyboard clicks, screen, text messages from the computer</td><td>Seamlessly scans account data</td></tr>
-    <tr><td><b>The Worm</b></td><td>Unblocked network service</td><td><b>Itself</b>, automatically, very quickly</td><td>Spread, then payload</td><td>Sharp increase in network traffic</td></tr>
-    <tr><td><b>The Trojan</b></td><td>Useful file or app mask</td><td>Launched by user</td><td>A backdoor , a bank Trojan</td><td>Unknown external connections</td></tr>
+  <div class="table-wrap"><div class="cap">Table 3.4. Comparative description of attack types</div>
+  <table><thead><tr><th>Type</th><th>Entry route</th><th>Spread</th><th>Purpose</th><th>Sign in e-business</th></tr></thead><tbody>
+    <tr><td><b>Phishing</b></td><td>Email, SMS, messenger, fake website</td><td>Mass or targeted sending</td><td>Login, password, card, SMS code</td><td>Shoppers complaining “money was taken from my account”</td></tr>
+    <tr><td><b>Malware</b> (general)</td><td>App, download, vulnerable service</td><td>Depends on the type</td><td>Control, data, money</td><td>Antivirus/EDR alerts</td></tr>
+    <tr><td><b>Ransomware</b></td><td>Phishing, RDP/VPN password, a vulnerability</td><td>Lateral movement inside the network</td><td>Encryption + data theft, ransom</td><td>Files will not open, a ransom demand</td></tr>
+    <tr><td><b>Spyware</b></td><td>Inside a Trojan, a suspicious app</td><td>Usually does not replicate</td><td>Surveillance: keystrokes, screen, SMS</td><td>Account data leaks unnoticed</td></tr>
+    <tr><td><b>Worm</b></td><td>An unpatched network service</td><td><b>By itself</b>, automatically, very fast</td><td>Spreading, then the payload</td><td>A sharp rise in network traffic</td></tr>
+    <tr><td><b>Trojan</b></td><td>Disguised as a “useful” file or app</td><td>The user runs it themselves</td><td>Backdoor, banking Trojan</td><td>Unknown outgoing connections</td></tr>
   </tbody></table></div>
 
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-xat: Types of phishing</h4><ul>
-      <li><b>Mass phishing</b> This is the same message to thousands of people that your account has been blocked.</li>
-      <li><b>Spear phishing</b> to a specific person, with his name and position.</li>
-      <li><b>BEC</b> (Business Email Compromise) A letter from a boss or colleague that says, "Our account number has changed".</li>
-      <li><b>Smishing / wishing</b> via SMS and phone call (from the bank security service).</li>
+      <li><b>Mass phishing</b> — the same “Your account has been blocked” email to thousands of people.</li>
+      <li><b>Spear phishing</b> — aimed at a specific person, using their name and job title.</li>
+      <li><b>BEC</b> (Business Email Compromise) — a “our account number has changed” email in the name of a manager or partner.</li>
+      <li><b>Smishing / vishing</b> — by SMS and phone call (from the “bank security service”).</li>
     </ul></div>
     <div class="card"><h4 style="margin-top:0">:ik-qulf: Ransomware life cycle</h4><ul>
-      <li>Login: phishing or remote access password without MFA.</li>
-      <li>Location and sideways movement: get administrator privileges.</li>
-      <li>Delete backups and export data.</li>
-      <li>Multiple computers <b>simultaneously</b> This is a parallel attack!</li>
+      <li>Entry: phishing or a remote access password without MFA.</li>
+      <li>Establishing a foothold and moving laterally: seizing administrator rights.</li>
+      <li>Deleting backups and moving data out.</li>
+      <li>Encrypting many computers <b>at the same time</b> — a parallel attack!</li>
     </ul></div>
   </div>
 
-  <h3>Game: Fishing or the real story?</h3>
-  <p>Below are 8 messages that were created for training purposes (titles and links are conditional). Read each one through the eyes of an attacker and decide.</p>
+  <h3>Game: phishing or a genuine message?</h3>
+  <p>Below are 8 messages composed for learning purposes (the names and links are fictitious). Read each one through the “attacker's eyes” and decide. After each answer the “red flags” are shown.</p>
   <div class="card" id="m03-phish">
     <style>
       #m03-phish .m03-msg{border:1px solid var(--line-2);border-radius:14px;padding:14px 16px;background:var(--surface-2);min-height:120px}
@@ -884,17 +884,17 @@ for r, nom in reyestr:
   })();
   </script>
 
-  <h3>Automatically evaluate the link: heuristic rules</h3>
-  <p>Mail locks evaluate the link in each email as a fraction of a second. <b>heuristic points</b>: each suspicious character is assigned a score.</p>
-  <div class="table-wrap"><div class="cap">Table 3.5 - Valuation rules</div>
-  <table><thead><tr><th>Symptom</th><th>Points</th><th>Why suspicious?</th></tr></thead><tbody>
-    <tr><td>URL <code>https://</code> does not start with</td><td>+1</td><td>Unencrypted connection (but not guaranteed https!)</td></tr>
-    <tr><td>In the URL <code>@</code> have</td><td>+2</td><td><code>http://uzum.uz@evil.example/</code> current host <code>@</code> subsequent to</td></tr>
-    <tr><td>Host IP address</td><td>+2</td><td>Legitimate stores will use the domain name</td></tr>
-    <tr><td>One of the words login, verify, bonus, gift, free, update in the URL</td><td>+1</td><td>Typical phishing words</td></tr>
-    <tr><td>The host has a brand name (vine, payme, click), but the host is not an official domain (vine.uz, payme.uz, click.uz) or its subdomain</td><td>+3</td><td>Brand emulation the strongest sign</td></tr>
+  <h3>Automated link assessment: heuristic rules</h3>
+  <p>Mail gateways evaluate the link in every email in a fraction of a second. The simplest method is <b>heuristic scoring</b>: points are added for each suspicious sign. In the task below you will write such a scorer yourself.</p>
+  <div class="table-wrap"><div class="cap">Table 3.5. Scoring rules</div>
+  <table><thead><tr><th>Symptom</th><th>Points</th><th>Why is it suspicious?</th></tr></thead><tbody>
+    <tr><td>The URL does not start with <code>https://</code></td><td>+1</td><td>Unencrypted connection (but https is no guarantee either!)</td></tr>
+    <tr><td>The URL contains <code>@</code></td><td>+2</td><td><code>http://uzum.uz@evil.example/</code> — the real host is the part after <code>@</code></td></tr>
+    <tr><td>The host is an IP address</td><td>+2</td><td>Legitimate shops use domain names</td></tr>
+    <tr><td>The URL contains one of the words login, verify, bonus, sovga, free, update</td><td>+1</td><td>Typical words of phishing pages</td></tr>
+    <tr><td>The host contains a brand name (uzum, payme, click) but is not the official domain (uzum.uz, payme.uz, click.uz) or a subdomain of it</td><td>+3</td><td>Imitating a brand is the strongest sign</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-2" data-title="Task: evaluating the phishing link" data-stdin="http://uzum-sovga.top/login" data-rows="22" data-desc="Enter the URL. Select two lines: Ball: X and Summary: .... 4 or more High likelihood of phishing, 23 Suspicious, 01 Seems safe.">
+  <div class="w-py" id="py-2" data-title="Task: phishing link scorer" data-stdin="http://uzum-sovga.top/login" data-rows="22" data-desc="A URL is entered. Print two lines: «Ball: X» and «Xulosa: …». 4 or more — «Phishing ehtimoli yuqori», 2–3 — «Shubhali», 0–1 — «Xavfsiz ko‘rinadi».">
   <script type="text/plain" class="kod">
 url = input().strip()
 past = url.lower()
@@ -936,11 +936,11 @@ elif ball >= 2:
 else:
     print("Xulosa: Xavfsiz ko‘rinadi")
   </script></div>
-  <div class="callout tip"><span class="ct">In Life</span><p>Real email filters use hundreds of characters, domain age and reputation, machine learning models -- providers that receive billions of emails a day have to do this. <b>thousands of parallel workers in the cluster</b> Each letter is evaluated independently of the others, meaning that tasks are almost completely parallel.</p></div>
+  <div class="callout tip"><span class="ct">In real life</span><p>Real mail filters use hundreds of features, the age and reputation of the domain, and machine learning models. Providers that receive billions of emails a day perform this check on <b>thousands of parallel workers in a cluster</b>: each email is evaluated independently of the others, so the task parallelises almost completely.</p></div>
 
-  <h3>Why is the worm spreading so fast?</h3>
-  <p>The worm turns every infected computer into a new "attacker" by scanning other sites. <b>Parallel attack</b>The 2017 WannaCry spread to computers in over 150 countries within a few days via an unpatched SMBv1 vulnerability (MS17-010, the EternalBlue exploit) in Windows.</p>
-  <div class="w-py" id="py-3" data-title="Worm distribution model" data-desc="If you change the number of patches by 0.5 and 0.9, and the number of scans by 1, how do these shutdowns stop an epidemic?">
+  <h3>Why does a worm spread so fast?</h3>
+  <p>A worm turns every infected computer into a new “attacker”: it too starts scanning other addresses. This is a <b>parallel attack</b> whose speed grows in proportion to the number of infected machines. In 2017 WannaCry spread in this way through the unpatched Windows SMBv1 vulnerability (MS17-010, the EternalBlue exploit) to computers in more than 150 countries within a few days. The model below shows this in a simplified form.</p>
+  <div class="w-py" id="py-3" data-title="Worm spread model" data-desc="Try changing the patched fraction to 0.5 and 0.9 and the number of scans to 1. How do patched computers stop an epidemic?">
   <script type="text/plain" class="kod">
 import random
 random.seed(7)
@@ -968,31 +968,31 @@ for qadam in range(1, 13):
 </section>
 
 <section class="sec" data-toc="Protection mechanisms" data-sub="Topic 3.4">
-  <h2>Mechanisms for protecting electronic business systems and preventing security threats</h2>
-  <p class="lead-p">There is no single "magic" protection. <b>layered protection</b> (defense in depth) is used: one layer stops an attack that the next one misses.</p>
+  <h2>Mechanisms for protecting e-business systems and preventing security threats</h2>
+  <p class="lead-p">There is no single “magic” protection. That is why <b>multi-layered protection</b> (defense in depth) is used: an attack missed by one layer is stopped by the next.</p>
 
-  <div class="table-wrap"><div class="cap">Table 3.6: Defense layers and attacks they stop</div>
-  <table><thead><tr><th>Layer</th><th>Mechanisms of</th><th>Mainly against what</th></tr></thead><tbody>
-    <tr><td>People</td><td>Security training, phishing exercises, the two-person authentication rule</td><td>Phishing, BECs and Trojans</td></tr>
-    <tr><td>Email and Web</td><td>SPF, DKIM, DMARC; link and attachment filters; WAF</td><td>Domain spoofing, malicious apps and injections</td></tr>
-    <tr><td>Access control is</td><td>MFA, the principle of least privilege, strong password policy, restricting login attempts</td><td>Selecting a password, credential stuffing, and upgrading</td></tr>
-    <tr><td>Devices</td><td>Manage patches, EDR/antivirus, whitelist of apps</td><td>Worm, malware or spyware</td></tr>
-    <tr><td>Network</td><td>Segmentation, firewalls, IDS/IPS, and DDoS protection</td><td>The spread of worms, lateral movement, DDoS</td></tr>
-    <tr><td>Data</td><td>Encryption, 3-2-1 backup (with offline copy), recovery attempt</td><td>Ransomware is a scam</td></tr>
-    <tr><td>Monitoring</td><td>Central logs, SIEM, SOC, and incident response plan</td><td>All species early detection</td></tr>
+  <div class="table-wrap"><div class="cap">Table 3.6. Protection layers and the attacks they stop</div>
+  <table><thead><tr><th>Layer</th><th>Mechanisms</th><th>Mainly against what</th></tr></thead><tbody>
+    <tr><td>People</td><td>Security training, phishing drills, the “two-person approval” rule</td><td>Phishing, BEC, Trojans</td></tr>
+    <tr><td>Email and web</td><td>SPF, DKIM, DMARC; link and attachment filters; WAF</td><td>Domain spoofing, malicious attachments, injections</td></tr>
+    <tr><td>Access control</td><td>MFA, the principle of least privilege, a strong password policy, limiting login attempts</td><td>Password guessing, credential stuffing, privilege escalation</td></tr>
+    <tr><td>Devices</td><td>Patch management, EDR/antivirus, application allowlisting</td><td>Worm, malware, spyware</td></tr>
+    <tr><td>Network</td><td>Segmentation, firewall, IDS/IPS, DDoS protection</td><td>Worm propagation, lateral movement, DDoS</td></tr>
+    <tr><td>Data</td><td>Encryption, 3-2-1 backup (with an offline copy), testing restoration</td><td>Ransomware, leaks</td></tr>
+    <tr><td>Monitoring</td><td>Centralised logs, SIEM, SOC, incident response plan</td><td>All types — early detection</td></tr>
   </tbody></table></div>
 
-  <div class="callout def"><span class="ct">Rule 3-2-1 is amended</span><p>Minimum of information <b>3</b> a copy of <b>2</b> different storage medium, of which <b>1</b> backup is somewhere else (and offline or unchangeable , which the ransomware can ' t access). <b>recovery tested</b> So, if you're going to be a stockholder, that's what it is.</p></div>
+  <div class="callout def"><span class="ct">The 3-2-1 rule</span><p>At least <b>3</b> copies of the data, on <b>2</b> different types of storage, <b>1</b> of them in another location (and offline or immutable, out of ransomware's reach). A backup counts as a backup only if <b>restoring from it has been tested</b>.</p></div>
 
-  <h3>Incident response stages</h3>
-  <p>An attack can still occur. The NIST recommendation (SP 800-61) divides the incident response cycle into stages. Put them in the correct order:</p>
-  <div class="w-order" data-title="Incident response sequence" data-desc="Drag the keys or press ↑ ↓."><script type="application/json">
+  <h3>Stages of incident response</h3>
+  <p>An attack may happen anyway. The NIST recommendations (SP 800-61) divide the incident response cycle into stages. Put them in the correct order:</p>
+  <div class="w-order" data-title="Incident response order" data-desc="Drag the stages or press the ↑ ↓ buttons."><script type="application/json">
   ["Preparedness: plan, team, contact list, reserves and exercises","Detection and analysis: SIEM warning, confirmation and assessment of the event","Containment: Isolate infected servers from the network","Eradication: clean up malware and backdoors","Recovery: clean backup recovery and enhanced monitoring","Post-event analysis: conclusions, process and improving the protection"]
   </script></div>
 
-  <h3>Within SOC: running millions of events in parallel</h3>
-  <p>Even a small online store can generate hundreds of thousands of logs per day, and a large platform could have billions. <b>parallel to</b> But the acceleration isn't infinite: some of the work is still being done sequentially (chunking, aggregating, reporting). <b>Amdal law</b> represents:</p>
-  <div class="callout def"><span class="ct">Amdal law</span><p>S(N) = 1 / ((1 − p) + p / N), where <b>and p</b> the parallel part, <b>N</b> number of workers. When N → ∞, S → 1 / (1 − p). For example, if p = 0.95, the acceleration does not exceed 20 times with thousands of nuclei.</p></div>
+  <h3>Inside the SOC: checking millions of events in parallel</h3>
+  <p>Even a small online shop generates hundreds of thousands of log records a day; on a large platform this figure reaches billions. A single process cannot check such a stream sequentially — the data is split into chunks and processed <b>in parallel</b> on many workers (map), and then the results are merged (reduce). But the speedup is not unlimited: part of the work is still done sequentially (splitting into chunks, merging the result, reporting). This is expressed by <b>Amdahl's law</b>:</p>
+  <div class="callout def"><span class="ct">Amdahl's law</span><p>S(N) = 1 / ((1 − p) + p / N), where <b>p</b> is the parallelisable fraction and <b>N</b> is the number of workers. As N → ∞, S → 1 / (1 − p). For example, if p = 0.95, the speedup does not exceed 20 times even with thousands of cores.</p></div>
 
   <div class="card" id="m03-amd">
     <style>
@@ -1009,10 +1009,10 @@ for qadam in range(1, 13):
       #m03-amd .m03-out{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font:500 .9rem var(--f-mono);white-space:pre-wrap}
     </style>
     <h4 style="margin-top:0">:ik-tez: Mail scanner: Amdahl’s law simulator</h4>
-    <p style="margin-top:0;font-size:.93rem">Task: Check 1,000,000 emails. One worker checks an email in 2 ms (which is ≈ 33 minutes consecutively).</p>
+    <p style="margin-top:0;font-size:.93rem">Task: check 1 000 000 emails. One worker checks one email in 2 ms (≈ 33 minutes in total when sequential).</p>
     <div class="m03-ctl">
-      <div><label>Number of workers (units) N: <span class="m03-v m03-nv">8</span></label><input type="range" class="m03-n" min="1" max="64" value="8" aria-label="Number of workers"></div>
-      <div><label>Successive share (1 − p): <span class="m03-v m03-sv">5%</span></label><input type="range" class="m03-s" min="0" max="50" value="5" aria-label="Sequential Share"></div>
+      <div><label>Number of workers (cores) N: <span class="m03-v m03-nv">8</span></label><input type="range" class="m03-n" min="1" max="64" value="8" aria-label="Number of workers"></div>
+      <div><label>Sequential fraction (1 − p): <span class="m03-v m03-sv">5%</span></label><input type="range" class="m03-s" min="0" max="50" value="5" aria-label="Sequential fraction"></div>
     </div>
     <canvas class="m03-cv" width="640" height="220"></canvas>
     <div class="row" style="margin-top:10px"><button class="btn sm primary m03-run" type="button">:ik-ijro: Start scanning</button></div>
@@ -1062,11 +1062,11 @@ for qadam in range(1, 13):
     draw();
   })();
   </script>
-  <p>Try this: if you set the sequence ratio to 0%, the graph overlaps with the ideal line, and at 20%, even with 64 workers, the acceleration doesn't exceed 5 times. <b>Conclusion:</b> When designing a parallel protection system, it is necessary to decrease the number of consecutive tor nodes (single base, single queue, single report generator) before increasing the number of workers.</p>
+  <p>Experiment: if you set the sequential fraction to 0%, the graph coincides with the ideal line. At 20%, even with 64 workers the speedup does not exceed 5 times. <b>Conclusion:</b> when designing a parallel protection system, reduce the sequential “bottleneck” (a single database, a single queue, a single report generator) before increasing the number of workers.</p>
 
-  <h3>Map-reduce: count the number of SPF unchecked messages</h3>
-  <p>The code below divides the mail logs into 4 workers. Each worker counts email that failed SPF verification in its subdivision by domain (<b>the map</b>), then the results are combined (<b>and reduce</b>Python in the browser can't run true parallel processes, so workers are called sequentially but they're independent of each other, meaning that they can run simultaneously on a real cluster.</p>
-  <div class="w-py" id="py-4" data-title="Map-reduce: mail logs" data-desc="Change the ISHCHI to 2 or 8 The final result should not change.">
+  <h3>Map-reduce: counting emails that failed the SPF check</h3>
+  <p>The code below splits mail logs among 4 “workers”. Each worker counts, in its own chunk, the emails that failed the SPF check, by domain (<b>map</b>), and then the results are merged (<b>reduce</b>). Python in the browser cannot start real parallel processes, so the workers are called one after another — but they do not depend on each other, so on a real cluster they can run simultaneously.</p>
+  <div class="w-py" id="py-4" data-title="Map-reduce: mail logs" data-desc="Change ISHCHI to 2 or 8 — the final result must not change. This is the main sign that map-reduce is correct.">
   <script type="text/plain" class="kod">
 loglar = """from=info@uzum.uz spf=pass
 from=support@payme-uz.top spf=fail
@@ -1104,7 +1104,7 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
     print(f"BLOKLASH NOMZODI: {d} ({k} ta)")
   </script></div>
 
-  <div class="w-match" data-title="Attack and best defense"><script type="application/json">
+  <div class="w-match" data-title="The attack and the most effective protection"><script type="application/json">
   [["Letter from the leader Requisite changed (BEC)","Confirmation of changes to the accessory via independent channel"],["Massive login attempts with broken passwords","Restrict MFA and login attempts"],["Unpatched SMB worm","Block management and network segmentation"],["Ransomware that encrypts files","Offline/static backup and restore attempt"],["Sending emails from a fake domain","The SPF, DKIM and DMARC"],["SQL injection through the lookup field","Parameterized queries and WAF"]]
   </script></div>
 </section>
@@ -1112,24 +1112,24 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Misconception</th><th>Why is it wrong?</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>The site is locked (https) so it ' s safe</td><td>Phishing sites also get free TLS certificates</td><td>https channel encrypted only; check domain name</td></tr>
-    <tr><td>Antivirus is available Enough</td><td>Works without phishing and BEC malware</td><td>Multi-layered protection: people + processes + technology</td></tr>
-    <tr><td>There is a threat Ransomware isn ' t scary</td><td>Networked backups are also encrypted; modern hackers can steal data</td><td>Offline/static copy, encryption, and routine recovery testing</td></tr>
-    <tr><td>Worm and Trojan the same thing</td><td>The worm is self-propagating, the Trojan being launched by the user</td><td>Anti-worm patching and segmentation; Trojan training and app control</td></tr>
-    <tr><td>Multiplying the nuclei by 2 makes logarithmic analysis twice as fast.</td><td>The sequence does not accelerate (Amdal law)</td><td>First , decrease the sequential string node</td></tr>
-    <tr><td>Small store not interested in attacker</td><td>Many attacks are automated and do not select targets</td><td>Basic hygiene: MFA, patches, stock in any size</td></tr>
+    <tr><td>“The site has a padlock (https), so it is safe”</td><td>Phishing sites also get free TLS certificates</td><td>https only means the channel is encrypted; check the domain name</td></tr>
+    <tr><td>“We have an antivirus — that is enough”</td><td>Phishing and BEC work without malware</td><td>Multi-layered protection: people + processes + technology</td></tr>
+    <tr><td>“We have a backup, so ransomware is not scary”</td><td>A backup connected to the network gets encrypted too; modern groups also steal the data</td><td>Offline/immutable copy, encryption, regular restore testing</td></tr>
+    <tr><td>“A worm and a Trojan are the same thing”</td><td>A worm spreads by itself; a Trojan is run by the user</td><td>Against a worm: patching and segmentation; against a Trojan: training and application control</td></tr>
+    <tr><td>“If we double the cores, log analysis will run twice as fast”</td><td>The sequential part does not speed up (Amdahl's law)</td><td>Reduce the sequential “bottleneck” first</td></tr>
+    <tr><td>“A small shop is of no interest to an attacker”</td><td>Many attacks are automated and do not pick their targets</td><td>Basic hygiene: MFA, patches, backups — at any size</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>E-business all digital business processes; e-commerce the retail part of it.</li>
-    <li>A vulnerability a weakness, a threat a source that can exploit it, risk ≈ probability × impact.</li>
-    <li>The CIA: privacy, integrity and availability. threat classification STRIDE; web vulnerabilities OWASP Top 10.</li>
-    <li>The worm spreads itself, is launched under the guise of a Trojan horse, monitors spyware, encrypts ransomware, and steals.</li>
-    <li>The protection is multi-layered: MFA, patch, segmentation, SPF/DKIM/DMARC, 3-2-1 backup, SIEM/SOC, and training.</li>
-    <li>The acceleration of parallel analysis is limited by Amdahl ' s law: S = 1 / ((1 − p) + p/N).</li>
+    <li>E-business is all digital business processes; e-commerce is its trading part. Models: B2C, B2B, C2C, B2G.</li>
+    <li>A vulnerability is a flaw, a threat is a source that may exploit it, risk ≈ likelihood × impact.</li>
+    <li>CIA: confidentiality, integrity, availability. Classifying threats: STRIDE; web vulnerabilities: OWASP Top 10.</li>
+    <li>A worm spreads by itself, a Trojan is run under a disguise, spyware monitors, ransomware encrypts and extorts.</li>
+    <li>Protection is multi-layered: MFA, patching, segmentation, SPF/DKIM/DMARC, 3-2-1 backup, SIEM/SOC, training.</li>
+    <li>The speedup of parallel analysis is limited by Amdahl's law: S = 1 / ((1 − p) + p/N).</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-telefon:</span><b>On your phone</b>“You have won a gift, send the SMS code” is classic phishing. No bank or payment system asks for an SMS code.</div>
@@ -1143,7 +1143,7 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
    {"s":"If the backup is permanently connected to a network, ransomware cannot access it.","a":false,"e":"Instead, backups on the network are often deleted or encrypted first."},
    {"s":"Changing the number of workers in map-reduce shouldn't change the final result.","a":true,"e":"The map stages are independent, and the result is fully integrated into the grid."}]
   </script></div>
-  <div class="w-match" data-title="Malware and its flag"><script type="application/json">
+  <div class="w-match" data-title="Malware and its sign"><script type="application/json">
   [["Ransomware","The files are encrypted, the payment request"],["Spyware","Keyboard clicks and screen recordings are not detected"],["Worm","Network traffic increases dramatically, the number of infected people grows exponentially."],["Troyan","«Hisob-faktura.pdf.exe» ochilgach orqa eshik paydo bo‘ladi"],["Phishing","Collecting passwords through fake login page"]]
   </script></div>
 </section>
@@ -1167,45 +1167,45 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What is e-business and how does it differ from e-commerce?</summary><p>E-business the management of all business processes of an organization through digital networks and information systems; e-commerce its online sales only part.</p></details>
-    <details class="qa"><summary>Give examples of basic e-business models.</summary><p>B2C (online store), B2B (wholesale shopping platform), C2C (advertising site), B2G (electronic submission of tax returns, government purchases) are the most common types of business transactions.</p></details>
-    <details class="qa"><summary>Identify the concepts of vulnerability, threat and danger.</summary><p>Vulnerability a flaw in the system; threat a source or event that can exploit it; hazard a combination of the probability and magnitude of harm from which a threat is likely to occur.</p></details>
-    <details class="qa"><summary>What does each element of the CIA triad mean in e-business?</summary><p>Confidentiality customer and card details are kept confidential; integrity price, order and props are not changed; availability site and payments work seamlessly.</p></details>
-    <details class="qa"><summary>What threat categories does the STRIDE model cover?</summary><p>Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege is a term that has been used in the past.</p></details>
-    <details class="qa"><summary>What's the main difference between a worm, Trojan horse and spyware?</summary><p>A worm spreads itself over a network; a Trojan is launched by the user in the guise of a utility program; spyware covertly tracks and collects data.</p></details>
-    <details class="qa"><summary>What are the stages of a ransomware attack?</summary><p>Login (phishing, password, vulnerability) → location and privilege increase → sidestepping → destruction of backups and data theft → simultaneous encryption on multiple nodes → demand for payment.</p></details>
-    <details class="qa"><summary>What are the signs of a phishing link?</summary><p>The domain is unofficial or imitates a brand, in the URL <code>@</code> or an IP address, urgency, password/SMS-code/card details request, unexpected app or .apk file.</p></details>
-    <details class="qa"><summary>Explain the Defense in Depth Principle.</summary><p>The defense consists of several independent layers (people, mail, access control, devices, network, data, monitoring) If one layer fails, the other stops the attack.</p></details>
-    <details class="qa"><summary>Why is Amdal's law important in the design of SOC systems?</summary><p>It shows that the parallel acceleration is limited by a sequential part; therefore, it is necessary to decrease the central tor joints before multiplying the workers.</p></details>
+    <details class="qa"><summary>What is e-business and how does it differ from e-commerce?</summary><p>E-business means running all of an organisation's business processes over digital networks and information systems; e-commerce is only its online buying and selling part.</p></details>
+    <details class="qa"><summary>Name the main e-business models with examples.</summary><p>B2C (online shop), B2B (wholesale purchasing platform), C2C (classified ads site), B2G (electronic filing of tax returns, public procurement).</p></details>
+    <details class="qa"><summary>Distinguish between vulnerability, threat and risk.</summary><p>A vulnerability is a flaw in a system; a threat is a source or event that may exploit it; risk is the combination of the likelihood that the threat occurs and the size of the damage.</p></details>
+    <details class="qa"><summary>What does each element of the CIA triad mean in e-business?</summary><p>Confidentiality — customer and card data are kept secret; integrity — prices, orders and payment details are not altered; availability — the site and payments work without interruption.</p></details>
+    <details class="qa"><summary>Which threat categories does the STRIDE model include?</summary><p>Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.</p></details>
+    <details class="qa"><summary>What is the main difference between a worm, a Trojan and spyware?</summary><p>A worm spreads across the network by itself; a Trojan is run by the user in the guise of a useful program; spyware secretly watches and collects data.</p></details>
+    <details class="qa"><summary>What stages does a ransomware attack go through?</summary><p>Entry (phishing, password, vulnerability) → establishing a foothold and escalating privileges → lateral movement → destroying backups and stealing data → simultaneous encryption on many nodes → ransom demand.</p></details>
+    <details class="qa"><summary>By which signs can a phishing link be recognised?</summary><p>The domain is not official or imitates a brand, the URL contains <code>@</code> or an IP address, it rushes you, asks for a password/SMS code/card data, or comes with an unexpected attachment or .apk file.</p></details>
+    <details class="qa"><summary>Explain the defense in depth principle.</summary><p>Protection consists of several independent layers (people, email, access control, devices, network, data, monitoring) — if one layer falls, the next one stops the attack.</p></details>
+    <details class="qa"><summary>Why is Amdahl's law important when designing SOC systems?</summary><p>It shows that parallel speedup is limited by the sequential part; therefore central “bottlenecks” should be reduced before adding more workers.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program (8 hours): <b>Parallel computing in information security: IDS/IPS, SIEM and network monitoring</b>.</p>
-  <p>In conjunction with this paper, do the following: (1) sketch an architectural scheme for your e-business option and indicate where IDS/IPS, WAF, and SIEM stand; (2) create a STRIDE inventory of at least 6 threats and risks. (3) Explain how to map-reduce SIEM logs, and calculate the Amdal law acceleration for 1, 4, 16 workers (reasoning sequential proportion yourself); (4) suggest protection measures for 3 main types of attacks.</p>
-  <div class="w-variant" data-title="Individual assignment: e-business object"><script type="application/json">
+  <p>Independent study topic from the course syllabus (8 hours): <b>“Parallel computing in information security: IDS/IPS, SIEM and network monitoring”</b>.</p>
+  <p>Complete it in connection with this lecture: for the e-business in your variant, (1) draw an architecture diagram showing where the IDS/IPS, WAF and SIEM are placed; (2) compile at least 6 threats using STRIDE and a risk register; (3) explain how the SIEM processes logs in parallel (map-reduce, splitting into chunks) and calculate the speedup for 1, 4 and 16 workers using Amdahl's law (justify the sequential fraction yourself); (4) propose protection measures for the 3 main types of attack.</p>
+  <div class="w-variant" data-title="Individual assignment: an e-business object"><script type="application/json">
   ["Delivery of food (mobile app, couriers , restaurants)","Online book store (B2C, electronic and paper books)","Platform for wholesale building materials (B2B, partner cabinet)","Site of announcements (C2C, safe transaction service)","Air and railway ticket aggregator","Online educational platform (paid courses, certificates)","Local marketplace (multi-vendor, with its own payment system)","Electronic platform of state purchases (B2G)","Online ordering system of a pharmacy chain","Taxi and delivery super-app","Dealers portal of the furniture manufacturer (B2B)","Ticket sales service for cinema and concerts"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>The architecture scheme, IDS/IPS, WAF, SIEM location is correct</td><td>1</td></tr>
-    <tr><td>STRIDE threats and risk register (at least 6 with substantiated scores)</td><td>1,5</td></tr>
-    <tr><td>Scheme of parallel log analysis and Amdal calculation</td><td>1,5</td></tr>
-    <tr><td>Defence measures are specific, appropriate to the type of attack and can be implemented</td><td>1</td></tr>
+    <tr><td>The architecture diagram and the placement of IDS/IPS, WAF and SIEM are correct</td><td>1</td></tr>
+    <tr><td>STRIDE threats and risk register (at least 6, with justified scores)</td><td>1,5</td></tr>
+    <tr><td>Parallel log analysis scheme and Amdahl calculation</td><td>1,5</td></tr>
+    <tr><td>Protection measures are specific, match the attack type and are feasible</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>E-business</b>A chain of digital business processes; modern platforms are distributed and parallel in nature.</div>
-    <div><b>Three words</b>Weakness weakness, threat source, risk likelihood × effect.</div>
-    <div><b>Classified</b>The CIA's features, the STRIDE threats, and the OWASP top 10 weaknesses.</div>
-    <div><b>Signatures of the attack</b>Phishing cheats, the worm spreads itself, Trojan masks itself, spyware monitors and ransomware encrypts and steals.</div>
-    <div><b>Multiple layers</b>MFA, patch, segmentation, SPF/DKIM/DMARC, offline backup, SIEM/SOC and training of people all work together.</div>
-    <div><b>Answering</b>Prepare → identify → restrict → eliminate → recover → conclude.</div>
-    <div><b>Parallel protection</b>The independent checks (letter, log) parallel well, but the acceleration is limited by Amdahl's law.</div>
+    <div><b>E-business</b>A chain of digital business processes; modern platforms are distributed and parallel by nature.</div>
+    <div><b>Three words</b>Vulnerability — a flaw, threat — a source, risk — likelihood × impact.</div>
+    <div><b>Classification</b>CIA properties, STRIDE threats, OWASP Top 10 vulnerabilities.</div>
+    <div><b>Attack signatures</b>Phishing deceives, a worm spreads by itself, a Trojan disguises itself, spyware monitors, ransomware encrypts and extorts.</div>
+    <div><b>Multiple layers</b>MFA, patching, segmentation, SPF/DKIM/DMARC, offline backups, SIEM/SOC and staff training work together.</div>
+    <div><b>Response</b>Preparation → detection → containment → eradication → recovery → lessons learned.</div>
+    <div><b>Parallel protection</b>Independent checks (emails, logs) parallelise well, but the speedup is limited by Amdahl's law.</div>
   </div>
 </section>
 <section class="final" id="natija">

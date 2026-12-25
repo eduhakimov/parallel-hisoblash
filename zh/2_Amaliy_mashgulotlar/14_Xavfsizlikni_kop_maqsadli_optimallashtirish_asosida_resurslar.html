@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "pth", "title": "基于安全多目标优化的资源分配。提出联邦云环境中的资源分配问题。确定资源分配中优化安全、成本、性能和服务质量的标准。基于多目标优化制定最优资源分配模型。按安全和效率指标对所得结果进行比较", "lead": "今天你是联邦代理（broker）的优化工程师。你将把五个工作负载（银行数据库、诊所系统、网店、保险CRM和数据分析）分配给四家服务商的问题写成数学模型，确定安全、成本、性能和服务质量准则，用帕累托前沿、ε约束法和TOPSIS求解，再按超体积和安全指标比较结果。在Boss关卡中，你将把搜索分到多个“岛屿”上，衡量并行随机搜索能找到多好的前沿。", "duration": "2 个学时（80 分钟）", "goals": ["在联合云中，您可以通过决策变量，限制和目标函数来构建资源分配问题", "您可以识别和规范安全性，成本，效率和服务质量等标准.", "你可以编写一个程序来计算给定分布的参数，并检查它的限制.", "您可以使用 ε-waiting 和 TOPSIS 来从前线中选择解决方案", "您可以将解决方案集与超量指标进行比较", "你可以将搜索分成平行区域，并将本地阵线结合起来."], "plan": ["在多目的安全优化基础上分配资源", "在联邦云环境中形成资源分配问题", "确定安全性，成本，效率和服务质量优化标准", "在多目标优化基础上开发最佳资源分配模型", "根据安全性和效率指标对比所获得的结果"], "file": "14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A14", "kind": "amaliy", "num": 14, "prog": "pth", "title": "基于安全多目标优化的资源分配。提出联邦云环境中的资源分配问题。确定资源分配中优化安全、成本、性能和服务质量的标准。基于多目标优化制定最优资源分配模型。按安全和效率指标对所得结果进行比较", "lead": "今天你是联邦代理（broker）的优化工程师。你将把五个工作负载（银行数据库、诊所系统、网店、保险CRM和数据分析）分配给四家服务商的问题写成数学模型，确定安全、成本、性能和服务质量准则，用帕累托前沿、ε约束法和TOPSIS求解，再按超体积和安全指标比较结果。在Boss关卡中，你将把搜索分到多个“岛屿”上，衡量并行随机搜索能找到多好的前沿。", "duration": "2 个学时（80 分钟）", "goals": ["用决策变量、约束条件和目标函数表述联邦云中的资源分配问题", "确定并归一化安全、成本、性能和服务质量等指标", "编写程序，对给定的分配方案检查约束并计算各项指标", "用 ε-约束法和 TOPSIS 法从前沿中选择方案", "用超体积指标比较解集", "把搜索划分为并行的“岛”，并合并各岛的局部前沿"], "plan": ["基于安全多目标优化的资源分配", "表述联邦云环境中的资源分配问题", "确定资源分配中优化安全、成本、性能和服务质量的指标", "基于多目标优化建立资源最优分配模型", "从安全与效率指标两方面比较所得结果"], "file": "14_Xavfsizlikni_kop_maqsadli_optimallashtirish_asosida_resurslar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">14</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>在联合云中，您可以通过决策变量，限制和目标函数来构建资源分配问题</li><li>您可以识别和规范安全性，成本，效率和服务质量等标准.</li><li>你可以编写一个程序来计算给定分布的参数，并检查它的限制.</li><li>您可以使用 ε-waiting 和 TOPSIS 来从前线中选择解决方案</li><li>您可以将解决方案集与超量指标进行比较</li><li>你可以将搜索分成平行区域，并将本地阵线结合起来.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>在多目的安全优化基础上分配资源</li><li>在联邦云环境中形成资源分配问题</li><li>确定安全性，成本，效率和服务质量优化标准</li><li>在多目标优化基础上开发最佳资源分配模型</li><li>根据安全性和效率指标对比所获得的结果</li></ol></div></div><div class="pyto"><p>在这个实践中，没有一个正确的答案.但你必须为每一个选择提供三个东西： <b>已获准使用</b> （预期） <b>参数优化</b> （没有） 和 <b>根据</b> （或是这正确的协议）.</p></div></section>
-<div class="hook"><b class="q">总监问："最安全的选择多少钱？最便宜的选择有多危险？中间有什么？"</b><p>回答这三个问题是"我认为"...，讨论就结束了.如果您在图表上显示所有允许的选项，其中10个解决方案没有被证明是坏的，以及每个步骤的折衷成本 （再增加1200万苏姆） 风险减少4分），那么决定将在几分钟内做出. 今天我们做的是这样的图表和计算.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>用决策变量、约束条件和目标函数表述联邦云中的资源分配问题</li><li>确定并归一化安全、成本、性能和服务质量等指标</li><li>编写程序，对给定的分配方案检查约束并计算各项指标</li><li>用 ε-约束法和 TOPSIS 法从前沿中选择方案</li><li>用超体积指标比较解集</li><li>把搜索划分为并行的“岛”，并合并各岛的局部前沿</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>基于安全多目标优化的资源分配</li><li>表述联邦云环境中的资源分配问题</li><li>确定资源分配中优化安全、成本、性能和服务质量的指标</li><li>基于多目标优化建立资源最优分配模型</li><li>从安全与效率指标两方面比较所得结果</li></ol></div></div><div class="pyto"><p>这次实践课的“正确答案”并不唯一。但对你的每一个选择，都必须说明三点：该方案是<b>可行的</b>（满足约束），是<b>Pareto 最优的</b>（没有更好的），并且是<b>有依据的</b>（为什么偏偏取这个折中）。</p></div></section>
+<div class="hook"><b class="q">主管问道：“最安全的方案要花多少钱？最便宜的方案风险有多大？两者之间还有什么？”</b><p>如果用“我觉得……”来回答这三个问题，讨论也就到此为止了。但如果在图上展示所有可行方案、其中十个“无法证明更差”的解，以及每一步折中的代价（“再花 1200 万苏姆——风险降低 4 分”），几分钟就能做出决定。今天我们就来准备这样的图表和计算。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"Qaror o‘zgaruvchisi","d":"优化的结果是选择的值：xj  j-工作负载所在的提供商."},
    {"t":"Maqsad funksiyasi","d":"一个最小化或最大化的指标：价格，风险，延迟，可用性."},
@@ -662,16 +662,16 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="理论提示" data-sub="主题 14.1">
-  <h2>在多目的安全优化基础上分配资源</h2>
-  <p class="lead-p">在第九课中，我们讨论了联邦制，帕雷托统治和基本方法.</p>
-  <div class="table-wrap"><div class="cap">表14.1 运算公式</div>
-  <table><thead><tr><th>概念</th><th>公式</th><th>备注</th></tr></thead><tbody>
-    <tr><td>在主导</td><td>a  b  ∀i： ai ≤ bi 和 i： ai &lt; 一个</td><td>所有标准都将被最小化</td></tr>
-    <tr><td>规范化</td><td>f̂ = (f − f)<sub>千元</sub>） / （f） 的<sub>最多的</sub> - f 在<sub>千元</sub>)</td><td>如果 max = min，则 f̂ = 0</td></tr>
-    <tr><td>权重累计</td><td>S = Σ wi · f̂i, Σ wi = 1</td><td>小C  好</td></tr>
-    <tr><td>预期值</td><td>分 f1，条件：f2 ≤ ε</td><td>也可以找到前线的斜面部分</td></tr>
-    <tr><td>TOPSIS</td><td>C = d− / （d+ + d−） 在</td><td>d+  到理想的距离，d−  到最差的距离;大C好</td></tr>
-    <tr><td>超量 （2D）</td><td>HV = Σ (x)<sub>在i+1</sub> - (xi) · (r)<sub>y 在</sub> - 年）</td><td>在 x 处排序，x<sub>k+1 的值</sub> = r 的值<sub>在</sub></td></tr>
+  <h2>基于安全多目标优化的资源分配</h2>
+  <p class="lead-p">在第9讲中，我们了解了联邦、Pareto 支配关系和主要方法。现在把实践用的公式汇总到一处。</p>
+  <div class="table-wrap"><div class="cap">表 14.1 实践公式</div>
+  <table><thead><tr><th>概念</th><th>公式</th><th>说明</th></tr></thead><tbody>
+    <tr><td>支配关系</td><td>a ≺ b ⇔ ∀i: aᵢ ≤ bᵢ 且 ∃i: aᵢ &lt; bᵢ</td><td>所有指标均求最小化</td></tr>
+    <tr><td>规范化</td><td>f̂ = (f − f<sub>min</sub>) / (f<sub>max</sub> − f<sub>min</sub>)</td><td>若 max = min，则 f̂ = 0</td></tr>
+    <tr><td>加权求和</td><td>S = Σ wᵢ · f̂ᵢ, Σ wᵢ = 1</td><td>S 越小越好</td></tr>
+    <tr><td>ε-约束法</td><td>min f₁，约束：f₂ ≤ ε</td><td>也能找到前沿的凹部</td></tr>
+    <tr><td>TOPSIS</td><td>C = d⁻ / (d⁺ + d⁻)</td><td>d⁺ 为到理想点的距离，d⁻ 为到最差点的距离；C 越大越好</td></tr>
+    <tr><td>超体积（2D）</td><td>HV = Σ (x<sub>i+1</sub> − xᵢ) · (r<sub>y</sub> − yᵢ)</td><td>前沿按 x 排序，x<sub>k+1</sub> = r<sub>x</sub></td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"(narx 170, xavf 30) yechim (narx 170, xavf 30) yechimni dominatsiya qiladi.","a":false,"e":"相同的解决方案不能互相支配，至少需要一个明显的改进."},
@@ -681,41 +681,41 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="形成问题" data-sub="主题 14.2">
-  <h2>在联邦云环境中形成资源分配问题</h2>
-  <p class="lead-p">一个很好的问题半解决方案. 首先，我们将谁 （工作负载），去哪里 （提供者），在什么条件下 （期望） 和为什么 （标准） 所有这些放在桌面上.</p>
+<section class="sec" data-toc="问题建模" data-sub="主题 14.2">
+  <h2>表述联邦云环境中的资源分配问题</h2>
+  <p class="lead-p">问题表述得好，就解决了一半。首先把这些都列进表格：谁（工作负载）、去哪里（提供商）、在什么条件下（约束）、为了什么目标（指标）。</p>
 
-  <h3>模型任务. 模型数据</h3>
+  <h3>示例任务：模型数据</h3>
   <div class="grid c2">
-    <div class="table-wrap"><div class="cap">表14.2 . 提供商 （有条件）</div>
-    <table><thead><tr><th>提供商</th><th>信任</th><th>描述</th><th>延迟</th><th>容量</th><th>国家</th></tr></thead><tbody>
-      <tr><td>P1 当地的 DC</td><td>3</td><td>10</td><td>8 个小时</td><td>7</td><td>UZ</td></tr>
-      <tr><td>全球P2云</td><td>5</td><td>16</td><td>45 分钟</td><td>10</td><td>XO</td></tr>
-      <tr><td>P3 私有云</td><td>4</td><td>22</td><td>5 个小时</td><td>6</td><td>UZ</td></tr>
-      <tr><td>P4 邻近区域</td><td>4</td><td>14</td><td>25 个小时</td><td>6</td><td>XO</td></tr>
+    <div class="table-wrap"><div class="cap">表 14.2 提供商（假设数据）</div>
+    <table><thead><tr><th>服务商</th><th>信任</th><th>费率</th><th>延迟</th><th>容量</th><th>国家</th></tr></thead><tbody>
+      <tr><td>P1 本地数据中心</td><td>3</td><td>10</td><td>8 ms</td><td>7</td><td>UZ</td></tr>
+      <tr><td>P2 全球云</td><td>5</td><td>16</td><td>45 ms</td><td>10</td><td>XO</td></tr>
+      <tr><td>P3 私有云</td><td>4</td><td>22</td><td>5 ms</td><td>6</td><td>UZ</td></tr>
+      <tr><td>P4 邻近区域</td><td>4</td><td>14</td><td>25 ms</td><td>6</td><td>XO</td></tr>
     </tbody></table></div>
-    <div class="table-wrap"><div class="cap">表 14.3 . 工作负载</div>
-    <table><thead><tr><th>工作负载</th><th>载荷时间</th><th>要求</th><th>只有 UZ</th><th>类</th></tr></thead><tbody>
+    <div class="table-wrap"><div class="cap">表 14.3 工作负载</div>
+    <table><thead><tr><th>工作负载</th><th>载荷时间</th><th>要求</th><th>仅限 UZ</th><th>类</th></tr></thead><tbody>
       <tr><td>银行</td><td>3</td><td>4</td><td>ha</td><td>moliya</td></tr>
-      <tr><td>临床服务</td><td>2</td><td>3</td><td>ha</td><td>tibbiyot</td></tr>
-      <tr><td>商店</td><td>3</td><td>2</td><td>否</td><td>销售</td></tr>
-      <tr><td>保险</td><td>2</td><td>3</td><td>否</td><td>moliya</td></tr>
+      <tr><td>诊所</td><td>2</td><td>3</td><td>ha</td><td>tibbiyot</td></tr>
+      <tr><td>商店</td><td>3</td><td>2</td><td>否</td><td>零售</td></tr>
+      <tr><td>保险公司</td><td>2</td><td>3</td><td>否</td><td>moliya</td></tr>
       <tr><td>分析</td><td>2</td><td>2</td><td>否</td><td>ilm</td></tr>
     </tbody></table></div>
   </div>
   <ol class="steps">
-    <li><div class="st-title">决策变量</div><p>x = （x1， ...， x5），xj ∈ {P1， P2， P3， P4}.搜索范围：45=1024个可能的选项.</p></li>
-    <li><div class="st-title">严格限制</div><p>（1） 信任 （xj） ≥需求量; （2） 如果只有 UZ，国家 （xj） = UZ; （3） 每个提供商的 Σ 负载 ≤容量; （4） 不是同一供应商 （银行和保险） 的同类工作负担.</p></li>
-    <li><div class="st-title">目标函数 （分）</div><p><b>价格</b> = Σ负荷 · 价格 （xj） （千亿苏姆/月）; <b>危险情况</b> = Σ负载 · （6 − 值得信赖（xj）） + 2 · （在单个提供商上共存的工作负载对数）; <b>延迟时间</b> = Σ负载 · 延迟 （xj） / Σ负载.</p></li>
-    <li><div class="st-title">为什么会有冒险罚款？</div><p>多租户：同一服务商上的每一个陌生“邻居”，都意味着可能因侧信道、错误配置或服务商被攻破而一同受害（第9讲）。惩罚项鼓励分散部署。</p></li>
+    <li><div class="st-title">决策变量</div><p>x = (x₁, …, x₅)，xⱼ ∈ {P1, P2, P3, P4}。搜索空间：4⁵ = 1024 种方案。</p></li>
+    <li><div class="st-title">硬约束</div><p>（1）信任度(xⱼ) ≥ 要求ⱼ；（2）若“仅限 UZ”，则国家(xⱼ) = UZ；（3）每个提供商处 Σ 负载 ≤ 容量；（4）同一类别的工作负载（银行与保险）不放在同一提供商。</p></li>
+    <li><div class="st-title">目标函数（min）</div><p><b>成本</b> = Σ 负载ⱼ · 费率(xⱼ)（百万苏姆/月）；<b>风险</b> = Σ 负载ⱼ · (6 − 信任度(xⱼ)) + 2 ·（同一提供商处共置的工作负载对数）；<b>延迟</b> = Σ 负载ⱼ · 延迟(xⱼ) / Σ 负载ⱼ。</p></li>
+    <li><div class="st-title">风险里为什么要加“共置”惩罚？</div><p>多租户：同一服务商上的每一个陌生“邻居”，都意味着可能因侧信道、错误配置或服务商被攻破而一同受害（第9讲）。惩罚项鼓励分散部署。</p></li>
   </ol>
 
   <h3>自主任务</h3>
-  <div class="w-match" data-title="1. 模型元素和示例"><script type="application/json">
+  <div class="w-match" data-title="1. 模型要素与示例"><script type="application/json">
   [["Qaror o‘zgaruvchisi","x₃ = P2 — do‘kon global bulutga joylashadi"],["严格限制 （居民身份）","诊所只在P1或P3"],["强制限制 （压力）","在P3的总负载不超过6"],["严格限制 （BrewerNash）","银行和保险在不同提供商"],["目标功能 （安全性）","Σ 负担 · （6 − 信任） + 共置罚款"],["目标函数 （动力）","平均载荷延迟 （ms）"]]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="2. 检查和评估分布" data-stdin="P3 P1 P1 P1 P4" data-rows="30" data-desc="输入：连续5个供应商 （银行，诊所，商店，保险，分析）. 排列出错误的顺序是：每次工作负载为ISHONCH：名字和REZIDENTLIC：名字; 每次提供者 （P1..P4） 的容量超过了SIGIIM： Pk （重量/容量） ; 对于每个对来说DEVOR：名字1和名字2. 如果有任何违规行为，则在结束时移动不适用. 否则，价格是N，风险是X，延迟是K ms （1房间）.">
+  <div class="w-py" id="py-1" data-title="2. 检查并评价分配方案" data-stdin="P3 P1 P1 P1 P4" data-rows="30" data-desc="输入：一行 5 个提供商（分别对应银行、诊所、商店、保险、分析）。按以下顺序输出违规项：对每个工作负载输出 «ISHONCH: nom» 和 «REZIDENTLIK: nom»；对每个提供商（P1..P4），超出容量时输出 «SIG‘IM: Pk (yuk/sig‘im)»；对每一对输出 «DEVOR: nom1 va nom2»。若有违规，最后输出 «Taqsimot yaroqsiz»。否则输出 «Narx: N»、«Xavf: X»、«Kechikish: K ms»（1 位小数）。">
   <script type="text/plain" class="kod">
 P = {"P1": (3, 10, 8, 7, "UZ"), "P2": (5, 16, 45, 10, "XO"),
      "P3": (4, 22, 5, 6, "UZ"), "P4": (4, 14, 25, 6, "XO")}
@@ -766,22 +766,22 @@ else:
   </script></div>
 </section>
 
-<section class="sec" data-toc="确定参数" data-sub="主题 14.3">
-  <h2>确定安全性，成本，效率和服务质量优化标准</h2>
-  <p class="lead-p">标准是可以测量，可重复和对决策者有意义的数字. "更安全"并不是标准; "负担" （6-信任） + "罚款"是标准.</p>
+<section class="sec" data-toc="确定指标" data-sub="主题 14.3">
+  <h2>确定资源分配中优化安全、成本、性能和服务质量的指标</h2>
+  <p class="lead-p">指标是一个可测量、可复现、对决策者有意义的数字。“更安全”这个词不是指标；“Σ 负载 · (6 − 信任度) + 惩罚”才是指标。</p>
 
-  <h3>标题任务.标准图</h3>
-  <div class="table-wrap"><div class="cap">表14.4 四组标准</div>
-  <table><thead><tr><th>组</th><th>标准</th><th>专业方向</th><th>来源</th></tr></thead><tbody>
-    <tr><td>安全性</td><td>危险评分 （信任，共享），加密覆盖面，审计合格</td><td>分 / 最大</td><td>证书，审计报告，行动目录13</td></tr>
-    <tr><td>成本</td><td>每月的费用，输入和转移成本</td><td>min</td><td>关税，合同</td></tr>
-    <tr><td>生产率</td><td>平均延迟，传输</td><td>分 / 最大</td><td>测量，试验负载</td></tr>
-    <tr><td>质量 （QoS）</td><td>有 SLA，RTO/RPO 支持响应时间</td><td>最多 / 分</td><td>SLA （第11个过程）</td></tr>
+  <h3>示例任务：指标卡</h3>
+  <div class="table-wrap"><div class="cap">表 14.4 四类指标</div>
+  <table><thead><tr><th>类别</th><th>评分标准</th><th>方向</th><th>来源</th></tr></thead><tbody>
+    <tr><td>安全</td><td>风险分（信任度、共置）、加密覆盖率、是否通过审计</td><td>min / max</td><td>认证证书、审计报告、实践课 13 的问题清单</td></tr>
+    <tr><td>成本</td><td>月费、数据传出（egress）费用、迁移成本</td><td>min</td><td>费率表、合同</td></tr>
+    <tr><td>生产率</td><td>平均延迟、吞吐量</td><td>min / max</td><td>实测数据、负载测试</td></tr>
+    <tr><td>服务质量（QoS）</td><td>SLA 可用性、RTO/RPO、支持响应时间</td><td>max / min</td><td>SLA（实践课 11）</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">标准还是限制？</span><p>简单的规则：如果需求被破坏 ，解决方案 <b>根本没有接受</b> 是限制 （居住，最低可靠性，SLA的99.9%）. 如果越好，就越好，但可以妥协的话标准 （价格，风险积分，延迟）.</p></div>
+  <div class="callout tip"><span class="ct">指标还是约束？</span><p>简单的判断规则：如果要求一旦违反，方案就<b>根本不能接受</b>，那就是约束（数据驻留、最低信任度、SLA 中的 99.9%）。如果是“越好越好”但可以折中，那就是指标（成本、风险分、延迟）。</p></div>
 
   <h3>自主任务</h3>
-  <div class="w-py" id="py-2" data-title="3 ， 规范和权重积累" data-stdin="0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3" data-rows="16" data-desc="输入：三个权重 （价格，风险，延迟），n行，然后是n行号价格风险延迟.将每个标准按min-max规范化 （如果 max = min 是 0），S = Σ w · f̂.在输入顺序中，号： S （3 个房间），然后是最好： nom （最小的 S;等于前一个）.">
+  <div class="w-py" id="py-2" data-title="3. 归一化与加权和" data-stdin="0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3" data-rows="16" data-desc="输入：三个权重（成本、风险、延迟）、n，然后是 n 行 «nom narx xavf kechikish»。对每个指标做 min-max 归一化（max = min 时取 0），S = Σ w · f̂。按输入顺序输出 «nom: S»（3 位小数），然后输出 «Eng yaxshi: nom»（S 最小者；并列时取靠前者）。">
   <script type="text/plain" class="kod">
 w = list(map(float, input().split()))
 n = int(input())
@@ -812,19 +812,19 @@ for nom, v in R:
 print("Eng yaxshi:", eng[0])
   </script></div>
 
-  <div class="w-quiz" data-title="4. 正确分类食品"><script type="application/json">
+  <div class="w-quiz" data-title="4. 正确归类指标"><script type="application/json">
   [{"q":"银行数据仅提供给ISO/IEC 27001认证的服务商.","o":["qat’iy cheklov","minimallashtiriladigan mezon","maksimallashtiriladigan mezon","ahamiyatsiz"],"a":0,"e":"解决方案是无用的."},
    {"q":"什么是SLA存在的标准 （99.5%，99.9%，99.95%）？","o":["实现最大化 （或最小化的-存在）","Minimallashtiriladigan","总是限制","Mezon emas"],"a":0,"e":"用减小符号或 （100 − A） 来表示最小化."},
    {"q":"迁移的数量属于哪个组？","o":["成本和安全性 （每一次移动传输风险）","Faqat unumdorlik","Faqat QoS","Hech qaysi"],"a":0,"e":"移动是货币和跨供应商的风险 （13实践）."}]
   </script></div>
 </section>
 
-<section class="sec" data-toc="最佳分发模式" data-sub="主题 14.4">
-  <h2>在多目标优化基础上开发最佳资源分配模型</h2>
-  <p class="lead-p">模型已经完成了，现在我们可以解决这个问题.在一个小问题中，我们可以考虑所有1024个可能性 - 这给了我们真实的前线，并作为对比方法的基准.</p>
+<section class="sec" data-toc="最优分配模型" data-sub="主题 14.4">
+  <h2>基于多目标优化建立资源最优分配模型</h2>
+  <p class="lead-p">模型已经建好：现在来求解。小规模问题可以遍历全部 1024 种方案——由此得到“真实”前沿，作为比较各种方法的基准。</p>
 
-  <h3>交互式： 分配优化器</h3>
-  <p>选择每个工作负载的供应商.面板检查限制并计算标准;图表显示所有允许选项 （色），帕雷托前线 （绿色） 和您的解决方案 （黄色环）. <b>任务：</b> 找到一个手动的Pareto-optimal解决方案，然后将按与已有的解决方案进行比较.</p>
+  <h3>互动：分配优化器</h3>
+  <p>为每个工作负载选择提供商。面板会检查约束并计算指标；图中显示所有可行方案（灰色）、Pareto 前沿（绿色）和你的方案（黄色圆环）。<b>任务：</b>手动找出一个 Pareto 最优解，然后用按钮与现成方案进行比较。</p>
   <div class="card" id="a14-opt">
     <style>
       #a14-opt .a14-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
@@ -848,14 +848,14 @@ print("Eng yaxshi:", eng[0])
         </div>
         <div class="a14-out" aria-live="polite"></div>
       </div>
-      <svg class="a14-svg" viewBox="0 0 420 320" role="img" aria-label="允许的分配：价格和风险图表"></svg>
+      <svg class="a14-svg" viewBox="0 0 420 320" role="img" aria-label="可行分配方案：成本—风险图"></svg>
     </div>
   </div>
   <script>
   (function(){
     var w=document.getElementById('a14-opt'); if(!w) return;
     var PN=['P1','P2','P3','P4'], P=[[3,10,8,7,'UZ'],[5,16,45,10,'XO'],[4,22,5,6,'UZ'],[4,14,25,6,'XO']];
-    var W=[['银行',3,4,true,'moliya'],['Klinika',2,3,true,'tibbiyot'],['商店',3,2,false,'savdo'],['保险',2,3,false,'moliya'],['Analitika',2,2,false,'ilm']];
+    var W=[['银行',3,4,true,'moliya'],['Klinika',2,3,true,'tibbiyot'],['商店',3,2,false,'savdo'],['保险公司',2,3,false,'moliya'],['Analitika',2,2,false,'ilm']];
     function check(x){ var b=[], load=[0,0,0,0];
       W.forEach(function(t,j){ var p=P[x[j]]; if(p[0]<t[2]) b.push('ISHONCH: '+t[0]); if(t[3]&&p[4]!=='UZ') b.push('REZIDENTLIK: '+t[0]); load[x[j]]+=t[1]; });
       load.forEach(function(l,i){ if(l>P[i][3]) b.push('SIG‘IM: '+PN[i]+' ('+l+'/'+P[i][3]+')'); });
@@ -899,14 +899,14 @@ print("Eng yaxshi:", eng[0])
     draw();
   })();
   </script>
-  <div class="w-trials" data-title="在优化器中尝试"><script type="application/json">
+  <div class="w-trials" data-title="在优化器中动手试验"><script type="application/json">
   [{"t":"有多少限制呢？","task":"<p>在面板底部阅读\"允许\".</p>","predict":{"q":"在 1024 个选项中，有多少选项能通过所有限制？","o":["69 ta","1024 ta","512 ta","5 ta"],"a":0},"result":"69 ta (taxminan 7%).","why":"安全限制极大地缩小了搜索范围：银行只能进入P3 （信任4和UZ），诊所 P1或P3，容量和墙壁也会进行额外的过.所以在现实问题上，首先是限制，然后是优化."},
    {"t":"Arzondan xavfsizgacha","task":"<p>点击\"最便宜\"，然后点击\"最安全\".</p>","predict":{"q":"如果把风险从37降到23，那么每月的额外费用是多少？","o":["30 mln so‘m","5 mln so‘m","100 mln so‘m","Hech qancha"],"a":0},"result":"164 → 194 百万苏姆：每月 +30 万苏姆，风险为-14 分.","why":"这是一个给领导的基本数字：每一个危险点平均价值200万苏姆.在整个战线上，这个价格是不一样的：一些步骤中的一分风险为100万苏姆，而另一些则为600万苏姆 （例如，182 → 188）.找到最便宜的步骤是分析师的主要任务."},
    {"t":"TOPSIS tanlovi","task":"<p>点击\"TOPSIS\"，然后在图表上找到结果.</p>","predict":{"q":"托普西斯的解决方案是否会在成本和风险方面发挥作用？","o":["没有  他是根据第三个标准 （延迟） 被选中的","是，始终如此","U yaroqsiz yechim","它和最便宜的方法相同."],"a":0},"result":"TOPIS： P3 P1 P3 P1 P4 → 价格 200，风险 32，延迟 9.3 ms 价格危机线外.","why":"托普西斯 （TOPSIS） 已经考虑了三个标准，包括滞后. 在3个标准中，这个解决方案看起来是帕雷托最佳的，而在2个标准图中，它似乎被主导着. 提示：请始终明确地记录您根据哪些标准构建前线."}]
   </script></div>
 
   <h3>自主任务</h3>
-  <div class="w-py" id="py-3" data-title="5 ， ε-测量方法" data-stdin="30" data-rows="30" data-desc="输入： ε （允许的最大风险）.查看所有45个选项 （itertools.product，P1..P4顺序），并从那些经过限制并且风险≤ ε的选项中选择价格最小的一个 （如果等于风险较小，那么第一个出现的）. 解决方案： P？ P？ P？ 如果没有解决方案，那么就没办法了.">
+  <div class="w-py" id="py-3" data-title="5. ε-约束法" data-stdin="30" data-rows="30" data-desc="输入：ε（允许的最大风险）。遍历全部 4⁵ 种方案（itertools.product，按 P1..P4 顺序），在满足约束且风险 ≤ ε 的方案中选成本最低者（并列时取风险较小者，再取最先出现者）。输出 «Yechim: P? P? P? P? P?» 和 «Narx: N, xavf: X, kechikish: K ms»；若无解，输出 «Yechim yo‘q»。">
   <script type="text/plain" class="kod">
 import itertools
 P = {"P1": (3, 10, 8, 7, "UZ"), "P2": (5, 16, 45, 10, "XO"),
@@ -965,7 +965,7 @@ else:
     print(f"Narx: {eng[1]}, xavf: {eng[2]}, kechikish: {eng[3]:.1f} ms")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="6. 通过TOPSIS进行最终选择" data-stdin="0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3" data-rows="18" data-desc="输入：权重 （价格，风险，延迟），n行以后的 n行号价格风险延迟 （全部被最小化）.矢量规范： rij = vij / √Σvj2; vij = wj · rij.理想的每一列是最小值，最坏的是最大值. C = d− / （d+ + d−）.结果按C减小顺序排列号： C （3位;如果等，则输入顺序），然后选项：名称.">
+  <div class="w-py" id="py-4" data-title="6. 用 TOPSIS 做最终选择" data-stdin="0.4 0.4 0.2\n5\nA 164 37 10.1\nB 176 29 16.2\nC 190 25 22.2\nD 194 23 25.5\nE 200 32 9.3" data-rows="18" data-desc="输入：权重（成本、风险、延迟）、n，然后是 n 行 «nom narx xavf kechikish»（全部求最小化）。向量归一化：rᵢⱼ = vᵢⱼ / √Σvⱼ²；vᵢⱼ = wⱼ · rᵢⱼ。理想点取每列最小值，最差点取最大值。C = d⁻ / (d⁺ + d⁻)。按 C 从大到小输出 «nom: C»（3 位小数；并列时按输入顺序），然后输出 «Tanlov: nom»。">
   <script type="text/plain" class="kod">
 import math
 w = list(map(float, input().split()))
@@ -1000,23 +1000,23 @@ print("Tanlov:", natija[0][0])
   </script></div>
 </section>
 
-<section class="sec" data-toc="进行结果比较" data-sub="第十四节">
-  <h2>根据安全性和效率指标对比所获得的结果</h2>
-  <p class="lead-p">不同的方法会产生不同的结果，我们将它们与安全性和有效性的指标进行对比并根据选择做出决定.</p>
+<section class="sec" data-toc="结果比较" data-sub="主题 14.5">
+  <h2>从安全与效率指标两方面比较所得结果</h2>
+  <p class="lead-p">不同方法给出不同的解。我们把它们放在一张表中——按安全和效率指标——加以比较，并论证选择。</p>
 
-  <h3>样本任务.解决方案表</h3>
-  <div class="table-wrap"><div class="cap">表 14.5 方法的解决方案 （完整选结果）</div>
-  <table><thead><tr><th>方法</th><th>分享 （银行，诊所，商店，保险，分析）</th><th>价格</th><th>风险</th><th>延迟</th><th>备注</th></tr></thead><tbody>
-    <tr><td>只看价格</td><td>P3 P1 P1 P1 P4 时间</td><td>164</td><td>37</td><td>10,1</td><td>便宜，但每P1的3个工作负载共存罚款</td></tr>
-    <tr><td>只有风险</td><td>P3 P1 P2 P2 P4 时间</td><td>194</td><td>23</td><td>25,5</td><td>最安全，延迟最高 （全球云）</td></tr>
-    <tr><td>ε-预期 （危险 ≤ 30）</td><td>P3 P1 P1 P2 P4 时间</td><td>176</td><td>29</td><td>16,2</td><td>+ 12 百万风险 - 8 分：一个良好的折衷</td></tr>
-    <tr><td>ε-预期 （危险 ≤ 25）</td><td>P3 P1 P2 P4 P4 没有</td><td>190</td><td>25</td><td>22,2</td><td>靠近安全性，更便宜</td></tr>
-    <tr><td>TOPSIS （重量均等，3个标准）</td><td>P3 P1 P3 P1 P4 时间</td><td>200</td><td>32</td><td>9,3</td><td>根据速度选择</td></tr>
+  <h3>示例任务：方案对照表</h3>
+  <div class="table-wrap"><div class="cap">表 14.5 各方法的解（穷举结果）</div>
+  <table><thead><tr><th>方法</th><th>分配方案（银行、诊所、商店、保险、分析）</th><th>价格</th><th>风险</th><th>延迟</th><th>说明</th></tr></thead><tbody>
+    <tr><td>只看成本</td><td>P3 P1 P1 P1 P4</td><td>164</td><td>37</td><td>10,1</td><td>便宜，但 P1 上有 3 个工作负载——要受共置惩罚</td></tr>
+    <tr><td>只看风险</td><td>P3 P1 P2 P2 P4</td><td>194</td><td>23</td><td>25,5</td><td>最安全，延迟高（全球云）</td></tr>
+    <tr><td>ε-约束（风险 ≤ 30）</td><td>P3 P1 P1 P2 P4</td><td>176</td><td>29</td><td>16,2</td><td>多花 1200 万——风险降 8 分：很划算的折中</td></tr>
+    <tr><td>ε-约束（风险 ≤ 25）</td><td>P3 P1 P2 P4 P4</td><td>190</td><td>25</td><td>22,2</td><td>接近最安全方案，但更便宜</td></tr>
+    <tr><td>TOPSIS（等权重，3 项指标）</td><td>P3 P1 P3 P1 P4</td><td>200</td><td>32</td><td>9,3</td><td>为速度而选</td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">如何证明这一点？</span><p>没有单个解决方案 <b>政策</b> 选择：风险不超过30 （风险胃口），条件是最便宜的 → ε-限制，176万苏姆. 这是一个审计师和财务部门都能理解并检查的规则.</p></div>
+  <div class="callout info"><span class="ct">该如何论证？</span><p>要选的不是某一个解，而是一项<b>策略</b>：“风险不得超过 30（风险偏好），在此前提下取最便宜者”→ ε-约束，1.76 亿苏姆。这样的表述是一条审计员和财务部门都能看懂、事后还能核查的规则。</p></div>
 
   <h3>自主任务</h3>
-  <div class="w-py" id="py-5" data-title="7. 超量：哪个算法发现了更好的前线？" data-stdin="260 60\n4\n164 37\n180 28\n194 23\n200 40\n3\n168 35\n176 29\n192 24" data-rows="20" data-desc="输入：基点 rx ry; nA，然后算法 A 所找到的 nA 点 价值风险; nB 和 B 点. 在每个集合之前，分开前面 （抛弃主导者，重复为一），然后计算 2D 的超量. A： front k，HV = v， B： front k， HV = v （整数） 和 亮： A， 亮： B或 Teng.">
+  <div class="w-py" id="py-5" data-title="7. 超体积：哪个算法找到了更好的前沿？" data-stdin="260 60\n4\n164 37\n180 28\n194 23\n200 40\n3\n168 35\n176 29\n192 24" data-rows="20" data-desc="输入：参考点 rx ry；nA，然后是算法 A 找到的 nA 个点 «narx xavf»；nB 及 B 的各点。先从每个集合中提取前沿（去掉被支配的点，重复点合并为一个），再计算 2D 超体积。输出 «A: front k, HV = v»、«B: front k, HV = v»（整数），以及 «Yaxshiroq: A»、«Yaxshiroq: B» 或 «Teng»。">
   <script type="text/plain" class="kod">
 rx, ry = map(int, input().split())
 
@@ -1055,9 +1055,9 @@ print(f"A: front {len(A)}, HV = {ha}")
 print(f"B: front {len(B)}, HV = {hb}")
 print("Yaxshiroq: A" if ha > hb else "Yaxshiroq: B" if hb > ha else "Teng")
   </script></div>
-  <div class="callout warn"><span class="ct">注意</span><p>超量取决于基点：它适用于所有被比较的集合 <b>一样的</b> 你必须从每一个解决方案中选择更糟糕的一种. 不能比较不同基点的HV值.</p></div>
+  <div class="callout warn"><span class="ct">注意</span><p>超体积取决于参考点：对所有参与比较的集合必须取<b>同一个</b>参考点，且要比任何解都略差。用不同参考点得到的 HV 值不能相互比较。</p></div>
 
-  <div class="w-match" data-title="8. 指标 → 测量的是什么"><script type="application/json">
+  <div class="w-match" data-title="8. 指标 → 它衡量什么"><script type="application/json">
   [["价格 （千万苏姆/月）","效率：财务成本"],["Xavf balli","安全性：提供商信任和共享"],["O‘rtacha kechikish","用户体验：生产力"],["Gipervolyum","全面的质量：近距离和覆盖范围"],["面点数","提交给决策者的各种和解"],["获准人数占比","限制有多严格"]]
   </script></div>
 </section>
@@ -1065,28 +1065,28 @@ print("Yaxshiroq: A" if ha > hb else "Yaxshiroq: B" if hb > ha else "Teng")
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>将限制写作"重大罚款标准"</td><td>如果罚款不够，那么最糟糕的解决方案就会成为最佳.</td><td>严格要求 过</td></tr>
-    <tr><td>与其他集合 min/max 进行正常化</td><td>结果是无法比较的</td><td>同一个集合和同一个边框</td></tr>
-    <tr><td>在TOPSIS中混合利和成本标准</td><td>理想点在错误的一边</td><td>精确确定每个参数的方向 （min/max）</td></tr>
-    <tr><td>从 2 个标准图中得出 3 个标准的结论</td><td>最佳分辨率看起来是主导的</td><td>写出前线是根据哪些标准构建的</td></tr>
-    <tr><td>与不同基点对比超量</td><td>错误的获取</td><td>单个支点</td></tr>
-    <tr><td>在平行岛屿上同样的随机种子</td><td>所有岛屿都在寻找相同的解决方案  并行是无用的</td><td>每个岛屿单独种子</td></tr>
+    <tr><td>把约束写成“带大额惩罚的指标”</td><td>如果惩罚不够大，不可行解会成为最优解</td><td>硬性要求用作过滤条件</td></tr>
+    <tr><td>用不同集合的 min/max 做归一化</td><td>结果变得无法比较</td><td>用同一集合和同一边界</td></tr>
+    <tr><td>在 TOPSIS 中混淆效益型与成本型指标</td><td>理想点跑到了错误的一侧</td><td>明确标出每个指标的方向（min/max）</td></tr>
+    <tr><td>根据两指标图得出三指标结论</td><td>最优解看起来像是“被支配的”</td><td>写明前沿是按哪些指标构建的</td></tr>
+    <tr><td>比较参考点不同的超体积</td><td>选出错误的“赢家”</td><td>统一的参考点</td></tr>
+    <tr><td>并行的各个岛使用相同的随机种子（seed）</td><td>所有岛搜索同样的解——并行毫无用处</td><td>给每个岛单独的种子</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>主人级别： 随机搜索平行岛屿</h3>
-    <p>实际问题是有450个选项，而不是45个. <b>K</b> 每个岛屿都会对自己的随机样本进行评估. 输入：K和S （每个岛上的样本数）. <span class="xp">+ 70 个XP</span></p>
+    <h3>Boss level：并行岛上的随机搜索</h3>
+    <p>实际问题中的方案数不是 4⁵，而是 4⁵⁰——穷举根本不可能。代理把搜索分给 <b>K</b> 个岛（处理器），每个岛评价自己的随机样本。输入：K 和 S（每个岛的样本数）。<span class="xp">+70 XP</span></p>
     <ul>
-      <li>种子 i-间隔 （1张）： <code>s = 1000 + i</code>. 随机数生成器 （LCG）： <code>s = (1103515245 · s + 12345) mod 2³¹</code>; 每个工作负载都有一个新的s ，并且提供商 = <code>P[(s // 65536) % 4]</code>.</li>
-      <li>每个岛屿创建S的选项，评估允许的选项，并根据 （价格，风险） 构成局部阵线 （仅不同 （价格，风險） 的对）. <code>岛上： r 的许可， f 在本地前线</code>.</li>
-      <li>减少：从局部阵线的结合变成全球阵线. <code>全球前线：g点</code>.</li>
-      <li>查找正确的线面并使用完整排序 <code>Haqiqiy frontdan topildi: h/H</code> 让我们走.</li>
-      <li><code>Gipervolyum: topilgan / haqiqiy</code> 基点 （260，60）.</li>
+      <li>第 i 个岛（从 1 编号）的种子：<code>s = 1000 + i</code>。随机数生成器（LCG）：<code>s = (1103515245 · s + 12345) mod 2³¹</code>；每个工作负载都计算一个新的 s，提供商 = <code>P[(s // 65536) % 4]</code>。</li>
+      <li>每个岛生成 S 个方案，评价其中可行者，并按（成本，风险）构建局部前沿（只保留不同的（成本，风险）组合）。输出：<code>orol i: r ruxsat, f lokal front</code>。</li>
+      <li>Reduce：由各局部前沿的并集得到全局前沿。<code>Global front: g nuqta</code>。</li>
+      <li>用穷举法求出真实前沿，并输出 <code>Haqiqiy frontdan topildi: h/H</code>。</li>
+      <li><code>Gipervolyum: topilgan / haqiqiy</code>——参考点 (260, 60)。</li>
     </ul>
-    <div class="w-py" id="py-6" data-title="岛屿模型" data-stdin="2\n100" data-rows="30">
+    <div class="w-py" id="py-6" data-title="岛模型" data-stdin="2\n100" data-rows="30">
     <script type="text/plain" class="kod">
 import itertools
 P = {"P1": (3, 10, 8, 7, "UZ"), "P2": (5, 16, 45, 10, "XO"),
@@ -1160,13 +1160,13 @@ print(f"Global front: {len(G)} nuqta")
 print(f"Haqiqiy frontdan topildi: {len(set(G) & set(H))}/{len(H)}")
 print(f"Gipervolyum: {hv(G) if G else 0} / {hv(H)}")
     </script></div>
-    <p><b>讨论时间：</b> 增加岛屿数量 （具有相同的 S） 会使评估结果总数增加K倍，但由于每个岛屿都在核心中工作，时间几乎不会改变这是平行性的直接好处.为什么与同一种子一起工作的岛屿没有好处？ 在NSGA-II中，岛屿会不时地交换最佳解决方案 （迁移） 在你的模型中，它将是什么样子的？</p>
+    <p><b>讨论：</b>增加岛的数量（S 不变）时，评价的方案总数增加 K 倍，但由于每个岛在自己的核心上运行，耗时几乎不变——这就是并行带来的直接好处。为什么使用相同种子的岛毫无收益？在 NSGA-II 中，各岛会定期交换最优解（迁移）——在你的模型中它会是什么样子？会使哪一部分变成串行？</p>
   </div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"价格从164上升到176，风险从37下降到29 这一交易的\"成本\"是多少？","o":["1,5 mln so‘m","12 mln so‘m","8 mln so‘m","0,67 mln so‘m"],"a":0,"e":"12 / 8 = 1,5 mln so‘m/ball."},
    {"q":"ε-cheklov usulida ε = 22 bo‘lsa va hech bir ruxsat etilgan yechim xavfi 22 dan kichik bo‘lmasa?","o":["没有解决方案  ε 需要软化或新的措施","最便宜的解决方案","危险自动设置为22","忽略限制"],"a":0,"e":"目前的服务提供商无法满足需求."},
    {"q":"在 TOPSIS 中，C 值在哪里？","o":["[0; 1]","[−1; 1]","[0; ∞)","Faqat 0 yoki 1"],"a":0,"e":"C = d⁻ / (d⁺ + d⁻)."},
@@ -1178,43 +1178,43 @@ print(f"Gipervolyum: {hv(G) if G else 0} / {hv(H)}")
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>在联合云中，资源配置问题包括哪些元素？</summary><p>决策变量 （每个工作负载都在哪个提供商），严格的限制 （信任，居住权，容量，墙） 和目标函数 （价格，风险，延迟，COS）.</p></details>
-    <details class="qa"><summary>为什么要在危险标准中加上一起居住的罚款？</summary><p>考虑多租房的风险 （缺口，整体故障） 并鼓励多元化.</p></details>
-    <details class="qa"><summary>如何区分标准和限制？</summary><p>破解时，如果解决方案是无效的，那么它就是一个限制;如果解决方案是尽可能好的，那就更好了;如果解决方案是可以妥协的，那就有了一个标准.</p></details>
-    <details class="qa"><summary>如何实现最小和最大的正常化，以及何时需要？</summary><p>在加上不同单位的参数之前.</p></details>
-    <details class="qa"><summary>什么是 ε-计量方法的优势？</summary><p>在前线的边缘部分也会找到解决方案，并以一种可理解的政策形式表达，比如危险 ≤ ε.</p></details>
-    <details class="qa"><summary>计算TOPSIS的步数.</summary><p>矢量规范，权衡，确定理想点和最差点，计算距离，C = d−/（d+ + d−），以减小顺序排列.</p></details>
-    <details class="qa"><summary>什么是超量 ，它是如何计算的 （2D）？</summary><p>前线和支点之间的占主导的区域;直角形面积在前线 x 处相交.</p></details>
-    <details class="qa"><summary>岛屿模型是如何平行运行的，它的局限性在哪里？</summary><p>每个岛屿都在独立的处理器中进行搜索，结果被结合到一组;限制是种子多样性，迁移和结合序列的一部分.</p></details>
+    <details class="qa"><summary>联邦云中的资源分配问题由哪些要素组成？</summary><p>决策变量（每个工作负载放在哪个提供商）、硬约束（信任度、数据驻留、容量、隔离墙）和目标函数（成本、风险、延迟、QoS）。</p></details>
+    <details class="qa"><summary>为什么在风险指标中加入共置惩罚？</summary><p>为了考虑多租户风险（侧信道、共同故障），并鼓励分散部署。</p></details>
+    <details class="qa"><summary>如何区分指标和约束？</summary><p>违反后方案即不可行的是约束；“越好越好”且可以折中的是指标。</p></details>
+    <details class="qa"><summary>min-max 归一化怎样做？什么时候需要？</summary><p>(f − min)/(max − min)；在把不同单位的指标相加之前。</p></details>
+    <details class="qa"><summary>与加权和相比，ε-约束法有什么优势？</summary><p>它还能找到前沿凹部上的解，并能表述成“风险 ≤ ε”这样易懂的策略。</p></details>
+    <details class="qa"><summary>列出 TOPSIS 的步骤。</summary><p>向量归一化、加权、确定理想点和最差点、计算距离、C = d⁻/(d⁺ + d⁻)、按降序排序。</p></details>
+    <details class="qa"><summary>超体积衡量什么？如何计算（2D）？</summary><p>衡量前沿与参考点之间的被支配区域；将前沿按 x 排序，再累加各矩形面积。</p></details>
+    <details class="qa"><summary>岛模型如何并行化？它有什么局限？</summary><p>每个岛在独立的处理器上搜索，结果用 reduce 合并；局限在于种子的多样性、迁移，以及合并这一串行部分。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题 （6小时）： <b>开发并行算法和并行的方法</b>.</p>
-  <p>结合本练习，完成： （1） 为您选择的场景设计至少5个工作负载和34供应商模型 （预期，3项标准）; （2） 在完整排序中找到前线，并将 ε-预期和TOPSIS解决方案与图表 14.5 的结果进行比较; （3） <b>在平行化部分：</b> 比较两种搜索区分方法 （指数间隔和岛屿/随机样本） 从分解 ，连接 （局部前线传递），负载平衡和减少的角度; 根据 Amdall 的定律 ，给出 K = 2，4，8 的预期加速度，然后在您的计算机上运行 Boss level <code>multiprocessing.Pool</code> 运行这个程序来测量实时时间.</p>
-  <div class="w-variant" data-title="个人任务：分配场景"><script type="application/json">
+  <p>课程大纲中的自主学习题目（6 学时）：<b>“并行算法的设计与问题并行化方法”</b>。</p>
+  <p>请结合本次实践完成：（1）针对你所选题目中的场景建立模型，至少 5 个工作负载、3–4 个提供商（约束、3 项指标）；（2）用穷举法求出前沿，并按表 14.5 的形式比较 ε-约束法和 TOPSIS 的解；（3）<b>并行化部分：</b>从分解（decomposition）、通信（传递局部前沿）、负载均衡和串行部分（reduce）几个角度，比较划分搜索空间的两种方法（按索引区间划分，按岛/随机样本划分）；用阿姆达尔定律估算 K = 2、4、8 时的预期加速比，并在自己的电脑上用 <code>multiprocessing.Pool</code> 运行 Boss level 程序，测量实际耗时。</p>
+  <div class="w-variant" data-title="个人作业：分配场景"><script type="application/json">
   ["三家银行分支机构系统 + 支付 шлюз + 分析","医院网络：EHR，实验室，远程医学，备用","大学：LMS，考试系统，科研集群，图书馆，邮政","在线商店：展示，支付，仓库，推，日志","国家门户网站：身份验证，申请，档案，统计","后勤：跟踪，路由，客户办公室，发票","电信：计费，CRM，SMS шлюз，网络监控","保险：保单，索赔，欺诈分析，客户门户","媒体：视频存储，转码，CDN，订阅","能源：SCADA报告，计费，预测，客户门户","培训平台：视频课程，测试，付款和分析","智慧城市：摄像机档案，交通，停车费和调度"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>模型是正确的 （变量，限制，标准）</td><td>1</td></tr>
-    <tr><td>发现了前线，并比较了 ε-limit 和 TOPSIS 的解</td><td>1,5</td></tr>
-    <tr><td>解决方案选择作为政策</td><td>1</td></tr>
-    <tr><td>平行化方法的比较，Amdal估计和测量</td><td>1,5</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>模型表述正确（变量、约束、指标）</td><td>1</td></tr>
+    <tr><td>已求出前沿，并比较了 ε-约束法与 TOPSIS 的解</td><td>1,5</td></tr>
+    <tr><td>方案选择以策略形式给出论证</td><td>1</td></tr>
+    <tr><td>并行化方法比较、阿姆达尔估算与实测结果</td><td>1,5</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>格式化方式</b>变量 + 严格的限制 + 有矛盾的标准 一个好的模型是半解决方案.</div>
-    <div><b>标准：</b>安全性，成本，生产力和产能：每一个都具有可衡量的公式和方向.</div>
-    <div><b>过限制</b>在1024个选项中，剩下69个 安全要求限制了搜索.</div>
-    <div><b>在前面</b>只有在帕雷托-最佳解决方案中做出决策;请以数字表示妥协的价格.</div>
-    <div><b>选择方式</b>预期是指政策，而TOPSIS则是指接近理想.</div>
-    <div><b>进行比较</b>超量可以用一个单一的基点来衡量整个战线的质量.</div>
-    <div><b>并行搜索</b>岛屿可以独立搜索，小岛也可以将本地战线结合起来;种子是不同的.</div>
+    <div><b>建模</b>变量 + 硬约束 + 相互冲突的指标——好模型等于解决了一半。</div>
+    <div><b>指标</b>安全、成本、性能、QoS：每一项都要有可度量的公式和优化方向。</div>
+    <div><b>约束起过滤作用</b>1024 种方案只剩 69 种——安全要求缩小了搜索范围。</div>
+    <div><b>前沿</b>只在 Pareto 最优解中做决定；用数字说明折中的代价。</div>
+    <div><b>选择方法</b>ε-约束法作为策略易于理解；TOPSIS 按与理想点的接近程度选择。</div>
+    <div><b>比较</b>统一参考点下的超体积衡量整个前沿的质量。</div>
+    <div><b>并行搜索</b>各岛独立搜索，reduce 合并局部前沿；种子要各不相同。</div>
   </div>
 </section>
 <section class="final" id="natija">

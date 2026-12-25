@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "pth", "title": "Introduction to blockchain technology", "lead": "When the same ledger is kept on a thousand computers at once, and changing a single number in it takes more than half of the computing power involved in the world — that is blockchain. In this lecture you will learn how blockchain appeared, what types and layers it has, how blocks and transactions are linked into a hash chain, and which attacks the technology resists and which it is vulnerable to. At every step you will see in simulators how parallel and distributed computing works.", "duration": "2 academic hours (80 minutes)", "goals": ["Describe the concept of blockchain and its evolution from the idea of timestamps in 1991 to Bitcoin and Ethereum.", "You can compare open, private, consortium and hybrid blockchains in terms of features and applications.", "You can build a hash table in Python by explaining block header fields, Merkle root and the transaction lifecycle.", "You can calculate how the Proof of Work excavation parallels the nonce interval divided by the workers and the Amdal limit", "By evaluating threats like 51 percent attack, double spending, Sybil and smart contract vulnerabilities, you can calculate the probability of an attack using Nakamoto's formula.", "You will be able to critically evaluate the real-world applications and prospects of blockchain (scaling, quantum threat, energy)"], "plan": ["The concept of blockchain technology, its origin and development history", "Key features, types and architecture of blockchain", "Mechanism of operation of blocks, transactions and distributed ledger", "Security features, applications and development prospects of blockchain technology"], "file": "05_Blokcheyn_texnologiyasiga_kirish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "pth", "title": "Introduction to blockchain technology", "lead": "When the same ledger is kept on a thousand computers at once, and changing a single number in it takes more than half of the computing power involved in the world — that is blockchain. In this lecture you will learn how blockchain appeared, what types and layers it has, how blocks and transactions are linked into a hash chain, and which attacks the technology resists and which it is vulnerable to. At every step you will see in simulators how parallel and distributed computing works.", "duration": "2 academic hours (80 minutes)", "goals": ["define the concept of blockchain and explain its stages of development from the 1991 timestamping idea to Bitcoin and Ethereum", "compare public, private, consortium and hybrid blockchains by their features and areas of use", "explain the block header fields, the Merkle root and the life cycle of a transaction and build a hash chain in Python", "calculate how Proof of Work mining is parallelised by splitting the nonce range among workers, and the Amdahl's law limit", "assess threats such as the 51 % attack, double spending, Sybil attacks and smart contract vulnerabilities and calculate the probability of an attack using Nakamoto's formula", "critically assess the real applications and prospects of blockchain (scaling, the quantum threat, energy)"], "plan": ["The concept of blockchain technology, its emergence and history of development", "Main properties, types and architecture of blockchain", "How blocks, transactions and the distributed ledger work", "Security properties, applications and development prospects of blockchain technology"], "file": "05_Blokcheyn_texnologiyasiga_kirish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>Describe the concept of blockchain and its evolution from the idea of timestamps in 1991 to Bitcoin and Ethereum.</li><li>You can compare open, private, consortium and hybrid blockchains in terms of features and applications.</li><li>You can build a hash table in Python by explaining block header fields, Merkle root and the transaction lifecycle.</li><li>You can calculate how the Proof of Work excavation parallels the nonce interval divided by the workers and the Amdal limit</li><li>By evaluating threats like 51 percent attack, double spending, Sybil and smart contract vulnerabilities, you can calculate the probability of an attack using Nakamoto's formula.</li><li>You will be able to critically evaluate the real-world applications and prospects of blockchain (scaling, quantum threat, energy)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of blockchain technology, its origin and development history</li><li>Key features, types and architecture of blockchain</li><li>Mechanism of operation of blocks, transactions and distributed ledger</li><li>Security features, applications and development prospects of blockchain technology</li></ol></div></div><div class="pyto"><p>In a blockchain, "unchangeable" means that the change is instantly detectable and it's very expensive to hide.</p></div></section>
-<div class="hook"><b class="q">Who can be trusted: one bank server or ten thousand unknown computers?</b><p>You've sent money to a friend through Click, and it's stored in the database of an organization that you trust. Now imagine: there is no central hub, and this registry runs simultaneously on thousands of computers around the world, each verifying the others. And that's how the Bitcoin network, which has been around since 2009, is structured, and today we're going to break down what creates this trust - cryptographic hashing, distributed copies, and parallel computation.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>define the concept of blockchain and explain its stages of development from the 1991 timestamping idea to Bitcoin and Ethereum</li><li>compare public, private, consortium and hybrid blockchains by their features and areas of use</li><li>explain the block header fields, the Merkle root and the life cycle of a transaction and build a hash chain in Python</li><li>calculate how Proof of Work mining is parallelised by splitting the nonce range among workers, and the Amdahl's law limit</li><li>assess threats such as the 51 % attack, double spending, Sybil attacks and smart contract vulnerabilities and calculate the probability of an attack using Nakamoto's formula</li><li>critically assess the real applications and prospects of blockchain (scaling, the quantum threat, energy)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of blockchain technology, its emergence and history of development</li><li>Main properties, types and architecture of blockchain</li><li>How blocks, transactions and the distributed ledger work</li><li>Security properties, applications and development prospects of blockchain technology</li></ol></div></div><div class="pyto"><p>In a blockchain “cannot be changed” means “a change is noticed immediately and hiding it is very expensive”. In each simulator measure exactly that price: how many hashes, how many nodes, how many seconds.</p></div></section>
+<div class="hook"><b class="q">Which is more trustworthy: one bank server or ten thousand strangers' computers?</b><p>You sent money to a friend through Click. This record is kept in the database of a single organisation, and you trust it. Now imagine that there is no centre at all, and the “ledger” is kept simultaneously on thousands of computers spread around the world, each checking the others. The Bitcoin network, running since 2009, is built exactly like this. Today we will take apart what creates this trust — the cryptographic hash, distributed copies and the parallel computing race.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">First, try to memorize the meaning of a term and then click on it to check.</p>
+  <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Blokcheyn (blockchain)","d":"A distributed ledger in which blocks are linked sequentially by a cryptographic hash, replicated across many nodes and updated by consensus."},
@@ -665,46 +665,46 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Concept and history" data-sub="Topic 5.1">
-  <h2>The concept of blockchain technology, its origin and development history</h2>
-  <p class="lead-p">Blockchain is not a new database, it's a combination of three old ideas: <b>hash chain</b> (1991), <b>proof of work</b> (1997) and <b>distributed consensus</b>In 2008, they were used for the first time in a single system.</p>
+  <h2>The concept of blockchain technology, its emergence and history of development</h2>
+  <p class="lead-p">Blockchain is not a new database but a combination of three older ideas: the <b>hash chain</b> (1991), <b>proof of work</b> (1997) and <b>distributed consensus</b>. In 2008 they were used together in a single system for the first time.</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Blockchains</strong> (in English) <i>the blockchain</i>, Russian <i>the blockchain</i>) where entries are grouped into blocks, each block contains the cryptographic hash of the previous block, is replicated on many independent nodes, and new blocks can only be added by consensus rule <b>only add-ons</b> (append-only) distributed ledger</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p>A <strong>blockchain</strong> (English <i>blockchain</i>, Russian <i>блокчейн</i>) is an <b>append-only</b> distributed ledger in which records are grouped into blocks, each block contains the cryptographic hash of the previous one, the ledger is replicated on many independent nodes, and new blocks are added only according to a consensus rule.</p></div>
 
-  <p>Each word in the definition serves a security function:</p>
+  <p>Every word in the definition performs a security task:</p>
   <div class="grid c3">
-    <div class="feature"><div class="ic">1</div><h4>Chain of cache</h4><p>Integrity: If the old record is changed, all subsequent links will be broken change <b>becomes noticeable</b> (tamper-evident) is used .</p></div>
-    <div class="feature"><div class="ic">2</div><h4>Multiple copies</h4><p>Availability: If one node is dead or broken, the others will still be working There's no single point of failure.</p></div>
-    <div class="feature"><div class="ic">3</div><h4>The consensus</h4><p>A consensus in an uncertain environment: no one writes history alone, it takes a network majority.</p></div>
+    <div class="feature"><div class="ic">1</div><h4>Hash chain</h4><p>Integrity: if an old record changes, all subsequent links break — the change is <b>noticed</b> (tamper-evident).</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Many copies</h4><p>Availability: if one node goes down or is corrupted, the others keep working — there is no single point of failure.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Consensus</h4><p>Agreement in an untrusted environment: no one can write history alone; it takes the majority of the network.</p></div>
   </div>
 
   <h3>History of development</h3>
-  <div class="table-wrap"><div class="cap">Table 5.1 Key steps leading to blockchain</div>
+  <div class="table-wrap"><div class="cap">Table 5.1. The main milestones that led to blockchain</div>
   <table><thead><tr><th>Year</th><th>Event</th><th>Contribution to security</th></tr></thead><tbody>
-    <tr><td>1979</td><td>Ralph Merkle offers the idea of a hash tree</td><td>Checking the integrity of a large set with a single root hash</td></tr>
-    <tr><td>1991</td><td>Stuart Haber and W. Scott Stornetta suggest using a hash string to digitally time-stamp documents</td><td>Make the document date unchangeable to</td></tr>
-    <tr><td>1992</td><td>They add Merkle trees to the schema</td><td>Efficient placement of multiple documents in one block</td></tr>
-    <tr><td>1997</td><td>Adam Back Hashcash (proof of work against spam)</td><td>Limiting abuse by valorizing movement The ancestor of PoW</td></tr>
-    <tr><td>2008</td><td>Satoshi Nakamoto , the pseudonymous author of Bitcoin: A Peer-to-Peer Electronic Cash System , publishes an article titled</td><td>Decentralized solution to the double-spending problem</td></tr>
-    <tr><td>2009 (January 3)</td><td>Bitcoin ' s first genesis block is mined</td><td>Practical launch of open blockchain</td></tr>
-    <tr><td>2013–2015</td><td>Vitalik Buterin proposes Ethereum; the network will be launched in 2015</td><td>Smart contracts Programmable blockchain (including a new attack secret)</td></tr>
-    <tr><td>2015–2016</td><td>Hyperledger project under the Linux Foundation; corporate licensed blockchains</td><td>Identifying nodes, consensus in the PBFT family</td></tr>
-    <tr><td>2022 (September) and</td><td>Ethereum goes from PoW to Proof of Stake with The Merge</td><td>Energy consumption sharply decreased; security depends on economic collateral</td></tr>
+    <tr><td>1979</td><td>Ralph Merkle proposes the idea of a hash tree</td><td>Verifying the integrity of a large set with a single root hash</td></tr>
+    <tr><td>1991</td><td>Stuart Haber and W. Scott Stornetta propose timestamping documents digitally with a chain of hashes</td><td>Making it impossible to change a document's date “backwards”</td></tr>
+    <tr><td>1992</td><td>They add Merkle trees to the scheme</td><td>Efficiently placing many documents into one block</td></tr>
+    <tr><td>1997</td><td>Adam Back — Hashcash (proof of work against spam)</td><td>Limiting abuse by making an action “expensive” — the ancestor of PoW</td></tr>
+    <tr><td>2008</td><td>An author under the pseudonym Satoshi Nakamoto publishes the paper “Bitcoin: A Peer-to-Peer Electronic Cash System”</td><td>Solving the double-spending problem without a centre</td></tr>
+    <tr><td>2009 (3 January)</td><td>Bitcoin's first block — the genesis block — is mined</td><td>The practical launch of a public blockchain</td></tr>
+    <tr><td>2013–2015</td><td>Vitalik Buterin proposes Ethereum; the network launches in 2015</td><td>Smart contracts — a programmable blockchain (and a new attack surface)</td></tr>
+    <tr><td>2015–2016</td><td>The Hyperledger project under the Linux Foundation; corporate permissioned blockchains</td><td>Identified nodes, consensus algorithms of the PBFT family</td></tr>
+    <tr><td>2022 (September)</td><td>With “The Merge” Ethereum moved from PoW to Proof of Stake</td><td>Energy consumption fell sharply; security relies on an economic stake</td></tr>
   </tbody></table></div>
 
-  <div class="callout info"><span class="ct">Did you know?</span><p>Bitcoin's genesis block was graven with a headline from The Times that day about the bank bailout, both as proof of time that "no block had ever been mined before" and an allusion to centralized finance.</p></div>
+  <div class="callout info"><span class="ct">Did you know?</span><p>The headline of that day's The Times newspaper about aid to banks is written into Bitcoin's genesis block. It was at once a timestamp proving that “the block was not mined before this date” and a hint at the centralised financial system.</p></div>
 
   <h3>The double-spending problem</h3>
-  <p>If tanga is just a file, it can be sent to two stores at the same time. In a traditional system, this is handled by the bank's database. <b>publicly regulated date</b> And it would be computationally expensive to rewrite history, and the network majority would decide who was first.</p>
+  <p>A digital file can be copied. If a “coin” is just a file, it can be sent to two shops at the same time. In a traditional system the bank's database solves this. Nakamoto's solution: all transactions are written into a <b>publicly ordered history</b>, and rewriting that history becomes computationally very expensive. Who was first is decided by the majority of the network.</p>
 
-  <h3>Related to parallel computing</h3>
-  <p>Blockchain is a living example of the science that encompasses virtually all concepts in parallel and distributed computing:</p>
-  <div class="table-wrap"><div class="cap">Table 5.2 Blockchain and parallel/shared computing</div>
-  <table><thead><tr><th>Understanding (from independent educational subjects)</th><th>Appearance on the blockchain</th></tr></thead><tbody>
-    <tr><td>Parallelism of data</td><td>In mining , the nonce space is divided into thousands of cores and ASIC chips embarrassingly parallel problem</td></tr>
-    <tr><td>Message-based model</td><td>Tugons transact and distribute blocks on a P2P network in the gossip mode</td></tr>
-    <tr><td>Replication and fault tolerance</td><td>Each full node stores a complete copy of the registry</td></tr>
-    <tr><td>Synchronization and reconciliation</td><td>Consensus A practical solution to the problem of agreement in a distributed system</td></tr>
-    <tr><td>Amdahl’s law</td><td>Checking signatures is parallel, but sorting blocks remains a sequential part</td></tr>
+  <h3>Connection with parallel computing</h3>
+  <p>Blockchain is a “living” example for our course. Almost every concept of parallel and distributed computing can be found in it:</p>
+  <div class="table-wrap"><div class="cap">Table 5.2. Blockchain and parallel/distributed computing</div>
+  <table><thead><tr><th>Concept (from the independent study topics)</th><th>How it appears in blockchain</th></tr></thead><tbody>
+    <tr><td>Data parallelism</td><td>In mining the nonce range is split among thousands of cores and ASIC chips — an “embarrassingly parallel” problem</td></tr>
+    <tr><td>A message-passing model</td><td>Nodes in a P2P network spread transactions and blocks by “gossiping”</td></tr>
+    <tr><td>Replication and fault tolerance</td><td>Every full node keeps a complete copy of the ledger</td></tr>
+    <tr><td>Synchronisation and agreement</td><td>Consensus is a practical solution to the agreement problem in a distributed system</td></tr>
+    <tr><td>Amdahl’s law</td><td>Signatures are verified in parallel, but ordering the blocks remains the sequential part</td></tr>
   </tbody></table></div>
 
   <div class="w-tf" data-title="Quick check: topic 5.1"><script type="application/json">
@@ -715,91 +715,91 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Feature, type and architecture" data-sub="Topic 5.2">
-  <h2>Key features, types and architecture of blockchain</h2>
-  <p class="lead-p">A registry of university degrees, interbank transactions and a public cryptocurrency -- all three might be blockchain, but they have completely different answers to the question of who writes and who reads.</p>
+<section class="sec" data-toc="Properties, types, architecture" data-sub="Topic 5.2">
+  <h2>Main properties, types and architecture of blockchain</h2>
+  <p class="lead-p">A university diploma register, settlement between banks and a public cryptocurrency — all three can be blockchains, but their answers to the question “who writes and who reads” are completely different.</p>
 
   <h3>Main features</h3>
-  <div class="table-wrap"><div class="cap">Table 5.3 Blockchain Features and Their Costs</div>
-  <table><thead><tr><th>Property</th><th>What does it give</th><th>What It Costs</th></tr></thead><tbody>
-    <tr><td>Decentralization</td><td>No single controller and no single point of failure</td><td>Slow convergence, high network traffic</td></tr>
-    <tr><td>Immutability (more specifically tamper-evidence)</td><td>Cannot change the hidden history</td><td>Cannot delete the error record only new corrective record</td></tr>
-    <tr><td>Transparency</td><td>Anyone can check the registry (on an open network)</td><td>Privacy issue: amounts and addresses are publicly visible</td></tr>
-    <tr><td>Pseudonyms</td><td>Address Identifier derived from the key, not person</td><td>It's possible to identify an individual by analyzing a transaction graph not anonymity!</td></tr>
-    <tr><td>Cryptographically authenticated</td><td>With the digital signature of each transaction owner</td><td>If you lose your private key , the funds will be lost forever</td></tr>
+  <div class="table-wrap"><div class="cap">Table 5.3. Blockchain properties and their price</div>
+  <table><thead><tr><th>Feature</th><th>What it gives</th><th>What it costs</th></tr></thead><tbody>
+    <tr><td>Decentralisation</td><td>No single administrator and no single point of failure</td><td>Agreement is slow, network traffic is heavy</td></tr>
+    <tr><td>Immutability (more precisely, tamper-evidence)</td><td>History cannot be altered covertly</td><td>A wrong record cannot be deleted — only a new correcting record can be added</td></tr>
+    <tr><td>Transparency</td><td>Anyone can check the ledger (in a public network)</td><td>Privacy problem: amounts and addresses are visible to everyone</td></tr>
+    <tr><td>Pseudonymity</td><td>An address is not a person but an identifier derived from a key</td><td>A person can be identified by analysing the transaction graph — it is not anonymity!</td></tr>
+    <tr><td>Cryptographic confirmation</td><td>Every transaction carries its owner's digital signature</td><td>If the private key is lost, the funds are lost forever too</td></tr>
   </tbody></table></div>
 
-  <h3>Types of blockchains</h3>
+  <h3>Types of blockchain</h3>
   <div class="tabs">
-    <div class="tab" data-label="Ochiq (public)"><p><b>Unauthorized</b> (Permissionless): anyone can open, read, write to the node and participate in consensus. Examples: Bitcoin, Ethereum. Sybil Protection PoW or PoS: votes are measured by computing power or leverage rather than number of heads.</p></div>
-    <div class="tab" data-label="Xususiy (private)"><p>It's fast, but there is almost no decentralization - the advantage of it being essentially an immutable journal that can be audited.</p></div>
-    <div class="tab" data-label="Konsorsium"><p>Several organizations (such as banks or universities) manage it together. The endpoints are known and identified, the consensus is often from the PBFT family. Examples: Supply chain networks based on Hyperledger Fabric.</p></div>
-    <div class="tab" data-label="Gibrid"><p>Some of the data is anchored on a private network, and some of it's hashed onto an open blockchain that combines privacy with public scrutiny.</p></div>
+    <div class="tab" data-label="Ochiq (public)"><p><b>Permissionless</b>: anyone can run a node, read, write and take part in consensus. Examples: Bitcoin, Ethereum. Protection against Sybil attacks is PoW or PoS: a vote is measured not by “head count” but by computing power or stake.</p></div>
+    <div class="tab" data-label="Xususiy (private)"><p>Managed by a single organisation: it decides who may be a node and who may read. It is fast, but there is almost no decentralisation — the main advantage is an immutable log that is convenient for auditing. Example: a company's internal audit log.</p></div>
+    <div class="tab" data-label="Konsorsium"><p>Several organisations (for example, banks or universities) manage it jointly. The nodes are known and identified, and consensus is often of the PBFT family. Examples: supply chain networks based on Hyperledger Fabric.</p></div>
+    <div class="tab" data-label="Gibrid"><p>Part of the data stays in a private network, while its hash is “anchored” to a public blockchain. Privacy and public verifiability are combined.</p></div>
   </div>
-  <div class="table-wrap"><div class="cap">Table 5.4: Comparison of species</div>
-  <table><thead><tr><th>Criterion</th><th>Opened</th><th>The Consortium</th><th>Private</th></tr></thead><tbody>
-    <tr><td>Who will participate</td><td>Any person</td><td>Selected organizations</td><td>A single organization</td></tr>
-    <tr><td>The usual consensus</td><td>PoW, PoS</td><td>PBFT, Raft (+ signature)</td><td>Raft, Paxos</td></tr>
+  <div class="table-wrap"><div class="cap">Table 5.4. Comparison of types</div>
+  <table><thead><tr><th>Criterion</th><th>Opened</th><th>Consortium</th><th>Private</th></tr></thead><tbody>
+    <tr><td>Who takes part</td><td>Anyone</td><td>Selected organisations</td><td>A single organization</td></tr>
+    <tr><td>Usual consensus</td><td>PoW, PoS</td><td>PBFT, Raft (+ signatures)</td><td>Raft, Paxos</td></tr>
     <tr><td>Speed</td><td>Low–medium</td><td>High</td><td>Highest</td></tr>
-    <tr><td>The main threat</td><td>51% attack, Sybil, smart contract bugs</td><td>Collusion , theft of keys</td><td>The insider, the central administrator</td></tr>
+    <tr><td>Main threat</td><td>51 % attack, Sybil, smart contract bugs</td><td>Collusion among participants, theft of keys</td><td>Insider, central administrator</td></tr>
   </tbody></table></div>
 
   <h3>Layered architecture</h3>
   <figure class="fig">
     <svg viewBox="0 0 640 300" role="img" aria-label="Layers of blockchain architecture">
       <g font-family="IBM Plex Sans, sans-serif" font-size="14">
-        <rect x="20" y="10" width="600" height="38" rx="8" fill="#22E3A022" stroke="#22E3A0"/><text x="40" y="34" fill="#22E3A0" font-weight="700">Layers of attachment</text><text x="250" y="34" fill="#A7B4BC">wallets, DApps, supply chains and registries</text>
-        <rect x="20" y="56" width="600" height="38" rx="8" fill="#38BDF822" stroke="#38BDF8"/><text x="40" y="80" fill="#38BDF8" font-weight="700">Contract layer</text><text x="250" y="80" fill="#A7B4BC">smart contracts, scripts, a virtual machine</text>
-        <rect x="20" y="102" width="600" height="38" rx="8" fill="#FBBF2422" stroke="#FBBF24"/><text x="40" y="126" fill="#FBBF24" font-weight="700">Coating layer</text><text x="250" y="126" fill="#A7B4BC">block reward, commission and stake</text>
-        <rect x="20" y="148" width="600" height="38" rx="8" fill="#FB718522" stroke="#FB7185"/><text x="40" y="172" fill="#FB7185" font-weight="700">The consensus layer</text><text x="250" y="172" fill="#A7B4BC">PoW, PoS, PBFT and Raft</text>
-        <rect x="20" y="194" width="600" height="38" rx="8" fill="#A78BFA22" stroke="#A78BFA"/><text x="40" y="218" fill="#A78BFA" font-weight="700">Network layer</text><text x="250" y="218" fill="#A7B4BC">P2P, gossiping, distributing and checking blocks</text>
-        <rect x="20" y="240" width="600" height="50" rx="8" fill="#5EEAD422" stroke="#5EEAD4"/><text x="40" y="270" fill="#5EEAD4" font-weight="700">Layer of data</text><text x="250" y="262" fill="#A7B4BC">the blockchain, the hash chain, the Merkle tree,</text><text x="250" y="281" fill="#A7B4BC">digital signature, time stamp</text>
+        <rect x="20" y="10" width="600" height="38" rx="8" fill="#22E3A022" stroke="#22E3A0"/><text x="40" y="34" fill="#22E3A0" font-weight="700">Application layer</text><text x="250" y="34" fill="#A7B4BC">wallets, DApps, supply chain, registries</text>
+        <rect x="20" y="56" width="600" height="38" rx="8" fill="#38BDF822" stroke="#38BDF8"/><text x="40" y="80" fill="#38BDF8" font-weight="700">Contract layer</text><text x="250" y="80" fill="#A7B4BC">smart contracts, scripts, virtual machine</text>
+        <rect x="20" y="102" width="600" height="38" rx="8" fill="#FBBF2422" stroke="#FBBF24"/><text x="40" y="126" fill="#FBBF24" font-weight="700">Incentive layer</text><text x="250" y="126" fill="#A7B4BC">block reward, fees, stake</text>
+        <rect x="20" y="148" width="600" height="38" rx="8" fill="#FB718522" stroke="#FB7185"/><text x="40" y="172" fill="#FB7185" font-weight="700">Consensus layer</text><text x="250" y="172" fill="#A7B4BC">PoW, PoS, PBFT, Raft</text>
+        <rect x="20" y="194" width="600" height="38" rx="8" fill="#A78BFA22" stroke="#A78BFA"/><text x="40" y="218" fill="#A78BFA" font-weight="700">Network layer</text><text x="250" y="218" fill="#A7B4BC">P2P, gossip, block propagation and validation</text>
+        <rect x="20" y="240" width="600" height="50" rx="8" fill="#5EEAD422" stroke="#5EEAD4"/><text x="40" y="270" fill="#5EEAD4" font-weight="700">Data layer</text><text x="250" y="262" fill="#A7B4BC">blocks, hash chain, Merkle tree,</text><text x="250" y="281" fill="#A7B4BC">digital signature, timestamp</text>
       </g>
     </svg>
-    <figcaption><b>Figure 5.1 is shown below.</b> The six-layer model of the blockchain: each layer has its own security mechanism and attack secret</figcaption>
+    <figcaption><b>Figure 5.1.</b> The six-layer model of blockchain: each layer has its own security mechanism and its own attack surface</figcaption>
   </figure>
-  <p>At the network layer , parallelism is most apparent: when a new block arrives , each node receives thousands of transaction signatures from it . <b>independent of each other</b> Verifies This task is accelerated almost linearly by the number of cores. Clients like Bitcoin Core also perform script and signature verification on multiple threads.</p>
+  <p>Parallelism is most evident at the network layer: when a new block arrives, every node checks the thousands of transaction signatures in it <b>independently of one another</b> — this task speeds up almost linearly with the number of cores. Clients such as Bitcoin Core also perform script and signature verification in several threads.</p>
 
   <div class="w-match" data-title="Situation and type of blockchain"><script type="application/json">
   [["A cryptocurrency that anyone can mine","Ochiq (public)"],["10 banks register of mutual settlements","Konsorsium"],["Internal audit journal of one plant","Xususiy (private)"],["The doctor's notes are closed, and his notebook is open.","Gibrid"]]
   </script></div>
 </section>
 
-<section class="sec" data-toc="Block and Transaction" data-sub="Topic 5.3">
-  <h2>Mechanism of operation of blocks, transactions and distributed ledger</h2>
-  <p class="lead-p">Now let's look under the hood: what is in a block, how does a transaction travel through the network and why changing one letter can change the entire chain.</p>
+<section class="sec" data-toc="Block and transaction" data-sub="Topic 5.3">
+  <h2>How blocks, transactions and the distributed ledger work</h2>
+  <p class="lead-p">Now let us look “under the hood”: what is inside a block, how a transaction travels across the network and why changing a single letter “turns the whole chain red”.</p>
 
-  <h3>The block structure</h3>
+  <h3>Block structure</h3>
   <figure class="fig">
-    <svg viewBox="0 0 660 230" role="img" aria-label="Three Linked Blocks">
+    <svg viewBox="0 0 660 230" role="img" aria-label="Three linked blocks">
       <defs><marker id="m05ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#22E3A0"/></marker></defs>
       <g font-family="JetBrains Mono, monospace" font-size="12">
-        <rect x="10" y="20" width="190" height="190" rx="10" fill="#0B1418" stroke="#22E3A0"/><text x="105" y="42" text-anchor="middle" fill="#22E3A0" font-weight="700">Block number 1</text>
-        <text x="22" y="70" fill="#A7B4BC">previous hash: 7a1c...</text><text x="22" y="92" fill="#A7B4BC">The Merkle root is 3f9e...</text><text x="22" y="114" fill="#A7B4BC">the time: 1714...</text><text x="22" y="136" fill="#A7B4BC">murakkablik</text><text x="22" y="158" fill="#A7B4BC">and nonce: 48 213</text><text x="22" y="192" fill="#FBBF24">the hash is 0000b4e2...</text>
-        <rect x="235" y="20" width="190" height="190" rx="10" fill="#0B1418" stroke="#22E3A0"/><text x="330" y="42" text-anchor="middle" fill="#22E3A0" font-weight="700">Block N is</text>
-        <text x="247" y="70" fill="#FBBF24">previous hash: 0000b4e2...</text><text x="247" y="92" fill="#A7B4BC">The Merkle root is c051...</text><text x="247" y="114" fill="#A7B4BC">the time: 1714...</text><text x="247" y="136" fill="#A7B4BC">murakkablik</text><text x="247" y="158" fill="#A7B4BC">and nonce: 9 917</text><text x="247" y="192" fill="#38BDF8">the hash is 00059fc9...</text>
+        <rect x="10" y="20" width="190" height="190" rx="10" fill="#0B1418" stroke="#22E3A0"/><text x="105" y="42" text-anchor="middle" fill="#22E3A0" font-weight="700">Block N-1</text>
+        <text x="22" y="70" fill="#A7B4BC">previous hash: 7a1c…</text><text x="22" y="92" fill="#A7B4BC">Merkle root: 3f9e…</text><text x="22" y="114" fill="#A7B4BC">time: 1714…</text><text x="22" y="136" fill="#A7B4BC">murakkablik</text><text x="22" y="158" fill="#A7B4BC">nonce: 48 213</text><text x="22" y="192" fill="#FBBF24">hash: 0000b4e2…</text>
+        <rect x="235" y="20" width="190" height="190" rx="10" fill="#0B1418" stroke="#22E3A0"/><text x="330" y="42" text-anchor="middle" fill="#22E3A0" font-weight="700">Block N</text>
+        <text x="247" y="70" fill="#FBBF24">previous hash: 0000b4e2…</text><text x="247" y="92" fill="#A7B4BC">Merkle root: c051…</text><text x="247" y="114" fill="#A7B4BC">time: 1714…</text><text x="247" y="136" fill="#A7B4BC">murakkablik</text><text x="247" y="158" fill="#A7B4BC">nonce: 9 917</text><text x="247" y="192" fill="#38BDF8">hash: 00059fc9…</text>
         <rect x="460" y="20" width="190" height="190" rx="10" fill="#0B1418" stroke="#22E3A0"/><text x="555" y="42" text-anchor="middle" fill="#22E3A0" font-weight="700">Block N+1</text>
-        <text x="472" y="70" fill="#38BDF8">the previous hash was 00059fc9...</text><text x="472" y="92" fill="#A7B4BC">The Merkle root is 8d27...</text><text x="472" y="114" fill="#A7B4BC">the time: 1714...</text><text x="472" y="136" fill="#A7B4BC">murakkablik</text><text x="472" y="158" fill="#A7B4BC">and nonce: 218</text><text x="472" y="192" fill="#A7B4BC">hash: 00042eaa... is the name of this file</text>
+        <text x="472" y="70" fill="#38BDF8">previous hash: 00059fc9…</text><text x="472" y="92" fill="#A7B4BC">Merkle root: 8d27…</text><text x="472" y="114" fill="#A7B4BC">time: 1714…</text><text x="472" y="136" fill="#A7B4BC">murakkablik</text><text x="472" y="158" fill="#A7B4BC">nonce: 218</text><text x="472" y="192" fill="#A7B4BC">hash: 00042eaa…</text>
         <line x1="200" y1="188" x2="233" y2="70" stroke="#22E3A0" stroke-width="2" marker-end="url(#m05ar)"/>
         <line x1="425" y1="188" x2="458" y2="70" stroke="#22E3A0" stroke-width="2" marker-end="url(#m05ar)"/>
       </g>
     </svg>
-    <figcaption><b>Figure 5.2 is shown below.</b> Each block header contains the hash of the previous block , so blocks form a chain</figcaption>
+    <figcaption><b>Figure 5.2.</b> Each block header holds the hash of the previous block — that is why the blocks form a “chain”</figcaption>
   </figure>
-  <div class="table-wrap"><div class="cap">Table 5.5 Bitcoin block header fields (total of 80 bytes)</div>
+  <div class="table-wrap"><div class="cap">Table 5.5. Bitcoin block header fields (80 bytes in total)</div>
   <table><thead><tr><th>Field</th><th>Size</th><th>Purpose</th></tr></thead><tbody>
-    <tr><td>Version</td><td>4 bytes</td><td>What policy set was used</td></tr>
-    <tr><td>Previous block cache</td><td>32 bytes</td><td>Link in the chain Integrity of history</td></tr>
-    <tr><td>Mercury root</td><td>32 bytes</td><td>The unique fingerprint of all transactions in a block</td></tr>
-    <tr><td>Timestamp</td><td>4 bytes</td><td>Estimated time of block creation</td></tr>
-    <tr><td>Intended complexity (bits)</td><td>4 bytes</td><td>How small the hash should be</td></tr>
-    <tr><td>The Nonce</td><td>4 bytes</td><td>Number to be selected by the excavator</td></tr>
+    <tr><td>Version</td><td>4 bytes</td><td>Which set of rules was used</td></tr>
+    <tr><td>Previous block hash</td><td>32 bytes</td><td>The chain link — integrity of the history</td></tr>
+    <tr><td>Merkle root</td><td>32 bytes</td><td>A single “fingerprint” of all the transactions in the block</td></tr>
+    <tr><td>Timestamp</td><td>4 bytes</td><td>Approximate time the block was created</td></tr>
+    <tr><td>Difficulty target (bits)</td><td>4 bytes</td><td>How “small” the hash must be</td></tr>
+    <tr><td>Nonce</td><td>4 bytes</td><td>The number chosen by the miner</td></tr>
   </tbody></table></div>
-  <p>Bitcoin headers <b>two times SHA-256</b> The complexity is reset every 2016 blocks, so the average block time is about 10 minutes no matter how many miners join the network.</p>
+  <p>Bitcoin hashes the header with <b>double SHA-256</b> and requires the result to be less than the target value. The difficulty is readjusted every 2016 blocks, so that the average block time stays at about 10 minutes — however many miners join the network.</p>
 
-  <h3>Build your own hash chain</h3>
-  <p>The Python <code>hashlib</code> The code below links the three "blocks" into a chain. Run it, then change the sum in block 2 from 5 to 50 and see which hashes have changed.</p>
-  <div class="w-py" id="py-1" data-title="Hash string: one number changes everything" data-desc="It takes 515 seconds to load Python on the first run.">
+  <h3>Build a hash chain yourself</h3>
+  <p>Python's <code>hashlib</code> module works in the browser too. The code below links three “blocks” into a chain. Run it, then change the amount in block 2 from 5 to 50 and watch which hashes change.</p>
+  <div class="w-py" id="py-1" data-title="Hash chain: one digit changes everything" data-desc="On the first run Python takes 5–15 seconds to load.">
   <script type="text/plain" class="kod">
 import hashlib
 
@@ -814,8 +814,8 @@ for i, data in enumerate(bloklar, 1):
     oldingi = h
   </script></div>
 
-  <h3>Interactive block researcher</h3>
-  <p>The hash of each block in the chain below <code>SHA-256(raqam + oldingi xesh + ma’lumot + nonce)</code> is calculated as a block. <b>not suitable</b>, if the hash <code>000</code> If the hash space in block 2 starts with , and the previous hash area is actually equal to the previous block's hash. Change the text in block 2. What happens? Then try using Crawl buttons to break the chain and count the number of attempts.</p>
+  <h3>Interactive block explorer</h3>
+  <p>In the chain below the hash of each block is calculated as <code>SHA-256(number + previous hash + data + nonce)</code>. A block is <b>valid</b> if its hash starts with <code>000</code> and the previous hash field really equals the hash of the previous block. Change the text in block 2 — what happens? Then try to “repair” the chain with the “Mine” buttons and count the number of attempts.</p>
   <div class="card" id="m05-bx">
     <style>
       #m05-bx .m05-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
@@ -832,7 +832,7 @@ for i, data in enumerate(bloklar, 1):
       #m05-bx .m05-bar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
     </style>
     <h4 style="margin-top:0">:ik-kubik: Block explorer (difficulty: «000»)</h4>
-    <div class="m05-bar"><button type="button" class="btn sm primary m05-all">Recovering all</button><button type="button" class="btn sm m05-reset">Original state</button></div>
+    <div class="m05-bar"><button type="button" class="btn sm primary m05-all">Re-mine everything</button><button type="button" class="btn sm m05-reset">Original state</button></div>
     <div class="m05-row"></div>
     <div class="m05-log"></div>
   </div>
@@ -875,24 +875,24 @@ for i, data in enumerate(bloklar, 1):
     init();
   })();
   </script>
-  <div class="callout warn"><span class="ct">Attention</span><p>You've got your chain set up on your computer in an instant, because the complexity is only 3 zeros (average of 4096 attempts). In a real Bitcoin network, for every block, all the miners around the world work together to compute a huge number of hashes, and you have to add new blocks faster than that. That's the cost of changing history.</p></div>
+  <div class="callout warn"><span class="ct">Attention</span><p>You “repaired” your chain on your own computer in an instant, because the difficulty is just 3 zeros (4096 attempts on average). In the real Bitcoin network the miners of the whole world together compute an enormous number of hashes for a single block, and you would also have to add new blocks faster than they do. That is exactly where the price of changing history lies.</p></div>
 
   <h3>The life cycle of a transaction</h3>
   <ol class="steps">
-    <li><div class="st-title">Create and sign</div><p>The user ' s wallet completes the transaction and <b>private key</b> In Bitcoin and Ethereum, it's the ECDSA on the secp256k1 curve; in Bitcoin, there are also Schnorr signatures.</p></li>
-    <li><div class="st-title">Distribution (gossip)</div><p>A transaction is sent to neighboring nodes, which in turn sends it to their neighbors.</p></li>
-    <li><div class="st-title">Check and mempool</div><p>Each node independently checks whether the signature is valid, whether there's enough funds, and if it hasn't been used before.</p></li>
-    <li><div class="st-title">Add to block</div><p>The miner (or validator) selects transactions from the mempool (usually high commission), calculates the Merkle root, and constructs a block candidate.</p></li>
-    <li><div class="st-title">The consensus</div><p>In PoW, miners look for a matching nonce; the first block they find is distributed to the network.</p></li>
-    <li><div class="st-title">Acceptance and Confirmation</div><p>Each subsequent block is another confirmation, and for large sums of money, multiple confirmations are typically required.</p></li>
+    <li><div class="st-title">Creation and signing</div><p>The user's wallet builds the transaction and signs it with the <b>private key</b> (ECDSA on the secp256k1 curve in Bitcoin and Ethereum; Bitcoin also has Schnorr signatures). The signature is proof that “it was the owner who sent this money”.</p></li>
+    <li><div class="st-title">Propagation (gossip)</div><p>The transaction is sent to neighbouring nodes, and they send it to their neighbours. Within a few seconds it reaches most of the network — a distributed model based on message passing.</p></li>
+    <li><div class="st-title">Verification and the mempool</div><p>Every node checks independently: is the signature correct, are there enough funds, has it not been spent before. A valid transaction goes into the mempool.</p></li>
+    <li><div class="st-title">Inclusion in a block</div><p>A miner (or validator) selects transactions from the mempool (usually those with higher fees), calculates the Merkle root and builds a candidate block.</p></li>
+    <li><div class="st-title">Consensus</div><p>In PoW miners search for a suitable nonce; the first to find one broadcasts the block to the network.</p></li>
+    <li><div class="st-title">Acceptance and confirmations</div><p>Nodes verify the block and append it to the end of the chain. Each subsequent block is one more “confirmation”. For large amounts people usually wait for several confirmations.</p></li>
   </ol>
-  <div class="w-order" data-title="Order the transaction path"><script type="application/json">
+  <div class="w-order" data-title="Put the path of a transaction in order"><script type="application/json">
   ["The wallet signs the transaction with a private key","Transaction is distributed on a P2P network","Tugun checks signature and balance, then adds to mempool","The excavator selects transactions and calculates the Merkle root","The excavator finds a matching nonce and distributes the block","Tugun checks the block and adds it to the chain"]
   </script></div>
 
   <h3>Merkle tree</h3>
-  <p>There could be thousands of transactions in a block, but there's only one 32-bit transaction in the header. <b>root hash</b> The root is obtained by hashing each transaction, then combining the hashes in pairs and re-hashing them, repeating the last one if it's an odd number. <b>independent of each other</b> is parallel to each plane.</p>
-  <div class="w-py" id="py-2" data-title="Task 1. the Merkle root" data-stdin="4\ntx1\ntx2\ntx3\ntx4" data-rows="14" data-desc="n on the first line, then n transaction texts. Each leaf is the hex form of SHA-256(text); a pair hash is SHA-256(left_hex + right_hex). If a level has an odd number, the last element is duplicated. Print the first 16 characters of the root hash.">
+  <p>A block may contain thousands of transactions, but the header holds just a single 32-byte <b>root hash</b> of them. The root is obtained as follows: each transaction is hashed, then the hashes are combined in pairs and hashed again; if the number is odd, the last one is duplicated (the Bitcoin rule). The pairs on one level are <b>independent of one another</b> — so each level is computed in parallel.</p>
+  <div class="w-py" id="py-2" data-title="Task 1. The Merkle root" data-stdin="4\ntx1\ntx2\ntx3\ntx4" data-rows="14" data-desc="n on the first line, then n transaction texts. Each leaf is the hex form of SHA-256(text); a pair hash is SHA-256(left_hex + right_hex). If a level has an odd number, the last element is duplicated. Print the first 16 characters of the root hash.">
   <script type="text/plain" class="kod">
 import hashlib
 
@@ -921,7 +921,7 @@ while len(sath) > 1:
 print(sath[0][:16])
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="Task 2: Chain links" data-stdin="3\nAli Vali 5\nVali Gul 2\nGul Ali 1" data-rows="12" data-desc="n and the data of n blocks are given. The initial “previous hash” is 64 «0» characters. The hash of each block: SHA-256(previous_hash + data). For each block print «i hash12» (the first 12 characters of the hash).">
+  <div class="w-py" id="py-3" data-title="Task 2. Chain hashes" data-stdin="3\nAli Vali 5\nVali Gul 2\nGul Ali 1" data-rows="12" data-desc="n and the data of n blocks are given. The initial “previous hash” is 64 «0» characters. The hash of each block: SHA-256(previous_hash + data). For each block print «i hash12» (the first 12 characters of the hash).">
   <script type="text/plain" class="kod">
 import hashlib
 n = int(input())
@@ -941,12 +941,12 @@ for i in range(1, n + 1):
   </script></div>
 </section>
 
-<section class="sec" data-toc="Security and Prospects" data-sub="Topic 5.4">
-  <h2>Security features, applications and development prospects of blockchain technology</h2>
-  <p class="lead-p">Blockchain security rests on three pillars: <b>and cryptography</b> (check and signature), <b>distributed</b> (multiple copies) and <b>economic incentives</b> Each column has a weak point.</p>
+<section class="sec" data-toc="Security and prospects" data-sub="Topic 5.4">
+  <h2>Security properties, applications and development prospects of blockchain technology</h2>
+  <p class="lead-p">Blockchain security rests on three pillars: <b>cryptography</b> (hashes and signatures), <b>distribution</b> (many copies) and <b>economic incentives</b> (an attack being less profitable). Each pillar has its own weak point.</p>
 
-  <h3>Mining Parallel computing race</h3>
-  <p>Digging PoW Searching for a matching nonce Blindly. Each attempt is independent of the others, so the task ideally parallels: <code>W</code> The first block is a sequence of blocks, where each worker takes turns dividing the nonce (1st: 0, W, 2W, ...; 2nd: 1, W+1, ...). But building the block template, recalculating the Merkle root and distributing the found block are consecutive. <code>S(W) = 1 / (s + (1 − s)/W)</code>, where <code>s</code> The fraction of the sequence.</p>
+  <h3>Mining as a parallel computing race</h3>
+  <p>PoW mining is a “blind” search for a suitable nonce. Each attempt is independent of the others, so the task parallelises ideally: <code>W</code> workers take turns dividing the nonces among themselves (worker 1: 0, W, 2W, …; worker 2: 1, W+1, …). But building the block template, recalculating the Merkle root and broadcasting the found block are the sequential part. Amdahl's law: <code>S(W) = 1 / (s + (1 − s)/W)</code>, where <code>s</code> is the fraction of the sequential part.</p>
   <div class="card" id="m05-pm">
     <style>
       #m05-pm .m05-ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:10px;font-size:.88rem}
@@ -960,14 +960,14 @@ for i in range(1, n + 1):
     </style>
     <h4 style="margin-top:0">:ik-tez: Parallel mining race</h4>
     <div class="m05-ctl">
-      <label>The block data <input type="text" class="m05-d" value="blok-7"></label>
+      <label>Block data <input type="text" class="m05-d" value="blok-7"></label>
       <label>Workers W <select class="m05-W"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>
-      <label>Nulls <select class="m05-z"><option>2</option><option selected>3</option><option>4</option></select></label>
-      <label>Sequential part s <select class="m05-s"><option value="0">0 %</option><option value="0.05" selected>5 %</option><option value="0.1">10 %</option><option value="0.25">25 %</option></select></label>
+      <label>Zeros <select class="m05-z"><option>2</option><option selected>3</option><option>4</option></select></label>
+      <label>Sequential fraction s <select class="m05-s"><option value="0">0 %</option><option value="0.05" selected>5 %</option><option value="0.1">10 %</option><option value="0.25">25 %</option></select></label>
       <button type="button" class="btn sm primary m05-go">Start mining</button>
     </div>
     <div class="m05-ws"></div>
-    <div class="m05-out">Select the settings and click Start Mining.</div>
+    <div class="m05-out">Choose the parameters and press the “Start mining” button.</div>
   </div>
   <script>
   (function(){
@@ -986,29 +986,29 @@ for i in range(1, n + 1):
     });
   })();
   </script>
-  <div class="w-trials" data-title="Experience in the race"><script type="application/json">
+  <div class="w-trials" data-title="Experiment in the race"><script type="application/json">
   [{"t":"Doubling the number of employees","task":"<p>«blok-7», 3 ta nol, s = 0 %. W = 4 va W = 8 bilan ishga tushiring.</p>","predict":{"q":"How does the number of parallel steps change?","o":["Reduces by about half","O‘zgarmaydi","Doubles","Nolga tushadi"],"a":0},"result":"It goes from 2,480 steps to about 1,240 steps.","why":"Nonce search independent attempts, so the work is divided proportionally to the number of workers."},
    {"t":"Sequential part effect","task":"<p>W = 16, s = 25 % ni tanlang.</p>","predict":{"q":"What is the exponential acceleration?","o":["3,4 marta atrofida","16 marta","25 marta","1 marta"],"a":0},"result":"1 / (0,25 + 0,75/16) ≈ 3,37 marta.","why":"Ketma-ket qism (blok shabloni, tarqatish) parallellashmaydi va tezlanishni 1/s = 4 marta bilan cheklaydi."},
    {"t":"Murakkablikni oshirish","task":"<p>Multiply the number of zeros by 3 to 4.</p>","predict":{"q":"How does the average number of attempts change?","o":["It ' s about 16 times .","2 baravar oshadi","O‘zgarmaydi","4 baravar kamayadi"],"a":0},"result":"Each additional hex reduces the probability of zero by 16.","why":"Bitta hex belgisi 16 ta qiymat oladi; «0» chiqish ehtimoli 1/16."}]
   </script></div>
-  <div class="callout tip"><span class="ct">GPU and ASIC</span><p>The history of Bitcoin mining is the evolution of parallel computing itself: first a simple CPU, then GPUs with thousands of cores, then FPGAs, and finally specialized ASIC chips that only compute SHA-256. The same GPU parallelism is also used to select passwords so that deliberately slower bcrypt or Argon2 hash functions are used to store the password (these make a single attempt expensive and memory-intensive, reducing the advantage of the GPU).</p></div>
+  <div class="callout tip"><span class="ct">GPU and ASIC</span><p>The history of Bitcoin mining is the evolution of parallel computing itself: first ordinary CPUs, then GPUs with thousands of cores, then FPGAs and finally specialised ASIC chips that compute nothing but SHA-256. The same GPU parallelism is also used for guessing passwords — that is why deliberately “slow” hash functions, bcrypt or Argon2, are used to store passwords (they make each attempt expensive and, by requiring memory, reduce the GPU's advantage).</p></div>
 
-  <h3>Security features and attacks</h3>
-  <div class="table-wrap"><div class="cap">Table 5.6 - Main attacks and defense mechanisms</div>
-  <table><thead><tr><th>Attack</th><th>Essence</th><th>Protect / restrict</th></tr></thead><tbody>
-    <tr><td>51 % hujum</td><td>Build an alternative chain and cancel transactions by taking a majority of the computing power (or collateral)</td><td>Larger and distributed excavator pools, more confirmation waiting; smaller networks more vulnerable</td></tr>
-    <tr><td>Double spend</td><td>Sending the same funds to two places and then canceling one</td><td>Increase the number of confirmations (Nakamoto count is lower)</td></tr>
-    <tr><td>The Sybil attack</td><td>Unlock multiple fake nodes and capture the votes</td><td>A vote is measured by work or wager, not the number of nodes</td></tr>
-    <tr><td>This is an Eclipse attack</td><td>Connecting the victim node only to the attacker nodes, and then disabling it</td><td>Limit the number of connections from multiple sources</td></tr>
-    <tr><td>Weakness of the smart contract</td><td>Stealing funds through a code error (e.g., reentry reentrancy)</td><td>Code audits, formal verification and tested libraries</td></tr>
-    <tr><td>Theft of private key</td><td>Phishing, malware, and a stock market breach</td><td>Appliance wallet, multi-signature and separate key storage</td></tr>
+  <h3>Security properties and attacks</h3>
+  <div class="table-wrap"><div class="cap">Table 5.6. Main attacks and protection mechanisms</div>
+  <table><thead><tr><th>Attack</th><th>Essence</th><th>Protection / limitation</th></tr></thead><tbody>
+    <tr><td>51 % hujum</td><td>Gaining the majority of computing power (or stake), building an alternative chain and reversing transactions</td><td>A large and distributed pool of miners, waiting for more confirmations; small networks are more vulnerable</td></tr>
+    <tr><td>Double spending (double spend)</td><td>Sending the same funds to two places and later getting one of them cancelled</td><td>Increasing the number of confirmations (Nakamoto's calculation below)</td></tr>
+    <tr><td>Sybil attack</td><td>Creating many fake nodes and seizing the votes</td><td>Votes are measured not by the number of nodes but by work or stake</td></tr>
+    <tr><td>Eclipse attack</td><td>Connecting the victim node only to the attacker's nodes so as to “blind” it</td><td>Connections from diverse sources, limiting the number of connections</td></tr>
+    <tr><td>Smart contract vulnerability</td><td>Stealing funds through a code bug (for example, reentrancy)</td><td>Code audit, formal verification, well-tested libraries</td></tr>
+    <tr><td>Theft of the private key</td><td>Phishing, malware, exchange breaches</td><td>Hardware wallet, multi-signature, keeping keys separately</td></tr>
   </tbody></table></div>
-  <div class="callout bad"><span class="ct">The DAO, 2016</span><p>Using a reentrancy vulnerability in The DAO investment contract on Ethereum, the attacker was able to unlock approximately 3.6 million ETH.The majority of the community supported the hard fork that would restore history, while those who disagreed continued the old chain under the name Ethereum Classic. the blockchain registry was not corrupted error <b>contract code</b> It was.</p></div>
+  <div class="callout bad"><span class="ct">Real case: The DAO, 2016</span><p>By exploiting a reentrancy vulnerability in The DAO investment contract on Ethereum, an attacker drained about 3.6 million ETH. The majority of the community supported a hard fork that “rolled back” history, while those who disagreed continued the old chain under the name Ethereum Classic. The lesson: the blockchain ledger was not broken — the bug was <b>in the contract code</b>.</p></div>
 
-  <h3>Probability of an attack: Nakamoto formula</h3>
-  <p>Share of attacker power in a Bitcoin article <code>q</code> and the share of halal knots <code>p = 1 − q</code> is a merchant <code>z</code> The number of blocks that an attacker can dig at this time is governed by the Poisson distribution (λ = z·q/p):</p>
+  <h3>Probability of an attack: Nakamoto's formula</h3>
+  <p>The Bitcoin paper calculates the probability that the attacker still catches up after a merchant has waited for <code>z</code> confirmations, when the attacker's share of power is <code>q</code> and the share of honest nodes is <code>p = 1 − q</code>. The number of blocks the attacker can mine during this time follows a Poisson distribution (λ = z·q/p):</p>
   <pre class="code"><span class="code-cap">Nakamoto formula</span>P = 1 − Σ<sub>k=0..z</sub> (λ<sup>and k</sup> and e<sup>−λ</sup> / k!) · (1 − (q/p)<sup>z−k</sup>), P = 1 when q ≥ p</pre>
-  <div class="w-py" id="py-4" data-title="Task 3: Probability of an attacker reaching" data-stdin="0.1\n6" data-rows="14" data-desc="Input: q (a fraction) and z (an integer). Print P by the Nakamoto formula with 4 decimal places: print(f&quot;{P:.4f}&quot;). If q ≥ 0.5, then 1.0000.">
+  <div class="w-py" id="py-4" data-title="Task 3. Probability that the attacker catches up" data-stdin="0.1\n6" data-rows="14" data-desc="Input: q (a fraction) and z (an integer). Print P by the Nakamoto formula with 4 decimal places: print(f&quot;{P:.4f}&quot;). If q ≥ 0.5, then 1.0000.">
   <script type="text/plain" class="kod">
 import math
 q = float(input())
@@ -1032,9 +1032,9 @@ else:
         P -= puasson * (1 - (q / p) ** (z - k))
 print(f"{P:.4f}")
   </script></div>
-  <p>What this means is that if an attacker has 10 percent of the power, there's not a one-in-a-thousand chance they can get through six validations. <b>distributed</b> It's also dependent.</p>
+  <p>What the results mean: if the attacker has 10 % of the power, the probability of catching up after 6 confirmations is less than even one in a thousand. But with 45 % of the power even 10 confirmations are not enough. Security depends both on the number of confirmations and on how <b>distributed</b> the network is.</p>
 
-  <h3>Areas of application</h3>
+  <h3>Areas of use</h3>
   <div class="hayot">
     <div><span class="e">:ik-hujjat:</span><b>Diplomas and certificates</b>The hash of a diploma file is written to a registry — an employer checks for forgery instantly, while the file stays private.</div>
     <div><span class="e">:ik-quti:</span><b>Supply chain</b>A batch of cotton or medicine from the field to the shop: every stage is tracked by a signed record.</div>
@@ -1043,38 +1043,38 @@ print(f"{P:.4f}")
     <div><span class="e">:ik-qalqon:</span><b>Cybersecurity</b>Guaranteeing log integrity: hashes of SIEM records are written to a chain, so an attacker cannot erase their traces.</div>
     <div><span class="e">:ik-kalit:</span><b>Digital identity</b>Decentralized identifiers (DID) and verifiable credentials.</div>
   </div>
-  <p>Uzbekistan has also passed legislation regulating the circulation of crypto-assets and blockchain technology since 2018, but as an engineer, always ask yourself: <b>Is blockchain really necessary for this?</b> A simple signed and backed-up database is cheaper and faster if all participants trust the same organization.</p>
+  <p>In Uzbekistan too, documents on the legal regulation of crypto-asset circulation and blockchain technologies have been adopted since 2018. But as an engineer, always ask: <b>does this problem really need a blockchain?</b> If all participants trust one organisation, an ordinary signed and backed-up database is cheaper and faster.</p>
 
   <h3>Development prospects and problems</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">:ik-osish: Scaling</h4><p>Open blockchains perform a limited number of transactions. Solutions: Layer 2 (Lightning, rollups), sharding (the classical idea of distributed computing is to divide the ledger into parallel parts).</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-ogoh: Quantum threat</h4><p>The Shore algorithm can break ECDSA signatures on a sufficiently large quantum computer; the Grover algorithm accelerates hashing quadratically.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-quyosh: Energy</h4><p>PoW uses a lot of electricity, and when Ethereum switched to PoS it was announced that its power consumption had dropped by several orders of magnitude.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-qulf: Privacy</h4><p>Zero-knowledge proofs: Proofing the correctness of data without opening it. They are hard to compute, so they're accelerated by GPU and parallel computation.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-osish: Scaling</h4><p>Public blockchains process a limited number of transactions per second. The solutions: a second layer (Layer 2 — Lightning, rollups) and sharding (splitting the ledger into parallel parts — a classic idea of distributed computing).</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-ogoh: Quantum threat</h4><p>Shor's algorithm could break ECDSA signatures on a large enough quantum computer; Grover's algorithm speeds up hash search quadratically. The answer is plans for migrating to post-quantum signature algorithms.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-quyosh: Energy</h4><p>PoW consumes a great deal of electricity. After Ethereum moved to PoS, its energy consumption was reported to have fallen by several orders of magnitude.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qulf: Privacy</h4><p>Zero-knowledge proofs: proving that information is correct without revealing it. Computing them is heavy, so it is accelerated with GPUs and parallel computing.</p></div>
   </div>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Misconception</th><th>In fact</th></tr></thead><tbody>
-    <tr><td>Blockchain is equal to Bitcoin</td><td>Bitcoin is the first application on a blockchain, and there are both public-private and consortium versions of it.</td></tr>
-    <tr><td>The data on the blockchain is correct</td><td>Block chain write-only <b>has not changed since</b> If the input is false, then it's always false.</td></tr>
-    <tr><td>Bitcoin is anonymous</td><td>Pseudonym: All transactions are open, addresses can be identified by analysis.</td></tr>
-    <tr><td>Same as hash encryption</td><td>The hash is one-sided, keyless and irreversible.</td></tr>
-    <tr><td>The more miners, the faster blocks are made</td><td>Complexity increases automatically The average block time is saved, but the security is increased.</td></tr>
-    <tr><td>More cores Unlimited speed</td><td>The sequential part (sort, distribute) limits the acceleration by Amdal's law.</td></tr>
+    <tr><td>“Blockchain = Bitcoin”</td><td>Bitcoin is the first application of blockchain. Blockchain is a general technology, and private and consortium types also exist.</td></tr>
+    <tr><td>“Data written to a blockchain is correct”</td><td>Blockchain guarantees only that a record <b>has not changed afterwards</b>. If something false is entered, it remains an immutable falsehood too (the “oracle problem”).</td></tr>
+    <tr><td>“Bitcoin is anonymous”</td><td>It is pseudonymous: all transactions are public, and a person can be identified by analysing addresses.</td></tr>
+    <tr><td>“A hash is the same as encryption”</td><td>A hash is one-way, keyless and irreversible. Encryption is reversible (with a key).</td></tr>
+    <tr><td>“The more miners there are, the faster the blocks”</td><td>The difficulty rises automatically — the average block time is preserved, only security increases.</td></tr>
+    <tr><td>“More cores means unlimited speed”</td><td>The sequential part (ordering, propagation) limits the speedup according to Amdahl's law.</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>Blockchain = hash chain + multiple copies + consensus. Records are only added together.</li>
-    <li>It was founded in 1979 by Merckle , and has since been acquired by HaberStornetta (1991), Hashcash (1997), Bitcoin (2008/2009), Ethereum (2015), The Merge (2022).</li>
-    <li>Types: open, private, consortium and hybrid; layers are information, networking, consensus, incentives, contracts and apps.</li>
-    <li>Header: version, previous hash, Merkle root, time, complexity, nonce. If one letter changes then all subsequent blocks are invalid.</li>
-    <li>The excavation is ideally parallel, but the sequential part gives Amdal's boundary.</li>
-    <li>Top threats: 51%, double spending, Sybil, eclipse, smart contract bugs and theft of keys.</li>
+    <li>Blockchain = hash chain + many copies + consensus. Records are only appended.</li>
+    <li>History: Merkle (1979), Haber–Stornetta (1991), Hashcash (1997), Bitcoin (2008/2009), Ethereum (2015), The Merge (2022).</li>
+    <li>Types: public, private, consortium, hybrid. Layers: data, network, consensus, incentive, contract, application.</li>
+    <li>Header: version, previous hash, Merkle root, time, difficulty, nonce. If one letter changes, all subsequent blocks become invalid.</li>
+    <li>Mining parallelises ideally, but the sequential part imposes the Amdahl limit.</li>
+    <li>Main threats: 51 %, double spending, Sybil, eclipse, smart contract bugs, key theft.</li>
   </ol></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"The Merkle root is dependent on all transactions in the block.","a":true,"e":"When one transaction changes, all of its hashes from the root to the leaf change."},
@@ -1088,7 +1088,7 @@ print(f"{P:.4f}")
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 5"><script type="application/json">
-  [{"q":"What is the area that connects blockchains to a chain?","o":["Previous block cache","Nonce","Timestamp","Version"],"a":0,"e":"Each header keeps the previous block's hash."},
+  [{"q":"What is the area that connects blockchains to a chain?","o":["Previous block hash","Nonce","Timestamp","Version"],"a":0,"e":"Each header keeps the previous block's hash."},
    {"q":"In what year was the Bitcoin article published?","o":["2008","2009","1991","2015"],"a":0,"e":"The article was written in 2008, the genesis block on January 3, 2009."},
    {"q":"What is the most typical consensus family for a consortium blockchain?","o":["BFT protocols such as PBFT","Faqat PoW","Konsensus yo‘q","Open by voting head count only"],"a":0,"e":"The logons are known and identified, which is why BFT protocols are effective."},
    {"q":"If there are 5 transactions in the Merkle tree, how many pairs will be hashed on the first level (as per Bitcoin's rule)?","o":["3 ta","2 ta","5 ta","4 ta"],"a":0,"e":"5 odd repeats the last one: 6 elements, 3 pairs."},
@@ -1104,46 +1104,46 @@ print(f"{P:.4f}")
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Define a blockchain and distinguish it from a simple database.</summary><p>A join-only directory of hashed blocks that is replicated across multiple nodes, updated by consensus. In a simple database, a single administrator can change the record and this may go unnoticed.</p></details>
-    <details class="qa"><summary>Name the key historical ideas that led to blockchain.</summary><p>The Merkle tree (1979), the timestamp chain in NewsStorm (1991), Hashcash proving a case (1997), and Nakamoto ' s article on Bitcoin (2008).</p></details>
-    <details class="qa"><summary>What is the double-spending problem, and how does it work?</summary><p>Spending digital money in two places, solved by a single public order of all transactions and the cost of rewriting history (PoW/PoS).</p></details>
-    <details class="qa"><summary>What is the difference between public, private and consortium blockchains?</summary><p>Who can participate, type of consensus, speed and key threats: open all, PoW/PoS; consortium selected organizations, BFT; private single organization.</p></details>
-    <details class="qa"><summary>What are the fields in a block header and what is their function?</summary><p>Version, the previous block hash (chain), the Merkle root (transaction integrity), the timestamp, the purpose of complexity, the nonce (PoW).</p></details>
-    <details class="qa"><summary>Why is the Merkle tree necessary, and how does it parallelise?</summary><p>It aggregates multiple transactions into a single root hash, and allows you to verify that one transaction exists in the block with a short proof. Pairs on the same level are independent, so each level is hashed in parallel.</p></details>
-    <details class="qa"><summary>What is Amdahl's law limitation for parallelising the PoW excavation?</summary><p>Nonce searching is ideally parallel, but building a block template, spreading the sequential part s, etc., limits the acceleration to 1/s.</p></details>
-    <details class="qa"><summary>What does a 51% attack allow and what doesn't it?</summary><p>Canceling your own transactions (double spending) allows you to block other people's transactions; but it doesn't allow you to forge someone else's signature and steal their money.</p></details>
-    <details class="qa"><summary>Name three areas of application for blockchain, and the security benefits in each.</summary><p>Register of diplomas (forgery detection), supply chain (tracking arrivals and departures), log integrity (the attacker cannot erase the traces).</p></details>
-    <details class="qa"><summary>What are the key challenges in blockchain development?</summary><p>Scaling, power of attorney (PoW), quantum computer threats, privacy and smart contract security.</p></details>
+    <details class="qa"><summary>Define blockchain and distinguish it from an ordinary database.</summary><p>An append-only ledger of hash-linked blocks, replicated on many nodes and updated by consensus. In an ordinary database a single administrator can change a record, and this may go unnoticed.</p></details>
+    <details class="qa"><summary>Name the main historical ideas that led to blockchain.</summary><p>The Merkle tree (1979), the Haber–Stornetta timestamp chain (1991), Hashcash proof of work (1997), Nakamoto's Bitcoin paper (2008).</p></details>
+    <details class="qa"><summary>What is the double-spending problem and how is it solved?</summary><p>Spending a digital “coin” in two places. It is solved by a single public ordering of all transactions and by the high cost of rewriting history (PoW/PoS).</p></details>
+    <details class="qa"><summary>What is the difference between public, private and consortium blockchains?</summary><p>In who can take part, the type of consensus, speed and the main threats: public — everyone, PoW/PoS; consortium — selected organisations, BFT; private — one organisation.</p></details>
+    <details class="qa"><summary>Which fields are in a block header and what are they for?</summary><p>Version, previous block hash (the chain), Merkle root (integrity of transactions), timestamp, difficulty target, nonce (PoW).</p></details>
+    <details class="qa"><summary>What is the Merkle tree needed for and how is it parallelised?</summary><p>It combines many transactions into a single root hash and makes it possible to check with a short proof that one transaction is in the block. The pairs on one level are independent, so each level is hashed in parallel.</p></details>
+    <details class="qa"><summary>What limitation does Amdahl's law place on parallelising PoW mining?</summary><p>The nonce search is ideally parallel, but the sequential part s, such as building the block template and broadcasting, limits the speedup to 1/s.</p></details>
+    <details class="qa"><summary>What does a 51 % attack make possible and what does it not?</summary><p>It makes it possible to reverse one's own transactions (double spending) and to block other people's transactions; but it does not make it possible to forge others' signatures and steal their money.</p></details>
+    <details class="qa"><summary>Name three areas where blockchain is applied and the security benefit in each.</summary><p>Diploma registry (detecting forgery), supply chain (tracing origin), log integrity (an attacker cannot erase their traces).</p></details>
+    <details class="qa"><summary>What are the main problems in the development of blockchain?</summary><p>Scaling, energy consumption (PoW), the threat of quantum computers, privacy and smart contract security.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program (6 hours): <b>Designed computing systems, their architecture and principles of operation</b>.</p>
-  <p>Link to this talk: Analyze the blockchain solution as a distributed system in your industry of choice: (1) type of blockchain and reason for choosing it; (2) nodes, their role and number, network topology (schema); (3) consensus mechanism and what vulnerabilities/attacks it is resistant to; (4) which computations are parallelized (signature verification, Merkle, mining/validation) and the Amdal estimate; (5) answer based on "Do you need a blockchain?" in class.</p>
-  <div class="w-variant" data-title="Individual assignment: area of application of blockchain"><script type="application/json">
+  <p>Independent work topic from the course syllabus (6 hours): <b>“Distributed computing systems, their architecture and operating principles”</b>.</p>
+  <p>Complete this in connection with this lecture: analyze a blockchain solution in the field given in your variant as a distributed system: (1) the type of blockchain and the grounds for choosing it; (2) the nodes, their roles and number, the network topology (diagram); (3) the consensus mechanism and which failures/attacks it withstands; (4) which computations are parallelized (signature verification, Merkle, mining/validation) and an Amdahl estimate; (5) a reasoned answer to the question “is a blockchain needed?”. Run the hash chain and Merkle programs from the lesson with the data of your variant.</p>
+  <div class="w-variant" data-title="Individual assignment: a blockchain application area"><script type="application/json">
   ["Register of verification of diplomas and certificates of the University","Supply chain from cotton production to export","Monitoring of drug batches in the pharmacy network","Register of changes in ownership of real estate","Consortium for cross-border interbank payments","System for guaranteeing the integrity of SIEM logs","Electronic voting (election of the student council)","Storing the history of driving distance (probeg)","Journal of access to medical records between hospitals","Transparency of public procurement tenders","Intellectual property (music, design) author time stamp","Trading of excess energy from solar panels in the energy system"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Type selection and architectural scheme (sections, roles, topology)</td><td>1,5</td></tr>
-    <tr><td>Consensus and threat analysis (at least 4 threats)</td><td>1,5</td></tr>
-    <tr><td>Parallel analysis and Amdal valuation</td><td>1</td></tr>
-    <tr><td>Software outcomes and the need for blockchain?</td><td>1</td></tr>
+    <tr><td>Choice of type and architecture diagram (nodes, roles, topology)</td><td>1,5</td></tr>
+    <tr><td>Analysis of consensus and threats (at least 4 threats)</td><td>1,5</td></tr>
+    <tr><td>Parallelization analysis and Amdahl estimate</td><td>1</td></tr>
+    <tr><td>Program results and the “is a blockchain needed?” conclusion</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Three columns</b>Chain of hashes (uniqueness), multiple copies (existence), consensus (agreement)</div>
-    <div><b>Date and time</b>Ideas from 1979 to 1997 converged on Bitcoin in 2008; 2015 Ethereum, 2022 the transition to PoS.</div>
-    <div><b>Species by species</b>Open, private, consortium, hybrid each with its own threat model.</div>
-    <div><b>The block</b>Title: previous hash, Merkle root, time, complexity, nonce. one change the whole tail has to be dug again.</div>
-    <div><b>Parallel excavation</b>The nonce search is ideally parallel; the sequential part yields the Amdal boundary.</div>
-    <div><b>The attacks</b>51%, double spending, Sybil, eclipse, breach of contract, theft of a key.</div>
-    <div><b>Confirmation of</b>The Nakamoto formula is q &lt; p, the risk decreases exponentially with confirmation.</div>
-    <div><b>Engineer question</b>A blockchain is not necessary for every problem: if there are no untrustworthy participants, a simple base will suffice.</div>
+    <div><b>Three pillars</b>Hash chain (integrity), many copies (availability), consensus (agreement).</div>
+    <div><b>History</b>Ideas from 1979–1997 came together in Bitcoin in 2008; 2015 — Ethereum, 2022 — the switch to PoS.</div>
+    <div><b>Types</b>Public, private, consortium, hybrid — each has its own threat model.</div>
+    <div><b>Block</b>Header: previous hash, Merkle root, time, difficulty, nonce. A single change means the whole tail must be mined again.</div>
+    <div><b>Parallel mining</b>The nonce search parallelizes perfectly; the sequential part gives the Amdahl limit.</div>
+    <div><b>Attacks</b>51%, double spending, Sybil, eclipse, contract bugs, key theft.</div>
+    <div><b>Confirmations</b>Nakamoto’s formula: if q &lt; p, the risk falls exponentially with the number of confirmations.</div>
+    <div><b>The engineer’s question</b>Not every task needs a blockchain: if there are no untrusted participants, an ordinary database is enough.</div>
   </div>
 </section>
 <section class="final" id="natija">

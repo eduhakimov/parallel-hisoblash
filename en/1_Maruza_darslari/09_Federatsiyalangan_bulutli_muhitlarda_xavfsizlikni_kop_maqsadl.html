@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "pth", "title": "Allocating organizations in federated cloud environments based on multi-objective security optimization", "lead": "A bank, a clinic and an online shop want to place their systems with several cloud providers: one cheap, one reliable, one close to users. There is no “best” option — raise security and the price goes up; lower the price and the risk goes up. In this lesson you will study the architecture of a federated cloud environment and the security problems of allocating organizations and resources, then perform a secure and acceptable allocation of organizations using multi-objective optimization — the Pareto front, scalarization and evolutionary algorithms — in a simulator and in Python.", "duration": "2 academic hours (80 minutes)", "goals": ["You can describe a federated cloud environment and explain its participants (provider, broker, user organization, identity federation) and architecture.", "You can identify security issues in the distribution of organizations to providers (multiple tenants, co-location, jurisdiction, conflict of interest, trust level)", "you can express the allocation problem as a multi-objective optimization problem with criteria and constraints", "You can calculate the Pareto dominance and front, and explain the limitations of the weighted sum method.", "You can check the BrewerNash (Chinese Wall) and data residency constraints in the distribution", "You can do parallel optimization by dividing the search space into workers and combining local Pareto fronts."], "plan": ["The concept of a federated cloud environment, its architecture and key features", "Security issues associated with distributing organizations and resources in federated clouds", "A multi-purpose optimization approach, taking into account safety, cost, performance and other criteria", "Optimal and secure distribution of organizations in a federated cloud environment"], "file": "09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "pth", "title": "Allocating organizations in federated cloud environments based on multi-objective security optimization", "lead": "A bank, a clinic and an online shop want to place their systems with several cloud providers: one cheap, one reliable, one close to users. There is no “best” option — raise security and the price goes up; lower the price and the risk goes up. In this lesson you will study the architecture of a federated cloud environment and the security problems of allocating organizations and resources, then perform a secure and acceptable allocation of organizations using multi-objective optimization — the Pareto front, scalarization and evolutionary algorithms — in a simulator and in Python.", "duration": "2 academic hours (80 minutes)", "goals": ["define a federated cloud environment and explain its participants (provider, broker, user organization, identity federation) and architecture", "identify security problems in allocating organizations to providers (multi-tenancy, co-location, jurisdiction, conflict of interest, trust level)", "formulate the allocation task as a multi-objective optimization problem with criteria and constraints", "compute Pareto dominance and the Pareto front and explain the limitation of the weighted sum method", "check the Brewer–Nash (“Chinese Wall”) and data residency constraints in an allocation", "carry out parallel optimization by dividing the search space among workers and merging local Pareto fronts"], "plan": ["The concept of a federated cloud environment, its architecture and main features", "Security problems related to allocating organizations and resources in federated clouds", "A multi-objective optimization approach that takes into account security, cost, performance and other criteria", "Methods of optimal and secure allocation of organizations in a federated cloud environment"], "file": "09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can describe a federated cloud environment and explain its participants (provider, broker, user organization, identity federation) and architecture.</li><li>You can identify security issues in the distribution of organizations to providers (multiple tenants, co-location, jurisdiction, conflict of interest, trust level)</li><li>you can express the allocation problem as a multi-objective optimization problem with criteria and constraints</li><li>You can calculate the Pareto dominance and front, and explain the limitations of the weighted sum method.</li><li>You can check the BrewerNash (Chinese Wall) and data residency constraints in the distribution</li><li>You can do parallel optimization by dividing the search space into workers and combining local Pareto fronts.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of a federated cloud environment, its architecture and key features</li><li>Security issues associated with distributing organizations and resources in federated clouds</li><li>A multi-purpose optimization approach, taking into account safety, cost, performance and other criteria</li><li>Optimal and secure distribution of organizations in a federated cloud environment</li></ol></div></div><div class="pyto"><p>The most common optimization error is looking for the best solution with a single number. <b>The Pareto front</b> find (eliminate the options that have proven to be bad), then base your selection from the rest on management priorities.</p></div></section>
-<div class="hook"><b class="q">One cloud is all the eggs in one basket. Several clouds are several baskets. But which egg goes into which basket?</b><p>Imagine that you're a security architect for a company with an IT park in Andijan, and your customers are a bank, a private clinic, an online store, and an insurance company. A local data center (cheap, nearby), an overseas global cloud (strong protection but the data is abroad) and a private cloud (reliable but expensive). It's dangerous to put banks and insurance competitors on one server. Clinic data should not go out of the country. How do you distribute? Today, we're going to do it with math instead of intuition.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>define a federated cloud environment and explain its participants (provider, broker, user organization, identity federation) and architecture</li><li>identify security problems in allocating organizations to providers (multi-tenancy, co-location, jurisdiction, conflict of interest, trust level)</li><li>formulate the allocation task as a multi-objective optimization problem with criteria and constraints</li><li>compute Pareto dominance and the Pareto front and explain the limitation of the weighted sum method</li><li>check the Brewer–Nash (“Chinese Wall”) and data residency constraints in an allocation</li><li>carry out parallel optimization by dividing the search space among workers and merging local Pareto fronts</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of a federated cloud environment, its architecture and main features</li><li>Security problems related to allocating organizations and resources in federated clouds</li><li>A multi-objective optimization approach that takes into account security, cost, performance and other criteria</li><li>Methods of optimal and secure allocation of organizations in a federated cloud environment</li></ol></div></div><div class="pyto"><p>The most common mistake in optimization is looking for the “best” solution with a single number. First find the <b>Pareto front</b> (discard the options proven to be bad), then justify the choice among the rest with management’s priorities.</p></div></section>
+<div class="hook"><b class="q">One cloud means all eggs in one basket. Several clouds mean several baskets. But which egg goes into which basket?</b><p>Imagine you are the security architect of a company that is a resident of the IT Park in Andijan. Your clients are a bank, a private clinic, an online shop and an insurance company. You have three providers: a local data center (cheap, close), a foreign global cloud (strong protection, but the data is abroad) and a private cloud (reliable but expensive). The bank and the insurer are competitors — putting them on one server is risky. The clinic’s data must not leave the country. How would you allocate them? Today we will solve this not by intuition but with mathematics.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">First, try to remember the meaning of a term and then click on it to check.</p>
+  <p class="lead-p">First recall the meaning of the term yourself, then tap the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Federated cloud (cloud federation)","d":"A consortium of multiple independent cloud providers that share resources, services and identities based on agreements and common interfaces."},
@@ -664,75 +664,75 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Architecture of the Federation" data-sub="Topic 9.1">
-  <h2>The concept of a federated cloud environment, its architecture and key features</h2>
-  <p class="lead-p">In mobile, there's roaming: you use another carrier's network abroad and the account is hosted by your carrier.</p>
+<section class="sec" data-toc="Federation architecture" data-sub="Topic 9.1">
+  <h2>The concept of a federated cloud environment, its architecture and main features</h2>
+  <p class="lead-p">Mobile communication has “roaming”: abroad you use another operator’s network, while the billing is done by your own operator. A federated cloud is the same idea for computing resources: providers use each other’s resources on the basis of an agreement.</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Federated cloud environment</strong> A distributed environment in which multiple independent cloud providers (public, private, local) are united by common standards, service level agreements (SLAs), and federated identification to provide resources to the user organization as a single system. Each provider manages its infrastructure independently, but resources, load and data can move between providers.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p>A <strong>federated cloud environment</strong> is a distributed environment in which several independent cloud providers (public, private, local) are united on the basis of common standards, service level agreements (SLA) and federated identity, and offer resources to the user organization as a single system. Each provider manages its own infrastructure independently, but resources, load and data can move between providers.</p></div>
 
-  <div class="table-wrap"><div class="cap">Table 9.1: Differences between multi-cloud approaches</div>
-  <table><thead><tr><th>Model</th><th>Description</th><th>Example</th></tr></thead><tbody>
-    <tr><td>Hybrid cloud</td><td>Private cloud and public cloud, single control</td><td>Bank: customer base on its own server, mobile application front in the public cloud</td></tr>
-    <tr><td>Multi-cloud is</td><td>The organization uses multiple providers independently; the providers are not linked together</td><td>Email is one provider, CRM another</td></tr>
-    <tr><td>Federated Cloud</td><td>Providers share resources and identification by mutual agreement; broker distributes the load</td><td>Scientific and government cloud initiatives (such as the Gaia-X idea in Europe), provider alliances</td></tr>
+  <div class="table-wrap"><div class="cap">Table 9.1. Differences between multi-cloud approaches</div>
+  <table><thead><tr><th>Model</th><th>Contents</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Hybrid cloud</td><td>Private cloud + public cloud, unified management</td><td>Bank: the customer database on its own server, the mobile app front end in a public cloud</td></tr>
+    <tr><td>Multi-cloud</td><td>The organization uses several providers independently; the providers are not connected to each other</td><td>E-mail with one provider, CRM with another</td></tr>
+    <tr><td>Federated cloud</td><td>Providers share resources and identity by mutual agreement; a broker distributes the load</td><td>Scientific and government cloud initiatives (for example, the Gaia-X idea in Europe), provider alliances</td></tr>
   </tbody></table></div>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 300" role="img" aria-label="Federated cloud architecture: organizations, brokers, identity federation and three providers">
+    <svg viewBox="0 0 720 300" role="img" aria-label="Federated cloud architecture: organizations, broker, identity federation and three providers">
       <defs><marker id="m09-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
       <g font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
         <g fill="#E6F4EF">
           <rect x="14" y="40" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="61">Bank</text>
-          <rect x="14" y="100" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="121">The clinic</text>
+          <rect x="14" y="100" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="121">Clinic</text>
           <rect x="14" y="160" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="181">Shop</text>
           <rect x="14" y="220" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="241">Insurance</text>
           <rect x="196" y="90" width="150" height="110" rx="12" fill="rgba(34,227,160,.08)" stroke="#22E3A0"/>
-          <text x="271" y="114" fill="#22E3A0">The Federation</text><text x="271" y="130" fill="#22E3A0">brokeri</text>
-          <text x="271" y="152" font-size="10" fill="#A6C3BA">allocation</text><text x="271" y="166" font-size="10" fill="#A6C3BA">Monitoring of the SLA</text><text x="271" y="180" font-size="10" fill="#A6C3BA">siyosatlar</text>
-          <rect x="196" y="236" width="150" height="40" rx="10" fill="#0D171C" stroke="#A78BFA"/><text x="271" y="253" fill="#A78BFA">Federal Ministry of Education</text><text x="271" y="267" font-size="10" fill="#A6C3BA">SAML or OIDC</text>
-          <rect x="420" y="24" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="48" fill="#38BDF8">P1 local data center</text><text x="560" y="70" font-size="10" fill="#A6C3BA">cheap · close (low latency) · Uzbekistan</text>
-          <rect x="420" y="114" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="138" fill="#38BDF8">P2 global public cloud</text><text x="560" y="160" font-size="10" fill="#A6C3BA">strongly protected · distant · foreign jurisdiction</text>
-          <rect x="420" y="204" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="228" fill="#38BDF8">P3 Private cloud</text><text x="560" y="250" font-size="10" fill="#A6C3BA">reliable · valuable · Uzbekistan</text>
+          <text x="271" y="114" fill="#22E3A0">Federation</text><text x="271" y="130" fill="#22E3A0">brokeri</text>
+          <text x="271" y="152" font-size="10" fill="#A6C3BA">allocation</text><text x="271" y="166" font-size="10" fill="#A6C3BA">SLA monitoring</text><text x="271" y="180" font-size="10" fill="#A6C3BA">siyosatlar</text>
+          <rect x="196" y="236" width="150" height="40" rx="10" fill="#0D171C" stroke="#A78BFA"/><text x="271" y="253" fill="#A78BFA">Federated IdP</text><text x="271" y="267" font-size="10" fill="#A6C3BA">SAML / OIDC</text>
+          <rect x="420" y="24" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="48" fill="#38BDF8">P1 — local data center</text><text x="560" y="70" font-size="10" fill="#A6C3BA">cheap · close (low latency) · Uzbekistan</text>
+          <rect x="420" y="114" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="138" fill="#38BDF8">P2 — global public cloud</text><text x="560" y="160" font-size="10" fill="#A6C3BA">strong protection · far · foreign jurisdiction</text>
+          <rect x="420" y="204" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="228" fill="#38BDF8">P3 — private cloud</text><text x="560" y="250" font-size="10" fill="#A6C3BA">reliable · expensive · Uzbekistan</text>
         </g>
         <g stroke="#7FA89C" stroke-width="1.4" fill="none" marker-end="url(#m09-ar)">
           <path d="M134 57L194 112"/><path d="M134 117L194 132"/><path d="M134 177L194 160"/><path d="M134 237L194 184"/>
           <path d="M346 120L418 64"/><path d="M346 145L418 150"/><path d="M346 172L418 236"/>
         </g>
         <g stroke="#A78BFA" stroke-dasharray="4 3" fill="none"><path d="M346 256C390 256 400 270 418 262"/><path d="M346 250C380 200 400 180 418 172"/><path d="M346 246C390 160 400 90 418 80"/></g>
-        <text x="380" y="292" font-size="10" fill="#A6C3BA">uninterrupted load and data flow; punctuated trust (identification) connection</text>
+        <text x="380" y="292" font-size="10" fill="#A6C3BA">solid — load and data flow; dashed — trust (identity) link</text>
       </g>
     </svg>
-    <figcaption><b>Figure 9.1 is shown below.</b> Federated Cloud: The broker distributes the burden of organizations to providers, while a federated ISP provides all providers with a single identity.</figcaption>
+    <figcaption><b>Figure 9.1.</b> Federated cloud: the broker distributes the organizations’ load among providers, and the federated IdP presents a single identity to all providers</figcaption>
   </figure>
 
   <h3>Main participants and features</h3>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-odamlar: Participants (close to NIST roles)</h4><ul>
-      <li><b>The user organization</b> (Tenant) The workload and the knowledge owner.</li>
-      <li><b>Providers</b> computing, storage and network resources.</li>
-      <li><b>The Broker</b> Selection, allocation and transportation of cargo, SLA control.</li>
-      <li><b>The federation of identification</b> IP and trusted providers.</li>
-      <li><b>Auditors and auditors</b> independently assesses safety and compliance.</li>
+      <li><b>User organization</b> (tenant) — owner of the workload and data.</li>
+      <li><b>Providers</b> — computing, storage and network resources.</li>
+      <li><b>Broker</b> — selection, allocation, load migration, SLA oversight.</li>
+      <li><b>Identity federation</b> — the IdP and the providers that trust it.</li>
+      <li><b>Auditor</b> — independently assesses security and compliance.</li>
     </ul></div>
     <div class="card"><h4 style="margin-top:0">:ik-sozlama: Properties</h4><ul>
-      <li><b>Compatibility</b> (interoperability) common APIs and formats.</li>
-      <li><b>Elasticity</b> When one provider is full, the load shifts to another.</li>
-      <li><b>Geographical distribution</b> Location close to the user.</li>
-      <li><b>Don ' t rely on one provider</b> (the vendor lock-in is decreased).</li>
-      <li><b>The heterogeneity</b> Different price, trust, jurisdiction and SLA.</li>
+      <li><b>Interoperability</b> (interoperability) — common APIs and formats.</li>
+      <li><b>Elasticity</b> — if one provider fills up, the load “flows” to another.</li>
+      <li><b>Geographic distribution</b> — placement close to the user.</li>
+      <li><b>No dependence on a single provider</b> (vendor lock-in is reduced).</li>
+      <li><b>Heterogeneity</b> — different price, trust, jurisdiction, SLA.</li>
     </ul></div>
   </div>
 
   <h3>Shared responsibility</h3>
-  <p>Security in any cloud <b>general liability</b> In a federation, the picture gets complicated: for one organization, 2×3 provider limits are in effect at the same time.</p>
-  <div class="table-wrap"><div class="cap">Table 9.2 Who answers what (simplified)</div>
+  <p>In any cloud, security is divided according to the <b>shared responsibility</b> model. In a federation the picture gets more complex: for one organization the boundaries of 2–3 providers apply at the same time.</p>
+  <div class="table-wrap"><div class="cap">Table 9.2. Who is responsible for what (simplified)</div>
   <table><thead><tr><th>Layer</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr></thead><tbody>
     <tr><td>Data and access rights</td><td>Client</td><td>Client</td><td>Client</td></tr>
-    <tr><td>Application</td><td>Client</td><td>Client</td><td>Provider</td></tr>
-    <tr><td>OT, runtime and middleware</td><td>Client</td><td>Provider</td><td>Provider</td></tr>
-    <tr><td>Virtualization, server, network and building</td><td>Provider</td><td>Provider</td><td>Provider</td></tr>
+    <tr><td>App</td><td>Client</td><td>Client</td><td>Provider</td></tr>
+    <tr><td>OS, runtime, middleware</td><td>Client</td><td>Provider</td><td>Provider</td></tr>
+    <tr><td>Virtualization, server, network, building</td><td>Provider</td><td>Provider</td><td>Provider</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">Attention</span><p>It doesn't matter what the model is. <b>data and access rights</b> Most major breaches in a public cloud are caused by misconfiguration on the client side (such as storage being left open to all) rather than failure of the provider.</p></div>
+  <div class="callout warn"><span class="ct">Attention</span><p>Whatever the model, responsibility for <b>data and access rights</b> always stays with the customer. Most major leaks in public clouds arise not from a breach of the provider but from misconfiguration on the customer’s side (for example, a storage bucket left open to everyone).</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 9.1"><script type="application/json">
   [{"s":"Multi-cloud and federated cloud are the same thing.","a":false,"e":"In a multi-cloud, the providers are independent; in a federation, they share resources and identities by agreement."},
@@ -742,25 +742,25 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Distribution problems" data-sub="Topic 9.2">
-  <h2>Security issues associated with distributing organizations and resources in federated clouds</h2>
-  <p class="lead-p">The broker decides which provider (and server) to host each organization on, and the decision isn't just about price or speed: improper hosting can lead to breaches, violations of law, or data leaks to a competitor.</p>
+<section class="sec" data-toc="Allocation problems" data-sub="Topic 9.2">
+  <h2>Security problems related to allocating organizations and resources in federated clouds</h2>
+  <p class="lead-p">The broker decides on which provider (and on which server) to place each organization. This decision is not only about price and speed: a wrong placement leads to a leak, a violation of the law or data “seeping” to a competitor.</p>
 
-  <div class="table-wrap"><div class="cap">Table 9.3 Security issues associated with distribution</div>
-  <table><thead><tr><th>Problem</th><th>Description</th><th>Limitation / criterion in the distribution</th></tr></thead><tbody>
-    <tr><td>Multi-tenancy and cohousing</td><td>It is possible to move data between virtual machines on the same physical server via a side channel (cache, memory). In 2009, T. Ristenpart and colleagues demonstrated that an attacker VM could be placed next to the target VM in a public cloud and monitored through a side channel</td><td>Dedicated hosts or a separate provider for high-security organizations</td></tr>
-    <tr><td>Conflicts of interest</td><td>Flow of business secrets by competing organizations (two banks) in the same environment insider or side channel</td><td>BrewerNash restriction: organizations in the same interest class may not be on the same provider/host</td></tr>
-    <tr><td>Jurisdiction and residency</td><td>If the data is stored abroad, other state laws apply. Uzbek legislation requires that citizens' personal information be stored on servers within the country.</td><td>Strict restriction: Only the UZ branded organization can only be a local provider</td></tr>
-    <tr><td>Providers have different levels of trust</td><td>Certificates (e.g., ISO/IEC 27001), audit results, dates of occurrences are different</td><td>Provider confidence level ≥ required by the organization</td></tr>
-    <tr><td>The risk of federated identification</td><td>If the idP is corrupted or incorrectly configured, all providers are blocked; an error in attribute mapping gives excessive privileges</td><td>Maintaining the highest level of security for IdP, minimal attributes, short-term tokens</td></tr>
-    <tr><td>Transmission between providers</td><td>When uploaded, the data goes through an open network and keys are transferred to another provider</td><td>Encryption in the extension, client-controlled key (BYOK/HYOK), number of transfers is also a risk factor</td></tr>
-    <tr><td>Correlated Failure</td><td>All on one provider Its outage would shut down the entire organization</td><td>Critical service replicas at various providers (diversification)</td></tr>
-    <tr><td>Policy inconsistency</td><td>Different providers have different log retention times, different encryption standards</td><td>Minimum security baseline and SLA at the federal level</td></tr>
+  <div class="table-wrap"><div class="cap">Table 9.3. Security problems related to allocation</div>
+  <table><thead><tr><th>Problem</th><th>Contents</th><th>Allocation constraint / criterion</th></tr></thead><tbody>
+    <tr><td>Multi-tenancy and co-location</td><td>Data may leak through side channels (cache, memory) between virtual machines on one physical server. In 2009 T. Ristenpart and colleagues showed that in a public cloud an attacker could place their VM next to a target VM and observe it through a side channel</td><td>Dedicated hosts or a separate provider for organizations with high confidentiality requirements</td></tr>
+    <tr><td>Conflict of interest</td><td>Competing organizations (two banks) in one environment — business secrets may leak through an insider or a side channel</td><td>Brewer–Nash constraint: organizations of one conflict-of-interest class must not be on the same provider/host</td></tr>
+    <tr><td>Jurisdiction and residency</td><td>If data is stored abroad, the laws of another state apply. The legislation of Uzbekistan requires citizens’ personal data to be stored on servers located in the country</td><td>Hard constraint: an organization marked “UZ only” goes only to a local provider</td></tr>
+    <tr><td>Providers differ in trust level</td><td>Certificates (for example, ISO/IEC 27001), audit results and incident history differ</td><td>Provider trust level ≥ the level required by the organization</td></tr>
+    <tr><td>Federated identity risk</td><td>If the IdP is breached or misconfigured, the way to all providers opens; an error in attribute mapping grants excessive rights</td><td>Keeping the IdP under the highest protection, minimal attributes, short-lived tokens</td></tr>
+    <tr><td>Transfer between providers</td><td>When load is migrated, data passes through an open network and keys “seep” to another provider</td><td>Encryption in transit, keys managed by the customer (BYOK/HYOK), the number of migrations is also a risk criterion</td></tr>
+    <tr><td>Correlated failure</td><td>Everything is with one provider — its outage stops all organizations</td><td>Replicas of critical services with different providers (diversification)</td></tr>
+    <tr><td>Inconsistent policies</td><td>Providers have different log retention periods and different encryption standards</td><td>A minimum security baseline and SLA at the federation level</td></tr>
   </tbody></table></div>
 
-  <h3>Checking the BrewerNash constraint</h3>
-  <p>In 1989, D. Brewer and M. Nash proposed a "Chinese wall" model for financial consulting: when an advisor sees the information of one bank, competitors cannot access it. <b>limit of placement</b>In other words, organizations in the same interest class should not be on the same host (or more strictly one provider) together.</p>
-  <div class="w-py" id="py-1" data-title="Audit of distribution" data-stdin="4\nBank moliya 4 ha P3\nKlinika tibbiyot 3 ha P1\nDokon savdo 2 yoq P2\nSugurta moliya 3 yoq P3" data-rows="20" data-desc="Providers are given in the dictionary: trust level and country. input: n, followed by n rows num class requirement uz provider (uz: yes/no data must be available only in Uzbekistan). for each violation, output in order: first ISHONCH: name (provider trust) &lt; DEVOR: name1 and name2 (one class, one provider) for each pair in order of inclusion.">
+  <h3>Checking the Brewer–Nash constraint</h3>
+  <p>In 1989 D. Brewer and M. Nash proposed the “Chinese Wall” model for financial consulting: once a consultant has seen the data of one bank, they cannot access the data of a competing bank. In the cloud this idea becomes a <b>placement constraint</b>: organizations of one conflict-of-interest class must not be together on one host (or, more strictly, on one provider).</p>
+  <div class="w-py" id="py-1" data-title="Allocation audit" data-stdin="4\nBank moliya 4 ha P3\nKlinika tibbiyot 3 ha P1\nDokon savdo 2 yoq P2\nSugurta moliya 3 yoq P3" data-rows="20" data-desc="The providers are given in a dictionary: trust level and country. Input: n, then n lines “nom sinf talab uz provayder” (name, class, requirement, uz, provider; uz: ha/yoq — whether the data must stay only in Uzbekistan). Output every violation in order: first, for each organization, «ISHONCH: nom» (provider trust &lt; requirement) and «REZIDENTLIK: nom» (uz=ha but the provider is not UZ), then for each pair in input order «DEVOR: nom1 va nom2» (same class, same provider). If there are no violations — «Taqsimot xavfsiz». At the end «Buzilishlar: k».">
   <script type="text/plain" class="kod">
 P = {"P1": (3, "UZ"), "P2": (5, "XO"), "P3": (4, "UZ")}
 n = int(input())
@@ -796,35 +796,35 @@ for b in buz:
 print("Buzilishlar:", len(buz))
   </script></div>
 
-  <div class="w-quiz" data-title="What problem?"><script type="application/json">
+  <div class="w-quiz" data-title="Which problem?"><script type="application/json">
   [{"q":"Two competing payment organizations are running VMs on the same physical server.","o":["Side channel marketing and conflicts of interest","Price increase only","Kechikish ortishi","Data residency violation"],"a":0,"e":"Birga joylashish (co-residency) yon kanal hujumlari uchun shart-sharoit yaratadi; Brewer–Nash cheklovi buni taqiqlaydi."},
    {"q":"The public clinic was transferred to a foreign provider because of the low cost of patient base.","o":["Violation of the jurisdiction and residency requirement","Side channel attack","DDoS","Vendor lock-in"],"a":0,"e":"There is a requirement for localization of personal data that's a hard limitation, not an optimization criterion."},
    {"q":"All ISPs in the federation rely on one ISP.The ISP administrator account has been compromised. What's going on?","o":["The attacker has access to resources on all providers","Only one provider is affected","Nothing Each provider has a unique password","Email only not working"],"a":0,"e":"A federated ID all in one key: The IDP is the most valuable token, and it should be protected to the fullest."}]
   </script></div>
 </section>
 
-<section class="sec" data-toc="Multi-purpose optimization" data-sub="Topic 9.3">
-  <h2>A multi-purpose optimization approach, taking into account safety, cost, performance and other criteria</h2>
-  <p class="lead-p">Remember that you've chosen your phone: price, camera, battery, memory -- the best in every way -- lowest cost, cheapest -- the weakest. <b>agreements</b> with distributing organizations in the cloud.</p>
+<section class="sec" data-toc="Multi-objective optimization" data-sub="Topic 9.3">
+  <h2>A multi-objective optimization approach that takes into account security, cost, performance and other criteria</h2>
+  <p class="lead-p">Remember choosing a phone: price, camera, battery, memory. The best in every respect is the most expensive, the cheapest is the weakest. You do not choose a single “best” one but the one that suits you among the <b>trade-offs</b>. Allocating organizations in the cloud is exactly this kind of problem.</p>
 
-  <h3>Mathematical representation of the example</h3>
-  <div class="callout def"><span class="ct">General View</span><p>x decision vector (e.g., xj = number of provider where j-organization is located). Minimized: <b>F (x) = f1 (x), f2 (x), ..., f<sub>and k</sub>(x) the</b>, where f1 risk, f2 cost, f3 delay, f4 (−efficiency) etc. Constraints: g<sub>and</sub>(x) ≤ 0 Capacity, confidence level, residency, BrewerNash. The maximizing criterion (breathability, availability) is minimized with a minus sign.</p></div>
+  <h3>Mathematical formulation of the problem</h3>
+  <div class="callout def"><span class="ct">General form</span><p>x is the decision vector (for example, xⱼ = the number of the provider where organization j is placed). Minimize: <b>F(x) = (f₁(x), f₂(x), …, f<sub>k</sub>(x))</b>, where f₁ is risk, f₂ cost, f₃ latency, f₄ (−performance), and so on. Constraints: g<sub>i</sub>(x) ≤ 0 — capacity, trust level, residency, Brewer–Nash. A criterion to be maximized (performance, availability) is turned into minimization with a minus sign.</p></div>
 
-  <div class="table-wrap"><div class="cap">Table 9.4 - Typical criteria and their measurement</div>
-  <table><thead><tr><th>Criterion</th><th>Field of study</th><th>How it is measured (example)</th></tr></thead><tbody>
-    <tr><td>Security threat</td><td>min</td><td>Σ load × (6 − provider confidence); or CVSS, score based on event history</td></tr>
-    <tr><td>Cost</td><td>min</td><td>Monthly fee: resource × tariff + cost of transmission (egress)</td></tr>
-    <tr><td>Latency</td><td>min</td><td>Average ms from user to provider data center</td></tr>
-    <tr><td>Performance</td><td>max</td><td>Request/second, processor power</td></tr>
-    <tr><td>Availability</td><td>max</td><td>Percentage in the SLA (99.9%, 99.99%)</td></tr>
+  <div class="table-wrap"><div class="cap">Table 9.4. Typical criteria and how they are measured</div>
+  <table><thead><tr><th>Criterion</th><th>Area</th><th>How it is measured (example)</th></tr></thead><tbody>
+    <tr><td>Security risk</td><td>min</td><td>Σ load × (6 − provider trust); or a score based on CVSS and incident history</td></tr>
+    <tr><td>Cost</td><td>min</td><td>Monthly payment: resource × tariff + transfer (egress) cost</td></tr>
+    <tr><td>Latency</td><td>min</td><td>Average ms from the user to the provider’s data center</td></tr>
+    <tr><td>Performance</td><td>max</td><td>Requests/second, processor power</td></tr>
+    <tr><td>Availability</td><td>max</td><td>The percentage in the SLA (99.9%, 99.99%)</td></tr>
     <tr><td>Energy / carbon footprint</td><td>min</td><td>kWh</td></tr>
   </tbody></table></div>
 
-  <h3>Pareto dominance and front</h3>
-  <p>Solution A of B <b>dominates the</b> (A B) if A is not worse than B on all criteria and it's definitely better in at least one. <b>Front of Pareto</b>(named after the Italian economist V. Pareto).</p>
+  <h3>Pareto dominance and the Pareto front</h3>
+  <p>Solution A <b>dominates</b> B (A ≺ B) if A is no worse than B on all criteria and strictly better on at least one. Choosing a dominated solution is never right — there is an option that is “better or equal in every respect”. The remaining solutions form the <b>Pareto front</b> (named after the Italian economist V. Pareto).</p>
 
   <h3>Interactive: Pareto front and weighted sum</h3>
-  <p>In the chart below, there are 24 distribution plans drawn up by a broker: each with a monthly cost (million soums), risk score and average delay (ms). All criteria are minimized. Select arrows Pareto frontier (green) is automatic. Swipe the weighted slider to see which plan the weighted sum finds best. Click on the dot and see which plans dominate it.</p>
+  <p>The chart below shows 24 allocation plans drawn up by the broker: each has a monthly price (million soum), a risk score and an average latency (ms). All criteria are minimized. Choose the axes — the Pareto front (green) is computed automatically. Move the weight slider and watch which plan the weighted sum finds “best”. Click a point to see which plans dominate it.</p>
   <div class="card" id="m09-pf">
     <style>
       #m09-pf .m09-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -839,12 +839,12 @@ print("Buzilishlar:", len(buz))
     </style>
     <h4 style="margin-top:0">:ik-grafik: Plan selection lab</h4>
     <div class="m09-row">
-      <label>X-axis: <select class="m09-x"><option value="0" selected>price</option><option value="1">xavf</option><option value="2">latency</option></select></label>
-      <label>Y-axis: <select class="m09-y"><option value="0">price</option><option value="1" selected>xavf</option><option value="2">latency</option></select></label>
-      <label>Weight: X <b class="m09-wv">0.50</b> · Y <b class="m09-wy">0.50</b> <input type="range" min="0" max="100" value="50" class="m09-w" aria-label="X weight criterion"></label>
+      <label>X axis: <select class="m09-x"><option value="0" selected>narx</option><option value="1">xavf</option><option value="2">latency</option></select></label>
+      <label>Y axis: <select class="m09-y"><option value="0">narx</option><option value="1" selected>xavf</option><option value="2">latency</option></select></label>
+      <label>Weight: X <b class="m09-wv">0.50</b> · Y <b class="m09-wy">0.50</b> <input type="range" min="0" max="100" value="50" class="m09-w" aria-label="Weight of criterion X"></label>
     </div>
     <div class="m09-g">
-      <svg class="m09-plot" viewBox="0 0 460 340" role="img" aria-label="Plan dispersion graph and Pareto front"></svg>
+      <svg class="m09-plot" viewBox="0 0 460 340" role="img" aria-label="Scatter plot of plans and the Pareto front"></svg>
       <div class="m09-info" aria-live="polite"></div>
     </div>
   </div>
@@ -890,23 +890,23 @@ print("Buzilishlar:", len(buz))
   })();
   </script>
 
-  <div class="w-trials" data-title="Experiment in the laboratory"><script type="application/json">
+  <div class="w-trials" data-title="Experiment in the lab"><script type="application/json">
   [{"t":"How many plans are there on the front?","task":"<p>Arrows: price risk, count the green dots.</p>","predict":{"q":"How many of these 24 plans are Pareto-optimal?","o":["6 ta","24 ta","1 ta","12 ta"],"a":0},"result":"6 ta: 1, 2, 3, 4, 5, 6.","why":"For each of the remaining 18 plans, there is another plan that's not so bad in terms of cost and risk."},
    {"t":"Botiq nuqta","task":"<p>Slowly move the weight slider from 0 to 100, and write down which planes the yellow circle lands on.</p>","predict":{"q":"Will Plan 3 (cost 40, risk 50) ever be selected at all?","o":["No Even if he's on the front, the weighted sum will never pick him","Ha, vazn 0.5 da","Ha, vazn 1.0 da","Always selected"],"a":0},"result":"Plan 3 is never selected.","why":"Plan 3 Above the line joining Plans 2 and 4 , front of <b>and botik</b> Weight sum only finds points on the convex hull of a front, and such solutions require an ε-measurement method or evolutionary algorithms."},
    {"t":"Uchinchi mezon","task":"<p>Change the y-axis to delay. The data shows a Pareto number for 3 criteria.</p>","predict":{"q":"As the number of parameters increases, the number of Pareto-optimal plans typically...","o":["ko‘payadi","kamayadi","o‘zgarmaydi","nolga tushadi"],"a":0},"result":"The number of Pareto schemes in criterion 3 is greater than the number in criterion 2.","why":"The more criteria there are, the harder it is to dominate a plan that loses in some way. In multi-criteria issues, the front becomes too large and additional methods (TOPSIS, priorities) are needed for selection."}]
   </script></div>
 
-  <h3>Map of routes</h3>
-  <div class="table-wrap"><div class="cap">Table 9.5: Methods of multi-targeted optimization</div>
+  <h3>Map of methods</h3>
+  <div class="table-wrap"><div class="cap">Table 9.5. Multi-objective optimization methods</div>
   <table><thead><tr><th>Method</th><th>Idea</th><th>Advantage / drawback</th></tr></thead><tbody>
-    <tr><td>Weighted sum</td><td>F = Σ wi· f̂i (f̂ is the normalized criterion)</td><td>Simple, fast/oblique does not find front parts, weights are difficult to justify</td></tr>
-    <tr><td>ε-expectancy</td><td>One criterion is minimized, the others are limited: Let risk be ≤ 30, minimize cost</td><td>Finds the entire front (including a portion) / ε values to be selected</td></tr>
-    <tr><td>Lexicographically</td><td>First the most important criterion, next if it's equal</td><td>Large loss for a comfortable / small difference if the priority is clear</td></tr>
-    <tr><td>Evolutionary (NSGA-II and others)</td><td>Solutions are sorted by the degree of dominance and diversity in a population, improving from generation to generation (K. Deb et al., 2002)</td><td>Approaches the entire front in a single launch, not guaranteed to be naturally parallel / accurate optimum</td></tr>
-    <tr><td>Selection methods (TOPSIS)</td><td>The nearest solution from the front to an ideal point and the farthest solution from a worst point</td><td>Select one resolution from the front by default</td></tr>
+    <tr><td>Weighted sum</td><td>F = Σ wᵢ·f̂ᵢ (f̂ — normalized criterion)</td><td>Simple, fast / does not find concave parts of the front, weights are hard to justify</td></tr>
+    <tr><td>ε-constraint</td><td>One criterion is minimized, the others are bounded: “let risk ≤ 30, minimize price”</td><td>Finds the whole front (including concave parts) / ε values have to be chosen</td></tr>
+    <tr><td>Lexicographic</td><td>First the most important criterion, then the next one in case of a tie</td><td>Convenient when the priority is clear / a big loss for a small difference</td></tr>
+    <tr><td>Evolutionary (NSGA-II, etc.)</td><td>A population of solutions is ranked by dominance level and diversity and improves from generation to generation (K. Deb and colleagues, 2002)</td><td>Approaches the whole front in one run, naturally parallel / exact optimality is not guaranteed</td></tr>
+    <tr><td>Selection methods (TOPSIS)</td><td>The solution on the front closest to the ideal point and farthest from the worst point</td><td>For a justified choice of one solution from the front</td></tr>
   </tbody></table></div>
 
-  <div class="w-py" id="py-2" data-title="Finding the Pareto Front" data-stdin="5\nR1 30 40 20\nR2 20 50 25\nR3 35 45 30\nR4 20 50 20\nR5 50 10 40" data-rows="16" data-desc="Input: n, followed by an n-row number risk price delay (whole numbers, all minimized). Subtract the names of Pareto-optimal plans in order of input with a single row of probes, then Pareto: k/n.">
+  <div class="w-py" id="py-2" data-title="Finding the Pareto front" data-stdin="5\nR1 30 40 20\nR2 20 50 25\nR3 35 45 30\nR4 20 50 20\nR5 50 10 40" data-rows="16" data-desc="Input: n, then n lines “nom xavf narx kechikish” (name, risk, price, latency; integers, all minimized). Output the names of the Pareto-optimal plans in input order on one line separated by spaces, then «Pareto: k/n».">
   <script type="text/plain" class="kod">
 n = int(input())
 R = []
@@ -933,33 +933,33 @@ front = [nom for nom, v in R if not any(dominatsiya(u, v) for _, u in R)]
 print(*front)
 print(f"Pareto: {len(front)}/{n}")
   </script></div>
-  <div class="callout info"><span class="ct">Related to parallel computing</span><p>The evaluation of each plan (risk, cost, delay calculation, sometimes with simulation) is independent of the others this is an embarrassingly parallel problem. In algorithms such as NSGA-II, each generation's population is divided among working nodes and evaluated in parallel; <b>island model</b>And then a few populations evolve in separate nodes, swapping best solutions from time to time.</p></div>
+  <div class="callout info"><span class="ct">Connection with parallel computing</span><p>Evaluating each plan (computing risk, cost and latency, sometimes by simulation) does not depend on the others — this is an “embarrassingly parallel” (embarrassingly parallel) problem. In algorithms such as NSGA-II the population of each generation is divided among worker nodes and evaluated in parallel; in the <b>island model</b> several populations evolve on separate nodes and periodically exchange their best solutions.</p></div>
 </section>
 
-<section class="sec" data-toc="Optimal and safe allocation" data-sub="Topic 9.4">
-  <h2>Optimal and secure distribution of organizations in a federated cloud environment</h2>
-  <p class="lead-p">Now, if we put all of this into one model: organizations, service providers, stringent security constraints and conflicting goals, the result is a set of Pareto-optimal distributions that are securely allowable.</p>
+<section class="sec" data-toc="Optimal and secure allocation" data-sub="Topic 9.4">
+  <h2>Methods of optimal and secure allocation of organizations in a federated cloud environment</h2>
+  <p class="lead-p">Now we put everything into one model: organizations, providers, hard security constraints and conflicting objectives. The result is a set of security-admissible, Pareto-optimal allocations.</p>
 
-  <h3>Distribution model</h3>
+  <h3>Allocation model</h3>
   <ol class="steps">
-    <li><div class="st-title">Gather data</div><p>Organizations: volume of shipment, required degree of confidence, requirement for residency, class of interest, delay requirement Providers: degree of confidence (audit, certificates), tariff, jurisdiction, capacity, and delay.</p></li>
-    <li><div class="st-title">Strict restrictions (security)</div><p>Reliability ≥ requirement; residency; BrewerNash (one class different provider); capacity. <b>will not be broken</b> becomes a filter, not a measurement.</p></li>
-    <li><div class="st-title">Destination functions</div><p>Risk = Σ load × (6 − confidence), cost = Σ load × tariff, delay, number of moves and so on.</p></li>
-    <li><div class="st-title">Search</div><p>In the smaller case enumeration of all possibilities (pm ta); in the larger one greedy heuristics, integer linear programming or NSGA-II.</p></li>
-    <li><div class="st-title">Selection and justification</div><p>A single plan is selected from the front with management prioritization (weights, ε-boundary, TOPSIS); residual risk and SLA are documented.</p></li>
+    <li><div class="st-title">Gathering data</div><p>Organizations: load volume, required trust level, residency requirement, conflict-of-interest class, latency requirement. Providers: trust level (audit, certificates), tariff, jurisdiction, capacity, latency.</p></li>
+    <li><div class="st-title">Hard constraints (security)</div><p>Trust ≥ requirement; residency; Brewer–Nash (one class — different providers); capacity. They are <b>never violated</b> — they become a filter, not a criterion.</p></li>
+    <li><div class="st-title">Objective functions</div><p>Risk = Σ load × (6 − trust), cost = Σ load × tariff, latency, number of migrations, and so on.</p></li>
+    <li><div class="st-title">Search</div><p>In a small problem — enumerating all options (pᵐ of them); in a large one — a greedy heuristic, integer linear programming or NSGA-II.</p></li>
+    <li><div class="st-title">Selection and justification</div><p>One plan is chosen from the front according to management’s priorities (weights, ε-bound, TOPSIS); the residual risk and the SLA are documented.</p></li>
   </ol>
 
-  <div class="table-wrap"><div class="cap">Table 9.6 - Comparison of the distribution methods</div>
-  <table><thead><tr><th>Method</th><th>When</th><th>Complexity</th></tr></thead><tbody>
-    <tr><td>Brute force sorting</td><td>m ≤ 1012 organization, 34 provider</td><td>pm: 310 = 59 049 easy; 330 not possible</td></tr>
-    <tr><td>Greedy heuristics</td><td>If you need a quick approximate solution</td><td>Too fast, not optimal</td></tr>
-    <tr><td>Integrated Linear Programming (ILP)</td><td>A linear model, a single criterion or ε-limit</td><td>Moderately accurate with consumer applications</td></tr>
-    <tr><td>NSGA-II, MOPSO</td><td>Large, notched, multi-dimensional</td><td>The approximate front, well-paralleled</td></tr>
+  <div class="table-wrap"><div class="cap">Table 9.6. Comparison of allocation methods</div>
+  <table><thead><tr><th>Method</th><th>When to use</th><th>Complexity</th></tr></thead><tbody>
+    <tr><td>Exhaustive search (brute force)</td><td>m ≤ 10–12 organizations, 3–4 providers</td><td>pᵐ: 3¹⁰ = 59,049 — easy; 3³⁰ — impossible</td></tr>
+    <tr><td>Greedy heuristic</td><td>When a quick approximate solution is needed</td><td>Very fast, not optimal</td></tr>
+    <tr><td>Integer programming (ILP)</td><td>Linear model, one criterion or ε-constraint</td><td>Exact for medium sizes with solver software</td></tr>
+    <tr><td>NSGA-II, MOPSO</td><td>Large, nonlinear, many criteria</td><td>Approximate front, parallelizes well</td></tr>
   </tbody></table></div>
 
-  <h3>Full parallel sorting: combining local fronts</h3>
-  <p>3 providers and 4 organizations: 34 = 81 options. In the real problem, this is going to be millions, so the search space is divided into chunks of K workers. Each worker finds the allowed choices in his or her block, <b>the local Pareto front</b> This is an important property: <b>the front of a combination of all local fronts = global front</b>Because no one dominates the solution on the global front, it's also going to be on the local worker's front, which is why there are only small fronts being passed among workers, not millions of options.</p>
-  <div class="w-py" id="py-3" data-title="Safe distribution with parallel sorting" data-stdin="2" data-rows="30" data-desc="Input: number of workers K. Each option is encoded as an index (0..80). The fraction size is 81/K. For each worker, subtract worker i: v options, r permissions, local front f, then Global Pareto front: and for each front solution cost=... risk=... -&gt; Make sure that the global front has the same output regardless of K.">
+  <h3>Parallel exhaustive search: merging local fronts</h3>
+  <p>3 providers and 4 organizations: 3⁴ = 81 options. In a real problem there are millions of them, so the search space is divided into equal parts among K workers. Each worker finds the admissible options in its part and returns the <b>local Pareto front</b>. An important property: <b>the front of the union of all local fronts = the global front</b>. Nothing dominates a solution on the global front — so it is also in its own worker’s local front. That is why only small fronts are passed between workers, not millions of options.</p>
+  <div class="w-py" id="py-3" data-title="Secure allocation with parallel search" data-stdin="2" data-rows="30" data-desc="Input: the number of workers K. Each option is encoded as an index (0..80). The chunk size is ⌈81/K⌉. For each worker output «ishchi i: v variant, r ruxsat, lokal front f», then «Global Pareto fronti:» and for every solution on the front «  narx=… xavf=… -&gt; provayderlar». Check that the global front comes out the same whatever K is.">
   <script type="text/plain" class="kod">
 K = int(input())
 P = [("Mahalliy", 3, 10, "UZ"), ("Global", 5, 16, "XO"), ("Xususiy", 4, 22, "UZ")]
@@ -1030,9 +1030,9 @@ print("Global Pareto fronti:")
 for narx, xavf, t in umumiy:
     print(f"  narx={narx} xavf={xavf} ->", " ".join(P[k][0] for k in dekod(t)))
   </script></div>
-  <div class="callout note"><span class="ct">We read the result</span><p>In all 5 front solutions, the bank is Private in the cloud: it needs trust 4 and data must stay in Uzbekistan only a private cloud will do that. In the first four steps of the front, every additional 12 million soums reduces risk by 4 points, and in the last step 24 million soums gives only 2 points (decreasing effect) The management must show exactly this price of the project. The pieces are equal in size, but the useful work is not equal. <b>the load balance</b> problem (dynamic allocation or work stealing is solved by work stealing).</p></div>
+  <div class="callout note"><span class="ct">Reading the result</span><p>In all 5 front solutions the bank is in the “Private” cloud: it requires trust level 4 and its data must stay in Uzbekistan — only the private cloud satisfies this. The insurer (in the same conflict-of-interest class as the bank) is never on the same provider as the bank. In the first four steps of the front every extra 12 million soum of cost reduces the risk by 4 points, while in the last step 24 million soum gives only 2 points (diminishing returns) — this is exactly the “price of the trade-off” to show management. Also, worker 4’s chunk contains not a single admissible option: the chunks are equal in size but the useful work is not equal — this is the <b>load balancing</b> problem (solved by dynamic allocation or work stealing).</p></div>
 
-  <div class="w-order" data-title="Order of distribution process" data-desc="Organize the process of placing broker organizations."><script type="application/json">
+  <div class="w-order" data-title="Order of the allocation process" data-desc="Arrange the broker’s process of placing organizations in order."><script type="application/json">
   ["Gathering organization and provider data (load, requirements, trust, rate, jurisdiction)","Setting strict security restrictions (trust, residency, BrewerNash, capacity)","Determining and normalizing the objective functions (risk, cost, delay)","Perform the search (parallel sort or NSGA-II) and obtain a Pareto front","Choosing a solution from within the front with leadership priority (weights, ε-boundary, TOPSIS)","Joylashtirish, SLA va monitoring; o‘zgarishlarda qayta optimallashtirish"]
   </script></div>
 </section>
@@ -1040,24 +1040,24 @@ for narx, xavf, t in umumiy:
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Weighting of security requirements ( residency weight 0.2)</td><td>Cheapness is the best way to break the law</td><td>Legal and rigorous requirements constraint, not criterion</td></tr>
-    <tr><td>Add parameters without normalizing</td><td>The price in million soums will overcome the delay in milliseconds</td><td>Min-max or normalization to the ideal point</td></tr>
-    <tr><td>Rely on weighted sum only</td><td>No good alignments on the vertical part of the front</td><td>Select with front first, then ε-limit or TOPSIS</td></tr>
-    <tr><td>Dominance ≤ and&lt;Confuse</td><td>Equal solutions cancel each other out or remain dominated</td><td>All ≤ and at least one &lt;</td></tr>
-    <tr><td>Put everyone on the cheapest provider</td><td>Correlated Failure and Conflicts of Interest</td><td>Diversification and the BrewerNash Limit</td></tr>
-    <tr><td>In parallel sorting, get the best without combining local fronts</td><td>Options for the table will disappear</td><td>Calculate the front again from a combination of local fronts</td></tr>
+    <tr><td>Turning security requirements into a weighted criterion (“residency weight 0.2”)</td><td>A violation of the law comes out as “optimal” because it is cheaper</td><td>Legal and hard requirements are constraints, not criteria</td></tr>
+    <tr><td>Adding criteria without normalizing them</td><td>A price in millions of soum “overwhelms” a latency in milliseconds</td><td>Min-max normalization or normalization relative to the ideal point</td></tr>
+    <tr><td>Relying only on the weighted sum</td><td>Good trade-offs in the concave part of the front stay invisible</td><td>First the front, then selection with an ε-constraint or TOPSIS</td></tr>
+    <tr><td>Confusing “≤” and “&lt;” in dominance</td><td>Equal solutions eliminate each other or dominated ones remain</td><td>≤ on all and &lt; on at least one</td></tr>
+    <tr><td>Placing everyone with the cheapest provider</td><td>Correlated failure and conflict of interest</td><td>Diversification and the Brewer–Nash constraint</td></tr>
+    <tr><td>In parallel search, taking the “best one” without merging the local fronts</td><td>Trade-off options are lost</td><td>Computing the front again from the union of local fronts</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>The federation: independent providers + the agreement + the brokerage + the federative identification.</li>
-    <li>The risks of sharing: co-location, conflict of interest, residency, trust gaps, IDP, transmission, correlated failure.</li>
-    <li>Strict requirements restriction; risk, cost, delay criteria.</li>
-    <li>A B: all ≤, at least one &lt;Front is not dominated.</li>
-    <li>The weighted sum does not find the logarithm; it finds ε-limit and NSGA-II.</li>
-    <li>Parallel search: the front of a combination of local fronts = global front.</li>
+    <li>Federation: independent providers + agreement + broker + federated identity.</li>
+    <li>Allocation risks: co-location, conflict of interest, residency, difference in trust, IdP, transfer, correlated failure.</li>
+    <li>Hard requirements are constraints; risk, price and latency are criteria.</li>
+    <li>A ≺ B: ≤ on all, &lt; on at least one. The front is the non-dominated ones.</li>
+    <li>The weighted sum does not find the concave part; ε-constraint and NSGA-II do.</li>
+    <li>Parallel search: the front of the union of local fronts = the global front.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-telefon:</span><b>Choosing a phone</b>Price, camera, battery — you discard the models that are “worse in every respect” and choose among the rest. That is the Pareto front.</div>
@@ -1092,52 +1092,52 @@ for narx, xavf, t in umumiy:
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Describe a federated cloud environment and count the number of participants.</summary><p>An association of independent providers based on agreements, SLAs and federated identification.</p></details>
-    <details class="qa"><summary>What's the difference between a hybrid, multi-cloud and federated cloud?</summary><p>Hybrid private + public under a single management; multi-cloud multiple independent providers; federation providers share resources and identities with each other.</p></details>
-    <details class="qa"><summary>What dangers are there in sharing accommodations and living together?</summary><p>Browsing through a side channel between VMs on the same physical host, conflict of interest; solution isolated hosts, BrewerNash constraint.</p></details>
-    <details class="qa"><summary>How does data residency and jurisdiction affect the distribution?</summary><p>An organization with a residency requirement can only host to a provider in the corresponding country this is a strict limitation.</p></details>
-    <details class="qa"><summary>Describe the Pareto dominance and the Pareto front.</summary><p>A B, if A is not bad on all criteria and good on at least one.</p></details>
-    <details class="qa"><summary>Why are safety requirements being imposed as restrictions rather than criteria?</summary><p>They can't be confused with any other criterion: if the law or a minimum level of trust is violated, then no matter how much it costs, the solution is useless.</p></details>
-    <details class="qa"><summary>Compare weighted sum, ε-measurement and NSGA-II methods.</summary><p>The weighted sum is simple, it doesn't find the vertical part; ε-limitation finds the entire front, you have to select boundaries; NSGA-II approaches the front with population, for larger problems, parallelism is good.</p></details>
-    <details class="qa"><summary>Why is it a good idea to combine local fronts in parallel sorting?</summary><p>No one dominates the global front solution, including those in their own sector so it's on a local front; taking a united front eliminates the dominant ones.</p></details>
-    <details class="qa"><summary>After optimization, how do you pick one solution from the front?</summary><p>Leadership priorities: weights, ε-threshold (risk ≤ X), TOPSIS (nearness to ideal), or budget constraint; the selection is documented.</p></details>
+    <details class="qa"><summary>Define a federated cloud environment and list its participants.</summary><p>A union of independent providers on the basis of agreements, SLAs and federated identity. Participants: user organization, providers, broker, IdP, auditor.</p></details>
+    <details class="qa"><summary>What is the difference between hybrid, multi-cloud and federated cloud?</summary><p>Hybrid — private + public under unified management; multi-cloud — several independent providers; federation — providers share resources and identity with each other.</p></details>
+    <details class="qa"><summary>What risks do multi-tenancy and co-location create?</summary><p>Leaks through side channels between VMs on one physical host, conflicts of interest; the solution is dedicated hosts and the Brewer–Nash constraint.</p></details>
+    <details class="qa"><summary>How do data residency and jurisdiction affect allocation?</summary><p>An organization with a residency requirement can only be placed with a provider in the appropriate country — this is a hard constraint.</p></details>
+    <details class="qa"><summary>Define Pareto dominance and the Pareto front.</summary><p>A ≺ B if A is not worse on any criterion and is better on at least one. The front is the solutions that nothing dominates.</p></details>
+    <details class="qa"><summary>Why are security requirements given as constraints rather than criteria?</summary><p>They cannot be “traded” for another criterion: if the law or the minimum trust level is violated, the solution is unacceptable whatever its price.</p></details>
+    <details class="qa"><summary>Compare the weighted sum, ε-constraint and NSGA-II methods.</summary><p>Weighted sum — simple, does not find the concave part; ε-constraint — finds the whole front, the bounds have to be chosen; NSGA-II — approaches the front with a population, for large problems, parallelizes well.</p></details>
+    <details class="qa"><summary>Why does merging local fronts in parallel search give the correct result?</summary><p>Nothing dominates a solution on the global front, including those in its own chunk — so it is in the local front; taking the front of the union removes the dominated ones.</p></details>
+    <details class="qa"><summary>After optimization, how is one solution chosen from the front?</summary><p>By management’s priorities: weights, an ε-bound (“risk ≤ X”), TOPSIS (closeness to the ideal) or a budget constraint; the choice is documented.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program (8 hours): <b>Application of clustered, grid and cloud computing technologies in information security</b>.</p>
+  <p>Independent work topic from the course syllabus (8 hours): <b>“Application of cluster, grid and cloud computing technologies in information security”</b>.</p>
   <p>Do this in connection with this lecture:</p>
   <ol class="num-list">
-    <li>Build a table that compares cluster, grid and cloud computing in terms of security (resource ownership, trust threshold, multi-tenancy, typical threats).</li>
-    <li>Describe 3 providers and at least 4 organizations/workloads for your situation (burden, trust requirement, residency, interest class).</li>
-    <li>Write down strict constraints and at least 2 criteria; set the program in 9.4 to find a Pareto front.</li>
-    <li>Select one solution from the front (weight or ε-threshold) and write down the residual risk.</li>
-    <li>Perform the search with K = 1, 2, 4 workers: Explain that the global front is constant and the workload uneven.</li>
+    <li>Draw up a table comparing cluster, grid and cloud computing from the security point of view (resource owner, trust boundary, multi-tenancy, typical threats).</li>
+    <li>For the situation in your variant, describe 3 providers and at least 4 organizations/workloads (load, trust requirement, residency, conflict-of-interest class).</li>
+    <li>Write the hard constraints and at least 2 criteria; adapt the program from 9.4 and find the Pareto front.</li>
+    <li>Choose one solution from the front with justification (weights or an ε-bound) and state the residual risk.</li>
+    <li>Run the search with K = 1, 2, 4 workers: comment on the fact that the global front does not change and that the workers’ load is uneven.</li>
   </ol>
-  <div class="w-variant" data-title="Individual assignment: the scenario of a federation"><script type="application/json">
+  <div class="w-variant" data-title="Individual assignment: a federation scenario"><script type="application/json">
   ["The network of regional hospitals (patient base, telemedicine, laboratory)","Three commercial banks and microfinance organizations","Consortium of universities (LMS, scientific computing cluster and library)","Logistics companies and customs portal","Online game studios (game servers, payments and analytics)","Smart city transport system (cameras, charging and dispatching)","Insurance companies and car dealerships","State services and notary offices","Online educational platforms and test center","Energy company (SCADA reports, billing and customer portal)","E-commerce marketplaces and sellers","Research institutes (including genomic data, GPU computing)"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Cluster/grid/cloud security comparison chart</td><td>1</td></tr>
-    <tr><td>Scenario, limitations and criteria are clearly stated</td><td>1</td></tr>
-    <tr><td>Program configured, Pareto front correctly found</td><td>1,5</td></tr>
-    <tr><td>Solution selection is justified; parallelism and load balancing are analyzed</td><td>1,5</td></tr>
+    <tr><td>Cluster/grid/cloud security comparison table</td><td>1</td></tr>
+    <tr><td>Scenario, constraints and criteria are clearly formulated</td><td>1</td></tr>
+    <tr><td>The program is adapted, the Pareto front is found correctly</td><td>1,5</td></tr>
+    <tr><td>The choice of solution is justified; the parallel split and load balance are analyzed</td><td>1,5</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>The Federation</b>The independent providers are merged into a single environment with an agreement, brokerage and federated identification.</div>
-    <div><b>Responsibility</b>The data and access rights are always the responsibility of the client; in federation, there is a growing constraint.</div>
-    <div><b>Distribution risks</b>Co-location, conflict of interest, residency, trust gap, IDP, transmission, correlated failure.</div>
-    <div><b>Limitation and criterion</b>Law and minimum confidence constraint; risk, cost, delay optimized criteria.</div>
-    <div><b>Pareto is</b>Throw out the dominated; the decision is only made within the front.</div>
-    <div><b>Methods</b>The weighted sum is simple, the ε-limit is complete, NSGA-II for large problems; TOPSIS in selection.</div>
-    <div><b>Parallels</b>The evaluation of the variants is divided by independent search, local fronts are combined.</div>
-    <div><b>Load Balance</b>Equal shares doesn't mean equal work, it means dynamic distribution.</div>
+    <div><b>Federation</b>Independent providers unite into a single environment through an agreement, a broker and federated identity.</div>
+    <div><b>Responsibility</b>Data and access rights are always the customer’s responsibility; in a federation there are more boundaries.</div>
+    <div><b>Allocation risks</b>Co-location, conflict of interest, residency, difference in trust, IdP, transfer, correlated failure.</div>
+    <div><b>Constraint and criterion</b>The law and minimum trust are constraints; risk, price and latency are criteria to be optimized.</div>
+    <div><b>Pareto</b>Discard the dominated ones; the decision is made only within the front.</div>
+    <div><b>Methods</b>The weighted sum is simple, ε-constraint is complete, NSGA-II is for large problems; TOPSIS for selection.</div>
+    <div><b>Parallelism</b>Evaluating options is independent — the search is split and the local fronts are merged.</div>
+    <div><b>Load balancing</b>Equal chunks do not mean equal work — dynamic allocation is needed.</div>
   </div>
 </section>
 <section class="final" id="natija">

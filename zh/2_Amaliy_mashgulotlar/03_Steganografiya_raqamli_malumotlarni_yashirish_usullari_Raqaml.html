@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/03_Steganografiya_raqamli_malumotlarni_yashirish_usullari_Raqaml.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/03_Steganografiya_raqamli_malumotlarni_yashirish_usullari_Raqaml.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/03_Steganografiya_raqamli_malumotlarni_yashirish_usullari_Raqaml.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/03_Steganografiya_raqamli_malumotlarni_yashirish_usullari_Raqaml.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/03_Steganografiya_raqamli_malumotlarni_yashirish_usullari_Raqaml.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "pth", "title": "隐写术：数字信息的隐藏方法。学习在数字图像中嵌入隐藏信息的过程。使用 LSB 等隐写方法将信息嵌入数字图像。分析生成的隐写图像的大小和视觉质量。评估隐写方法的隐藏容量和效率", "lead": "今天不讲理论——是动手隐藏信息的一天。你将把文字嵌入自己的图片（或现成图片），比较1位、2位和3位LSB，用密钥进行随机嵌入，把隐写图像下载为PNG，并测量MSE、PSNR、文件大小和容量。你还要计算这项工作如何分配给并行的工作节点。", "duration": "2 个学时（80 分钟）", "goals": ["隐藏数字图像结构 （像素，道，字节顺序） 和比特操作 （AND，OR，移动）.", "您可以使用 LSB 和 k-LSB 方法将标题长度放到像素阵列中，然后重新打开", "您可以使用基于密钥的伪偶序列安装和打开", "您可以计算stego图像的文件大小 （BMP， PNG） 和视觉质量 （MSE，PSNR）", "你可以评估嵌入容量 （比特，字节，bpp） 和嵌入效率", "可以将图像划分为行，从而对并行工作者进行正确的位范围分配"], "plan": ["隐形图： 数字数据的隐藏方法", "学习数字图像中的隐藏数据", "将数据放入数字图像 ，例如LSB", "分析生成的stego图像的大小和视觉质量", "测量隐藏能力和隐藏效率"], "file": "03_Steganografiya_raqamli_malumotlarni_yashirish_usullari_Raqaml.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "pth", "title": "隐写术：数字信息的隐藏方法。学习在数字图像中嵌入隐藏信息的过程。使用 LSB 等隐写方法将信息嵌入数字图像。分析生成的隐写图像的大小和视觉质量。评估隐写方法的隐藏容量和效率", "lead": "今天不讲理论——是动手隐藏信息的一天。你将把文字嵌入自己的图片（或现成图片），比较1位、2位和3位LSB，用密钥进行随机嵌入，把隐写图像下载为PNG，并测量MSE、PSNR、文件大小和容量。你还要计算这项工作如何分配给并行的工作节点。", "duration": "2 个学时（80 分钟）", "goals": ["运用数字图像结构（像素、通道、字节顺序）和位运算（AND、OR、移位）进行信息隐藏", "用带长度头的 LSB 和 k-LSB 方法把文本嵌入像素数组并提取出来", "按基于密钥的伪随机顺序实现嵌入与提取", "计算载密图像的文件大小（BMP、PNG）和视觉质量（MSE、PSNR）", "评估隐藏容量（位、字节、bpp）和嵌入效率（embedding efficiency）", "按行划分图像，并正确地为并行工作单元分配位区间"], "plan": ["隐写术：数字数据的隐藏方法", "学习在数字图像中嵌入隐藏数据的过程", "使用 LSB 等隐写方法把数据嵌入数字图像", "分析所得载密图像的大小和视觉质量", "评估隐写方法的隐藏容量和效率"], "file": "03_Steganografiya_raqamli_malumotlarni_yashirish_usullari_Raqaml.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>隐藏数字图像结构 （像素，道，字节顺序） 和比特操作 （AND，OR，移动）.</li><li>您可以使用 LSB 和 k-LSB 方法将标题长度放到像素阵列中，然后重新打开</li><li>您可以使用基于密钥的伪偶序列安装和打开</li><li>您可以计算stego图像的文件大小 （BMP， PNG） 和视觉质量 （MSE，PSNR）</li><li>你可以评估嵌入容量 （比特，字节，bpp） 和嵌入效率</li><li>可以将图像划分为行，从而对并行工作者进行正确的位范围分配</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>隐形图： 数字数据的隐藏方法</li><li>学习数字图像中的隐藏数据</li><li>将数据放入数字图像 ，例如LSB</li><li>分析生成的stego图像的大小和视觉质量</li><li>测量隐藏能力和隐藏效率</li></ol></div></div><div class="pyto"><p>在使用 LSB 时 ，只需要三个神奇的表达式： <code>x &amp; 1</code> 读取最小的比特 <code>x &amp; 254</code> 清理它 <code>(x &gt;&gt; k) &lt;&lt; k</code> k 小位的清理. 其余的是序列和计算.</p></div></section>
-<div class="hook"><b class="q">为什么两个看起来相同的 PNG 文件大小不同？</b><p>图片中隐藏了5KB的文字，眼睛看不到差异，像素变化仅为±1.但是PNG文件大小有所变化，特别是在光滑的图形和屏幕截图上显著增加.原因是：PNG压缩算法更喜欢规律性，而LSI加密比特则是违规噪音. <b>眼睛很容易被欺骗，而统计数据却难以.</b>今天我们将测量它.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>运用数字图像结构（像素、通道、字节顺序）和位运算（AND、OR、移位）进行信息隐藏</li><li>用带长度头的 LSB 和 k-LSB 方法把文本嵌入像素数组并提取出来</li><li>按基于密钥的伪随机顺序实现嵌入与提取</li><li>计算载密图像的文件大小（BMP、PNG）和视觉质量（MSE、PSNR）</li><li>评估隐藏容量（位、字节、bpp）和嵌入效率（embedding efficiency）</li><li>按行划分图像，并正确地为并行工作单元分配位区间</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>隐写术：数字数据的隐藏方法</li><li>学习在数字图像中嵌入隐藏数据的过程</li><li>使用 LSB 等隐写方法把数据嵌入数字图像</li><li>分析所得载密图像的大小和视觉质量</li><li>评估隐写方法的隐藏容量和效率</li></ol></div></div><div class="pyto"><p>处理 LSB 只需三个神奇的表达式：<code>x &amp; 1</code> 读取最低位，<code>x &amp; 254</code> 将其清零，<code>(x &gt;&gt; k) &lt;&lt; k</code> 清除最低的 k 位。剩下的就是顺序和计算了。</p></div></section>
+<div class="hook"><b class="q">为什么两个看起来一模一样的 PNG 文件大小却不同？</b><p>你在图片里藏了 5 KB 文本：肉眼看不出任何差别，像素值仅变化了 ±1。但 PNG 文件的大小变了，尤其在平滑图形和截图上会明显增大。原因是：PNG 压缩算法“喜欢”规律，而写入 LSB 的加密比特是毫无规律的噪声。隐写者的第一条守则：<b>骗过眼睛容易，骗过统计很难</b>。今天我们就来实际测量一下。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"像素与通道","d":"在彩色图像中，每一个像素是3个字节：R，G，B （有时是第4个A透明度）.每个字节为0255."},
    {"t":"Bit-maska","d":"需要分隔的位数： <code>x &amp; 1</code> 美国联邦， <code>x &amp; 0b11111110</code> （254） 将LSI降为零."},
@@ -661,24 +661,24 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="引言和理论" data-sub="主题 3.1">
-  <h2>隐形图： 数字数据的隐藏方法</h2>
-  <p class="lead-p">在第2讲中，我们讨论了石版图的概念，LBS，DCT等.实际上，我们将关注空间领域的LSB方法 - 它是最简单，容量最大和所有过程都可以用眼睛观察.</p>
-  <div class="table-wrap"><div class="cap">表3.1 运算公式</div>
-  <table><thead><tr><th>是什么？</th><th>公式 / 表达式</th><th>示例</th></tr></thead><tbody>
-    <tr><td>写入 LSB</td><td><code>y = (x &amp; 254) | b</code></td><td>154，b=1 → 155 这样</td></tr>
-    <tr><td>写入 k-LSB</td><td><code>y = ((x &gt;&gt; k) &lt;&lt; k) | v</code>， 0 ≤ v 在 &lt; 2k 的平方</td><td>154，k=2，v=3 → 155 这样就没有问题了.</td></tr>
-    <tr><td>打开时间</td><td><code>b = y &amp; 1</code>, <code>v = y &amp; (2^k − 1)</code></td><td>155 &amp; 3 = 3</td></tr>
-    <tr><td>容量</td><td><code>W·H·kanallar·k</code> 位 （减去标题）</td><td>640×480，RGB，k=1 → 921 600位 = 115 200字节</td></tr>
-    <tr><td>BMP （24位） 的大小</td><td><code>54 + ((24·W + 31) // 32)·4 · H</code> 字节</td><td>3×2 → 54 + 12·2 = 78</td></tr>
-    <tr><td>经济学，社会科学</td><td><code>MSE = Σ(x−y)²/n</code>; <code>PSNR = 10·log10(65025/MSE)</code></td><td>MSE = 0.5 → 51，14 dB 进行测试</td></tr>
+<section class="sec" data-toc="导入与理论" data-sub="主题 3.1">
+  <h2>隐写术：数字数据的隐藏方法</h2>
+  <p class="lead-p">在第2讲中，我们了解了隐写术的思想以及 LSB、DCT 等方法。实践课上我们重点研究空间域的 LSB 方法：它最简单、容量大，而且每个步骤都能“用眼睛”观察到。</p>
+  <div class="table-wrap"><div class="cap">表 3.1 实践课公式</div>
+  <table><thead><tr><th>内容</th><th>公式 / 表达式</th><th>示例</th></tr></thead><tbody>
+    <tr><td>LSB 写入</td><td><code>y = (x &amp; 254) | b</code></td><td>154, b=1 → 155</td></tr>
+    <tr><td>k-LSB 写入</td><td><code>y = ((x &gt;&gt; k) &lt;&lt; k) | v</code>, 0 ≤ v &lt; 2^k</td><td>154, k=2, v=3 → 155</td></tr>
+    <tr><td>提取</td><td><code>b = y &amp; 1</code>, <code>v = y &amp; (2^k − 1)</code></td><td>155 &amp; 3 = 3</td></tr>
+    <tr><td>容量</td><td><code>W·H·通道数·k</code> 位（减去头部）</td><td>640×480，RGB，k=1 → 921600 位 = 115200 字节</td></tr>
+    <tr><td>BMP（24 位）文件大小</td><td><code>54 + ((24·W + 31) // 32)·4 · H</code> 字节</td><td>3×2 → 54 + 12·2 = 78</td></tr>
+    <tr><td>MSE、PSNR</td><td><code>MSE = Σ(x−y)²/n</code>; <code>PSNR = 10·log10(65025/MSE)</code></td><td>MSE = 0.5 → 51.14 dB</td></tr>
   </tbody></table></div>
-  <div class="table-wrap"><div class="cap">表3.2 容器格式和LSB</div>
-  <table><thead><tr><th>格式</th><th>压缩</th><th>这对LGBT很适合吗？</th></tr></thead><tbody>
-    <tr><td>BMP</td><td>未压缩</td><td>是的; 文件大小不变</td></tr>
-    <tr><td>PNG</td><td>没有损失 （DEFLATE）</td><td>是的; 但通常会增加</td></tr>
-    <tr><td>JPEG</td><td>有损 （DCT + 量子化）</td><td>没有 在重存时会丢失 LSB （需要 DCT 方法）</td></tr>
-    <tr><td>GIF</td><td>调色板 （≤ 256种颜色）</td><td>调整像素指数可能会显著改变颜色 ，需要选</td></tr>
+  <div class="table-wrap"><div class="cap">表 3.2 载体格式与 LSB</div>
+  <table><thead><tr><th>格式</th><th>压缩</th><th>是否适合 LSB？</th></tr></thead><tbody>
+    <tr><td>BMP</td><td>无压缩</td><td>适合；文件大小不变</td></tr>
+    <tr><td>PNG</td><td>无损（DEFLATE）</td><td>适合；但文件通常会变大</td></tr>
+    <tr><td>JPEG</td><td>有损（DCT + 量化）</td><td>不适合——重新保存时 LSB 会丢失（需要用 DCT 方法）</td></tr>
+    <tr><td>GIF</td><td>调色板（≤ 256 色）</td><td>修改像素索引可能使颜色发生剧变——需要先对调色板排序</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"<code>201 &amp; 1</code> ning qiymati 1.","a":true,"e":"201 是一个奇数， LSB 1."},
@@ -688,33 +688,33 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="配置过程" data-sub="主题 3.2">
-  <h2>学习数字图像中的隐藏数据</h2>
-  <p class="lead-p">图像内存中的一个单维字节集群：行-行 （row-major），每个像素为R，G，B （在画布上又是A）. 配置通过沿着该集群移动并将所选字节的小位替换成消息位.</p>
+<section class="sec" data-toc="嵌入过程" data-sub="主题 3.2">
+  <h2>学习在数字图像中嵌入隐藏数据的过程</h2>
+  <p class="lead-p">图像在内存中是一个一维字节数组：逐行存放（row-major），每个像素含 R、G、B（在 canvas 中还有 A）。嵌入就是遍历该数组，把选中字节的低位替换成消息比特。</p>
   <figure class="fig">
-    <svg viewBox="0 0 700 170" role="img" aria-label="如何安装 LSB">
+    <svg viewBox="0 0 700 170" role="img" aria-label="LSB 嵌入过程">
       <g font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">
-        <rect x="10" y="20" width="120" height="50" rx="10" fill="rgba(251,113,133,.12)" stroke="#FB7185"/><text x="70" y="42" fill="#FB7185">消息是"Hi"</text><text x="70" y="60" fill="#A6C3BA" font-size="10">UTF-8 字节</text>
-        <rect x="165" y="20" width="150" height="50" rx="10" fill="rgba(251,191,36,.12)" stroke="#FBBF24"/><text x="240" y="42" fill="#FBBF24">位流</text><text x="240" y="60" fill="#A6C3BA" font-size="10">标题 + 01001000 01101001</text>
-        <rect x="350" y="20" width="150" height="50" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="425" y="42" fill="#38BDF8">pozitsiyalar</text><text x="425" y="60" fill="#A6C3BA" font-size="10">连续或关键</text>
-        <rect x="535" y="20" width="155" height="50" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="612" y="42" fill="#22E3A0">（x 年 &amp; 254） 在</text><text x="612" y="60" fill="#A6C3BA" font-size="10">每个字节</text>
+        <rect x="10" y="20" width="120" height="50" rx="10" fill="rgba(251,113,133,.12)" stroke="#FB7185"/><text x="70" y="42" fill="#FB7185">消息 "Hi"</text><text x="70" y="60" fill="#A6C3BA" font-size="10">UTF-8 字节</text>
+        <rect x="165" y="20" width="150" height="50" rx="10" fill="rgba(251,191,36,.12)" stroke="#FBBF24"/><text x="240" y="42" fill="#FBBF24">比特流</text><text x="240" y="60" fill="#A6C3BA" font-size="10">头部 + 01001000 01101001</text>
+        <rect x="350" y="20" width="150" height="50" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="425" y="42" fill="#38BDF8">pozitsiyalar</text><text x="425" y="60" fill="#A6C3BA" font-size="10">顺序或按密钥</text>
+        <rect x="535" y="20" width="155" height="50" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="612" y="42" fill="#22E3A0">(x &amp; 254) | b</text><text x="612" y="60" fill="#A6C3BA" font-size="10">对每个字节</text>
         <g stroke="#6B8880" stroke-width="2"><line x1="130" y1="45" x2="165" y2="45"/><line x1="315" y1="45" x2="350" y2="45"/><line x1="500" y1="45" x2="535" y2="45"/></g>
         <g font-size="12"><text x="120" y="118" fill="#E6F4EF">R=154</text><text x="120" y="138" fill="#A6C3BA">1001101<tspan fill="#FB7185">0</tspan></text>
         <text x="250" y="118" fill="#E6F4EF">G=87</text><text x="250" y="138" fill="#A6C3BA">0101011<tspan fill="#FB7185">1</tspan></text>
         <text x="380" y="118" fill="#E6F4EF">B=200</text><text x="380" y="138" fill="#A6C3BA">1100100<tspan fill="#FB7185">0</tspan></text>
-        <text x="560" y="118" fill="#22E3A0">位 0，1，0 → 154，87，200</text><text x="560" y="138" fill="#A6C3BA">（在这种情况下，没有任何变化！）</text></g>
+        <text x="560" y="118" fill="#22E3A0">比特 0,1,0 → 154, 87, 200</text><text x="560" y="138" fill="#A6C3BA">（本例中没有一个字节发生变化！）</text></g>
       </g>
     </svg>
-    <figcaption><b>图 3.1 这里.</b> 消息 → 位数 → 位置 → LSB 替换. 在随机消息中，大约一半的字节不变</figcaption>
+    <figcaption><b>图 3.1</b> 消息 → 比特 → 位置 → LSB 替换。对于随机消息，约有一半字节保持不变</figcaption>
   </figure>
 
-  <h3>样本任务：放置一个字节</h3>
+  <h3>示例任务：嵌入单个字节</h3>
   <ol class="steps">
-    <li><div class="st-title">将标记转换为比特</div><p><code>format(ord("H"), "08b")</code> → <code>01001000</code>. 大位第一 （MSB first） 的接收者也必须按照同样的顺序阅读.</p></li>
-    <li><div class="st-title">将每个位写成一个字节</div><p>8位需要8个字节 （≈2.7像素）.</p></li>
-    <li><div class="st-title">计算更改时间</div><p>如果字节 LSB 已经等于比特，则值不会改变.平均值会变一半.</p></li>
+    <li><div class="st-title">把字符转换为比特</div><p><code>format(ord("H"), "08b")</code> → <code>01001000</code>。最高位在前（MSB first）——接收方也必须按同样的顺序读取。</p></li>
+    <li><div class="st-title">每个比特写入一个字节</div><p>8 个比特需要 8 个字节（≈ 2.7 个像素）。</p></li>
+    <li><div class="st-title">统计变化</div><p>如果字节的 LSB 本来就等于该比特，数值就不变。平均有一半会发生变化。</p></li>
   </ol>
-  <div class="w-trace" data-title="将字母H放入8个字节">
+  <div class="w-trace" data-title="把字母 H 嵌入 8 个字节">
   <script type="text/plain" class="kod">
 baytlar = [154, 87, 200, 33, 64, 129, 250, 18]
 bitlar = format(ord("H"), "08b")
@@ -734,7 +734,7 @@ print(baytlar, "o'zgardi:", ozgardi)
    {"t":"2-LSB","task":"<p>x = 154 (10011010), k = 2, v = 1 (01): <code>((154 &gt;&gt; 2) &lt;&lt; 2) | 1</code></p>","predict":{"q":"Natija?","o":["153","155","154","157"],"a":0},"result":"153","why":"154 &gt;&gt; 2 = 38, 38 &lt;&lt; 2 = 152, 152 | 1 = 153. Farq −1, lekin k = 2 da farq ±3 gacha bo‘lishi mumkin."}]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="1 ， 位操作" data-desc="在第一个行中，有n个x b列 （x  0..255，b 0或1）.每一行取出x -> y （xxxxxxxxxx -> yyyyyy） ，y= （x &amp; 254） b，二进制是八位数的." data-stdin="3\n154 1\n87 1\n255 0">
+  <div class="w-py" id="py-1" data-title="1. 位运算" data-desc="第一行是 n，接着是 n 行“x b”（x 为 0..255，b 为 0 或 1）。对每一行输出“x -> y (xxxxxxxx -> yyyyyyyy)”，其中 y = (x &amp; 254) | b；二进制形式为 8 位。最后输出“O‘zgardi: k/n”。" data-stdin="3\n154 1\n87 1\n255 0">
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
@@ -752,9 +752,9 @@ print(f"O‘zgardi: {ozg}/{n}")
   </script></div>
 </section>
 
-<section class="sec" data-toc="用 LSB 进行配置" data-sub="主题 3.3">
-  <h2>将数据放入数字图像 ，例如LSB</h2>
-  <p class="lead-p">现在完成了整个过程：图片 → 标题 + 消息 → k-LSB → stego-picture → 下载. 在实验室中，您也可以使用自己的照片：它不会离开浏览器，所有的计算都在这个页面上进行.</p>
+<section class="sec" data-toc="LSB 嵌入" data-sub="主题 3.3">
+  <h2>使用 LSB 等隐写方法把数据嵌入数字图像</h2>
+  <p class="lead-p">现在来看完整流程：图片 → 头部 + 消息 → k-LSB → 载密图片 → 提取。实验中你也可以使用自己的图片：它不会离开浏览器，所有计算都在本页面完成。</p>
 
   <div class="card" id="a03-emb">
     <style>
@@ -774,25 +774,25 @@ print(f"O‘zgardi: {ozg}/{n}")
     </style>
     <h4 style="margin-top:0">:ik-rasm: 隐写工坊</h4>
     <div class="a03-cvs">
-      <div><div class="a03-lb">原始容器</div><canvas class="a03-cv a03-c1" width="300" height="190"></canvas></div>
+      <div><div class="a03-lb">原始载体</div><canvas class="a03-cv a03-c1" width="300" height="190"></canvas></div>
       <div><div class="a03-lb a03-l2">STEGO</div><canvas class="a03-cv a03-c2" width="300" height="190"></canvas></div>
     </div>
     <div class="a03-ctl">
-      <label>您的照片 （可选）<input type="file" class="a03-file" accept="image/*"></label>
-      <label>位数为k<select class="a03-k"><option value="1">一号LSB</option><option value="2">2 号LSB</option><option value="3">3 号LSB</option></select></label>
-      <label>顺序<select class="a03-mode"><option value="seq">串行</option><option value="key">随机密钥使用</option></select></label>
-      <label>关键 （密码）<input type="text" class="a03-key" value="andijon2026" spellcheck="false"></label>
-      <label>平行工作者<select class="a03-p"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
-      <label>在右边窗口<select class="a03-view"><option value="stego">隐写图像</option><option value="diff">差额 （加大）</option><option value="lsb">在 LSB 平面上</option></select></label>
+      <label>自己的图片（可选）<input type="file" class="a03-file" accept="image/*"></label>
+      <label>比特数 k<select class="a03-k"><option value="1">1-LSB</option><option value="2">2-LSB</option><option value="3">3-LSB</option></select></label>
+      <label>操作步骤<select class="a03-mode"><option value="seq">串行</option><option value="key">密钥随机</option></select></label>
+      <label>密钥（密码）<input type="text" class="a03-key" value="andijon2026" spellcheck="false"></label>
+      <label>并行工作单元<select class="a03-p"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
+      <label>右侧窗口显示<select class="a03-view"><option value="stego">隐写图像</option><option value="diff">差异（放大）</option><option value="lsb">LSB 平面</option></select></label>
     </div>
-    <label style="display:block;margin-top:8px">隐藏的消息<textarea class="a03-msg" spellcheck="false">网络安全是一项团队合作.</textarea></label>
+    <label style="display:block;margin-top:8px">秘密消息<textarea class="a03-msg" spellcheck="false">网络安全是团队工作。SOC 值班时间：21:00–09:00。</textarea></label>
     <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
       <button type="button" class="btn sm primary a03-go">:ik-qulf: 隐藏</button>
       <button type="button" class="btn sm a03-ex">:ik-qulf-ochiq: 提取</button>
       <button type="button" class="btn sm a03-dl">:ik-saqlash: 下载隐写PNG</button>
     </div>
-    <div class="a03-st" aria-live="polite">输入消息并点击"隐藏".</div>
-    <div class="table-wrap"><table class="a03-lupa"><thead><tr><th>#</th><th>pozitsiya</th><th>通道</th><th>之前</th><th>之后</th><th>bitlar</th></tr></thead><tbody><tr><td colspan="6">像素放大镜：隐藏后显示前6个位置</td></tr></tbody></table></div>
+    <div class="a03-st" aria-live="polite">输入消息后点击“隐藏”。</div>
+    <div class="table-wrap"><table class="a03-lupa"><thead><tr><th>#</th><th>pozitsiya</th><th>通道</th><th>之前</th><th>之后</th><th>bitlar</th></tr></thead><tbody><tr><td colspan="6">像素放大镜：隐藏后显示前 6 个位置</td></tr></tbody></table></div>
   </div>
   <script>
   (function(){
@@ -887,11 +887,11 @@ print(f"O‘zgardi: {ozg}/{n}")
     genCover();
   })();
   </script>
-  <div class="callout tip"><span class="ct">实验室任务</span><p><b>1)</b> k = 1，顺序：隐藏，选择LSB平面 在上行显示噪声线. <b>2)</b> 调整顺序为"质量"，使得图像的痕延伸到整个图片. <b>3)</b> 错误的键会破坏删除标题. <b>4)</b> 在 k = 3 时，输入 PSNR 和 PNG 的容量. <b>5)</b> 下载Stego PNG，将其作为图片发送给Telegram并重新下载：按压后会打开消息吗？ （如果是文件呢？）</p></div>
+  <div class="callout tip"><span class="ct">实验任务</span><p><b>1)</b> k = 1，顺序模式：隐藏后选择“LSB 平面”——上面几行会出现一条噪声带。<b>2)</b> 把顺序改为“密钥”模式——痕迹散布到整幅图像。<b>3)</b> 用错误的密钥点击“提取”——头部会被破坏。<b>4)</b> 在 k = 3 时记下 PSNR 和 PNG 大小。<b>5)</b> 下载载密 PNG，以“图片”形式发到 Telegram 再下载回来：经过压缩后消息还能提取吗？（如果以文件形式发送呢？）</p></div>
 
-  <div class="callout note"><span class="ct">设置并行</span><p>模拟器中的工作人员 <b>在水平的柱子上</b> 每个工人都可以按顺序在自己的子上 <b>在bit范围</b> 应该知道：如果波罗占据了 r0...r1 行，那么它的位数 <code>[r₀·W·3·k, r₁·W·3·k)</code>. 由于没有切割断层 ，工人不得向总面积 <b>没有锁</b> （lock-free） 没有竞争状态.而在锁定模式下，一个工人的位被入整个图像：工作是按 permutation 分布的，并且记录仍然不会交叉，因为 permutation 是相互一致的值.</p></div>
+  <div class="callout note"><span class="ct">并行嵌入</span><p>模拟器中的工作单元把图像划分为若干<b>水平条带</b>。在顺序模式下，每个工作单元必须知道落在自己条带上的<b>比特区间</b>：若条带占据第 r₀…r₁ 行，则它的比特为<code>[r₀·W·3·k, r₁·W·3·k)</code>。由于条带互不重叠，各工作单元可以<b>无锁</b>（lock-free）写入共享数组——不存在竞态条件。而在密钥模式下，一个工作单元的比特分散在整幅图像上：任务按置换来划分，写入仍然不会冲突，因为置换是一一对应的映射。</p></div>
 
-  <div class="w-py" id="py-2" data-title="2 . 放置标题的 LSB" data-desc="在第1行是像素字节 （带有问题），在第2行是ASCII消息. 首先写入8位长的标题 （信息字节数），然后将消息字节 （大位第一） 连续记录到字节的LSB中. 将stego字节加上一个问题. 如果容量不足，则  容量不够" data-stdin="154 87 200 33 64 129 250 18 77 91 140 42 199 3 66 120\nA">
+  <div class="w-py" id="py-2" data-title="2. 带头部的 LSB 嵌入" data-desc="第 1 行是像素字节（以空格分隔），第 2 行是 ASCII 消息。先写入 8 位长度头（消息的字节数），再把消息比特（最高位在前）依次写入连续字节的 LSB。以空格分隔输出载密字节。若容量不足，输出“Sig‘im yetarli emas”。" data-stdin="154 87 200 33 64 129 250 18 77 91 140 42 199 3 66 120\nA">
   <script type="text/plain" class="kod">
 px = list(map(int, input().split()))
 xabar = input()
@@ -909,7 +909,7 @@ else:
     print(" ".join(map(str, px)))
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="3 ， 安置k-LSB" data-desc="第1行是k （1..4），第2行是像素字节，第3行是位列 （0/1，长为k的倍数）. 位被分成k个组，每个组被连续写在字节中的k个小位： y = （（x &gt;&gt; （三） 在 &lt;&lt; k） v. 取出stego字节，然后在下一行取出最大差异：d." data-stdin="2\n154 87 200 33\n11010010">
+  <div class="w-py" id="py-3" data-title="3. k-LSB 嵌入" data-desc="第 1 行是 k（1..4），第 2 行是像素字节，第 3 行是比特串（0/1，长度为 k 的倍数）。比特按每 k 个分组，每组写入下一个字节的最低 k 位：y = ((x &gt;&gt; k) &lt;&lt; k) | v。输出载密字节，并在下一行输出“Maksimal farq: d”。" data-stdin="2\n154 87 200 33\n11010010">
   <script type="text/plain" class="kod">
 k = int(input())
 px = list(map(int, input().split()))
@@ -928,7 +928,7 @@ print(" ".join(map(str, px)))
 print("Maksimal farq:", max(abs(a - b) for a, b in zip(asl, px)))
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="4. 对于并行工作者的比特范围" data-desc="输入： W H k P B 图片的宽度，高度，k，工作人员数和写出的总位 （含标题）. 行被分为块 （除以第一个工人+1）. 每个工人： 工 i：行 a-b，比特 xy （n）   在这里，x-y 是指数位落在他的波段上，并且小于B;如果它没有落到它的边缘，则工 i： 字母是a和b，没有." data-stdin="100 10 1 4 2000">
+  <div class="w-py" id="py-4" data-title="4. 并行工作单元的比特区间" data-desc="输入：W H k P B——图像宽度、高度、k、工作单元数量以及要写入的比特总数（含头部）。行按块划分（divmod，余数分给前几个工作单元，各加 1）。对每个工作单元输出“ishchi i: qatorlar a-b, bitlar x-y (n ta)”，其中 x-y 是落在其条带内且小于 B 的比特下标；若没有比特落在其中，则输出“ishchi i: qatorlar a-b, ish yo‘q”。" data-stdin="100 10 1 4 2000">
   <script type="text/plain" class="kod">
 W, H, k, P, B = map(int, input().split())
   </script>
@@ -950,17 +950,17 @@ for i in range(P):
   </script></div>
 </section>
 
-<section class="sec" data-toc="大小和视觉质量" data-sub="主题 3.4">
-  <h2>分析生成的stego图像的大小和视觉质量</h2>
-  <p class="lead-p">两个问题：文件的大小是否有所变化 （引起疑问？） 和质量有多大损害？ 一个是格式，另一个是 MSE，PSNR和SSIM.</p>
+<section class="sec" data-toc="文件大小与视觉质量" data-sub="主题 3.4">
+  <h2>分析所得载密图像的大小和视觉质量</h2>
+  <p class="lead-p">两个问题：文件大小变了吗（会不会引起怀疑？），画质受损有多严重？第一个问题取决于文件格式，第二个问题要靠 MSE、PSNR 和 SSIM 来回答。</p>
 
   <h3>文件大小</h3>
   <ul>
-    <li><b>BMP</b>： 尺寸仅取决于尺寸 54字节标题 + 行 （每个行是4个字节的倍数）. LSB输入不会改变尺寸.</li>
-    <li><b>PNG</b>： DEFLATE 压缩简化了规律. 在 LSB 中，随机位不会被压缩大：在光滑图形和屏幕截图中多，在噪音照片中少 （它的 LSB 已经接近噪声）. 隐藏一个大的消息在工作室里并测量它. 这也是 Steganalitic 的标志： 这样的文件对于图像来说太大</li>
-    <li><b>JPEG</b>如果重存到文件，则会删除该消息.</li>
+    <li><b>BMP</b>：大小只取决于图像尺寸——54 字节文件头 + 各行数据（每行填充为 4 字节的整数倍）。LSB 写入不改变大小。</li>
+    <li><b>PNG</b>：DEFLATE 压缩会把规律性的内容压紧。LSB 中的随机比特无法压缩，因此文件变大：平滑图形和截图增幅大，噪声多的照片增幅小（它的 LSB 本来就接近噪声）。在工作坊里藏一条长消息实际测一测。对隐写分析者来说这也是线索：“这样一张图片，文件却大得离谱”。</li>
+    <li>重新保存为 <b>JPEG</b> 会毁掉消息。</li>
   </ul>
-  <div class="w-py" id="py-5" data-title="5. BMP 的容量和体积" data-desc="输入： W H （24位 BMP）. 输出：  行： r字节 （加载）， 文件： s字节 （54 + r·H）， 密度 （1-LSB）： c字节 （W·H·3 // 8）， 比例： p% （密度 / 文件 · 100， 1个房间）." data-stdin="3 2">
+  <div class="w-py" id="py-5" data-title="5. BMP 大小与容量" data-desc="输入：W H（24 位 BMP）。输出：“Qator: r bayt”（含填充）、“Fayl: s bayt”（54 + r·H）、“Sig‘im (1-LSB): c bayt”（W·H·3 // 8）、“Nisbat: p%”（容量 / 文件 · 100，保留 1 位小数）。" data-stdin="3 2">
   <script type="text/plain" class="kod">
 W, H = map(int, input().split())
   </script>
@@ -976,16 +976,16 @@ print(f"Sig‘im (1-LSB): {c} bayt")
 print(f"Nisbat: {c / s * 100:.1f}%")
   </script></div>
 
-  <h3>视觉质量： MSE 和 PSNR</h3>
-  <div class="table-wrap"><div class="cap">表 3.3. k-LSB，完全随机的负载：预期失效</div>
-  <table><thead><tr><th>k</th><th>容量 （bpp，RGB）</th><th>预期的 MSE = （4^k − 1） / 6</th><th>PSNR</th><th>用眼睛</th></tr></thead><tbody>
-    <tr><td>1</td><td>3</td><td>0,5</td><td>≈ 51.1 分贝</td><td>不可察觉</td></tr>
-    <tr><td>2</td><td>6</td><td>2,5</td><td>≈ 44.2 分贝</td><td>不可察觉</td></tr>
-    <tr><td>3</td><td>9</td><td>10,5</td><td>≈ 37.9 dB 在</td><td>感觉到的噪音</td></tr>
-    <tr><td>4</td><td>12</td><td>42,5</td><td>≈ 31.9 dB 在</td><td>显而易见</td></tr>
+  <h3>视觉质量：MSE 与 PSNR</h3>
+  <div class="table-wrap"><div class="cap">表 3.3 k-LSB 完全随机载荷下的预期失真</div>
+  <table><thead><tr><th>k</th><th>容量（bpp，RGB）</th><th>预期 MSE = (4^k − 1)/6</th><th>PSNR</th><th>肉眼观感</th></tr></thead><tbody>
+    <tr><td>1</td><td>3</td><td>0,5</td><td>≈ 51.1 dB</td><td>不可察觉</td></tr>
+    <tr><td>2</td><td>6</td><td>2,5</td><td>≈ 44.2 dB</td><td>不可察觉</td></tr>
+    <tr><td>3</td><td>9</td><td>10,5</td><td>≈ 37.9 dB</td><td>平滑区域可察觉噪声</td></tr>
+    <tr><td>4</td><td>12</td><td>42,5</td><td>≈ 31.9 dB</td><td>清晰可见</td></tr>
   </tbody></table></div>
-  <p>（公式：如果旧和新 k 位分数独立且均分布，则差异的平方平均值为 2·（4^k − 1） / 12.） PSNR 是平均值;SSIM则根据结构，光线和对比度进行了更接近人类感知的估计.</p>
-  <div class="w-py" id="py-6" data-title="6. 经济学和社会科学" data-desc="在第1行是原始字节，在第2行是stego字节 （长度相同）. MSE = x.xxxx （4位） 和 PSNR = y.yy dB （2位）;如果 MSE = 0，则 PSNR =无限" data-stdin="154 87 200 33\n155 87 201 32">
+  <p>（公式说明：如果新旧两个 k 比特部分相互独立且均匀分布，则两者之差的均方值为 2·(4^k − 1)/12。）PSNR 是一个平均指标；SSIM 则考虑了结构、亮度和对比度，评价结果更接近人眼感知。</p>
+  <div class="w-py" id="py-6" data-title="6. MSE 与 PSNR" data-desc="第 1 行是原始字节，第 2 行是载密字节（长度相同）。输出“MSE = x.xxxx”（4 位小数）和“PSNR = y.yy dB”（2 位小数）；若 MSE = 0，输出“PSNR = cheksiz”。" data-stdin="154 87 200 33\n155 87 201 32">
   <script type="text/plain" class="kod">
 import math
 a = list(map(int, input().split()))
@@ -1005,20 +1005,20 @@ else:
   </script></div>
 </section>
 
-<section class="sec" data-toc="容量和效率" data-sub="第3章第4节">
-  <h2>测量隐藏能力和隐藏效率</h2>
-  <p class="lead-p">效率有两个意义： <b>容量效率</b> （容量为多少位） 和 <b>隐藏效率</b> 隐藏的比特是多少.第二个更重要的安全问题：变化越少，统计痕迹就越薄弱.</p>
-  <div class="table-wrap"><div class="cap">表 3.4 评估指标</div>
-  <table><thead><tr><th>指标</th><th>公式</th><th>备注</th></tr></thead><tbody>
-    <tr><td>原材料容量</td><td><code>W·H·C·k</code> 一个比特</td><td>C 频道数</td></tr>
-    <tr><td>有效容量</td><td>原始 - 标题 （32位）</td><td>在字节中： ·/8</td></tr>
-    <tr><td>相对负载</td><td>隐藏 / 原装容量</td><td>为了安全 ，保持低位 （√n定律）</td></tr>
-    <tr><td>bpp</td><td>隐藏的位数</td><td>在研究中 ，负载是这样的</td></tr>
-    <tr><td>隐藏效率 e</td><td>隐藏 / 改变字节</td><td>LSB ≈ 2;高于矩阵编码 （F5，Hamming）</td></tr>
+<section class="sec" data-toc="容量与效率" data-sub="主题 3.5">
+  <h2>评估隐写方法的隐藏容量和效率</h2>
+  <p class="lead-p">“效率”有两层含义：<b>容量效率</b>（能装下多少比特）和<b>嵌入效率</b>——每做一次修改能隐藏多少比特。后者对安全性更重要：修改越少，统计痕迹就越弱。</p>
+  <div class="table-wrap"><div class="cap">表 3.4 评价指标</div>
+  <table><thead><tr><th>指标</th><th>公式</th><th>说明</th></tr></thead><tbody>
+    <tr><td>原始容量</td><td><code>W·H·C·k</code> 一个比特</td><td>C 为通道数</td></tr>
+    <tr><td>有效容量</td><td>原始容量 − 头部（32 位）</td><td>按字节：⌊·/8⌋</td></tr>
+    <tr><td>相对载荷</td><td>隐藏量 / 原始容量</td><td>为安全起见应保持较低（√n 定律）</td></tr>
+    <tr><td>bpp</td><td>隐藏比特数 / 像素数</td><td>研究文献中通常这样表示载荷</td></tr>
+    <tr><td>嵌入效率 e</td><td>隐藏比特数 / 被修改字节数</td><td>LSB ≈ 2；使用矩阵编码（F5、Hamming）可更高</td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">矩阵编码的概念</span><p>根据 Hamming （7，4） 的代码，我们可以将3位的消息输入到7个 LSB中. <b>1 个</b> 容量会减少，但效率会提高，并且难以检测. F5算法使用这个想法.</p></div>
+  <div class="callout info"><span class="ct">矩阵编码的思想</span><p>在基于 Hamming (7,4) 码的方法中，向 7 个 LSB 写入 3 个消息比特，最多只改动<b>1 个</b>字节（有时一个都不改）。容量下降，但效率提高、检测更难——F5 算法正是利用了这一思想。</p></div>
 
-  <div class="w-py" id="py-7" data-title="7. 吸收计算器" data-desc="输入： W H C k L 大小，频道，位数，消息长度 （字节）.标题为 32 位. 输出： 原始容量： X 位， 实用性： Y 字节， 加载： Z% （（32+8L） /X·100，2 个房间）， bpp： V （3 个房间） 和 可接受或 不可接受." data-stdin="300 190 3 1 64">
+  <div class="w-py" id="py-7" data-title="7. 容量计算器" data-desc="输入：W H C k L——尺寸、通道数、比特数、消息长度（字节）。头部为 32 位。输出：“Xom sig‘im: X bit”、“Foydali: Y bayt”、“Yuklama: Z%”（(32+8L)/X·100，2 位小数）、“bpp: V”（3 位小数），以及“Sig‘adi”或“Sig‘maydi”。" data-stdin="300 190 3 1 64">
   <script type="text/plain" class="kod">
 W, H, C, k, L = map(int, input().split())
   </script>
@@ -1035,7 +1035,7 @@ print(f"bpp: {kerak / (W * H):.3f}")
 print("Sig‘adi" if kerak <= xom else "Sig‘maydi")
   </script></div>
 
-  <div class="w-py" id="py-8" data-title="8. 隐藏效率" data-desc="在第1行是原始字节，第2行是stego字节，第3行是隐藏的位数m. 计算变化的字节数d： 变化： d， 效率： e （m/d， 2个房间;如果d=0，则取出无限）." data-stdin="154 87 200 33 64 129 250 18\n155 87 200 32 65 129 250 18\n8">
+  <div class="w-py" id="py-8" data-title="8. 嵌入效率" data-desc="第 1 行是原始字节，第 2 行是载密字节，第 3 行是隐藏的比特数 m。统计被修改的字节数 d，输出“O‘zgargan: d”和“Samaradorlik: e”（m/d，2 位小数；d = 0 时为“cheksiz”）。" data-stdin="154 87 200 33 64 129 250 18\n155 87 200 32 65 129 250 18\n8">
   <script type="text/plain" class="kod">
 a = list(map(int, input().split()))
 b = list(map(int, input().split()))
@@ -1051,8 +1051,8 @@ print("O‘zgargan:", d)
 print("Samaradorlik:", f"{m / d:.2f}" if d else "cheksiz")
   </script></div>
 
-  <h3>在您的计算机上： 配置并行流</h3>
-  <p>下面的代码 （请在您的计算机上使用） 将图像字节分成句子， <code>ThreadPoolExecutor</code> 在流中写LSB. 没有锁，因为极子不会交叉. 注意：在CPython中，由于GIL纯粹的Python循环不会在流中加快对于实际加速 <code>ProcessPoolExecutor</code> 或使用Numpy的矢量函数 （Python 3.13中的GIL-free实验库也可用）. 这是一个为独立工作流和同步主题准备好的实验室.</p>
+  <h3>在你的电脑上：用线程并行嵌入</h3>
+  <p>下面的代码（请在自己的电脑上运行）把图像字节分成条带，在 <code>ThreadPoolExecutor</code> 的线程中写入 LSB。由于条带互不重叠，无需加锁。注意：在 CPython 中由于 GIL 的存在，纯 Python 循环用多线程并不会加速——要获得真正的加速，应使用 <code>ProcessPoolExecutor</code> 或 NumPy 的向量运算（自 Python 3.13 起还提供无 GIL 的实验性构建版本）。这正是自主学习题目“线程与同步”的一个现成实验。</p>
   <pre class="code"><span class="code-cap">parallel_lsb.py</span><span class="tk">from</span> concurrent.futures <span class="tk">import</span> ThreadPoolExecutor
 
 <span class="tk">def</span> <span class="tb">ishchi</span>(baytlar, bitlar, a, b):           <span class="tc"># [a, b) — shu ishchining pozitsiyalari</span>
@@ -1072,21 +1072,21 @@ print("Samaradorlik:", f"{m / d:.2f}" if d else "cheksiz")
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td><code>x | b</code> （没有预先清理）</td><td>在b = 0时 ， LSB仍然为1</td><td><code>(x &amp; 254) | b</code></td></tr>
-    <tr><td>发送者和接收者的比特顺序不同</td><td>失效的符号，例如：</td><td>约定顺序： 大位第一</td></tr>
-    <tr><td>隐藏没有长度标题</td><td>接收者不知道在哪里停留</td><td>32 位长或结束符</td></tr>
-    <tr><td>编写到 Canvas 的 Alpha 通道</td><td>浏览器可以在透明的像素中改变颜色 （premultiplied alpha）</td><td>只有R，G，B;留下255个alpha</td></tr>
-    <tr><td>将stego图像发送为JPEG或messenger rasm</td><td>消息将会消失</td><td>作为 PNG/BMP，文件发送</td></tr>
-    <tr><td>错误地赋予并行工作者的位范围</td><td>将位写入两次或遗漏</td><td>波罗的岛 → <code>[r₀·W·3·k, r₁·W·3·k)</code></td></tr>
+    <tr><td><code>x | b</code>（未先清零）</td><td>当 b = 0 时，LSB 仍保持为 1</td><td><code>(x &amp; 254) | b</code></td></tr>
+    <tr><td>发送方与接收方的比特顺序不一致</td><td>出现“Ã¤Ñ€”之类的乱码</td><td>约定统一顺序：最高位在前</td></tr>
+    <tr><td>隐藏时不带长度头</td><td>接收方不知道该在哪里停止</td><td>32 位长度字段或结束标记</td></tr>
+    <tr><td>写入 canvas 的 alpha 通道</td><td>在透明像素上浏览器可能改变颜色（premultiplied alpha）</td><td>只用 R、G、B；alpha 保持 255</td></tr>
+    <tr><td>以 JPEG 格式或即时通讯软件的“图片”模式发送载密图像</td><td>消息丢失</td><td>使用 PNG/BMP，并以“文件”形式发送</td></tr>
+    <tr><td>给并行工作单元分配了错误的比特区间</td><td>比特被重复写入或遗漏</td><td>条带 → <code>[r₀·W·3·k, r₁·W·3·k)</code></td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>解锁带有主级别密钥的 LSB 消息</h3>
+    <h3>Boss 关卡：提取密钥式 LSB 消息</h3>
     <p>给定你截获的隐写字节和密钥（整数）。位置顺序：<code>pos = list(range(n)); random.Random(kalit).shuffle(pos)</code>。前16个位置的LSB是消息长度L（字节，高位在前），接下来的8·L个位置是UTF-8消息。输出该消息。如果16 + 8·L &gt; n，则输出“Kalit noto‘g‘ri yoki xabar yo‘q”。<span class="xp">+50 XP</span></p>
-    <div class="w-py" id="py-9" data-title="解锁时间：" data-stdin="2026\n55 164 225 214 36 84 50 146 214 135 140 186 117 220 73 44 144 27 232 118 130 175 214 217 20 199 134 88 205 224 78 171 46 101 26 25 27 187 158 23 116 195 74 128 205 26 155 77 214 132 147 160 78 109 78 193 77 215 136 94 25 126 235 162" data-rows="14">
+    <div class="w-py" id="py-9" data-title="按密钥提取" data-stdin="2026\n55 164 225 214 36 84 50 146 214 135 140 186 117 220 73 44 144 27 232 118 130 175 214 217 20 199 134 88 205 224 78 171 46 101 26 25 27 187 158 23 116 195 74 128 205 26 155 77 214 132 147 160 78 109 78 193 77 215 136 94 25 126 235 162" data-rows="14">
     <script type="text/plain" class="kod">
 import random
 kalit = int(input())
@@ -1115,7 +1115,7 @@ else:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"x = 77, b = 0. LSB almashtirishdan keyin:","o":["76","77","78","0"],"a":0,"e":"77 toq → (77 &amp; 254) = 76."},
    {"q":"理论原始容量 （字节） 为800×600 RGB图像 ，使用2LSB：","o":["360 000","180 000","720 000","1 440 000"],"a":0,"e":"800·600·3·2 = 2 880 000 bit = 360 000 bayt."},
    {"q":"为什么stego PNG文件通常比原始文件大？","o":["在 LSB 中 ，随机位被 DEFLATE 压缩得不好","改变 PNG 的标题","图片扩大","添加一个阿尔法通道"],"a":0,"e":"压缩是依赖于规则的，而加密比特没有规律."},
@@ -1127,48 +1127,48 @@ else:
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>如何将彩色图像存储在内存中，以及 LSB 是以哪些字节编写的？</summary><p>每个像素上都有R，G，B （在画布上又是A） 的字节串. LSB只写到R，G，B的字节中，留下alpha255.</p></details>
-    <details class="qa"><summary>为什么要在消息前面写一个长度标题？</summary><p>这样接收者就能知道多少位可以读取;否则无法确定消息的结尾.</p></details>
-    <details class="qa"><summary>在 k-LSB 中写入和读取表达式</summary><p>输入： <code>((x &gt;&gt; k) &lt;&lt; k) | v</code>阅读时间： <code>x &amp; (2^k − 1)</code>.</p></details>
-    <details class="qa"><summary>什么是锁定随机序列的优势？</summary><p>信息在图像中散布，视觉攻击和连续的 xi-square曲线不起作用;没有密钥很难找到正确的排序.</p></details>
-    <details class="qa"><summary>在编写 LSB 后，文件大小在 BMP 和 PNG 中会如何变化？</summary><p>BMP 不变 （没有压缩）; PNG 通常会增加，因为随机的 LSB 比特不会被压缩.</p></details>
-    <details class="qa"><summary>什么是MSE和PSNR，以及PSNR的限制？</summary><p>MSE = Σ(x−y)²/n，PSNR = 10·log10(255²/MSE)。PSNR只反映平均失真，不能衡量统计上的可检测性。</p></details>
-    <details class="qa"><summary>什么是隐藏效率，我们如何提高它？</summary><p>隐藏的比特/变更的字节. 在普通 LSB 中，≈2;乘以矩阵编码 （Hamming，F5）.</p></details>
-    <details class="qa"><summary>在并行配置中，工作者如何确定自己的位范围？</summary><p>如果 r0...r1 是个行，则是位. <code>[r₀·W·C·k, r₁·W·C·k)</code> 和 B （总位数） 的值.</p></details>
+    <details class="qa"><summary>彩色图像在内存中如何存储？LSB 写入哪些字节？</summary><p>逐行存放的字节数组，每个像素含 R、G、B（canvas 中还有 A）。LSB 只写入 R、G、B 字节，alpha 保持为 255。</p></details>
+    <details class="qa"><summary>为什么要在消息前写入长度头？</summary><p>为了让接收方知道要读取多少比特；否则无法确定消息在哪里结束。</p></details>
+    <details class="qa"><summary>写出 k-LSB 的写入和读取表达式。</summary><p>写入：<code>((x &gt;&gt; k) &lt;&lt; k) | v</code>；读取：<code>x &amp; (2^k − 1)</code>。</p></details>
+    <details class="qa"><summary>按密钥随机排序的优势是什么？</summary><p>消息散布在整幅图像中——视觉攻击和顺序卡方曲线都失效；没有密钥很难找出正确顺序。</p></details>
+    <details class="qa"><summary>在 BMP 和 PNG 格式中写入 LSB 后，文件大小如何变化？</summary><p>BMP——不变（未压缩）；PNG——通常变大，因为随机的 LSB 比特无法压缩。</p></details>
+    <details class="qa"><summary>MSE 和 PSNR 如何计算？PSNR 有什么局限？</summary><p>MSE = Σ(x−y)²/n，PSNR = 10·log10(255²/MSE)。PSNR只反映平均失真，不能衡量统计上的可检测性。</p></details>
+    <details class="qa"><summary>什么是嵌入效率？如何提高它？</summary><p>隐藏比特数 / 被修改字节数。普通 LSB 中 ≈ 2；可用矩阵编码（Hamming、F5）提高。</p></details>
+    <details class="qa"><summary>在并行嵌入中，工作单元如何确定自己的比特区间？</summary><p>若条带为第 r₀…r₁ 行，则其比特为<code>[r₀·W·C·k, r₁·W·C·k)</code>，并以 B（总比特数）为上限。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>线程和管理. 同步方式</b> （6 小时）</p>
+  <p>课程大纲中的自主学习题目：<b>“进程、线程（thread）及其管理。同步方法”</b>（6 学时）。</p>
   <ol class="num-list">
-    <li>在课堂上 <code>parallel_lsb.py</code> 创建一个基于图形 （Pillow库） 的 LSB编写程序： 1，2，4，8个流和1，2，4，8个进程 （<code>ProcessPoolExecutor</code>） 用时间来测量.</li>
-    <li>给出交叉的范围，说明比赛状态;然后 <code>threading.Lock</code> 让我们来看一下这个问题.</li>
-    <li>根据您的选择，创建一个稳定图像，在表中提供容量，PSNR，文件大小和时间.</li>
+    <li>在课上 <code>parallel_lsb.py</code> 的基础上编写一个向图片写入 LSB 的程序（使用 Pillow 库）：分别测量 1、2、4、8 个线程和 1、2、4、8 个进程（<code>ProcessPoolExecutor</code>）下的耗时。</li>
+    <li>故意分配重叠的区间来演示竞态条件；然后用 <code>threading.Lock</code> 或正确划分区间（互不重叠）来修复。解释结果。</li>
+    <li>按你的变体生成载密图像，并用表格给出容量、PSNR、文件大小和耗时。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["1-LSB，连续，512×512图片， 1/4/8流","2-LSB，连续图1024×768，流和过程的比较","1-LSB, kalitli tartib (random.Random), 4 jarayon","3-LSB，只有蓝色频道800×600图","灰色图像 （1通道），1-LSB，容量与RGB的比较","将文本文件加密为 AES 然后使用 1-LSB","哈密 （7.4） 矩阵编码：与普通 LSB 的效率比较","写出 LSB 调整 （± 1） 的方法并将 PSNR 与 LSB 替换进行比较","将一个大图像分为16个小片，然后将每个小片进行单独的处理","将 1-LSB 记录到 WAV 音频文件样本 （wave模块）","在 Telegram 中将 Stego PNG 发送为图片和文件以检查结果","制造商消费者 （轮流） 模式：一个读量，N个写量"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>应用程序可以正确地隐藏和打开消息</td><td>2</td></tr>
-    <tr><td>流量/过程测量和运行状态实验</td><td>1</td></tr>
-    <tr><td>容量，PSNR和文件大小表是正确的</td><td>1</td></tr>
-    <tr><td>结论 （GIL，同步，安全） 是有根据的</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>程序能正确隐藏并提取消息</td><td>2</td></tr>
+    <tr><td>线程/进程测量与竞态条件实验</td><td>1</td></tr>
+    <tr><td>容量、PSNR、文件大小表格正确</td><td>1</td></tr>
+    <tr><td>结论（GIL、同步、安全性）有理有据</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>位操作</b><code>x &amp; 1</code>, <code>(x &amp; 254) | b</code>, <code>((x &gt;&gt; k) &lt;&lt; k) | v</code>.</div>
-    <div><b>标题</b>长度 （16/32位） 表示消息的边界.</div>
-    <div><b>程序：</b>连续很简单，但会收集痕迹;关键则会删除痕迹.</div>
-    <div><b>格式：</b>BMP 不会改变大小; PNG 会增加; JPEG 会丢失消息.</div>
-    <div><b>质量</b>对于 k = 1： ≈ 51 dB，k = 2： ≈ 44 dB，k = 3： ≈ 38 dB.</div>
-    <div><b>接口</b>W·H·C·k 位减去标题; bpp 和相对负载.</div>
-    <div><b>有效性</b>LSB ≈ 2位/变化;矩阵编码更多.</div>
-    <div><b>在平行</b>字母不切 → 不锁;范围为[r0·W·C·k， r1·W·C·K].</div>
+    <div><b>位运算</b><code>x &amp; 1</code>、<code>(x &amp; 254) | b</code>、<code>((x &gt;&gt; k) &lt;&lt; k) | v</code>。</div>
+    <div><b>头部</b>长度（16/32 位）——标明消息边界。</div>
+    <div><b>顺序</b>顺序写入——简单，但痕迹集中；密钥顺序——痕迹分散。</div>
+    <div><b>格式</b>BMP——大小不变；PNG——变大；JPEG——消息丢失。</div>
+    <div><b>质量</b>k = 1：≈ 51 dB，k = 2：≈ 44 dB，k = 3：≈ 38 dB。</div>
+    <div><b>容量</b>W·H·C·k 位减去头部；bpp 与相对载荷。</div>
+    <div><b>效率</b>LSB ≈ 每次修改 2 比特；矩阵编码更高。</div>
+    <div><b>并行</b>条带互不重叠 → 无锁写入；区间 [r₀·W·C·k, r₁·W·C·k)。</div>
   </div>
 </section>
 <section class="final" id="natija">

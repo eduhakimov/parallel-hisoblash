@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "pth", "title": "电子商务中的安全威胁与漏洞", "lead": "Telegram上收到一条消息：“Uzum送您价值1 000 000苏姆的礼物——点击链接！”只要点一下，网上商店、支付系统和买家的钱就同时陷入危险。本讲你将学习<b>电子商务</b>是如何构建的、哪些地方薄弱，phishing、malware、ransomware、spyware、蠕虫和木马如何运作，以及防护机制。最重要的是，你将在模拟器中看到几秒内检查数百万邮件和事件的<b>并行防护</b>是如何工作的。", "duration": "2 个学时（80 分钟）", "goals": ["解释电子商务和电子商务的概念，模式 （B2B， B2C， C2C， B2G） 和发展阶段.", "根据CIA三位数和OWASP前十名，您可以识别漏洞，威胁和风险，并对电子商务问题进行分类.", "您可以识别网络鱼，恶意软件，勒索软件，间软件，虫和木马的攻击机制和特征.", "您可以编写一个Python程序 ，使用共享规则来评估可疑链接", "您可以选择多层防护 （defense in depth） 机制，并对事件的反应进行分类", "您可以使用 Amdal 的定律来计算并行检查安全数据的加速度"], "plan": ["电子商务的概念，发展及其在现代信息系统中的作用", "电子商务系统的主要安全问题，漏洞和威胁", "网络攻击，如鱼，恶意软件，勒索病毒，间软件，虫和木马", "保护电子商务系统和预防安全威胁的机制"], "file": "03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "pth", "title": "电子商务中的安全威胁与漏洞", "lead": "Telegram上收到一条消息：“Uzum送您价值1 000 000苏姆的礼物——点击链接！”只要点一下，网上商店、支付系统和买家的钱就同时陷入危险。本讲你将学习<b>电子商务</b>是如何构建的、哪些地方薄弱，phishing、malware、ransomware、spyware、蠕虫和木马如何运作，以及防护机制。最重要的是，你将在模拟器中看到几秒内检查数百万邮件和事件的<b>并行防护</b>是如何工作的。", "duration": "2 个学时（80 分钟）", "goals": ["解释电子商务（e-business）和电子交易（e-commerce）的概念、模式（B2B、B2C、C2C、B2G）及发展阶段", "区分漏洞、威胁和风险，并基于 CIA 三元组和 OWASP Top 10 对电子商务安全问题进行分类", "识别网络钓鱼、恶意软件、勒索软件、间谍软件、蠕虫和木马攻击的工作机制与特征", "编写用启发式规则评估可疑链接的 Python 程序", "选择多层防护（defense in depth）机制，并将事件响应阶段排序", "运用 Amdahl 定律计算并行检查安全数据所获得的加速比"], "plan": ["电子商务（e-business）的概念、发展及其在现代信息系统中的地位", "电子商务系统中的主要安全问题、漏洞与威胁", "针对电子商务的网络攻击：网络钓鱼、恶意软件、勒索软件、间谍软件、蠕虫和特洛伊木马", "电子商务系统的防护与安全威胁预防机制"], "file": "03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -642,15 +642,15 @@ code{color:var(--accent)}
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>解释电子商务和电子商务的概念，模式 （B2B， B2C， C2C， B2G） 和发展阶段.</li><li>根据CIA三位数和OWASP前十名，您可以识别漏洞，威胁和风险，并对电子商务问题进行分类.</li><li>您可以识别网络鱼，恶意软件，勒索软件，间软件，虫和木马的攻击机制和特征.</li><li>您可以编写一个Python程序 ，使用共享规则来评估可疑链接</li><li>您可以选择多层防护 （defense in depth） 机制，并对事件的反应进行分类</li><li>您可以使用 Amdal 的定律来计算并行检查安全数据的加速度</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>电子商务的概念，发展及其在现代信息系统中的作用</li><li>电子商务系统的主要安全问题，漏洞和威胁</li><li>网络攻击，如鱼，恶意软件，勒索病毒，间软件，虫和木马</li><li>保护电子商务系统和预防安全威胁的机制</li></ol></div></div><div class="pyto"><p>安全性最重要的问题是： <b>如果这个链接是假的呢？</b>每一条消息都要用攻击者的眼睛去看：是谁发的，它带到哪里，它在问什么，为什么会那么忙？</p></div></section>
-<div class="hook"><b class="q">为什么攻击者不需要入侵成千上万的服务器？</b><p>一个大型商场拥有数百台服务器，WAF，加密和24小时监控. <b>每个员工</b> 电子商务是技术，人员和流程的链条，而这个链条只能连接到最弱环. 今天我们将找到这些环节，并了解保护它们的平行"卫士".</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释电子商务（e-business）和电子交易（e-commerce）的概念、模式（B2B、B2C、C2C、B2G）及发展阶段</li><li>区分漏洞、威胁和风险，并基于 CIA 三元组和 OWASP Top 10 对电子商务安全问题进行分类</li><li>识别网络钓鱼、恶意软件、勒索软件、间谍软件、蠕虫和木马攻击的工作机制与特征</li><li>编写用启发式规则评估可疑链接的 Python 程序</li><li>选择多层防护（defense in depth）机制，并将事件响应阶段排序</li><li>运用 Amdahl 定律计算并行检查安全数据所获得的加速比</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>电子商务（e-business）的概念、发展及其在现代信息系统中的地位</li><li>电子商务系统中的主要安全问题、漏洞与威胁</li><li>针对电子商务的网络攻击：网络钓鱼、恶意软件、勒索软件、间谍软件、蠕虫和特洛伊木马</li><li>电子商务系统的防护与安全威胁预防机制</li></ol></div></div><div class="pyto"><p>安全领域最有价值的问题是<b>“如果这个链接是假的呢？”</b>。请用攻击者的眼光审视每条消息：是谁发的、会把你带到哪里、在索要什么、又为什么催你赶快行动？</p></div></section>
+<div class="hook"><b class="q">为什么攻击者不必攻破成千上万台服务器？</b><p>大型电商平台有数百台服务器、WAF、加密和 24/7 监控。但攻击者会绕过这一切，给<b>一名员工</b>发去“发票.pdf.exe”，或者给买家发一条“您的付款已被中止”的假短信。电子商务是由技术、人员和流程组成的链条，而链条的强度取决于它最薄弱的环节。今天我们就找出这些环节，看看保护它们的并行“卫士”是如何工作的。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <p class="lead-p">首先，请记住这个词的意思，然后点击查看.</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"电子商务（e-business）","d":"通过数字网络和信息系统管理组织的业务流程 （销售，供应，财务，客户服务，人力资源）.电子商务是其交易部分."},
+   {"t":"电子商业（e-business）","d":"通过数字网络和信息系统管理组织的业务流程 （销售，供应，财务，客户服务，人力资源）.电子商务是其交易部分."},
    {"t":"Zaiflik (vulnerability)","d":"系统漏洞：过时的程序，错误的设置，虚弱的密码，未经验证的输入.攻击者可能会利用这些."},
    {"t":"Tahdid (threat)","d":"攻击者，恶意软件，内部人员，自然灾害等."},
    {"t":"Xavf (risk)","d":"Tahdid zaiflikdan foydalanish ehtimoli va bunda yetadigan zarar kattaligining birikmasi. Soddalashtirilgan baho: Risk = Ehtimollik × Ta’sir."},
@@ -664,47 +664,47 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="电子商务" data-sub="主题 3.1">
-  <h2>电子商务的概念，发展及其在现代信息系统中的作用</h2>
-  <p class="lead-p">你在Uzum Market下单，网站检查库存情况，通过Payme支付费用，送货服务得到订单，收到短信，会计师给你发账单. 这不是一个"交易"，而是几十个系统的协作. <b>电子商务</b> 这里是我的家.</p>
+<section class="sec" data-toc="电子商业" data-sub="主题 3.1">
+  <h2>电子商务（e-business）的概念、发展及其在现代信息系统中的地位</h2>
+  <p class="lead-p">你在 Uzum Market 下了一个订单：网站检查仓库里是否有货，通过 Payme 完成支付，任务派给快递服务，你收到短信，会计部门记账。这不是一笔简单的“买卖”，而是数十个系统协同工作。这样一体化的数字流程就称为<b>电子商务（e-business）</b>。</p>
 
-  <div class="callout def"><span class="ct">定义</span><p><strong>电子商务</strong> 通过互联网，企业网络和信息系统实现组织的内部和外部业务流程 （销售，采购，供应链，客户关系，财务，人力）. <strong>电子商务</strong> 电子商务 （e-commerce） 是指在网上购买和销售商品或服务的电子商务.任何一种电子商务都是电子商务，而不是相反.</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>电子商务（e-business）</strong>是指借助互联网、企业网络和信息系统开展组织内外部的业务流程（销售、采购、供应链、客户关系、财务、人力资源）。<strong>电子交易（e-commerce）</strong>是电子商务中在线买卖商品和服务的部分。任何电子交易都属于电子商务，反之则不然。</p></div>
 
   <h3>发展阶段</h3>
-  <div class="table-wrap"><div class="cap">表3.1 电子商务的演变 （概括）</div>
-  <table><thead><tr><th>阶段</th><th>技术</th><th>什么改变了</th><th>新的安全问题</th></tr></thead><tbody>
-    <tr><td>七十年代和八十年代</td><td>EDI （电子数据交换） 企业之间的标准文档交换</td><td>订单和发票无纸化</td><td>封闭的通道，风险主要来自内部</td></tr>
-    <tr><td>20 世纪 90 年代</td><td>网站，第一家在线商店，SSL</td><td>B2C 销售成为流行</td><td>在网格中保护卡数据</td></tr>
-    <tr><td>21 世纪 00 年代</td><td>在线支付平台</td><td>数以百万计的买家和卖家在一个平台上</td><td>网络鱼，SQL注入，卡数据泄露</td></tr>
-    <tr><td>2010 年代</td><td>移动应用程序，云端</td><td>商业转向智能手机，微服务.</td><td>移动木马，API漏洞，云端配置问题</td></tr>
-    <tr><td>21 世纪 20 年代</td><td>超级应用，人工智能，分布式架构</td><td>支付，送达和贷款在一个应用程序中</td><td>勒索软件作为服务 （RaaS），供应链攻击，深度假冒</td></tr>
+  <div class="table-wrap"><div class="cap">表 3.1. 电子商务的演进（概括）</div>
+  <table><thead><tr><th>阶段</th><th>技术</th><th>发生了什么变化</th><th>新的安全问题</th></tr></thead><tbody>
+    <tr><td>20 世纪 70–80 年代</td><td>EDI（Electronic Data Interchange，电子数据交换）——企业间的标准化单证交换</td><td>订单和发票实现无纸化</td><td>封闭信道，风险主要来自内部</td></tr>
+    <tr><td>20 世纪 90 年代</td><td>Web、首批网上商店、SSL</td><td>B2C 交易普及</td><td>在网络上保护银行卡数据</td></tr>
+    <tr><td>21 世纪 00 年代</td><td>电商平台、在线支付系统</td><td>数百万卖家和买家汇聚于同一平台</td><td>网络钓鱼、SQL 注入、银行卡数据泄露</td></tr>
+    <tr><td>21 世纪 10 年代</td><td>移动应用、云、API</td><td>业务转移到智能手机上，微服务出现</td><td>移动木马、API 漏洞、云配置错误</td></tr>
+    <tr><td>21 世纪 20 年代</td><td>超级应用、人工智能、分布式架构</td><td>支付、配送、信贷集于一个应用</td><td>勒索软件即服务（RaaS）、供应链攻击、深度伪造</td></tr>
   </tbody></table></div>
 
   <h3>电子商务模式</h3>
   <div class="grid c2">
-    <div class="feature"><div class="ic">B2C</div><h4>企业对消费者</h4><p>网上购物，食品配送，电影票. 主要的风险是窃取用户账户和信用卡信息.</p></div>
-    <div class="feature"><div class="ic">B2B</div><h4>企业对企业</h4><p>批发采购，销售柜，供应链. 主要的风险是虚假账单 （BEC），通过合作伙伴入侵.</p></div>
-    <div class="feature"><div class="ic">C2C</div><h4>消费者对消费者</h4><p>主要的风险是伪装成"安全支付"的虚假网站，欺骗客户.</p></div>
-    <div class="feature"><div class="ic">B2G</div><h4>企业  国家</h4><p>电子政府采购，税务报表，my.gov.uz服务. 主要威胁：盗窃个人身份证密钥，虚假的政府门户网站.</p></div>
+    <div class="feature"><div class="ic">B2C</div><h4>企业 → 消费者</h4><p>网上商店、外卖、电影票。主要风险：买家账户被盗用、银行卡数据。</p></div>
+    <div class="feature"><div class="ic">B2B</div><h4>企业 → 企业</h4><p>批发采购、卖家后台、供应链。主要风险：伪造发票（BEC）、经由合作伙伴入侵。</p></div>
+    <div class="feature"><div class="ic">C2C</div><h4>消费者 → 消费者</h4><p>分类信息网站。主要风险：伪装成“安全支付”的假页面、诈骗买家。</p></div>
+    <div class="feature"><div class="ic">B2G</div><h4>企业 ↔ 政府</h4><p>电子政府采购、税务申报、my.gov.uz 服务。主要风险：电子签名（ERI）密钥被盗、假冒政府门户。</p></div>
   </div>
 
-  <h3>现代电子商务架构是分布式的</h3>
-  <p>大型电子商务平台不会在一个服务器上运行.假日活动期间，请求数量增加了几十倍 系统 <b>在水平上进行扩展</b>负载平衡器将请求分配到相同的应用程序服务器中. 这意味着当今电子商务是 <b>平行和分布式</b> 这是一个系统.</p>
+  <h3>现代电子商务架构是一个分布式系统</h3>
+  <p>大型电子商务平台不会只运行在一台服务器上。节日促销期间请求量会增长数十倍——系统会<b>横向扩展</b>：增加相同应用服务器的数量，由负载均衡器在它们之间分配请求。可见，如今的电子商务本质上是一个<b>并行且分布式</b>的系统。</p>
   <figure class="fig">
     <svg viewBox="0 0 720 270" role="img" aria-label="电子商务平台的分布式架构">
       <defs><linearGradient id="m03-g1" x1="0" x2="1"><stop offset="0" stop-color="#22E3A0" stop-opacity=".25"/><stop offset="1" stop-color="#38BDF8" stop-opacity=".12"/></linearGradient>
       <marker id="m03-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
       <g font-family="JetBrains Mono, monospace" font-size="12" fill="#E6F4EF">
-        <rect x="10" y="105" width="96" height="56" rx="10" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="58" y="129" text-anchor="middle">买家</text><text x="58" y="147" text-anchor="middle" fill="#A6C3BA" font-size="10">浏览器/应用程序</text>
-        <rect x="140" y="105" width="96" height="56" rx="10" fill="url(#m03-g1)" stroke="#38BDF8"/><text x="188" y="129" text-anchor="middle">CDN + WAF 在线</text><text x="188" y="147" text-anchor="middle" fill="#A6C3BA" font-size="10">过器，DDoS</text>
-        <rect x="270" y="105" width="96" height="56" rx="10" fill="url(#m03-g1)" stroke="#38BDF8"/><text x="318" y="129" text-anchor="middle">没有平衡器</text><text x="318" y="147" text-anchor="middle" fill="#A6C3BA" font-size="10">负载均衡器</text>
-        <rect x="400" y="30" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="55" text-anchor="middle">附录 1</text>
-        <rect x="400" y="83" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="108" text-anchor="middle">附录 2</text>
-        <rect x="400" y="136" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="161" text-anchor="middle">附加文档</text>
-        <rect x="400" y="189" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="214" text-anchor="middle">时间：</text>
+        <rect x="10" y="105" width="96" height="56" rx="10" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="58" y="129" text-anchor="middle">买家</text><text x="58" y="147" text-anchor="middle" fill="#A6C3BA" font-size="10">浏览器/应用</text>
+        <rect x="140" y="105" width="96" height="56" rx="10" fill="url(#m03-g1)" stroke="#38BDF8"/><text x="188" y="129" text-anchor="middle">CDN + WAF</text><text x="188" y="147" text-anchor="middle" fill="#A6C3BA" font-size="10">过滤、DDoS</text>
+        <rect x="270" y="105" width="96" height="56" rx="10" fill="url(#m03-g1)" stroke="#38BDF8"/><text x="318" y="129" text-anchor="middle">负载均衡器</text><text x="318" y="147" text-anchor="middle" fill="#A6C3BA" font-size="10">负载均衡器</text>
+        <rect x="400" y="30" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="55" text-anchor="middle">应用 1</text>
+        <rect x="400" y="83" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="108" text-anchor="middle">应用 2</text>
+        <rect x="400" y="136" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="161" text-anchor="middle">应用 …</text>
+        <rect x="400" y="189" width="110" height="40" rx="9" fill="url(#m03-g1)" stroke="#22E3A0"/><text x="455" y="214" text-anchor="middle">应用 N</text>
         <rect x="560" y="20" width="150" height="44" rx="9" fill="url(#m03-g1)" stroke="#FBBF24"/><text x="635" y="47" text-anchor="middle">支付网关</text>
         <rect x="560" y="80" width="150" height="44" rx="9" fill="url(#m03-g1)" stroke="#FBBF24"/><text x="635" y="107" text-anchor="middle">数据库</text>
-        <rect x="560" y="140" width="150" height="44" rx="9" fill="url(#m03-g1)" stroke="#FBBF24"/><text x="635" y="167" text-anchor="middle">消息顺序</text>
+        <rect x="560" y="140" width="150" height="44" rx="9" fill="url(#m03-g1)" stroke="#FBBF24"/><text x="635" y="167" text-anchor="middle">消息队列</text>
         <rect x="560" y="200" width="150" height="44" rx="9" fill="url(#m03-g1)" stroke="#FB7185"/><text x="635" y="227" text-anchor="middle">SIEM / 日志</text>
         <g stroke="#7FA89C" stroke-width="1.6" fill="none" marker-end="url(#m03-ar)">
           <path d="M106 133H138"/><path d="M236 133H268"/><path d="M366 125L398 52"/><path d="M366 130L398 104"/><path d="M366 136L398 156"/><path d="M366 141L398 208"/>
@@ -712,9 +712,9 @@ code{color:var(--accent)}
         </g>
       </g>
     </svg>
-    <figcaption><b>图 3.1 这里.</b> 电子商务平台：请求分发到N个并行应用服务器，所有组件日志流入SIEM</figcaption>
+    <figcaption><b>图 3.1.</b> 电子商务平台：请求被分配到 N 台并行的应用服务器，所有组件的日志汇入 SIEM</figcaption>
   </figure>
-  <div class="callout info"><span class="ct">与并行计算相关</span><p>在电子商务中，并行是双向的. <b>对于企业</b>一个多应用程序服务器可以同时处理成千上万的请求，而一个SIEM则能够在几个节点并行分析每秒数千次事件. <b>针对攻击者</b>网络中的数千个设备同时选择密码 （credential stuffing） 或对网站发起攻击 （DDoS）. 安全性：谁拥有更多并行资源，谁能更聪明地使用它们.</p></div>
+  <div class="callout info"><span class="ct">与并行计算的联系</span><p>并行性在电子商务中是双向起作用的。<b>对企业而言</b>：大量应用服务器同时处理成千上万笔订单，SIEM 在多个节点上并行分析每秒数千个事件。<b>对攻击者而言</b>：僵尸网络中的数千台设备同时破解口令（撞库，credential stuffing），或用请求“淹没”网站（DDoS）。安全是一场竞赛：看谁的并行资源更多、用得更聪明。</p></div>
 
   <div class="w-tf" data-title="快速检测：主题 3.1"><script type="application/json">
   [{"s":"任何电子商务都是电子商务.","a":false,"e":"电子商务是电子商务的销售部分，例如人力资源管理系统 （HR） 是电子商务而不是电子商务."},
@@ -724,48 +724,48 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="问题和弱点" data-sub="主题 3.2">
-  <h2>电子商务系统的主要安全问题，漏洞和威胁</h2>
-  <p class="lead-p">安全分析的三個字是不可混的： <b>弱点是</b> 一个窗户. <b>威胁</b> 是一个夜间的小偷， <b>危险情况</b> 是盗窃者通过这个窗口的可能性和损失成本.</p>
+<section class="sec" data-toc="问题与漏洞" data-sub="主题 3.2">
+  <h2>电子商务系统中的主要安全问题、漏洞与威胁</h2>
+  <p class="lead-p">分析安全问题时，不要混淆三个词：<b>漏洞</b>是一扇忘了关的窗户，<b>威胁</b>是夜里游荡的小偷，<b>风险</b>则是小偷恰好从这扇窗户进来的可能性以及损失的代价。</p>
 
-  <h3>美国中央情报局三方：电子商务有什么损失？</h3>
+  <h3>CIA 三元组：电子商务可能失去什么？</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">C 类型</div><h4>保密性（Confidentiality）</h4><p>客户数据库，信用卡信息和价格政策都必须保密. 如果有违规行为：数据泄露，罚款或声誉损失.</p></div>
-    <div class="feature"><div class="ic">第一个</div><h4>完整性（Integrity）</h4><p>价格，订单金额和账号都不应改变.破解：一百万苏姆的手机只能卖1000苏姆.</p></div>
-    <div class="feature"><div class="ic">一个</div><h4>可用性：</h4><p>网站和支付必须24小时不间断地运行.故障：由于DDoS或勒索软件导致的1小时停机销售损失.</p></div>
+    <div class="feature"><div class="ic">C 类型</div><h4>机密性（Confidentiality）</h4><p>买家数据库、银行卡数据、定价策略不得向外人泄露。一旦破坏：数据泄露、罚款、声誉受损。</p></div>
+    <div class="feature"><div class="ic">第一个</div><h4>完整性（Integrity）</h4><p>价格、订单金额、账号不得被篡改。一旦破坏：价值 1 000 000 苏姆的手机以 1 000 苏姆“卖出”。</p></div>
+    <div class="feature"><div class="ic">一个</div><h4>可用性（Availability）</h4><p>网站和支付必须 24/7 运行。一旦破坏：因 DDoS 或勒索软件停机一小时，就意味着销售损失。</p></div>
   </div>
 
-  <h3>典型的漏洞来源： OWASP 10</h3>
-  <p>国际OWASP社区定期更新网络应用程序中最危险的漏洞类别清单 . 2021年版本广泛用于检查电子商务系统：</p>
-  <div class="table-wrap"><div class="cap">表3.2 . OWASP Top 10 （2021） 和电子商务中的例子</div>
-  <table><thead><tr><th>代码</th><th>类别</th><th>电子商务的例子</th></tr></thead><tbody>
-    <tr><td>A01</td><td>断开访问控制  存取控制故障</td><td>在URL中 <code>order_id=1001</code> 时间： <code>1002</code> 将其转换为 IDOR 查看别人的订单</td></tr>
-    <tr><td>A02</td><td>加密失败 加密漏洞</td><td>存储MD5或没有密码，通过HTTP登录</td></tr>
-    <tr><td>A03</td><td>输入 （SQL，命令）</td><td>在搜索框中 <code>' OR 1=1 --</code> 写出并获取数据库中的所有记录</td></tr>
-    <tr><td>A04</td><td>不安全设计 不安全的项目</td><td>无限重复使用促销代码</td></tr>
-    <tr><td>A05</td><td>错误的安全配置</td><td>公共云存储器，标准管理员密码</td></tr>
-    <tr><td>A06</td><td>易受攻击和过时的组件</td><td>没有封锁的CMS插件</td></tr>
-    <tr><td>A07</td><td>Identification and Authentication Failures</td><td>不限登录尝试  可选择密码</td></tr>
-    <tr><td>A08</td><td>软件和数据完整性故障</td><td>没有签名的更新或未检查的库</td></tr>
-    <tr><td>A09</td><td>安全日志和监控故障</td><td>由于没有日志，攻击可能会在几个月内被隐藏</td></tr>
-    <tr><td>A10</td><td>服务器端请求伪造（SSRF）</td><td>通过从URL上传图片请求内部服务器</td></tr>
+  <h3>典型的漏洞来源：OWASP Top 10</h3>
+  <p>国际 OWASP 社区定期更新 Web 应用中最危险漏洞类别的清单。2021 年版广泛用于电子商务系统的检查：</p>
+  <div class="table-wrap"><div class="cap">表 3.2. OWASP Top 10（2021）及电子商务中的示例</div>
+  <table><thead><tr><th>代码</th><th>类别</th><th>电子商务中的示例</th></tr></thead><tbody>
+    <tr><td>A01</td><td>Broken Access Control——访问控制失效</td><td>把 URL 中的 <code>order_id=1001</code> 改成 <code>1002</code>，查看他人的订单（IDOR）</td></tr>
+    <tr><td>A02</td><td>Cryptographic Failures——加密机制失效</td><td>用 MD5 或不加盐存储口令、通过 HTTP 登录</td></tr>
+    <tr><td>A03</td><td>Injection——注入（SQL、命令）</td><td>在搜索框中输入 <code>' OR 1=1 --</code>，获取数据库中的全部记录</td></tr>
+    <tr><td>A04</td><td>Insecure Design——不安全的设计</td><td>优惠码可以无限次重复使用</td></tr>
+    <tr><td>A05</td><td>Security Misconfiguration——安全配置错误</td><td>云存储对公众开放、使用默认管理员口令</td></tr>
+    <tr><td>A06</td><td>Vulnerable and Outdated Components——易受攻击和过时的组件</td><td>未打补丁的 CMS 插件</td></tr>
+    <tr><td>A07</td><td>Identification and Authentication Failures</td><td>登录尝试次数不受限制——可以暴力猜测口令</td></tr>
+    <tr><td>A08</td><td>Software and Data Integrity Failures</td><td>未签名的更新或未经验证的库</td></tr>
+    <tr><td>A09</td><td>安全日志和监控故障</td><td>由于不收集日志，攻击数月都未被发现</td></tr>
+    <tr><td>A10</td><td>服务器端请求伪造（SSRF）</td><td>通过“从 URL 上传图片”功能向内部服务器发起请求</td></tr>
   </tbody></table></div>
 
-  <h3>威胁分类： STRIDE</h3>
-  <p>在微软开发 <b>STRIDE</b> 该模型将威胁分为六个类别，并将每一个与安全特性联系起来. 对于分布式电子商务系统的每个组件 （网站，API，数据库，支付道） 来说，这六个问题是：</p>
-  <div class="table-wrap"><div class="cap">表3.3 . STRIDE模型</div>
-  <table><thead><tr><th>字母</th><th>威胁</th><th>需要打破的属性</th><th>电子商务的例子</th></tr></thead><tbody>
-    <tr><td>时间：</td><td>伪造的</td><td>身份认证</td><td>伪造的"银行"页面，以另一个客户的名义登录</td></tr>
-    <tr><td>在</td><td>调整标清</td><td>完整性</td><td>在浏览器中修改篮子价格</td></tr>
-    <tr><td>时间：</td><td>拒绝 （）</td><td>不可否认性</td><td>我没有下单 没有日志</td></tr>
-    <tr><td>第一个</td><td>信息披露</td><td>机密性</td><td>错误页面是否显示基础密码</td></tr>
-    <tr><td>没有</td><td>拒绝服务 （Denial of service）</td><td>可用性</td><td>活动日 DDoS</td></tr>
-    <tr><td>没有</td><td>权限的升级</td><td>授权</td><td>是否可以登录普通销售人员的管理面板</td></tr>
+  <h3>威胁分类：STRIDE</h3>
+  <p>Microsoft 开发的 <b>STRIDE</b> 模型将威胁分为六类，并将每一类与一个安全属性对应。对分布式电子商务系统的每个组件（网站、API、数据库、支付网关）都要提出这六个问题：</p>
+  <div class="table-wrap"><div class="cap">表 3.3. STRIDE 模型</div>
+  <table><thead><tr><th>字母</th><th>威胁</th><th>被破坏的属性</th><th>电子商务示例</th></tr></thead><tbody>
+    <tr><td>时间：</td><td>Spoofing——假冒</td><td>身份认证</td><td>伪造的“银行”页面、以其他买家身份登录</td></tr>
+    <tr><td>在</td><td>Tampering——篡改</td><td>完整性</td><td>在浏览器中篡改购物车里的价格</td></tr>
+    <tr><td>时间：</td><td>Repudiation——抵赖</td><td>不可否认性</td><td>“这个订单不是我下的”——而系统没有日志</td></tr>
+    <tr><td>第一个</td><td>Information disclosure——信息泄露</td><td>机密性</td><td>错误页面上暴露出数据库口令</td></tr>
+    <tr><td>没有</td><td>Denial of service——拒绝服务</td><td>是否有货</td><td>促销当天遭受 DDoS</td></tr>
+    <tr><td>没有</td><td>Elevation of privilege——权限提升</td><td>授权</td><td>普通卖家进入了管理员后台</td></tr>
   </tbody></table></div>
 
-  <h3>风险注册表：对风险进行排序</h3>
-  <p>资源有限：您无法在一天内修复所有漏洞.因此，风险 <b>概率 （15） × 影响 （15）</b> 运行代码，然后输入您的评分.</p>
-  <div class="w-py" id="py-1" data-title="风险目录 （演示）" data-desc="添加您的风险或更改分数. 15以上是关键值，8高14低，其余为中等/低.">
+  <h3>风险登记册：用数值给风险排序</h3>
+  <p>资源是有限的：无法在一天内堵住所有漏洞。因此按<b>可能性（1–5）× 影响（1–5）</b>给风险打分，从最危险的开始处理。先运行代码，再输入你自己的评分。</p>
+  <div class="w-py" id="py-1" data-title="风险登记册（演示）" data-desc="在列表中添加你自己的风险或修改分值。15 分及以上为严重，8–14 分为高，其余为中/低。">
   <script type="text/plain" class="kod">
 xavflar = [
     # (nomi, ehtimollik 1-5, ta'sir 1-5)
@@ -790,7 +790,7 @@ for r, nom in reyestr:
   </script></div>
   <div class="callout warn"><span class="ct">注意</span><p>风险 = 可能性 × 影响，这是一种<b>简化的</b>定性评估。在专业实践中，还要考虑漏洞的CVSS评分、资产价值和现有防护措施（这些将在第7讲和实践课中深入讨论）。</p></div>
 
-  <div class="w-quiz" data-title="STRIDE： 找到威胁"><script type="application/json">
+  <div class="w-quiz" data-title="STRIDE：找出威胁"><script type="application/json">
   [{"q":"Hujumchi to‘lov so‘rovidagi <code>amount=450000</code> ni <code>amount=450</code> ga o‘zgartirdi. STRIDE bo‘yicha bu qaysi toifa?","o":["Tampering","Spoofing","Repudiation","拒绝服务（Denial of service）"],"a":0,"e":"在路上改变了数据 完整性被破坏."},
    {"q":"卖家说：\"我没有改变这个价格\"，但系统并未记录谁在什么时候改变.这是一个问题吗？","o":["Repudiation","Information disclosure","权限提升","Tampering"],"a":0,"e":"如果没有审计日志来证明这些行为，则可能会被拒绝."},
    {"q":"客户数据库的备份通过公开链接被打开. OWASP是哪个类别？","o":["A05 Security Misconfiguration","A03 Injection","A10 SSRF","A08 Integrity Failures"],"a":0,"e":"错误的存储器配置 经典的错误配置."}]
@@ -798,36 +798,36 @@ for r, nom in reyestr:
 </section>
 
 <section class="sec" data-toc="网络攻击类型" data-sub="主题 3.3">
-  <h2>网络攻击，如鱼，恶意软件，勒索病毒，间软件，虫和木马</h2>
-  <p class="lead-p">每种攻击都有自己的特征：它们是如何进入，如何扩散和准的. 识别这些特征是选择正确防御的第一步.</p>
+  <h2>针对电子商务的网络攻击：网络钓鱼、恶意软件、勒索软件、间谍软件、蠕虫和特洛伊木马</h2>
+  <p class="lead-p">每类攻击都有自己的“特征”：如何进入、如何传播、目标是什么。区分它们是选择正确防护措施的首要条件。</p>
 
-  <div class="table-wrap"><div class="cap">表3.4 . 攻击类型的比较描述</div>
-  <table><thead><tr><th>类型</th><th>输入方式</th><th>分布情况</th><th>目的</th><th>在电子商务中的标志</th></tr></thead><tbody>
-    <tr><td><b>网络鱼</b></td><td>电子邮件，短信，通讯员和虚假网站</td><td>大量发送或标签发送</td><td>登录，密码，卡片和短信代码</td><td>消费者的投诉得到解决</td></tr>
-    <tr><td><b>恶意软件</b> （总计）</td><td>附录，加载，服务缺陷</td><td>根据类型</td><td>控制，数据和资金</td><td>防病毒/EDR警告</td></tr>
-    <tr><td><b>Ransomware</b></td><td>网络鱼，RDP/VPN密码，安全漏洞</td><td>在网络中横向移动</td><td>加密 + 窃取数据，付费</td><td>无法打开文件，需要付款</td></tr>
-    <tr><td><b>间软件</b></td><td>在特洛伊木马中，可疑应用程序</td><td>通常不会增加</td><td>监视：键盘点击，屏幕和短信</td><td>隐藏帐户数据</td></tr>
-    <tr><td><b>这是一个虫</b></td><td>没有封锁的网络服务</td><td><b>自己的</b>自动，非常快</td><td>分布，然后加载</td><td>网络流量急剧增加</td></tr>
-    <tr><td><b>这是一个木马</b></td><td>有用的文件或应用程序掩盖</td><td>用户自动启动</td><td>后门 ，银行木马</td><td>不知名的外部连接</td></tr>
+  <div class="table-wrap"><div class="cap">表 3.4. 攻击类型对比</div>
+  <table><thead><tr><th>类型</th><th>入侵途径</th><th>传播方式</th><th>目的</th><th>在电子商务中的表现</th></tr></thead><tbody>
+    <tr><td><b>网络钓鱼（Phishing）</b></td><td>邮件、短信、即时通讯、假网站</td><td>群发或定向投递</td><td>账号、口令、银行卡、短信验证码</td><td>买家投诉“我的钱被扣走了”</td></tr>
+    <tr><td><b>恶意软件（Malware）</b>（统称）</td><td>应用、下载文件、存在漏洞的服务</td><td>视类型而定</td><td>控制权、数据、金钱</td><td>杀毒软件/EDR 告警</td></tr>
+    <tr><td><b>Ransomware</b></td><td>网络钓鱼、RDP/VPN 口令、漏洞</td><td>在网络内部横向移动</td><td>加密 + 窃取数据、索要赎金</td><td>文件无法打开、出现勒索信</td></tr>
+    <tr><td><b>间谍软件（Spyware）</b></td><td>藏在木马中、可疑应用</td><td>通常不自我复制</td><td>监视：按键记录、屏幕、短信</td><td>账户信息在不知不觉中泄露</td></tr>
+    <tr><td><b>蠕虫（Worm）</b></td><td>未打补丁的网络服务</td><td><b>自行</b>、自动、速度极快</td><td>先传播，再执行载荷（payload）</td><td>网络流量激增</td></tr>
+    <tr><td><b>木马</b></td><td>伪装成“有用的”文件或应用</td><td>由用户自己运行</td><td>后门、网银木马</td><td>不明的对外连接</td></tr>
   </tbody></table></div>
 
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-xat: 网络钓鱼类型</h4><ul>
-      <li><b>大量网络鱼</b> 给成千上万的用户发送相同的封锁邮件.</li>
-      <li><b>在线网络鱼</b> 给一个特定的人，他的名字和职务.</li>
-      <li><b>BEC</b> （商业电子邮件泄露） 来自老板或同事的信，说"我们的账号已经改变了".</li>
-      <li><b>微调 / 修饰</b> 通过短信和电话 （从银行安全服务）.</li>
+      <li><b>批量钓鱼</b>——向成千上万人发送同样的“您的账户已被冻结”邮件。</li>
+      <li><b>鱼叉式钓鱼</b>——针对特定的人，使用其姓名和职务。</li>
+      <li><b>BEC</b>（商业电子邮件诈骗）——冒充领导或合作伙伴发送“我们的账号已变更”邮件。</li>
+      <li><b>短信钓鱼 / 语音钓鱼</b>——通过短信和电话（自称“银行安全部门”）。</li>
     </ul></div>
     <div class="card"><h4 style="margin-top:0">:ik-qulf: 勒索软件生命周期</h4><ul>
-      <li>登录：非鱼或MFA的远程密码.</li>
-      <li>位置和边移动：获得管理员权限.</li>
-      <li>删除备份并将数据导出</li>
-      <li>在多台电脑上 <b>在同一时间</b> 平行攻击！</li>
+      <li>入侵：网络钓鱼，或未启用 MFA 的远程访问口令。</li>
+      <li>驻留与横向移动：夺取管理员权限。</li>
+      <li>删除备份并将数据外传。</li>
+      <li>在大量计算机上<b>同时</b>加密——这就是并行攻击！</li>
     </ul></div>
   </div>
 
-  <h3>游戏：鱼还是真实的消息？</h3>
-  <p>下面有8条教学信息 （标题和链接是条件的）. 通过攻击者的视角阅读每一条消息并做出决定. 每个答案后都会显示红旗.</p>
+  <h3>游戏：是钓鱼还是真实消息？</h3>
+  <p>下面是 8 条为教学目的编写的消息（名称和链接均为虚构）。用“攻击者的眼光”阅读每一条并作出判断。每次回答后会显示“危险信号”。</p>
   <div class="card" id="m03-phish">
     <style>
       #m03-phish .m03-msg{border:1px solid var(--line-2);border-radius:14px;padding:14px 16px;background:var(--surface-2);min-height:120px}
@@ -846,7 +846,7 @@ for r, nom in reyestr:
     <div class="m03-bar"><i></i></div>
     <div class="m03-msg"><div class="m03-from"></div><div class="m03-txt"></div><span class="m03-link"></span></div>
     <div class="m03-btns">
-      <button class="btn sm" type="button" data-v="1">网络钓鱼</button>
+      <button class="btn sm" type="button" data-v="1">钓鱼</button>
       <button class="btn sm" type="button" data-v="0">实际</button>
     </div>
     <div class="m03-exp"></div>
@@ -884,17 +884,17 @@ for r, nom in reyestr:
   })();
   </script>
 
-  <h3>自动评估链接： 听觉规则</h3>
-  <p>邮件关会在每一封电子邮件中分数秒的时间内评估链接.最简单的方式是： <b>欧文球</b>：每一个可疑符号都会得到分数. 在下面的任务中，你将输入这样的一个值.</p>
-  <div class="table-wrap"><div class="cap">表3.5 . 评估规则</div>
-  <table><thead><tr><th>标志</th><th>分数</th><th>为什么会怀疑？</th></tr></thead><tbody>
-    <tr><td>URL <code>https://</code> 不开始于</td><td>+1</td><td>不加密的连接 （但https 也不保证！）</td></tr>
-    <tr><td>在URL中 <code>@</code> 没有</td><td>+2</td><td><code>http://uzum.uz@evil.example/</code> 真正的主机 <code>@</code> 第四十五条</td></tr>
-    <tr><td>主机  IP 地址</td><td>+2</td><td>合法商店使用域名</td></tr>
-    <tr><td>在URL中包含登录，验证，奖金，礼物，免费，更新</td><td>+1</td><td>网络鱼页面的典型词汇</td></tr>
-    <tr><td>主机有一个品牌名称 （葡萄酒，payme，click），但它不是官方域名 （葡萄酒.uz，payme.uz，click.uz） 或其子域</td><td>+3</td><td>模仿品牌是最强大的标志</td></tr>
+  <h3>链接自动评估：启发式规则</h3>
+  <p>邮件网关在不到一秒的时间内就能评估每封邮件中的链接。最简单的方法是<b>启发式评分</b>：每发现一个可疑特征就加分。在下面的任务中，你将自己编写这样一个评分程序。</p>
+  <div class="table-wrap"><div class="cap">表 3.5. 评分规则</div>
+  <table><thead><tr><th>标志</th><th>分数</th><th>为什么可疑？</th></tr></thead><tbody>
+    <tr><td>URL 不以 <code>https://</code> 开头</td><td>+1</td><td>连接未加密（但 https 也并非保证！）</td></tr>
+    <tr><td>URL 中包含 <code>@</code></td><td>+2</td><td><code>http://uzum.uz@evil.example/</code>——真正的主机名是 <code>@</code> 之后的部分</td></tr>
+    <tr><td>主机名是 IP 地址</td><td>+2</td><td>正规商店使用域名</td></tr>
+    <tr><td>URL 中含有 login、verify、bonus、sovga、free、update 中的某个词</td><td>+1</td><td>钓鱼页面的典型词汇</td></tr>
+    <tr><td>主机名中包含品牌名（uzum、payme、click），但既不是官方域名（uzum.uz、payme.uz、click.uz），也不是其子域名</td><td>+3</td><td>仿冒品牌是最强的特征</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-2" data-title="任务： 对网络鱼链接进行评估" data-stdin="http://uzum-sovga.top/login" data-rows="22" data-desc="输入URL. 输出两行：球：X和结论：.... 4个或更多的 网络鱼可能性很高，23可疑，01看起来安全.">
+  <div class="w-py" id="py-2" data-title="任务：钓鱼链接评分器" data-stdin="http://uzum-sovga.top/login" data-rows="22" data-desc="输入一个 URL。输出两行：“Ball: X”和“Xulosa: …”。4 分及以上——“Phishing ehtimoli yuqori”，2–3 分——“Shubhali”，0–1 分——“Xavfsiz ko‘rinadi”。">
   <script type="text/plain" class="kod">
 url = input().strip()
 past = url.lower()
@@ -936,11 +936,11 @@ elif ball >= 2:
 else:
     print("Xulosa: Xavfsiz ko‘rinadi")
   </script></div>
-  <div class="callout tip"><span class="ct">在生活中</span><p>真正的电子邮件过器使用数百个字符，域名年龄和声誉以及机器学习模型. 服务提供商每天收到数十亿封邮件后， <b>在千万个并行工作者中</b> 每个字母都是独立的，这意味着任务几乎完全是平行的.</p></div>
+  <div class="callout tip"><span class="ct">现实中</span><p>真实的邮件过滤器会用到数百个特征、域名的存续时间和信誉以及机器学习模型。每天接收数十亿封邮件的服务商在<b>集群中的数千个并行工作单元</b>上完成这项检查：每封邮件独立于其他邮件进行评估，因此该任务几乎可以完全并行化。</p></div>
 
-  <h3>为什么虫传播得如此之快？</h3>
-  <p>虫将每一个受感染的计算机转化为新的攻击者：它开始扫描其他站点. <b>平行攻击</b>2017年，WannaCry通过未解决的WindowsSMBv1漏洞 （MS17-010，EternalBlue攻击） 在几天内在150多个国家的计算机上传播. 下面的模型将其简化为：</p>
-  <div class="w-py" id="py-3" data-title="虫传播模式" data-desc="试着把屏蔽比例调整为0.5和0.9，然后将扫描数量调整为1. 这种被屏蔽的计算机如何阻止疫情？">
+  <h3>蠕虫为什么传播得这么快？</h3>
+  <p>蠕虫把每台受感染的计算机都变成新的“攻击者”：它也开始扫描其他地址。这是一种<b>并行攻击</b>，其速度随受感染机器数量成比例增长。2017 年，WannaCry 正是以这种方式，利用 Windows 未打补丁的 SMBv1 漏洞（MS17-010，EternalBlue 漏洞利用程序），几天之内传播到 150 多个国家的计算机。下面的模型以简化方式展示了这一过程。</p>
+  <div class="w-py" id="py-3" data-title="蠕虫传播模型" data-desc="试着把已打补丁比例改为 0.5 和 0.9，把扫描次数改为 1。打了补丁的计算机是如何阻止疫情的？">
   <script type="text/plain" class="kod">
 import random
 random.seed(7)
@@ -968,31 +968,31 @@ for qadam in range(1, 13):
 </section>
 
 <section class="sec" data-toc="防护机制" data-sub="主题 3.4">
-  <h2>保护电子商务系统和预防安全威胁的机制</h2>
-  <p class="lead-p">没有单一的"魔力保护". <b>多层保护</b> 这样一来，一个层的攻击被另一个层拦截了.</p>
+  <h2>电子商务系统的防护与安全威胁预防机制</h2>
+  <p class="lead-p">并没有唯一的“万能”防护。因此采用<b>多层防护</b>（defense in depth）：某一层漏掉的攻击，由下一层来阻止。</p>
 
-  <div class="table-wrap"><div class="cap">表 3.6 . 防御层和它们阻止的攻击</div>
-  <table><thead><tr><th>层</th><th>机理</th><th>主要反对什么</th></tr></thead><tbody>
-    <tr><td>人员</td><td>安全培训，网络鱼演习和"两人验证法则".</td><td>网络鱼，BEC，木马</td></tr>
-    <tr><td>邮件和网站</td><td>SPF，DKIM，DMARC;链接和附加镜; WAF</td><td>域名伪造，恶意应用程序和注入</td></tr>
-    <tr><td>访问控制</td><td>MFA，最小权限原则，强大的密码政策，限制登录尝试</td><td>选择密码，填充凭证和提升权限</td></tr>
-    <tr><td>设备</td><td>封锁管理，EDR/防病毒，应用程序白名单</td><td>虫，恶意软件和间软件</td></tr>
-    <tr><td>网络</td><td>分区，防护墙，IDS/IPS，DDoS保护</td><td>虫传播，横向攻击，DDoS</td></tr>
-    <tr><td>数据</td><td>加密， 3-2-1 备份 （包括离线复制），试图恢复</td><td>勒索软件，攻击</td></tr>
-    <tr><td>监控</td><td>中央日志，SIEM，SOC，事件响应计划</td><td>所有类型 早期检测</td></tr>
+  <div class="table-wrap"><div class="cap">表 3.6. 防护层及其阻止的攻击</div>
+  <table><thead><tr><th>层</th><th>机制</th><th>主要应对什么</th></tr></thead><tbody>
+    <tr><td>人员</td><td>安全培训、钓鱼演练、“双人确认”规则</td><td>网络钓鱼、BEC、木马</td></tr>
+    <tr><td>邮件与 Web</td><td>SPF、DKIM、DMARC；链接与附件过滤；WAF</td><td>域名仿冒、恶意附件、注入攻击</td></tr>
+    <tr><td>访问控制</td><td>MFA、最小权限原则、强口令策略、限制登录尝试次数</td><td>口令猜测、撞库、权限提升</td></tr>
+    <tr><td>设备</td><td>补丁管理、EDR/杀毒软件、应用白名单</td><td>蠕虫、恶意软件、间谍软件</td></tr>
+    <tr><td>网络</td><td>网络分段、防火墙、IDS/IPS、DDoS 防护</td><td>蠕虫传播、横向移动、DDoS</td></tr>
+    <tr><td>数据</td><td>加密、3-2-1 备份（含离线副本）、恢复演练</td><td>勒索软件、数据泄露</td></tr>
+    <tr><td>监控</td><td>集中日志、SIEM、SOC、事件响应预案</td><td>所有类型——尽早发现</td></tr>
   </tbody></table></div>
 
-  <div class="callout def"><span class="ct">3-2-1 规则</span><p>至少有1个数据 <b>3</b> 一个副本， <b>2</b> 不同的存储方式，其中 <b>1</b> 备份在其他地方 （并且离线或无法被勒索软件修改）. <b>已经过恢复测试</b> 只有这样才能成为储备.</p></div>
+  <div class="callout def"><span class="ct">3-2-1 规则</span><p>数据至少保留 <b>3</b> 份副本，存放在 <b>2</b> 种不同的存储介质上，其中 <b>1</b> 份放在异地（并处于勒索软件无法触及的离线或不可变状态）。只有<b>经过恢复测试</b>的备份才算得上备份。</p></div>
 
-  <h3>事件响应阶段</h3>
-  <p>攻击仍然可能发生. NIST建议 （SP 800-61） 将事件响应周期分为几个阶段.请将它们按顺序排列：</p>
-  <div class="w-order" data-title="事件响应顺序" data-desc="拖动按或点击 ↑ ↓ ."><script type="application/json">
+  <h3>事件响应的阶段</h3>
+  <p>攻击仍然可能发生。NIST 指南（SP 800-61）将事件响应周期划分为若干阶段。请将它们按正确顺序排列：</p>
+  <div class="w-order" data-title="事件响应顺序" data-desc="拖动各阶段或点击 ↑ ↓ 按钮。"><script type="application/json">
   ["准备：计划，团队，联系人列表，后备，练习","发现和分析：SIEM警报，事件确认和评估","封闭：将受感染的服务器与网络隔离","消灭：清除恶意软件和后门","恢复：从清洁的备份恢复并加强监控","事件后分析：结论，流程和保护改进"]
   </script></div>
 
-  <h3>在SOC中：并行检查数百万事件</h3>
-  <p>一个小的在线商店每天都会产生几十万条日志，而一个大型平台则会产生数十亿条. 单一的流程无法连续检查这些数据. <b>平行 的</b> 然后将结果整合 （reduce）.但是加速并非无限的：部分工作仍然是连续进行的. <b>法律法规</b> 表示：</p>
-  <div class="callout def"><span class="ct">法律法规</span><p>S（N） = 1 / （（1 − p） + p / N）， 在这里 <b>时间</b> 平行成份， <b>N</b> 是工作人员的数量.当 N → ∞时，S → 1 / （1 − p）.例如，如果p=0.95，那么千个核中的加速度不会超过20倍.</p></div>
+  <h3>走进 SOC：并行检查数百万事件</h3>
+  <p>即使是小型网店，每天也会产生数十万条日志记录；而在大型平台上，这个数字可达数十亿。单个进程无法顺序检查如此庞大的数据流——需要把数据分块，由多个工作单元<b>并行</b>处理（map），再将结果合并（reduce）。但加速并非没有上限：总有一部分工作只能串行完成（分块、合并结果、生成报告）。这一点由 <b>Amdahl 定律</b>表达：</p>
+  <div class="callout def"><span class="ct">Amdahl 定律</span><p>S(N) = 1 / ((1 − p) + p / N)，其中 <b>p</b> 是可并行化比例，<b>N</b> 是工作单元数量。当 N → ∞ 时，S → 1 / (1 − p)。例如，若 p = 0.95，即使有数千个核心，加速比也不超过 20 倍。</p></div>
 
   <div class="card" id="m03-amd">
     <style>
@@ -1009,10 +1009,10 @@ for qadam in range(1, 13):
       #m03-amd .m03-out{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font:500 .9rem var(--f-mono);white-space:pre-wrap}
     </style>
     <h4 style="margin-top:0">:ik-tez: 邮件扫描器：Amdahl定律模拟器</h4>
-    <p style="margin-top:0;font-size:.93rem">任务：检查 1，000，000 封邮件.一个员工在 2 ms （约 33 分钟） 中检查一封邮件.</p>
+    <p style="margin-top:0;font-size:.93rem">任务：检查 1 000 000 封邮件。一个工作单元检查一封邮件需 2 ms（串行总计约 33 分钟）。</p>
     <div class="m03-ctl">
-      <div><label>工作人员 （单位） 的数量： <span class="m03-v m03-nv">8</span></label><input type="range" class="m03-n" min="1" max="64" value="8" aria-label="工作人员数量"></div>
-      <div><label>连续分数 （1 − p）： <span class="m03-v m03-sv">5%</span></label><input type="range" class="m03-s" min="0" max="50" value="5" aria-label="连续贡献"></div>
+      <div><label>工作单元（核心）数量 N：<span class="m03-v m03-nv">8</span></label><input type="range" class="m03-n" min="1" max="64" value="8" aria-label="工作单元数量"></div>
+      <div><label>串行比例 (1 − p)：<span class="m03-v m03-sv">5%</span></label><input type="range" class="m03-s" min="0" max="50" value="5" aria-label="串行比例"></div>
     </div>
     <canvas class="m03-cv" width="640" height="220"></canvas>
     <div class="row" style="margin-top:10px"><button class="btn sm primary m03-run" type="button">:ik-ijro: 开始扫描</button></div>
@@ -1062,11 +1062,11 @@ for qadam in range(1, 13):
     draw();
   })();
   </script>
-  <p>试着吧：如果把连续的数量设置为 0%，那么图表就会与理想线相叠.在 20% 的工作中，即使是 64 名员工，加速度也不会超过 5 倍. <b>总结：</b> 在设计并行保护系统时，在增加工作人员之前，需要逐步减少通链 （单个基础，单一轮，单一报告生成器）.</p>
+  <p>动手试一试：把串行比例设为 0%，曲线就与理想直线重合。而设为 20% 时，即使有 64 个工作单元，加速比也不超过 5 倍。<b>结论：</b>设计并行防护系统时，在增加工作单元数量之前，应先缩小串行“瓶颈”（单一数据库、单一队列、单一报告生成器）。</p>
 
-  <h3>Map-reduce： 计算未经SPF检查的邮件</h3>
-  <p>下面的代码将邮件日志划分为4个工作区.每个工作区可以按域名计算SPF检查失败的邮件 （<b>在地图</b>），然后将结果合并 （<b>没有</b>在浏览器中，Python无法运行真正的并行的进程，因此会连续调用工作者但是它们是独立的，所以可以同时在实体集群中运行.</p>
-  <div class="w-py" id="py-4" data-title="Map-reduce： 邮件日志" data-desc="修改 ISHCHI 为 2 或 8 应该不会改变最终的结果. 这就是 map-reduce 正确性的基本标志.">
+  <h3>map-reduce：统计未通过 SPF 检查的邮件</h3>
+  <p>下面的代码把邮件日志分给 4 个“工作单元”。每个工作单元在自己那一块中按域名统计未通过 SPF 检查的邮件（<b>map</b>），然后合并结果（<b>reduce</b>）。浏览器中的 Python 无法启动真正的并行进程，因此各工作单元被依次调用——但它们彼此互不依赖，所以在真实集群中可以同时运行。</p>
+  <div class="w-py" id="py-4" data-title="map-reduce：邮件日志" data-desc="把 ISHCHI 改为 2 或 8——最终结果应保持不变。这是 map-reduce 正确性的主要标志。">
   <script type="text/plain" class="kod">
 loglar = """from=info@uzum.uz spf=pass
 from=support@payme-uz.top spf=fail
@@ -1104,7 +1104,7 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
     print(f"BLOKLASH NOMZODI: {d} ({k} ta)")
   </script></div>
 
-  <div class="w-match" data-title="攻击和最有效的防御"><script type="application/json">
+  <div class="w-match" data-title="攻击与最有效的防护"><script type="application/json">
   [["管理员发送的 BEC 函数","通过独立道确认备件的更改"],["大量尝试使用破解的密码登录","限制 MFA 和登录尝试"],["通过未封锁的 SMB 传播的虫","封锁管理和网络细分"],["文件加密的勒索软件","试用线下/静态备份和恢复"],["使用假域名发送邮件","标签： SPF， DKIM 和 DMARC"],["通过查找字段进行 SQL 注入","参数化查询和 WAF"]]
   </script></div>
 </section>
@@ -1112,24 +1112,24 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误想法</th><th>为什么错？</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>网站上有https锁，所以安全</td><td>网络鱼网站也可以免费获得TLS证书</td><td>仅检查 https 通道加密; 检查域名</td></tr>
-    <tr><td>有足够的防病毒软件</td><td>没有网络鱼和 BEC 恶意软件</td><td>多层保护： 人 + 过程 + 技术</td></tr>
-    <tr><td>有毒软件 没有恶意勒索软件</td><td>连接到网络的备份也会被加密;现代黑客还可以窃取数据</td><td>离线/固态复制，加密，定期测试恢复</td></tr>
-    <tr><td>虫和木马是同一个东西</td><td>虫是自行传播的，木马是由用户启动的</td><td>防虫和细分; 特洛伊培训和应用程序控制</td></tr>
-    <tr><td>如果我们将核乘以2倍，那么逻辑分析的速度就会加快两倍.</td><td>连续部分没有加速 （阿姆达尔定律）</td><td>首先减少连续的链</td></tr>
-    <tr><td>小商店对攻击者不感兴趣</td><td>许多攻击都是自动的 ，无法选择目标</td><td>基本卫生：MFA，子，储备任何数量</td></tr>
+    <tr><td>“网站有小锁（https），所以是安全的”</td><td>钓鱼网站同样能拿到免费的 TLS 证书</td><td>https 只表示信道已加密；请检查域名</td></tr>
+    <tr><td>“有杀毒软件就够了”</td><td>网络钓鱼和 BEC 无需恶意软件即可得逞</td><td>多层防护：人员 + 流程 + 技术</td></tr>
+    <tr><td>“有备份，勒索软件就不可怕”</td><td>联网的备份同样会被加密；如今的团伙还会窃取数据</td><td>离线/不可变副本、加密、定期演练恢复</td></tr>
+    <tr><td>“蠕虫和木马是一回事”</td><td>蠕虫自行传播，木马由用户运行</td><td>对付蠕虫靠补丁和网络分段；对付木马靠培训和应用管控</td></tr>
+    <tr><td>“核心数翻一倍，日志分析速度就翻一倍”</td><td>串行部分不会加速（Amdahl 定律）</td><td>先缩小串行“瓶颈”</td></tr>
+    <tr><td>“小店铺对攻击者没有吸引力”</td><td>许多攻击是自动化的，并不挑选目标</td><td>基本安全卫生：MFA、补丁、备份——无论规模大小</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
-    <li>电子商务是所有数字化业务流程，而电子商务则是其销售部分. B2C，B2B，C2C，B2G模式：</li>
-    <li>弱点是缺陷，威胁是可能被利用的资源，风险是概率×影响.</li>
-    <li>美国中央情报局：隐私，整体性和可用性.威胁分类STRIDE;网络漏洞OWASP Top 10.</li>
-    <li>虫会自我扩散，伪装成特洛伊木马，监控间软件，加密勒索病毒和窃取数据.</li>
-    <li>保护是多层次的：MFA，封装，细分，SPF/DKIM/DMARC，3-2-1备份，SIEM/SOC和培训.</li>
-    <li>平行分析的加速被安达尔定律所限制：S = 1 / （（1 − p） + p/N）.</li>
+    <li>电子商务（e-business）指所有数字化业务流程；电子交易（e-commerce）是其中的买卖部分。模式：B2C、B2B、C2C、B2G。</li>
+    <li>漏洞是缺陷，威胁是可能利用该缺陷的来源，风险 ≈ 可能性 × 影响。</li>
+    <li>CIA：机密性、完整性、可用性。威胁分类用 STRIDE；Web 漏洞参照 OWASP Top 10。</li>
+    <li>蠕虫自行传播，木马披着伪装被运行，间谍软件进行监视，勒索软件加密并勒索。</li>
+    <li>防护是多层次的：MFA、补丁、网络分段、SPF/DKIM/DMARC、3-2-1 备份、SIEM/SOC、培训。</li>
+    <li>并行分析的加速比受 Amdahl 定律限制：S = 1 / ((1 − p) + p/N)。</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-telefon:</span><b>在你的手机上</b>“您中奖了，请发送短信验证码”——典型的网络钓鱼。任何银行和支付系统都不会索要短信验证码。</div>
@@ -1143,7 +1143,7 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
    {"s":"如果备份连接到网络，勒索软件就无法访问.","a":false,"e":"相反，网络上的备份通常是第一个被删除或加密的."},
    {"s":"在 map-reduce 中，改变员工数量不应影响最终的结果.","a":true,"e":"图的阶段是独立的，而回合则完全整合了结果."}]
   </script></div>
-  <div class="w-match" data-title="恶意软件及其标志"><script type="application/json">
+  <div class="w-match" data-title="恶意软件及其特征"><script type="application/json">
   [["Ransomware","文件是加密的，付款要求"],["Spyware","键盘点击和屏幕记录不知情"],["Worm","网络流量急剧增加，受感染者数量呈指数级增长."],["Troyan","«Hisob-faktura.pdf.exe» ochilgach orqa eshik paydo bo‘ladi"],["Phishing","通过虚假登录页面收集密码"]]
   </script></div>
 </section>
@@ -1167,45 +1167,45 @@ for d, k in sorted(reduce_bosqich(oraliq).items(), key=lambda x: -x[1]):
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>什么是电子商务，它与电子商务有何不同？</summary><p>电子商务是指通过数字网络和信息系统进行组织的所有业务流程;电子商务则仅限于在线销售.</p></details>
-    <details class="qa"><summary>举个例子说明电子商务的基本模式.</summary><p>B2C （在线商店），B2B （批发采购平台），C2C （广告网站），B2G （电子纳税申报，政府采购）.</p></details>
-    <details class="qa"><summary>区分脆弱性，威胁和危险.</summary><p>漏洞是系统中的缺陷;威胁是可能被利用的源头或事件;危险是威胁发生的可能性和损害程度的组合.</p></details>
-    <details class="qa"><summary>美国中央情报局的三角形在电子商务中代表着什么？</summary><p>隐私：客户和卡的信息是保密的;完整性：价格，订单和特征不会被改变;可用性：网站和付款将保持不间断.</p></details>
-    <details class="qa"><summary>STRIDE模型包含哪些威胁类别？</summary><p>欺骗，改，拒绝，信息披露，服务的否认，特权的升级.</p></details>
-    <details class="qa"><summary>虫，木马和间软件的区别在哪里？</summary><p>虫在网络上自行传播;木马软件由用户以实用程序的形式运行;间软件通过隐蔽方式监视并收集数据.</p></details>
-    <details class="qa"><summary>勒索软件攻击的阶段是什么？</summary><p>攻击 （网络鱼，密码，漏洞） → 位置和权限提升 → 横向移动 → 销毁备份和窃取数据 → 在多个节点同时加密 → 要求付款.</p></details>
-    <details class="qa"><summary>如何识别网络鱼链接？</summary><p>域名非官方或模仿品牌， URL <code>@</code> 或是IP地址，紧急请求，密码/短信代码/卡信息请求，或意外的应用程序或者.apk文件.</p></details>
-    <details class="qa"><summary>解释一下深度防御的原理.</summary><p>防御是几个独立的层 （人员，邮件，访问控制，设备，网络，数据，监控） 如果一个层崩了，另一个层会停止攻击.</p></details>
-    <details class="qa"><summary>为什么在设计SOC系统时，运算规律很重要？</summary><p>它表明平行加速度是被连续的部分所限制;因此，在增加工人之前必须减少中心tor节点.</p></details>
+    <details class="qa"><summary>什么是电子商务（e-business）？它与电子交易（e-commerce）有何区别？</summary><p>电子商务（e-business）是通过数字网络和信息系统开展组织的全部业务流程；电子交易（e-commerce）只是其中的在线买卖部分。</p></details>
+    <details class="qa"><summary>举例说明电子商务的主要模式。</summary><p>B2C（网上商店）、B2B（批发采购平台）、C2C（分类信息网站）、B2G（电子报税、政府采购）。</p></details>
+    <details class="qa"><summary>区分漏洞、威胁和风险这三个概念。</summary><p>漏洞是系统中的缺陷；威胁是可能利用该缺陷的来源或事件；风险是威胁发生的可能性与损害大小的结合。</p></details>
+    <details class="qa"><summary>CIA 三元组的各要素在电子商务中分别意味着什么？</summary><p>机密性——客户和银行卡数据保密；完整性——价格、订单和收付款信息不被篡改；可用性——网站和支付不间断运行。</p></details>
+    <details class="qa"><summary>STRIDE 模型包括哪些威胁类别？</summary><p>Spoofing（假冒）、Tampering（篡改）、Repudiation（抵赖）、Information disclosure（信息泄露）、Denial of service（拒绝服务）、Elevation of privilege（权限提升）。</p></details>
+    <details class="qa"><summary>蠕虫、木马和间谍软件的主要区别是什么？</summary><p>蠕虫通过网络自行传播；木马伪装成有用的程序，由用户运行；间谍软件暗中监视并收集数据。</p></details>
+    <details class="qa"><summary>勒索软件攻击要经历哪些阶段？</summary><p>入侵（网络钓鱼、口令、漏洞）→ 驻留并提升权限 → 横向移动 → 销毁备份并窃取数据 → 在多个节点上同时加密 → 索要赎金。</p></details>
+    <details class="qa"><summary>可以通过哪些特征识别钓鱼链接？</summary><p>域名并非官方或仿冒品牌，URL 中含有 <code>@</code> 或 IP 地址，催促你行动，索要口令/短信验证码/银行卡信息，附带意料之外的附件或 .apk 文件。</p></details>
+    <details class="qa"><summary>解释纵深防御（defense in depth）原则。</summary><p>防护由多个独立层次组成（人员、邮件、访问控制、设备、网络、数据、监控）——某一层被攻破时，下一层会阻止攻击。</p></details>
+    <details class="qa"><summary>为什么 Amdahl 定律在设计 SOC 系统时很重要？</summary><p>它表明并行加速比受串行部分限制；因此在增加工作单元之前，应先缩小中心化的“瓶颈”。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题 （8小时）： <b>信息安全中的并行计算：IDS/IPS，SIEM和网络监控</b>.</p>
-  <p>根据本报告，请： （1） 为您选择的电子商务绘制架构图表，并说明 IDS/IPS，WAF 和 SIEM 在哪里; （2） 建立至少 6 个 STRIDE 的威胁和风险目录. （3） 解释如何对SIEM日志进行并行处理 （map-reduce，分片），并根据阿姆达尔定律计算每1，4，16个工作者的加速度 （自行推断序列的比例）; （4） 为3种主要攻击类型提供保护措施.</p>
-  <div class="w-variant" data-title="个人任务：电子商务项目"><script type="application/json">
+  <p>课程大纲中的自主学习题目（8 学时）：<b>“信息安全中的并行计算：IDS/IPS、SIEM 与网络监控”</b>。</p>
+  <p>请结合本讲完成：针对你所分配题目中的电子商务对象，(1) 绘制架构图，并标出 IDS/IPS、WAF 和 SIEM 的位置；(2) 按 STRIDE 列出至少 6 个威胁，并编制风险登记册；(3) 说明 SIEM 如何并行处理日志（map-reduce、分块），并用 Amdahl 定律计算 1、4、16 个工作单元时的加速比（串行比例请自行论证）；(4) 针对 3 种主要攻击类型提出防护措施。</p>
+  <div class="w-variant" data-title="个人作业：电子商务对象"><script type="application/json">
   ["食品配送服务 （移动附件，快递员，餐厅柜）","在线书店 （B2C，电子和纸质书）","批发建筑材料平台 （B2B，合作伙伴办公室）","广告网站 （C2C，安全交易服务）","航空和铁路票汇集器","在线教育平台 （免费课程，证书）","当地市场 （有多卖家，自己的支付系统）","国家采购电子平台 （B2G）","连锁药店的在线订购系统","出租车和配送超级应用","家具制造商的经销商门户 （B2B）","电影和音乐会门票销售服务"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>架构图，IDS/IPS，WAF，SIEM的位置是正确的</td><td>1</td></tr>
-    <tr><td>STRIDE 威胁和风险名录 （至少6个，以合理的分数）</td><td>1,5</td></tr>
-    <tr><td>平行日志分析图和安达尔计算</td><td>1,5</td></tr>
-    <tr><td>防御措施是明确的，适合攻击类型和可行的</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>架构图以及 IDS/IPS、WAF、SIEM 的部署位置正确</td><td>1</td></tr>
+    <tr><td>STRIDE 威胁与风险登记册（至少 6 项，评分有依据）</td><td>1,5</td></tr>
+    <tr><td>并行日志分析方案与 Amdahl 计算</td><td>1,5</td></tr>
+    <tr><td>防护措施具体、与攻击类型相符且可实施</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>电子商务</b>数字化商业流程链;现代平台是分布式的，并行.</div>
-    <div><b>三个字</b>弱点是缺陷，威胁是源头，风险是可能性×影响.</div>
-    <div><b>进行分类</b>美国中央情报局的特点，STRIDE威胁以及OWASP十大漏洞.</div>
-    <div><b>攻击签名</b>网络鱼欺骗，虫子自我传播，木马伪装，间软件监视，勒索病毒加密和盗窃.</div>
-    <div><b>多个层</b>通过MFA，合，细分，SPF/DKIM/DMARC，线下备份，SIEM/SOC和人才培训来协同工作.</div>
-    <div><b>如何回复</b>准备 → 确定 → 限制 → 消除 → 恢复 → 总结.</div>
-    <div><b>平行保护</b>独立的测试 （字母，日志） 可以很好地平行，但加速被安道尔定律所限制.</div>
+    <div><b>电子商务</b>数字化业务流程链；现代平台本质上是分布式和并行的。</div>
+    <div><b>三个词</b>漏洞——缺陷，威胁——来源，风险——可能性 × 影响。</div>
+    <div><b>分类</b>CIA 属性、STRIDE 威胁、OWASP Top 10 漏洞。</div>
+    <div><b>攻击特征</b>网络钓鱼靠欺骗，蠕虫自行传播，木马善于伪装，间谍软件进行监视，勒索软件加密并勒索。</div>
+    <div><b>多层防护</b>MFA、补丁、网络分段、SPF/DKIM/DMARC、离线备份、SIEM/SOC 和人员培训协同发挥作用。</div>
+    <div><b>响应</b>准备 → 检测 → 遏制 → 根除 → 恢复 → 总结。</div>
+    <div><b>并行防护</b>相互独立的检查（邮件、日志）很适合并行化，但加速比受 Amdahl 定律限制。</div>
   </div>
 </section>
 <section class="final" id="natija">

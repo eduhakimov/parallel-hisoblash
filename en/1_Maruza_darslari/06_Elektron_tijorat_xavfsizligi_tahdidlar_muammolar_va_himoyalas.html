@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "pth", "title": "E-commerce security: threats, problems and protection methods", "lead": "Within a second after you press “Buy”, dozens of things happen: the cart is checked, the card data turns into a token, the bank asks for an SMS code, the shop receives a signed message. A fraudster may be “lurking” anywhere along this chain. In this lecture you will study <b>e-commerce architecture</b>, its specific threats (carding, account takeover, web skimming, bots), <b>protecting payments and passwords</b> and the <b>life cycle</b> of secure software. In a simulator you will calculate how long thousands of GPUs take to find a password at once and see for yourself why bcrypt and Argon2 are needed.", "duration": "2 academic hours (80 minutes)", "goals": ["You can explain the features and multi-layer architecture of an ecommerce system (front, API, payments, data)", "You can classify the threats that are specific to e-commerce (carding, ATO, credential stuffing, web skimming, bot and promo abuse).", "Explain the role of card issuers, tokenization, 3-D Secure and PCI DSS", "You can write applications that verify payment data integrity with Luhn algorithm and HMAC signature", "You can calculate the parallel password speed on your GPU and choose the correct algorithm for storing passwords", "You can use the Secure SDLC lifecycle model step-by-step"], "plan": ["The concept of electronic commerce, its main features and architecture", "Security threats and problems in e-commerce systems", "Ensuring the security of electronic payments, user data and transactions", "Methods for ensuring the security of electronic commerce and a life cycle model of security"], "file": "06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M06", "kind": "maruza", "num": 6, "prog": "pth", "title": "E-commerce security: threats, problems and protection methods", "lead": "Within a second after you press “Buy”, dozens of things happen: the cart is checked, the card data turns into a token, the bank asks for an SMS code, the shop receives a signed message. A fraudster may be “lurking” anywhere along this chain. In this lecture you will study <b>e-commerce architecture</b>, its specific threats (carding, account takeover, web skimming, bots), <b>protecting payments and passwords</b> and the <b>life cycle</b> of secure software. In a simulator you will calculate how long thousands of GPUs take to find a password at once and see for yourself why bcrypt and Argon2 are needed.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the features of an e-commerce system and its multi-layer architecture (front end, API, payment, data)", "classify threats specific to e-commerce (carding, ATO, credential stuffing, web skimming, bot and promo abuse)", "explain the participants in a card payment and the roles of tokenization, 3-D Secure and PCI DSS", "write programs that check the integrity of payment data with the Luhn algorithm and an HMAC signature", "calculate the speed of parallel password cracking on GPUs and choose the right algorithm for storing passwords", "apply the secure software development life cycle model (Secure SDLC) stage by stage"], "plan": ["The concept of e-commerce, its main features and architecture", "Security threats and problems arising in e-commerce systems", "Securing electronic payments, user data and transactions", "Methods of securing e-commerce and the security life cycle model"], "file": "06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can explain the features and multi-layer architecture of an ecommerce system (front, API, payments, data)</li><li>You can classify the threats that are specific to e-commerce (carding, ATO, credential stuffing, web skimming, bot and promo abuse).</li><li>Explain the role of card issuers, tokenization, 3-D Secure and PCI DSS</li><li>You can write applications that verify payment data integrity with Luhn algorithm and HMAC signature</li><li>You can calculate the parallel password speed on your GPU and choose the correct algorithm for storing passwords</li><li>You can use the Secure SDLC lifecycle model step-by-step</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of electronic commerce, its main features and architecture</li><li>Security threats and problems in e-commerce systems</li><li>Ensuring the security of electronic payments, user data and transactions</li><li>Methods for ensuring the security of electronic commerce and a life cycle model of security</li></ol></div></div><div class="pyto"><p>The question isn't, are you? <b>Can an attacker figure out the password with thousands of GPUs?</b> The answer depends on your algorithm.</p></div></section>
-<div class="hook"><b class="q">Why shouldn't the store know your password?</b><p>If an online store stores passwords open or with a fast hash (MD5, plain SHA-256) the day of the database breach, an attacker tries billions of options per second on one modern video card. A correctly selected sekin hash almost eliminates this advantage, as we'll show you today with the numbers.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the features of an e-commerce system and its multi-layer architecture (front end, API, payment, data)</li><li>classify threats specific to e-commerce (carding, ATO, credential stuffing, web skimming, bot and promo abuse)</li><li>explain the participants in a card payment and the roles of tokenization, 3-D Secure and PCI DSS</li><li>write programs that check the integrity of payment data with the Luhn algorithm and an HMAC signature</li><li>calculate the speed of parallel password cracking on GPUs and choose the right algorithm for storing passwords</li><li>apply the secure software development life cycle model (Secure SDLC) stage by stage</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of e-commerce, its main features and architecture</li><li>Security threats and problems arising in e-commerce systems</li><li>Securing electronic payments, user data and transactions</li><li>Methods of securing e-commerce and the security life cycle model</li></ol></div></div><div class="pyto"><p>Design on the assumption that the password database will leak one day. Then the question is not “did it leak?” but <b>“can an attacker find a password even with thousands of GPUs?”</b>. The answer depends on your algorithm.</p></div></section>
+<div class="hook"><b class="q">Why shouldn’t a shop know your password?</b><p>If an online shop stores passwords in plain text or with a fast hash (MD5, plain SHA-256), then on the day the database leaks an attacker can try billions of candidates per second on a single modern graphics card. The thousands of cores in a video card — the most powerful weapon of parallel computing — play on the attacker’s side here. A properly chosen “slow” hash, however, almost wipes out this advantage. Today we will prove it with numbers.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">First, try to memorize the meaning of a term and then click on it to check.</p>
+  <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"E-commerce","d":"The sale and purchase of goods and services through electronic networks, including cataloging, ordering, payment and delivery management."},
@@ -664,36 +664,36 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="The architecture of e-commerce" data-sub="Topic 6.1">
-  <h2>The concept of electronic commerce, its main features and architecture</h2>
-  <p class="lead-p">We covered e-business extensively in lesson 3. <b>electronic commerce</b>Let's take a closer look at the journey from catalog to payment, and how security plays a role in every step.</p>
+<section class="sec" data-toc="E-commerce architecture" data-sub="Topic 6.1">
+  <h2>The concept of e-commerce, its main features and architecture</h2>
+  <p class="lead-p">In Lecture 3 we looked at electronic business broadly. Now we take a closer look at its part “closest to money” — <b>e-commerce</b>: the path from the catalog to the payment and the security task at each step.</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Electronic commerce is</strong> Buying and selling goods and services over the Internet and other electronic networks: displaying products, accepting orders, making payments, managing deliveries and providing services.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>E-commerce</strong> is the activity of buying and selling goods and services over the Internet and other electronic networks: showing products, taking orders, processing payments, managing delivery and providing support.</p></div>
 
   <h3>Main features</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">24/7</div><h4>Continuity</h4><p>The store is open 24 hours a day Stop loss of sales every minute.</p></div>
-    <div class="feature"><div class="ic">∞</div><h4>Scale</h4><p>A single site serves the entire country (and world), and the stock price skyrockets.</p></div>
-    <div class="feature"><div class="ic">UZS</div><h4>Cash flow</h4><p>Every transaction is a financial transaction, so it's a target for fraudsters.</p></div>
-    <div class="feature"><div class="ic">ID</div><h4>Personal information</h4><p>Name, phone number, address, history of purchases are required by law to be protected.</p></div>
-    <div class="feature"><div class="ic">API</div><h4>Integrations</h4><p>Payment, delivery, SMS, analytics -- each is an outsourcing and a trust boundary.</p></div>
-    <div class="feature"><div class="ic">∥</div><h4>Distribution</h4><p>Microservices and multi-server: thousands of requests running in parallel at the same time.</p></div>
+    <div class="feature"><div class="ic">24/7</div><h4>Continuity</h4><p>The shop is open day and night — every minute of downtime is lost sales.</p></div>
+    <div class="feature"><div class="ic">∞</div><h4>Scale</h4><p>One site serves the whole country (and the world), and load rises sharply during sales.</p></div>
+    <div class="feature"><div class="ic">UZS</div><h4>Flow of money</h4><p>Every operation is a financial transaction, and therefore a target for fraudsters.</p></div>
+    <div class="feature"><div class="ic">ID</div><h4>Personal data</h4><p>Name, phone, address, purchase history — the law requires them to be protected.</p></div>
+    <div class="feature"><div class="ic">API</div><h4>Integrations</h4><p>Payment, delivery, SMS, analytics — each is an external service and a trust boundary.</p></div>
+    <div class="feature"><div class="ic">∥</div><h4>Distribution</h4><p>Microservices and many servers: thousands of orders are processed in parallel at the same time.</p></div>
   </div>
 
   <h3>Layered architecture and payment participants</h3>
   <figure class="fig">
-    <svg viewBox="0 0 720 250" role="img" aria-label="Card payment participants and information flow">
+    <svg viewBox="0 0 720 250" role="img" aria-label="Card payment participants and data flow">
       <defs><marker id="m06-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
       <g font-family="JetBrains Mono, monospace" font-size="11.5" text-anchor="middle">
-        <rect x="8" y="95" width="92" height="56" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="54" y="119" fill="#E6F4EF">Buyer</text><text x="54" y="137" fill="#A6C3BA" font-size="10">the browser / application</text>
-        <rect x="130" y="95" width="100" height="56" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="180" y="119" fill="#E6F4EF">Shop</text><text x="180" y="137" fill="#A6C3BA" font-size="10">front + API</text>
-        <rect x="262" y="95" width="104" height="56" rx="10" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="314" y="119" fill="#E6F4EF">Payment gateway</text><text x="314" y="137" fill="#A6C3BA" font-size="10">The 3DS</text>
-        <rect x="398" y="95" width="92" height="56" rx="10" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="444" y="119" fill="#E6F4EF">Equator</text><text x="444" y="137" fill="#A6C3BA" font-size="10">shop bank</text>
-        <rect x="522" y="95" width="92" height="56" rx="10" fill="rgba(251,191,36,.14)" stroke="#FBBF24"/><text x="568" y="119" fill="#E6F4EF">Card system</text><text x="568" y="137" fill="#A6C3BA" font-size="10">protsessing</text>
-        <rect x="630" y="95" width="84" height="56" rx="10" fill="rgba(251,191,36,.14)" stroke="#FBBF24"/><text x="672" y="119" fill="#E6F4EF">The issuer</text><text x="672" y="137" fill="#A6C3BA" font-size="10">buyer’s bank</text>
-        <text x="115" y="88" fill="#A6C3BA" font-size="10">TLS</text><text x="246" y="88" fill="#A6C3BA" font-size="10">token</text><text x="382" y="88" fill="#A6C3BA" font-size="10">request for authorization</text>
-        <text x="360" y="225" fill="#FB7185" font-size="11">3-D Secure: the issuer requests confirmation directly from the buyer (SMS-code / attachment)</text>
-        <text x="250" y="40" fill="#22E3A0" font-size="11">Result: webhook → store signed with HMAC</text>
+        <rect x="8" y="95" width="92" height="56" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="54" y="119" fill="#E6F4EF">Buyer</text><text x="54" y="137" fill="#A6C3BA" font-size="10">browser/app</text>
+        <rect x="130" y="95" width="100" height="56" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="180" y="119" fill="#E6F4EF">Shop</text><text x="180" y="137" fill="#A6C3BA" font-size="10">front end + API</text>
+        <rect x="262" y="95" width="104" height="56" rx="10" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="314" y="119" fill="#E6F4EF">Payment gateway</text><text x="314" y="137" fill="#A6C3BA" font-size="10">token, 3DS</text>
+        <rect x="398" y="95" width="92" height="56" rx="10" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="444" y="119" fill="#E6F4EF">Acquirer</text><text x="444" y="137" fill="#A6C3BA" font-size="10">the shop’s bank</text>
+        <rect x="522" y="95" width="92" height="56" rx="10" fill="rgba(251,191,36,.14)" stroke="#FBBF24"/><text x="568" y="119" fill="#E6F4EF">Card network</text><text x="568" y="137" fill="#A6C3BA" font-size="10">protsessing</text>
+        <rect x="630" y="95" width="84" height="56" rx="10" fill="rgba(251,191,36,.14)" stroke="#FBBF24"/><text x="672" y="119" fill="#E6F4EF">Issuer</text><text x="672" y="137" fill="#A6C3BA" font-size="10">the buyer’s bank</text>
+        <text x="115" y="88" fill="#A6C3BA" font-size="10">TLS</text><text x="246" y="88" fill="#A6C3BA" font-size="10">token</text><text x="382" y="88" fill="#A6C3BA" font-size="10">authorization request</text>
+        <text x="360" y="225" fill="#FB7185" font-size="11">3-D Secure: the issuer asks the buyer directly for confirmation (SMS code / app)</text>
+        <text x="250" y="40" fill="#22E3A0" font-size="11">Result: an HMAC-signed webhook → the shop</text>
       </g>
       <g stroke="#7FA89C" stroke-width="1.6" fill="none" marker-end="url(#m06-ar)">
         <path d="M100 123H128"/><path d="M230 123H260"/><path d="M366 123H396"/><path d="M490 123H520"/><path d="M614 123H628"/>
@@ -701,15 +701,15 @@ code{color:var(--accent)}
         <path d="M314 95C314 50 190 50 182 93" stroke="#22E3A0"/>
       </g>
     </svg>
-    <figcaption><b>Figure 6.1 is shown below.</b> Card payment chain (generalized): the store does not store the card number itself, but receives the result as a signed message</figcaption>
+    <figcaption><b>Figure 6.1.</b> The card payment chain (generalized): the shop does not store the card number itself and receives the result as a signed message</figcaption>
   </figure>
-  <div class="table-wrap"><div class="cap">Table 6.1 Architectural layers and security functions</div>
-  <table><thead><tr><th>Layer</th><th>Components</th><th>Primary security function</th></tr></thead><tbody>
-    <tr><td>Front of the page</td><td>Website, mobile app and CDN</td><td>TLS, content security policy (CSP), script integrity and bot filter</td></tr>
-    <tr><td>The business logic (API)</td><td>Catalogue, shopping cart, ordering, promo, and user services</td><td>Authentication, authorization, verification of input and limiting the frequency of requests</td></tr>
-    <tr><td>Payment</td><td>The 3DS, the webhook receiver</td><td>Tokenization, signature verification, idempotence and requirements of the PCI</td></tr>
-    <tr><td>Data</td><td>Database, cache, file storage and backup</td><td>Encryption, password hashes, access rights and backups</td></tr>
-    <tr><td>Monitoring</td><td>Logs, SIEM, and anti-fraud systems</td><td>Parallel detection of anomalies in real time</td></tr>
+  <div class="table-wrap"><div class="cap">Table 6.1. Architecture layers and security tasks</div>
+  <table><thead><tr><th>Layer</th><th>Components</th><th>Main security task</th></tr></thead><tbody>
+    <tr><td>Presentation (front end)</td><td>Website, mobile app, CDN</td><td>TLS, Content Security Policy (CSP), script integrity, bot filtering</td></tr>
+    <tr><td>Business logic (API)</td><td>Catalog, cart, order, promo and user services</td><td>Authentication, authorization, input validation, rate limiting</td></tr>
+    <tr><td>Payment</td><td>Gateway, 3DS, webhook receiver</td><td>Tokenization, signature verification, idempotency, PCI DSS requirements</td></tr>
+    <tr><td>Data</td><td>Database, cache, file storage, backups</td><td>Encryption, password hashes, access rights, backups</td></tr>
+    <tr><td>Monitoring</td><td>Logs, SIEM, anti-fraud system</td><td>Detecting anomalies in parallel in real time</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Quick check: Topic 6.1"><script type="application/json">
   [{"s":"The bank that issued the card to a customer is called the issuer.","a":true,"e":"A bank that works with a store is an equator."},
@@ -718,24 +718,24 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Threats and Challenges" data-sub="Topic 6.2">
-  <h2>Security threats and problems in e-commerce systems</h2>
+<section class="sec" data-toc="Threats and problems" data-sub="Topic 6.2">
+  <h2>Security threats and problems arising in e-commerce systems</h2>
   <p class="lead-p">The common attacks from Lecture 3 (phishing, malware, ransomware) threaten e-commerce too. But online trade has its own “business-like” kinds of fraud — they often abuse legitimate functions.</p>
 
-  <div class="table-wrap"><div class="cap">Table 6.2: Threats specific to e-commerce</div>
-  <table><thead><tr><th>Threat</th><th>How it works</th><th>The Parallel Role</th><th>Core protection</th></tr></thead><tbody>
-    <tr><td><b>Credential stuffing</b></td><td>Public login with logins from other sites</td><td>The botnet attempts thousands of IPs in parallel</td><td>MFA, checking for broken passwords, detecting bots and restricting attempts</td></tr>
-    <tr><td><b>Acquire the account (ATO)</b></td><td>Bonus on account logged in, saved card, use of address</td><td>—</td><td>Additional verification and session monitoring when logging in from a new device</td></tr>
-    <tr><td><b>Carding</b></td><td>Testing stolen cards with small payments</td><td>Testing multiple cards in parallel</td><td>3-D Secure, speed limits and fraud scoring</td></tr>
-    <tr><td><b>Skimming the web</b> (Magecart style)</td><td>Malicious JavaScript is added to the checkout page and card details are stolen</td><td>—</td><td>CSP, script integrity (SRI), control of external scripts, and the ability to gateway a payment page</td></tr>
-    <tr><td><b>Bot and scalping</b></td><td>Boots buy the restricted goods in seconds</td><td>Thousands of parallel queries</td><td>Bot management, queueing systems, one account restriction</td></tr>
-    <tr><td><b>Promo and bonus abuse</b></td><td>Receive a new user bonus with multiple fake accounts</td><td>Automated sign-in</td><td>Device fingerprint, phone authentication and business rules</td></tr>
-    <tr><td><b>Manipulation of price/quantity</b></td><td>Change in price or quantity of the request (−1 unit!)</td><td>—</td><td>Calculate price on the server only, verify input</td></tr>
-    <tr><td><b>Race condition</b></td><td>Use the same promo or balance twice with simultaneous requests</td><td>Parallel requests the attack itself</td><td>Transactions, locks and idempotent keys</td></tr>
+  <div class="table-wrap"><div class="cap">Table 6.2. Threats specific to e-commerce</div>
+  <table><thead><tr><th>Threat</th><th>How it works</th><th>Role of parallelism</th><th>Core protection</th></tr></thead><tbody>
+    <tr><td><b>Credential stuffing</b></td><td>Mass logins with usernames and passwords leaked from other sites</td><td>A botnet tries in parallel from thousands of IPs</td><td>MFA, checking for leaked passwords, bot detection, limiting attempts</td></tr>
+    <tr><td><b>Account takeover (ATO)</b></td><td>Using the bonuses, saved card and address in a compromised account</td><td>—</td><td>Extra confirmation when logging in from a new device, session monitoring</td></tr>
+    <tr><td><b>Carding</b></td><td>Testing stolen cards with small payments</td><td>Many cards are tested in parallel</td><td>3-D Secure, rate limits, fraud scoring</td></tr>
+    <tr><td><b>Web skimming</b> (Magecart style)</td><td>Malicious JavaScript is added to the payment page and card data is stolen</td><td>—</td><td>CSP, script integrity (SRI), control of external scripts, moving the payment page to the gateway</td></tr>
+    <tr><td><b>Bots and “scalping”</b></td><td>Bots buy up limited goods in seconds</td><td>Thousands of parallel requests</td><td>Bot management, queueing systems, per-account limits</td></tr>
+    <tr><td><b>Promo and bonus abuse</b></td><td>Claiming the “new user” bonus with many fake accounts</td><td>Automated registration</td><td>Device fingerprinting, phone verification, business rules</td></tr>
+    <tr><td><b>Price/quantity manipulation</b></td><td>Changing the price or quantity in the request (−1 item!)</td><td>—</td><td>Calculating the price only on the server, input validation</td></tr>
+    <tr><td><b>Race condition</b></td><td>Using one promo code or balance twice through simultaneous parallel requests</td><td>The parallel requests are the attack itself</td><td>Transactions, locks, an idempotency key</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">Parallelism double-edged sword</span><p>A race condition is a classic error in parallel programming. If the server does not perform an atomic "balance" check and "unbalance", 10 simultaneous requests may all fail to pass this test. This topic focuses on independent learning about threads, flows, and their management. Synchronization methods are directly related to the topic and will be demonstrated on a simulator in Practice 6.</p></div>
+  <div class="callout warn"><span class="ct">Parallelism is a double-edged sword</span><p>A race condition is the classic mistake of parallel programming. If the server does not perform the “is the balance sufficient?” check and the “deduct from the balance” operation atomically, 10 requests sent at the same time may all pass the check. This topic is directly linked to the independent work topic “Processes, threads and managing them. Synchronization methods” and is examined in a simulator in Practical class 6.</p></div>
 
-  <div class="w-quiz" data-title="Find the appropriate threat"><script type="application/json">
+  <div class="w-quiz" data-title="Match the threat to the situation"><script type="application/json">
   [{"q":"Within an hour, there were 3,000 ransom attempts for 1,000 soums from different cards, most of which were rejected.","o":["Karding","Veb-skimming","Promo suiiste’moli","Ransomware"],"a":0,"e":"The carding symbol is used to test the viability of a card with small amounts."},
    {"q":"On the store's checkout page, it was found that an analytics script had been changed and was sending the value of card fields to an unknown domain.","o":["Veb-skimming","Credential stuffing","DDoS","Narx manipulyatsiyasi"],"a":0,"e":"JS Magecart-style attack with malware embedded in the front layer."},
    {"q":"Thousands of login attempts from different IPs, each with a different login, the success rate is small but not zero.","o":["Credential stuffing","Karding","Skalping","SQL in’ektsiya"],"a":0,"e":"Broken passwords are the result of reusing passwords that were already used on another site."}]
@@ -743,19 +743,19 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Payment and data security" data-sub="Topic 6.3">
-  <h2>Ensuring the security of electronic payments, user data and transactions</h2>
-  <p class="lead-p">We protect three objects: <b>payment information</b> (card, wallet), <b>user information</b> (password, personal data) and <b>the transaction</b> (sum, state, not repeated).</p>
+  <h2>Securing electronic payments, user data and transactions</h2>
+  <p class="lead-p">We protect three objects: <b>payment data</b> (card, wallet), <b>user data</b> (password, personal data) and the <b>transaction</b> (amount, status, no duplication).</p>
 
-  <h3>1 . Payment details</h3>
+  <h3>1. Payment data</h3>
   <ul>
-    <li><b>TLS</b> On all pages and APIs; mandatory with HSTS.</li>
-    <li><b>Tokenization is</b> The card number stays with the payment provider, and the store runs on tokens.</li>
-    <li><b>3-D Secure</b> directly authenticates the issuer to the buyer; drastically reduces carding efficiency.</li>
-    <li><b>The PCI DSS is</b> Requirements for operators of card data: network segmentation, encryption, access control, logging, routine checks. The scope of requirements is much narrower for a store that does not accept the card data itself.</li>
+    <li><b>TLS</b> — on all pages and APIs; made mandatory with HSTS.</li>
+    <li><b>Tokenization</b> — the card number stays with the payment provider, and the shop works with a token.</li>
+    <li><b>3-D Secure</b> — the issuer verifies the buyer directly; it sharply reduces the effectiveness of carding.</li>
+    <li><b>PCI DSS</b> — requirements for those who handle card data: network segmentation, encryption, access control, logging, regular assessment. For a shop that does not accept card data itself, the scope of requirements is much narrower.</li>
   </ul>
-  <p>In card numbers to quickly catch random errors in the entered card number (single digit misspelled or two adjacent digits exchanged) <b>Luhn algorithm</b> It's not a security tool, it's an input verification but there is one on every form of payment.</p>
-  <div class="callout def"><span class="ct">Luhn algorithm</span><p>From right to left: every second number is doubled; if the result is greater than 9, it's subtracted by 9. If all numbers are divisible by 10, then is correct. <code>4111 1111 1111 1111</code> will be checked.</p></div>
-  <div class="w-py" id="py-1" data-title="Assignment: Luhn test" data-stdin="4111 1111 1111 1111" data-rows="16" data-desc="The card number is entered (there may be spaces). After the spaces are removed, the line consists of only numbers, with a length of 1319 and True if it passes Luhn's test, otherwise False.">
+  <p>To catch accidental errors in an entered card number quickly (one mistyped digit or two adjacent digits swapped), card numbers use a check digit based on the <b>Luhn algorithm</b>. It is not a security measure but a check of correct input — yet every payment form has it.</p>
+  <div class="callout def"><span class="ct">Luhn algorithm</span><p>From right to left: every second digit is doubled; if the result is greater than 9, subtract 9. If the sum of all digits is divisible by 10, the number is valid. For example, the test number <code>4111 1111 1111 1111</code> passes the check.</p></div>
+  <div class="w-py" id="py-1" data-title="Task: Luhn check" data-stdin="4111 1111 1111 1111" data-rows="16" data-desc="A card number is entered (it may contain spaces). If, after the spaces are removed, the string consists only of digits, is 13–19 characters long and passes the Luhn check, output «To‘g‘ri»; otherwise output «Noto‘g‘ri».">
   <script type="text/plain" class="kod">
 s = input().replace(" ", "")
 # 1) faqat raqammi va uzunligi 13..19 mi?
@@ -778,9 +778,9 @@ else:
     print("To‘g‘ri" if jami % 10 == 0 else "Noto‘g‘ri")
   </script></div>
 
-  <h3>2.Transaction integrity: the signed webhook</h3>
-  <p>Once the payment is complete, the provider sends a webhook to the store that says "Order 1001 paid". If the store doesn't verify this message, the attacker can make such a request and set the product as free. <b>HMAC-SHA256 is</b> signature: the provider and the store share a common private key; the provider counts the signature from the message body, while the store counts it as well.</p>
-  <div class="w-py" id="py-2" data-title="Task: Verify the webhook signature" data-stdin="k2\nok\n2ce93aed042803591f155c9e98b8933f29e03787b09933b9d9814dcfc0ca31c5" data-rows="14" data-desc="Three rows: the private key, the message body, and the signature (which can be hex, uppercase or lowercase). Calculate HMAC-SHA256 and output Signature valid if it matches, otherwise Signature false. Use hmac.compare_digest to compare.">
+  <h3>2. Transaction integrity: a signed webhook</h3>
+  <p>When a payment is completed, the provider sends the shop a message (webhook) saying “order 1001 has been paid”. If the shop does not verify this message, an attacker can send such a request themselves and get the goods marked as “paid” for free. The defence is an <b>HMAC-SHA256</b> signature: the provider and the shop share a secret key; the provider computes a signature over the message body, and the shop computes it the same way and compares.</p>
+  <div class="w-py" id="py-2" data-title="Task: verify a webhook signature" data-stdin="k2\nok\n2ce93aed042803591f155c9e98b8933f29e03787b09933b9d9814dcfc0ca31c5" data-rows="14" data-desc="Three lines: the secret key, the message body and the received signature (hex, may be in upper or lower case). Compute HMAC-SHA256; if it matches, output «Imzo to‘g‘ri», otherwise «Imzo soxta». Use hmac.compare_digest for the comparison.">
   <script type="text/plain" class="kod">
 import hmac, hashlib
 kalit = input()
@@ -797,10 +797,10 @@ imzo = input().strip().lower()
 hisob = hmac.new(kalit.encode(), tana.encode(), hashlib.sha256).hexdigest()
 print("Imzo to‘g‘ri" if hmac.compare_digest(hisob, imzo) else "Imzo soxta")
   </script></div>
-  <div class="callout tip"><span class="ct">Why compare_digest?</span><p>Regularly <code>==</code> stops at the first distinguished mark; by measuring response time multiple times, an attacker can guess his signature character-by-character (a timing attack). <code>compare_digest</code> It's a constant-time comparison. <b>time sign</b> and <b>the idempotent key</b> should be to prevent replay of the old signed message.</p></div>
+  <div class="callout tip"><span class="ct">Why compare_digest?</span><p>An ordinary <code>==</code> stops at the first differing character; by measuring the response time many times, an attacker can guess the signature character by character (a timing attack). <code>compare_digest</code> compares in constant time. In addition, the message should contain a <b>timestamp</b> and an <b>idempotency key</b> so that resending an old signed message (replay) does not work.</p></div>
 
-  <h3>3 . User passwords: selecting GPU and parallel</h3>
-  <p>The only correct way to save a password <b>salt (salt) added, intentionally slow hashing</b>Why slow? Because if the base breaks you, the attacker hashes every option. The GPU hashes thousands of cores simultaneously this task is ideally parallel (each candidate password is independent). The defender's only answer is to make it expensive to compute a single hash.</p>
+  <h3>3. User passwords: GPUs and parallel cracking</h3>
+  <p>The only correct way to store a password is a <b>salted, deliberately slow hash</b>. Why “slow”? Because if the database leaks, the attacker hashes every candidate and compares. A GPU hashes on thousands of cores at once — this task parallelizes perfectly (each candidate password is independent). The defender’s only answer is to make computing a single hash expensive.</p>
   <div class="card" id="m06-gpu">
     <style>
       #m06-gpu .m06-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 16px}
@@ -822,31 +822,31 @@ print("Imzo to‘g‘ri" if hmac.compare_digest(hisob, imzo) else "Imzo soxta")
     </style>
     <h4 style="margin-top:0">:ik-kalit: Parallel password cracking calculator</h4>
     <div class="m06-g">
-      <div><label>Set of characters</label><select class="m06-cs">
-        <option value="10">numbers only (10)</option>
-        <option value="26">small Latin letters (26)</option>
-        <option value="36">lower case + number (36)</option>
-        <option value="62" selected>upper/lower case + number (62)</option>
-        <option value="95">+ special signs (95)</option>
+      <div><label>Character set</label><select class="m06-cs">
+        <option value="10">digits only (10)</option>
+        <option value="26">lowercase Latin letters (26)</option>
+        <option value="36">lowercase letters + digits (36)</option>
+        <option value="62" selected>upper/lowercase letters + digits (62)</option>
+        <option value="95">+ special characters (95)</option>
       </select></div>
       <div><label>Password length: <span class="m06-v m06-lv">8</span></label><input type="range" class="m06-l" min="4" max="16" value="8" aria-label="Password length"></div>
-      <div><label>The hashing algorithm</label><select class="m06-al">
-        <option value="0">MD5 (quick hash)</option>
-        <option value="1">SHA-256 , unsalted (fast hash)</option>
-        <option value="2" selected>PBKDF2-SHA256 , 600,000 iteration of which</option>
+      <div><label>Hash algorithm</label><select class="m06-al">
+        <option value="0">MD5 (fast hash)</option>
+        <option value="1">SHA-256, unsalted (fast hash)</option>
+        <option value="2" selected>PBKDF2-SHA256, 600,000 iterations</option>
         <option value="3">bcrypt, cost 12</option>
-        <option value="4">Argon2id (which requires memory)</option>
+        <option value="4">Argon2id (memory-hard)</option>
       </select></div>
-      <div><label>The number of GPUs (parallel): <span class="m06-v m06-gv">1</span></label><input type="range" class="m06-g2" min="0" max="12" value="0" aria-label="Number of GPUs"></div>
+      <div><label>Number of GPUs (in parallel): <span class="m06-v m06-gv">1</span></label><input type="range" class="m06-g2" min="0" max="12" value="0" aria-label="Number of GPUs"></div>
     </div>
     <div class="m06-res">
-      <div>Number of options<b class="m06-r1">—</b></div>
+      <div>Number of candidates<b class="m06-r1">—</b></div>
       <div>Total speed<b class="m06-r2">—</b></div>
-      <div>Time in the worst case<b class="m06-r3">—</b></div>
+      <div>Worst-case time<b class="m06-r3">—</b></div>
       <div>Average (half)<b class="m06-r4">—</b></div>
     </div>
     <div class="m06-bars"></div>
-    <p class="m06-note">Velocities <b>conditional order</b> (Rounded up for a single modern GPU, for training purposes): the actual value depends on hardware, software and algorithm parameters. The calculation is only for brute force: if the password you type is in a dictionary of passwords, it will be found instantly.</p>
+    <p class="m06-note">The speeds are of a <b>nominal order of magnitude</b> (rounded for one modern GPU, for study purposes): the real value depends on the hardware, software and algorithm parameters. The calculation applies only to exhaustive search (brute force): if the password is in a dictionary of leaked passwords, it is found instantly.</p>
   </div>
   <script>
   (function(){
@@ -874,12 +874,12 @@ print("Imzo to‘g‘ri" if hmac.compare_digest(hisob, imzo) else "Imzo soxta")
     upd();
   })();
   </script>
-  <div class="w-trials" data-title="Experience with a calculator"><script type="application/json">
+  <div class="w-trials" data-title="Experiment in the calculator"><script type="application/json">
   [{"t":"Length or complexity?","task":"<p>MD5, 1 GPU. First compare 95 characters, 8 of length, then 26 characters (lower case), 12 of length.</p>","predict":{"q":"Which one lasted the longest?","o":["12 lower case letters","8 complex characters","Bir xil","Both in one second"],"a":0},"result":"26^12 ≈ 9,5 × 10^16 > 95^8 ≈ 6,6 × 10^15","why":"The number of variations grows exponentially in length. A long passphrase can be stronger than a short password."},
    {"t":"GPU’larni ko‘paytirish","task":"<p>Increase the number of GPUs from 1 to 1000.</p>","predict":{"q":"How does time change?","o":["Reduces by about 1000 times","O‘zgarmaydi","2 marta kamayadi","Oshadi"],"a":0},"result":"Time is shortened by almost 1,000 times.","why":"Choosing a password embarrassingly parallel problem: there is almost no sequence, so p ≈ 1 in Amdal's law and the acceleration are linear."},
    {"t":"Algoritmni almashtirish","task":"<p>62 characters, 8 lengths, 1000 GPU. Switch from MD5 to bcrypt-12.</p>","predict":{"q":"Nima bo‘ladi?","o":["The time is increased by more than ten million times","Nothing changes","Vaqt kamayadi","GPU cannot compute bcrypt at all"],"a":0},"result":"A few years instead of a few seconds (even with 1,000 GPUs!).","why":"The defender counts one hash once (during the login) 0.10.3 seconds unknown. The attacker has to count billions of times. Slow hash Asymmetry in favor of the defender."}]
   </script></div>
-  <div class="w-py" id="py-3" data-tez data-title="Fast and slow hash: we measure" data-desc="Python in the browser is slower, but it looks like a comparison. Try ITER 5000 and 50000. Browser Python doesn't have hashlib.pbkdf2_hmac, so we wrote PBKDF2 ourselves using HMAC (hashlib.pbkdf2_hmac on the local machine gives the same result).">
+  <div class="w-py" id="py-3" data-tez data-title="Fast and slow hashes: let’s measure" data-desc="Python in the browser is slower, but the ratio is still visible. Try setting ITER to 5000 and 50000. Browser Python has no hashlib.pbkdf2_hmac, so we wrote PBKDF2 ourselves using HMAC (on a local computer hashlib.pbkdf2_hmac gives exactly the same result).">
   <script type="text/plain" class="kod">
 import hashlib, hmac, time, os
 
@@ -910,77 +910,77 @@ print(f"PBKDF2 ({ITER} iteratsiya): {sekin*1000:.1f} millisoniya")
 print(f"Bitta parolni sinash {sekin/tez:,.0f} marta qimmatlashdi")
 print("Saqlanadigan yozuv: pbkdf2_sha256$" + str(ITER) + "$" + tuz.hex() + "$" + xesh.hex()[:32] + "...")
   </script></div>
-  <div class="callout info"><span class="ct">Personal data</span><p>In Uzbekistan, the Law on Personal Data (2019) sets out the procedure for collecting, storing and protecting personal data; subsequent amendments have introduced a requirement to store personal information of citizens of Uzbekistan on servers located in the country. Therefore, where data is stored and backed up in an e-commerce project is also a legal requirement.</p></div>
+  <div class="callout info"><span class="ct">Personal data</span><p>In Uzbekistan, the Law “On Personal Data” (2019) sets out the procedure for collecting, storing and protecting personal data; later amendments introduced a requirement to store the personal data of citizens of Uzbekistan on servers located in the country. For this reason, where data is stored and backed up in an e-commerce project is also a legal requirement.</p></div>
 </section>
 
-<section class="sec" data-toc="Methods and Life Cycle" data-sub="Topic 6.4">
-  <h2>Methods for ensuring the security of electronic commerce and a life cycle model of security</h2>
-  <p class="lead-p">Security can't be added at the end of a project. It is built in every step from the day you have an idea to the day you shut down. <b>life cycle of developing secure software</b> It's called Secure SDLC.</p>
+<section class="sec" data-toc="Methods and life cycle" data-sub="Topic 6.4">
+  <h2>Methods of securing e-commerce and the security life cycle model</h2>
+  <p class="lead-p">Security cannot be “bolted on” at the end of a project. It is built at every stage, from the day the idea appears until the day the system is shut down — this is called the <b>secure software development life cycle</b> (Secure SDLC).</p>
 
-  <h3>Methods groups</h3>
+  <h3>Groups of methods</h3>
   <div class="grid c3">
-    <div class="card"><h4 style="margin-top:0">:ik-sozlama: Technical</h4><ul><li>TLS, HSTS, CSP and SRI</li><li>WAF, bot management, rate limiting</li><li>Tokenization, encryption and slow hashing</li><li>MFA, session protection</li></ul></div>
-    <div class="card"><h4 style="margin-top:0">:ik-hujjat: Organizational</h4><ul><li>Security policy, roles</li><li>Incident response plan</li><li>Control of suppliers</li><li>Staff training</li></ul></div>
-    <div class="card"><h4 style="margin-top:0">:ik-tarozi: Legal and regulatory</h4><ul><li>PCI DSS (data from the card)</li><li>Legislation on personal data</li><li>ISO/IEC 27001 (information security management system) is the</li><li>Rights of consumers</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-sozlama: Technical</h4><ul><li>TLS, HSTS, CSP, SRI</li><li>WAF, bot management, rate limiting</li><li>Tokenization, encryption, slow hashes</li><li>MFA, session protection</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-hujjat: Organizational</h4><ul><li>Security policy, roles</li><li>Incident response plan</li><li>Supplier oversight</li><li>Staff training</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-tarozi: Legal and regulatory</h4><ul><li>PCI DSS (card data)</li><li>Personal data legislation</li><li>ISO/IEC 27001 (information security management system)</li><li>Consumer rights</li></ul></div>
   </div>
 
-  <h3>Life cycle model of security</h3>
+  <h3>Security life cycle model</h3>
   <figure class="fig">
-    <svg viewBox="0 0 700 250" role="img" aria-label="Life cycle of secure software development">
+    <svg viewBox="0 0 700 250" role="img" aria-label="Secure software development life cycle">
       <defs><marker id="m06-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22E3A0"/></marker></defs>
       <circle cx="350" cy="125" r="92" fill="none" stroke="rgba(34,227,160,.35)" stroke-width="2" stroke-dasharray="6 5"/>
       <text x="350" y="120" text-anchor="middle" font-family="Rajdhani, sans-serif" font-size="20" fill="#22E3A0">Secure SDLC</text>
       <text x="350" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#A6C3BA">repeats continuously</text>
       <g font-family="JetBrains Mono, monospace" font-size="11.5" text-anchor="middle" fill="#E6F4EF">
-        <rect x="285" y="8" width="130" height="34" rx="9" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="350" y="30">1 . Requirements</text>
-        <rect x="470" y="48" width="140" height="34" rx="9" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="540" y="70">The project + STRIDE</text>
-        <rect x="490" y="150" width="140" height="34" rx="9" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="560" y="172">3 . Secure code</text>
+        <rect x="285" y="8" width="130" height="34" rx="9" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="350" y="30">1. Requirements</text>
+        <rect x="470" y="48" width="140" height="34" rx="9" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="540" y="70">2. Design + STRIDE</text>
+        <rect x="490" y="150" width="140" height="34" rx="9" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="560" y="172">3. Secure code</text>
         <rect x="285" y="208" width="130" height="34" rx="9" fill="rgba(56,189,248,.14)" stroke="#38BDF8"/><text x="350" y="230">4. Testing</text>
         <rect x="70" y="150" width="140" height="34" rx="9" fill="rgba(251,191,36,.14)" stroke="#FBBF24"/><text x="140" y="172">5. Deployment</text>
-        <rect x="90" y="48" width="140" height="34" rx="9" fill="rgba(251,113,133,.14)" stroke="#FB7185"/><text x="160" y="70">6 . Exploitation of</text>
+        <rect x="90" y="48" width="140" height="34" rx="9" fill="rgba(251,113,133,.14)" stroke="#FB7185"/><text x="160" y="70">6. Operation</text>
       </g>
       <g stroke="#22E3A0" stroke-width="1.6" fill="none" marker-end="url(#m06-ar2)">
         <path d="M415 28Q470 30 495 46"/><path d="M560 82Q575 115 565 148"/><path d="M490 175Q440 215 417 222"/><path d="M285 225Q220 215 185 186"/><path d="M135 150Q120 115 150 84"/><path d="M230 60Q260 30 283 27"/>
       </g>
     </svg>
-    <figcaption><b>Figure 6.2 is shown below.</b> Safety life cycle: incidents in operation and new threats return to requirements</figcaption>
+    <figcaption><b>Figure 6.2.</b> The security life cycle: incidents in operation and new threats feed back into the requirements</figcaption>
   </figure>
-  <div class="table-wrap"><div class="cap">Table 6.3 - Security activities at each stage</div>
-  <table><thead><tr><th>Stage</th><th>Activity</th><th>Example of e-commerce</th></tr></thead><tbody>
-    <tr><td>Requirements</td><td>Establishing safety and regulatory requirements</td><td>Don't let the card information go to the store server, Passwords with Argon2id</td></tr>
-    <tr><td>Design</td><td>Threat modeling (STRIDE), and confidence limits</td><td>Webhook External untrusted access: signature + idempotent is used</td></tr>
-    <tr><td>Encoding</td><td>Safe coding rules, code review and SAST</td><td>Parameterized SQL, costing on the server</td></tr>
-    <tr><td>Testing</td><td>DAST, penetration test and correlation scanner</td><td>Race test with parallel requests to promo code</td></tr>
-    <tr><td>Deployment</td><td>Secure configuration and privacy management</td><td>API keys are stored in a secret repository, not in code</td></tr>
-    <tr><td>Exploitation</td><td>Monitoring, patches, incident response and backup</td><td>Fraud scoring and SIEM in real time</td></tr>
-    <tr><td>Decommission</td><td>Secure erasure of data, cancel access</td><td>Delete the remaining database of clients on the old test server</td></tr>
+  <div class="table-wrap"><div class="cap">Table 6.3. Security activities at each stage</div>
+  <table><thead><tr><th>Stage</th><th>Activity</th><th>E-commerce example</th></tr></thead><tbody>
+    <tr><td>Requirements</td><td>Defining security and regulatory requirements</td><td>“Card data must not reach the shop’s server”, “passwords with Argon2id”</td></tr>
+    <tr><td>Design</td><td>Threat modelling (STRIDE), trust boundaries</td><td>A webhook is untrusted external input: signature + idempotency</td></tr>
+    <tr><td>Coding</td><td>Secure coding rules, code review, SAST</td><td>Parameterized SQL, calculating the price on the server</td></tr>
+    <tr><td>Testing</td><td>DAST, penetration testing, dependency scanner</td><td>A race test with parallel requests against a promo code</td></tr>
+    <tr><td>Deployment</td><td>Secure configuration, secrets management</td><td>API keys not in the code but in a secrets vault</td></tr>
+    <tr><td>Operation</td><td>Monitoring, patches, incident response, backups</td><td>Fraud scoring and SIEM in real time</td></tr>
+    <tr><td>Decommissioning</td><td>Securely destroying data, revoking access</td><td>Deleting the customer database left on an old test server</td></tr>
   </tbody></table></div>
   <div class="w-order" data-title="Life cycle stages" data-desc="Put the steps in the correct order."><script type="application/json">
   ["Determining security requirements","Threat modeling and safe design","Secure coding and code analysis","Safety tests (SAST, DAST, pentest) are performed to ensure that the","Secure deployment and configuration","Monitoring, patching and incident response","Exit the system safely and erase data"]
   </script></div>
-  <div class="callout info"><span class="ct">Parallel analysis in the exploitation</span><p>The anti-fraud system of a large department store must evaluate each payment in tens of milliseconds: device, IP, purchase history, speed rules. And latency and throughput are just as important as security.</p></div>
+  <div class="callout info"><span class="ct">Parallel analysis in operation</span><p>A large shop’s anti-fraud system must assess each payment within a few tens of milliseconds: device, IP, purchase history, velocity rules. Thousands of payments arrive at once — the scoring service runs in parallel in many copies, and the features are kept in a distributed cache. Here latency and throughput matter just as much as security.</p></div>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Storing passwords with MD5/SHA-256 without salt</td><td>If it's cracked, the GPU will find it quickly; the same passwords give the same hash</td><td>Argon2id, bcrypt or sufficiently iterated PBKDF2 + rare salt</td></tr>
-    <tr><td>Get the price from a browser value</td><td>Change the amount and buy cheaper</td><td>Calculate price and discount on the server only</td></tr>
-    <tr><td>Accept Webhook without signing</td><td>Fake received message</td><td>HMAC inspection, time stamping and idempotence</td></tr>
-    <tr><td>Check the balance, then solve it with two separate queries.</td><td>Resolving twice with parallel queries (race condition)</td><td>Atomic transaction or lock</td></tr>
-    <tr><td>Many external scripts on the payment page</td><td>The dangers of web skimming</td><td>CSP, SRI, uploading the payment form to a provider page</td></tr>
-    <tr><td>The Luhn check protects the card</td><td>Luhn only catches typos, not fraud.</td><td>3-D Secure and fraud scoring</td></tr>
+    <tr><td>Storing passwords with MD5/SHA-256, unsalted</td><td>If leaked, they are quickly found on a GPU; identical passwords give identical hashes</td><td>Argon2id, bcrypt or PBKDF2 with enough iterations + a unique salt</td></tr>
+    <tr><td>Taking the price from the value sent by the browser</td><td>Buying cheaply by changing the amount</td><td>Calculating the price and discount only on the server</td></tr>
+    <tr><td>Accepting a webhook without a signature</td><td>A fake “paid” message</td><td>HMAC verification, timestamp, idempotency</td></tr>
+    <tr><td>“Check, then deduct” the balance with two separate queries</td><td>Deducting twice with parallel requests (race condition)</td><td>An atomic transaction or a lock</td></tr>
+    <tr><td>Many external scripts on the payment page</td><td>Risk of web skimming</td><td>CSP, SRI, moving the payment form to the provider’s page</td></tr>
+    <tr><td>“The Luhn check protects the card”</td><td>Luhn only catches typing errors, not fraud</td><td>3-D Secure and fraud scoring</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>E-commerce layers: front → API → payment → data → monitoring; each has its own protection.</li>
-    <li>Typical threats include credential stuffing, ATO, carding, web skimming, bots, promo abuse and race condition.</li>
-    <li>Payment: TLS + tokenization + 3-D Secure + PCI DSS; the result is a webhook signed with HMAC.</li>
-    <li>The password selection ideally parallels the GPU's attack weapon; the answer is a salty slow hash (Argon2id, bcrypt, PBKDF2).</li>
-    <li>Secure SDLC: requirements → design (STRIDE) → code → test → deployment → exploitation → release.</li>
+    <li>E-commerce layers: front end → API → payment → data → monitoring; each has its own protection.</li>
+    <li>Specific threats: credential stuffing, ATO, carding, web skimming, bots, promo abuse, race condition.</li>
+    <li>Payment: TLS + tokenization + 3-D Secure + PCI DSS; the result is an HMAC-signed webhook.</li>
+    <li>Password cracking parallelizes perfectly — the GPU is the attacker’s weapon; the answer is a salted slow hash (Argon2id, bcrypt, PBKDF2).</li>
+    <li>Secure SDLC: requirements → design (STRIDE) → code → test → deployment → operation → decommissioning.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-karta:</span><b>When paying</b>A “confirm the payment” request in your banking app is 3-D Secure. If you are not the one making the purchase, never confirm it.</div>
@@ -1015,45 +1015,45 @@ print("Saqlanadigan yozuv: pbkdf2_sha256$" + str(ITER) + "$" + tuz.hex() + "$" +
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>List the main features of e-commerce.</summary><p>Continuity (24/7), scale, cash flow, handling of personal data, many external integrations, distributed architecture.</p></details>
-    <details class="qa"><summary>What are the layers of e-commerce architecture and their security functions?</summary><p>This is the case for TLS, CSP, bot filtering, API (authentication, authorization, input checking, rate limiting), payment (tokenization, signature, idempotence), data (encryption, hashes, rights), monitoring (SIEM, fraud scoring) and so on.</p></details>
-    <details class="qa"><summary>Who is involved in card payments?</summary><p>The buyer, the store, the payment gateway/provider, the acquiring bank, the card processing system, the issuing bank.</p></details>
-    <details class="qa"><summary>What's the difference between credential stuffing and carding?</summary><p>Credential stuffing logging into accounts with compromised passwords; carding trying to access and exploit stolen credit card data, both of which are done in parallel by botnets.</p></details>
-    <details class="qa"><summary>How can you protect yourself from web-skimming?</summary><p>Content security policy (CSP), script integrity (SRI), minimizing and controlling external scripts, placing the card form on the payment provider page.</p></details>
-    <details class="qa"><summary>How does Luhn's algorithm work, and what is its purpose?</summary><p>Every second number from the right is doubled (the sum of 9 and 9 must be divided by 10). It catches random spelling errors, does not protect against fraud.</p></details>
-    <details class="qa"><summary>What are the security precautions for Webhook?</summary><p>The HMAC signature and its constant time matching, the timestamp and short validity period, idempotent key (against forwarding), HTTPS only.</p></details>
-    <details class="qa"><summary>Why aren't quick hashes good for passwords?</summary><p>They are counted by the GPU at billions per second; since password selection is completely parallel, many GPUs have a linear time reduction.</p></details>
-    <details class="qa"><summary>Describe the stages of a security lifecycle model.</summary><p>Requirements, design (threat modeling), secure coding, testing, deployment, operation (monitoring, patching, incident response), and safe release of the system.</p></details>
-    <details class="qa"><summary>How do race conditions arise in e-commerce, and how are they addressed?</summary><p>When checking and changing are separate, non-atomic operations, parallel queries fall between the two skipped.</p></details>
+    <details class="qa"><summary>List the main features of e-commerce.</summary><p>Continuity (24/7), scale, flow of money, handling personal data, many external integrations, distributed architecture.</p></details>
+    <details class="qa"><summary>What are the layers of e-commerce architecture and their security tasks?</summary><p>Front end (TLS, CSP, bot filter), API (authentication, authorization, input validation, rate limiting), payment (tokenization, signature, idempotency), data (encryption, hashes, permissions), monitoring (SIEM, fraud scoring).</p></details>
+    <details class="qa"><summary>Who are the participants in a card payment?</summary><p>The buyer, the shop, the payment gateway/provider, the acquiring bank, the card payment system (processing), the issuing bank.</p></details>
+    <details class="qa"><summary>What is the difference between credential stuffing and carding?</summary><p>Credential stuffing is logging into accounts with leaked usernames and passwords; carding is testing and using stolen card data. Both are carried out in parallel with the help of botnets.</p></details>
+    <details class="qa"><summary>How can you protect against web skimming?</summary><p>Content Security Policy (CSP), Subresource Integrity (SRI), minimizing and controlling external scripts, placing the card form on the payment provider’s page.</p></details>
+    <details class="qa"><summary>How does the Luhn algorithm work and what is it for?</summary><p>Every second digit from the right is doubled (subtract 9 if greater than 9), and the sum must be divisible by 10. It catches accidental typing errors but does not protect against fraud.</p></details>
+    <details class="qa"><summary>What measures are needed for webhook security?</summary><p>An HMAC signature compared in constant time, a timestamp and a short validity period, an idempotency key (against resending), HTTPS only.</p></details>
+    <details class="qa"><summary>Why are fast hashes unsuitable for passwords?</summary><p>They are computed billions of times per second on a GPU; since password cracking is fully parallel, many GPUs cut the time linearly. Slow and memory-hard hashes make every attempt expensive.</p></details>
+    <details class="qa"><summary>Name the stages of the security life cycle model.</summary><p>Requirements, design (threat modelling), secure coding, testing, deployment, operation (monitoring, patching, incident response), secure decommissioning of the system.</p></details>
+    <details class="qa"><summary>How does a race condition arise in e-commerce and how is it eliminated?</summary><p>If the check and the change are separate, non-atomic operations, parallel requests “squeeze in” between them. The solution is a database transaction, a lock or a conditional update, plus idempotency keys.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program (10 hours): <b>Use of GPUs and high performance computing technologies in information security. Security, fault tolerance and modern cybersecurity issues in distributed systems</b>.</p>
-  <p>Link this to the following: Choose (1) a password policy and storage algorithm for your preferred e-commerce system , and use the calculator in the lesson to plot resistance against an attacker with 1, 100 and 10,000 GPUs . (2) Explain why the GPU is effective in password picking, hashing, and encryption tasks (SIMD, thousands of cores, standalone tasks); (3) sketch out a payment chain diagram to show how fault tolerance (backup node, repeat request, idempotence) is ensured at each link; (4) create a brief plan for Secure SDLC.</p>
-  <div class="w-variant" data-title="Individual assignment: the e-commerce system"><script type="application/json">
+  <p>Independent work topic from the course syllabus (10 hours): <b>“Using GPU and high-performance computing technologies in information security. Security, fault tolerance and modern cybersecurity issues in distributed systems”</b>.</p>
+  <p>Complete this in connection with this lecture: for the e-commerce system in your variant, (1) choose a password policy and storage algorithm and, using the calculator from the lesson, show in a table the resistance against an attacker with 1, 100 and 10,000 GPUs; (2) explain why a GPU is efficient at password cracking, hashing and encryption tasks (SIMD, thousands of cores, independent tasks); (3) draw a diagram of the payment chain and describe how fault tolerance is ensured at each link (backup node, retried request, idempotency); (4) draw up a brief Secure SDLC plan.</p>
+  <div class="w-variant" data-title="Individual assignment: an e-commerce system"><script type="application/json">
   ["Online store of household appliances (cards and term payment)","Clothing marketplace (wholesaler, returns service)","Application for delivery of food (wallet and bonuses)","Digital content store (game keys, subscriptions)","Sales of air tickets (high value transactions)","Online order from the pharmacy (recipe data)","Platform of books and training courses","Concert tickets (restricted goods, risk of boots)","B2B shop of automotive parts","Delivery of flowers and gifts","Flash-sale sites for electronics","Wholesale platform of agricultural products"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Password policy and algorithm selection based on calculation</td><td>1,5</td></tr>
-    <tr><td>The role of GPUs and parallel computing in security is well explained</td><td>1</td></tr>
-    <tr><td>Payment chain scheme and robustness measures</td><td>1,5</td></tr>
-    <tr><td>The Secure SDLC plan is explicit and customizable</td><td>1</td></tr>
+    <tr><td>Password policy and choice of algorithm are justified with calculations</td><td>1,5</td></tr>
+    <tr><td>The role of GPUs and parallel computing in security is correctly explained</td><td>1</td></tr>
+    <tr><td>Payment chain diagram and fault tolerance measures</td><td>1,5</td></tr>
+    <tr><td>The Secure SDLC plan is specific and matches the variant</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>E-commerce is</b>It's a distributed system with layers of front, API, payment, data and monitoring.</div>
-    <div><b>Specific threats</b>Credential stuffing, the ATO, carding, web skimming, bots, promo abuse, race condition.</div>
-    <div><b>Payment Protection</b>The webhook is signed with TLS, tokenization, 3-D Secure, PCI DSS and HMAC.</div>
-    <div><b>Luhn ≠ security</b>The control number catches typos, not fraud.</div>
-    <div><b>GPU asymmetry</b>Choosing a password is an ideal parallel; it will confuse the slow hash attackers for thousands of years.</div>
-    <div><b>Secure SDLC</b>Security is built at every stage, from requirements to exclusions.</div>
-    <div><b>The Law</b>Card details PCI DSS, personal data requirements of the national law.</div>
+    <div><b>E-commerce</b>A distributed system consisting of front-end, API, payment, data and monitoring layers.</div>
+    <div><b>Specific threats</b>Credential stuffing, ATO, carding, web skimming, bots, promo abuse, race condition.</div>
+    <div><b>Payment protection</b>TLS, tokenization, 3-D Secure, PCI DSS and an HMAC-signed webhook.</div>
+    <div><b>Luhn ≠ security</b>The check digit catches typing errors, not fraud.</div>
+    <div><b>GPU asymmetry</b>Password cracking is perfectly parallel; a salted slow hash “throws” the attacker back thousands of years.</div>
+    <div><b>Secure SDLC</b>Security is built at every stage, from requirements to decommissioning.</div>
+    <div><b>Law</b>Card data — PCI DSS; personal data — requirements of national legislation.</div>
   </div>
 </section>
 <section class="final" id="natija">

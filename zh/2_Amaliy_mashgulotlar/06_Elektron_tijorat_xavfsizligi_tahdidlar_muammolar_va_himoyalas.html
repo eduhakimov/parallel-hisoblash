@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "pth", "title": "电子商务安全：威胁、问题与防护方法", "lead": "今天你是虚构电商平台“BozorGo”的安全工程师。你将编写检查订单生命周期的状态机、捕捉盗刷卡的速率规则、加盐密码哈希校验，以及阻止重复支付的幂等键。最有意思的部分是<b>竞态条件</b>模拟器：你会看到两个同时到达的并行请求如何从余额中扣款两次，并用锁和原子操作修复它。", "duration": "2 个学时（80 分钟）", "goals": ["通过分析电子商务系统的组件和订单生命周期，您可以识别违规行为", "识别支付和用户数据的威胁，并为你的卡片编程速度规则", "根据 PBKDF2 的记录 ，您可以安全地检查密码", "通过解释并行查询中的竞赛条件，用锁定和原子操作来解决.", "您可以使用权限密钥编写程序以避免重复付款", "根据权重评估模型来评价综合保护措施"], "plan": ["电子商务安全：威胁、问题与防护方法", "分析电子商务系统的基本组件和运行过程", "识别电子支付和用户数据存在的安全威胁", "学习电子商务系统中的身份验证，数据保护和安全交易", "开发和评估系统的综合保护措施"], "file": "06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A06", "kind": "amaliy", "num": 6, "prog": "pth", "title": "电子商务安全：威胁、问题与防护方法", "lead": "今天你是虚构电商平台“BozorGo”的安全工程师。你将编写检查订单生命周期的状态机、捕捉盗刷卡的速率规则、加盐密码哈希校验，以及阻止重复支付的幂等键。最有意思的部分是<b>竞态条件</b>模拟器：你会看到两个同时到达的并行请求如何从余额中扣款两次，并用锁和原子操作修复它。", "duration": "2 个学时（80 分钟）", "goals": ["分析电子商务系统的组件和订单生命周期，识别不允许的状态转换", "识别支付数据和用户数据面临的威胁，并编写针对盗卡测试（carding）的频率规则", "基于加盐的 PBKDF2 记录安全地校验密码", "解释并行请求中的竞态条件（race condition），并用锁和原子操作消除它", "编写用幂等键防止重复支付的程序", "用加权评分模型评估综合防护措施"], "plan": ["电子商务安全：威胁、问题与防护方法", "分析电子商务系统的主要组件和运行流程", "识别电子支付和用户数据面临的安全威胁", "学习电子商务系统中的身份认证、数据保护和安全交易方法", "为系统制定并评估综合防护措施"], "file": "06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">06</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>通过分析电子商务系统的组件和订单生命周期，您可以识别违规行为</li><li>识别支付和用户数据的威胁，并为你的卡片编程速度规则</li><li>根据 PBKDF2 的记录 ，您可以安全地检查密码</li><li>通过解释并行查询中的竞赛条件，用锁定和原子操作来解决.</li><li>您可以使用权限密钥编写程序以避免重复付款</li><li>根据权重评估模型来评价综合保护措施</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>电子商务安全：威胁、问题与防护方法</li><li>分析电子商务系统的基本组件和运行过程</li><li>识别电子支付和用户数据存在的安全威胁</li><li>学习电子商务系统中的身份验证，数据保护和安全交易</li><li>开发和评估系统的综合保护措施</li></ol></div></div><div class="pyto"><p>在一个平行系统中，你会看到"先检查然后写下来"的两步间隔. <b>可能会有其他流入</b>总是问自己：如果这个问题同时出现两次呢？</p></div></section>
-<div class="hook"><b class="q">如何从10万苏姆的钱包中取出14万苏姆？</b><p>用户快速地双击"支付"，或者脚本同时发送两个请求. 两个请求都经过了"余额100，000，70，000可解"的检查，并且两者都释放了钱. 这不是一个虚拟错误. <b>竞赛状态</b> 在奖金，促销代码和钱包中不断出现的"比赛条件"，今天我们将亲眼看到它并修复.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>分析电子商务系统的组件和订单生命周期，识别不允许的状态转换</li><li>识别支付数据和用户数据面临的威胁，并编写针对盗卡测试（carding）的频率规则</li><li>基于加盐的 PBKDF2 记录安全地校验密码</li><li>解释并行请求中的竞态条件（race condition），并用锁和原子操作消除它</li><li>编写用幂等键防止重复支付的程序</li><li>用加权评分模型评估综合防护措施</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>电子商务安全：威胁、问题与防护方法</li><li>分析电子商务系统的主要组件和运行流程</li><li>识别电子支付和用户数据面临的安全威胁</li><li>学习电子商务系统中的身份认证、数据保护和安全交易方法</li><li>为系统制定并评估综合防护措施</li></ol></div></div><div class="pyto"><p>在并行系统中，“先检查，再写入”这两步之间<b>可能插入另一个线程</b>。处理钱款时一定要问一句：“如果这个请求同时到达两次会怎样？”</p></div></section>
+<div class="hook"><b class="q">怎样从只有 10 万苏姆的钱包里扣走 14 万苏姆？</b><p>用户快速点了两次“支付”按钮，或者脚本同时发出了两个请求。两个请求都通过了“余额 100000，可以扣 70000”的检查，并且都扣了款。这不是虚构的错误——并行系统中的<b>竞态条件</b>（race condition）在积分奖励、优惠码和钱包中一再被发现。今天你将亲眼看到它并修复它。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"状态机","d":"这是一个模型，它决定了一个对象 （命令） 可以在哪个状态中并且可以从哪个状态转换到哪个状态."},
    {"t":"竞态条件（race condition）","d":"结果取决于平行流的运算顺序，这是一种错误.比如说，在tekshir → yaz之间，另一个流可以进入."},
@@ -663,14 +663,14 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="理论提示" data-sub="主题 6.1">
   <h2>电子商务安全：威胁、问题与防护方法</h2>
-  <p class="lead-p">第6讲介绍了电子商务的架构，其威胁，支付保护和安全生命周期.</p>
-  <div class="table-wrap"><div class="cap">表6.1 . 威胁 → 保护方式 （简要说明）</div>
-  <table><thead><tr><th>威胁</th><th>保护模式</th><th>今天我们要做什么</th></tr></thead><tbody>
-    <tr><td>伪造订单状态 （发送未付款的订单）</td><td>服务器端状态机</td><td>传输验证器</td></tr>
-    <tr><td>编辑</td><td>3D安全，速度规则</td><td>速度规则程序</td></tr>
-    <tr><td>破解密码库</td><td>缓慢的盐级哈希</td><td>检查 PBKDF2 的记录</td></tr>
-    <tr><td>解决问题两次，重复使用促销代码</td><td>锁，原子交易和电阻</td><td>赛车模拟器，电阻软件</td></tr>
-    <tr><td>虚假的付款通知</td><td>在HMAC的签名</td><td>在boss级别检查签名</td></tr>
+  <p class="lead-p">第6讲学习了电子商务架构、其特有威胁、支付保护和安全生命周期。下面回顾实践课需要的主要规则。</p>
+  <div class="table-wrap"><div class="cap">表 6.1 威胁 → 防护方法（简要备忘）</div>
+  <table><thead><tr><th>威胁</th><th>防护方法</th><th>今天要做什么</th></tr></thead><tbody>
+    <tr><td>伪造订单状态（发出未付款的订单）</td><td>服务器端状态机</td><td>状态转换校验器</td></tr>
+    <tr><td>盗卡测试（carding）</td><td>3-D Secure、频率规则、风险评分</td><td>频率规则程序</td></tr>
+    <tr><td>密码库泄露</td><td>加盐慢哈希</td><td>校验 PBKDF2 记录</td></tr>
+    <tr><td>重复扣款、重复使用优惠码</td><td>锁、原子事务、幂等性</td><td>竞态模拟器、幂等程序</td></tr>
+    <tr><td>伪造的支付通知</td><td>HMAC 签名</td><td>Boss 关卡中的签名验证</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"如果两个并行查询读取一个平衡值，同时也写下它，那么其中的一个变化可能会\"消失\".","a":true,"e":"这是一个经典的\"丢失更新\"状态."},
@@ -680,24 +680,24 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="组件和进程" data-sub="主题 6.2">
-  <h2>分析电子商务系统的基本组件和运行过程</h2>
-  <p class="lead-p">在MarketGo，订单通过多个服务：目录，购物篮，订单，支付，存储和送货. <b>时间：</b> 安全是从阻止错误的行为开始.</p>
+<section class="sec" data-toc="组件与流程" data-sub="主题 6.2">
+  <h2>分析电子商务系统的主要组件和运行流程</h2>
+  <p class="lead-p">在 BozorGo 中，一个订单要经过多个服务：目录、购物车、订单、支付、仓库、配送。每个服务都会改变订单的<b>状态</b>——安全恰恰从禁止错误的状态转换开始。</p>
 
-  <h3>典型任务.订单生命周期</h3>
+  <h3>示例任务：订单的生命周期</h3>
   <ol class="steps">
-    <li><div class="st-title">计算状态</div><p><code>yaratildi</code>, <code>tolandi</code>, <code>yuborildi</code>, <code>yetkazildi</code>, <code>bekor</code>, <code>qaytarildi</code>.</p></li>
-    <li><div class="st-title">已允许的通道</div><p>创建 → 完成.取消; 执行 → 传送. 取消; 发送 → 交付; 交付 → 回退. <code>bekor</code> 和第 <code>qaytarildi</code> 最终情况.</p></li>
-    <li><div class="st-title">查找危险的通道</div><p><code>yaratildi → yuborildi</code> 免费送货 （骗局！） <code>已取消 → 已填写</code> 取消订单的退款. <code>已实现 → 无效</code> 货物在手中，退款.</p></li>
-    <li><div class="st-title">谁会改变他们？</div><p>只有一个可信服务执行每个切换： <code>tolandi</code> 只有在经过签名验证的付款通知后;客户浏览器永远不会.</p></li>
+    <li><div class="st-title">列出状态</div><p><code>yaratildi</code>, <code>tolandi</code>, <code>yuborildi</code>, <code>yetkazildi</code>, <code>bekor</code>, <code>qaytarildi</code>.</p></li>
+    <li><div class="st-title">允许的转换</div><p>yaratildi → tolandi | bekor；tolandi → yuborildi | bekor；yuborildi → yetkazildi；yetkazildi → qaytarildi。<code>bekor</code> 和 <code>qaytarildi</code> 是终态。</p></li>
+    <li><div class="st-title">找出危险的转换</div><p><code>yaratildi → yuborildi</code>——未付款就发货（欺诈！）。<code>bekor → tolandi</code>——对已取消订单扣款。<code>yetkazildi → bekor</code>——货已到手，钱却退回。</p></li>
+    <li><div class="st-title">由谁来改？</div><p>每个转换只由一个可信服务执行：<code>tolandi</code>——只能在收到签名已验证的支付通知之后；客户的浏览器则永远不行。</p></li>
   </ol>
 
   <h3>自主任务</h3>
-  <div class="w-order" data-title="1 ， 安全结账程序" data-desc="让市场Go的采购过程中各个步骤顺序."><script type="application/json">
+  <div class="w-order" data-title="1. 安全结账（checkout）流程" data-desc="把 BozorGo 购物流程的各步骤按正确顺序排列。"><script type="application/json">
   ["买方登录 （密码 + MFA 在新设备上）","在服务器上创建购物篮，从数据库中获取价格","订单在已创建状态下以idempotent密钥存储","购买者将被转移到支付提供商的页面 （卡不会进入店铺）","发行人通过3-D Secure验证买方","供应商发送HMAC签名通知，商店检查签名","订单自动转换为已完成状态 ，并将任务传送到仓库"]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="2. 订单情况验证器" data-stdin="yaratildi tolandi yuborildi yetkazildi" data-rows="16" data-desc="输入一个行中的情况序列. 如果第一个情况是已创建的，则错误：没有创建初始化. 对于被禁止的第一次切换，错误：a -> b. 如果全部都是正确的话，则错误：a ->b.">
+  <div class="w-py" id="py-1" data-title="2. 订单状态校验器" data-stdin="yaratildi tolandi yuborildi yetkazildi" data-rows="16" data-desc="一行输入状态序列。若第一个状态不是“yaratildi”，输出“Xato: boshlanish yaratildi emas”。对第一个不允许的转换输出“Xato: a -> b”。若全部正确，输出“To‘g‘ri”。">
   <script type="text/plain" class="kod">
 otish = {
     "yaratildi": ["tolandi", "bekor"],
@@ -732,28 +732,28 @@ else:
   </script></div>
 </section>
 
-<section class="sec" data-toc="付款威胁" data-sub="主题 6.3">
-  <h2>识别电子支付和用户数据存在的安全威胁</h2>
-  <p class="lead-p">检查日志是一种有效的威胁识别方法：欺诈几乎总是会留下一个奇怪的模式.</p>
+<section class="sec" data-toc="支付威胁" data-sub="主题 6.3">
+  <h2>识别电子支付和用户数据面临的安全威胁</h2>
+  <p class="lead-p">识别威胁的实用方法是查看日志：欺诈几乎总会留下“异常模式”。</p>
 
-  <h3>典型任务：找到一个形图案</h3>
-  <p>在BozorGo的支付记录中，一个卡号 （被掩盖了） 通过40秒内进行三次1000苏姆的支付尝试.真实购买者不会这样做这是测试卡存活的标志.</p>
+  <h3>示例任务：发现盗卡测试模式</h3>
+  <p>BozorGo 的支付日志中，同一个卡号（已脱敏）在 40 秒内出现了三次 1000 苏姆的支付尝试。真实买家不会这么做——这是在测试卡是否“可用”的迹象。</p>
   <ol class="steps">
-    <li><div class="st-title">按键分组</div><p>按卡 （或设备，IP） 分组操作</p></li>
-    <li><div class="st-title">按时间排序</div><p>这些日志来自不同的服务器，所以可能会混.</p></li>
-    <li><div class="st-title">跳动窗口</div><p>连续3次操作 ，容量为60秒 （t<sub>在i+2</sub> - t 在<sub>在</sub> 是不确定性的.</p></li>
-    <li><div class="st-title">进行并行</div><p>每张卡都会被独立地分析，而这些卡片则分给员工，并同时对数以百万计的操作进行分析 （一张卡片代表一个员工）.</p></li>
+    <li><div class="st-title">按键分组</div><p>按卡（或设备、IP）对交易分组。</p></li>
+    <li><div class="st-title">按时间排序</div><p>日志来自不同服务器——顺序可能是乱的。</p></li>
+    <li><div class="st-title">滑动窗口</div><p>如果连续 3 笔交易落在 60 秒内（t<sub>i+2</sub> − t<sub>i</sub> ≤ 60），即为可疑。</p></li>
+    <li><div class="st-title">并行化</div><p>每张卡独立检查——把卡分配给各工作单元，就能并行分析数百万笔交易（一张卡对应一个工作单元）。</p></li>
   </ol>
 
   <h3>自主任务</h3>
-  <div class="w-quiz" data-title="3. 记录显示了哪些威胁？"><script type="application/json">
+  <div class="w-quiz" data-title="3. 这条日志记录表明了哪种威胁？"><script type="application/json">
   [{"q":"每10分钟就有4000个不同的登录尝试，成功率为0.5%.","o":["Credential stuffing","Karding","Veb-skimming","Narx manipulyatsiyasi"],"a":0,"e":"正在检查您的登录密码列表."},
    {"q":"Buyurtma so‘rovida <code>quantity=-3</code> va jami summa manfiy chiqqan.","o":["不检查输入 （价格/数量操纵）","DDoS","Phishing","Spyware"],"a":0,"e":"量和价格只需要在服务器上进行限制性检查."},
    {"q":"一个用户在0.2秒内获得5次的首购奖金.","o":["竞态条件（race condition）","Karding","SQL in’ektsiya","Ransomware"],"a":0,"e":"两个并行查询同时通过了\"获得奖励吗？\"的检查."},
    {"q":"没有访问新国家，夜晚，新的设备或外务部的要求.","o":["存取帐户 （ATO） 的怀疑","Normal holat","Karding","DDoS"],"a":0,"e":"Bir nechta anomaliya birgalikda — ATO belgisi; MFA majburiy bo‘lishi kerak edi."}]
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="4. 卡丁：速度规则" data-stdin="6\n10 8600*1111 1000\n30 8600*1111 1000\n65 8600*1111 1000\n5 9860*2222 500\n100 9860*2222 500\n170 9860*2222 500" data-rows="18" data-desc="n和n行 t卡总数 （t 秒，可能是无序的）. 如果一张牌可以连续进行3次60秒的操作 （最后一个 - 最后的一个 ≤ 60），那么 KARD的标志：取出卡 （图片按字母顺序排列）.如果没有这样的卡，则  CLEAN.">
+  <div class="w-py" id="py-2" data-title="4. 盗卡测试：频率规则" data-stdin="6\n10 8600*1111 1000\n30 8600*1111 1000\n65 8600*1111 1000\n5 9860*2222 500\n100 9860*2222 500\n170 9860*2222 500" data-rows="18" data-desc="n 以及 n 行“t karta summa”（t 为秒，可能无序）。若某张卡上连续 3 笔交易落在 60 秒内（最晚 − 最早 ≤ 60），输出“KARDING SHUBHASI: karta”（卡号按字母顺序）。若没有这样的卡，输出“Toza”。">
   <script type="text/plain" class="kod">
 n = int(input())
 vaqtlar = {}
@@ -783,13 +783,13 @@ for k in topildi:
   </script></div>
 </section>
 
-<section class="sec" data-toc="认证和交易" data-sub="主题 6.4">
-  <h2>学习电子商务系统中的身份验证，数据保护和安全交易</h2>
-  <p class="lead-p">我们将手动组合三个机制：安全的密码验证，在并行查询中正确地解开平衡，以及防止重复付费.</p>
+<section class="sec" data-toc="身份认证与事务" data-sub="主题 6.4">
+  <h2>学习电子商务系统中的身份认证、数据保护和安全交易方法</h2>
+  <p class="lead-p">我们动手实现三个机制：安全地校验密码、在并行请求下正确扣减余额、防止重复支付。</p>
 
-  <h3>示例任务 1. 密码记录是如何建立的？</h3>
-  <p>查看您的 <code>pbkdf2_sha256$iteratsiya$tuz$xesh</code> 服务器会在登录时从记录中获取代码和代码，并从输入的密码计算出类似的哈希值. <b>在恒定时间</b> 在现实世界中，我们需要几十万次的代;在学习任务中，我们只需要1000次. <code>hashlib.pbkdf2_hmac</code> 不存在，所以我们编码了PBKDF2 这也说明它的内部结构：HMAC被重复n次，每次重复都会让攻击者付出巨大的代价 （在本地计算机上 <code>hashlib.pbkdf2_hmac</code> 没有任何问题 .</p>
-  <div class="w-py" id="py-3" data-title="5. 通过记录验证密码" data-stdin="Andijon2026!\npbkdf2_sha256$1000$a1b2c3d4e5f60718$7f00170818ff4757a6a6b765a9d5626e3448e4022028635d5fb4e237b3f74fe6" data-rows="14" data-desc="1行是输入的密码， 2行是保存的记录. 如果代码中与已提供的 pbkdf2_sha256函数 （盐 hex） 相匹配，请勾选 允许输入，否则 密码错误. 使用 hmac.compare_digest">
+  <h3>示例任务 1：密码记录的结构是怎样的？</h3>
+  <p>BozorGo 以 <code>pbkdf2_sha256$iteratsiya$tuz$xesh</code> 的形式存储密码（Django 等框架使用类似格式）。登录时服务器从记录中取出盐值和迭代次数，用同样的方式对输入的密码计算哈希，并以<b>恒定时间</b>进行比较。真实系统的迭代次数为几十万次；教学任务为了运行快取 1000。浏览器中的 Python 没有 <code>hashlib.pbkdf2_hmac</code>，因此我们在代码里自己实现了 PBKDF2——这也顺便展示了它的内部结构：HMAC 重复 n 次，正是这种重复让攻击者的每次尝试代价高昂（在本地电脑上 <code>hashlib.pbkdf2_hmac</code> 会得到相同结果）。</p>
+  <div class="w-py" id="py-3" data-title="5. 按记录校验密码" data-stdin="Andijon2026!\npbkdf2_sha256$1000$a1b2c3d4e5f60718$7f00170818ff4757a6a6b765a9d5626e3448e4022028635d5fb4e237b3f74fe6" data-rows="14" data-desc="第 1 行是输入的密码，第 2 行是存储的记录。用代码中现成的 pbkdf2_sha256 函数计算哈希（盐为 hex），若匹配输出“Kirish ruxsat etildi”，否则输出“Parol noto‘g‘ri”。请使用 hmac.compare_digest。">
   <script type="text/plain" class="kod">
 import hashlib, hmac
 
@@ -826,10 +826,10 @@ algo, iteratsiya, tuz, xesh = yozuv.split("$")
 hisob = pbkdf2_sha256(parol.encode(), bytes.fromhex(tuz), int(iteratsiya))
 print("Kirish ruxsat etildi" if hmac.compare_digest(hisob, xesh) else "Parol noto‘g‘ri")
   </script></div>
-  <div class="callout tip"><span class="ct">强化身份验证</span><p>密码只是第一个因素. 在新设备，管理员登录和大额交易中 <b>第二个因素</b> （TOTP应用程序，推送验证，硬件密码） 简单的SMS代码很方便，但更容易被 SIM 替换和鱼攻击;而硬件密钥 （FIDO2/WebAuthn） 是最易受鱼攻击的.</p></div>
+  <div class="callout tip"><span class="ct">强化身份认证</span><p>密码只是第一重因素。在新设备、管理员登录和大额交易时，还要要求<b>第二重因素</b>（TOTP 应用、推送确认、硬件密钥）。短信验证码方便，但更易受 SIM 卡调换和 phishing 攻击；硬件密钥（FIDO2/WebAuthn）被认为最能抵御 phishing。</p></div>
 
-  <h3>标题 2 . 竞赛状态：双解</h3>
-  <p>钱包里有10万美元.同时，我们可以使用多个平行查询来解决每一个70万美元的问题.正确的结果是： <b>只有一个</b> 在模拟器中，一步步地执行三个模式.</p>
+  <h3>示例任务 2：竞态条件——重复扣款</h3>
+  <p>钱包里有 100000 苏姆。多个并行请求同时想各扣 70000 苏姆。正确结果：<b>只有一个</b>成功，余额 30000。请在模拟器中逐步执行三种模式。</p>
   <div class="card" id="a06-race">
     <style>
       #a06-race .a06-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
@@ -854,22 +854,22 @@ print("Kirish ruxsat etildi" if hmac.compare_digest(hisob, xesh) else "Parol not
     <h4 style="margin-top:0">:ik-tez: 竞态条件模拟器</h4>
     <div class="a06-top">
       <select class="a06-mode" aria-label="模式">
-        <option value="0">1） 没有锁： 读 → 检查 → 写</option>
-        <option value="1">2） 带有 Mutex 锁</option>
-        <option value="2">3） 原子 UPDATE ... WHERE 余额 &gt;= 70000</option>
+        <option value="0">1) 无锁：读 → 检查 → 写</option>
+        <option value="1">2) 使用互斥锁（mutex）</option>
+        <option value="2">3) 原子 UPDATE … WHERE balans &gt;= 70000</option>
       </select>
-      <select class="a06-n" aria-label="平行查询">
-        <option value="2">两个并行查询</option>
-        <option value="3">3 个并行查询</option>
-        <option value="4">4 个并行查询</option>
+      <select class="a06-n" aria-label="并行请求">
+        <option value="2">2 个并行请求</option>
+        <option value="3">3 个并行请求</option>
+        <option value="4">4 个并行请求</option>
       </select>
-      <button class="btn sm primary a06-step" type="button">步骤</button>
-      <button class="btn sm a06-all" type="button">直到结束</button>
+      <button class="btn sm primary a06-step" type="button">单步</button>
+      <button class="btn sm a06-all" type="button">执行到底</button>
       <button class="btn sm a06-rst" type="button">:ik-takror: 重来</button>
     </div>
-    <div class="a06-bal"><span>在基准的余额：</span><b class="a06-b">100000</b><span class="a06-lock">锁： 空的</span><span class="a06-cnt" style="font:600 .85rem var(--f-mono);color:var(--muted)"></span></div>
+    <div class="a06-bal"><span>数据库中的余额：</span><b class="a06-b">100000</b><span class="a06-lock">锁：空闲</span><span class="a06-cnt" style="font:600 .85rem var(--f-mono);color:var(--muted)"></span></div>
     <div class="a06-th"></div>
-    <div class="a06-res">点击"步骤"：每次点击都会执行一个流中的单个操作.</div>
+    <div class="a06-res">点击“单步”按钮：每点一次，执行某个线程的一个操作。</div>
   </div>
   <script>
   (function(){
@@ -888,7 +888,7 @@ print("Kirish ruxsat etildi" if hmac.compare_digest(hisob, xesh) else "Parol not
       for(var i=0;i<n;i++) local.push({r:null,pass:null});
       var h=''; for(var q=0;q<n;q++) h+='<div class="a06-col"><h5>Oqim T'+(q+1)+' (−70000)</h5><div class="a06-l"></div></div>';
       var th=$('.a06-th'); th.innerHTML=h; th.style.gridTemplateColumns='repeat('+n+',minmax(0,1fr))'; cols=th.querySelectorAll('.a06-l');
-      upd(); var r=$('.a06-res'); r.className='a06-res'; r.textContent='点击"步骤"：每次点击都会执行一个流中的单个操作.';
+      upd(); var r=$('.a06-res'); r.className='a06-res'; r.textContent='点击“单步”按钮：每点一次，执行某个线程的一个操作。';
     }
     function add(i,t,c){ [].forEach.call(w.querySelectorAll('.a06-ev.cur'),function(x){x.classList.remove('cur');}); var d=document.createElement('div'); d.className='a06-ev cur '+(c||''); d.textContent=t; cols[i].appendChild(d); }
     function upd(){ $('.a06-b').textContent=bal; var l=$('.a06-lock'); l.textContent='qulf: '+(lockOwner<0?'bo‘sh':'T'+(lockOwner+1)); l.className='a06-lock'+(lockOwner<0?'':' on'); $('.a06-cnt').textContent='muvaffaqiyatli yechishlar: '+okN; }
@@ -917,15 +917,15 @@ print("Kirish ruxsat etildi" if hmac.compare_digest(hisob, xesh) else "Parol not
     reset();
   })();
   </script>
-  <div class="w-trials" data-title="请在模拟器中预测"><script type="application/json">
+  <div class="w-trials" data-title="在模拟器中先做预测"><script type="application/json">
   [{"t":"没有锁，3个查询","task":"<p>模式1，3个并行查询，直到结束.</p>","predict":{"q":"有多少解决方案是\"成功的\"？","o":["3","1","0","2"],"a":0},"result":"3个客户获得了21万苏姆的服务，而余额为3万.","why":"这三种流都会在阅读了10万条后进行检查，它们不会看到对方的帖子."},
    {"t":"Mutex","task":"<p>第二种模式，四个查询.</p>","predict":{"q":"Yakuniy balans?","o":["30000","-180000","100000","0"],"a":0},"result":"30 000 — faqat T1 muvaffaqiyatli.","why":"Qulf kritik seksiyani (o‘qi-tekshir-yoz) bir vaqtda faqat bitta oqimga beradi. Narxi — boshqa oqimlarning kutishi; taqsimlangan tizimda esa qulf o‘zi ham taqsimlangan bo‘lishi kerak (masalan, baza qatoridagi qulf)."},
    {"t":"Atomar amal","task":"<p>第3节为什么没有单独的关键步？</p>","predict":{"q":"谁来保证我们的协议？","o":["数据库： 有条件 UPDATE 执行不可分割","Brauzer","没有人 结果随机","Tarmoq"],"a":0},"result":"它可以锁定字符串级别，同时执行条件和写入.","why":"«Tekshir va yoz»ni bitta atomar so‘rovga birlashtirish — e-tijoratdagi eng sodda va ishonchli usul: <code>UPDATE hamyon SET balans = balans - 70000 WHERE id = 7 AND balans &gt;= 70000</code>; 0 qator o‘zgarsa — rad."}]
   </script></div>
 
-  <h3>样本任务 3 ， 不权威的钥匙</h3>
-  <p>移动网络中断：应用程序发送了付款请求，但没有收到回复并重新发送. 如果服务器执行了两个请求，则会两次付款. 解决方案：对于每个付款尝试，客户端是唯一的 <b>密钥的使用</b> 服务器会记住密钥，然后在重复请求时返回之前的结果.</p>
-  <div class="w-py" id="py-4" data-title="6. 停止重复支付" data-stdin="4\nk1 1000\nk2 500\nk1 1000\nk3 200" data-rows="14" data-desc="n和n行 密钥总数. 如果密钥先见过，请输出重复的密钥并不要解开钱币. 最后是删除：X元和重复：k.">
+  <h3>示例任务 3：幂等键</h3>
+  <p>移动网络中断：应用发出了支付请求，没收到回应，于是又发了一次。如果服务器两个请求都执行——就付了两次款。解决办法：客户端为每次支付尝试生成唯一的<b>幂等键</b>；服务器记住该键，对重复请求返回之前的结果。</p>
+  <div class="w-py" id="py-4" data-title="6. 阻止重复支付" data-stdin="4\nk1 1000\nk2 500\nk1 1000\nk3 200" data-rows="14" data-desc="n 以及 n 行“kalit summa”。若该键此前出现过，输出“TAKROR kalit”且不扣款。最后输出“Yechildi: X so‘m”和“Takrorlar: k”。">
   <script type="text/plain" class="kod">
 n = int(input())
 korilgan = set()
@@ -951,26 +951,26 @@ for _ in range(n):
 print(f"Yechildi: {jami} so‘m")
 print("Takrorlar:", takror)
   </script></div>
-  <div class="callout warn"><span class="ct">分布式系统的脆弱性</span><p>如果BozorGo的支付服务器运行在5个并行的服务器上，那么查看了吗？ <b>总的</b> 必须在存储库 （基础，分布式缓存） 和原子上执行，例如键列上的唯一限制.否则两个服务器将同时决定是新密钥又一个竞争状态.</p></div>
+  <div class="callout warn"><span class="ct">分布式系统中的微妙之处</span><p>如果 BozorGo 的支付服务运行在 5 台并行服务器上，“该键是否出现过？”的检查就不能放在各服务器自己的内存里，而必须在<b>共享</b>存储（数据库、分布式缓存）中原子地完成——例如在键列上加唯一约束（UNIQUE）。否则两台服务器会同时认定“这是新键”——又出现竞态条件。</p></div>
 </section>
 
-<section class="sec" data-toc="综合保护和评估" data-sub="主题 6.5">
-  <h2>开发和评估系统的综合保护措施</h2>
-  <p class="lead-p">现在，我们可以将它们整合到一个单一的模型中来测量它们的保护程度.</p>
-  <div class="table-wrap"><div class="cap">表6.2 . 博扎尔戈综合保护计划 （样本）</div>
-  <table><thead><tr><th>专业方向</th><th>措施</th><th>防范哪种威胁</th><th>测量 （KPI）</th><th>权重</th></tr></thead><tbody>
-    <tr><td>身份认证</td><td>MFA （admin 强制，买方 新建）</td><td>美国特工局，凭证填充</td><td>国际金融基金覆盖率，%</td><td>20</td></tr>
-    <tr><td>渠道</td><td>TLS 1.2+/HSTS 提供</td><td>监听，窃取会话</td><td>SSL 检查价格</td><td>10</td></tr>
-    <tr><td>使用密码</td><td>子2id/bcrypt/PBKDF2 + 盐</td><td>数据库打破</td><td>旧的哈希值</td><td>15</td></tr>
-    <tr><td>卡的信息</td><td>提供者页面</td><td>网页浏览，搜索</td><td>存储 PAN 的系统数量</td><td>15</td></tr>
-    <tr><td>事务</td><td>HMAC签名，无权使用，原子写法</td><td>虚假通知，两次拆除</td><td>赛车测试结果</td><td>10</td></tr>
-    <tr><td>恢复</td><td>线下备份，恢复练习</td><td>勒索软件</td><td>恢复时间 （RTO）</td><td>10</td></tr>
-    <tr><td>监控</td><td>SIEM，欺诈规则</td><td>卡丁，异常</td><td>确定时间</td><td>10</td></tr>
-    <tr><td>人员</td><td>员工培训，网络鱼演习</td><td>网络鱼， BEC</td><td>在实践中点击的比例</td><td>10</td></tr>
+<section class="sec" data-toc="综合防护与评估" data-sub="主题 6.5">
+  <h2>为系统制定并评估综合防护措施</h2>
+  <p class="lead-p">各个机制已经就绪。现在把它们整合成一个方案，并让防护水平可以度量。</p>
+  <div class="table-wrap"><div class="cap">表 6.2 BozorGo 综合防护计划（示例）</div>
+  <table><thead><tr><th>方向</th><th>措施</th><th>防范哪种威胁</th><th>度量指标（KPI）</th><th>权重</th></tr></thead><tbody>
+    <tr><td>身份认证</td><td>MFA（管理员强制启用，买家在新设备上启用）</td><td>ATO（账户接管）、credential stuffing</td><td>MFA 覆盖率，%</td><td>20</td></tr>
+    <tr><td>渠道</td><td>TLS 1.2+/HSTS</td><td>窃听、会话劫持</td><td>SSL 检测评级</td><td>10</td></tr>
+    <tr><td>密码</td><td>Argon2id/bcrypt/PBKDF2 + 盐</td><td>数据库泄露</td><td>旧哈希占比</td><td>15</td></tr>
+    <tr><td>银行卡数据</td><td>令牌化、支付服务商页面</td><td>网页盗刷（web skimming）、数据泄露</td><td>存储 PAN 的系统数量</td><td>15</td></tr>
+    <tr><td>事务</td><td>HMAC 签名、幂等性、原子写入</td><td>伪造通知、重复扣款</td><td>竞态测试结果</td><td>10</td></tr>
+    <tr><td>恢复</td><td>离线备份、恢复演练</td><td>勒索软件</td><td>恢复时间（RTO）</td><td>10</td></tr>
+    <tr><td>监控</td><td>SIEM、反欺诈规则</td><td>盗卡测试、异常行为</td><td>检测时间</td><td>10</td></tr>
+    <tr><td>人员</td><td>员工培训、phishing 演练</td><td>Phishing、BEC（商务邮件欺诈）</td><td>演练中点击链接的人员占比</td><td>10</td></tr>
   </tbody></table></div>
 
   <h3>自主任务</h3>
-  <div class="w-py" id="py-5" data-title="7 . 评估保护水平" data-stdin="ha\nha\nha\nha\nha\nha\nha\nha" data-rows="18" data-desc="在表中的8个尺度中 （按顺序） 输入ha/light. Ball： X/100和取出等级： 85+ Daraja： 高， 6084 Daraja： 中间，剩余的 Daraja： 下. 然后在表格顺序中为重量15以上但是light的尺度输入 Ustuvor： name.">
+  <div class="w-py" id="py-5" data-title="7. 评估防护水平" data-stdin="ha\nha\nha\nha\nha\nha\nha\nha" data-rows="18" data-desc="按表中顺序为 8 项措施输入“ha”/“yoq”。输出“Ball: X/100”和等级：85 分及以上输出“Daraja: Yuqori”，60–84 输出“Daraja: O‘rta”，其余输出“Daraja: Past”。然后对权重不低于 15 且为“yoq”的措施，按表中顺序输出“Ustuvor: nom”。">
   <script type="text/plain" class="kod">
 choralar = [("MFA", 20), ("TLS", 10), ("Parol xeshi", 15), ("Tokenizatsiya", 15),
             ("Webhook imzosi", 10), ("Zaxira", 10), ("SIEM", 10), ("O‘qitish", 10)]
@@ -994,7 +994,7 @@ for (nom, v), j in zip(choralar, javob):
         print("Ustuvor:", nom)
   </script></div>
 
-  <div class="w-match" data-title="8. 和它所覆盖的弱点"><script type="application/json">
+  <div class="w-match" data-title="8. 措施及其弥补的漏洞"><script type="application/json">
   [["Atomar UPDATE … WHERE balans &gt;= summa","通过并行查询进行双重解析"],["电阻密钥 （UNIQUE）","网络中断时的重复付费"],["检查 HMAC 的签名","虚假的支付通知"],["状态机在服务器上","发送未付款的订单"],["Tezlik qoidasi","测试小额付款的卡号"],["盐 PBKDF2 / 阿贡2","在 GPU 中选择破解密码的缓存"]]
   </script></div>
 </section>
@@ -1002,26 +1002,26 @@ for (nom, v), j in zip(choralar, javob):
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>如何查看 <code>SELECT</code> 然后在Python中检查它. <code>UPDATE</code></td><td>赛道状态 双解</td><td>有条件的原子 <code>UPDATE … WHERE balans &gt;= x</code> 或交易 + 行锁</td></tr>
-    <tr><td>在每个服务器的内存中保存权限密钥</td><td>不同服务器的重复同时执行</td><td>共享存储和 UNIQUE 限制</td></tr>
-    <tr><td>标签： <code>==</code> 标签： 城市</td><td>Timing 攻击的风险</td><td><code>hmac.compare_digest</code></td></tr>
-    <tr><td>每个用户一个盐</td><td>同样的密码，相同的哈希值，同一个帐户可以对所有人进行检查</td><td>每个记录的独特随机盐</td></tr>
-    <tr><td>在速度规则中不分类时间</td><td>不同服务器的日志无法显示攻击</td><td>按键分组，按时间排序</td></tr>
-    <tr><td>从客户请求中接受订单状态</td><td><code>status=tolandi</code> 免费获得商品</td><td>仅根据服务器允许的传输来更改状态</td></tr>
+    <tr><td>先 <code>SELECT</code> 余额，在 Python 中检查，然后再 <code>UPDATE</code></td><td>竞态条件——重复扣款</td><td>带条件的原子 <code>UPDATE … WHERE balans &gt;= x</code>，或事务 + 行锁</td></tr>
+    <tr><td>把幂等键保存在各服务器自己的内存中</td><td>落到不同服务器上的重复请求都会被执行</td><td>共享存储加 UNIQUE 约束</td></tr>
+    <tr><td>用 <code>==</code> 比较哈希</td><td>存在时序攻击风险</td><td><code>hmac.compare_digest</code></td></tr>
+    <tr><td>所有用户共用一个盐</td><td>相同的密码产生相同的哈希，算一次就能比对所有账户</td><td>每条记录使用唯一的随机盐</td></tr>
+    <tr><td>频率规则中不对时间排序</td><td>在来自不同服务器的日志中看不出攻击</td><td>按键分组并按时间排序</td></tr>
+    <tr><td>从客户请求中接收订单状态</td><td>发送 <code>status=tolandi</code> 就能白拿商品</td><td>状态只能由服务器按允许的转换修改</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>管理层： 安全的支付处理器</h3>
-    <p>创建一个MarketGo钱包服务.输入：初始余额B，n个查询次数，然后n行 <code>关键金额签名</code> （签字： <code>ha</code> 经过HMAC检查， <code>yoq</code> 未经过）. 请求将被数据库连续处理： <span class="xp">+ 60 XP 的时间</span></p>
+    <h3>Boss 关卡：安全的支付处理器</h3>
+    <p>编写 BozorGo 钱包服务。输入：初始余额 B、请求数 n，接着是 n 行 <code>kalit summa imzo</code>（imzo：<code>ha</code> 表示通过了 HMAC 验证，<code>yoq</code> 表示未通过）。请求由数据库顺序（原子地）处理：<span class="xp">+60 XP</span></p>
     <ul>
-      <li>签名 <code>yoq</code> → <code>RAD 密钥签名</code> （不记住密钥  不允许攻击者使用密钥）;</li>
-      <li>之前重复使用过的键 → <code>TAKROR kalit</code>;</li>
-      <li>总额大于余额 → <code>RAD kalit balans</code> （关键被记住 重试也会得到同样的结果）;</li>
-      <li>否则可以脱下 <code>OK 键和余数</code>;</li>
-      <li>在末尾 <code>Balans: X</code>.</li>
+      <li>签名为 <code>yoq</code> → <code>RAD kalit imzo</code>（不记录该键——以免攻击者“占用”键）；</li>
+      <li>该键此前已处理过 → <code>TAKROR kalit</code>；</li>
+      <li>金额大于余额 → <code>RAD kalit balans</code>（记录该键——重试得到同样结果）；</li>
+      <li>否则扣款并输出 <code>OK kalit summa qoldiq</code>；</li>
+      <li>最后输出 <code>Balans: X</code>。</li>
     </ul>
     <div class="w-py" id="py-6" data-title="安全钱包" data-stdin="100000\n5\no1 70000 ha\no2 70000 ha\no1 70000 ha\no3 20000 yoq\no3 20000 ha" data-rows="20">
     <script type="text/plain" class="kod">
@@ -1054,13 +1054,13 @@ for _ in range(n):
         print("OK", kalit, summa, B)
 print("Balans:", B)
     </script></div>
-    <p><b>讨论时间：</b> 由于这个程序是连续运行的，所以没有竞赛状态.如果同样的逻辑在8个平行操作中运行，而没有共享的数据库，那么会有什么问题？哪些步骤必须是原子性的 （检查和写密钥，检查和解锁）？把你的答案与模拟器中的三种模式联系起来.</p>
+    <p><b>讨论：</b>本程序中请求是顺序处理的，因此没有竞态条件。如果同样的逻辑在 8 个没有共享数据库的并行工作单元中运行，会出什么问题？哪些步骤必须是原子的（检查并写入键、检查并扣减余额）？请结合模拟器中的三种模式作答。</p>
   </div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"在BozorGo情境机器中，哪个切换是不允许的并且是一个骗局标志？","o":["yaratildi → yuborildi","yaratildi → tolandi","tolandi → bekor","yetkazildi → qaytarildi"],"a":0,"e":"To‘lovsiz jo‘natish."},
    {"q":"什么是最简单，最可靠的方法来解决竞争状态？","o":["将检查和写入结合到一个原子条件的 UPDATE","关闭幕2秒","快速执行查询","Loglarni ko‘paytirish"],"a":0,"e":"它可以执行一个不可分割的操作."},
    {"q":"这门锁的价格是多少？","o":["流量等待 减少平行性","Ma’lumot yo‘qoladi","余额为负数","Xavfsizlik pasayadi"],"a":0,"e":"关键切割是连续的 （阿姆达尔定律中的连续部分越来越大）."},
@@ -1072,42 +1072,42 @@ print("Balans:", B)
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>电子商务系统的基本组件和订单生命周期是什么？</summary><p>目录，篮子，订单，支付，存储，交货，监控服务; 订单：创建 → 收到 → 发送 → 传递 （→ 返回），或取消.</p></details>
-    <details class="qa"><summary>为什么情况机器在服务器端？</summary><p>客户端请求可以被伪造;只有服务器才能控制哪些传输是允许的，以及谁能执行.</p></details>
-    <details class="qa"><summary>对于卡丁，速度规则是如何运行的？</summary><p>交易按卡分组，并根据时间排序;如果在短的窗口 （例如60秒） 中超过了限量的交易，则为疑问符号.</p></details>
-    <details class="qa"><summary>如何检查一个密码 （算法 $ iteration $ thousands $ hash）？</summary><p>从记录中获取算法，代和 salt，从输入的密码中计算出相同参数的哈希值，并将其与常时匹配.</p></details>
-    <details class="qa"><summary>什么是竞争的现状，它如何体现在电子商务中？</summary><p>结果依赖于并行操作的顺序：分开两次，重复使用促销/奖金，出售超过库存余额.</p></details>
-    <details class="qa"><summary>什么是突变和原子的区别？</summary><p>Mutex 是一个锁，可以将代码部分同时传输到一个流中;原子操作 本身是不可分割的单个操作 （例如条件UPDATE）.这两种都保护了关键区块.</p></details>
-    <details class="qa"><summary>什么是电阻的关键？</summary><p>防止网络中断或重复点击时相同的付款被执行两次. 服务器将返回对重复密钥的前一个结果.</p></details>
-    <details class="qa"><summary>如何评价综合保护的程度？</summary><p>项目以重量进行记录，并根据实施情况计算分数，优先考虑重量较低的项目，并通过KPI监测.</p></details>
+    <details class="qa"><summary>电子商务系统的主要组件和订单生命周期是怎样的？</summary><p>目录、购物车、订单、支付、仓库、配送、监控等服务；订单：yaratildi → tolandi → yuborildi → yetkazildi（→ qaytarildi），或 bekor。</p></details>
+    <details class="qa"><summary>为什么状态机必须放在服务器端？</summary><p>客户端请求可能被伪造；只有服务器能控制允许哪些转换、由谁执行。</p></details>
+    <details class="qa"><summary>针对盗卡测试的频率规则是如何工作的？</summary><p>按卡分组并按时间排序交易；短时间窗口（如 60 秒）内交易数超过阈值，即为可疑迹象。</p></details>
+    <details class="qa"><summary>密码记录（算法$迭代次数$盐$哈希）如何校验？</summary><p>从记录中取出算法、迭代次数和盐，用相同参数对输入的密码计算哈希，并以恒定时间比较。</p></details>
+    <details class="qa"><summary>什么是竞态条件？它在电子商务中如何表现？</summary><p>结果变得取决于并行操作的先后顺序：重复扣款、重复使用优惠码/奖励、超过库存超卖。</p></details>
+    <details class="qa"><summary>互斥锁与原子操作有什么区别？</summary><p>互斥锁（mutex）是让一段代码同一时刻只属于一个线程的锁；原子操作本身就是一个不可分割的操作（例如带条件的 UPDATE）。两者都能保护临界区。</p></details>
+    <details class="qa"><summary>幂等键解决什么问题？</summary><p>防止因网络中断或重复点击而使同一笔支付执行两次——服务器对重复的键返回之前的结果。</p></details>
+    <details class="qa"><summary>如何评估综合防护水平？</summary><p>把各项措施连同权重列出，按已落实的措施计分，权重高但缺失的措施列为优先项，并用 KPI 跟踪。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题 （6小时）： <b>线程和管理. 同步方式</b>.</p>
-  <p>通过这项实践，请做以下几件事： （1） 简要描述过程和流的区别，关键部分，模块，交叉点，原子函数等概念; （2） 在您的计算机上使用Python <code>threading</code> 在模块中 ，重复运行状态： 几个流量从总平衡动 → 等待 （<code>time.sleep</code>） → 按笔顺取钱，然后写下结果; <code>threading.Lock</code> （3） 描述您选择的电子商务功能如何产生并解决运行状态 （锁定，原子SQL，idempotent）.</p>
-  <div class="w-variant" data-title="个别任务：有竞争状态危险的函数"><script type="application/json">
+  <p>课程大纲中的自主学习题目（6 学时）：<b>“进程、线程（thread）及其管理。同步方法”</b>。</p>
+  <p>请结合本次实践课完成：(1) 简要写出进程与线程的区别，以及临界区、互斥锁、信号量、原子操作的概念；(2) 在自己的电脑上用 Python 的 <code>threading</code> 模块复现竞态条件：让多个线程按“读 → 等待（<code>time.sleep</code>）→ 写”的顺序从共享余额中扣款，记录结果；再用 <code>threading.Lock</code> 修复并说明差别（浏览器中的 Python 不会运行真正的线程——请在本地电脑上完成）；(3) 针对你所在变体的某个电子商务功能，说明竞态条件如何产生以及如何消除（锁、原子 SQL、幂等性）。</p>
+  <div class="w-variant" data-title="个人任务：存在竞态条件风险的功能"><script type="application/json">
   ["从钱包提取 （同时支付两次）","使用一次性促销代码","销售存储在仓库中的最后一件商品","预订一个电影院座位","首次购买奖金","分发优惠券限额 （1000 张）","将奖励积分换成现金","卖掉最后一张飞机座位","推奖励的计算","报名参加限定的课程","使用礼品卡余额","在flash-sale中销售1苏姆的商品 （100件）"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>过程，流动和同步的概念得到了正确阐述</td><td>1</td></tr>
-    <tr><td>在本地计算机上复制比赛状态并解释结果</td><td>1,5</td></tr>
-    <tr><td>锁定版本和差异分析</td><td>1,5</td></tr>
-    <tr><td>基于该函数的保护解决方案</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>正确阐述进程、线程和同步的概念</td><td>1</td></tr>
+    <tr><td>在本地电脑上复现了竞态条件并对结果作了说明</td><td>1,5</td></tr>
+    <tr><td>用 Lock 修复的版本及差异分析</td><td>1,5</td></tr>
+    <tr><td>所在变体功能的防护方案有理有据</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>情况机</b>只有被允许的传输才能修改命令，只能由服务器更改.</div>
-    <div><b>速度规则</b>按密钥分类，按时间排序，窗口会显示您的日期卡.</div>
-    <div><b>密码记录</b>算法是 $ iteration$ thousands$ hash; 检查的方法就是 compare_digest</div>
-    <div><b>竞赛状态</b>流 → 检查 → 写入之间有平行流;解决方案是锁或原子动作.</div>
-    <div><b>无权威性</b>一个密钥一个费用;多台服务器共同的UNIQUE限制.</div>
-    <div><b>评价</b>一个有权衡的行动清单和KPI使得保护水平变得可衡量.</div>
+    <div><b>状态机</b>订单只能按允许的转换、只能由服务器修改。</div>
+    <div><b>频率规则</b>按键分组、按时间排序、在窗口内计数——盗卡测试便现形。</div>
+    <div><b>密码记录</b>算法$迭代次数$盐$哈希；用 compare_digest 校验。</div>
+    <div><b>竞态条件</b>并行线程插入到“读 → 检查 → 写”之间；解决办法是锁或原子操作。</div>
+    <div><b>幂等性</b>一个键只对应一次支付；多服务器时使用共享的 UNIQUE 约束。</div>
+    <div><b>评估</b>加权措施清单和 KPI 让防护水平可以度量。</div>
   </div>
 </section>
 <section class="final" id="natija">

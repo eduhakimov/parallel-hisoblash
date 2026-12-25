@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/04_Steganografik_tahlil_va_yashirin_malumotlarni_aniqlash_Stegan.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/04_Steganografik_tahlil_va_yashirin_malumotlarni_aniqlash_Stegan.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/04_Steganografik_tahlil_va_yashirin_malumotlarni_aniqlash_Stegan.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/04_Steganografik_tahlil_va_yashirin_malumotlarni_aniqlash_Stegan.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/04_Steganografik_tahlil_va_yashirin_malumotlarni_aniqlash_Stegan.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "pth", "title": "Steganalysis and detecting hidden data. Studying methods for detecting and analyzing steganographic objects. Checking for the presence of hidden information in digital images based on statistical features. Detecting LSB steganography and applying the blind detection method. Evaluating the analysis results and determining the efficiency of detecting steganographic objects", "lead": "Today you are a steganalyst — a “digital warden”. You will check file headers and appended bytes, compute the histogram and pair statistics, program RS analysis yourself, train the simplest “blind” classifier, check a batch of 12 images with detectors and evaluate your result by the confusion matrix, ROC curve and P<sub>E</sub>. Splitting the batch among parallel workers is here too.", "duration": "2 academic hours (80 minutes)", "goals": ["You can identify suspicious objects by filename-level characters (headline signature, extra bytes at the end of a file)", "You can check the LSB trace with a histogram, pair inequalities and xi-square statistics", "You can calculate the R/S groups of an RS analysis to infer a load.", "you can use a simple blind classifier nearest center method based on characters", "You can optimize the limit by calculating TP, FP, TN, FN, precision, completeness, F1, FPR and P_E.", "you can estimate the time of parallel analysis of a package of images by static and dynamic scheduling"], "plan": ["Steganographic analysis and detection of hidden data", "Studying methods of identification and analysis of steganographic objects", "Verification of hidden information in digital images based on statistical signals", "Identification of steganography and use of blind detection", "Evaluation of the results of analysis and determining the effectiveness of detection of steganographic objects"], "file": "04_Steganografik_tahlil_va_yashirin_malumotlarni_aniqlash_Stegan.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "pth", "title": "Steganalysis and detecting hidden data. Studying methods for detecting and analyzing steganographic objects. Checking for the presence of hidden information in digital images based on statistical features. Detecting LSB steganography and applying the blind detection method. Evaluating the analysis results and determining the efficiency of detecting steganographic objects", "lead": "Today you are a steganalyst — a “digital warden”. You will check file headers and appended bytes, compute the histogram and pair statistics, program RS analysis yourself, train the simplest “blind” classifier, check a batch of 12 images with detectors and evaluate your result by the confusion matrix, ROC curve and P<sub>E</sub>. Splitting the batch among parallel workers is here too.", "duration": "2 academic hours (80 minutes)", "goals": ["identify suspicious objects from file-level signs (header signature, extra bytes at the end of the file)", "check for LSB traces using the histogram, pair unevenness and the chi-square statistic", "compute the R/S groups of RS analysis and draw a conclusion about the payload", "apply a simple feature-based blind classifier, the nearest centroid method", "calculate TP, FP, TN, FN, precision, recall, F1, FPR and P_E and optimise the threshold", "estimate the time to analyse a batch of images in parallel with static and dynamic scheduling"], "plan": ["Steganalysis and detection of hidden data", "Studying methods for detecting and analysing steganographic objects", "Checking digital images for hidden data on the basis of statistical features", "Detecting LSB steganography and applying blind detection", "Evaluating analysis results and determining how effectively steganographic objects are detected"], "file": "04_Steganografik_tahlil_va_yashirin_malumotlarni_aniqlash_Stegan.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can identify suspicious objects by filename-level characters (headline signature, extra bytes at the end of a file)</li><li>You can check the LSB trace with a histogram, pair inequalities and xi-square statistics</li><li>You can calculate the R/S groups of an RS analysis to infer a load.</li><li>you can use a simple blind classifier nearest center method based on characters</li><li>You can optimize the limit by calculating TP, FP, TN, FN, precision, completeness, F1, FPR and P_E.</li><li>you can estimate the time of parallel analysis of a package of images by static and dynamic scheduling</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Steganographic analysis and detection of hidden data</li><li>Studying methods of identification and analysis of steganographic objects</li><li>Verification of hidden information in digital images based on statistical signals</li><li>Identification of steganography and use of blind detection</li><li>Evaluation of the results of analysis and determining the effectiveness of detection of steganographic objects</li></ol></div></div><div class="pyto"><p>There's no 100% accurate detector in steganalysis. There are always two mistakes: calling a clean image a stego, and missing the stego one. Today we will push the boundaries to see for ourselves how these two mistakes intersect.</p></div></section>
-<div class="hook"><b class="q">Which one of the 12 images has a message?</b><p>The DLP system flagged 12 of the images that came out during the day as suspicious. Some had nothing, some had a 5% upload, and one was full of messages. Impossible to tell visually PSNR is all over 50 dB.Which do you trust: xi-square, RSI or both? And if you're wrong, which error costs more: "Should I have questioned an innocent employee or missed a fact-finding mission?"</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>identify suspicious objects from file-level signs (header signature, extra bytes at the end of the file)</li><li>check for LSB traces using the histogram, pair unevenness and the chi-square statistic</li><li>compute the R/S groups of RS analysis and draw a conclusion about the payload</li><li>apply a simple feature-based blind classifier, the nearest centroid method</li><li>calculate TP, FP, TN, FN, precision, recall, F1, FPR and P_E and optimise the threshold</li><li>estimate the time to analyse a batch of images in parallel with static and dynamic scheduling</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Steganalysis and detection of hidden data</li><li>Studying methods for detecting and analysing steganographic objects</li><li>Checking digital images for hidden data on the basis of statistical features</li><li>Detecting LSB steganography and applying blind detection</li><li>Evaluating analysis results and determining how effectively steganographic objects are detected</li></ol></div></div><div class="pyto"><p>There is no “100% accurate detector” in steganalysis. There are always two errors: calling a clean image stego (false alarm) and letting a stego image through (miss). Today, by moving the threshold, you will see with your own eyes how these two errors play “tug-of-war”.</p></div></section>
+<div class="hook"><b class="q">Which of the 12 images contain a message?</b><p>A DLP system flagged 12 of the images that left the company during the day as suspicious. Some contain nothing, some carry a 5% payload, and one is completely filled with a message. You cannot tell them apart by eye: PSNR is above 50 dB for all of them. Which do you trust: chi-square, RS or both? And if you get it wrong, which error costs more: casting suspicion on an innocent employee or missing a data leak?</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -661,17 +661,17 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Introduction and overview" data-sub="Topic 4.1">
-  <h2>Steganographic analysis and detection of hidden data</h2>
-  <p class="lead-p">In lecture 2, we saw the idea of steganolysis methods, and in practice, we're going to calculate them, and most importantly, we'll get a result that is <b>we measure</b>A steganalizer makes mistakes like any classifier, and those mistakes need to be expressed in numbers.</p>
-  <div class="table-wrap"><div class="cap">Table 4.1: Formulas for the operation</div>
+<section class="sec" data-toc="Introduction and theory" data-sub="Topic 4.1">
+  <h2>Steganalysis and detection of hidden data</h2>
+  <p class="lead-p">In Lecture 2 we saw the ideas behind steganalysis methods. In the practical class we compute them and, most importantly, <b>measure</b> the result. Like any classifier, a steganalyser makes mistakes, and these mistakes must be expressed in numbers.</p>
+  <div class="table-wrap"><div class="cap">Table 4.1. Formulas for the practical class</div>
   <table><thead><tr><th>What?</th><th>Formula / rule</th><th>Interpretation</th></tr></thead><tbody>
-    <tr><td>Chi-squared (PoV)</td><td><code>χ² = Σ (h₂ₖ − eₖ)²/eₖ</code>, <code>eₖ = (h₂ₖ + h₂ₖ₊₁)/2</code></td><td>χ2 small (p ≈ 1) → the pairs are aligned → LSB</td></tr>
-    <tr><td>Pair inequality</td><td><code>(1/m)·Σ |h₂ₖ − h₂ₖ₊₁| / (h₂ₖ + h₂ₖ₊₁)</code></td><td>Close to 0 → suspect</td></tr>
-    <tr><td>Variation of the unevenness</td><td><code>f(x₁…xₙ) = Σ |xᵢ₊₁ − xᵢ|</code></td><td>Analytical basis of RS</td></tr>
-    <tr><td>F1 / F−1</td><td><code>F₁(x) = x ⊕ 1</code>; <code>F₋₁(x) = F₁(x + 1) − 1</code></td><td>2k2k+1 and 2k−12k substitutions</td></tr>
-    <tr><td>The RS sign</td><td>clean: <code>R_M ≈ R₋M</code>, <code>S_M ≈ S₋M</code>and stego: <code>R_M − S_M</code> decreases, <code>R₋M − S₋M</code> increases</td><td>difference depends on the size of the load</td></tr>
-    <tr><td>Evaluation</td><td>Accuracy, Precision, Recall, F1, and the FPR <code>P_E = (FPR + FNR)/2</code></td><td>boundary selection determines the balance of errors</td></tr>
+    <tr><td>Chi-square (PoV)</td><td><code>χ² = Σ (h₂ₖ − eₖ)²/eₖ</code>, <code>eₖ = (h₂ₖ + h₂ₖ₊₁)/2</code></td><td>χ² small (p ≈ 1) → pairs are levelled → LSB</td></tr>
+    <tr><td>Pair unevenness</td><td><code>(1/m)·Σ |h₂ₖ − h₂ₖ₊₁| / (h₂ₖ + h₂ₖ₊₁)</code></td><td>close to 0 → suspicious</td></tr>
+    <tr><td>Unevenness (variation)</td><td><code>f(x₁…xₙ) = Σ |xᵢ₊₁ − xᵢ|</code></td><td>basis of RS analysis</td></tr>
+    <tr><td>F₁ / F₋₁</td><td><code>F₁(x) = x ⊕ 1</code>; <code>F₋₁(x) = F₁(x + 1) − 1</code></td><td>the 2k↔2k+1 and 2k−1↔2k swaps</td></tr>
+    <tr><td>RS indicator</td><td>clean: <code>R_M ≈ R₋M</code>, <code>S_M ≈ S₋M</code>; stego: <code>R_M − S_M</code> decreases, <code>R₋M − S₋M</code> increases</td><td>the difference depends on the payload size</td></tr>
+    <tr><td>Evaluation</td><td>Accuracy, Precision, Recall, F1, FPR, <code>P_E = (FPR + FNR)/2</code></td><td>the choice of threshold sets the balance of errors</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"F₁(6) = 7 va F₁(7) = 6.","a":true,"e":"F₁ — LSB’ni teskarilash: 6 ⊕ 1 = 7, 7 ⊕ 1 = 6."},
@@ -682,25 +682,25 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Detection methods" data-sub="Topic 4.2">
-  <h2>Studying methods of identification and analysis of steganographic objects</h2>
-  <p class="lead-p">Steganalysis always starts with the cheapest of checks: file structure. Many amateur steganography tools simply add a message to the end of a file or hide the ZIP archive under an image name. These cases are found without statistics, in just a few bytes.</p>
+  <h2>Studying methods for detecting and analysing steganographic objects</h2>
+  <p class="lead-p">Steganalysis always starts with the cheapest check: the file structure. Many “amateur” steganography tools simply append the message to the end of the file or hide a ZIP archive under an image name. Such cases are found without statistics, from just a few bytes.</p>
 
-  <div class="table-wrap"><div class="cap">Table 4.2 . Stages and means of detection</div>
-  <table><thead><tr><th>Stage</th><th>What does it check?</th><th>Open media (example)</th></tr></thead><tbody>
-    <tr><td>1 . The file structure</td><td>signature extension, bytes after the end of a file, internal files</td><td><code>file</code>, sidewalk</td></tr>
-    <tr><td>2 . Metadata is the</td><td>EXIF, footnotes and unnatural fields</td><td>exiftool</td></tr>
-    <tr><td>3 . Visual</td><td>bit-levels, color channels</td><td>Viewers such as StegSolve</td></tr>
-    <tr><td>4. statistical (purposeful)</td><td>xy-square, RS, SPA</td><td>StegExpose (which combines several tests for LSB), zsteg (PNG/BMP)</td></tr>
-    <tr><td>5 . Blinded / ML</td><td>rich characters (SRM) + classifier, CNN</td><td>research tools (classifiers of ensembles)</td></tr>
+  <div class="table-wrap"><div class="cap">Table 4.2. Detection stages and tools</div>
+  <table><thead><tr><th>Stage</th><th>What does it check?</th><th>Open tools (examples)</th></tr></thead><tbody>
+    <tr><td>1. File structure</td><td>signature ↔ extension, bytes after the end of the file, embedded files</td><td><code>file</code>, binwalk</td></tr>
+    <tr><td>2. Metadata</td><td>EXIF, comments, unusual fields</td><td>exiftool</td></tr>
+    <tr><td>3. Visual</td><td>bit planes, colour channels</td><td>viewers such as StegSolve</td></tr>
+    <tr><td>4. Statistical (targeted)</td><td>chi-square, RS, SPA</td><td>StegExpose (combines several tests for LSB), zsteg (PNG/BMP)</td></tr>
+    <tr><td>5. Blind / ML</td><td>rich features (SRM) + classifier, CNN</td><td>research tools (ensemble classifiers)</td></tr>
   </tbody></table></div>
 
-  <h3>Sample assignment . Hidden text at the end of a PNG file</h3>
+  <h3>Worked task. Text hidden at the end of a PNG file</h3>
   <ol class="steps">
-    <li><div class="st-title">Verify the signature</div><p>PNG is always <code>89 50 4E 47 0D 0A 1A 0A</code> It starts with "I'm sorry".</p></li>
-    <li><div class="st-title">Find the IEND section</div><p>The last part of PNG: length (4 bytes, 0) + type <code>49 45 4E 44</code> (IEND) + CRC (4 bytes). There should be nothing after that.</p></li>
-    <li><div class="st-title">Read excess bytes</div><p>The bytes after IEND will be ignored by the normal image viewer, but they can still contain hidden information.</p></li>
+    <li><div class="st-title">Check the signature</div><p>A PNG always starts with <code>89 50 4E 47 0D 0A 1A 0A</code>.</p></li>
+    <li><div class="st-title">Find the IEND chunk</div><p>The last PNG chunk: length (4 bytes, 0) + type <code>49 45 4E 44</code> (“IEND”) + CRC (4 bytes). Nothing should come after it.</p></li>
+    <li><div class="st-title">Read the extra bytes</div><p>The bytes after IEND are ignored by an ordinary image viewer, but they may be hidden data.</p></li>
   </ol>
-  <div class="w-py" id="py-1" data-title="1 . Signature and extension compatibility" data-desc="The first row has n, followed by n files in a HEX sequence (the first bytes of the HEX file, without probels). Signatures: PNG 89504E470D0A1A0A, JPEG FFD8FF, GIF 47494638, BMP 424D, ZIP 504B0304, PDF 25504446. Extensions: png, jpg/jpeg, gif, bmp, zip/docx, pdf. For each file, there is either file: TUR (mos), file: TU R (incorrect!) or file: unknown." data-stdin="3\nrasm.png 89504E470D0A1A0A\nmushuk.jpg 504B030414000600\nhisobot.pdf 25504446">
+  <div class="w-py" id="py-1" data-title="1. Matching signature and extension" data-desc="The first line holds n, followed by n lines “file HEX” (HEX is the first bytes of the file, without spaces). Signatures: PNG 89504E470D0A1A0A, JPEG FFD8FF, GIF 47494638, BMP 424D, ZIP 504B0304, PDF 25504446. Extensions: png, jpg/jpeg, gif, bmp, zip/docx, pdf. For each file print “fayl: TUR (mos)”, “fayl: TUR (nomuvofiq!)” or “fayl: noma’lum”." data-stdin="3\nrasm.png 89504E470D0A1A0A\nmushuk.jpg 504B030414000600\nhisobot.pdf 25504446">
   <script type="text/plain" class="kod">
 IMZO = [("PNG", "89504E470D0A1A0A"), ("JPEG", "FFD8FF"), ("GIF", "47494638"),
         ("BMP", "424D"), ("ZIP", "504B0304"), ("PDF", "25504446")]
@@ -730,7 +730,7 @@ for _ in range(n):
         print(f"{fayl}: {tur} ({'mos' if kutilgan == tur else 'nomuvofiq!'})")
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="2 . Hidden bytes after IEND" data-desc="The HEX view of a PNG file in one row. 49454E44 (IEND type); find the end of the file = 8 bytes after the start of the round (round 4 + CRC 4). If there are any bytes next to it: Excess: k bytes and Text: ... (bytes as ASCII); otherwise No Excess. If IEND is not found ENDI was not found" data-stdin="89504E470D0A1A0A0000000049454E44AE4260825345435245542131">
+  <div class="w-py" id="py-2" data-title="2. Hidden bytes after IEND" data-desc="A single line holds the HEX form of a PNG file. Find “49454E44” (the IEND type); the end of the file = 8 bytes after the start of the type (type 4 + CRC 4). If there are bytes after that, print “Ortiqcha: k bayt” and “Matn: …” (the bytes as ASCII); otherwise “Ortiqcha yo‘q”. If IEND is not found, print “IEND topilmadi”." data-stdin="89504E470D0A1A0A0000000049454E44AE4260825345435245542131">
   <script type="text/plain" class="kod">
 hx = input().strip().upper()
   </script>
@@ -754,11 +754,11 @@ else:
   </script></div>
 </section>
 
-<section class="sec" data-toc="Statistical characters" data-sub="Topic 4.3">
-  <h2>Verification of hidden information in digital images based on statistical signals</h2>
-  <p class="lead-p">If the file structure is clean, we move on to the pixels themselves. LSB swapping leaves two traces: <b>in the histogram</b> (couples are equal) and <b>in the spatial structure</b> The first is measured by the xi-square and pair inequalities, and the second by RS analysis.</p>
+<section class="sec" data-toc="Statistical features" data-sub="Topic 4.3">
+  <h2>Checking digital images for hidden data on the basis of statistical features</h2>
+  <p class="lead-p">If the file structure is clean, we move on to the pixels themselves. LSB replacement leaves two kinds of trace: <b>in the histogram</b> (pairs become equal) and <b>in the spatial structure</b> (the smoothness of neighbouring pixels is disrupted). Chi-square and pair unevenness measure the first, RS analysis the second.</p>
 
-  <div class="w-py" id="py-3" data-title="3 . Pair inequality" data-desc="The pixel values in a row. histogram salt and h2k + h2k+1 &gt; Calculate the mean of h2k − h2k+1 over all pairs that are equal to 0. Pairings: m, Notation: x.xxx and x &lt; If it's 0.2, you can say &quot;Suspicious&quot;, or else, &quot;Clear&quot;." data-stdin="10 10 10 12 12 14 14 14 16 11 20 20">
+  <div class="w-py" id="py-3" data-title="3. Pair unevenness" data-desc="A single line holds pixel values. Build the histogram and compute the mean of |h₂ₖ − h₂ₖ₊₁| / (h₂ₖ + h₂ₖ₊₁) over the pairs where h₂ₖ + h₂ₖ₊₁ &gt; 0. Print “Juftliklar: m”, “Notekislik: x.xxx” and, if x &lt; 0.2, “Shubhali”, otherwise “Toza”." data-stdin="10 10 10 12 12 14 14 14 16 11 20 20">
   <script type="text/plain" class="kod">
 px = list(map(int, input().split()))
   </script>
@@ -781,12 +781,12 @@ print(f"Notekislik: {x:.3f}")
 print("Shubhali" if x < 0.2 else "Toza")
   </script></div>
 
-  <h3>RS analysis: calculation by hand</h3>
+  <h3>RS analysis: computing by hand</h3>
   <ol class="steps">
-    <li><div class="st-title">Divide into groups</div><p>Group the sequence of pixels into 4 groups: (x1, x2, x3, x4).</p></li>
-    <li><div class="st-title">Calculate the unevenness (f)</div><p><code>f = |x₂−x₁| + |x₃−x₂| + |x₄−x₃|</code>.</p></li>
-    <li><div class="st-title">The mask M = [0, 1, 1, 0]</div><p>Apply F1 to the middle two pixels: if f is greater than R_M, and less than S_M. The same goes for F−1: R−M, S−M.</p></li>
-    <li><div class="st-title">Compare</div><p>On a clean image <code>R_M − S_M ≈ R₋M − S₋M</code>When the LSB is written, F1 increases the probability of decreasing (R_M decreases, S_M increases), and vice versa. <code>(R₋M − S₋M) − (R_M − S_M)</code> It's going to be a big positive.</p></li>
+    <li><div class="st-title">Split into groups</div><p>Group the pixel sequence in fours: (x₁, x₂, x₃, x₄).</p></li>
+    <li><div class="st-title">Compute the unevenness (f)</div><p><code>f = |x₂−x₁| + |x₃−x₂| + |x₄−x₃|</code>.</p></li>
+    <li><div class="st-title">Mask M = [0, 1, 1, 0]</div><p>Apply F₁ to the two middle pixels: if f increases it is R_M, if it decreases, S_M. Do the same with F₋₁: R₋M, S₋M.</p></li>
+    <li><div class="st-title">Compare</div><p>In a clean image <code>R_M − S_M ≈ R₋M − S₋M</code>. When LSBs are written, the chance of “smoothing” under F₁ grows (R_M decreases, S_M increases), while for F₋₁ it is the opposite. So <code>(R₋M − S₋M) − (R_M − S_M)</code> becomes large and positive.</p></li>
   </ol>
   <div class="w-trace" data-title="RS for one group">
   <script type="text/plain" class="kod">
@@ -801,7 +801,7 @@ b = [g[0], Fm1(g[1]), Fm1(g[2]), g[3]]
 print(f0, f(a), f(b))
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="4 . RS analysis (simplified)" data-desc="Group the pixel values in one row (the number is a multiple of 4). Count R_M, S_M, R−M, S−M with mask M = [0,1,1,0] grouped by 4 (if f equals does not add to any). R_M=a S_M=b R_-M=c S_-M=d and g = number of groups, then (c−d) − (a−b) &gt; If the 0.2·g condition is met, then LSB doubtful; otherwise Clean." data-stdin="123 125 124 125 126 131 131 132 137 139 142 141 145 147 146 151 153 158 156 156 161 160 163 161 164 166 167 166 165 169 168 170 170 172 170 170 171 168 169 169 173 169 170 169 167 163 167 164 165 160 160 162 161 155 153 154 154 151 150 145 147 146 141 137 136 137 130 131 127 127 124 123 124 119 119 114 111 111 102 105 104 99 100 96 91 93 90 89 88 89 85 84 83 77 82 76 78 74 73 73 77 74 71 71 69 70 69 72 67 69 68 69 72 71 73 74 75 71 75 72 76 81 78 79 81 83 84 84 89 91 90 93 95 98 99 101 101 102 105 110 112 113 113 117 122 124 122 125 125 127 132 134 138 141 142 145 143 144 149 155 152 151 155 159 155 160 159 164 164 164 169 165 165 171 166 173 169 167 170 170 170 170 172 165 168 169 172 164 167 164 165 166 165 166 161 161 162 160 156 157">
+  <div class="w-py" id="py-4" data-title="4. RS analysis (simplified)" data-desc="A single line holds pixel values (their number is a multiple of 4). Group them in fours and, with the mask M = [0,1,1,0], count R_M, S_M, R₋M, S₋M (if f stays equal, add to neither). Print “R_M=a S_M=b R_-M=c S_-M=d” and, with g = number of groups, if (c−d) − (a−b) &gt; 0.2·g holds, print “LSB shubhasi”, otherwise “Toza”." data-stdin="123 125 124 125 126 131 131 132 137 139 142 141 145 147 146 151 153 158 156 156 161 160 163 161 164 166 167 166 165 169 168 170 170 172 170 170 171 168 169 169 173 169 170 169 167 163 167 164 165 160 160 162 161 155 153 154 154 151 150 145 147 146 141 137 136 137 130 131 127 127 124 123 124 119 119 114 111 111 102 105 104 99 100 96 91 93 90 89 88 89 85 84 83 77 82 76 78 74 73 73 77 74 71 71 69 70 69 72 67 69 68 69 72 71 73 74 75 71 75 72 76 81 78 79 81 83 84 84 89 91 90 93 95 98 99 101 101 102 105 110 112 113 113 117 122 124 122 125 125 127 132 134 138 141 142 145 143 144 149 155 152 151 155 159 155 160 159 164 164 164 169 165 165 171 166 173 169 167 170 170 170 170 172 165 168 169 172 164 167 164 165 166 165 166 161 161 162 160 156 157">
   <script type="text/plain" class="kod">
 px = list(map(int, input().split()))
 F1 = lambda x: x ^ 1
@@ -832,12 +832,12 @@ for i in range(g):
 print(f"R_M={R} S_M={S} R_-M={Rm} S_-M={Sm}")
 print("LSB shubhasi" if (Rm - Sm) - (R - S) > 0.2 * g else "Toza")
   </script></div>
-  <div class="callout warn"><span class="ct">About the 4th test</span><p>In the last test, the signal is stego, but the detector says Clean. The reason only 50 groups: statistical tests are unreliable in a small sample. A real RS analysis works on hundreds of thousands of groups and estimates the load size using the quadratic equation (Friedrich, Goljan, Du). This is exactly the formula used by the laboratory below.</p></div>
+  <div class="callout warn"><span class="ct">About test 4</span><p>In the last test the signal is stego, yet the detector says “Toza”. The reason is that there are only 50 groups: a statistical test is unreliable on a small sample. Real RS analysis works on hundreds of thousands of groups and estimates the payload size through a quadratic equation (Fridrich, Goljan, Du). The lab below uses exactly this full formula.</p></div>
 </section>
 
 <section class="sec" data-toc="LSB and blind detection" data-sub="Topic 4.4">
-  <h2>Identification of steganography and use of blind detection</h2>
-  <p class="lead-p">Now the real lab: 12 images, some with different sizes of LSB loads (locked, randomly sprayed), two detectors for each: <b>p-value of xi squared</b> and <b>RS loading rate p̂</b>. Select the detector and boundary The error matrix and ROC curve are updated instantly.</p>
+  <h2>Detecting LSB steganography and applying blind detection</h2>
+  <p class="lead-p">Now a real lab: 12 images, some with LSB payloads of different sizes (keyed, randomly scattered). Two detectors are computed for each: the <b>chi-square p-value</b> and the <b>RS payload estimate p̂</b>. Choose a detector and a threshold: the confusion matrix and the ROC curve update immediately.</p>
 
   <div class="card" id="a04-lab">
     <style>
@@ -859,10 +859,10 @@ print("LSB shubhasi" if (Rm - Sm) - (R - S) > 0.2 * g else "Toza")
     </style>
     <h4 style="margin-top:0">:ik-qidiruv: Steganalysis lab: 12 images</h4>
     <div class="a04-ctl">
-      <label>The detector<select class="a04-det"><option value="rs">The value of RS is p̂</option><option value="chi">Xi-square of p</option><option value="max">Combined: max (p̂, p)</option></select></label>
-      <label>Boundary (≥ with stego) = <b class="a04-tv">0.15</b><input type="range" class="a04-t" min="0" max="1" step="0.01" value="0.15" aria-label="boundary"></label>
+      <label>Detector<select class="a04-det"><option value="rs">RS estimate p̂</option><option value="chi">Chi-square p</option><option value="max">Combined: max(p̂, p)</option></select></label>
+      <label>Threshold (“stego” if ≥) = <b class="a04-tv">0.15</b><input type="range" class="a04-t" min="0" max="1" step="0.01" value="0.15" aria-label="boundary"></label>
       <label><input type="checkbox" class="a04-truth"> Show the correct answer</label>
-      <label><input type="checkbox" class="a04-lsb"> Displaying LSB planes</label>
+      <label><input type="checkbox" class="a04-lsb"> Show the LSB planes</label>
     </div>
     <div class="a04-grid"></div>
     <div class="a04-g2">
@@ -871,10 +871,10 @@ print("LSB shubhasi" if (Rm - Sm) - (R - S) > 0.2 * g else "Toza")
     </div>
     <h4 style="margin:16px 0 6px">:ik-tez: Analysing a batch in parallel</h4>
     <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><label>Workers<select class="a04-p"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
-      <label>Planning<select class="a04-sch"><option value="dyn">dynamic (sequential)</option><option value="sta">static (round-robin)</option></select></label>
+      <label>Planning<select class="a04-sch"><option value="dyn">dynamic (queue)</option><option value="sta">static (round-robin)</option></select></label>
       <button type="button" class="btn sm primary a04-run">:ik-ijro: Compute</button></div>
     <canvas class="a04-gantt" width="640" height="140" style="margin-top:8px"></canvas>
-    <div class="a04-m a04-pm" style="margin-top:8px">The real-time analysis of each image is measured in this browser; the distribution to workers is simulated.</div>
+    <div class="a04-m a04-pm" style="margin-top:8px">The actual analysis time of each image was measured in this browser; the distribution among workers is simulated.</div>
   </div>
   <script>
   (function(){
@@ -961,11 +961,11 @@ print("LSB shubhasi" if (Rm - Sm) - (R - S) > 0.2 * g else "Toza")
     drawThumbs(); upd(); gantt();
   })();
   </script>
-  <div class="callout tip"><span class="ct">Tasks of the laboratory</span><p><b>1)</b> On the RS detector , push the boundary from 0 to 1: at what value P<sub>E and</sub> the smallest? <b>2)</b> Go to the chi-square: 100% detects charge, but 525% hardly sees random scattered charge Compare AUC's. <b>3)</b> Turn on the true answer: Which clean image is giving a false signal , and why (note noise level)? <b>4)</b> Enable LSB planes: see if the visual attack does not work on a randomly scattered load.</p></div>
+  <div class="callout tip"><span class="ct">Lab tasks</span><p><b>1)</b> With the RS detector, move the threshold from 0 to 1: at which value is P<sub>E</sub> smallest? <b>2)</b> Switch to chi-square: it finds a 100% payload but barely sees 5–25% randomly scattered payloads; compare the AUCs. <b>3)</b> Turn on “Correct answer”: which clean image raises a false alarm and why (pay attention to the noise level)? <b>4)</b> Turn on the LSB planes: see that the visual attack does not work for randomly scattered payloads.</p></div>
 
-  <h3>Blind detection: the nearest center classifier</h3>
-  <p>In blind steganalysis, the algorithm is unknown, so instead of one test <b>character vector</b> The simplest model is called a , and the most common one is called a . It is used to represent the probability of an event occurring in a given time period (e.g., χ2 p, RS p̂, histogram inequality, statistics of adjacent differences). <b>nearest center</b> The nearest centroid is the mean of the training samples for each class, and the new sample will be assigned to the class closest to that center. In real systems, ensemble classifiers and CNNs are used instead, but the idea is the same.</p>
-  <div class="w-py" id="py-5" data-title="5 Blind detection: the nearest center" data-desc="In row 1, m (teaching samples), then m ta f1 f2 class (class: clean/stego), followed by t and t ta f1 F2 test sample. Calculate the center of each class (average f1, f2) and subtract clean center: (a, b) and stego center: (c, d) (3 rooms), then for each test i: class (for Euclidean distance; if equal, clean)." data-stdin="8\n0.01 0.04 toza\n0.00 0.08 toza\n0.03 0.02 toza\n0.10 0.06 toza\n0.95 0.92 stego\n0.40 0.35 stego\n0.70 0.55 stego\n0.20 0.30 stego\n3\n0.05 0.05\n0.60 0.50\n0.15 0.20">
+  <h3>Blind detection: the nearest centroid classifier</h3>
+  <p>In blind steganalysis the algorithm is unknown, so instead of a single test a <b>feature vector</b> is taken (for example χ² p, RS p̂, histogram unevenness, statistics of neighbour differences) and a trained model makes the decision. The simplest model is the <b>nearest centroid</b>: for each class the mean of the training samples is computed, and a new sample is assigned to the class whose centre is closer. Real systems use ensemble classifiers and CNNs instead, but the idea is the same.</p>
+  <div class="w-py" id="py-5" data-title="5. Blind detection: nearest centroid" data-desc="Line 1 holds m (training samples), followed by m lines “f1 f2 class” (class: toza/stego), then t and t test samples “f1 f2”. Compute each class centre (mean f1, f2) and print “toza markaz: (a, b)” and “stego markaz: (c, d)” (3 decimal places), then for each test print “i: sinf” (by Euclidean distance; on a tie, toza)." data-stdin="8\n0.01 0.04 toza\n0.00 0.08 toza\n0.03 0.02 toza\n0.10 0.06 toza\n0.95 0.92 stego\n0.40 0.35 stego\n0.70 0.55 stego\n0.20 0.30 stego\n3\n0.05 0.05\n0.60 0.50\n0.15 0.20">
   <script type="text/plain" class="kod">
 m = int(input())
   </script>
@@ -991,20 +991,20 @@ for i in range(1, t + 1):
   </script></div>
 </section>
 
-<section class="sec" data-toc="Evaluation of the results" data-sub="Topic 4.5">
-  <h2>Evaluation of the results of analysis and determining the effectiveness of detection of steganographic objects</h2>
-  <p class="lead-p">Saying "the detector is 90% accurate" doesn't mean anything, but saying that the whole set is clean if it's 90% clean means 90%! So in steganalysis two types of errors are measured separately and P<sub>E and</sub> and ROC/AUC is used.</p>
-  <div class="table-wrap"><div class="cap">Table 4.3 - Indicators of the assessment</div>
-  <table><thead><tr><th>Indicator</th><th>Formula</th><th>Meaning</th></tr></thead><tbody>
-    <tr><td>Accuracy</td><td>(TP + TN) / N</td><td>total correct answers (cheats in an unbalanced set)</td></tr>
-    <tr><td>Precision</td><td>TP / (TP + FP)</td><td>Reliability of stego decisions</td></tr>
-    <tr><td>Recall (TPR)</td><td>TP / (TP + FN)</td><td>how many stegos were found</td></tr>
-    <tr><td>The RFP (P_FA)</td><td>FP / (FP + TN)</td><td>false-signal share in clean images</td></tr>
-    <tr><td>F1</td><td>2·P·R / (P + R)</td><td>precision and recall balance</td></tr>
-    <tr><td>P_E</td><td>(FPR + FNR) / 2, where FNR = 1 − TPR</td><td>Standard error in steganalysis (in the thousands)</td></tr>
+<section class="sec" data-toc="Evaluating the results" data-sub="Topic 4.5">
+  <h2>Evaluating analysis results and determining how effectively steganographic objects are detected</h2>
+  <p class="lead-p">The statement “the detector is 90% correct” says nothing if 90% of the images in the set are clean: calling everything “clean” also gives 90%! So in steganalysis the two kinds of error are measured separately, and P<sub>E</sub> and ROC/AUC are used.</p>
+  <div class="table-wrap"><div class="cap">Table 4.3. Evaluation metrics</div>
+  <table><thead><tr><th>Characteristic</th><th>Formula</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td>Accuracy</td><td>(TP + TN) / N</td><td>overall correct answers (misleading on an imbalanced set)</td></tr>
+    <tr><td>Precision</td><td>TP / (TP + FP)</td><td>reliability of the “stego” verdicts</td></tr>
+    <tr><td>Recall (TPR)</td><td>TP / (TP + FN)</td><td>how many of the stego images were found</td></tr>
+    <tr><td>FPR (P_FA)</td><td>FP / (FP + TN)</td><td>share of false alarms among clean images</td></tr>
+    <tr><td>F1</td><td>2·P·R / (P + R)</td><td>balance of precision and recall</td></tr>
+    <tr><td>P_E</td><td>(FPR + FNR) / 2, FNR = 1 − TPR</td><td>the standard error measure in steganalysis (at the minimising threshold)</td></tr>
   </tbody></table></div>
 
-  <div class="w-py" id="py-6" data-title="6 . Error matrix and indicators" data-desc="In row 1, the actual characters, in row 2, the detector resolutions both 0/1 line (1 stego). TP=a FP=b TN=c FN=d, then output Accuracy, Precision, Recall, F1, P_E at 3-quadrant accuracy as Nom: x.xxx (maximum is 0.000 if is 0)." data-stdin="110010010001\n100010110000">
+  <div class="w-py" id="py-6" data-title="6. Confusion matrix and metrics" data-desc="Line 1 holds the true labels, line 2 the detector’s decisions, both 0/1 strings (1 = stego). Print “TP=a FP=b TN=c FN=d”, then Accuracy, Precision, Recall, F1, P_E to 3 decimal places as “Nom: x.xxx” (if the denominator is 0, 0.000)." data-stdin="110010010001\n100010110000">
   <script type="text/plain" class="kod">
 y = input().strip()
 p = input().strip()
@@ -1034,7 +1034,7 @@ print(f"F1: {f1:.3f}")
 print(f"P_E: {pe:.3f}")
   </script></div>
 
-  <div class="w-py" id="py-7" data-title="7 Selecting the best border" data-desc="In row 1, the detector scores (fractional numbers), in row 2, the actual characters (0/1, with a probel). Candidate bounds are all unique scores; if score ≥ boundary, then stego. Calculate P_E = (FPR + FNR) /2 for each boundary and choose the smallest one (if equal, then smaller limit): Boundary: x (as float ball entered) and P_E: y.yyy." data-stdin="0.02 0.40 0.10 0.85 0.05 0.60 0.30 0.95\n0 1 0 1 0 1 0 1">
+  <div class="w-py" id="py-7" data-title="7. Choosing the best threshold" data-desc="Line 1 holds the detector scores (decimals), line 2 the true labels (0/1, space-separated). The candidate thresholds are all the unique scores; score ≥ threshold means “stego”. For each threshold compute P_E = (FPR + FNR)/2 and choose the smallest (on a tie, the smaller threshold): print “Chegara: x” (the score as entered, as a float) and “P_E: y.yyy”." data-stdin="0.02 0.40 0.10 0.85 0.05 0.60 0.30 0.95\n0 1 0 1 0 1 0 1">
   <script type="text/plain" class="kod">
 ball = list(map(float, input().split()))
 y = list(map(int, input().split()))
@@ -1058,9 +1058,9 @@ print("Chegara:", eng[0])
 print(f"P_E: {eng[1]:.3f}")
   </script></div>
 
-  <h3>Parallel packet analysis: static and dynamic scheduling</h3>
-  <p>If the pictures are of different sizes, divide them equally between workers (<b>statically</b>The disadvantage is that when one employee gets the big picture, everyone else waits. <b>Dynamically</b> There's a common queue for scheduling, and the free worker gets the next one.</p>
-  <div class="w-py" id="py-8" data-title="8 . Static and dynamic fabrication" data-desc="In row 1, P (workers), in row 2, the time taken to analyze the images (in whole numbers, in queued order). Static: i-picture → worker i mod P. Dynamic: drawings are assigned to the least loaded worker in the queue order (equal to the smaller number)." data-stdin="3\n9 1 1 9 1 1 9 1 1">
+  <h3>Analysing a batch in parallel: static and dynamic scheduling</h3>
+  <p>If the images differ in size, splitting them among workers in equal numbers in advance (<b>static</b>, round-robin) is awkward: if the large images fall to one worker, the others wait. In <b>dynamic</b> scheduling there is a shared queue: a freed worker takes the next image. Compare the two on the Gantt chart in the lab.</p>
+  <div class="w-py" id="py-8" data-title="8. Static and dynamic makespan" data-desc="Line 1 holds P (workers), line 2 the analysis times of the images (integers, in queue order). Static: image i → worker i mod P. Dynamic: images, in queue order, go to the least loaded worker (on a tie, the lower number). Print “Statik: a”, “Dinamik: b”, “Ketma-ket: c” and “Tezlanish (dinamik): s” (c/b, 2 decimal places)." data-stdin="3\n9 1 1 9 1 1 9 1 1">
   <script type="text/plain" class="kod">
 P = int(input())
 t = list(map(int, input().split()))
@@ -1087,20 +1087,20 @@ print(f"Tezlanish (dinamik): {c / max(dn):.2f}")
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Assessment with accuracy only</td><td>In an unbalanced set , a all-clean detector also gives high results</td><td>Precision, Recall, FPR, P_E, AUC is the</td></tr>
-    <tr><td>Applying Xi-square to a randomly scattered subload</td><td>the upload is skipped</td><td>RS/SPA or blind classifier</td></tr>
-    <tr><td>Select a boundary in the training set and evaluate it within that set</td><td>the result is overly optimistic</td><td>separate test kit, cross-validation</td></tr>
-    <tr><td>Go to statistics without checking the file structure</td><td>the most common (file end, ZIP) cases will pass</td><td>the signature first, IEND/EOF, metadata</td></tr>
-    <tr><td>Confidence in small sample RS result</td><td>random error is large</td><td>full picture, multiple groups, evaluation by quadratic equation</td></tr>
-    <tr><td>Statically divide the packet (various sizes)</td><td>one worker works long hours, the others are free</td><td>dynamic queue or prioritize large tasks</td></tr>
+    <tr><td>Evaluating by accuracy alone</td><td>on an imbalanced set even an “everything is clean” detector scores high</td><td>Precision, Recall, FPR, P_E, AUC</td></tr>
+    <tr><td>Applying chi-square to a small randomly scattered payload</td><td>the payload is missed</td><td>RS/SPA or a blind classifier</td></tr>
+    <tr><td>Choosing the threshold on the training set and evaluating on the same set</td><td>the result is far too optimistic</td><td>a separate test set, cross-validation</td></tr>
+    <tr><td>Moving to statistics without checking the file structure</td><td>the simplest cases (end of file, ZIP) slip through</td><td>first the signature, IEND/EOF, metadata</td></tr>
+    <tr><td>Trusting an RS result on a small sample</td><td>random error is large</td><td>the full image, many groups, estimation via the quadratic equation</td></tr>
+    <tr><td>Splitting a batch statically (sizes differ)</td><td>one worker runs for a long time while the others are idle</td><td>a dynamic queue, or hand out large tasks first</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Steganalysis report for the Boss level: DLP gateway</h3>
-    <p>Each image is given a nom chi_p rs fact (fact: 1 stego, 0 clean). <code>rs ≥ 0.10</code> or <code>chi_p ≥ 0.50</code>, otherwise clean. For each image, name: BLACK (BLACK STEGO/CLEAN), followed by TP=a FP=b TN=c FN=d, P_E: x.xxx and the list of flags that were skipped Skipped: name1, name2 (otherwise Skiped: none). <span class="xp">+ 50 of XP</span></p>
+    <h3>Boss level: steganalysis report for a DLP gateway</h3>
+    <p>For each image “nom chi_p rs haqiqat” is given (haqiqat: 1 = stego, 0 = clean). Rule: an image is “STEGO” if <code>rs ≥ 0.10</code> or <code>chi_p ≥ 0.50</code>, otherwise “toza”. For each image print “nom: QAROR” (QAROR is STEGO/toza), then “TP=a FP=b TN=c FN=d”, “P_E: x.xxx” and the list of missed stego images “O‘tkazib yuborildi: nom1, nom2” (if none, “O‘tkazib yuborildi: yo‘q”). <span class="xp">+50 XP</span></p>
     <div class="w-py" id="py-9" data-title="Steganalysis report" data-stdin="6\nimg1 0.00 0.03 0\nimg2 0.98 0.95 1\nimg3 0.01 0.21 1\nimg4 0.02 0.12 0\nimg5 0.03 0.06 1\nimg6 0.00 0.01 0" data-rows="14">
     <script type="text/plain" class="kod">
 n = int(input())
@@ -1148,48 +1148,48 @@ print("O‘tkazib yuborildi:", ", ".join(otkazildi) if otkazildi else "yo‘q")
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What are the steps to begin steganalysis, and why?</summary><p>From the file structure (signature, EOF/IEND, internal files) and metadata they immediately reveal cheap and simple methods; then visual, statistical and blind methods.</p></details>
-    <details class="qa"><summary>What do the bytes after IEND in a PNG file mean?</summary><p>The standard PNG ends with IEND; the bytes after that are ignored by the viewer and often have an embedded hidden data character.</p></details>
-    <details class="qa"><summary>What is the relationship between this pair inequality and xi squared?</summary><p>Both measure the difference in frequencies of pairs (2k, 2k+1); when LSB is written out completely, the difference disappears.</p></details>
-    <details class="qa"><summary>What do the functions F1 and F−1 do in RS analysis?</summary><p>F1 2k 2k+1 (LSB inversion), F−1 2k − 1 2k. Depending on the variation of unevenness (f), the groups are considered R or S.</p></details>
-    <details class="qa"><summary>How does blind steganalysis work?</summary><p>Many statistical signals are taken and a classifier (nearest center, ensemble, CNN) trained in clean/stego samples makes the decision; no knowledge of the algorithm is required.</p></details>
-    <details class="qa"><summary>Why isn't accuracy a good enough metric?</summary><p>If the set is unbalanced (there are a lot of clean images), saying everything clean also gives high accuracy; two different errors should be measured separately.</p></details>
-    <details class="qa"><summary>What do P_E and AUC mean?</summary><p>P_E is the average of false positives and missed probabilities at best limits; AUC is the total resolution of a detector regardless of limit.</p></details>
-    <details class="qa"><summary>What's the difference between static and dynamic scheduling in parallel analysis of a large image packet?</summary><p>Static work is pre-divided (a simple but uneven amount of the equilibrium is disturbed); dynamic takes a worker who has been released from the general queue (the balance is good, the queue needs to be synchronized).</p></details>
+    <details class="qa"><summary>With which stages should steganalysis begin, and why?</summary><p>With the file structure (signature, EOF/IEND, embedded files) and metadata: they are cheap and immediately expose simple methods; then the visual, statistical and blind methods.</p></details>
+    <details class="qa"><summary>What do bytes after IEND in a PNG file indicate?</summary><p>A standard PNG ends with IEND; bytes after it are ignored by viewers and are often a sign of appended hidden data.</p></details>
+    <details class="qa"><summary>How are pair unevenness and chi-square related?</summary><p>Both measure the difference between the frequencies of the (2k, 2k+1) pairs; when LSBs are fully written, the difference vanishes.</p></details>
+    <details class="qa"><summary>What do the functions F₁ and F₋₁ do in RS analysis?</summary><p>F₁: 2k ↔ 2k+1 (LSB flipping), F₋₁: 2k−1 ↔ 2k. Depending on how the unevenness (f) changes, groups are counted as R or S.</p></details>
+    <details class="qa"><summary>How does blind steganalysis work?</summary><p>Many statistical features are extracted, and a classifier trained on clean/stego samples (nearest centroid, ensemble, CNN) makes the decision; knowing the algorithm is not required.</p></details>
+    <details class="qa"><summary>Why is accuracy not a sufficient metric?</summary><p>If the set is imbalanced (mostly clean images), calling everything “clean” also gives high accuracy; the two kinds of error must be measured separately.</p></details>
+    <details class="qa"><summary>What do P_E and AUC show?</summary><p>P_E is the average of the false alarm and miss probabilities at the best threshold; AUC is the detector’s overall ability to separate the classes, regardless of threshold.</p></details>
+    <details class="qa"><summary>What is the difference between static and dynamic scheduling when analysing a large batch of images in parallel?</summary><p>Static: the work is divided in advance (simple, but balance breaks down with uneven sizes); dynamic: a freed worker takes from a shared queue (good balance, but the queue must be synchronized).</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Parallel and distributed processing of large volumes of security data</b> (8 hours)</p>
+  <p>Independent study topic from the course syllabus: <b>“Parallel and distributed processing of large volumes of security data”</b> (8 hours).</p>
   <ol class="num-list">
-    <li>Prepare a set of at least 200 images (hide messages in multiple uploads using the app from practice 3 for about half).</li>
-    <li>Write your variant detector in Python, and then compile <code>multiprocessing.Pool</code> Let's say that you have a particle with 1, 2, 4, 8 in the process; measure time and acceleration.</li>
-    <li>Draw a matrix of errors, Precision, Recall, P_E and ROC curves (with AUC) for the results.</li>
+    <li>Prepare a set of at least 200 images (hide messages with various payloads in half of them using the program from Practical class 3).</li>
+    <li>Write the detector for your variant in Python and analyse the set with <code>multiprocessing.Pool</code> using 1, 2, 4, 8 processes; measure the time and speed-up.</li>
+    <li>Build the confusion matrix, Precision, Recall, P_E and the ROC curve (with AUC) for the results.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["Chi-square (PoV) detector, sequential LSB loading of 10100%","RS analysis (load estimate with full formula)","Pair inequality + boundary optimization","Scanner of the file structure: bytes after IEND/EOF, 10 000 files","Signature extension mismatch scanner, parallel across the directory","Classifier of the nearest center (3 characters)","k-NN klassifikatori (k = 5) va kross-validatsiya","Determining the LSB fit (±1) load: which characters work?","Keyed random LSB: comparing the efficiency of xi-square and RS","Static and dynamic scheduling: 500 images of various sizes","Map-reduce: characters (map) and decision + report (reduce)","Ensemble of detectors: majority voting and P_E"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>The detector works correctly, the kit is properly prepared</td><td>2</td></tr>
-    <tr><td>Parallel start and acceleration measurements</td><td>1</td></tr>
-    <tr><td>Valuation is correct, ROC/AUC</td><td>1</td></tr>
-    <tr><td>Conclusion: the detector limitations and boundary selection are justified</td><td>1</td></tr>
+    <tr><td>The detector works correctly, the set is prepared properly</td><td>2</td></tr>
+    <tr><td>Parallel execution and speed-up measurements</td><td>1</td></tr>
+    <tr><td>Evaluation metrics and ROC/AUC are correct</td><td>1</td></tr>
+    <tr><td>Conclusions: detector limitations and threshold choice are justified</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>File first</b>Signature extension, bytes after IEND/EOF, metadata.</div>
-    <div><b>The histogram</b>Pair equations: xi-squared and unequal.</div>
-    <div><b>RS</b>F1/F−1, R/S groups; the full formula estimates the load volume.</div>
-    <div><b>Blindly detected</b>The character vector + the classifier (closest center → ensemble → CNN).</div>
-    <div><b>Two errors</b>The false signal (FP) and the miss (FN) boundary define their equilibrium.</div>
-    <div><b>Indicators</b>Precision, Recall, F1, FPR, P_E, ROC/AUC accuracy is not enough.</div>
-    <div><b>Small sample</b>Statistical tests are reliable on a lot of data.</div>
-    <div><b>Parallels</b>Packet embarrassingly parallel; dynamic sequence of unequal size.</div>
+    <div><b>File first</b>Signature ↔ extension, bytes after IEND/EOF, metadata.</div>
+    <div><b>Histogram</b>Pairs become equal: chi-square and unevenness.</div>
+    <div><b>RS</b>F₁/F₋₁, R/S groups; the full formula estimates the payload size.</div>
+    <div><b>Blind detection</b>Feature vector + classifier (nearest centroid → ensemble → CNN).</div>
+    <div><b>Two errors</b>False alarm (FP) and miss (FN): the threshold sets their balance.</div>
+    <div><b>Metrics</b>Precision, Recall, F1, FPR, P_E, ROC/AUC: accuracy is not enough.</div>
+    <div><b>Small sample</b>Statistical tests are reliable on large amounts of data.</div>
+    <div><b>Parallel</b>A batch is embarrassingly parallel; with uneven sizes use a dynamic queue.</div>
   </div>
 </section>
 <section class="final" id="natija">

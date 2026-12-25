@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "pth", "title": "The emergence of the threat of cyberwar", "lead": "In December 2015 the lights went out in several regions of Ukraine — the cause was not a storm but attackers who had remotely got into the control systems of electricity distribution companies. In the digital world a state’s energy, banks and hospitals can be stopped without tanks or missiles. In this lecture we look at what <b>cyber warfare</b> is, why it arises, what to learn from real cases such as Stuxnet, WannaCry, NotPetya and Colonial Pipeline, and how states and organizations defend themselves. You will try stopping a worm spreading across a network yourself in a simulator.", "duration": "2 academic hours (80 minutes)", "goals": ["You will be able to distinguish between cyberwarfare, cybercrime, cyberespionage and hacktivism and explain the causes and characteristics of cyberwarfare.", "You can analyze a sophisticated attack based on the stages of Cyber Kill Chain", "assess the impact of cyberattacks on governments, organizations and critical infrastructure, including cascading consequences", "You can share the highlights and lessons learned from Stuxnet, WannaCry, NotPetya, Colonial Pipeline.", "You can combine distributed sensor logs and write software that detects DDoS sources.", "You can propose a cyberwarfare risk reduction plan based on NIST CSF functions and national-level measures"], "plan": ["The concept of cybercrime, its causes and main characteristics", "The impact of cyberattacks on states, organizations and critical infrastructure", "The role of ransomware and other cyberattacks in cyberwarfare", "Reducing the risk of cyber warfare and improving cybersecurity measures of the state and organizations"], "file": "04_Kiberurush_xavfining_yuzaga_kelishi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "pth", "title": "The emergence of the threat of cyberwar", "lead": "In December 2015 the lights went out in several regions of Ukraine — the cause was not a storm but attackers who had remotely got into the control systems of electricity distribution companies. In the digital world a state’s energy, banks and hospitals can be stopped without tanks or missiles. In this lecture we look at what <b>cyber warfare</b> is, why it arises, what to learn from real cases such as Stuxnet, WannaCry, NotPetya and Colonial Pipeline, and how states and organizations defend themselves. You will try stopping a worm spreading across a network yourself in a simulator.", "duration": "2 academic hours (80 minutes)", "goals": ["distinguish between cyber warfare, cybercrime, cyber espionage and hacktivism and explain the causes and features of cyber warfare", "analyse a complex attack using the stages of the Cyber Kill Chain", "assess the impact of cyberattacks on states, organisations and critical infrastructure, including chain (cascading) consequences", "recount the key facts and lessons of the Stuxnet, WannaCry, NotPetya and Colonial Pipeline cases", "write a program that merges the logs of distributed sensors and identifies DDoS sources", "propose a plan for reducing the risk of cyber warfare based on the NIST CSF functions and national-level measures"], "plan": ["The concept of cyber warfare, its causes and main features", "The impact of cyberattacks on states, organisations and critical infrastructure", "The role of ransomware and other cyberattacks in cyber warfare, and real cases", "Reducing the risk of cyber warfare and improving the cybersecurity measures of states and organisations"], "file": "04_Kiberurush_xavfining_yuzaga_kelishi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You will be able to distinguish between cyberwarfare, cybercrime, cyberespionage and hacktivism and explain the causes and characteristics of cyberwarfare.</li><li>You can analyze a sophisticated attack based on the stages of Cyber Kill Chain</li><li>assess the impact of cyberattacks on governments, organizations and critical infrastructure, including cascading consequences</li><li>You can share the highlights and lessons learned from Stuxnet, WannaCry, NotPetya, Colonial Pipeline.</li><li>You can combine distributed sensor logs and write software that detects DDoS sources.</li><li>You can propose a cyberwarfare risk reduction plan based on NIST CSF functions and national-level measures</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of cybercrime, its causes and main characteristics</li><li>The impact of cyberattacks on states, organizations and critical infrastructure</li><li>The role of ransomware and other cyberattacks in cyberwarfare</li><li>Reducing the risk of cyber warfare and improving cybersecurity measures of the state and organizations</li></ol></div></div><div class="pyto"><p>When it comes to cyberbullying, stick to the facts: who attacked (attribution) often remains controversial for years afterwards. <b>How did it get in, and how could it have been stopped?</b> It's more useful for a specialist.</p></div></section>
-<div class="hook"><b class="q">Could a series of codes be more dangerous than a tank?</b><p>In June 2017, an update of the Ukrainian accounting software NotPetya caused thousands of computers at major companies around the world to go offline in a matter of hours: container ports stopped working, drug production slowed down. <b>parallel to</b> Today, we're going to look at the mechanics of cyberwarfare, its victims, and how it can be defended.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>distinguish between cyber warfare, cybercrime, cyber espionage and hacktivism and explain the causes and features of cyber warfare</li><li>analyse a complex attack using the stages of the Cyber Kill Chain</li><li>assess the impact of cyberattacks on states, organisations and critical infrastructure, including chain (cascading) consequences</li><li>recount the key facts and lessons of the Stuxnet, WannaCry, NotPetya and Colonial Pipeline cases</li><li>write a program that merges the logs of distributed sensors and identifies DDoS sources</li><li>propose a plan for reducing the risk of cyber warfare based on the NIST CSF functions and national-level measures</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of cyber warfare, its causes and main features</li><li>The impact of cyberattacks on states, organisations and critical infrastructure</li><li>The role of ransomware and other cyberattacks in cyber warfare, and real cases</li><li>Reducing the risk of cyber warfare and improving the cybersecurity measures of states and organisations</li></ol></div></div><div class="pyto"><p>When talking about cyber warfare, stick strictly to the facts: who carried out an attack (attribution) often remains disputed even years later. For a specialist the question <b>“How did they get in and how could it have been stopped?”</b> is more useful than “Who did it?”</p></div></section>
+<div class="hook"><b class="q">Can a single line of code be more dangerous than a tank?</b><p>NotPetya, spread in June 2017 with an “update” of a Ukrainian accounting program, put thousands of computers of large companies around the world out of action within a few hours: container ports stopped and drug production slowed down. The attacker found a single weak point — the worm did the rest by itself, <b>in parallel</b>. Today we analyse the mechanics of cyber warfare, its victims and the ways of defence.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">First, try to memorize the meaning of a term and then click on it to check.</p>
+  <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Cyber warfare","d":"Cyberattacks are acts by states or groups acting on their behalf to cause damage to another state through political or military motives. There is no single rigorous definition in international law."},
@@ -664,94 +664,94 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="The concept of the Kiberurush" data-sub="Topic 4.1">
-  <h2>The concept of cybercrime, its causes and main characteristics</h2>
-  <p class="lead-p">In conventional warfare, there's a border, a front and an army. In cyberwarfare, front is the mailbox of every server, router and employee; oak is the exploit or phishing email.</p>
+<section class="sec" data-toc="The concept of cyber warfare" data-sub="Topic 4.1">
+  <h2>The concept of cyber warfare, its causes and main features</h2>
+  <p class="lead-p">In conventional war there are borders, a front and armies. In cyber warfare the “front” is every server, router and employee mailbox, and the “bullet” is an exploit or a phishing email.</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Go to</strong> States or groups under their control, support, and influence the information systems, critical infrastructure, and society of another state through cyber means for political, military, or strategic purposes. An expert analysis of the application of existing international law to cyberspace is set out in the Tallinn Manual (Tallinn Manual, 2013 and 2017 editions), but it is not a binding treaty.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>Cyber warfare</strong> is the action of states, or of groups under their control or support, against another state's information systems, critical infrastructure and society by cyber means for political, military or strategic purposes. Expert analysis of how existing international law applies to cyberspace is set out in the “Tallinn Manual” (2013 and 2017 editions), but it is not a binding treaty.</p></div>
 
-  <h3>We distinguish types of cyber activity</h3>
-  <div class="table-wrap"><div class="cap">Table 4.1 - Actors and targets of cyber threats</div>
+  <h3>Distinguishing types of cyber activity</h3>
+  <div class="table-wrap"><div class="cap">Table 4.1. Cyber threat actors and their goals</div>
   <table><thead><tr><th>Type</th><th>Who?</th><th>Aim</th><th>Typical methods</th></tr></thead><tbody>
-    <tr><td>Cybercrime</td><td>Criminal groups</td><td>Money</td><td>Ransomware, phishing and card fraud</td></tr>
-    <tr><td>Cyber-espionage is</td><td>State intelligence, APT teams</td><td>Confidential information</td><td>Emblematic phishing, and hidden backdoors</td></tr>
-    <tr><td>Right wing</td><td>Ideological groups</td><td>Political statement and attention</td><td>DDoS attacks, hacking of sites and posting messages</td></tr>
-    <tr><td>Sabotage or sabotage</td><td>States and their proxy groups</td><td>Decommissioning of the infrastructure, pressure</td><td>OT attacks, wiper, supply chain</td></tr>
+    <tr><td>Cybercrime</td><td>Criminal groups</td><td>Money</td><td>Ransomware, phishing, card fraud</td></tr>
+    <tr><td>Cyber espionage</td><td>State intelligence, APT groups</td><td>Secret information</td><td>Spear phishing, hidden backdoors</td></tr>
+    <tr><td>Hacktivism</td><td>Ideologically motivated groups</td><td>A political statement, attention</td><td>DDoS, website defacement with a posted message</td></tr>
+    <tr><td>Cyber warfare / sabotage</td><td>States and their proxy groups</td><td>Disabling infrastructure, pressure</td><td>OT attacks, wipers, supply chain</td></tr>
   </tbody></table></div>
-  <div class="callout note"><span class="ct">Blur the Boundaries</span><p>In practice, these two categories are intertwined: the state acting as a proxy for criminal gangs and ransomware being used as a tool of sabotage. <b>Consequence and technique</b> the priority.</p></div>
+  <div class="callout note"><span class="ct">The boundaries are blurred</span><p>In practice these categories blend: a state may act through a criminal group, and ransomware may become an instrument of sabotage. That is why in analysis <b>consequences and technique</b> take priority over “intent”.</p></div>
 
-  <h3>Why did cyberwarfare arise?</h3>
+  <h3>Why did cyber warfare emerge? The main causes</h3>
   <div class="grid c2">
-    <div class="feature"><div class="ic">1</div><h4>Digital dependency</h4><p>Energy, water, banking and government services are all controlled by computer networks -- the bigger the black hole, the more severe the impact.</p></div>
-    <div class="feature"><div class="ic">2</div><h4>Cheapness and asymmetry</h4><p>A small team can do great damage to a powerful state; attack is much cheaper than defense.</p></div>
-    <div class="feature"><div class="ic">3</div><h4>Possibility of denial</h4><p>Attribution is tricky: the attack runs through servers in another country, with fake traces.</p></div>
-    <div class="feature"><div class="ic">4</div><h4>Distance and Speed</h4><p>You don't have to cross a border; the worm can spread across continents in hours.</p></div>
+    <div class="feature"><div class="ic">1</div><h4>Digital dependence</h4><p>Energy, water, banking and public services are managed through computer networks. The greater the dependence, the heavier the blow.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Low cost and asymmetry</h4><p>A small team can inflict great damage on a powerful state; attack is far cheaper than defence.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Deniability</h4><p>Attribution is difficult: the attack is carried out through servers in another country, with false traces.</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Distance and speed</h4><p>There is no need to cross a border; a worm spreads across continents within hours.</p></div>
   </div>
 
   <h3>Main features</h3>
   <ul>
-    <li><b>Secrecy and long training</b> APT teams have been hiding in the target network for months, waiting for the moment when haler would arrive.</li>
-    <li><b>Scale and parallelism</b> Botnets attack thousands of devices simultaneously; the worm turns each infected node into a new attacker.</li>
-    <li><b>Dual use</b> The same tool (e.g., a network scanner) in the hands of both defender and attacker.</li>
-    <li><b>Cascading effects</b> The failure of one sector affects all the others in a chain.</li>
-    <li><b>Targeting of civilian objects</b> Hospitals, banks, ports are also on the front line.</li>
+    <li><b>Stealth and long preparation</b> — APT groups hide in the target network for months, waiting for the “decisive moment”.</li>
+    <li><b>Scale and parallelism</b> — botnets attack from thousands of devices at once; a worm turns every infected node into a new attacker.</li>
+    <li><b>Dual use</b> — the same tool (for example, a network scanner) is in the hands of both the defender and the attacker.</li>
+    <li><b>Cascading effects</b> — the failure of one sector affects others along the chain.</li>
+    <li><b>Civilian facilities become targets</b> — hospitals, banks and ports are on the front line too.</li>
   </ul>
 
-  <h3>The anatomy of the attack: Cyber Kill Chain</h3>
-  <p>A complex attack doesn't happen in a single move, but the model that Lockheed Martin has proposed is seven stages where the goal of the defender is to complete chain. <b>as soon as possible</b> disconnect. arrange the steps:</p>
-  <div class="w-order" data-title="Cyber Kill Chain" data-desc="Arrange the steps in the correct order (scroll down or click ↑ ↓)."><script type="application/json">
+  <h3>Anatomy of an attack: the Cyber Kill Chain</h3>
+  <p>A complex attack does not happen in a single move. In the model proposed by Lockheed Martin it is divided into seven stages, and the defender's goal is to break the chain <b>as early as possible</b>. Put the stages in order:</p>
+  <div class="w-order" data-title="Cyber Kill Chain" data-desc="Put the stages in the correct order (drag them or press ↑ ↓)."><script type="application/json">
   ["Intelligence: collecting information about staff, domains, and open services","Equipment: preparation of exploits and harmful cargo","Delivered by phishing email, USB drive, infected update","Exploitation: running code by exploiting a vulnerability","Installation: anchorage in the system, back door","Control channel (C2): communication with the attacker server","Achieving the goal: steal, encrypt or sabotage data"]
   </script></div>
-  <div class="callout info"><span class="ct">Related to parallel computing</span><p>In the reconnaissance phase, attackers can scan an entire IPv4 address space (≈4.3 billion addresses). Open research tools such as ZMap and masscan are reported to be able to do this in about an hour or so on a good channel by sending these requests very much in parallel. It has to scan its network in parallel and find vulnerable services before an attacker does.</p></div>
+  <div class="callout info"><span class="ct">Connection with parallel computing</span><p>At the reconnaissance stage attackers may scan the entire IPv4 address space (≈ 4.3 billion addresses). Open research tools such as ZMap and masscan have been reported to do this in about an hour or even faster over a good link — thanks to sending a great many requests in parallel. The defender must do the same: scan their own network in parallel and find vulnerable services before the attacker does.</p></div>
 </section>
 
 <section class="sec" data-toc="Impact on the state and infrastructure" data-sub="Topic 4.2">
-  <h2>The impact of cyberattacks on states, organizations and critical infrastructure</h2>
-  <p class="lead-p">The consequences of a cyberattack are not limited to "hacked servers", but they can also affect money, trust, security and even human lives.</p>
+  <h2>The impact of cyberattacks on states, organisations and critical infrastructure</h2>
+  <p class="lead-p">The consequences of a cyberattack do not end with a “hacked server”. It can affect money, trust, safety and even human life.</p>
 
-  <div class="table-wrap"><div class="cap">Table 4.2 - Levels of exposure</div>
-  <table><thead><tr><th>The icon</th><th>Direct effect</th><th>Indirect Influence</th></tr></thead><tbody>
-    <tr><td>The state</td><td>Shutdown of state services portals, leakage of confidential documents</td><td>Declining public confidence, pressure on elections and public opinion, diplomatic crisis</td></tr>
-    <tr><td>The organization</td><td>Stopping work, restoration costs, demand for payment</td><td>Loss of customers, fines, falling stock prices and rising insurance premiums</td></tr>
-    <tr><td>Critical infrastructure</td><td>Disruption of electricity, water and gas supply; traffic stoppage</td><td>Chain effect on the work of hospitals, communications, banking system; safety of population</td></tr>
+  <div class="table-wrap"><div class="cap">Table 4.2. Levels of impact</div>
+  <table><thead><tr><th>Target</th><th>Direct impact</th><th>Indirect impact</th></tr></thead><tbody>
+    <tr><td>State</td><td>Public service portals go down, secret documents leak</td><td>Falling public trust, pressure on elections and public opinion, diplomatic crisis</td></tr>
+    <tr><td>Organisation</td><td>Downtime, recovery costs, ransom demand</td><td>Loss of customers, fines, falling share price, higher insurance premiums</td></tr>
+    <tr><td>Critical infrastructure</td><td>Interrupted supply of electricity, water and gas; transport stops</td><td>Chain effects on hospitals, communications and the banking system; public safety</td></tr>
   </tbody></table></div>
 
-  <h3>IT and OT: Why is it harder to protect infrastructure?</h3>
+  <h3>IT and OT: why is infrastructure harder to protect?</h3>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-kompyuter: IT (office network)</h4><ul>
       <li>Priority: confidentiality → integrity → availability</li>
-      <li>The devices are replaced every 3 to 5 years, the patches often</li>
-      <li>Reload common mode</li>
+      <li>Devices are replaced every 3–5 years, patches are frequent</li>
+      <li>Rebooting is routine</li>
     </ul></div>
     <div class="card"><h4 style="margin-top:0">:ik-zavod: OT (industrial process)</h4><ul>
-      <li>Priority: <b>availability and physical security</b> the first</li>
-      <li>Controllers last for decades, you have to stop the process to install a patch</li>
-      <li>Older protocols (such as Modbus) were originally designed without authentication</li>
+      <li>Priority: <b>availability and physical safety</b> come first</li>
+      <li>Controllers run for decades, and the process has to be stopped to install a patch</li>
+      <li>Old protocols (for example, Modbus) were originally designed without authentication</li>
     </ul></div>
   </div>
 
-  <h3>Cascade effect: sectors are interconnected</h3>
-  <p>When the power goes out, water pumps, communication towers, hospitals and ATMs go down as well (unless backup generators are turned on). <b>cross-graph search</b> (BFS) can be calculated.</p>
+  <h3>Cascading effect: sectors depend on each other</h3>
+  <p>If energy stops, water pumps, cell towers, hospitals and ATMs stop too (until backup generators are switched on). These dependencies can be represented as a graph, and which sectors an attack reaches can be computed with a <b>graph search</b> (BFS).</p>
   <figure class="fig">
-    <svg viewBox="0 0 700 230" role="img" aria-label="Correlation graph between critical infrastructure sectors">
+    <svg viewBox="0 0 700 230" role="img" aria-label="Dependency graph of critical infrastructure sectors">
       <defs><marker id="m04-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
       <g stroke="#7FA89C" stroke-width="1.6" fill="none" marker-end="url(#m04-ar)">
         <path d="M120 112L222 48"/><path d="M120 115L222 115"/><path d="M120 118L222 185"/><path d="M300 48L398 48"/><path d="M300 115L398 115"/><path d="M300 185L398 185"/><path d="M300 52L398 108"/><path d="M478 48L568 108"/><path d="M478 115L568 115"/><path d="M120 110C200 10 420 0 398 40"/>
       </g>
       <g font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">
         <rect x="20" y="92" width="100" height="44" rx="10" fill="rgba(251,113,133,.18)" stroke="#FB7185"/><text x="70" y="119" fill="#E6F4EF">Energy</text>
-        <rect x="222" y="26" width="78" height="44" rx="10" fill="rgba(34,227,160,.12)" stroke="#22E3A0"/><text x="261" y="53" fill="#E6F4EF">The telecom</text>
+        <rect x="222" y="26" width="78" height="44" rx="10" fill="rgba(34,227,160,.12)" stroke="#22E3A0"/><text x="261" y="53" fill="#E6F4EF">Telecom</text>
         <rect x="222" y="93" width="78" height="44" rx="10" fill="rgba(34,227,160,.12)" stroke="#22E3A0"/><text x="261" y="120" fill="#E6F4EF">Water</text>
         <rect x="222" y="163" width="78" height="44" rx="10" fill="rgba(34,227,160,.12)" stroke="#22E3A0"/><text x="261" y="190" fill="#E6F4EF">Transport</text>
         <rect x="398" y="26" width="80" height="44" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="438" y="53" fill="#E6F4EF">Finance</text>
         <rect x="398" y="93" width="80" height="44" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="438" y="120" fill="#E6F4EF">Health</text>
         <rect x="398" y="163" width="80" height="44" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="438" y="190" fill="#E6F4EF">Trade</text>
-        <rect x="568" y="93" width="120" height="44" rx="10" fill="rgba(251,191,36,.12)" stroke="#FBBF24"/><text x="628" y="120" fill="#E6F4EF">State service.</text>
+        <rect x="568" y="93" width="120" height="44" rx="10" fill="rgba(251,191,36,.12)" stroke="#FBBF24"/><text x="628" y="120" fill="#E6F4EF">Gov. services</text>
       </g>
     </svg>
-    <figcaption><b>Figure 4.1 is shown below.</b> Simplified dependency graph: the arrow means If A doesn't work, it affects B (learning model)</figcaption>
+    <figcaption><b>Figure 4.1.</b> Simplified dependency graph: an arrow means “if A fails, it affects B” (a teaching model)</figcaption>
   </figure>
-  <div class="w-py" id="py-1" data-title="Task: Cascading effect calculator" data-stdin="telekom" data-rows="22" data-desc="Enter the name of the sector that was attacked, and from it output ALL sectors affected across the graph (except itself) in alphabetical order as Affected: a, b, c and Number: k.">
+  <div class="w-py" id="py-1" data-title="Task: cascading impact calculator" data-stdin="telekom" data-rows="22" data-desc="The name of the attacked sector is entered. Print ALL the sectors that the impact reaches from it along the graph (excluding itself) in alphabetical order, in the form «Ta’sirlanganlar: a, b, c» and «Soni: k». If no one is affected, print «Ta’sirlanganlar: yo‘q».">
   <script type="text/plain" class="kod">
 bog = {
     "energetika": ["suv", "telekom", "sogliq", "transport", "moliya"],
@@ -789,33 +789,33 @@ else:
     print("Ta’sirlanganlar: yo‘q")
 print("Soni:", len(korilgan))
   </script></div>
-  <div class="callout tip"><span class="ct">Distributed analysis</span><p>In a real national model, there are thousands of objects in the graph (a substation, a pumping station, a data center) and hundreds more if... is considered to be a scenario. Each scenario is independent they are parallel in the cluster. This is a direct application of parallel computing in security analysis.</p></div>
+  <div class="callout tip"><span class="ct">Distributed analysis</span><p>In a real national model the graph has thousands of objects (substations, pumping stations, data centres) and hundreds of “what happens if…” scenarios are computed. Each scenario is independent — they are computed in parallel on a cluster. This is a direct application of parallel computing to security analysis.</p></div>
 </section>
 
-<section class="sec" data-toc="Ransomware and the Real Case" data-sub="Topic 4.3">
-  <h2>The role of ransomware and other cyberattacks in cyberwarfare</h2>
-  <p class="lead-p">The following cases have been extensively studied and analyzed in open source. You don't need to memorize the numbers it's important to see which vulnerabilities each case exploited and what lessons were learned from them.</p>
+<section class="sec" data-toc="Ransomware and real cases" data-sub="Topic 4.3">
+  <h2>The role of ransomware and other cyberattacks in cyber warfare, and real cases</h2>
+  <p class="lead-p">The cases below have been widely studied and analysed in detail in open sources. There is no need to memorise the numbers — what matters is which vulnerability each case exploited and what lesson was learned from it.</p>
 
-  <div class="table-wrap"><div class="cap">Table 4.3: Famous cases and lessons learned</div>
-  <table><thead><tr><th>Status</th><th>What happened?</th><th>Entry/exit path</th><th>The Key Lesson</th></tr></thead><tbody>
-    <tr><td><b>Estonia from 2007</b></td><td>DDoS attacks on government agencies, banks and media sites lasted several weeks.</td><td>Distributed Botnets</td><td>DDoS protection and international cooperation are necessary for a digital state; later the NATO Cyber Defense Center (CCDCOE) was established in Tallinn</td></tr>
-    <tr><td><b>Stuxnet is</b> (determined in 2010)</td><td>Cyberweapon that affected Siemens PLCs controlling the uranium enrichment centrifuges in Natanz , Iran</td><td>To an isolated network via USB; multiple zero-day vulnerabilities</td><td>Air gaps are not absolute protection; cyberattacks can damage physical equipment</td></tr>
-    <tr><td><b>Energy of Ukraine, December 2015</b></td><td>Substations at three distribution companies were shut down via SCADA, leaving hundreds of thousands of consumers without power for several hours.</td><td>Phishing (BlackEnergy), theft of account data, remote control</td><td>Segmentation of IT and OT, MFA in remote access, plan to switch to manual control</td></tr>
-    <tr><td><b>The WannaCry</b>, May 2017</td><td>Ransomware worm encrypts computers in more than 150 countries; UK health system (NHS) severely affected</td><td>SMBv1 (MS17-010, EternalBlue) is not locked</td><td>Timely patches; removal of outdated protocols; spread slowed by a randomly found kill switch domain</td></tr>
-    <tr><td><b>Notes by Petya</b>, June 2017</td><td>Ransomware masquerading as a wiper, an irreparable data breach that has cost global logistics and pharmaceutical companies billions of dollars in damage.</td><td>Update of the Ukrainian accounting software M.E.Doc (supply chain), followed by distribution with EternalBlue and stolen administrator account data</td><td>Supply chain risk; a flat (unsegmented) network can be completely compromised in an hour</td></tr>
-    <tr><td><b>Colonial Pipeline</b>, May 2021</td><td>A major U.S. fuel pipeline operator shut down its pipeline for several days as a precautionary measure due to ransomware; payment was made, some of which was later returned by law enforcement</td><td>Password for a VPN account that is not MFA (DarkSide team)</td><td>A single password + no MFA = shutdown of critical infrastructure; an IT attack may also force the OT to shut down</td></tr>
+  <div class="table-wrap"><div class="cap">Table 4.3. Well-known cases and lessons</div>
+  <table><thead><tr><th>Status</th><th>What happened?</th><th>Entry/spread route</th><th>Main lesson</th></tr></thead><tbody>
+    <tr><td><b>Estonia, 2007</b></td><td>A DDoS lasting several weeks against the websites of government bodies, banks and the media</td><td>Distributed botnets</td><td>A digital state needs DDoS protection and international cooperation; later the NATO cyber defence centre (CCDCOE) was established in Tallinn</td></tr>
+    <tr><td><b>Stuxnet</b> (discovered in 2010)</td><td>A cyber weapon that affected the Siemens PLCs controlling uranium enrichment centrifuges in Natanz, Iran</td><td>Via USB into an isolated network; several zero-day vulnerabilities</td><td>An “air gap” is not absolute protection; a cyberattack can destroy physical equipment</td></tr>
+    <tr><td><b>Ukraine's power grid, December 2015</b></td><td>At three distribution companies substations were switched off through SCADA, leaving hundreds of thousands of consumers without electricity for several hours</td><td>Phishing (BlackEnergy), stolen account credentials, remote control</td><td>IT and OT segmentation, MFA for remote access, a plan for switching to manual control</td></tr>
+    <tr><td><b>WannaCry</b>, May 2017</td><td>A ransomware worm encrypted computers in more than 150 countries; the UK's National Health Service (NHS) was seriously affected</td><td>Unpatched SMBv1 (MS17-010, EternalBlue)</td><td>Patch on time; disable obsolete protocols; the spread was slowed by a “kill switch” domain found by chance</td></tr>
+    <tr><td><b>NotPetya</b>, June 2017</td><td>A wiper disguised as ransomware that in fact destroyed data beyond recovery; international logistics and pharmaceutical companies suffered, with damage estimated in billions of dollars</td><td>An update of Ukraine's M.E.Doc accounting software (supply chain), then spread using EternalBlue and stolen administrator credentials</td><td>Supply chain risk; a flat (unsegmented) network can be completely infected within an hour</td></tr>
+    <tr><td><b>Colonial Pipeline</b>, May 2021</td><td>A major US fuel pipeline operator shut the pipeline down for several days as a precaution because of ransomware; the ransom was paid, and part of it was later recovered by law enforcement</td><td>A leaked password of a VPN account without MFA (the DarkSide group)</td><td>One password + no MFA = critical infrastructure halted; an IT attack can force OT to stop as well</td></tr>
   </tbody></table></div>
 
-  <h3>What is the role of ransomware in cyberwarfare?</h3>
+  <h3>What role does ransomware play in cyber warfare?</h3>
   <div class="grid c2">
-    <div class="feature"><div class="ic">1</div><h4>The Mask</h4><p>Sabotage is represented as a "simple rip-off" (NotPetya) that makes attribution difficult.</p></div>
-    <div class="feature"><div class="ic">2</div><h4>Proxy Powers</h4><p>Ransomware-as-a-service (RaaS) groups can target government targets with denial of official contact.</p></div>
-    <div class="feature"><div class="ic">3</div><h4>Economic pressure</h4><p>The shutdown of fuel, healthcare and logistics would cause panic and economic damage to society.</p></div>
-    <div class="feature"><div class="ic">4</div><h4>Parallel stroke</h4><p>Encryption is executed on hundreds of servers simultaneously, so there's very little time to stop it once it has been detected.</p></div>
+    <div class="feature"><div class="ic">1</div><h4>Disguise</h4><p>Sabotage is presented as “ordinary extortion” (NotPetya) — this makes attribution harder.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Proxy forces</h4><p>Ransomware-as-a-service (RaaS) groups may attack targets that suit a state's interests, while official links are denied.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Economic pressure</h4><p>A halt in fuel, healthcare or logistics causes panic in society and economic damage.</p></div>
+    <div class="feature"><div class="ic">4</div><h4>A parallel strike</h4><p>Encryption is launched on hundreds of servers at once, so very little time is left to stop it after detection.</p></div>
   </div>
 
-  <h3>Simulator: A worm is spreading Can you stop it?</h3>
-  <p>Below is a network of 160 computers with 4 departments (office, accounting, servers, OT) and the worm appears on one computer, and at each step every infected node <b>in parallel</b> Try to "silence" the NotPetya scenario by changing the cell share, segmentation and detection rate.</p>
+  <h3>Simulator: a worm in the network — can you stop it?</h3>
+  <p>Below is a network of 160 computers consisting of 4 departments (office, accounting, servers, OT). A worm appears on one computer, and at each step every infected node tries several neighbours <b>in parallel</b>. Change the patched fraction, segmentation and detection speed and try to “calm down” the NotPetya scenario.</p>
   <div class="card" id="m04-net">
     <style>
       #m04-net .m04-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px;margin-bottom:10px}
@@ -833,19 +833,19 @@ print("Soni:", len(korilgan))
     </style>
     <h4 style="margin-top:0">:ik-tarmoq: Worm spread simulator</h4>
     <div class="m04-ctl">
-      <div><label>Closed computers: <span class="m04-v m04-pv">30%</span></label><input type="range" class="m04-p" min="0" max="95" value="30" aria-label="Share of Jam"></div>
-      <div><label>Number of scans per step: <span class="m04-v m04-kv">3</span></label><input type="range" class="m04-k" min="1" max="6" value="3" aria-label="Number of scans"></div>
-      <div><label>Stage of SOC detection and isolation: <span class="m04-v m04-dv">not available</span></label><input type="range" class="m04-d" min="0" max="10" value="0" aria-label="Stage of detection"></div>
+      <div><label>Patched computers: <span class="m04-v m04-pv">30%</span></label><input type="range" class="m04-p" min="0" max="95" value="30" aria-label="Patched fraction"></div>
+      <div><label>Scans per step: <span class="m04-v m04-kv">3</span></label><input type="range" class="m04-k" min="1" max="6" value="3" aria-label="Number of scans"></div>
+      <div><label>SOC detection and isolation step: <span class="m04-v m04-dv">none</span></label><input type="range" class="m04-d" min="0" max="10" value="0" aria-label="Detection step"></div>
       <div style="display:flex;flex-direction:column;gap:6px;justify-content:center">
-        <label class="m04-chk"><input type="checkbox" class="m04-seg"> Network segmentation (filter between sections)</label>
-        <label class="m04-chk"><input type="checkbox" class="m04-ks"> Kill switch (similar to WannaCry)</label>
+        <label class="m04-chk"><input type="checkbox" class="m04-seg"> Network segmentation (filtering between departments)</label>
+        <label class="m04-chk"><input type="checkbox" class="m04-ks"> “Kill switch” (as in WannaCry)</label>
       </div>
     </div>
     <canvas class="m04-cv" width="640" height="320"></canvas>
-    <div class="m04-lg"><span><i style="background:#2A3B42"></i>clean</span><span><i style="background:#22E3A0"></i>folded</span><span><i style="background:#FB7185"></i>damaged</span><span><i style="background:#FBBF24"></i>isolated</span></div>
+    <div class="m04-lg"><span><i style="background:#2A3B42"></i>clean</span><span><i style="background:#22E3A0"></i>patched</span><span><i style="background:#FB7185"></i>infected</span><span><i style="background:#FBBF24"></i>isolated</span></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary m04-run" type="button">:ik-ijro: Start the attack</button><button class="btn sm m04-reset" type="button">:ik-takror: Again</button></div>
-    <div class="m04-st"><div>Step by step<b class="m04-s1">0</b></div><div>Damaged<b class="m04-s2">0</b></div><div>OT is infected<b class="m04-s3">0</b></div><div>Protected<b class="m04-s4">0</b></div></div>
-    <div class="m04-msg">Select the settings and click Start Attack.</div>
+    <div class="m04-st"><div>Step<b class="m04-s1">0</b></div><div>Infected<b class="m04-s2">0</b></div><div>OT infected<b class="m04-s3">0</b></div><div>Protected<b class="m04-s4">0</b></div></div>
+    <div class="m04-msg">Choose the parameters and press “Start the attack”.</div>
   </div>
   <script>
   (function(){
@@ -897,9 +897,9 @@ print("Soni:", len(korilgan))
    {"t":"Tez aniqlash","task":"<p>Set the SOC isolation step to 3.</p>","predict":{"q":"Natija?","o":["The damage will be much smaller","Nothing changes","Zararlanganlar ko‘payadi","The worm is instantly eliminated, and no one gets infected."],"a":0},"result":"The damage will be small, but it's not zero.","why":"The worm spreads exponentially: each delayed step multiplies the damage, which is why it's important for SIEM to analyze parallel logs in real time."}]
   </script></div>
 
-  <h3>DDoS: distributed response to a distributed attack</h3>
-  <p>In a DDoS attack, the attack traffic is routed through multiple sensors in the region (CDN nodes, perimeter routers), and each sensor collects its own logs, which are then sent to a central hub for analysis. <b>is combined</b> And this is map-reduce: sensors map, center reduce.</p>
-  <div class="w-py" id="py-2" data-title="Task: DDoS sources from sensor logs" data-stdin="1000\n6\n10.0.0.5 600\n10.0.0.7 120\n10.0.0.5 500\n10.0.0.9 999\n10.0.0.9 1\n10.0.0.7 30" data-rows="18" data-desc="Row 1 boundary T, row 2 number of entries n followed by a sequence of n ip requests (from different sensors, one IP may come multiple times). Count the total request for each IP. Subtract all IPs that have ≥ T in decreasing order from the total (IP alphabet if equal) as ip sum. If no such IP exists No attack detected.">
+  <h3>DDoS: a distributed response to a distributed attack</h3>
+  <p>During a DDoS the attack traffic passes through sensors in many regions (CDN nodes, edge routers). Each sensor collects its own log, then at the centre they are <b>merged</b> and the sources to be blocked are identified. This is map-reduce too: the sensors are map, the centre is reduce.</p>
+  <div class="w-py" id="py-2" data-title="Task: DDoS sources from sensor logs" data-stdin="1000\n6\n10.0.0.5 600\n10.0.0.7 120\n10.0.0.5 500\n10.0.0.9 999\n10.0.0.9 1\n10.0.0.7 30" data-rows="18" data-desc="Line 1 is the threshold T, line 2 the number of records n, followed by n lines «ip so‘rovlar» (from different sensors; one IP may appear several times). Calculate the total number of requests for each IP. Print the IPs whose total is ≥ T in descending order of total (ties broken alphabetically by IP) in the form «ip jami». If there is no such IP, print «Hujum aniqlanmadi».">
   <script type="text/plain" class="kod">
 T = int(input())
 n = int(input())
@@ -925,43 +925,43 @@ for s, ip in hujum:
   </script></div>
 </section>
 
-<section class="sec" data-toc="Reducing the Risk" data-sub="Topic 4.4">
-  <h2>Reducing the risk of cyber warfare and improving cybersecurity measures of the state and organizations</h2>
-  <p class="lead-p">There is no single "shield" against cybercrime. The shield is built on three levels: state, sector and individual organization.</p>
+<section class="sec" data-toc="Reducing the risk" data-sub="Topic 4.4">
+  <h2>Reducing the risk of cyber warfare and improving the cybersecurity measures of states and organisations</h2>
+  <p class="lead-p">There is no single “shield” against cyber warfare. Protection is built at three levels: the state, the network (sector) and the individual organisation.</p>
 
-  <h3>Measures at the State Level</h3>
+  <h3>State-level measures</h3>
   <ul>
-    <li><b>The Law</b> In Uzbekistan, the Law on Cybersecurity was adopted in 2022, which defines state policy in the field of cybersecurity, authorized body, rights and obligations of cybersecurity subjects, as well as requirements for protecting critical information infrastructure objects.</li>
-    <li><b>The national CERT/CSIRT</b> Computer incident response center: to provide alerts, share threat information and coordinate incidents.</li>
-    <li><b>Registry and requirements of critical infrastructure</b> which objects are important, for whom mandatory protection, audit and incident reporting is required.</li>
-    <li><b>Exercises and personnel</b> national and international cyber exercises, training of specialists.</li>
-    <li><b>The international cooperation</b> sharing of threat intelligence, cross-border investigation.</li>
+    <li><b>Legislation</b> — in 2022 Uzbekistan adopted the Law “On Cybersecurity”. It defines state policy in the field of cybersecurity, the authorised body, the rights and obligations of the subjects of cybersecurity and the requirements for protecting critical information infrastructure facilities.</li>
+    <li><b>National CERT/CSIRT</b> — a computer incident response centre: warnings, threat information sharing, incident coordination.</li>
+    <li><b>Critical infrastructure register and requirements</b> — which facilities are critical, mandatory protection for them, audits and the procedure for reporting incidents.</li>
+    <li><b>Exercises and personnel</b> — national and international cyber exercises, training specialists.</li>
+    <li><b>International cooperation</b> — threat intelligence sharing, cross-border investigations.</li>
   </ul>
 
-  <h3>At the organizational level , this includes: NIST Cybersecurity Framework</h3>
-  <p>The framework, developed by the US National Institute of Standards and Technology (NIST), is widely used around the world. Its version 2.0 (2024) includes six features:</p>
-  <div class="table-wrap"><div class="cap">Table 4.4 NIST CSF 2.0 features and examples in the context of cyberwarfare</div>
-  <table><thead><tr><th>Function</th><th>Description</th><th>Example</th></tr></thead><tbody>
-    <tr><td>Govern (Administration) is</td><td>Strategy, roles, policies and supply chain risk</td><td>Appointment of a cyber-threat owner at the leadership level</td></tr>
-    <tr><td>Identify (Identifying)</td><td>List of assets, risks and liabilities</td><td>Inventory of all OT devices and remote access points</td></tr>
-    <tr><td>Protect (Protect)</td><td>Access control, training and data protection</td><td>MFA, IT/OT segmentation in all remote access</td></tr>
-    <tr><td>Detect (Search)</td><td>Monitoring and detection of anomalies</td><td>SIEM, IDS in OT traffic and 24/7 SOC</td></tr>
-    <tr><td>Reply to</td><td>The event management, communication and analysis</td><td>Ransomware ready playbook</td></tr>
-    <tr><td>Recover (Recovery)</td><td>Recovery plan and conclusions</td><td>Offline recovery from backups, manual mode drill</td></tr>
+  <h3>At the organisation level: the NIST Cybersecurity Framework</h3>
+  <p>The framework developed by the US National Institute of Standards and Technology (NIST) is widely used around the world. Its version 2.0 (2024) consists of six functions:</p>
+  <div class="table-wrap"><div class="cap">Table 4.4. NIST CSF 2.0 functions and examples in the context of cyber warfare</div>
+  <table><thead><tr><th>Function</th><th>Contents</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Govern</td><td>Strategy, roles, policies, supply chain risk</td><td>An owner of cyber risk is appointed at management level</td></tr>
+    <tr><td>Identify</td><td>Inventory of assets, risks and dependencies</td><td>An inventory of all OT devices and remote access points</td></tr>
+    <tr><td>Protect</td><td>Access control, training, data protection</td><td>MFA for all remote access, IT/OT segmentation</td></tr>
+    <tr><td>Detect</td><td>Monitoring, anomaly detection</td><td>SIEM, IDS on OT traffic, a 24/7 SOC</td></tr>
+    <tr><td>Respond</td><td>Incident management, communication, analysis</td><td>A ready action plan (playbook) for ransomware</td></tr>
+    <tr><td>Recover</td><td>Recovery plan, lessons learned</td><td>Restoring from offline backups, drills in manual control mode</td></tr>
   </tbody></table></div>
-  <div class="w-match" data-title="Which NIST function does the chord belong to?"><script type="application/json">
+  <div class="w-match" data-title="Which NIST function does the measure belong to?"><script type="application/json">
   [["List all PLCs and SCADA servers","Identify"],["Implementing MFA when logging into a VPN","Protect"],["Tracking unusual Modbus commands on the OT network with IDS","Detect"],["Disconnect the segment when ransomware is detected","Respond"],["Restore and practice servers from offline backup","Recover"],["Approval of the Cybersecurity Policy and Responsible Leader","Govern"]]
   </script></div>
 
   <h3>Modern approaches</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">:ik-qulf: Zero Trust</h4><p>Don't trust anyone automatically, always verify: A user on the network is also authenticated and authorized with each request.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-globus: Threat intelligence sharing</h4><p>Malicious IPs, domains and IoCs found in one organization are quickly disseminated to others protection also becomes distributed.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-baza: Big data analysis</h4><p>SIEM and EDR systems process billions of transactions per day in parallel across distributed clusters (such as Apache Kafka streams, tools like Spark).</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-takror: Exercises and recovery</h4><p>It's not a matter of if, but when an attack occurs; systematically testing your recovery plan is the key to survival in cyber warfare.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qulf: Zero Trust</h4><p>“Never trust automatically, always verify”: even a user inside the network is authenticated and authorised for every request. It makes “running across a flat network”, as NotPetya did, harder.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-globus: Threat intelligence sharing</h4><p>Malicious IPs, domains and file hashes (IoCs) found in one organisation are quickly shared with others — the defence too becomes a distributed network.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-baza: Big data analysis</h4><p>SIEM and EDR systems process billions of events a day in parallel on distributed clusters (for example, Apache Kafka streams and tools such as Spark).</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-takror: Exercises and recovery</h4><p>An attack is a question of “when”, not “if”. Regularly testing the recovery plan is the guarantee of survival in conditions of cyber warfare.</p></div>
   </div>
 
-  <div class="w-py" id="py-3" data-title="Distributed SIEM: correlation of warnings" data-desc="Events from three different endpoints are combined into one table. If the same IP address is acting suspiciously on multiple nodes, it will generate a correlation alert. Try changing CHED to 3. 10.1.1.4 Why did you receive an alert? What additional information would the analyst ask for?">
+  <div class="w-py" id="py-3" data-title="Distributed SIEM: correlating alerts" data-desc="Events from three different nodes are merged into one table. If the same IP behaves suspiciously on several nodes, a correlation alert is raised. Try changing CHEGARA to 3. Why did 10.1.1.4 get an alert — could it be a false positive, or is it an attacker who logged in via VPN and wrote to OT? What additional information would an analyst ask for?">
   <script type="text/plain" class="kod">
 tugunlar = {
     "vpn-gw":    ["185.0.2.10 login_fail", "185.0.2.10 login_fail", "10.1.1.4 login_ok"],
@@ -994,24 +994,24 @@ for ip, iz in sorted(ip_tugun.items()):
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Misconception</th><th>Why is it wrong?</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Any major attack Cyber warfare</td><td>Many of the major attacks are purely criminal, for money.</td><td>Analyze the actor, goal and consequence; be careful with attribution</td></tr>
-    <tr><td>Isolated (air gap) network is not broken</td><td>Stuxnet is logged in via USB</td><td>Control of receiving carriers, OT monitoring</td></tr>
-    <tr><td>NotPetya is a simple ransomware</td><td>Payment information not returned; currently wiper</td><td>The only reliable way to restore data Offline backup</td></tr>
-    <tr><td>Can be patched as IT</td><td>Stopping the process is risky and expensive</td><td>Compensating measures: segmentation, monitoring and planned technical windows</td></tr>
-    <tr><td>A single VPN password is a small problem</td><td>Colonial Pipeline was launched using a non-MFA account</td><td>Delete MFA, unused accounts for all remote logins</td></tr>
-    <tr><td>We will stop DDoS attacks with a single powerful server</td><td>Distributed attack exceeds the capacity of a single point</td><td>Distributed protection: CDN, anycast, provider filter</td></tr>
+    <tr><td>“Every large attack is cyber warfare”</td><td>Many major attacks are purely criminal, for money</td><td>Analyse the actor, goal and consequences; be careful with attribution</td></tr>
+    <tr><td>“An isolated (air gap) network cannot be hacked”</td><td>Stuxnet got in via USB</td><td>Control of removable media, OT monitoring</td></tr>
+    <tr><td>“NotPetya is ordinary ransomware”</td><td>Paying did not bring the data back; in practice it was a wiper</td><td>The only reliable way to get the data back is an offline backup</td></tr>
+    <tr><td>“OT can be patched like IT”</td><td>Stopping the process is dangerous and expensive</td><td>Compensating measures: segmentation, monitoring, planned maintenance windows</td></tr>
+    <tr><td>“One VPN password is a minor matter”</td><td>Colonial Pipeline started precisely with an account without MFA</td><td>MFA for all remote access, disabling unused accounts</td></tr>
+    <tr><td>“We will repel a DDoS with one powerful server”</td><td>A distributed attack exceeds the capacity of a single point</td><td>Distributed defence: CDN, anycast, filtering together with the provider</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>Cyberwarfare the use of cyber means by a state (or its proxy) for political/military purposes; there is no strict international definition.</li>
-    <li>The reasons: digital addiction, affordability, the possibility of denial, distance and speed.</li>
-    <li>Kill Chain: intelligence → weapons → delivery → exploitation → installation → C2 → target.</li>
-    <li>Availability and physical security are primary in IT; sectors depend on the cascade effect.</li>
-    <li>Examples: Stuxnet not enough air; WannaCry patch; NotPetya supply chain and segmentation; Colonial MFA.</li>
-    <li>This is the case for many of these tools, such as Defense: Law and CERT, NIST CSF (Govern, Identify, Protect, Detect, Respond, Recover), Zero Trust, parallel SIEM analysis.</li>
+    <li>Cyber warfare is action by cyber means by a state (or a proxy) for political/military purposes; it has no strict international definition.</li>
+    <li>Causes: digital dependence, low cost, deniability, distance and speed.</li>
+    <li>Kill Chain: reconnaissance → weaponisation → delivery → exploitation → installation → C2 → objective.</li>
+    <li>In OT availability and physical safety come first; sectors are linked — cascading effects.</li>
+    <li>Lessons: Stuxnet — an air gap is not enough; WannaCry — patching; NotPetya — supply chain and segmentation; Colonial — MFA.</li>
+    <li>Protection: law and CERT, NIST CSF (Govern, Identify, Protect, Detect, Respond, Recover), Zero Trust, parallel SIEM analysis.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-uy:</span><b>At your home</b>Electricity, water and mobile communications are interdependent critical infrastructure. Behind each of them are SCADA systems and networks.</div>
@@ -1046,45 +1046,45 @@ for ip, iz in sorted(ip_tugun.items()):
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What do you mean by a riot, and is there a strict international definition?</summary><p>States or those acting on their behalf influence another state with cyber means for political/military purposes. There is no firmly agreed upon international definition; the Tallinn Manual is widely cited as an expert analysis.</p></details>
-    <details class="qa"><summary>Name the main reasons why a cyberattack occurs.</summary><p>The dependency of society on digital systems, the cheapness and asymmetry of attack, the denial due to attribution difficulty, distance and speed.</p></details>
-    <details class="qa"><summary>So what's the difference between cybercrime, cyberespionage, hacktivism and cyberwarfare?</summary><p>Motives include: money; classified information; ideological statement; strategic goal of the state (sabotage, pressure).</p></details>
-    <details class="qa"><summary>Describe the stages of a Cyber Kill Chain and explain its significance to the defender.</summary><p>Intelligence, armament, delivery, exploitation, installation, C2, achievement -- the sooner you cut that chain, the less damage.</p></details>
-    <details class="qa"><summary>Why are OT systems harder to protect than IT?</summary><p>Long service life, need to stop the process for patching, legacy protocols without authentication, availability and physical security prioritization.</p></details>
-    <details class="qa"><summary>What is the cascade effect?</summary><p>The failure of one sector is the shutdown of all sectors that depend on it: energy → water pumps, communications, hospitals, payment systems.</p></details>
-    <details class="qa"><summary>What are the lessons from Stuxnet and Ukraine 2015?</summary><p>Airborne is not an absolute defense, and a cyberattack can affect physical hardware; IT/OT segmentation, MFA in remote access, and manual control plan are required.</p></details>
-    <details class="qa"><summary>What role can ransomware play in cyberwarfare?</summary><p>Masking sabotage (NotPetya), denied pressure through proxy groups, and economic-social harm by interrupting essential services.</p></details>
-    <details class="qa"><summary>What are the state-level measures to mitigate cyberwarfare risk?</summary><p>This includes legislation (Uzbekistan's Cybersecurity Act of 2022), national CERT, critical infrastructure requirements and audits, exercises, personnel, international cooperation.</p></details>
-    <details class="qa"><summary>How can parallel and distributed computing be used to fight cyberwarfare?</summary><p>Parallel analysis of distributed sensors and SIEM logs, distributed DDoS filtering, parallel modeling of cascade scenarios in a cluster, rapid sharing of threat intelligence.</p></details>
+    <details class="qa"><summary>What do you understand by cyber warfare, and is there a strict international definition of it?</summary><p>The action of states, or of those acting on their behalf, against another state by cyber means for political/military purposes. There is no strictly agreed international definition; the Tallinn Manual is widely cited as an expert analysis.</p></details>
+    <details class="qa"><summary>List the main causes of cyber warfare.</summary><p>Society's dependence on digital systems, the low cost and asymmetry of attack, deniability due to the difficulty of attribution, distance and speed.</p></details>
+    <details class="qa"><summary>How do cybercrime, cyber espionage, hacktivism and cyber warfare differ?</summary><p>By motive: money; secret information; an ideological statement; a state's strategic goal (sabotage, pressure).</p></details>
+    <details class="qa"><summary>Name the stages of the Cyber Kill Chain and explain its importance for the defender.</summary><p>Reconnaissance, weaponisation, delivery, exploitation, installation, C2, actions on objectives. The earlier you break the chain, the less the damage.</p></details>
+    <details class="qa"><summary>Why is protecting OT systems harder than protecting IT?</summary><p>Long service life, the need to stop the process in order to patch, old protocols without authentication, priority of availability and physical safety.</p></details>
+    <details class="qa"><summary>What is a cascading effect? Give an example.</summary><p>The failure of one sector halting other sectors that depend on it: energy → water pumps, communications, hospitals, payment systems.</p></details>
+    <details class="qa"><summary>What lessons can be drawn from the Stuxnet and Ukraine 2015 cases?</summary><p>An air gap is not absolute protection and a cyberattack can affect physical equipment; IT/OT segmentation, MFA for remote access and a manual control plan are necessary.</p></details>
+    <details class="qa"><summary>What role can ransomware play in cyber warfare?</summary><p>Disguising sabotage (NotPetya), deniable pressure through proxy groups, causing economic and social damage by halting essential services.</p></details>
+    <details class="qa"><summary>What are the state-level measures for reducing the risk of cyber warfare?</summary><p>Legislation (the 2022 Law “On Cybersecurity” in Uzbekistan), a national CERT, critical infrastructure requirements and audits, exercises, personnel, international cooperation.</p></details>
+    <details class="qa"><summary>How are parallel and distributed computing used in countering cyber warfare?</summary><p>Parallel analysis of logs from distributed sensors and SIEM, distributed DDoS filtering, parallel modelling of cascade scenarios on a cluster, rapid sharing of threat intelligence.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program (8 hours): <b>Parallel and distributed processing of large volumes of security data</b>.</p>
-  <p>In conjunction with this paper, do the following: (1) write a brief open-source analysis of your scenario or situation (in Kill Chain phases; cite sources, get numbers only from reliable sources); (2) justify which logs are needed to identify such an attack and their approximate size. (3) Draw a parallel processing scheme for logs (sensors → queue → parallel workers → correlation → SOC); (4) extend the DDoS or SIEM correlation program in your classroom to fit your scenario.</p>
-  <div class="w-variant" data-title="Individual assignment: situation or scenario"><script type="application/json">
+  <p>Independent study topic from the course syllabus (8 hours): <b>“Parallel and distributed processing of large volumes of security data”</b>.</p>
+  <p>Complete it in connection with this lecture: for the case or scenario in your variant, (1) write a short analysis based on open sources (by Kill Chain stages; cite your sources and take figures only from reliable ones); (2) justify which logs are needed to detect such an attack and their approximate volume; (3) draw a scheme for processing the logs in parallel (sensors → queue → parallel workers → correlation → SOC); (4) extend the DDoS or SIEM correlation program from the lesson to fit your scenario.</p>
+  <div class="w-variant" data-title="Individual assignment: a case or scenario"><script type="application/json">
   ["Estonia 2007: DDoS attacks on government sites","Stuxnet: a cyberweapon that targets the OT","Energy of Ukraine 2015: switching off via SCADA","WannaCry 2017: the ransomware worm and health","NotPetya 2017: supply chain wiper","Colonial Pipeline 2021: VPN password and fuel supply","Conditional scenario: a ransomware attack on the provincial water supply company","Conditional scenario: DDoS and phishing attacks on airport check-in system","Conditional scenario: an OT attack on the city ' s subway signaling system","Conditional scenario: credential stuffing distributed to a bank payment system","Conditional scenario: Supply chain attack on a telecom operator","Conditional scenario: attack on medical image servers in the hospital network"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Analysis of Kill Chain, facts confirmed by sources</td><td>1,5</td></tr>
-    <tr><td>Required logs and their size based</td><td>1</td></tr>
-    <tr><td>The parallel processing scheme is correct and understandable</td><td>1,5</td></tr>
-    <tr><td>The extension works and is annotated</td><td>1</td></tr>
+    <tr><td>Kill Chain analysis with facts supported by sources</td><td>1,5</td></tr>
+    <tr><td>The required logs and their volume are justified</td><td>1</td></tr>
+    <tr><td>The parallel processing scheme is correct and clear</td><td>1,5</td></tr>
+    <tr><td>The program extension works and is explained</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Go to</b>Strategically targeted state-level cyberattacks; blurred boundaries with crime, espionage and hacking.</div>
-    <div><b>Reasons</b>Digital addiction, affordability, the possibility of denial, distance and speed.</div>
-    <div><b>Kill Chain</b>The seven-step chain is to be untied as soon as possible.</div>
-    <div><b>The infrastructure</b>In IT, presence comes first; the sectors are interconnected, and influence cascades.</div>
-    <div><b>Conditions</b>Stuxnet, Ukraine 2015, WannaCry, NotPetya, Colonial Pipeline Lessons learned from patching, segmentation, MFA, and supply chain.</div>
-    <div><b>Protecting</b>The law and CERT, NIST CSF 2.0, Zero Trust, offline backup and drills.</div>
-    <div><b>Parallels</b>A worm and a botnet attack in parallel The answer should be both distributed sensors and parallel SIEM analysis.</div>
+    <div><b>Cyber warfare</b>State-level cyber action with a strategic goal; the boundary with crime, espionage and hacktivism is blurred.</div>
+    <div><b>Causes</b>Digital dependence, low cost, deniability, distance and speed.</div>
+    <div><b>Kill Chain</b>Seven stages — break the chain as early as possible.</div>
+    <div><b>Infrastructure</b>In OT availability comes first; sectors are linked and the impact spreads in cascades.</div>
+    <div><b>Cases</b>Stuxnet, Ukraine 2015, WannaCry, NotPetya, Colonial Pipeline — lessons on patching, segmentation, MFA and the supply chain.</div>
+    <div><b>Protection</b>Law and CERT, NIST CSF 2.0, Zero Trust, offline backups and exercises.</div>
+    <div><b>Parallelism</b>Worms and botnets attack in parallel — the response must likewise be distributed sensors and parallel SIEM analysis.</div>
   </div>
 </section>
 <section class="final" id="natija">

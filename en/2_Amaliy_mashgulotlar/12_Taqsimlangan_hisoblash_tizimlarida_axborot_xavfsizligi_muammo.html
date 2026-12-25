@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "pth", "title": "Information security problems in distributed computing systems. Analyzing the security architecture of a distributed computing system. Identifying problems related to confidentiality, integrity and availability in the system. Analyzing authentication, session management and access control mechanisms. Developing practical solutions to reduce the identified security problems", "lead": "Today you are the security auditor of “UniNet”, a fictional university distributed system with servers in three buildings. You will analyse the architecture by attack paths, identify confidentiality, integrity and availability problems, find stolen sessions in session logs, check role-based access control and draw up a plan that closes the most problems with the fewest measures. In the boss level you split session logs among several workers and analyse them map-reduce style.", "duration": "2 academic hours (80 minutes)", "goals": ["analyze the distributed system architecture in terms of components, trust limits and attack pathways", "you can find the shortest attack path in a graph-like architecture", "You can classify events by privacy, integrity and presence violations and calculate whether there are consecutive or parallel linked components", "You can detect stolen sessions from session logs and check for RBAC-based access requests", "You can choose a set of measures to reduce the identified problems in a greedy way", "You can map-reduce the logs and analyze them in parallel."], "plan": ["Information security problems in distributed computing systems", "Analyzing the security architecture of a distributed computing system", "Identify issues related to privacy, integrity and availability in the system", "Analyzing authentication, session management and access control mechanisms", "Developing practical solutions to mitigate identified security problems"], "file": "12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "pth", "title": "Information security problems in distributed computing systems. Analyzing the security architecture of a distributed computing system. Identifying problems related to confidentiality, integrity and availability in the system. Analyzing authentication, session management and access control mechanisms. Developing practical solutions to reduce the identified security problems", "lead": "Today you are the security auditor of “UniNet”, a fictional university distributed system with servers in three buildings. You will analyse the architecture by attack paths, identify confidentiality, integrity and availability problems, find stolen sessions in session logs, check role-based access control and draw up a plan that closes the most problems with the fewest measures. In the boss level you split session logs among several workers and analyse them map-reduce style.", "duration": "2 academic hours (80 minutes)", "goals": ["analyse the architecture of a distributed system in terms of components, trust boundaries and attack paths", "use a program to find the shortest attack path in an architecture represented as a graph", "classify events as breaches of confidentiality, integrity or availability and calculate the availability of components connected in series and in parallel", "detect stolen sessions from session logs and check access requests against RBAC", "choose a set of measures to reduce the problems found using a greedy method", "split logs into chunks and analyse them in parallel with map-reduce"], "plan": ["Information security problems in distributed computing systems", "To analyse the security architecture of a distributed computing system", "To identify problems in the system related to confidentiality, integrity and availability", "To analyse the mechanisms of authentication, session management and access control", "To develop practical solutions that reduce the security problems found"], "file": "12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">12</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>analyze the distributed system architecture in terms of components, trust limits and attack pathways</li><li>you can find the shortest attack path in a graph-like architecture</li><li>You can classify events by privacy, integrity and presence violations and calculate whether there are consecutive or parallel linked components</li><li>You can detect stolen sessions from session logs and check for RBAC-based access requests</li><li>You can choose a set of measures to reduce the identified problems in a greedy way</li><li>You can map-reduce the logs and analyze them in parallel.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Information security problems in distributed computing systems</li><li>Analyzing the security architecture of a distributed computing system</li><li>Identify issues related to privacy, integrity and availability in the system</li><li>Analyzing authentication, session management and access control mechanisms</li><li>Developing practical solutions to mitigate identified security problems</li></ol></div></div><div class="pyto"><p>The golden rule of the auditor is: <b>Think like an attacker, write like a defender</b>First, ask "What is the best path from the Internet to a database?" and then cross each path at its cheapest point.</p></div></section>
-<div class="hook"><b class="q">The attacker only needs to find one door, and the defender must know all of them.</b><p>The university system is not just a website: it's a student portal, an appraisal service, a file repository, an authentication server, a VPN for administrators -- and all of these are running on servers in three different buildings that communicate with each other over the network. Today we find, measure and close them in a precise system.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>analyse the architecture of a distributed system in terms of components, trust boundaries and attack paths</li><li>use a program to find the shortest attack path in an architecture represented as a graph</li><li>classify events as breaches of confidentiality, integrity or availability and calculate the availability of components connected in series and in parallel</li><li>detect stolen sessions from session logs and check access requests against RBAC</li><li>choose a set of measures to reduce the problems found using a greedy method</li><li>split logs into chunks and analyse them in parallel with map-reduce</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Information security problems in distributed computing systems</li><li>To analyse the security architecture of a distributed computing system</li><li>To identify problems in the system related to confidentiality, integrity and availability</li><li>To analyse the mechanisms of authentication, session management and access control</li><li>To develop practical solutions that reduce the security problems found</li></ol></div></div><div class="pyto"><p>The auditor’s golden rule: <b>think like an attacker, write like a defender</b>. First ask “Which path leads from the Internet to the database?”, then cut every path at its cheapest point.</p></div></section>
+<div class="hook"><b class="q">An attacker only needs to find one door. A defender must know all of them. Have you counted yours?</b><p>A university system is not “just a website”: a student portal, a grades service, a file store, an authentication server, a VPN for administrators — and all of this runs on servers in three different buildings, “talking” to each other over the network. In Lecture 8 we looked at the problems of distributed systems in theory. Today we find them in a concrete system, measure them and close them.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -663,18 +663,18 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Topic 12.1">
   <h2>Information security problems in distributed computing systems</h2>
-  <p class="lead-p">In paper 8, we'll put together a set of formulas and rules for practice.</p>
-  <div class="table-wrap"><div class="cap">Table 12.1 . Formulas and rules for the practice</div>
-  <table><thead><tr><th>Subject</th><th>Rule / formula</th><th>Example</th></tr></thead><tbody>
-    <tr><td>Sequential components</td><td>A = A1 · A2 · ... · A<sub>and n</sub></td><td>0,99 · 0,99 · 0,99 ≈ 0,9703</td></tr>
-    <tr><td>Parallel replicas</td><td>A = 1 − (1 − a)<sup>and n</sup></td><td>2 copies of 99%: 1 - 0.012 = 99.99%</td></tr>
+  <p class="lead-p">Let us gather in one place the formulas and rules from Lecture 8 that are needed for practical work.</p>
+  <div class="table-wrap"><div class="cap">Table 12.1. Formulas and rules for the practical</div>
+  <table><thead><tr><th>Theme</th><th>Rule / formula</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Components in series</td><td>A = A₁ · A₂ · … · A<sub>n</sub></td><td>0,99 · 0,99 · 0,99 ≈ 0,9703</td></tr>
+    <tr><td>Parallel replicas</td><td>A = 1 − (1 − a)<sup>n</sup></td><td>2 replicas at 99%: 1 − 0.01² = 99.99%</td></tr>
     <tr><td>Annual downtime</td><td>(1 − A) × 525,600 minutes</td><td>99.9% → ≈ 525.6 minutes (≈ 8.8 hours)</td></tr>
-    <tr><td>The Quorum</td><td>R + W &gt; N consistent reading</td><td>N = 3: W = 2 , R = 2</td></tr>
-    <tr><td>Byzantine Resilience</td><td>n ≥ 3f + 1</td><td>f = 1 → 4 nodes</td></tr>
-    <tr><td>Allocated rate limit</td><td>Local counter: K × L of attempts</td><td>4 knots × 5 = 20 attempts</td></tr>
+    <tr><td>Quorum</td><td>R + W &gt; N — consistent reads</td><td>N = 3: W = 2, R = 2</td></tr>
+    <tr><td>Byzantine fault tolerance</td><td>n ≥ 3f + 1</td><td>f = 1 → 4 nodes</td></tr>
+    <tr><td>Distributed rate limit</td><td>Local counter: K × L attempts</td><td>4 nodes × 5 = 20 attempts</td></tr>
     <tr><td>Amdahl’s law</td><td>S(N) = 1 / ((1 − p) + p/N)</td><td>p = 0.95, N = 8 → ≈ 5.9 times</td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">System in operation (conditional)</span><p><b>The UniNet</b>There are three types of services: load balancer (LB) and API gateway; services LMS (student portal), Auth (login, tokens), File (task store), Valuations; database Students replicated in the three buildings; administrators access Admin panel via VPN. All services operate distributed across servers in the three buildings.</p></div>
+  <div class="callout info"><span class="ct">The system in this practical (hypothetical)</span><p><b>UniNet</b>: a load balancer (LB) and an API gateway; services — LMS (student portal), Auth (login, tokens), Files (assignment store), Grades; the “Students” database replicated across three buildings; administrators reach the Admin panel through a VPN. All services run distributed across servers in the three buildings.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"If two 99%-available components are connected sequentially, the total availability is greater than 99%.","a":false,"e":"Ketma-ket: 0,99 · 0,99 = 0,9801 — pasayadi."},
    {"s":"If two 99% replicas are running in parallel, the availability is 99.99% (in independent failures).","a":true,"e":"1 − 0,01 · 0,01 = 0,9999."},
@@ -683,20 +683,20 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Analysis of the architecture" data-sub="Topic 12.2">
-  <h2>Analyzing the security architecture of a distributed computing system</h2>
-  <p class="lead-p">Architectural analysis is about looking at a system through the eyes of an attacker: where they're coming from, where they're going to go, what they'll end up doing.</p>
+<section class="sec" data-toc="Architecture analysis" data-sub="Topic 12.2">
+  <h2>To analyse the security architecture of a distributed computing system</h2>
+  <p class="lead-p">Architecture analysis means seeing the system through an attacker’s eyes: where they get in, where they move next and what they can reach.</p>
 
-  <h3>Example assignment. UniNet attack chart</h3>
+  <h3>Sample task. UniNet attack graph</h3>
   <ol class="steps">
-    <li><div class="st-title">Assets and access points</div><p>The most valuable asset is the student database (personal data, grades), access points: LB and VPN from the Internet.</p></li>
-    <li><div class="st-title">Components and transitions</div><p>Each A → B round: If A is broken, can the attacker move on to B? For example, a vulnerable plug-in in LMS takes over LMS; LMS uses a service token to contact the Valuation Service; and the Valuation Service connects with extensive privileges to the database.</p></li>
-    <li><div class="st-title">Counting paths</div><p>We find all the common paths from the Internet to the database (DFS) and determine the shortest one (BFS).</p></li>
-    <li><div class="st-title">Select intersection points</div><p>The edges where multiple paths cross are the most effective defensive positions. The goal: to cut off all paths with minimal effort.</p></li>
+    <li><div class="st-title">Assets and entry points</div><p>The most valuable asset is the “Students” database (personal data, grades). The entry points from the Internet are the LB and the VPN.</p></li>
+    <li><div class="st-title">Components and transitions</div><p>For every “A → B” edge: if A is compromised, can the attacker move on to B? For example, the LMS is taken over through a vulnerable plugin; with the LMS service token it calls the Grades service; the Grades service connects to the database with broad privileges.</p></li>
+    <li><div class="st-title">Enumerating the paths</div><p>We find all simple paths from the Internet to the database (DFS) and determine the shortest one (BFS).</p></li>
+    <li><div class="st-title">Choosing the cut points</div><p>Edges that several paths pass through are the most effective places to defend. The goal: cut all the paths with few measures.</p></li>
   </ol>
 
-  <h3>Interactive: researcher of attack paths</h3>
-  <p>In the graph, each edge is a path that an attacker can take; in parentheses, it's the measure of closure. Turn on the arrows and see how many steps are left from Internet to Students DB. <b>The task:</b> Block all roads with the least amount of effort.</p>
+  <h3>Interactive: attack path explorer</h3>
+  <p>Each edge in the graph is a move the attacker can make; in brackets is the measure that closes it. Switch measures on and watch how many paths remain from the Internet to the “Students DB”. <b>Task:</b> close all the paths with as few measures as possible.</p>
   <div class="card" id="a12-ap">
     <style>
       #a12-ap .a12-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -707,7 +707,7 @@ code{color:var(--accent)}
     </style>
     <h4 style="margin-top:0">:ik-xarita: UniNet: Internet → Student DB</h4>
     <div class="a12-g">
-      <svg class="a12-svg" viewBox="0 0 680 280" role="img" aria-label="Graph of a UniNet attack"></svg>
+      <svg class="a12-svg" viewBox="0 0 680 280" role="img" aria-label="UniNet attack graph"></svg>
       <div><div class="a12-c"></div></div>
     </div>
     <div class="a12-out" aria-live="polite"></div>
@@ -741,17 +741,17 @@ code{color:var(--accent)}
     draw();
   })();
   </script>
-  <div class="w-trials" data-title="Experiment on a graph"><script type="application/json">
+  <div class="w-trials" data-title="Experiment with the graph"><script type="application/json">
   [{"t":"Chuqur himoya","task":"<p>Enable only Segmentation and Minimum Rights.</p>","predict":{"q":"How many roads are left?","o":["2 both via Admin","0 ta","6 ta","1 ta"],"a":0},"result":"There are 2 paths: VPN → Admin → DB and Gateway → Auth → Admin → DB.","why":"Internal measures cut off access to the database from services, but the administrator path legal Admin has direct access to the database."},
    {"t":"Minimal kesim","task":"<p>Delete all measures and try to close all paths with only 3 measures.</p>","predict":{"q":"Which triad works?","o":["Yamoq + students MFA + admin MFA","Segmentation + mTLS and KMS","mTLS + Minimal rights + KMS","Segmentation + Minimal right + fold"],"a":0},"result":"Yamoq, students of MFA and admin of MFA all road will be closed.","why":"All three measures <b>at the entrance</b>: each of these intersects the common edge of a group of paths. This is the minimum cross-section on the graph. But in real life, it's dangerous to rely solely on the boundary if one new vulnerability emerges, there will be no barrier inside. So border and internal measures are applied together (fortified protection)."}]
   </script></div>
 
   <h3>Independent tasks</h3>
-  <div class="w-match" data-title="1.Component and its safety role"><script type="application/json">
+  <div class="w-match" data-title="1. A component and its security role"><script type="application/json">
   [["Load balancing device (LB)","So‘rovlarni replikalarga taqsimlaydi; DDoS yukini yoyadi va sog‘ bo‘lmagan tugunni chetlatadi"],["API shlyuz","Single entry for external requests: authentication, rate limit and routing"],["Auth xizmati","Login, MFA, token allocation and cancellation"],["Service mesh (mTLS) is","Encrypts every connection between services and provides two-way authentication"],["KMS","Stores, rotates and logs encryption and signature keys"],["SIEM","Collects all node logs and correlates events"]]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="2 . The shortest path of attack (BFS)" data-stdin="7\ninternet lb\nlb gw\ngw lms\ngw auth\nlms db\nauth admin\nadmin db\ninternet db" data-rows="18" data-desc="Input: m (number of edges), m row a b (you can go from a to b), then start icon. Find the shortest path with BFS (neighbors appear in order of edge insertion). If found: route a -&gt; (b) the&gt; ... appears and Steps: k; if not found There is no path.">
+  <div class="w-py" id="py-1" data-title="2. Shortest attack path (BFS)" data-stdin="7\ninternet lb\nlb gw\ngw lms\ngw auth\nlms db\nauth admin\nadmin db\ninternet db" data-rows="18" data-desc="Input: m (the number of edges), m lines «a b» (a move from a to b is possible), then «boshlanish nishon». Find the shortest path with BFS (neighbours are visited in the order the edges were entered). If found, print the path in the form «a -&gt; b -&gt; …» and «Qadamlar: k»; if not found, «Yo‘l yo‘q».">
   <script type="text/plain" class="kod">
 from collections import deque
 m = int(input())
@@ -793,33 +793,33 @@ else:
     print(" -> ".join(yol))
     print("Qadamlar:", len(yol) - 1)
   </script></div>
-  <div class="callout note"><span class="ct">Related to parallel computing</span><p>In a real corporate network, an attack graph consists of tens of thousands of nodes and millions of nodes (such as user-group-computer relationships in Active Directory). <b>step by step</b> Each wave (nodes at the same distance) is examined simultaneously in multiple cores, and distributed graph analysis frameworks are based on this idea.</p></div>
+  <div class="callout note"><span class="ct">Connection with parallel computing</span><p>In a real corporate network an attack graph consists of tens of thousands of nodes and millions of edges (for example, the user–group–computer relationships in Active Directory). On such graphs BFS is parallelised <b>level by level</b>: the neighbours of each “wave” (nodes at the same distance) are checked simultaneously on many cores. Distributed graph analysis frameworks are built on exactly this idea.</p></div>
 </section>
 
-<section class="sec" data-toc="Identifying problems with the CIA" data-sub="Topic 12.3">
-  <h2>Identify issues related to privacy, integrity and availability in the system</h2>
-  <p class="lead-p">The first question for each identified problem is, what corner of the CIA does it violate? and the answer defines the type of tool: privacy encryption and access control, integrity signature, hashing, transaction, availability redundancy and load management.</p>
+<section class="sec" data-toc="Identifying CIA problems" data-sub="Topic 12.3">
+  <h2>To identify problems in the system related to confidentiality, integrity and availability</h2>
+  <p class="lead-p">The first question for every problem found: which corner of the CIA triad does it violate? The answer determines the type of measure: confidentiality — encryption and access control; integrity — signatures, hashes, transactions; availability — redundancy and load management.</p>
 
-  <h3>Sample assignment. CIA directory on UniNet</h3>
-  <div class="table-wrap"><div class="cap">Table 12.2 - Problems identified (example)</div>
-  <table><thead><tr><th>Problem</th><th>CIA</th><th>Distributed system specific</th></tr></thead><tbody>
-    <tr><td>The replication traffic of the DB between buildings is not encrypted</td><td>C from</td><td>Data is constantly moving between nodes</td></tr>
-    <tr><td>Backup of the file service with an open link</td><td>C from</td><td>Each replica and backup additional breaking point</td></tr>
-    <tr><td>If two teachers change their grades at the same time, one loses.</td><td>I to</td><td>Clash of parallel records (state of play)</td></tr>
-    <tr><td>Replicas are set to W = 1, R = 1</td><td>I to</td><td>Obsolete value is readable (R + W ≤ N)</td></tr>
-    <tr><td>The day of the test, LMS stopped Auth slowed down and all requests were queued</td><td>The</td><td>Cascading failure</td></tr>
-    <tr><td>All database replicas on the same building power grid</td><td>The</td><td>Correlated Failure</td></tr>
+  <h3>Sample task. CIA register for UniNet</h3>
+  <div class="table-wrap"><div class="cap">Table 12.2. Problems found (sample)</div>
+  <table><thead><tr><th>Problem</th><th>CIA</th><th>What makes it specific to distributed systems</th></tr></thead><tbody>
+    <tr><td>DB replication traffic between buildings is not encrypted</td><td>C from</td><td>Data is constantly on the move between nodes</td></tr>
+    <tr><td>A backup copy of the file service is available through an open link</td><td>C from</td><td>Every replica and backup is another potential leak point</td></tr>
+    <tr><td>If two teachers change a grade at the same time, one change is lost</td><td>I to</td><td>Conflicting concurrent writes (race condition)</td></tr>
+    <tr><td>The replicas are configured with W = 1, R = 1</td><td>I to</td><td>A stale grade may be read (R + W ≤ N)</td></tr>
+    <tr><td>On exam day the LMS stopped working — Auth slowed down and all requests got stuck in a queue</td><td>The</td><td>Cascading failure</td></tr>
+    <tr><td>All DB replicas are on the power grid of one building</td><td>The</td><td>Correlated failure</td></tr>
   </tbody></table></div>
 
   <h3>Independent tasks</h3>
-  <div class="w-quiz" data-title="3.What property is being violated?"><script type="application/json">
+  <div class="w-quiz" data-title="3. Which property is being violated?"><script type="application/json">
   [{"q":"Students' passwords, along with their hashes, are written to a log file and sent unencrypted to the central server.","o":["Maxfiylik","Yaxlitlik","Mavjudlik","Hech biri"],"a":0,"e":"Confidential information may appear unauthorized."},
    {"q":"The attacker altered the replication packets of prices in a channel between buildings, raising the price per student.","o":["Yaxlitlik","Maxfiylik","Mavjudlik","Hisobdorlik emas"],"a":0,"e":"Data has been modified without permission No MAC/signature."},
    {"q":"The botnet buried the login page in requests before the exam.","o":["Mavjudlik","Maxfiylik","Yaxlitlik","Autentiklik"],"a":0,"e":"DDoS is an attack on existence."},
    {"q":"The network split in two, the two buildings occupied the same room without knowing each other.","o":["Yaxlitlik (izchillik)","Maxfiylik","Faqat mavjudlik","Hech biri"],"a":0,"e":"During the split, two parts wrote opposite CAP lost consistency."}]
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="4 . Sequential and parallel availability" data-stdin="3\nLB 2 99.9\nIlova 3 99.0\nDB 2 99.5" data-rows="16" data-desc="Input: number of layers t, then t row number n a the layer contains n independent replicas, each with an %. Layer availability: 1 − (1 − a/100) n; the layers are consecutive. Name for each layer: X% (4 rooms), then Duration: Y% (4 rooms) and Stop time: Z minutes/year (1 room, based on 525600 minutes).">
+  <div class="w-py" id="py-2" data-title="4. Availability in series and in parallel" data-stdin="3\nLB 2 99.9\nIlova 3 99.0\nDB 2 99.5" data-rows="16" data-desc="Input: the number of layers t, then t lines «nom n a» — a layer has n independent replicas, each a% available. Layer availability: 1 − (1 − a/100)ⁿ; the layers are in series. For each layer print «nom: X%» (4 decimal places), then «Tizim: Y%» (4 decimal places) and «To‘xtash: Z daqiqa/yil» (1 decimal place, based on 525600 minutes).">
   <script type="text/plain" class="kod">
 t = int(input())
 A = 1.0
@@ -839,19 +839,19 @@ for _ in range(t):
 print(f"Tizim: {A * 100:.4f}%")
 print(f"To‘xtash: {(1 - A) * 525600:.1f} daqiqa/yil")
   </script></div>
-  <div class="callout warn"><span class="ct">Be careful</span><p>Replicas of formulas <b>independently</b> On UniNet, if two replicas of a database are in the same building, they will both be deleted and 99.9975% will remain on paper.</p></div>
+  <div class="callout warn"><span class="ct">Be careful</span><p>The formula assumes that replicas fail <b>independently</b>. If two DB replicas in UniNet sit in one building, they go down together and the “99.9975%” stays on paper. An auditor always asks: “What shared thing do these replicas depend on — power, network, software version, administrator?”</p></div>
 </section>
 
 <section class="sec" data-toc="Authentication and sessions" data-sub="Topic 12.4">
-  <h2>Analyzing authentication, session management and access control mechanisms</h2>
-  <p class="lead-p">The mechanisms look good on paper, but the truth is in the logs: who, from where, with what session, what was accessed.</p>
+  <h2>To analyse the mechanisms of authentication, session management and access control</h2>
+  <p class="lead-p">Mechanisms look good on paper. The truth is in the logs: who, from where, with which session, accessed what.</p>
 
-  <h3>Sample assignment: UniNet authentication audit</h3>
+  <h3>Sample task. UniNet authentication audit</h3>
   <ol class="steps">
-    <li><div class="st-title">Authentication</div><p>Requirements: login + password, no MFA; administrators: VPN + password. Inter-services: shared static API key (the same on all services!). Detection: an attacker who steals the service key from one service gains access to all of them.</p></li>
-    <li><div class="st-title">Sessions</div><p>A session token is valid for 30 days, it's not canceled on the server upon logging out, and the token isn't tied to an IP or device.</p></li>
-    <li><div class="st-title">Access control is</div><p>Roles: student, teacher, dean, admin. Teacher role can change grades for all subjects. Finding: the least privileged should only be their own subjects (ABAC attribute: fan_id).</p></li>
-    <li><div class="st-title">Logs from</div><p>Each building has its own log, and time is not synchronized.</p></li>
+    <li><div class="st-title">Authentication</div><p>Students: login + password, no MFA; administrators: VPN + password. Between services: a shared static API key (the same in every service!). Finding: an attacker who steals the service key from one service gets into all of them.</p></li>
+    <li><div class="st-title">Sessions</div><p>The session token is valid for 30 days, is not revoked on the server at logout, and is not bound to an IP address or device. Finding: a stolen token works for a month.</p></li>
+    <li><div class="st-title">Access control</div><p>Roles: student, teacher, dean’s office, admin. The “teacher” role can change grades in every subject. Finding: least privilege is violated — it should be their own subjects only (ABAC attribute: fan_id).</p></li>
+    <li><div class="st-title">Logs</div><p>Each building keeps its own log, and the clocks are not synchronised. Finding: an event cannot be reconstructed across buildings.</p></li>
   </ol>
 
   <div class="w-trials" data-title="Predict"><script type="application/json">
@@ -860,7 +860,7 @@ print(f"To‘xtash: {(1 - A) * 525600:.1f} daqiqa/yil")
   </script></div>
 
   <h3>Independent tasks</h3>
-  <div class="w-py" id="py-3" data-title="5 . Locating stolen sessions" data-stdin="6\n10:01 s1 aziz 10.0.0.5\n10:02 s2 malika 10.0.0.7\n10:05 s1 aziz 10.0.0.5\n10:06 s1 aziz 185.12.4.9\n10:09 s2 malika 10.0.0.7\n10:11 s3 bek 10.0.0.9" data-rows="18" data-desc="Input: n, followed by an n-row of time session user ip. If a single session is used from two or more different IPs then it's suspicious. Check sessions in the order they first occurred and output for each suspect NOTICE: session user ip1,ip2,... (in the order IPs first occurred). Finally Suspicious sessions: k.">
+  <div class="w-py" id="py-3" data-title="5. Finding stolen sessions" data-stdin="6\n10:01 s1 aziz 10.0.0.5\n10:02 s2 malika 10.0.0.7\n10:05 s1 aziz 10.0.0.5\n10:06 s1 aziz 185.12.4.9\n10:09 s2 malika 10.0.0.7\n10:11 s3 bek 10.0.0.9" data-rows="18" data-desc="Input: n, then n lines «vaqt sessiya foydalanuvchi ip». A session used from two or more different IP addresses is suspicious. Check the sessions in the order they first appear, and for each suspicious one print «OGOH: sessiya foydalanuvchi ip1,ip2,…» (IPs in the order they first appear). At the end print «Shubhali sessiyalar: k».">
   <script type="text/plain" class="kod">
 n = int(input())
 ip = {}      # sessiya -> IP'lar ro'yxati
@@ -887,9 +887,9 @@ for sid, royxat in ip.items():
         k += 1
 print("Shubhali sessiyalar:", k)
   </script></div>
-  <div class="callout tip"><span class="ct">In real life</span><p>Different IP is not always an attack: the IP will change even if a student switches from Wi-Fi to mobile Internet. Therefore, SIEM rules also check for additional indicators: browser/device trace, geolocation's "impossible travel" (in 5 minutes from Andijan to another continent), behavior changes.</p></div>
+  <div class="callout tip"><span class="ct">In real life</span><p>Different IP addresses do not always mean an attack: the IP also changes when a student switches from Wi-Fi to mobile data. That is why SIEM rules check additional signals too: the browser/device fingerprint, geolocation “impossible travel” (from Andijan to another continent in 5 minutes) and changes in behaviour.</p></div>
 
-  <div class="w-py" id="py-4" data-title="6. RBAC: verify the queries" data-stdin="3\ntalaba baho_korish,fayl_yuklash\noqituvchi baho_korish,baho_ozgartirish\nadmin foydalanuvchi_boshqarish\n3\naziz talaba\nnodira oqituvchi\nbek talaba,admin\n4\naziz baho_ozgartirish\nnodira baho_ozgartirish\nbek foydalanuvchi_boshqarish\nsardor baho_korish" data-rows="20" data-desc="Input: R (number of roles), row R rol right1,right2,...; U (users), row U user role1,rol2,...; Q (queries), row Q user rights. For each query, either the ALLOW user rights or the DENY user rights. Unknown user DENY (reject by subtraction).">
+  <div class="w-py" id="py-4" data-title="6. RBAC: checking requests" data-stdin="3\ntalaba baho_korish,fayl_yuklash\noqituvchi baho_korish,baho_ozgartirish\nadmin foydalanuvchi_boshqarish\n3\naziz talaba\nnodira oqituvchi\nbek talaba,admin\n4\naziz baho_ozgartirish\nnodira baho_ozgartirish\nbek foydalanuvchi_boshqarish\nsardor baho_korish" data-rows="20" data-desc="Input: R (the number of roles), R lines «rol huquq1,huquq2,…»; U (users), U lines «foydalanuvchi rol1,rol2,…»; Q (requests), Q lines «foydalanuvchi huquq». For each request print «ALLOW foydalanuvchi huquq» or «DENY foydalanuvchi huquq». An unknown user gets DENY (deny by default).">
   <script type="text/plain" class="kod">
 R = int(input())
 rol_huquq = {}
@@ -923,23 +923,23 @@ for _ in range(Q):
   </script></div>
 </section>
 
-<section class="sec" data-toc="Practical solutions" data-sub="subject 12.5">
-  <h2>Developing practical solutions to mitigate identified security problems</h2>
-  <p class="lead-p">Now you have a list of problems, and you want to find the solution for each one, and then choose the solutions that will solve as many problems as possible at once.</p>
+<section class="sec" data-toc="Practical solutions" data-sub="Topic 12.5">
+  <h2>To develop practical solutions that reduce the security problems found</h2>
+  <p class="lead-p">The list of problems is ready. Now we need a measure for each one — and the measures should be chosen so that they close as many problems as possible at once.</p>
 
-  <h3>Sample task: Problem → solution map</h3>
-  <div class="table-wrap"><div class="cap">Table 12.3 . Plan of measures for UniNet (example)</div>
-  <table><thead><tr><th>Countermeasure</th><th>Closing issues</th><th>Type</th></tr></thead><tbody>
-    <tr><td>mTLS (service mesh) + separate certificate for each service</td><td>Unencrypted replication, shared API key, built-in MITM</td><td>Preceded by</td></tr>
-    <tr><td>SSO + MFA, short token (15 minutes) + refresh rotation + server-side log out</td><td>Selecting a password, long session, or log out</td><td>Preceded by</td></tr>
-    <tr><td>ABAC: the teacher changes only his or her subject (subject_id)</td><td>Excess rights</td><td>Preceded by</td></tr>
-    <tr><td>Quorum W = 2 , R = 2 (N = 3), optimistic locking (version number)</td><td>Outdated read, missing write</td><td>Integrity</td></tr>
-    <tr><td>Replicas of three buildings, different power sources; circuit breaker</td><td>Correlated and Cascading Failure</td><td>Availability</td></tr>
-    <tr><td>NTP + central SIEM (UTC time, rules of the session)</td><td>Inability to investigate, not detecting the stolen session</td><td>Determining</td></tr>
+  <h3>Sample task. A problem → measure map</h3>
+  <div class="table-wrap"><div class="cap">Table 12.3. Action plan for UniNet (sample)</div>
+  <table><thead><tr><th>Countermeasure</th><th>Problems it closes</th><th>Type</th></tr></thead><tbody>
+    <tr><td>mTLS (service mesh) + a separate certificate for each service</td><td>Unencrypted replication, the shared API key, internal MITM</td><td>Preventive</td></tr>
+    <tr><td>SSO + MFA, a short token (15 min) + refresh rotation + server-side logout</td><td>Password guessing, long sessions, the logout problem</td><td>Preventive</td></tr>
+    <tr><td>ABAC: a teacher changes grades only in their own subjects (fan_id)</td><td>Excessive privilege</td><td>Preventive</td></tr>
+    <tr><td>Quorum W = 2, R = 2 (N = 3), optimistic locking (version number)</td><td>Stale reads, lost writes</td><td>Integrity</td></tr>
+    <tr><td>Replicas in three buildings on different power sources; a circuit breaker</td><td>Correlated and cascading failures</td><td>Availability</td></tr>
+    <tr><td>NTP + a central SIEM (UTC time, session rules)</td><td>Impossible investigation, unnoticed stolen sessions</td><td>Detective</td></tr>
   </tbody></table></div>
 
   <h3>Independent tasks</h3>
-  <div class="w-py" id="py-5" data-title="7 . Minimum compensation (greedy)" data-stdin="shifr kalit mfa sessiya huquq kvorum ntp\n5\nmTLS shifr,kalit\nSSO_MFA mfa,sessiya\nABAC huquq\nSIEM_NTP ntp,sessiya\nKvorum kvorum" data-rows="18" data-desc="Row 1: problems (with a problem). Then n and n rows chora Problem1,problem2,.... Open method: take the solution that closes most of the uncovered problem in each step (if equal to Python sorted() in order from before: uppercase before lowercase), until there is no new problem or useful solution left. For each choice, + solution (k new) . If it closes at the end, All problems are closed; otherwise Not closed: ... (in order of entries).">
+  <div class="w-py" id="py-5" data-title="7. Covering with the fewest measures (greedy)" data-stdin="shifr kalit mfa sessiya huquq kvorum ntp\n5\nmTLS shifr,kalit\nSSO_MFA mfa,sessiya\nABAC huquq\nSIEM_NTP ntp,sessiya\nKvorum kvorum" data-rows="18" data-desc="Line 1: the problems (space-separated). Then n and n lines «chora muammo1,muammo2,…». Greedy method: at each step take the measure that closes the most still-uncovered problems (on a tie, the one that comes first in Python sorted() order: upper case before lower case), until no new problem remains or no useful measure is left. For each choice print «+ chora (k yangi)». At the end, if everything is covered, «Barcha muammolar qoplandi», otherwise «Qoplanmadi: …» (problems in input order).">
   <script type="text/plain" class="kod">
 muammolar = input().split()
 n = int(input())
@@ -974,9 +974,9 @@ if qolgan:
 else:
     print("Barcha muammolar qoplandi")
   </script></div>
-  <div class="callout note"><span class="ct">Discussion of</span><p>In the first test, a greedy method selects 5 measures which is optimal. But in general it's NP-hard to cover the set: a greedy method has been shown to select about ln (n) times more than optimal for each measure.</p></div>
+  <div class="callout note"><span class="ct">Discussion</span><p>In the first test the greedy method chose 5 measures — here that is also optimal. In general, however, set cover is NP-hard: it has been proved that the greedy method picks at most about ln(n) times more measures than the optimum. For large registers (hundreds of problems and measures), integer programming is used to get an exact solution.</p></div>
 
-  <div class="w-match" data-title="8. problem → optimal solution"><script type="application/json">
+  <div class="w-match" data-title="8. Problem → the best-fitting solution"><script type="application/json">
   [["The same static API key across all services","A separate short-term certificate (mTLS) for each service"],["The session is valid for 30 days, no log-out","A short access token + server-side cancel"],["The teacher can change the value of all subjects","ABAC: Minimum rights with fan_id"],["Two buildings occupied one room for two groups","The quorum (W + R) &gt; N) or consensus writing"],["Slow on test day Auth stopped all service","Circuit breaker, timeout and Auth replicas"],["The logs of the buildings at the time of the incident do not match","NTP synchronization and central SIEM"]]
   </script></div>
 </section>
@@ -984,25 +984,25 @@ else:
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Analyze the outer boundary only</td><td>Internal lateral movement paths not visible</td><td>Build the attack graph to the end until target is active</td></tr>
-    <tr><td>Eliminate legitimate paths (admin → DB) from the attack graph</td><td>The most dangerous way to access the administrator account is ignored</td><td>Protect the access of administrators separately: MFA, PAM, session log</td></tr>
-    <tr><td>Considering replicas independent when calculating availability</td><td>On paper , 99.999%, in life , one blackout turns it all off .</td><td>Check for common dependencies (building, electrical, version)</td></tr>
-    <tr><td>Rely on only one character (IP) in session analysis</td><td>False signal in mobile users, undetected by cautious attacker</td><td>IP + device trace + geolocation + action</td></tr>
-    <tr><td>Allow by default in RBAC</td><td>Automatically open unknown user or new rights</td><td>Deny by default</td></tr>
-    <tr><td>Forget the reduce step in map-reduce</td><td>The same session logs can go to different employees, and no two IP addresses appear in the same session</td><td>Associate local results by key (session)</td></tr>
+    <tr><td>Analysing only the outer perimeter</td><td>Lateral movement paths inside are not seen</td><td>Build the attack graph all the way to the target asset</td></tr>
+    <tr><td>Leaving “legitimate” paths (admin → DB) out of the attack graph</td><td>The most dangerous path — taking over an administrator account — is overlooked</td><td>Protect administrator access separately: MFA, PAM, session recording</td></tr>
+    <tr><td>Treating replicas as independent when calculating availability</td><td>99.999% on paper, while in reality one power cut switches everything off</td><td>Check shared dependencies (building, power, version)</td></tr>
+    <tr><td>Relying on a single signal (the IP) in session analysis</td><td>False alarms for mobile users, and a careful attacker goes unnoticed</td><td>IP + device fingerprint + geolocation + behaviour</td></tr>
+    <tr><td>Allowing by default in RBAC (default allow)</td><td>An unknown user or a new permission is automatically open</td><td>Deny by default (default deny)</td></tr>
+    <tr><td>Forgetting the reduce stage in map-reduce</td><td>Records of one session land on different workers, and none of them sees two different IPs</td><td>Merge the local results by key (session)</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: parallel analysis of the session logs</h3>
-    <p>The logs from the three buildings of UniNet are fed to a central SIEM , and <b>K</b> input: K, the number of entries is n, then there are n rows <code>sessiya ip</code>. <span class="xp">+ 60 XP</span></p>
+    <h3>Boss level: analysing session logs in parallel</h3>
+    <p>Logs from UniNet’s three buildings stream into a central SIEM and are split by time among <b>K</b> workers for analysis. Input: K, the number of records n, then n lines <code>sessiya ip</code>. <span class="xp">+60 XP</span></p>
     <ul>
-      <li>Piece size n / K; the i-worker gets his next piece (the last ones can be left empty). <code>working i: m recording, s session</code> (number of different sessions in s block)</li>
-      <li><b>The map:</b> each worker creates a session → IP list (in the order of first encounter, non-repeating) in their section.</li>
-      <li><b>Reduce:</b> combine the results of workers in order starting from 1st worker (preserve the IP order , exclude repetitions).</li>
-      <li>For sessions with ≥ 2 IP addresses , the number of IPs is in descending order (if equal , alphabetically) <code>OGOH sessiya: ip1 ip2 …</code>; if not <code>Shubhali sessiya yo‘q</code>.</li>
+      <li>The chunk size is ⌈n / K⌉; worker i takes its own chunk of consecutive records (the last ones may be empty). For each worker print <code>ishchi i: m yozuv, s sessiya</code> (s is the number of distinct sessions in the chunk).</li>
+      <li><b>Map:</b> each worker builds, for its own chunk, a session → IP list (in order of first appearance, without duplicates).</li>
+      <li><b>Reduce:</b> merge the workers’ results in order, starting with worker 1 (keep the IP order and drop duplicates).</li>
+      <li>For sessions with 2 or more IPs, in descending order of IP count (ties broken alphabetically by session name), print <code>OGOH sessiya: ip1 ip2 …</code>; if there are none, <code>Shubhali sessiya yo‘q</code>.</li>
     </ul>
     <div class="w-py" id="py-6" data-title="Parallel session detector" data-stdin="2\n6\ns1 10.0.0.5\ns2 10.0.0.7\ns1 10.0.0.5\ns1 185.12.4.9\ns3 10.0.0.9\ns2 10.0.0.8" data-rows="24">
     <script type="text/plain" class="kod">
@@ -1051,7 +1051,7 @@ if not shubhali:
 for sid, r in shubhali:
     print(f"OGOH {sid}:", *r)
     </script></div>
-    <p><b>The discussion:</b> In test 3, if three IP addresses from x session were sent to three different employees, none of the employees would be considered "suspicious", but it would only restore a redundant view. <b>by session ID hash</b> What's the downside to this sort of segmentation (one very active session, one employee disappearing)? what happens if all employees write into a common dictionary at the same time, and how do you synchronize that?</p>
+    <p><b>Discussion:</b> in Test 3 the three IPs of session x landed on three different workers — no worker on its own can call it “suspicious”; only reduce restores the picture. If the logs are partitioned not by time but <b>by a hash of the session identifier</b> (one session — always one worker), reduce becomes simple and the result appears in real time. What drawbacks does such partitioning have (one very active session, a worker going down)? What happens if the workers write to a shared dictionary at the same time, and how should this be synchronised?</p>
   </div>
 </section>
 
@@ -1069,43 +1069,43 @@ for sid, r in shubhali:
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What are the steps involved in analyzing a distributed system security architecture?</summary><p>Identify assets and entry points, plot components and transitions (attack graph), count routes, select intersections and measures.</p></details>
-    <details class="qa"><summary>What are BFS and DFS used for in the attack graph?</summary><p>BFS to find the shortest (least steep) path of attack, DFS to find all common paths.</p></details>
-    <details class="qa"><summary>How do we calculate the presence of sequential and parallel components?</summary><p>Sequence: multiplication; parallel replicas: 1 − ∏(1 − ai). The independence hypothesis is required to be tested.</p></details>
-    <details class="qa"><summary>Give examples of integrity problems in a distributed system.</summary><p>Collision of parallel records, obsolete reading (R + W ≤ N), data alteration in the replication channel, opposing records on a network partition.</p></details>
-    <details class="qa"><summary>What are the main session management mistakes and their solutions?</summary><p>Long-term token, no server-side log out, the token is not bound to the device; solution short token, refresh rotate, cancel, DPoP/mTLS bind.</p></details>
-    <details class="qa"><summary>What's the difference between RBAC and ABAC?</summary><p>RBAC by role, ABAC by attributes (subject_id, time, location). The ABAC attribute is only needed for a teacher to change their subjects.</p></details>
-    <details class="qa"><summary>How does the set-covering problem apply to choosing instruments?</summary><p>Each solution covers a set of problems; closing the whole problem with the fewest solutions is set cover; a greedy approach is fast approximate solution.</p></details>
-    <details class="qa"><summary>When analyzing session logs in a map-reduce approach, how does the segmentation strategy affect the outcome?</summary><p>In time segmentation, reduce is required; in session key segmentation, reduce is simple, but the load can be uneven.</p></details>
+    <details class="qa"><summary>What stages does the analysis of a distributed system’s security architecture consist of?</summary><p>Identifying assets and entry points, drawing the components and transitions (attack graph), enumerating the paths, choosing cut points and measures.</p></details>
+    <details class="qa"><summary>What are BFS and DFS used for in an attack graph?</summary><p>BFS — to find the shortest (fewest-step) attack path; DFS — to find all simple paths.</p></details>
+    <details class="qa"><summary>How is the availability of components in series and in parallel calculated?</summary><p>In series: the product; parallel replicas: 1 − ∏(1 − aᵢ). The independence assumption must be checked.</p></details>
+    <details class="qa"><summary>Give examples of integrity problems in a distributed system.</summary><p>Conflicting concurrent writes, stale reads (R + W ≤ N), data altered in the replication channel, contradictory writes during a network partition.</p></details>
+    <details class="qa"><summary>What are the main session management mistakes, and how are they solved?</summary><p>A long-lived token, no server-side logout, a token not bound to a device; the solution is a short token, refresh rotation, revocation and DPoP/mTLS binding.</p></details>
+    <details class="qa"><summary>What is the difference between RBAC and ABAC? Which one does UniNet need?</summary><p>RBAC grants rights by role, ABAC by attributes (fan_id, time, location). An ABAC attribute is needed so that a teacher changes only their own subjects.</p></details>
+    <details class="qa"><summary>How is the set cover problem applied to choosing measures?</summary><p>Each measure closes a set of problems; closing all problems with the fewest measures is set cover; the greedy method is a quick approximate solution.</p></details>
+    <details class="qa"><summary>How does the partitioning strategy affect the result when analysing session logs with map-reduce?</summary><p>With partitioning by time, reduce is indispensable; with partitioning by session key, reduce is simple, but the load may be uneven.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program (6 hours): <b>Threads, threads and how to manage them.</b>.</p>
-  <p>Link this exercise to: (1) Draw an attack graph for your preferred system and find the shortest path with a program; (2) create a CIA registry (at least 8 issues) and availability accounting; (3) record the results of authentication, session, and access control audits; (4) choose measures in a generous manner. <b>The sync part:</b> Installing the Boss level program on your computer <code>threading</code> or <code>multiprocessing</code> Draw a real parallel with the race condition; explain how it occurs when workers write in a common dictionary and describe what they mean by " race condition . " <code>Lock</code> So if you want to solve the problem with this equation, we'll do it in the following way: will return its result + reduce.</p>
-  <div class="w-variant" data-title="Individual assignment: distributed system"><script type="application/json">
+  <p>Independent study topic from the course syllabus (6 hours): <b>“Processes, threads and managing them. Synchronization methods”</b>.</p>
+  <p>Complete the following in connection with this practical: (1) draw an attack graph for the system in your variant and find the shortest path with a program; (2) compile a CIA register (at least 8 problems) and an availability calculation; (3) write up the results of an audit of authentication, sessions and access control; (4) choose measures using the greedy method. <b>Synchronisation part:</b> make the Boss level program truly parallel on your computer with <code>threading</code> or <code>multiprocessing</code>; explain how a race condition arises when the workers write to a shared dictionary and solve it with a <code>Lock</code>, and then with the “each worker returns its own result + reduce” method. Compare the two approaches.</p>
+  <div class="w-variant" data-title="Individual assignment: a distributed system"><script type="application/json">
   ["Electronic queue system of the city polyclinics network","Inter-branch payment system of the Bank","Unified catalogue of libraries of the University","Dispatch and driver application of the taxi service","Electronic diary of schools in the region","Online cinema and content delivery network","Production monitoring of the automobile plant","Air ticketing and reservation system","Remote reading system of utility meters","Online testing and exam platform","Cash and warehouse system of supermarket chain","Portal of appeals of local authorities"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Attack graph and shortest path (with software)</td><td>1</td></tr>
-    <tr><td>CIA Registry and Accounting</td><td>1</td></tr>
-    <tr><td>Authentication, session, access control audit and action plan</td><td>1,5</td></tr>
-    <tr><td>Parallel program, race condition analysis and comparison of two synchronization methods</td><td>1,5</td></tr>
+    <tr><td>Attack graph and shortest path (with a program)</td><td>1</td></tr>
+    <tr><td>CIA register and availability calculation</td><td>1</td></tr>
+    <tr><td>Audit of authentication, sessions and access control, plus an action plan</td><td>1,5</td></tr>
+    <tr><td>Parallel program, race condition analysis and a comparison of two synchronisation methods</td><td>1,5</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Graph of attack</b>Architectural analysis Finding all the paths from the Internet to the target asset.</div>
-    <div><b>Intersection points</b>The edges of the crossroads are the most effective place of defense; border and internal measures together.</div>
-    <div><b>Register of the CIA</b>Each problem is represented by the CIA angle that defines the type of response.</div>
-    <div><b>Availability</b>Sequence of multiplication, parallel 1 − ∏(1 − a); check for independence.</div>
-    <div><b>Session and login</b>Locate the stolen session from logs; RBAC/ABAC, default deny, minimum permissions.</div>
-    <div><b>Other instruments</b>Cover the whole: more trouble with less action; greedy approach quick guess.</div>
-    <div><b>Parallel analysis is</b>Map-reduce: The mapping strategy determines the complexity of the reduction and load balancing.</div>
+    <div><b>Attack graph</b>Architecture analysis — finding all paths from the Internet to the target asset.</div>
+    <div><b>Cut points</b>Edges that many paths cross are the most effective places to defend; combine perimeter and internal measures.</div>
+    <div><b>CIA register</b>Each problem is tagged with its corner of the CIA triad — this determines the type of measure.</div>
+    <div><b>Availability</b>In series — the product, in parallel — 1 − ∏(1 − a); check independence.</div>
+    <div><b>Sessions and access</b>Find the stolen session in the logs; RBAC/ABAC, default deny, least privilege.</div>
+    <div><b>Measures</b>Set cover: many problems with few measures; the greedy method is a quick approximation.</div>
+    <div><b>Parallel analysis</b>Map-reduce: the partitioning strategy determines the complexity of reduce and the load balance.</div>
   </div>
 </section>
 <section class="final" id="natija">

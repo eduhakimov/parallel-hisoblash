@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "pth", "title": "分布式计算系统中的信息安全问题。分析分布式计算系统的安全架构。识别系统中与机密性、完整性和可用性有关的问题。分析身份认证、会话管理和访问控制机制。制定缓解已发现安全问题的实用解决方案", "lead": "今天你是虚构的大学分布式系统“UniNet”的安全审计员，该系统的服务器分布在三栋楼里。你将按攻击路径分析架构，找出机密性、完整性和可用性问题，从会话日志中发现被盗会话，检查基于角色的访问控制，并制定用最少措施解决最多问题的方案。在Boss关卡中，你将把会话日志分给多个工作节点，用map-reduce方式分析。", "duration": "2 个学时（80 分钟）", "goals": ["分析分布式系统架构的组件，信任边界和攻击途径.", "在图形架构中 ，您可以使用应用程序来查找最短的攻击路径", "根据隐私，完整性和存在的破坏来分类事件，并计算出是否有连续或平行关联的组件", "可以从会话日志中检测被盗的会话并根据RBAC对访问请求进行验证", "您可以以贪的方式选择一系列措施来减少发现的问题", "您可以将日志分成小块，并以 map-reduce 的方法对其进行平行分析"], "plan": ["分布式计算系统的信息安全问题", "分析分布式计算系统的安全架构", "识别系统中的隐私，完整性和可用性问题", "分析身份验证，会话管理和访问控制机制", "开发可行的解决方案来减少发现的安全问题"], "file": "12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "pth", "title": "分布式计算系统中的信息安全问题。分析分布式计算系统的安全架构。识别系统中与机密性、完整性和可用性有关的问题。分析身份认证、会话管理和访问控制机制。制定缓解已发现安全问题的实用解决方案", "lead": "今天你是虚构的大学分布式系统“UniNet”的安全审计员，该系统的服务器分布在三栋楼里。你将按攻击路径分析架构，找出机密性、完整性和可用性问题，从会话日志中发现被盗会话，检查基于角色的访问控制，并制定用最少措施解决最多问题的方案。在Boss关卡中，你将把会话日志分给多个工作节点，用map-reduce方式分析。", "duration": "2 个学时（80 分钟）", "goals": ["从组件、信任边界和攻击路径几个方面分析分布式系统的架构", "用程序在以图表示的架构中找出最短攻击路径", "按保密性、完整性和可用性受损对事件分类，并计算串联和并联组件的可用性", "根据会话日志发现被盗会话，并基于 RBAC 校验访问请求", "用贪心（greedy）方法选出一组措施来减轻已发现的问题", "将日志分块，用 map-reduce 方法并行分析"], "plan": ["分布式计算系统中的信息安全问题", "分析分布式计算系统的安全架构", "找出系统中与保密性、完整性和可用性有关的问题", "分析身份认证、会话管理和访问控制机制", "制定减轻已发现安全问题的可行方案"], "file": "12_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">12</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>分析分布式系统架构的组件，信任边界和攻击途径.</li><li>在图形架构中 ，您可以使用应用程序来查找最短的攻击路径</li><li>根据隐私，完整性和存在的破坏来分类事件，并计算出是否有连续或平行关联的组件</li><li>可以从会话日志中检测被盗的会话并根据RBAC对访问请求进行验证</li><li>您可以以贪的方式选择一系列措施来减少发现的问题</li><li>您可以将日志分成小块，并以 map-reduce 的方法对其进行平行分析</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>分布式计算系统的信息安全问题</li><li>分析分布式计算系统的安全架构</li><li>识别系统中的隐私，完整性和可用性问题</li><li>分析身份验证，会话管理和访问控制机制</li><li>开发可行的解决方案来减少发现的安全问题</li></ol></div></div><div class="pyto"><p>审计员的黄金规则是： <b>想象一个攻击者，写作作为一名防守</b>首先问"互联网到数据库的路径是什么？"然后在每个路径中切断最便宜的地方.</p></div></section>
-<div class="hook"><b class="q">攻击者只需要找到一个门，而防御者必须知道所有的门.</b><p>大学系统不仅仅是一个网站：学生门户，评估服务器，文件存储库，身份验证服务器，管理员VPN - - 所有这些都在三个不同建筑的服务器上运行，通过网络相互交流. 在第8讲中，我们从理论上看到了分布式系统的问题. 今天，我们可以在一个具体的系统中找到，测量和封闭它们.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>从组件、信任边界和攻击路径几个方面分析分布式系统的架构</li><li>用程序在以图表示的架构中找出最短攻击路径</li><li>按保密性、完整性和可用性受损对事件分类，并计算串联和并联组件的可用性</li><li>根据会话日志发现被盗会话，并基于 RBAC 校验访问请求</li><li>用贪心（greedy）方法选出一组措施来减轻已发现的问题</li><li>将日志分块，用 map-reduce 方法并行分析</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>分布式计算系统中的信息安全问题</li><li>分析分布式计算系统的安全架构</li><li>找出系统中与保密性、完整性和可用性有关的问题</li><li>分析身份认证、会话管理和访问控制机制</li><li>制定减轻已发现安全问题的可行方案</li></ol></div></div><div class="pyto"><p>审计员的黄金法则：<b>像攻击者一样思考，像防守者一样落笔</b>。先问“从互联网到数据库有哪些路径？”，再在代价最小的地方切断每一条路径。</p></div></section>
+<div class="hook"><b class="q">攻击者只要找到一扇门就够了，防守者却必须知道所有的门。你把它们都数清楚了吗？</b><p>大学的信息系统可不是“一个普通网站”：学生门户、成绩服务、文件存储、认证服务器、供管理员使用的 VPN——这一切运行在三栋不同楼宇的服务器上，彼此通过网络“对话”。在第8讲中，我们从理论上了解了分布式系统的问题。今天要在一个具体系统中把它们找出来、量化并堵上。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"攻击路径","d":"从攻击者访问点到目标 （例如，从互联网到数据库） 的连锁组件."},
    {"t":"Hujum grafi","d":"图表中的搜索 （BFS， DFS） 会找到攻击者从一个组件到另一个组件的路径."},
@@ -662,19 +662,19 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="理论提示" data-sub="主题 12.1">
-  <h2>分布式计算系统的信息安全问题</h2>
-  <p class="lead-p">第8讲，我们将把实践中所需的公式和规则汇集在一起.</p>
-  <div class="table-wrap"><div class="cap">表12.1 . 公式和操作规则</div>
+  <h2>分布式计算系统中的信息安全问题</h2>
+  <p class="lead-p">把第8讲中实践需要的公式和规则汇总到一处。</p>
+  <div class="table-wrap"><div class="cap">表 12.1 实践用公式与规则</div>
   <table><thead><tr><th>主题</th><th>规则 / 公式</th><th>示例</th></tr></thead><tbody>
-    <tr><td>连续组件</td><td>A = A1 · A2 · ... · A<sub>在</sub></td><td>0,99 · 0,99 · 0,99 ≈ 0,9703</td></tr>
-    <tr><td>平行复制</td><td>A = 1 − (1 − a)<sup>在</sup></td><td>2个99%的复制品： 1 - 0.012 = 99.99%</td></tr>
-    <tr><td>年停机时间</td><td>(1 − A) × 525 600 分钟</td><td>99.9% → ≈ 525.6 分 （≈ 8.8 小时）</td></tr>
-    <tr><td>准备团</td><td>在 R + W &gt; 连续阅读</td><td>N = 3: W = 2 , R = 2</td></tr>
-    <tr><td>拜占庭的耐久性</td><td>n ≥ 3f + 1 在</td><td>f = 1 → 4 个节点</td></tr>
-    <tr><td>分配的 rate limit</td><td>局部计算器： K × L 的尝试</td><td>4 个节点 × 5 = 20 次</td></tr>
-    <tr><td>阿姆达尔定律</td><td>S（N） = 1 / （（1 − p） + p/N） 在</td><td>p = 0.95，N = 8 → ≈ 5.9 次</td></tr>
+    <tr><td>串联组件</td><td>A = A₁ · A₂ · … · A<sub>n</sub></td><td>0,99 · 0,99 · 0,99 ≈ 0,9703</td></tr>
+    <tr><td>并联副本</td><td>A = 1 − (1 − a)<sup>n</sup></td><td>2 个可用性 99% 的副本：1 − 0.01² = 99.99%</td></tr>
+    <tr><td>年停机时间</td><td>(1 − A) × 525 600 分钟</td><td>99.9% → ≈ 525.6 分钟（≈ 8.8 小时）</td></tr>
+    <tr><td>法定人数（Quorum）</td><td>R + W &gt; N——一致性读取</td><td>N = 3：W = 2，R = 2</td></tr>
+    <tr><td>拜占庭容错</td><td>n ≥ 3f + 1</td><td>f = 1 → 4 个节点</td></tr>
+    <tr><td>分布式速率限制</td><td>本地计数器：K × L 次尝试</td><td>4 个节点 × 5 = 20 次尝试</td></tr>
+    <tr><td>阿姆达尔定律</td><td>S(N) = 1 / ((1 − p) + p/N)</td><td>p = 0.95，N = 8 → ≈ 5.9 倍</td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">实际系统 （有条件）</span><p><b>在 UniNet</b>： 负载平衡器 （LB） 和 API 门; 服务 LMS （学生门户）， Auth （登录，代币）， File （任务存储库）， Appraisals; 学生数据库在三个建筑物中复制; 管理员通过 VPN 访问 Admin 面板. 所有服务都分布在三个建筑物的服务器上.</p></div>
+  <div class="callout info"><span class="ct">实践所用系统（假想）</span><p><b>UniNet</b>：一台负载均衡器（LB）和一个 API 网关；服务包括 LMS（学生门户）、Auth（登录、令牌）、文件（作业存储）、成绩；在三栋楼之间复制的“学生”数据库；管理员通过 VPN 进入管理后台。所有服务都分布部署在三栋楼的服务器上。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"如果两个99%可用组件连接在一起，总的可用性将超过99%.","a":false,"e":"Ketma-ket: 0,99 · 0,99 = 0,9801 — pasayadi."},
    {"s":"如果有两个99%的副本并行运行，可用性会达到99.99% （在独立故障中）.","a":true,"e":"1 − 0,01 · 0,01 = 0,9999."},
@@ -685,18 +685,18 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="架构分析" data-sub="主题 12.2">
   <h2>分析分布式计算系统的安全架构</h2>
-  <p class="lead-p">架构分析是通过攻击者的视角来看待一个系统：他们从哪里进去，到哪里转移，到底要做什么.</p>
+  <p class="lead-p">架构分析就是用攻击者的眼光看系统：从哪里进入、往哪里移动、能触及什么。</p>
 
-  <h3>典型任务. UniNet攻击图</h3>
+  <h3>示例任务：UniNet 攻击图</h3>
   <ol class="steps">
-    <li><div class="st-title">资产和接入点</div><p>最有价值的资产是学生数据库 （个人信息，成绩）. 接入点：LB和VPN.</p></li>
-    <li><div class="st-title">组件和切换</div><p>每一个A → B的圆：如果A被破坏，攻击者是否可以进入B？例如，通过LMS中的脆弱插件来控制LMS;使用LMS服务代币访问ValueService;ValueService连接到数据库具有广泛权限.</p></li>
-    <li><div class="st-title">路径计数</div><p>我们将从网络到数据库的最简单路径 （DFS） 找到，并确定最短路径 （BFS）.</p></li>
-    <li><div class="st-title">选择交叉点</div><p>一个有多条路径的边缘是最有效的防御. 目标：用最小的努力切断所有道路.</p></li>
+    <li><div class="st-title">资产与入口点</div><p>最有价值的资产是“学生”数据库（个人数据、成绩）。来自互联网的入口点是 LB 和 VPN。</p></li>
+    <li><div class="st-title">组件与跳转关系</div><p>对每条 “A → B” 边提问：如果 A 被攻陷，攻击者能否进入 B？例如，通过有漏洞的插件控制了 LMS；再用 LMS 的服务令牌访问成绩服务；而成绩服务是以很大的权限连接数据库的。</p></li>
+    <li><div class="st-title">枚举路径</div><p>找出从互联网到数据库的所有简单路径（DFS），并确定其中最短的一条（BFS）。</p></li>
+    <li><div class="st-title">选择切断点</div><p>多条路径共同经过的边是最有效的防守位置。目标是：用尽量少的措施切断所有路径。</p></li>
   </ol>
 
-  <h3>互动：攻击路径研究员</h3>
-  <p>在图中，每个边是攻击者可以通过的通道; 括号中的关闭措施. 点击框并观察从互联网到学生DB剩下的路径数量. <b>任务：</b> 用最少的手段封锁所有道路.</p>
+  <h3>互动：攻击路径探索器</h3>
+  <p>图中每条边都是攻击者可以完成的一次跳转；括号里是能封堵它的措施。开启各项措施，观察从互联网到“学生 DB”还剩几条路径。<b>任务：</b>用最少的措施封堵所有路径。</p>
   <div class="card" id="a12-ap">
     <style>
       #a12-ap .a12-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -741,17 +741,17 @@ code{color:var(--accent)}
     draw();
   })();
   </script>
-  <div class="w-trials" data-title="在图表中实验"><script type="application/json">
+  <div class="w-trials" data-title="在图上动手试验"><script type="application/json">
   [{"t":"Chuqur himoya","task":"<p>只有启用\"分区\"和\"最小权限\".</p>","predict":{"q":"剩下的路有多少？","o":["2 通过 Admin","0 ta","6 ta","1 ta"],"a":0},"result":"两个路径：VPN → Admin → DB和道 → Auth → Admin → DB.","why":"内部措施切断了从服务到数据库的通道，但管理员通道合法 Admin可以直接访问数据库. 因此需要特殊保护来进行管理员访问."},
    {"t":"Minimal kesim","task":"<p>关闭所有步骤，并试图用3个步骤来关闭所有的路径.</p>","predict":{"q":"哪个三角形可以工作？","o":["亚马克 + 学生MFA + 管理 MFA","分区 + mTLS + KMS","mTLS + 最少权限 + KMS","分区 + 最小权限 + 接"],"a":0},"result":"，MFA的学生和管理 MFA的所有道路关闭.","why":"这三种措施 <b>在入口边界</b>每个边界切断的路径都是一个集成的路线. 这是图中的最小切断. 但在现实生活中，只依赖于边界是危险的 - 如果出现了一个新的漏洞，就不会留下任何障碍. 因此，边界和内部措施同时被应用 （加固保护）."}]
   </script></div>
 
   <h3>自主任务</h3>
-  <div class="w-match" data-title="1. 组件及其安全作用"><script type="application/json">
+  <div class="w-match" data-title="1. 组件及其安全职能"><script type="application/json">
   [["载荷平衡器 （LB）","So‘rovlarni replikalarga taqsimlaydi; DDoS yukini yoyadi va sog‘ bo‘lmagan tugunni chetlatadi"],["API shlyuz","外部请求的单一访问：身份验证，限速限制，路由"],["Auth xizmati","登录，MFA，发放和取消代币"],["服务网 （mTLS）","加密服务间的每个连接并进行双向验证"],["KMS","存储和转换加密和签名钥匙，并记录使用情况"],["SIEM","收集所有节点日志并将事件关联起来"]]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="2. 最短的攻击路径 （BFS）" data-stdin="7\ninternet lb\nlb gw\ngw lms\ngw auth\nlms db\nauth admin\nadmin db\ninternet db" data-rows="18" data-desc="输入：m （边数）， m行a b （可以从 a 转到 b），然后是开头符号.用 BFS 找到最短的路径 （邻近的边数以内置顺序显示）. 如果发现了，请将路径a -&gt; （b） 根据&gt; 没有路可走，就没了.">
+  <div class="w-py" id="py-1" data-title="2. 最短攻击路径（BFS）" data-stdin="7\ninternet lb\nlb gw\ngw lms\ngw auth\nlms db\nauth admin\nadmin db\ninternet db" data-rows="18" data-desc="输入：m（边数）、m 行 «a b»（可以从 a 跳到 b），然后是 «boshlanish nishon»。用 BFS 求最短路径（邻居按边的输入顺序访问）。若找到，按 «a -&gt; b -&gt; …» 的形式输出路径以及 «Qadamlar: k»；若找不到，输出 «Yo‘l yo‘q»。">
   <script type="text/plain" class="kod">
 from collections import deque
 m = int(input())
@@ -793,33 +793,33 @@ else:
     print(" -> ".join(yol))
     print("Qadamlar:", len(yol) - 1)
   </script></div>
-  <div class="callout note"><span class="ct">与并行计算相关</span><p>在一个真实的企业网络中，攻击图包含数以万计的节点和数以百万计的线 （例如Active Directory中的用户-群体-计算机关系）. <b>一级一级</b> 每个"波" （相同距离的节点） 的邻居在多个核心中同时被检查. 分布式图形分析框架是基于这个想法.</p></div>
+  <div class="callout note"><span class="ct">与并行计算的联系</span><p>在真实的企业网络中，攻击图包含数万个节点和数百万条边（例如 Active Directory 中“用户–组–计算机”的关系）。在这样的图上，BFS 是<b>逐层</b>并行的：每一“波”（距离相同的节点）的邻居由多个核心同时检查。分布式图分析框架正是基于这一思想。</p></div>
 </section>
 
-<section class="sec" data-toc="发现中情局的问题" data-sub="主题 12.3">
-  <h2>识别系统中的隐私，完整性和可用性问题</h2>
-  <p class="lead-p">对于每一个问题，第一个问题是：它违反了中央情报局的哪一条规则？答案决定了问题的类型：隐私加密和访问控制，完整性签名，缓存，交易，存在过剩和负载管理.</p>
+<section class="sec" data-toc="识别 CIA 问题" data-sub="主题 12.3">
+  <h2>找出系统中与保密性、完整性和可用性有关的问题</h2>
+  <p class="lead-p">对每个发现的问题，首先要问：它破坏了 CIA 三要素中的哪一角？答案决定措施的类型：保密性——加密和访问控制；完整性——签名、哈希、事务；可用性——冗余和负载管理。</p>
 
-  <h3>模拟任务. 中情局在UniNet上的目录</h3>
-  <div class="table-wrap"><div class="cap">表12.2 . 发现的问题 （示例）</div>
-  <table><thead><tr><th>问题</th><th>CIA</th><th>分布系统的特征</th></tr></thead><tbody>
-    <tr><td>不加密的跨建筑数据库复制流量</td><td>C 类型</td><td>数据在节点之间不断移动</td></tr>
-    <tr><td>文件服务的备份与开放链接</td><td>C 类型</td><td>每个复制品和备份 额外的切割点</td></tr>
-    <tr><td>如果两个老师同时改变分数，那么其中一个就会消失.</td><td>第一个</td><td>平行记录的冲突 （比赛状态）</td></tr>
-    <tr><td>复制品设置为 W = 1， R = 1</td><td>第一个</td><td>可读取过时值 （R + W ≤ N）</td></tr>
-    <tr><td>考试当天，LMS停机了.  Auth 速度减慢，所有请求都在排队</td><td>一个</td><td>缓冲式故障</td></tr>
-    <tr><td>所有的数据库副本都在同一建筑物电网上</td><td>一个</td><td>相关故障</td></tr>
+  <h3>示例任务：UniNet 的 CIA 问题清单</h3>
+  <div class="table-wrap"><div class="cap">表 12.2 发现的问题（示例）</div>
+  <table><thead><tr><th>问题</th><th>CIA</th><th>分布式系统的特有之处</th></tr></thead><tbody>
+    <tr><td>楼宇之间的数据库复制流量未加密</td><td>C 类型</td><td>数据一直在节点之间流动</td></tr>
+    <tr><td>文件服务的备份可通过公开链接访问</td><td>C 类型</td><td>每个副本和备份都是一个额外的泄露点</td></tr>
+    <tr><td>两位教师同时修改成绩时，其中一次修改丢失</td><td>第一个</td><td>并行写入冲突（竞态条件）</td></tr>
+    <tr><td>副本配置为 W = 1、R = 1</td><td>第一个</td><td>可能读到过期的成绩（R + W ≤ N）</td></tr>
+    <tr><td>考试当天 LMS 停摆——Auth 变慢，所有请求都堵在队列里</td><td>一个</td><td>级联故障</td></tr>
+    <tr><td>所有数据库副本都接在同一栋楼的电网上</td><td>一个</td><td>相关性故障</td></tr>
   </tbody></table></div>
 
   <h3>自主任务</h3>
-  <div class="w-quiz" data-title="3. 哪个特点被破坏了？"><script type="application/json">
+  <div class="w-quiz" data-title="3. 破坏的是哪种属性？"><script type="application/json">
   [{"q":"学生的密码和标签被写入日志文件，然后将其发送到中央服务器.","o":["Maxfiylik","Yaxlitlik","Mavjudlik","Hech biri"],"a":0,"e":"隐私信息可能会被视为未经授权."},
    {"q":"袭击者在建筑物间的道上改变了价格复制包，提高了一名学生的价格.","o":["Yaxlitlik","Maxfiylik","Mavjudlik","Hisobdorlik emas"],"a":0,"e":"未经授权更改数据 没有MAC/签名."},
    {"q":"尸网络在考试前埋藏了登录页面的请求.","o":["Mavjudlik","Maxfiylik","Yaxlitlik","Autentiklik"],"a":0,"e":"这是一次DDoS攻击."},
    {"q":"网络分为两部分，使得两个建筑在不知情的情况下占据了同一间房.","o":["Yaxlitlik (izchillik)","Maxfiylik","Faqat mavjudlik","Hech biri"],"a":0,"e":"在分离过程中，两个部分对立地记录了  CAP的连续性丢失."}]
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="4. 连续和并行存在" data-stdin="3\nLB 2 99.9\nIlova 3 99.0\nDB 2 99.5" data-rows="16" data-desc="输入：层数 t，接着是 t 行n a 层中有 n个独立的副本，每一个分别为a%. 层存在率：1 − （1 − a/100） n;层次顺序. 每个层的名： X% （4间），接着是 服务量： Y% （4间） 和 停机时间： Z 分/年 （基于1间，525600 分钟）.">
+  <div class="w-py" id="py-2" data-title="4. 串联与并联的可用性" data-stdin="3\nLB 2 99.9\nIlova 3 99.0\nDB 2 99.5" data-rows="16" data-desc="输入：层数 t，然后是 t 行 «nom n a»——该层有 n 个独立副本，每个可用性为 a%。层可用性：1 − (1 − a/100)ⁿ；各层串联。对每一层输出 «nom: X%»（4 位小数），然后输出 «Tizim: Y%»（4 位小数）和 «To‘xtash: Z daqiqa/yil»（1 位小数，按 525600 分钟计算）。">
   <script type="text/plain" class="kod">
 t = int(input())
 A = 1.0
@@ -839,19 +839,19 @@ for _ in range(t):
 print(f"Tizim: {A * 100:.4f}%")
 print(f"To‘xtash: {(1 - A) * 525600:.1f} daqiqa/yil")
   </script></div>
-  <div class="callout warn"><span class="ct">请当心</span><p>公式复制 <b>独立的</b> 在UniNet上，如果数据库的两个副本位于同一建筑物中，它们将一起被关闭，而99.9975%只剩在纸张上. 审计师总是问：这些副本有什么共同点？ 电源，网络，软件版本，管理员？</p></div>
+  <div class="callout warn"><span class="ct">请小心</span><p>公式假设各副本<b>独立</b>发生故障。如果 UniNet 的两个数据库副本放在同一栋楼，它们就会一起宕机，“99.9975%”只能停留在纸面上。审计员总会追问：“这些副本共同依赖什么——电力、网络、软件版本，还是管理员？”</p></div>
 </section>
 
-<section class="sec" data-toc="认证和会话" data-sub="主题 12.4">
-  <h2>分析身份验证，会话管理和访问控制机制</h2>
-  <p class="lead-p">机器很喜欢在纸上，但真相却是在日志中：谁，从哪里来，用什么会话访问了什么.</p>
+<section class="sec" data-toc="身份认证与会话" data-sub="主题 12.4">
+  <h2>分析身份认证、会话管理和访问控制机制</h2>
+  <p class="lead-p">机制在纸面上看起来都很好，真相却在日志里：谁、从哪里、用哪个会话、访问了什么。</p>
 
-  <h3>样本任务. UniNet身份验证审计</h3>
+  <h3>示例任务：UniNet 身份认证审计</h3>
   <ol class="steps">
-    <li><div class="st-title">身份认证</div><p>要求：登录 + 密码，没有MFA;管理员：VPN + 密码. 服务互用：共享静态API密钥 （所有服务都相同！）. 发现：攻击者从一个服务中窃取服务密钥可以访问所有的服务.</p></li>
-    <li><div class="st-title">会话</div><p>会话代币有效期为30天，登录时不会在服务器上被取消，代币没有与IP或设备挂. 发现：被盗的代币有效期为一个月.</p></li>
-    <li><div class="st-title">访问控制</div><p>角色：学生，教师，院长，管理员. 教师的角色可以更改所有科目的评分. 发现：最少被侵权者只能是自己的科目 （ABAC属性：fan_id）.</p></li>
-    <li><div class="st-title">记录日志</div><p>每个建筑物都有自己的日志，时间是不同步的. 发现：事件无法在建筑物范围内重建.</p></li>
+    <li><div class="st-title">身份认证</div><p>学生：账号 + 密码，没有 MFA；管理员：VPN + 密码。服务之间：共用一个静态 API 密钥（所有服务都一样！）。发现：攻击者只要从一个服务中偷到密钥，就能进入所有服务。</p></li>
+    <li><div class="st-title">会话</div><p>会话令牌有效期 30 天，退出登录（logout）时服务器不吊销，也不绑定 IP 或设备。发现：被盗令牌能用一个月。</p></li>
+    <li><div class="st-title">访问控制</div><p>角色：学生、教师、教务办公室、管理员。“教师”角色能修改所有课程的成绩。发现：违反最小权限原则——应当只限于本人任教的课程（ABAC 属性：fan_id）。</p></li>
+    <li><div class="st-title">日志</div><p>每栋楼各自保存日志，时间未同步。发现：无法跨楼宇还原事件经过。</p></li>
   </ol>
 
   <div class="w-trials" data-title="请预测"><script type="application/json">
@@ -860,7 +860,7 @@ print(f"To‘xtash: {(1 - A) * 525600:.1f} daqiqa/yil")
   </script></div>
 
   <h3>自主任务</h3>
-  <div class="w-py" id="py-3" data-title="5. 找到被盗的会话" data-stdin="6\n10:01 s1 aziz 10.0.0.5\n10:02 s2 malika 10.0.0.7\n10:05 s1 aziz 10.0.0.5\n10:06 s1 aziz 185.12.4.9\n10:09 s2 malika 10.0.0.7\n10:11 s3 bek 10.0.0.9" data-rows="18" data-desc="输入：n，然后是n行时段用户ip. 如果一个会话来自两个或多个不同的IP，那么它就是可疑的. 按第一个出现的顺序检查会话，并为每一个可疑的结果输出OGOH：会话用户ip1，ip2，... （以IPs的首次发生顺序）. 最后是可疑的会话：k.">
+  <div class="w-py" id="py-3" data-title="5. 查找被盗会话" data-stdin="6\n10:01 s1 aziz 10.0.0.5\n10:02 s2 malika 10.0.0.7\n10:05 s1 aziz 10.0.0.5\n10:06 s1 aziz 185.12.4.9\n10:09 s2 malika 10.0.0.7\n10:11 s3 bek 10.0.0.9" data-rows="18" data-desc="输入：n，然后是 n 行 «vaqt sessiya foydalanuvchi ip»。同一会话被两个及以上不同 IP 使用即为可疑。按会话首次出现的顺序逐一检查，对每个可疑会话输出 «OGOH: sessiya foydalanuvchi ip1,ip2,…»（IP 按首次出现顺序排列）。最后输出 «Shubhali sessiyalar: k»。">
   <script type="text/plain" class="kod">
 n = int(input())
 ip = {}      # sessiya -> IP'lar ro'yxati
@@ -887,9 +887,9 @@ for sid, royxat in ip.items():
         k += 1
 print("Shubhali sessiyalar:", k)
   </script></div>
-  <div class="callout tip"><span class="ct">现实生活中</span><p>不同的IP并不总是攻击：当学生从Wi-Fi转移到移动互联网时，IP也会发生变化.因此，SIEM规则还检查了额外的标志：浏览器/设备痕迹，地理位置的"不可行旅行" （在5分钟内从安迪珍到其他大陆），行为改变.</p></div>
+  <div class="callout tip"><span class="ct">在实际项目中</span><p>IP 不同未必就是攻击：学生从 Wi-Fi 切换到移动网络时，IP 也会变化。因此 SIEM 规则还会检查其他特征：浏览器/设备指纹、地理位置上的“不可能旅行”（5 分钟内从安集延到了另一个大洲）、行为变化。</p></div>
 
-  <div class="w-py" id="py-4" data-title="6. RBAC：检查请求" data-stdin="3\ntalaba baho_korish,fayl_yuklash\noqituvchi baho_korish,baho_ozgartirish\nadmin foydalanuvchi_boshqarish\n3\naziz talaba\nnodira oqituvchi\nbek talaba,admin\n4\naziz baho_ozgartirish\nnodira baho_ozgartirish\nbek foydalanuvchi_boshqarish\nsardor baho_korish" data-rows="20" data-desc="输入： R （角色数），R行rol权1，权2，...; U （用户），U行用户 rol1，rol2，...; Q （查询），Q行用户权. 每个查询，有ALLOW用户权或DENY用户权. 不知名的用户 DENY （拒绝按字符串）.">
+  <div class="w-py" id="py-4" data-title="6. RBAC：校验请求" data-stdin="3\ntalaba baho_korish,fayl_yuklash\noqituvchi baho_korish,baho_ozgartirish\nadmin foydalanuvchi_boshqarish\n3\naziz talaba\nnodira oqituvchi\nbek talaba,admin\n4\naziz baho_ozgartirish\nnodira baho_ozgartirish\nbek foydalanuvchi_boshqarish\nsardor baho_korish" data-rows="20" data-desc="输入：R（角色数）、R 行 «rol huquq1,huquq2,…»；U（用户数）、U 行 «foydalanuvchi rol1,rol2,…»；Q（请求数）、Q 行 «foydalanuvchi huquq»。对每个请求输出 «ALLOW foydalanuvchi huquq» 或 «DENY foydalanuvchi huquq»。未知用户一律 DENY（默认拒绝）。">
   <script type="text/plain" class="kod">
 R = int(input())
 rol_huquq = {}
@@ -923,23 +923,23 @@ for _ in range(Q):
   </script></div>
 </section>
 
-<section class="sec" data-toc="实际解决方案" data-sub="第十二五题">
-  <h2>开发可行的解决方案来减少发现的安全问题</h2>
-  <p class="lead-p">现在我们有了问题列表，对每一个问题都有解决方案. 我们需要选择解决办法来解决尽可能多的问题.</p>
+<section class="sec" data-toc="可行的解决方案" data-sub="主题 12.5">
+  <h2>制定减轻已发现安全问题的可行方案</h2>
+  <p class="lead-p">问题清单已经就绪。现在要为每个问题配上措施——而且措施的选择应当让它们一次解决尽可能多的问题。</p>
 
-  <h3>典型任务.问题 → 解决方案</h3>
-  <div class="table-wrap"><div class="cap">表12.3 . 针对UniNet的措施计划 （样本）</div>
-  <table><thead><tr><th>措施</th><th>关闭问题</th><th>类型</th></tr></thead><tbody>
-    <tr><td>mTLS （service mesh） + 每个服务的单独证书</td><td>不加密的复制，共享的 API 钥匙，内部 MITM</td><td>在前面的</td></tr>
-    <tr><td>SSO + MFA，短令牌 （15 分钟） + 刷新转换 + 服务器端登录</td><td>错误的密码，长时间访问，退出问题</td><td>在前面的</td></tr>
-    <tr><td>ABAC： 只有自己的科目 （学科_id） 的老师可以修改</td><td>过多的权限</td><td>在前面的</td></tr>
-    <tr><td>定数 W = 2 ， R = 2 （N = 3），乐观封锁 （版本号）</td><td>已过时的读取，丢失的记录</td><td>完整性</td></tr>
-    <tr><td>模拟三个建筑物，不同的电源;断路器</td><td>相关和级联故障</td><td>可用性</td></tr>
-    <tr><td>NTP + 中央SIEM （UTC时间，会话规则）</td><td>无法调查，没有发现被盗的会话</td><td>检测器</td></tr>
+  <h3>示例任务：“问题 → 措施”对照图</h3>
+  <div class="table-wrap"><div class="cap">表 12.3 UniNet 措施计划（示例）</div>
+  <table><thead><tr><th>措施</th><th>可解决的问题</th><th>类型</th></tr></thead><tbody>
+    <tr><td>mTLS（服务网格）+ 每个服务单独的证书</td><td>未加密的复制、共用的 API 密钥、内部 MITM</td><td>预防型</td></tr>
+    <tr><td>SSO + MFA、短期令牌（15 分钟）+ refresh 轮换 + 服务器端 logout</td><td>密码猜测、会话过长、logout 问题</td><td>预防型</td></tr>
+    <tr><td>ABAC：教师只能修改本人课程（fan_id）的成绩</td><td>权限过大</td><td>预防型</td></tr>
+    <tr><td>Quorum W = 2、R = 2（N = 3），乐观锁（版本号）</td><td>读到过期数据、写入丢失</td><td>完整性</td></tr>
+    <tr><td>副本分放三栋楼并接不同电源；circuit breaker</td><td>相关性故障与级联故障</td><td>是否有货</td></tr>
+    <tr><td>NTP + 集中式 SIEM（UTC 时间、会话规则）</td><td>无法追查、察觉不到会话被盗</td><td>检测型</td></tr>
   </tbody></table></div>
 
   <h3>自主任务</h3>
-  <div class="w-py" id="py-5" data-title="7 ， 最少的补偿 （greedy）" data-stdin="shifr kalit mfa sessiya huquq kvorum ntp\n5\nmTLS shifr,kalit\nSSO_MFA mfa,sessiya\nABAC huquq\nSIEM_NTP ntp,sessiya\nKvorum kvorum" data-rows="18" data-desc="1列：问题 （有问题）. 然后，在n个和n个行中查看问题1，问题2，.... 粗略的方法：每一步都选择最多未解决问题的解决方案 （如果等于 Python sorted() 在前一个顺序上：大写字母以小写字母为先），直到剩下一个新的问题或有用的解决方案. 每个选择都有+解决办法 （k新） . 如果最后全部关闭，则表示所有问题都已被解决;否则则表示没有解决： ... （按问题的顺序）.">
+  <div class="w-py" id="py-5" data-title="7. 用最少的措施实现覆盖（greedy）" data-stdin="shifr kalit mfa sessiya huquq kvorum ntp\n5\nmTLS shifr,kalit\nSSO_MFA mfa,sessiya\nABAC huquq\nSIEM_NTP ntp,sessiya\nKvorum kvorum" data-rows="18" data-desc="第 1 行：问题（用空格分隔）。然后是 n 和 n 行 «chora muammo1,muammo2,…»。贪心法：每一步选取能覆盖最多尚未覆盖问题的措施（并列时取 Python sorted() 顺序中靠前者：大写字母排在小写字母之前），直到没有新问题可覆盖或没有有用的措施为止。每次选取输出 «+ chora (k yangi)»。最后若全部覆盖，输出 «Barcha muammolar qoplandi»，否则输出 «Qoplanmadi: …»（问题按输入顺序排列）。">
   <script type="text/plain" class="kod">
 muammolar = input().split()
 n = int(input())
@@ -974,9 +974,9 @@ if qolgan:
 else:
     print("Barcha muammolar qoplandi")
   </script></div>
-  <div class="callout note"><span class="ct">进行讨论</span><p>在第一个测试中，贪的方法选择了5个措施 - 这也是最优的.但总体上，覆盖集合是一个NP难题：被证明贪的方法可以选择大约ln （n） 倍多的措施比最好的一次.在大型目录中 （数百个问题和办法），我们使用整数编程来获得特定的解决方案.</p></div>
+  <div class="callout note"><span class="ct">讨论</span><p>在第一个测试中，贪心法选了 5 项措施——这里它恰好也是最优解。但一般情况下，集合覆盖是 NP 难问题：可以证明，贪心法选出的措施数最多约为最优解的 ln(n) 倍。对于大型清单（数百个问题和措施），要用整数规划求精确解。</p></div>
 
-  <div class="w-match" data-title="8. 问题 → 最好的解决方案"><script type="application/json">
+  <div class="w-match" data-title="8. 问题 → 最合适的解决方案"><script type="application/json">
   [["在所有服务中使用相同的静态 API 密钥","每个服务单独的短期证书 （mTLS）"],["会话有效期为 30 天，不会退出","简短的访问令牌 + 在服务器端取消"],["教师可以修改所有科目的分数","使用 fan_id 属性的 ABAC： 最小权限"],["两个房间分为两组","准数 （W + R） &gt; 或通过共识写信"],["在测试日缓慢 Auth 停止所有服务","断路器，时间终止和 Auth 复制"],["事故发生时的建筑物日志不一致","NTP同步和中央SIEM"]]
   </script></div>
 </section>
@@ -984,12 +984,12 @@ else:
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>仅对外边缘进行分析</td><td>不能看到内侧动向路径</td><td>构建攻击图 ，直到目标被激活</td></tr>
-    <tr><td>从攻击图中删除 （admin → DB） 的合法路径</td><td>最危险的方法  获取管理员帐户  被忽略</td><td>单独保护管理员的访问： MFA，PAM，会话记录</td></tr>
-    <tr><td>在计算可用性时将副本视为独立的</td><td>在纸上99.999%，在生活中，一次停电可以关掉一切.</td><td>检查通用关联 （建筑，电源，版本）</td></tr>
-    <tr><td>在会话分析中只依赖一个IP</td><td>移动用户的错误信号，谨慎攻击者无法发现</td><td>IP + 设备痕迹 + 地理定位 + 行为</td></tr>
-    <tr><td>在 RBAC 中默认允许</td><td>自动打开未知用户或新权限</td><td>默认拒绝</td></tr>
-    <tr><td>在 map-reduce 中忘记 reduce 步骤</td><td>一个会话的记录可以传递给不同的员工， IP 不能在任何一个工作人员中显示两种不同</td><td>按密钥 （会话） 结合本地结果</td></tr>
+    <tr><td>只分析外部边界</td><td>看不到内部的横向移动路径</td><td>把攻击图一直画到目标资产为止</td></tr>
+    <tr><td>把“合法”路径（admin → DB）从攻击图中去掉</td><td>最危险的路径——劫持管理员账户——被忽视</td><td>单独保护管理员登录：MFA、PAM、会话录制</td></tr>
+    <tr><td>计算可用性时把副本当作相互独立</td><td>纸面上 99.999%，现实中一次停电就全部瘫痪</td><td>检查共同依赖（楼宇、电力、版本）</td></tr>
+    <tr><td>分析会话时只依赖一个特征（IP）</td><td>移动用户触发误报，谨慎的攻击者却不被发现</td><td>IP + 设备指纹 + 地理位置 + 行为</td></tr>
+    <tr><td>RBAC 中默认允许（default allow）</td><td>未知用户或新权限会自动放行</td><td>默认拒绝（default deny）</td></tr>
+    <tr><td>在 map-reduce 中忘了 reduce 阶段</td><td>同一会话的记录分散到不同工作节点，任何一个节点都看不到两个不同的 IP</td><td>按键（会话）合并各局部结果</td></tr>
   </tbody></table></div>
 </section>
 
@@ -997,14 +997,14 @@ else:
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level：并行分析会话日志</h3>
-    <p>三个 UniNet 楼的日志将流入中央 SIEM ， <b>K</b> 每个员工的时间.输入：K，记录数为n，接着是n行 <code>sessiya ip</code>. <span class="xp">+ 60 XP 的时间</span></p>
+    <p>UniNet 三栋楼的日志汇入中央 SIEM，并按时间分给 <b>K</b> 个工作节点进行分析。输入：K、记录数 n，然后是 n 行 <code>sessiya ip</code>。<span class="xp">+60 XP</span></p>
     <ul>
-      <li>零件大小是 n / K; i-工人接收了他们连续的零件 （最后一个可能会空）. <code>工作 i： m 记录， s 会话</code> （在s 块中的不同会话数）</li>
-      <li><b>在地图：</b> 每个员工都会在自己的区块中创建一个列表 （以首次遇到的顺序，无重复） 的session → IP.</li>
-      <li><b>减少：</b> 从第 1 个工作开始，将工人的结果顺序结合 （保留IP的顺序，删除重复）.</li>
-      <li>对于 IP 数 ≥ 2 的会话 ， IP 数是下降的 （如果相同的话则是按字母顺序排列） <code>OGOH sessiya: ip1 ip2 …</code>; 如果没有 <code>Shubhali sessiya yo‘q</code>.</li>
+      <li>分块大小为 ⌈n / K⌉；第 i 个工作节点取属于自己的一段连续记录（最后几个节点可能分到空块）。对每个节点输出 <code>ishchi i: m yozuv, s sessiya</code>（s 为该块中不同会话的数量）。</li>
+      <li><b>Map：</b>每个工作节点在自己的分块中建立“会话 → IP 列表”（按首次出现顺序，不重复）。</li>
+      <li><b>Reduce：</b>从第 1 个节点开始按顺序合并各节点的结果（保持 IP 顺序，去掉重复项）。</li>
+      <li>对 IP 数 ≥ 2 的会话，按 IP 数从多到少（相同时按会话名字母顺序）输出 <code>OGOH sessiya: ip1 ip2 …</code>；若没有，输出 <code>Shubhali sessiya yo‘q</code>。</li>
     </ul>
-    <div class="w-py" id="py-6" data-title="平行会话检测器" data-stdin="2\n6\ns1 10.0.0.5\ns2 10.0.0.7\ns1 10.0.0.5\ns1 185.12.4.9\ns3 10.0.0.9\ns2 10.0.0.8" data-rows="24">
+    <div class="w-py" id="py-6" data-title="并行会话检测器" data-stdin="2\n6\ns1 10.0.0.5\ns2 10.0.0.7\ns1 10.0.0.5\ns1 185.12.4.9\ns3 10.0.0.9\ns2 10.0.0.8" data-rows="24">
     <script type="text/plain" class="kod">
 import math
 K = int(input())
@@ -1051,13 +1051,13 @@ if not shubhali:
 for sid, r in shubhali:
     print(f"OGOH {sid}:", *r)
     </script></div>
-    <p><b>讨论时间：</b> 在第3个测试中，如果x会话中的三个IP地址分别传给了三名员工，那么没有一个员工能说自己是"嫌疑人"，只不过它可以重建下一页. <b>根据会话标识符的缓存</b> 如果分类 （一个会话总是一个员工），那么排序就很简单，结果也可以实时显示. 这种分类的缺点是什么？ （一个非常活跃的会话，员工可能会消失） 假如每个员工同时写入通用词典，我们应该如何同步呢？</p>
+    <p><b>讨论：</b>在测试 3 中，会话 x 的三个 IP 落到了三个不同的工作节点上——任何节点单独都无法判定它“可疑”，只有 reduce 才能拼出全貌。如果日志不按时间，而是<b>按会话标识符的哈希</b>分块（一个会话总是由同一个节点处理），reduce 就会变得简单，结果也能实时得出。这种分块方式有什么缺点（某个会话异常活跃、某个节点宕机）？如果多个节点同时写入一个共享字典会发生什么，应当如何同步？</p>
   </div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"攻击图中的边缘为什么是重要的？","o":["关闭它可以同时切断多个路径","它是最便宜的服务器","它始终是加密的","不需要解析"],"a":0,"e":"总体边缘是最少的切片候选人."},
    {"q":"这是一个三层次的序列： 99.99%，99.9%，99.99%.","o":["99,88%","99,99%","99,9%","99,97%"],"a":0,"e":"0.9999 · 0.999 · 0.9999 ≈ 0.9988 是最脆弱的层."},
    {"q":"一个会话在10分钟内从安迪日和外国IP被使用.这是什么标志？","o":["可能会话被盗的标志","Normal holat","DDoS","Replikatsiya"],"a":0,"e":"您可以通过更多的标记来检查并取消会话，如果有必要."},
@@ -1069,43 +1069,43 @@ for sid, r in shubhali:
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>分析分布式系统的安全架构包括哪些步骤？</summary><p>识别资产和入口点，绘制组件和通道 （攻击图），计数路径，选择交叉点和措施.</p></details>
-    <details class="qa"><summary>在攻击图中，BFS和DFS是什么？</summary><p>BFS 寻找最短的攻击路径，DFS 找到所有普通路径.</p></details>
-    <details class="qa"><summary>如何计算连续和并行组件的存在？</summary><p>序列：乘法;并行复制： 1 − ∏（1 − ai）.必须检查独立性假设.</p></details>
-    <details class="qa"><summary>给出分布式系统中整合性问题的一些例子.</summary><p>平行记录的冲突，过时读取 （R + W ≤ N），在复制通道上的数据更改，网络分区中的对立记录.</p></details>
-    <details class="qa"><summary>会议管理的基本缺陷和解决方案？</summary><p>长期令牌，没有服务器端登录，令牌不绑定到设备;解决方案是短令牌，刷新转换，取消，DPOP/mTLS连接.</p></details>
-    <details class="qa"><summary>RBAC和ABAC有什么区别？在UniNet上，你需要哪一个？</summary><p>RBAC 是基于角色的权限，ABAC 则是基于属性 （科目_id，时间，位置）. ABAC 属性仅适用于教师修改自己的科目.</p></details>
-    <details class="qa"><summary>如何使用集合覆盖问题来选择组件？</summary><p>每个解决方案都会覆盖一组问题; 通过最少的解决方案，可以覆盖所有问题.</p></details>
-    <details class="qa"><summary>分析会话记录时，分区策略如何影响结果？</summary><p>在时间分割中，redu是必要的;在会话密钥分割中，redu很简单，但负载可能不均.</p></details>
+    <details class="qa"><summary>分布式系统安全架构分析包括哪些步骤？</summary><p>确定资产和入口点，画出组件与跳转关系（攻击图），枚举路径，选择切断点和措施。</p></details>
+    <details class="qa"><summary>在攻击图中，BFS 和 DFS 分别用来做什么？</summary><p>BFS 用于找出最短（步数最少）的攻击路径，DFS 用于找出所有简单路径。</p></details>
+    <details class="qa"><summary>串联和并联组件的可用性如何计算？</summary><p>串联：连乘；并联副本：1 − ∏(1 − aᵢ)。必须检验独立性假设。</p></details>
+    <details class="qa"><summary>举例说明分布式系统中的完整性问题。</summary><p>并行写入冲突、读到过期数据（R + W ≤ N）、复制通道中的数据被篡改、网络分区时的相互矛盾写入。</p></details>
+    <details class="qa"><summary>会话管理中的主要错误有哪些？如何解决？</summary><p>令牌有效期过长、服务器端没有 logout、令牌未绑定设备；解决办法是短期令牌、refresh 轮换、吊销机制和 DPoP/mTLS 绑定。</p></details>
+    <details class="qa"><summary>RBAC 和 ABAC 有什么区别？UniNet 需要哪一种？</summary><p>RBAC 按角色授权，ABAC 按属性（fan_id、时间、地点）授权。要让教师只能修改自己课程的成绩，需要 ABAC 属性。</p></details>
+    <details class="qa"><summary>集合覆盖问题如何用于措施的选择？</summary><p>每项措施覆盖一组问题；用最少的措施解决全部问题就是 set cover；贪心法是一种快速的近似解法。</p></details>
+    <details class="qa"><summary>用 map-reduce 分析会话日志时，分块策略对结果有什么影响？</summary><p>按时间分块时必须有 reduce；按会话键分块时 reduce 很简单，但负载可能不均衡。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题 （6小时）： <b>线程和管理. 同步方式</b>.</p>
-  <p>结合此练习： （1） 为你选择的系统绘制攻击图，并使用软件找到最短路径; （2） 创建CIA目录 （至少有8个问题） 和可用性帐户; （3） 记录身份验证，会话和访问控制审计结果; （4） 以宽松的方式选择措施. <b>同步部分：</b> 在您的计算机上安装Boss level <code>threading</code> 或根据 <code>multiprocessing</code> 实际并行;解释员工将 race condition 写入通用词典时会产生什么样的情况 ，并说明 <code>Lock</code> 然后每个人都返回他们的结果，然后再用+reduce的方式来解决问题.</p>
-  <div class="w-variant" data-title="个人任务：分布式系统"><script type="application/json">
+  <p>课程大纲中的自主学习题目（6 学时）：<b>“进程、线程（thread）及其管理。同步方法”</b>。</p>
+  <p>请结合本次实践完成：（1）为你所选题目中的系统画出攻击图，并用程序找出最短路径；（2）编制 CIA 问题清单（至少 8 个问题）并计算可用性；（3）写出身份认证、会话和访问控制的审计结果；（4）用贪心法选择措施。<b>同步部分：</b>在自己的电脑上用 <code>threading</code> 或 <code>multiprocessing</code> 把 Boss level 程序改成真正的并行程序；说明当多个工作节点写入共享字典时竞态条件（race condition）是如何产生的，先用 <code>Lock</code> 解决，再用“每个节点返回自己的结果 + reduce”的方法解决，并比较这两种方法。</p>
+  <div class="w-variant" data-title="个人作业：分布式系统"><script type="application/json">
   ["城市诊所网络的电子队列系统","银行的支付系统","大学图书馆的统一目录","出租车服务的调度和驾驶员应用","地区学校电子日记","在线电影院和内容传输网络","汽车工厂生产监测","航空票据和预订系统","远程读取公用事业计数器系统","在线测验与考试平台","超市连锁店的柜台和仓库系统","地方政府的申请门户"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>进攻图和最短距离 （可使用软件）</td><td>1</td></tr>
-    <tr><td>美国中央情报局 （CIA） 的目录和存量记录</td><td>1</td></tr>
-    <tr><td>认证，会话，访问控制审计和措施计划</td><td>1,5</td></tr>
-    <tr><td>平行应用程序，比赛状态分析和两种同步方法的比较</td><td>1,5</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>攻击图与最短路径（用程序求解）</td><td>1</td></tr>
+    <tr><td>CIA 问题清单与可用性计算</td><td>1</td></tr>
+    <tr><td>身份认证、会话、访问控制审计与措施计划</td><td>1,5</td></tr>
+    <tr><td>并行程序、竞态条件分析和两种同步方法的比较</td><td>1,5</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>攻击图</b>架构分析：从网络到目标资产的所有路径.</div>
-    <div><b>交叉点</b>多路边是最有效的防御;边界和内部措施一起.</div>
-    <div><b>美国中央情报局</b>每个问题都以CIA的角为标志，它决定了应对方式.</div>
-    <div><b>可用性</b>连续乘法，并行 1 − ∏（1 − a）;检查独立性.</div>
-    <div><b>会话和入口</b>在日志中查找被盗的会话; RBAC/ABAC，默认否认，最小权限.</div>
-    <div><b>其他部分</b>覆盖整体：少量措施带来更多问题;贪的方法是快速猜测.</div>
-    <div><b>进行并行分析</b>Map-reduce： 分割策略可以将降低的复杂性和负载平衡设定为地图.</div>
+    <div><b>攻击图</b>架构分析——找出从互联网到目标资产的所有路径。</div>
+    <div><b>切断点</b>多条路径经过的边是最有效的防守位置；边界措施与内部措施要并用。</div>
+    <div><b>CIA 问题清单</b>每个问题都标注它在 CIA 中的哪一角——这决定措施类型。</div>
+    <div><b>可用性</b>串联用连乘，并联用 1 − ∏(1 − a)；要检验独立性。</div>
+    <div><b>会话与访问</b>从日志中找出被盗会话；RBAC/ABAC、默认拒绝、最小权限。</div>
+    <div><b>措施</b>集合覆盖：用少量措施解决大量问题；贪心法是快速近似。</div>
+    <div><b>并行分析</b>Map-reduce：分块策略决定 reduce 的复杂度和负载均衡情况。</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/04_Steganografik_tahlil_va_yashirin_malumotlarni_aniqlash_Stegan.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/04_Steganografik_tahlil_va_yashirin_malumotlarni_aniqlash_Stegan.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/04_Steganografik_tahlil_va_yashirin_malumotlarni_aniqlash_Stegan.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/04_Steganografik_tahlil_va_yashirin_malumotlarni_aniqlash_Stegan.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/04_Steganografik_tahlil_va_yashirin_malumotlarni_aniqlash_Stegan.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "pth", "title": "隐写分析与隐藏信息的检测。学习识别和分析隐写对象的方法。基于统计特征检查数字图像中是否存在隐藏信息。检测 LSB 隐写并应用盲检测（blind detection）方法。评估分析结果并确定检测隐写对象的效率", "lead": "今天你是隐写分析员——“数字看守者”。你将检查文件头和附加字节，计算直方图和像素对统计量，自己编写RS分析程序，训练最简单的“盲”分类器，用检测器检查一批12张图片，并用混淆矩阵、ROC曲线和P<sub>E</sub>评估结果。把批次分配给并行工作节点的内容也在这里。", "duration": "2 个学时（80 分钟）", "goals": ["您可以通过文件级别的符号 （标题签名，文件末尾的额外字节） 来识别可疑对象", "通过图形，对不等式和 xi平方统计数据，您可以检查 LSB 的踪迹.", "通过计算RS分析的R/S组，您可以得出有关负载的结论.", "您可以使用基于符号的简单盲目分类器最接近中心方法", "您可以计算TP，FP，TN，FN，精度，完整性，F1，RPR和P_E并优化边界.", "通过静态和动态调度 ，您可以估计图像包的并行分析时间"], "plan": ["隐藏数据的测量和分析", "学习识别和分析石图形物体的方法", "基于统计符号检查数字图像是否含有隐藏数据", "识别LSB隐形图和使用盲检测方法", "评估分析结果和确定石图形物体的有效性"], "file": "04_Steganografik_tahlil_va_yashirin_malumotlarni_aniqlash_Stegan.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "pth", "title": "隐写分析与隐藏信息的检测。学习识别和分析隐写对象的方法。基于统计特征检查数字图像中是否存在隐藏信息。检测 LSB 隐写并应用盲检测（blind detection）方法。评估分析结果并确定检测隐写对象的效率", "lead": "今天你是隐写分析员——“数字看守者”。你将检查文件头和附加字节，计算直方图和像素对统计量，自己编写RS分析程序，训练最简单的“盲”分类器，用检测器检查一批12张图片，并用混淆矩阵、ROC曲线和P<sub>E</sub>评估结果。把批次分配给并行工作节点的内容也在这里。", "duration": "2 个学时（80 分钟）", "goals": ["根据文件层面的特征（文件头签名、文件末尾多余字节）识别可疑对象", "用直方图、值对不均匀度和卡方统计量检查 LSB 痕迹", "计算 RS 分析中的 R/S 组，并对载荷作出判断", "应用基于特征的简单盲检测（blind）分类器——最近质心法", "计算 TP、FP、TN、FN、精确率、召回率、F1、FPR 和 P_E，并优化阈值", "估算用静态与动态调度并行分析一批图片所需的时间"], "plan": ["隐写分析与隐藏数据检测", "学习隐写对象的检测与分析方法", "依据统计特征检查数字图像中是否存在隐藏数据", "检测 LSB 隐写并应用盲检测（blind detection）方法", "评估分析结果并确定隐写对象的检测效果"], "file": "04_Steganografik_tahlil_va_yashirin_malumotlarni_aniqlash_Stegan.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以通过文件级别的符号 （标题签名，文件末尾的额外字节） 来识别可疑对象</li><li>通过图形，对不等式和 xi平方统计数据，您可以检查 LSB 的踪迹.</li><li>通过计算RS分析的R/S组，您可以得出有关负载的结论.</li><li>您可以使用基于符号的简单盲目分类器最接近中心方法</li><li>您可以计算TP，FP，TN，FN，精度，完整性，F1，RPR和P_E并优化边界.</li><li>通过静态和动态调度 ，您可以估计图像包的并行分析时间</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>隐藏数据的测量和分析</li><li>学习识别和分析石图形物体的方法</li><li>基于统计符号检查数字图像是否含有隐藏数据</li><li>识别LSB隐形图和使用盲检测方法</li><li>评估分析结果和确定石图形物体的有效性</li></ol></div></div><div class="pyto"><p>稳定分析没有100%的准确检测.总有两个错误：把一个清晰的图像称为稳定信号，并忽略了稳定信号.今天我们将推开界限，以亲眼看到这两种错误是如何发生的.</p></div></section>
-<div class="hook"><b class="q">这12个图片中的哪一个有信息？</b><p>在一天中，DLP系统标记了12张可疑的图片. 有一些没有任何东西，有些人只占5%的加载量，而另一个则是整个图像充满信息. 视觉上无法辨别 PSNR均高于50dB. 你相信哪一种： xi-square， RSI或两者？ 如果错误，那么哪种错误会更昂贵： 怀疑一个无辜的女士，或者错过了信息搜索？</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>根据文件层面的特征（文件头签名、文件末尾多余字节）识别可疑对象</li><li>用直方图、值对不均匀度和卡方统计量检查 LSB 痕迹</li><li>计算 RS 分析中的 R/S 组，并对载荷作出判断</li><li>应用基于特征的简单盲检测（blind）分类器——最近质心法</li><li>计算 TP、FP、TN、FN、精确率、召回率、F1、FPR 和 P_E，并优化阈值</li><li>估算用静态与动态调度并行分析一批图片所需的时间</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>隐写分析与隐藏数据检测</li><li>学习隐写对象的检测与分析方法</li><li>依据统计特征检查数字图像中是否存在隐藏数据</li><li>检测 LSB 隐写并应用盲检测（blind detection）方法</li><li>评估分析结果并确定隐写对象的检测效果</li></ol></div></div><div class="pyto"><p>隐写分析中不存在“100% 准确的检测器”。总有两类错误：把干净图片判为载密图片（虚警），以及漏掉载密图片（漏检）。今天你将移动阈值，亲眼看看这两类错误如何“拔河”。</p></div></section>
+<div class="hook"><b class="q">12 张图片中哪些藏有消息？</b><p>DLP 系统从当天外发的图片中标记出 12 张可疑图片。有些什么都没藏，有些载荷为 5%，还有一张整幅都塞满了消息。肉眼无法区分——它们的 PSNR 都高于 50 dB。你相信谁：卡方检验、RS，还是两者都信？如果判断错误，哪种错误代价更大：让无辜员工蒙受嫌疑，还是漏掉一次数据泄露？</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"Maqsadli steganaliz","d":"测试寻找某种隐藏方式 （例如，LSB替换）：chi-square，RS，SPA."},
    {"t":"盲目的分析","d":"在不了解算法的情况下，使用大量的统计符号和训练有素的分类器做出\"干净/稳定\"的决定."},
@@ -661,17 +661,17 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="引言和理论" data-sub="主题 4.1">
-  <h2>隐藏数据的测量和分析</h2>
-  <p class="lead-p">在第2讲中，我们了解了化方法的概念.在实践中，我们会计算它们，最重要的是，我们可以看到 <b>我们测量</b>任何分类器都会犯错误，这些错误必须用数字来表达.</p>
-  <div class="table-wrap"><div class="cap">表4.1. 运算公式</div>
-  <table><thead><tr><th>是什么？</th><th>公式 / 规则</th><th>解释</th></tr></thead><tbody>
-    <tr><td>千平方 （PoV）</td><td><code>χ² = Σ (h₂ₖ − eₖ)²/eₖ</code>, <code>eₖ = (h₂ₖ + h₂ₖ₊₁)/2</code></td><td>小 （p ≈ 1） 的 χ2 → 平衡对 → LSB</td></tr>
-    <tr><td>偶数不等式</td><td><code>(1/m)·Σ |h₂ₖ − h₂ₖ₊₁| / (h₂ₖ + h₂ₖ₊₁)</code></td><td>接近0 → 不确定</td></tr>
-    <tr><td>不平衡 （变量）</td><td><code>f(x₁…xₙ) = Σ |xᵢ₊₁ − xᵢ|</code></td><td>分析基础 RS</td></tr>
-    <tr><td>F1 / F−1</td><td><code>F₁(x) = x ⊕ 1</code>; <code>F₋₁(x) = F₁(x + 1) − 1</code></td><td>2k2k+1 和 2k−12k 的交换</td></tr>
-    <tr><td>RS 标记</td><td>清洁： <code>R_M ≈ R₋M</code>, <code>S_M ≈ S₋M</code>; 斯蒂戈： <code>R_M − S_M</code> 这样就会减少. <code>R₋M − S₋M</code> 增加</td><td>差异取决于加载量</td></tr>
-    <tr><td>评估</td><td>准确性，精度，回忆力，F1，RPF <code>P_E = (FPR + FNR)/2</code></td><td>边界选择可以设置误差平衡</td></tr>
+<section class="sec" data-toc="导入与理论" data-sub="主题 4.1">
+  <h2>隐写分析与隐藏数据检测</h2>
+  <p class="lead-p">在第2讲中，我们了解了各类隐写分析方法的思想。实践课上我们要动手计算，最重要的是对结果进行<b>测量</b>。隐写分析器和任何分类器一样会犯错，这些错误必须用数字表达出来。</p>
+  <div class="table-wrap"><div class="cap">表 4.1 实践课公式</div>
+  <table><thead><tr><th>内容</th><th>公式/规则</th><th>解释</th></tr></thead><tbody>
+    <tr><td>卡方检验（PoV）</td><td><code>χ² = Σ (h₂ₖ − eₖ)²/eₖ</code>, <code>eₖ = (h₂ₖ + h₂ₖ₊₁)/2</code></td><td>χ² 很小（p ≈ 1）→ 值对被拉平 → LSB</td></tr>
+    <tr><td>值对不均匀度</td><td><code>(1/m)·Σ |h₂ₖ − h₂ₖ₊₁| / (h₂ₖ + h₂ₖ₊₁)</code></td><td>接近 0 → 可疑</td></tr>
+    <tr><td>不光滑度（变差）</td><td><code>f(x₁…xₙ) = Σ |xᵢ₊₁ − xᵢ|</code></td><td>RS 分析的基础</td></tr>
+    <tr><td>F₁ / F₋₁</td><td><code>F₁(x) = x ⊕ 1</code>; <code>F₋₁(x) = F₁(x + 1) − 1</code></td><td>2k↔2k+1 和 2k−1↔2k 的互换</td></tr>
+    <tr><td>RS 判据</td><td>干净图像：<code>R_M ≈ R₋M</code>，<code>S_M ≈ S₋M</code>；载密图像：<code>R_M − S_M</code> 减小，<code>R₋M − S₋M</code> 增大</td><td>差值取决于载荷大小</td></tr>
+    <tr><td>评估</td><td>Accuracy、Precision、Recall、F1、FPR、<code>P_E = (FPR + FNR)/2</code></td><td>阈值的选择决定了两类错误的平衡</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"F₁(6) = 7 va F₁(7) = 6.","a":true,"e":"F₁ — LSB’ni teskarilash: 6 ⊕ 1 = 7, 7 ⊕ 1 = 6."},
@@ -682,25 +682,25 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="检测方法" data-sub="主题 4.2">
-  <h2>学习识别和分析石图形物体的方法</h2>
-  <p class="lead-p">隐形分析始终从最便宜的检查开始：文件结构.许多"爱好者"的隐形工具只会将消息添加到文件末尾，或者用图片名称掩盖ZIP档案.这些情况没有统计数据，只有几个字节.</p>
+  <h2>学习隐写对象的检测与分析方法</h2>
+  <p class="lead-p">隐写分析总是从成本最低的检查开始：文件结构。许多“业余”隐写工具只是把消息追加到文件末尾，或者把 ZIP 压缩包伪装成图片名称。这类情况无需任何统计，看几个字节就能发现。</p>
 
-  <div class="table-wrap"><div class="cap">表4.2 . 检测阶段和手段</div>
-  <table><thead><tr><th>阶段</th><th>检查什么？</th><th>开放工具 （示例）</th></tr></thead><tbody>
-    <tr><td>1. 文件结构</td><td>签名 扩展，文件末尾后的字节，内部文件</td><td><code>file</code>， 车道</td></tr>
-    <tr><td>2 ，元数据</td><td>EXIF，注释和非自然字段</td><td>exiftool</td></tr>
-    <tr><td>3. 视觉内容</td><td>比特差，颜色通道</td><td>类似StegSolve的浏览器</td></tr>
-    <tr><td>4. 统计 （目标）</td><td>这里是x-平方，RS，SPA</td><td>StegExpose （集成了多个 LSB 测试）， zsteg （PNG/ BMP）</td></tr>
-    <tr><td>5 ， 盲人 / ML</td><td>丰富的字符 （SRM） + 分类器， CNN</td><td>研究工具 （集成分类器）</td></tr>
+  <div class="table-wrap"><div class="cap">表 4.2 检测阶段与工具</div>
+  <table><thead><tr><th>阶段</th><th>检查什么？</th><th>开源工具（示例）</th></tr></thead><tbody>
+    <tr><td>1. 文件结构</td><td>签名 ↔ 扩展名、文件结束后的字节、嵌套文件</td><td><code>file</code>、binwalk</td></tr>
+    <tr><td>2. 元数据</td><td>EXIF、注释、异常字段</td><td>exiftool</td></tr>
+    <tr><td>3. 视觉检查</td><td>位平面、颜色通道</td><td>StegSolve 之类的查看器</td></tr>
+    <tr><td>4. 统计检测（针对性）</td><td>卡方、RS、SPA</td><td>StegExpose（针对 LSB 综合多项检测）、zsteg（PNG/BMP）</td></tr>
+    <tr><td>5. 盲检测 / ML</td><td>富特征模型（SRM）+ 分类器、CNN</td><td>研究型工具（集成分类器）</td></tr>
   </tbody></table></div>
 
-  <h3>模拟任务. PNG文件后面的隐藏文本</h3>
+  <h3>示例任务：藏在 PNG 文件末尾的文本</h3>
   <ol class="steps">
-    <li><div class="st-title">检查签名</div><p>总是使用 PNG <code>89 50 4E 47 0D 0A 1A 0A</code> 开始于</p></li>
-    <li><div class="st-title">查找 IEND 的部分</div><p>PNG 的最后一个部分：长度 （4 字节， 0） + 类型 <code>49 45 4E 44</code> （IEND） + CRC （4字节）. 在此之后不应该有任何东西.</p></li>
-    <li><div class="st-title">读取多余的字节</div><p>IEND 后的字节会被普通图像浏览器忽略，但它们可能是隐藏信息.</p></li>
+    <li><div class="st-title">检查签名</div><p>PNG 文件总是以<code>89 50 4E 47 0D 0A 1A 0A</code>开头。</p></li>
+    <li><div class="st-title">找到 IEND 数据块</div><p>PNG 的最后一个数据块：长度（4 字节，为 0）+ 类型<code>49 45 4E 44</code>（“IEND”）+ CRC（4 字节）。其后不应再有任何内容。</p></li>
+    <li><div class="st-title">读取多余字节</div><p>IEND 之后的字节会被普通图片查看器忽略，但它们可能是隐藏数据。</p></li>
   </ol>
-  <div class="w-py" id="py-1" data-title="1. 签名和扩展的兼容性" data-desc="在第一个行中，有n个文件HEX列 （HEX是文件的第一位字节，没有问题）. 签名：PNG 89504E470D0A1A0A，JPEG FFD8FF，GIF 47494638，BMP 424D，ZIP 504B0304，PDF 25504446. 扩展：png，jpg/jpeg，gif，bmp，zip/docx，pdf. 每个文件中的文件：TUR （mos） ，文件：TUR" data-stdin="3\nrasm.png 89504E470D0A1A0A\nmushuk.jpg 504B030414000600\nhisobot.pdf 25504446">
+  <div class="w-py" id="py-1" data-title="1. 签名与扩展名是否匹配" data-desc="第一行是 n，接着是 n 行“文件名 HEX”（HEX 为文件开头的若干字节，不含空格）。签名：PNG 89504E470D0A1A0A，JPEG FFD8FF，GIF 47494638，BMP 424D，ZIP 504B0304，PDF 25504446。扩展名：png、jpg/jpeg、gif、bmp、zip/docx、pdf。对每个文件输出“fayl: TUR (mos)”、“fayl: TUR (nomuvofiq!)”或“fayl: noma’lum”。" data-stdin="3\nrasm.png 89504E470D0A1A0A\nmushuk.jpg 504B030414000600\nhisobot.pdf 25504446">
   <script type="text/plain" class="kod">
 IMZO = [("PNG", "89504E470D0A1A0A"), ("JPEG", "FFD8FF"), ("GIF", "47494638"),
         ("BMP", "424D"), ("ZIP", "504B0304"), ("PDF", "25504446")]
@@ -730,7 +730,7 @@ for _ in range(n):
         print(f"{fayl}: {tur} ({'mos' if kutilgan == tur else 'nomuvofiq!'})")
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="2. 在 IEND 后的隐藏字节" data-desc="一行 PNG 文件的 HEX 格式. 找到49454E44 （IEND 类型）; 文件末尾 = 8 字节从类开始 （类 4 + CRC 4）. 接下来的字节是： 多余： k 字节和 文本： ... （字节作为 ASCII）; 或者 没有多余. 如果 IEND 不存在，则 未能找到" data-stdin="89504E470D0A1A0A0000000049454E44AE4260825345435245542131">
+  <div class="w-py" id="py-2" data-title="2. IEND 之后的隐藏字节" data-desc="一行给出 PNG 文件的 HEX 表示。查找“49454E44”（IEND 类型）；文件结束位置 = 类型起点之后 8 字节（类型 4 + CRC 4）。如果其后还有字节，输出“Ortiqcha: k bayt”和“Matn: …”（按 ASCII 解释这些字节）；否则输出“Ortiqcha yo‘q”。若找不到 IEND，输出“IEND topilmadi”。" data-stdin="89504E470D0A1A0A0000000049454E44AE4260825345435245542131">
   <script type="text/plain" class="kod">
 hx = input().strip().upper()
   </script>
@@ -754,11 +754,11 @@ else:
   </script></div>
 </section>
 
-<section class="sec" data-toc="统计符号" data-sub="主题 4.3">
-  <h2>基于统计符号检查数字图像是否含有隐藏数据</h2>
-  <p class="lead-p">如果文件结构是干净的，我们可以转到像素本身. 替换LSB会留下两种痕迹： <b>在图形上</b> （对等） 和 <b>在空间结构中</b> 一个是通过 xi 平方和对不平衡，另一个是 RS 分析.</p>
+<section class="sec" data-toc="统计特征" data-sub="主题 4.3">
+  <h2>依据统计特征检查数字图像中是否存在隐藏数据</h2>
+  <p class="lead-p">如果文件结构没有问题，就转向像素本身。LSB 替换会留下两类痕迹：<b>直方图中</b>（值对趋于相等）和<b>空间结构中</b>（相邻像素的平滑性被破坏）。前者由卡方和值对不均匀度衡量，后者由 RS 分析衡量。</p>
 
-  <div class="w-py" id="py-3" data-title="3. 偶数不等式" data-desc="一行像素值. 图表盐和h2k + h2k+1 &gt; 计算h2k - h2k+1 / （h2k + h2k+1） 的平均值，对所有0的偶数来说. &lt; 如果是0.2，那么它就是&quot;可疑&quot;，如果不是，那就表示&quot;清晰&quot;." data-stdin="10 10 10 12 12 14 14 14 16 11 20 20">
+  <div class="w-py" id="py-3" data-title="3. 值对不均匀度" data-desc="一行给出像素值。建立直方图，对满足 h₂ₖ + h₂ₖ₊₁ &gt; 0 的值对计算 |h₂ₖ − h₂ₖ₊₁| / (h₂ₖ + h₂ₖ₊₁) 的平均值。输出“Juftliklar: m”、“Notekislik: x.xxx”，若 x &lt; 0.2 输出“Shubhali”，否则输出“Toza”。" data-stdin="10 10 10 12 12 14 14 14 16 11 20 20">
   <script type="text/plain" class="kod">
 px = list(map(int, input().split()))
   </script>
@@ -781,14 +781,14 @@ print(f"Notekislik: {x:.3f}")
 print("Shubhali" if x < 0.2 else "Toza")
   </script></div>
 
-  <h3>分析 RS： 手动计算</h3>
+  <h3>RS 分析：手工计算</h3>
   <ol class="steps">
-    <li><div class="st-title">分成小组</div><p>将像素序列分为4个组： （x1， x2， x3， x4）.</p></li>
-    <li><div class="st-title">计算不平衡 （f）</div><p><code>f = |x₂−x₁| + |x₃−x₂| + |x₄−x₃|</code>.</p></li>
-    <li><div class="st-title">面具 M = [0， 1， 1， 0]</div><p>在中间的两个像素上使用 F1：如果 f 增加，则是 R_M;如果它减少，则是 S_M.</p></li>
-    <li><div class="st-title">请比较</div><p>在清晰的图像中 <code>R_M − S_M ≈ R₋M − S₋M</code>写 LSB 的时候，F1 和 F−1 的化概率会增加 （R_M 减少，S_M 增加），反之亦然. <code>(R₋M − S₋M) − (R_M − S_M)</code> 这将是一个巨大的积极因素.</p></li>
+    <li><div class="st-title">分组</div><p>把像素序列按 4 个一组划分：(x₁, x₂, x₃, x₄)。</p></li>
+    <li><div class="st-title">计算不光滑度（f）</div><p><code>f = |x₂−x₁| + |x₃−x₂| + |x₄−x₃|</code>.</p></li>
+    <li><div class="st-title">掩码 M = [0, 1, 1, 0]</div><p>对中间两个像素应用 F₁：f 增大记为 R_M，减小记为 S_M。用 F₋₁ 同样处理得到 R₋M、S₋M。</p></li>
+    <li><div class="st-title">请比较</div><p>在干净图像中<code>R_M − S_M ≈ R₋M − S₋M</code>。写入 LSB 后，F₁ 作用下“变平滑”的概率上升（R_M 减小，S_M 增大），而 F₋₁ 则相反。因此<code>(R₋M − S₋M) − (R_M − S_M)</code>会变成较大的正值。</p></li>
   </ol>
-  <div class="w-trace" data-title="一个组的RS">
+  <div class="w-trace" data-title="单个分组的 RS">
   <script type="text/plain" class="kod">
 def f(g):
     return sum(abs(g[i + 1] - g[i]) for i in range(3))
@@ -801,7 +801,7 @@ b = [g[0], Fm1(g[1]), Fm1(g[2]), g[3]]
 print(f0, f(a), f(b))
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="4 ， RS分析 （简化）" data-desc="一行像素值 （数量为4的倍数）. 按M = [0，1，1，0]分组成4个，计算R_M，S_M，R−M，S−M （如果f等于不加入任何一个） R_M=a S_M=b R_-M=c S_-M=d和g=群数，则 （c−d） − （a−b） &gt; 如果满足0.2·g的条件，则LSB疑似;否则清洁." data-stdin="123 125 124 125 126 131 131 132 137 139 142 141 145 147 146 151 153 158 156 156 161 160 163 161 164 166 167 166 165 169 168 170 170 172 170 170 171 168 169 169 173 169 170 169 167 163 167 164 165 160 160 162 161 155 153 154 154 151 150 145 147 146 141 137 136 137 130 131 127 127 124 123 124 119 119 114 111 111 102 105 104 99 100 96 91 93 90 89 88 89 85 84 83 77 82 76 78 74 73 73 77 74 71 71 69 70 69 72 67 69 68 69 72 71 73 74 75 71 75 72 76 81 78 79 81 83 84 84 89 91 90 93 95 98 99 101 101 102 105 110 112 113 113 117 122 124 122 125 125 127 132 134 138 141 142 145 143 144 149 155 152 151 155 159 155 160 159 164 164 164 169 165 165 171 166 173 169 167 170 170 170 170 172 165 168 169 172 164 167 164 165 166 165 166 161 161 162 160 156 157">
+  <div class="w-py" id="py-4" data-title="4. RS 分析（简化版）" data-desc="一行给出像素值（个数为 4 的倍数）。每 4 个一组，用掩码 M = [0,1,1,0] 统计 R_M、S_M、R₋M、S₋M（f 不变时两者都不计）。输出“R_M=a S_M=b R_-M=c S_-M=d”；设 g 为组数，若满足 (c−d) − (a−b) &gt; 0.2·g 则输出“LSB shubhasi”，否则输出“Toza”。" data-stdin="123 125 124 125 126 131 131 132 137 139 142 141 145 147 146 151 153 158 156 156 161 160 163 161 164 166 167 166 165 169 168 170 170 172 170 170 171 168 169 169 173 169 170 169 167 163 167 164 165 160 160 162 161 155 153 154 154 151 150 145 147 146 141 137 136 137 130 131 127 127 124 123 124 119 119 114 111 111 102 105 104 99 100 96 91 93 90 89 88 89 85 84 83 77 82 76 78 74 73 73 77 74 71 71 69 70 69 72 67 69 68 69 72 71 73 74 75 71 75 72 76 81 78 79 81 83 84 84 89 91 90 93 95 98 99 101 101 102 105 110 112 113 113 117 122 124 122 125 125 127 132 134 138 141 142 145 143 144 149 155 152 151 155 159 155 160 159 164 164 164 169 165 165 171 166 173 169 167 170 170 170 170 172 165 168 169 172 164 167 164 165 166 165 166 161 161 162 160 156 157">
   <script type="text/plain" class="kod">
 px = list(map(int, input().split()))
 F1 = lambda x: x ^ 1
@@ -832,12 +832,12 @@ for i in range(g):
 print(f"R_M={R} S_M={S} R_-M={Rm} S_-M={Sm}")
 print("LSB shubhasi" if (Rm - Sm) - (R - S) > 0.2 * g else "Toza")
   </script></div>
-  <div class="callout warn"><span class="ct">关于第4次测试</span><p>在最后的测试中，信号是stego，但检测器表示"干净"，因为只有50个组：在小样本中的统计测试不够可靠.真正的RS分析可以运行在几十万个组中，并通过二次方程 （Friedrich， Goljan， Du） 来评估负载量.这正是下面实验室使用的完整公式.</p></div>
+  <div class="callout warn"><span class="ct">关于第 4 个测试</span><p>在最后一个测试中，信号是载密的，检测器却给出“Toza”。原因是只有 50 个分组：小样本上的统计检验并不可靠。真正的 RS 分析在数十万个分组上进行，并通过一元二次方程估计载荷大小（Fridrich、Goljan、Du）。下面的实验正是采用了这一完整公式。</p></div>
 </section>
 
-<section class="sec" data-toc="LSB和盲检测" data-sub="主题 4.4">
-  <h2>识别LSB隐形图和使用盲检测方法</h2>
-  <p class="lead-p">现在，真正的实验室是12张图片，其中一些有不同尺寸的LSB装载 （锁定，随机散射），每个都有两个探测器： <b>这里是 xi 平方的 p 值</b> 和第 <b>RS 的加载值 p̂</b>. 选择检测器和边界错误矩阵和ROC曲线即时更新.</p>
+<section class="sec" data-toc="LSB 与盲检测" data-sub="主题 4.4">
+  <h2>检测 LSB 隐写并应用盲检测（blind detection）方法</h2>
+  <p class="lead-p">现在进入真正的实验：12 张图片，其中一些带有不同大小的 LSB 载荷（按密钥随机散布）。每张图片都计算两个检测指标：<b>卡方 p 值</b>和<b>RS 载荷估计值 p̂</b>。选择检测器和阈值——混淆矩阵和 ROC 曲线会立即更新。</p>
 
   <div class="card" id="a04-lab">
     <style>
@@ -859,9 +859,9 @@ print("LSB shubhasi" if (Rm - Sm) - (R - S) > 0.2 * g else "Toza")
     </style>
     <h4 style="margin-top:0">:ik-qidiruv: 隐写分析实验室：12张图片</h4>
     <div class="a04-ctl">
-      <label>检测器<select class="a04-det"><option value="rs">RS 的值 p̂</option><option value="chi">千平方p</option><option value="max">结合：最大 （p̂， p）</option></select></label>
-      <label>边界 （≥ 如果是stego） = <b class="a04-tv">0.15</b><input type="range" class="a04-t" min="0" max="1" step="0.01" value="0.15" aria-label="边界"></label>
-      <label><input type="checkbox" class="a04-truth"> 显示正确的答案</label>
+      <label>检测器<select class="a04-det"><option value="rs">RS 估计值 p̂</option><option value="chi">卡方 p</option><option value="max">组合：max(p̂, p)</option></select></label>
+      <label>阈值（≥ 时判为“载密”）= <b class="a04-tv">0.15</b><input type="range" class="a04-t" min="0" max="1" step="0.01" value="0.15" aria-label="边界值"></label>
+      <label><input type="checkbox" class="a04-truth"> 显示正确答案</label>
       <label><input type="checkbox" class="a04-lsb"> 显示 LSB 平面</label>
     </div>
     <div class="a04-grid"></div>
@@ -870,11 +870,11 @@ print("LSB shubhasi" if (Rm - Sm) - (R - S) > 0.2 * g else "Toza")
       <div><canvas class="a04-roc" width="320" height="230"></canvas></div>
     </div>
     <h4 style="margin:16px 0 6px">:ik-tez: 并行分析批量文件</h4>
-    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><label>工作人员<select class="a04-p"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
-      <label>规划<select class="a04-sch"><option value="dyn">动态 （顺序）</option><option value="sta">静态 （轮回）</option></select></label>
+    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><label>工作单元<select class="a04-p"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
+      <label>规划<select class="a04-sch"><option value="dyn">动态（队列）</option><option value="sta">静态（round-robin）</option></select></label>
       <button type="button" class="btn sm primary a04-run">:ik-ijro: 计算</button></div>
     <canvas class="a04-gantt" width="640" height="140" style="margin-top:8px"></canvas>
-    <div class="a04-m a04-pm" style="margin-top:8px">每个图像的实时分析都是在这个浏览器中测量; 模拟分发给员工.</div>
+    <div class="a04-m a04-pm" style="margin-top:8px">每张图片的实际分析时间是在本浏览器中测得的；向工作单元的分配为模拟。</div>
   </div>
   <script>
   (function(){
@@ -961,11 +961,11 @@ print("LSB shubhasi" if (Rm - Sm) - (R - S) > 0.2 * g else "Toza")
     drawThumbs(); upd(); gantt();
   })();
   </script>
-  <div class="callout tip"><span class="ct">实验室任务</span><p><b>1)</b> 在RS检测器上 ，将边界从0移到1：在什么值P<sub>没有</sub> 最小的一次？ <b>2)</b> 切换到正方形：100%发现负荷，但525%几乎没有看到随机散射的负载. <b>3)</b> 启动正确答案：哪个清晰的图像传递了虚假信号 ，为什么 （注意噪音级别）？ <b>4)</b> 启动 LSB 平面：看看视觉攻击不会在随机散射负载上工作.</p></div>
+  <div class="callout tip"><span class="ct">实验任务</span><p><b>1)</b> 在 RS 检测器中把阈值从 0 拖到 1：取何值时 P<sub>E</sub> 最小？<b>2)</b> 切换到卡方：它能发现 100% 载荷，却几乎看不出随机散布的 5–25% 载荷——比较两者的 AUC。<b>3)</b> 打开“正确答案”：哪张干净图片引发了虚警，为什么（注意噪声水平）？<b>4)</b> 打开 LSB 平面：可以看到对随机散布的载荷，视觉攻击不起作用。</p></div>
 
-  <h3>盲检测： 最接近的中心分类器</h3>
-  <p>在盲目的测量中，算法是未知的，所以我们不需要一个测试. <b>符号向量</b> 最简单的模型是 <b>最接近的中心</b> 最接近的中心是每个班级的平均值，新样本被分配到最靠近中心的班级. 在现实系统中，我们使用组合分类器和CNN作为替代品，但理念相同.</p>
-  <div class="w-py" id="py-5" data-title="5 ， 盲检测： 最接近的中心" data-desc="在第1行，列出m （训练样本），然后是m f1 f2 class （类：清洁/stego），接着是t和t f1 f 2 test sample.计算每个类的中心 （平均为f1，f2），取清洁中心： （a，b） 和stego中心： （c，d）  （3个房间），然后给每一个测试做i：class （以欧克利德距离;如果等于它，那么清洁）." data-stdin="8\n0.01 0.04 toza\n0.00 0.08 toza\n0.03 0.02 toza\n0.10 0.06 toza\n0.95 0.92 stego\n0.40 0.35 stego\n0.70 0.55 stego\n0.20 0.30 stego\n3\n0.05 0.05\n0.60 0.50\n0.15 0.20">
+  <h3>盲检测：最近质心分类器</h3>
+  <p>盲隐写分析中算法未知，因此不用单一检测，而是取一个<b>特征向量</b>（例如 χ² p、RS p̂、直方图不均匀度、相邻差值统计），由训练好的模型作出判断。最简单的模型是<b>最近质心</b>（nearest centroid）：对每个类别计算训练样本的均值，新样本离哪个中心更近，就归入哪一类。实际系统中用集成分类器和 CNN 代替，但思路相同。</p>
+  <div class="w-py" id="py-5" data-title="5. 盲检测：最近质心" data-desc="第 1 行是 m（训练样本数），接着是 m 行“f1 f2 类别”（类别：toza/stego），然后是 t 和 t 个测试样本“f1 f2”。计算每类中心（f1、f2 的均值），输出“toza markaz: (a, b)”和“stego markaz: (c, d)”（3 位小数），然后对每个测试样本输出“i: sinf”（按欧几里得距离；相等时判为 toza）。" data-stdin="8\n0.01 0.04 toza\n0.00 0.08 toza\n0.03 0.02 toza\n0.10 0.06 toza\n0.95 0.92 stego\n0.40 0.35 stego\n0.70 0.55 stego\n0.20 0.30 stego\n3\n0.05 0.05\n0.60 0.50\n0.15 0.20">
   <script type="text/plain" class="kod">
 m = int(input())
   </script>
@@ -991,20 +991,20 @@ for i in range(1, t + 1):
   </script></div>
 </section>
 
-<section class="sec" data-toc="评估结果" data-sub="主题 4.5">
-  <h2>评估分析结果和确定石图形物体的有效性</h2>
-  <p class="lead-p">"检测器90%准确"没有什么意义，如果我们说整个图像有90%的清晰度，那么"所有图像都很干净"也就意味着90%！所以在steganalysis中，两种误差被单独测量了，P<sub>没有</sub> 并且使用ROC/AUC.</p>
-  <div class="table-wrap"><div class="cap">表 4.3 评估指标</div>
+<section class="sec" data-toc="结果评估" data-sub="主题 4.5">
+  <h2>评估分析结果并确定隐写对象的检测效果</h2>
+  <p class="lead-p">如果数据集中 90% 的图片是干净的，“检测器正确率 90%”这句话毫无意义——全部判为“干净”也能得到 90%！因此在隐写分析中两类错误要分开衡量，并使用 P<sub>E</sub> 以及 ROC/AUC。</p>
+  <div class="table-wrap"><div class="cap">表 4.3 评价指标</div>
   <table><thead><tr><th>指标</th><th>公式</th><th>含义</th></tr></thead><tbody>
-    <tr><td>准确率</td><td>(TP + TN) / N</td><td>总的正确答案 （在不平衡的集合中作弊）</td></tr>
-    <tr><td>精确率</td><td>TP / (TP + FP)</td><td>stego决定的可靠性</td></tr>
-    <tr><td>召回 （TPR）</td><td>TP / (TP + FN)</td><td>发现了多少个stego</td></tr>
-    <tr><td>现在的P_FA</td><td>在FP / （FP + TN）</td><td>在清晰图像中假信号的比例</td></tr>
-    <tr><td>F1</td><td>2·P·R / (P + R)</td><td>精度和召回平衡</td></tr>
-    <tr><td>P_E</td><td>（FPR + FNR） / 2，FNR = 1 - TPR 在</td><td>标准误差 （千分之一的边界）</td></tr>
+    <tr><td>准确率</td><td>(TP + TN) / N</td><td>总体正确率（在不平衡数据集上会误导人）</td></tr>
+    <tr><td>精确率</td><td>TP / (TP + FP)</td><td>“载密”判定的可信度</td></tr>
+    <tr><td>Recall（TPR）</td><td>TP / (TP + FN)</td><td>载密图片中被找出的比例</td></tr>
+    <tr><td>FPR（P_FA）</td><td>FP / (FP + TN)</td><td>干净图片中的虚警比例</td></tr>
+    <tr><td>F1</td><td>2·P·R / (P + R)</td><td>precision 与 recall 的平衡</td></tr>
+    <tr><td>P_E</td><td>(FPR + FNR) / 2，FNR = 1 − TPR</td><td>隐写分析中的标准错误率（取使其最小的阈值）</td></tr>
   </tbody></table></div>
 
-  <div class="w-py" id="py-6" data-title="6. 错误矩阵和指标" data-desc="在第1行是真实符号，在第2行是检测器的分辨率 两者都是0/1行 （1 stego）. TP=a FP=b TN=c FN=d，然后将Accuracy， Precision， Recall， F1， P_E以3次精度输出为Nom：x.xxx （如果乘数为0，则0.000）." data-stdin="110010010001\n100010110000">
+  <div class="w-py" id="py-6" data-title="6. 混淆矩阵与指标" data-desc="第 1 行是真实标签，第 2 行是检测器判定，两者都是 0/1 字符串（1 表示载密）。输出“TP=a FP=b TN=c FN=d”，然后以“Nom: x.xxx”的格式输出 Accuracy、Precision、Recall、F1、P_E（保留 3 位小数；分母为 0 时输出 0.000）。" data-stdin="110010010001\n100010110000">
   <script type="text/plain" class="kod">
 y = input().strip()
 p = input().strip()
@@ -1034,7 +1034,7 @@ print(f"F1: {f1:.3f}")
 print(f"P_E: {pe:.3f}")
   </script></div>
 
-  <div class="w-py" id="py-7" data-title="7. 选择最佳边界" data-desc="1行是检测分数 （小数）， 2行是实值符号 （0/1，带有试题）. 候选边界是所有唯一的分数;如果分数 ≥边界，则是stego. 为每个边界计算P_E = （FPR + FNR） /2，然后选择最小的 （如果等，则是较小的边界）： 边界： x （如果球是如何输入的，作为浮动物） 和P_E： y.yyy." data-stdin="0.02 0.40 0.10 0.85 0.05 0.60 0.30 0.95\n0 1 0 1 0 1 0 1">
+  <div class="w-py" id="py-7" data-title="7. 选择最佳阈值" data-desc="第 1 行是检测器得分（小数），第 2 行是真实标签（0/1，以空格分隔）。候选阈值为所有不同的得分；得分 ≥ 阈值判为“载密”。对每个阈值计算 P_E = (FPR + FNR)/2，选出最小者（相等时取较小的阈值）：输出“Chegara: x”（按输入的得分，以 float 形式）和“P_E: y.yyy”。" data-stdin="0.02 0.40 0.10 0.85 0.05 0.60 0.30 0.95\n0 1 0 1 0 1 0 1">
   <script type="text/plain" class="kod">
 ball = list(map(float, input().split()))
 y = list(map(int, input().split()))
@@ -1058,9 +1058,9 @@ print("Chegara:", eng[0])
 print(f"P_E: {eng[1]:.3f}")
   </script></div>
 
-  <h3>平行分析包：静态和动态规划</h3>
-  <p>如果图片的尺寸不同，请将它们分给工人.<b>静态的</b>不便的是，当一个员工收到大图片时，其他人会等待. <b>动态的</b> 排班的工人有着共同的排队时间，而空的工人则是接下来的. 在实验室里，你可以用甘特图来比较两者.</p>
-  <div class="w-py" id="py-8" data-title="8 ， 静态和动态工业板" data-desc="在第1行是P （工人），在第2行是图像分析时间 （整数，顺序）. 静态：i-图 → 工作者 i模块 P. 动态：图片按次序排到最少负载的工人 （等于小号）. 静态：a， 动态：b， 连续：c和 加速 （动态）：s （c/b， 2房间）" data-stdin="3\n9 1 1 9 1 1 9 1 1">
+  <h3>并行分析一批图片：静态与动态调度</h3>
+  <p>如果图片大小不一，事先按相同数量分给各工作单元（<b>静态</b>调度，round-robin）并不理想：若大图都落到某一个工作单元上，其他单元只能等待。<b>动态</b>调度则使用公共队列——空闲的工作单元取走下一张图片。请在实验的甘特图上比较两者。</p>
+  <div class="w-py" id="py-8" data-title="8. 静态与动态 makespan" data-desc="第 1 行是 P（工作单元数），第 2 行是各图片的分析时间（整数，按队列顺序）。静态：第 i 张图片 → 工作单元 i mod P。动态：图片按队列顺序分给负载最小的工作单元（相等时取编号较小者）。输出“Statik: a”、“Dinamik: b”、“Ketma-ket: c”和“Tezlanish (dinamik): s”（c/b，2 位小数）。" data-stdin="3\n9 1 1 9 1 1 9 1 1">
   <script type="text/plain" class="kod">
 P = int(input())
 t = list(map(int, input().split()))
@@ -1087,21 +1087,21 @@ print(f"Tezlanish (dinamik): {c / max(dn):.2f}")
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>仅使用 accuracy进行评估</td><td>在不平衡的集合中 ，一个纯净检测器也能提供高效率</td><td>精确度，回忆，FPR，P_E，AUC</td></tr>
-    <tr><td>应用 Xi-square 对随机散射的小负载</td><td>错过了加载</td><td>RS/SPA 或盲目分类器</td></tr>
-    <tr><td>在训练集中选择边界，然后在该集合中进行评估</td><td>结果过于乐观</td><td>单独的测试套件，交叉验证</td></tr>
-    <tr><td>在不检查文件结构的情况下转到统计</td><td>最常见的情况 （文件末尾，ZIP） 已过去了</td><td>首先是签名，IEND/EOF，元数据</td></tr>
-    <tr><td>相信小样本的RS结果</td><td>随机错误大</td><td>全图，多组，二次方程</td></tr>
-    <tr><td>静态分组 （不同大小）</td><td>一个工人长时间工作，其他人空</td><td>动态排队或提前分配较大的任务</td></tr>
+    <tr><td>只用 accuracy 来评估</td><td>在不平衡数据集上，“全部判干净”的检测器也能拿高分</td><td>Precision、Recall、FPR、P_E、AUC</td></tr>
+    <tr><td>用卡方检测随机散布的小载荷</td><td>载荷被漏检</td><td>使用 RS/SPA 或盲分类器</td></tr>
+    <tr><td>在训练集上选阈值，又在同一数据集上评估</td><td>结果过于乐观</td><td>使用独立测试集、交叉验证</td></tr>
+    <tr><td>不检查文件结构就直接做统计分析</td><td>最简单的情形（文件末尾、ZIP）被漏掉</td><td>先查签名、IEND/EOF、元数据</td></tr>
+    <tr><td>相信小样本上的 RS 结果</td><td>随机误差很大</td><td>使用完整图像、大量分组，用二次方程估计</td></tr>
+    <tr><td>对一批图片做静态划分（大小不一）</td><td>某个工作单元长时间忙碌，其他单元空闲</td><td>使用动态队列，或先分配大任务</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>对于Boss level： DLP шлюз的分析报告</h3>
-    <p>给出每个图像的真实性 （事实： 1 干净， 0 清洁）. 规则：如果图片是STEGO <code>rs ≥ 0.10</code> 或根据 <code>chi_p ≥ 0.50</code>，否则是 干净.每个图片的名称为：黑色 （黑色） STEGO/干净，然后是TP=a FP=b TN=c FN=d，P_E： x.xxx和错过的标志列表错过了名字1和名字2 （否则是错过了：没有）. <span class="xp">+ 50 XP 的时间</span></p>
-    <div class="w-py" id="py-9" data-title="稳定分析报告" data-stdin="6\nimg1 0.00 0.03 0\nimg2 0.98 0.95 1\nimg3 0.01 0.21 1\nimg4 0.02 0.12 0\nimg5 0.03 0.06 1\nimg6 0.00 0.01 0" data-rows="14">
+    <h3>Boss 关卡：DLP 网关的隐写分析报告</h3>
+    <p>对每张图片给出“nom chi_p rs haqiqat”（haqiqat：1 为载密，0 为干净）。规则：若<code>rs ≥ 0.10</code> 或 <code>chi_p ≥ 0.50</code>，则图片为“STEGO”，否则为“toza”。对每张图片输出“nom: QAROR”（QAROR 为 STEGO/toza），然后输出“TP=a FP=b TN=c FN=d”、“P_E: x.xxx”以及漏检的载密图片列表“O‘tkazib yuborildi: nom1, nom2”（若没有，输出“O‘tkazib yuborildi: yo‘q”）。<span class="xp">+50 XP</span></p>
+    <div class="w-py" id="py-9" data-title="隐写分析报告" data-stdin="6\nimg1 0.00 0.03 0\nimg2 0.98 0.95 1\nimg3 0.01 0.21 1\nimg4 0.02 0.12 0\nimg5 0.03 0.06 1\nimg6 0.00 0.01 0" data-rows="14">
     <script type="text/plain" class="kod">
 n = int(input())
 # davom ettiring
@@ -1136,7 +1136,7 @@ print("O‘tkazib yuborildi:", ", ".join(otkazildi) if otkazildi else "yo‘q")
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"«mushuk.jpg» fayli 50 4B 03 04 baytlari bilan boshlanadi. Xulosa?","o":["这实际上是ZIP存档扩展面罩","Oddiy JPEG","Shikastlangan PNG","PDF hujjat"],"a":0,"e":"50 4B 03 04 — ZIP imzosi; JPEG FF D8 FF bilan boshlanadi."},
    {"q":"在RS分析中，哪些情况是LSD图像的特征？","o":["R₋M − S₋M oshadi, R_M − S_M kamayadi","这两者是等的.","R_M keskin oshadi","S₋M oshadi"],"a":0,"e":"滑动的可能性增加了，而F-1则相反."},
    {"q":"TP = 4, FP = 1, FN = 2, TN = 5. Recall?","o":["0,667","0,8","0,833","0,5"],"a":0,"e":"4/(4+2) ≈ 0,667."},
@@ -1148,48 +1148,48 @@ print("O‘tkazib yuborildi:", ", ".join(otkazildi) if otkazildi else "yo‘q")
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>在哪些阶段开始化，为什么呢？</summary><p>从文件结构 （签名，EOF/IEND，内部文件） 和元数据来看，它们会立即揭示出廉价和简单的方法;然后是视觉，统计和盲目的方法.</p></details>
-    <details class="qa"><summary>在PNG文件中，IEND后的字节是什么意思？</summary><p>标准 PNG以 IEND 结束; 其后的字节会被浏览器忽略，并且通常包含一个隐藏数据符.</p></details>
-    <details class="qa"><summary>这对不等式和x平方的关系是什么？</summary><p>两者都测量了 （2k， 2k+1） 偶数的频率差异;当 LSB 被完全写下来时，差异就会消失.</p></details>
-    <details class="qa"><summary>在RS分析中，F1和F−1的作用是什么？</summary><p>F1  2k  2k+1 （LSB反转），F−1  2k−1  2K.根据不平面的变化 （f） 的值，这些组被认为是R或S.</p></details>
-    <details class="qa"><summary>如何使用盲目？</summary><p>获得大量的统计数据，在干净/稳定样本中训练有素的分类器 （最接近中心，合奏，CNN） 将做出决定;不需要知道算法.</p></details>
-    <details class="qa"><summary>为什么准确性不是一个足够的标准？</summary><p>如果集合不平衡 （图像多清晰），那么说一切都是"清晰的"也会给出更高的准确性;两种错误必须分开测量.</p></details>
-    <details class="qa"><summary>P_E 和 AUC 表示什么？</summary><p>P_E 是最佳边界的假信号和错过概率的平均值; AUC 是检测器不论边界的总分辨率.</p></details>
-    <details class="qa"><summary>静态和动态调度是什么区别？</summary><p>静态的工作是预先分配 （平衡，但不均量的失衡）;动态的从整体排队中得到一个空缺的工作者 （平衡很好，需要同步排队）.</p></details>
+    <details class="qa"><summary>隐写分析应从哪些步骤开始？为什么？</summary><p>从文件结构（签名、EOF/IEND、嵌套文件）和元数据开始——成本低，能立刻识破简单手法；然后再用视觉、统计和盲检测方法。</p></details>
+    <details class="qa"><summary>PNG 文件中 IEND 之后的字节意味着什么？</summary><p>标准 PNG 以 IEND 结束；其后的字节会被查看器忽略，往往是附加了隐藏数据的迹象。</p></details>
+    <details class="qa"><summary>值对不均匀度与卡方有什么关系？</summary><p>两者都衡量 (2k, 2k+1) 值对频数之差；当 LSB 被完全写满时，这一差异消失。</p></details>
+    <details class="qa"><summary>RS 分析中的函数 F₁ 和 F₋₁ 起什么作用？</summary><p>F₁：2k ↔ 2k+1（翻转 LSB）；F₋₁：2k−1 ↔ 2k。根据不光滑度（f）的变化，将分组计为 R 或 S。</p></details>
+    <details class="qa"><summary>盲隐写分析是如何工作的？</summary><p>提取大量统计特征，由在干净/载密样本上训练好的分类器（最近质心、集成模型、CNN）作出判断；无需知道隐写算法。</p></details>
+    <details class="qa"><summary>为什么 accuracy 不是一个充分的指标？</summary><p>如果数据集不平衡（干净图片很多），把所有图片都判为“干净”也能得到很高的 accuracy；两类错误必须分开衡量。</p></details>
+    <details class="qa"><summary>P_E 和 AUC 表示什么？</summary><p>P_E 是最佳阈值下虚警概率与漏检概率的平均值；AUC 是检测器不依赖阈值的总体区分能力。</p></details>
+    <details class="qa"><summary>并行分析大批图片时，静态调度与动态调度有何区别？</summary><p>静态——任务事先划分（简单，但大小不均时负载失衡）；动态——空闲的工作单元从公共队列领取任务（均衡性好，但队列需要同步）。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题： <b>平行和分布式处理大量的安全数据</b> （8 小时）</p>
+  <p>课程大纲中的自主学习题目：<b>“海量安全数据的并行与分布式处理”</b>（8 学时）。</p>
   <ol class="num-list">
-    <li>准备至少200张图片 （使用练习3中的应用程序隐藏在不同上传的消息中）</li>
-    <li>编写你的变异检测器在Python中，然后把集合 <code>multiprocessing.Pool</code> 分析一，二，四，八的过程;测量时间和加速.</li>
-    <li>为结果绘制一个错误矩阵，精度，回忆，P_E和ROC曲线 （包括AUC）.</li>
+    <li>准备一个不少于 200 张图片的数据集（用实践课 3 的程序向其中一半嵌入不同载荷的消息）。</li>
+    <li>用 Python 编写你所在变体的检测器，使用 <code>multiprocessing.Pool</code> 分别以 1、2、4、8 个进程分析数据集；测量耗时和加速比。</li>
+    <li>根据结果给出混淆矩阵、Precision、Recall、P_E 以及 ROC 曲线（含 AUC）。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
   ["千平方 （PoV） 探测器，连续 LSB 加载 10100%","RS分析 （加上完整公式的负载估值）","偶异性 + 边界优化","文件结构扫描器： IEND/EOF后的字节，10，000个文件","签名扩展不一致扫描器，对目录进行平行","最接近的中心分类器 （3个符号）","k-NN klassifikatori (k = 5) va kross-validatsiya","测定 LSB （±1） 调整负载：哪些符号可以工作？","关键随机 LSB： 比较 xi-square 和 RS 的效率","静态和动态调整： 500个不同尺寸的图像","Map-reduce： 符号 （map） 和决策 + 报告 （reduce）","探测器组合：多数投票和P_E"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>检测器正常工作，套件是正确的</td><td>2</td></tr>
-    <tr><td>测量并行启动和加速</td><td>1</td></tr>
-    <tr><td>估值指标，ROC/AUC是正确的</td><td>1</td></tr>
-    <tr><td>结论：检测器限制和边界选择是合理的</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>检测器工作正确，数据集准备得当</td><td>2</td></tr>
+    <tr><td>并行运行与加速比测量</td><td>1</td></tr>
+    <tr><td>评价指标、ROC/AUC 正确</td><td>1</td></tr>
+    <tr><td>结论：检测器的局限和阈值选择有理有据</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>首先是文件</b>签名扩展，IEND/EOF之后的字节，元数据.</div>
-    <div><b>图形表格</b>偶数等式：xi平方和不平行.</div>
-    <div><b>RS</b>F1/F−1，R/S组;完整的公式可以估计负载量.</div>
-    <div><b>盲目的检测</b>符号向量 + 分类器 （最近的中心 → 合集 → CNN）.</div>
-    <div><b>两个错误</b>假信号 （FP） 和错过 （FN） 的边界决定了它们之间的平衡.</div>
-    <div><b>标记：</b>精度，回忆，F1， FPR，P_E，ROC/AUC 准确性不够.</div>
-    <div><b>小样本</b>统计测试对大量数据是可靠的.</div>
-    <div><b>在平行</b>包令人尬地平行;不均的大小的动态排列.</div>
+    <div><b>先查文件</b>签名 ↔ 扩展名、IEND/EOF 之后的字节、元数据。</div>
+    <div><b>直方图</b>值对趋于相等：卡方与不均匀度。</div>
+    <div><b>RS</b>F₁/F₋₁、R/S 分组；完整公式可估计载荷大小。</div>
+    <div><b>盲检测</b>特征向量 + 分类器（最近质心 → 集成模型 → CNN）。</div>
+    <div><b>两类错误</b>虚警（FP）和漏检（FN）——阈值决定二者的平衡。</div>
+    <div><b>指标</b>Precision、Recall、F1、FPR、P_E、ROC/AUC——只看 accuracy 不够。</div>
+    <div><b>小样本</b>统计检验在数据量大时才可靠。</div>
+    <div><b>并行</b>批处理是天然可并行的（embarrassingly parallel）；大小不均时用动态队列。</div>
   </div>
 </section>
 <section class="final" id="natija">

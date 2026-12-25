@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "pth", "title": "电子商务中的安全威胁与漏洞", "lead": "今天你是虚构网店“SavdoPlus”的安全分析员。先绘制系统组件和信息流图，再按STRIDE分析漏洞与威胁，用苏姆计算网络钓鱼和勒索软件造成的损失，并在有限预算内选出最有效的防护措施。在Boss关卡中，你将把登录日志分给多个“工作节点”，并行发现密码猜测攻击。", "duration": "2 个学时（80 分钟）", "goals": ["您可以识别电子商务系统的组件，信任区和信息流，并发现有风险的数据流.", "通过STRIDE和风险矩阵，您可以分析漏洞和威胁并对风险进行排序.", "通过 SLE， ARO， ALE 和停顿时间，您可以将网络鱼和勒索软件的影响计算为金钱.", "计算并行恢复组数对停机时间的影响", "在预算限制下 ，您可以根据效率选择保护措施", "编写一个 map-reduce 的密码攻击程序"], "plan": ["电子商务中的安全威胁与漏洞", "确定电子商务系统的主要组件和信息流", "分析电子商务系统中的漏洞和安全威胁", "评估网络鱼，恶意软件，勒索软件和其他威胁的影响", "为发现的漏洞制定防护和预防措施"], "file": "05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "pth", "title": "电子商务中的安全威胁与漏洞", "lead": "今天你是虚构网店“SavdoPlus”的安全分析员。先绘制系统组件和信息流图，再按STRIDE分析漏洞与威胁，用苏姆计算网络钓鱼和勒索软件造成的损失，并在有限预算内选出最有效的防护措施。在Boss关卡中，你将把登录日志分给多个“工作节点”，并行发现密码猜测攻击。", "duration": "2 个学时（80 分钟）", "goals": ["识别电子商务系统的组件、信任区域和信息流，并找出有风险的数据流", "运用 STRIDE 和风险矩阵分析漏洞与威胁，并对风险排序", "借助 SLE、ARO、ALE 指标和停机时间，以金额评估 phishing 和 ransomware 的影响", "计算并行恢复团队的数量对停机时间的影响", "在预算约束下按效果选择防护措施", "编写程序把日志分块（map-reduce），检测密码猜测攻击"], "plan": ["电子商务中的安全威胁与漏洞", "确定电子商务系统的主要组件和信息流", "分析电子商务系统中的漏洞和安全威胁", "评估 phishing、恶意软件、ransomware 及其他威胁的影响", "针对发现的漏洞制定防护和预防措施"], "file": "05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以识别电子商务系统的组件，信任区和信息流，并发现有风险的数据流.</li><li>通过STRIDE和风险矩阵，您可以分析漏洞和威胁并对风险进行排序.</li><li>通过 SLE， ARO， ALE 和停顿时间，您可以将网络鱼和勒索软件的影响计算为金钱.</li><li>计算并行恢复组数对停机时间的影响</li><li>在预算限制下 ，您可以根据效率选择保护措施</li><li>编写一个 map-reduce 的密码攻击程序</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>电子商务中的安全威胁与漏洞</li><li>确定电子商务系统的主要组件和信息流</li><li>分析电子商务系统中的漏洞和安全威胁</li><li>评估网络鱼，恶意软件，勒索软件和其他威胁的影响</li><li>为发现的漏洞制定防护和预防措施</li></ol></div></div><div class="pyto"><p>惯例：每一个威胁 <b>三个问题</b> 从哪里来 （流量），它会造成什么伤害 （活性和CIA），它的价格是多少 （Sum）.如果没有这三个答案，那么保护措施就是一个假设.</p></div></section>
-<div class="hook"><b class="q">安全部门应该如何与主任交谈？</b><p>"我们有47个漏洞"这对CEO来说是无关紧要的. 恶意软件攻击使我们停顿了40小时，损失了8000万苏姆;1500万苏姆的备用系统将这一数字减少四倍. 这足以做出决定. 今天我们将学习如何把技术分析翻译成货币和时间语言.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>识别电子商务系统的组件、信任区域和信息流，并找出有风险的数据流</li><li>运用 STRIDE 和风险矩阵分析漏洞与威胁，并对风险排序</li><li>借助 SLE、ARO、ALE 指标和停机时间，以金额评估 phishing 和 ransomware 的影响</li><li>计算并行恢复团队的数量对停机时间的影响</li><li>在预算约束下按效果选择防护措施</li><li>编写程序把日志分块（map-reduce），检测密码猜测攻击</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>电子商务中的安全威胁与漏洞</li><li>确定电子商务系统的主要组件和信息流</li><li>分析电子商务系统中的漏洞和安全威胁</li><li>评估 phishing、恶意软件、ransomware 及其他威胁的影响</li><li>针对发现的漏洞制定防护和预防措施</li></ol></div></div><div class="pyto"><p>实践课规则：对每个威胁问<b>三个问题</b>——从哪里进入（数据流）、损害什么（资产与 CIA）、损失多少钱（苏姆）。缺少任何一个答案，防护措施就只是猜测。</p></div></section>
+<div class="hook"><b class="q">安全部门应该怎样向总经理汇报？</b><p>“我们有 47 个漏洞”这种话对总经理毫无意义。“一次 ransomware 攻击会让我们停摆 40 小时，损失 8000 万苏姆；花 1500 万苏姆建一套备份系统，就能把这个数字降到四分之一”——这样才足以让人拍板。今天我们学习把技术分析翻译成金钱和时间的语言。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"Aktiv (asset)","d":"任何对组织有价值的东西：客户群，网站，支付集成，声誉，员工."},
    {"t":"信息流图 （DFD）","d":"这是一个数据流动的图表，它显示了信息从哪里传输到哪里以及通过哪些道."},
@@ -663,21 +663,21 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="理论提示" data-sub="主题5.1">
   <h2>电子商务中的安全威胁与漏洞</h2>
-  <p class="lead-p">在第3讲中，我们介绍了网络商业威胁 （包括鱼攻击，恶意软件，勒索软件，间软件，虫和木马），CIA三位一体，STRIDE以及OWASP的十大风险. 我们将这些策略与规则汇集到一起.</p>
-  <div class="table-wrap"><div class="cap">表5.1. 运算公式</div>
+  <p class="lead-p">在第3讲中，你已经认识了电子商务威胁（phishing、malware、ransomware、spyware、蠕虫、木马）、CIA 三要素、STRIDE 和 OWASP Top 10。现在把实践课需要的公式和规则集中列出。</p>
+  <div class="table-wrap"><div class="cap">表 5.1 实践课公式</div>
   <table><thead><tr><th>指标</th><th>公式</th><th>示例</th></tr></thead><tbody>
-    <tr><td>质量评价</td><td>风险=概率 （15） ×影响 （15）</td><td>4 × 5 = 20 → 临界值</td></tr>
-    <tr><td>一次事件的损失</td><td>SLE = AV × EF 在</td><td>500万 × 40% = 2亿苏姆</td></tr>
-    <tr><td>年损失</td><td>ALE = SLE × ARO 在</td><td>200万×0.5=1亿苏姆/年</td></tr>
-    <tr><td>查拉利</td><td>ALE<sub>在此之前</sub> - 获取<sub>然后</sub> - 措施的价格</td><td>100 - 25 - 15 = 60 百万苏姆/年</td></tr>
-    <tr><td>暂停时间 （并行恢复）</td><td>T = h + S / k × t</td><td>h = 4，S = 12，k = 4，t = 3 → 13 小时</td></tr>
-    <tr><td>阿姆达尔定律</td><td>S（N） = 1 / （（1 − p） + p/N） 在</td><td>p = 0.9 ， N = 8 → 4，7 倍</td></tr>
+    <tr><td>定性评估</td><td>风险 = 可能性（1–5）× 影响（1–5）</td><td>4 × 5 = 20 → 严重</td></tr>
+    <tr><td>单次事件损失</td><td>SLE = AV × EF</td><td>5 亿 × 40% = 2 亿苏姆</td></tr>
+    <tr><td>年度损失</td><td>ALE = SLE × ARO</td><td>2 亿 × 0.5 = 1 亿苏姆/年</td></tr>
+    <tr><td>措施收益</td><td>ALE<sub>实施前</sub> − ALE<sub>实施后</sub> − 措施成本</td><td>100 − 25 − 15 = 6000 万苏姆/年</td></tr>
+    <tr><td>停机时间（并行恢复）</td><td>T = h + ⌈S / k⌉ × t</td><td>h = 4, S = 12, k = 4, t = 3 → 13 小时</td></tr>
+    <tr><td>阿姆达尔定律</td><td>S(N) = 1 / ((1 − p) + p/N)</td><td>p = 0.9，N = 8 → 4.7 倍</td></tr>
   </tbody></table></div>
-  <div class="table-wrap"><div class="cap">表 5.2 . 风险级别 （在实践中）</div>
+  <div class="table-wrap"><div class="cap">表 5.2 风险等级（本次实践课）</div>
   <table><thead><tr><th>分数</th><th>度</th><th>决策</th></tr></thead><tbody>
-    <tr><td>15–25</td><td>KRITIK</td><td>立即采取措施，管理监督</td></tr>
-    <tr><td>8–14</td><td>高</td><td>减少近期计划</td></tr>
-    <tr><td>4–7</td><td>中</td><td>规划措施，监测</td></tr>
+    <tr><td>15–25</td><td>KRITIK</td><td>立即采取措施，由管理层督办</td></tr>
+    <tr><td>8–14</td><td>高</td><td>近期内降低风险</td></tr>
+    <tr><td>4–7</td><td>中</td><td>按计划处置并监控</td></tr>
     <tr><td>1–3</td><td>低</td><td>可以接受</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
@@ -688,20 +688,20 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="组件和流量" data-sub="主题5.2">
+<section class="sec" data-toc="组件与数据流" data-sub="主题5.2">
   <h2>确定电子商务系统的主要组件和信息流</h2>
-  <p class="lead-p">分析总是从地图开始：有什么，数据在哪里以及数据如何移动.</p>
+  <p class="lead-p">分析总是从绘制地图开始：有什么、放在哪里、数据如何流动。</p>
 
-  <h3>模范任务. 信息流图</h3>
-  <p><b>情况 （有条件）：</b> 购物Plus是一个中型的在线商店.客户通过网站和移动应用程序订单，支付由外部提供者进行，订单进入CRM，邮件和短信发送给客户，会计师每天收到报告.</p>
+  <h3>示例任务：“SavdoPlus”信息流图</h3>
+  <p><b>情境（假设）：</b>SavdoPlus 是一家中等规模的网店。顾客通过网站和手机应用下单，支付经由外部支付服务商完成，订单进入 CRM，系统向客户发送邮件和短信，财务部门每天收到报表。</p>
   <ol class="steps">
-    <li><div class="st-title">计算活动</div><p>客户数据库，订单数据库，网站和API，支付整合密钥，CRM，员工邮件，备份.</p></li>
-    <li><div class="st-title">选择区域</div><p><b>在线</b> （消费者浏览器） <b>DMZ</b> （CDN，API服务器）， <b>在内</b> （数据库，CRM，会计）， <b>外部服务</b> （支付提供商，邮件/SMS服务）.</p></li>
-    <li><div class="st-title">绘制流程</div><p>每个箭头：来源 → 接收者，什么数据，什么协议，是否被加密.</p></li>
-    <li><div class="st-title">找到信任边界</div><p>每个区域交换的箭头都会检查到：加密，身份验证和输入验证.</p></li>
+    <li><div class="st-title">列出资产</div><p>客户数据库、订单数据库、网站与 API、支付集成密钥、CRM、员工邮箱、备份。</p></li>
+    <li><div class="st-title">划分区域</div><p><b>互联网</b>（顾客浏览器）、<b>DMZ</b>（CDN、API 服务器）、<b>内部</b>（数据库、CRM、财务）、<b>外部服务</b>（支付服务商、邮件/短信服务）。</p></li>
+    <li><div class="st-title">绘制数据流</div><p>每条箭头标明：来源 → 接收方、什么数据、什么协议、是否加密。</p></li>
+    <li><div class="st-title">找出信任边界</div><p>每条跨区域的箭头都是一个检查点：加密、身份认证、输入校验。</p></li>
   </ol>
   <figure class="fig">
-    <svg viewBox="0 0 720 280" role="img" aria-label="信息流图和信任区">
+    <svg viewBox="0 0 720 280" role="img" aria-label="SavdoPlus 信息流图与信任区域">
       <defs><marker id="a05-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
       <g font-family="JetBrains Mono, monospace" font-size="11">
         <rect x="6" y="20" width="128" height="240" rx="12" fill="rgba(251,113,133,.06)" stroke="#FB7185" stroke-dasharray="6 4"/><text x="70" y="38" text-anchor="middle" fill="#FB7185">互联网</text>
@@ -720,18 +720,18 @@ code{color:var(--accent)}
         <g stroke="#7FA89C" stroke-width="1.5" fill="none" marker-end="url(#a05-ar)">
           <path d="M118 132L188 92"/><path d="M118 146L188 176"/><path d="M300 178L394 178"/><path d="M451 160L451 108"/><path d="M300 168C420 130 520 100 594 90"/><path d="M300 188C420 230 520 220 594 208"/>
         </g>
-        <g fill="#A6C3BA" font-size="10"><text x="140" y="104">图片</text><text x="140" y="172">登录，订单</text><text x="318" y="172">订单</text><text x="456" y="134">mijoz</text><text x="470" y="120">token</text><text x="470" y="232">消息</text></g>
+        <g fill="#A6C3BA" font-size="10"><text x="140" y="104">图片</text><text x="140" y="172">登录、订单</text><text x="318" y="172">订单</text><text x="456" y="134">mijoz</text><text x="470" y="120">token</text><text x="470" y="232">消息</text></g>
       </g>
     </svg>
-    <figcaption><b>图 5.1 这里</b> SavdoPlus DFD： 切线信任区; 每个穿过该区域的箭头都会被检查</figcaption>
+    <figcaption><b>图 5.1</b> SavdoPlus DFD：虚线表示信任区域；每条跨越区域的箭头都要检查</figcaption>
   </figure>
 
   <h3>自主任务</h3>
-  <div class="w-match" data-title="1. 组件及其功能"><script type="application/json">
+  <div class="w-match" data-title="1. 组件及其职能"><script type="application/json">
   [["CDN","从客户端附近的节点分发静态文件并分配DDoS负载"],["API serveri","执行订单，购物篮和登录逻辑"],["To‘lov provayderi","接收卡的信息，并将代币和结果返回商店"],["CRM","客户和订单历史处理系统"],["Zaxira ombori","勒索软件和故障恢复备份"],["SIEM","收集所有组件的日志，并将事件关联起来"]]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="2. 找到危险的流" data-stdin="4\nbrauzer api login ha\napi baza buyurtma yoq\napi tolov karta ha\ncrm baza mijoz yoq" data-rows="16" data-desc="在第一个行中，流量数为n，然后是n行： 源接收信息密码 （加密： 是/否）.区域在字典中给出.对于穿过区的流量 （来源和接收区不同） 和未加密的流量，请输出 HATRICK： source -> receive （data） ，最后是 总危险流量： k .">
+  <div class="w-py" id="py-1" data-title="2. 找出有风险的数据流" data-stdin="4\nbrauzer api login ha\napi baza buyurtma yoq\napi tolov karta ha\ncrm baza mijoz yoq" data-rows="16" data-desc="第一行是数据流数量 n，接着是 n 行：“来源 接收方 数据 加密”（shifr：ha/yoq）。区域已在字典中给出。对跨区域（来源与接收方区域不同）且未加密的数据流输出“XAVF: manba -> qabul (ma’lumot)”，最后输出“Jami xavfli oqim: k”。">
   <script type="text/plain" class="kod">
 zona = {"brauzer": "internet", "cdn": "dmz", "api": "dmz", "baza": "ichki",
         "crm": "ichki", "tolov": "tashqi", "pochta": "tashqi"}
@@ -755,26 +755,26 @@ for _ in range(n):
         xavfli += 1
 print("Jami xavfli oqim:", xavfli)
   </script></div>
-  <div class="callout note"><span class="ct">进行讨论</span><p>"内部网络不需要加密"这个规则已经过时了：在零信任模式下，内部数据流也会被加密，因为攻击者通常是从内部进行横向操作的.</p></div>
+  <div class="callout note"><span class="ct">讨论</span><p>“内部网络无需加密”的规则如今已经过时：Zero Trust 思路要求内部数据流同样加密，因为攻击者往往正是在内部进行横向移动。任务中的规则只是教学上的简化。</p></div>
 </section>
 
-<section class="sec" data-toc="漏洞和威胁分析" data-sub="主题 5.3">
+<section class="sec" data-toc="漏洞与威胁分析" data-sub="主题 5.3">
   <h2>分析电子商务系统中的漏洞和安全威胁</h2>
-  <p class="lead-p">现在，我们对每个组件进行了STRIDE测试，并将这些威胁放在风险矩阵上.</p>
+  <p class="lead-p">地图已经画好。现在对每个组件提出 STRIDE 问题，并把发现的威胁放入风险矩阵。</p>
 
-  <h3>样本任务. 用于API服务器的STRIDE</h3>
-  <div class="table-wrap"><div class="cap">表 5.3 . 商业应用程序 API： STRIDE分析 （示例）</div>
-  <table><thead><tr><th>STRIDE</th><th>发现威胁</th><th>漏洞</th><th>没有</th><th>在</th><th>风险</th></tr></thead><tbody>
-    <tr><td>时间：</td><td>使用破解的密码进行登录 （credential stuffing）</td><td>没有MFA，无尝试限制</td><td>4</td><td>4</td><td>16</td></tr>
-    <tr><td>在</td><td>在查询时更改购物篮价</td><td>在浏览器中获取价格</td><td>3</td><td>4</td><td>12</td></tr>
-    <tr><td>时间：</td><td>如果管理员拒绝更改价格</td><td>没有审计日志</td><td>2</td><td>3</td><td>6</td></tr>
-    <tr><td>第一个</td><td>在错误页面上显示数据库名称和堆轨迹</td><td>已启用调试模式</td><td>3</td><td>3</td><td>9</td></tr>
-    <tr><td>没有</td><td>活动日的请求流量</td><td>没有rate limiting</td><td>3</td><td>4</td><td>12</td></tr>
-    <tr><td>没有</td><td>卖方是否可以查看其他卖家的订单 （IDOR）</td><td>不检查对象所有者</td><td>2</td><td>4</td><td>8</td></tr>
+  <h3>示例任务：API 服务器的 STRIDE 分析</h3>
+  <div class="table-wrap"><div class="cap">表 5.3 SavdoPlus API 的 STRIDE 分析（示例）</div>
+  <table><thead><tr><th>STRIDE</th><th>发现的威胁</th><th>漏洞</th><th>没有</th><th>在</th><th>风险</th></tr></thead><tbody>
+    <tr><td>时间：</td><td>用泄露的密码登录（credential stuffing，撞库）</td><td>没有 MFA，尝试次数不受限</td><td>4</td><td>4</td><td>16</td></tr>
+    <tr><td>在</td><td>在请求中篡改购物车价格</td><td>价格取自浏览器端</td><td>3</td><td>4</td><td>12</td></tr>
+    <tr><td>时间：</td><td>管理员否认修改过价格</td><td>没有审计日志</td><td>2</td><td>3</td><td>6</td></tr>
+    <tr><td>第一个</td><td>错误页面暴露 stack trace 和数据库名称</td><td>开启了调试模式</td><td>3</td><td>3</td><td>9</td></tr>
+    <tr><td>没有</td><td>促销日的请求洪峰</td><td>没有 rate limiting（限流）</td><td>3</td><td>4</td><td>12</td></tr>
+    <tr><td>没有</td><td>卖家能看到其他卖家的订单（IDOR）</td><td>未校验对象归属</td><td>2</td><td>4</td><td>8</td></tr>
   </tbody></table></div>
 
-  <h3>风险矩阵：原始和剩余风险</h3>
-  <p>下面的交互式矩阵显示了ShopifyPlus的主要8个威胁. 您可以自行评估E和T，然后启动防护措施， <b>剩余风险</b> 看看它是如何减小的. 总风险积分所有行数的和.</p>
+  <h3>风险矩阵：固有风险与剩余风险</h3>
+  <p>下面的交互式矩阵列出了 SavdoPlus 的 8 个主要威胁。请自行评定可能性（E）和影响（T），然后启用防护措施，观察<b>剩余风险</b>如何下降。总风险分是所有行之和。</p>
   <div class="card" id="a05-heat">
     <style>
       #a05-heat .a05-wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -795,7 +795,7 @@ print("Jami xavfli oqim:", xavfli)
       <div style="overflow-x:auto"><div class="table-wrap"><table><thead><tr><th>#</th><th>威胁</th><th>没有</th><th>在</th><th>措施</th><th>风险</th></tr></thead><tbody class="a05-tb"></tbody></table></div></div>
       <div>
         <div class="a05-grid"></div>
-        <p style="text-align:center;font-size:.8rem;color:var(--muted);margin:6px 0 0">垂直的概率 （E），水平的影响 （T）</p>
+        <p style="text-align:center;font-size:.8rem;color:var(--muted);margin:6px 0 0">纵轴为可能性（E），横轴为影响（T）</p>
       </div>
     </div>
     <div class="a05-sum"></div>
@@ -807,9 +807,9 @@ print("Jami xavfli oqim:", xavfli)
       ['给员工的网络鱼信',5,4,'网络鱼练习 + 邮件过器','E',-2],
       ['凭证填充 （客户账号）',4,4,'限制FAM和尝试','E',-3],
       ['Ransomware (serverlar)',3,5,'线下备份 + 恢复计划','T',-3],
-      ['没有封锁的CMS插件',4,5,'控制封闭过程','E',-3],
+      ['未打补丁的 CMS 插件',4,5,'控制封闭过程','E',-3],
       ['在查询中更改值',3,4,'在服务器上计算价格','E',-2],
-      ['活动日 DDoS',3,4,'CDN + 限制速度','T',-2],
+      ['促销当天遭受 DDoS',3,4,'CDN + 限制速度','T',-2],
       ['客户数据库错误 （不正确的设置）',2,5,'配置审计 + 加密','T',-2],
       ['内部人员：员工复制数据库',2,4,'最少权限 + DLP + 日志','E',-1]
     ];
@@ -832,20 +832,20 @@ print("Jami xavfli oqim:", xavfli)
     draw();
   })();
   </script>
-  <div class="w-trials" data-title="在矩阵上的实验"><script type="application/json">
+  <div class="w-trials" data-title="矩阵实验"><script type="application/json">
   [{"t":"Bitta chora","task":"<p>仅启动第2行中的MFA.</p>","predict":{"q":"凭证充填的风险会如何变化？","o":["16 → 4 （从上/关键到中）","16 → 12","O‘zgarmaydi","16 → 0"],"a":0},"result":"E 4 → 1, risk 16 → 4.","why":"MFA 极大地降低了密码入口的可能性，但效果 （如果帐户被抓获会发生什么） 是相同的.风险永远不会降至零."},
    {"t":"Ransomware","task":"<p>打开第3行 （线下备份） 的方法.</p>","predict":{"q":"储备会减少E还是T？","o":["攻击T，但后果会减轻.","E  的攻击率更低","Ikkalasini","Hech birini"],"a":0},"result":"T 5 → 2, risk 15 → 6.","why":"他没有停止攻击. <b>恢复时间</b> 为了降低风险，需要采取其他措施 （如锁，EDR，MFA） 因此保护是多层次的."}]
   </script></div>
 
   <h3>自主任务</h3>
-  <div class="w-quiz" data-title="3. 确定 STRIDE 的类别"><script type="application/json">
+  <div class="w-quiz" data-title="3. 判断 STRIDE 类别"><script type="application/json">
   [{"q":"Xaridor pochtasiga do‘kon nomidan, lekin <code>savdoplus-uz.shop</code> domenidan «buyurtmangizni tasdiqlang» xati keldi.","o":["Spoofing","Tampering","Repudiation","权限提升"],"a":0,"e":"这家店的名字是伪造的."},
    {"q":"CRM’dagi oddiy operator so‘rovdagi <code>role=operator</code> ni <code>role=admin</code> ga o‘zgartirib, admin funksiyalariga kirdi.","o":["权限提升","Information disclosure","拒绝服务（Denial of service）","Spoofing"],"a":0,"e":"没有在服务器端检查权限."},
    {"q":"备份文件是通过公共链接公开的.","o":["Information disclosure","Tampering","Repudiation","拒绝服务（Denial of service）"],"a":0,"e":"Maxfiylik buzilishi."},
    {"q":"机器人正在缓慢搜索页面的速度，每秒数以千计.","o":["拒绝服务（Denial of service）","Spoofing","Tampering","Repudiation"],"a":0,"e":"Mavjudlikka hujum."}]
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="4. 风险名册" data-stdin="3\nPhishing;5;4\nDDoS;3;4\nIDOR;2;3" data-rows="16" data-desc="输入n行和n行号;E;T.为每一个排列出风险级别的名称：以降低风险顺序，如果是相同的话按字母表命名.等级：15+CRI，814UPPER，47MIDDLE，13 PAST.最后是CRITICS：k.">
+  <div class="w-py" id="py-2" data-title="4. 风险登记册" data-stdin="3\nPhishing;5;4\nDDoS;3;4\nIDOR;2;3" data-rows="16" data-desc="输入 n 以及 n 行“nom;E;T”。对每一行输出“risk daraja nom”：按风险从高到低排列，相等时按名称字母顺序。等级：15+ 为 KRITIK，8–14 为 YUQORI，4–7 为 O‘RTA，1–3 为 PAST。最后输出“Kritiklar: k”。">
   <script type="text/plain" class="kod">
 n = int(input())
 reyestr = []
@@ -877,17 +877,17 @@ print("Kritiklar:", kritik)
   </script></div>
 </section>
 
-<section class="sec" data-toc="评估威胁的影响" data-sub="主题 5.4">
-  <h2>评估网络鱼，恶意软件，勒索软件和其他威胁的影响</h2>
-  <p class="lead-p">影响评估：数量对"有多糟糕？"的问题来说是停机时间，损失收入，恢复成本和被破坏的记录.</p>
+<section class="sec" data-toc="威胁影响评估" data-sub="主题 5.4">
+  <h2>评估 phishing、恶意软件、ransomware 及其他威胁的影响</h2>
+  <p class="lead-p">影响评估就是用数字回答“到底有多糟？”：停机小时数、损失的收入、恢复成本、泄露的记录条数。</p>
 
-  <h3>典型任务.勒索软件：并行恢复能节省多少时间？</h3>
-  <p><b>情况 （有条件）：</b> 12个SavoPlus服务器被加密了.每一个需要3小时的时间来从清洁备份中恢复. 需要4小时 （这个部分不平行） 来进行检测，阻止扩散和准备清洁环境. 该商店每小时可以获得200万苏姆的收入.</p>
+  <h3>示例任务：Ransomware——并行恢复能节省多少时间？</h3>
+  <p><b>情境（假设）：</b>SavdoPlus 的 12 台服务器被加密。每台从干净备份恢复需要 3 小时。发现攻击、阻止扩散和准备干净环境需要 4 小时（这部分无法并行）。网店每小时收入 200 万苏姆。</p>
   <ol class="steps">
-    <li><div class="st-title">分离连续和并行部分</div><p>准备时间h=4小时 连续. 服务器恢复 每个服务器是独立的，因此可以让多个团队并行工作.</p></li>
-    <li><div class="st-title">公式</div><p>一个团队 （k = 1）： 4 + 12 × 3 = <b>40 小时</b>损失达到了8000万苏姆.</p></li>
-    <li><div class="st-title">增加群组</div><p>k = 4： 4 + 3 × 3 = 13 小时; k = 5： 12/5 = 3 → 还有13小时 （！）; k = 12： 4 + 3 = 7 小时.</p></li>
-    <li><div class="st-title">小结</div><p>连续部分 （4小时） 和一个服务器的恢复时间限制. 这就是阿姆达尔定律的"必要性".</p></li>
+    <li><div class="st-title">区分串行部分和并行部分</div><p>准备时间 h = 4 小时是串行的。服务器恢复——每台服务器相互独立，因此多个团队可以并行工作。</p></li>
+    <li><div class="st-title">公式</div><p>T = h + ⌈S / k⌉ × t。一个团队（k = 1）：4 + 12 × 3 = <b>40 小时</b>，损失 8000 万苏姆。</p></li>
+    <li><div class="st-title">增加团队数量</div><p>k = 4：4 + 3 × 3 = 13 小时；k = 5：⌈12/5⌉ = 3 → 仍是 13 小时（！）；k = 12：4 + 3 = 7 小时。</p></li>
+    <li><div class="st-title">小结</div><p>即使有 12 个团队也无法少于 7 小时——串行部分（4 小时）和恢复单台服务器的时间决定了下限。这就是 Amdahl 定律在现实中的体现。</p></li>
   </ol>
   <div class="w-trials" data-title="请预测"><script type="application/json">
   [{"t":"5 jamoa","task":"<p>S = 12, t = 3, h = 4, k = 5.</p>","predict":{"q":"To‘xtash vaqti?","o":["13 soat","11,2 soat","10 soat","7 soat"],"a":0},"result":"13 soat","why":"⌈12/5⌉ = 3 «to‘lqin»: 5 + 5 + 2 server. Oxirgi to‘lqinda 3 ta jamoa bo‘sh turadi. Butun songa yaxlitlash parallel samaradorlikni pasaytiradi (yuk muvozanati muammosi)."},
@@ -895,7 +895,7 @@ print("Kritiklar:", kritik)
   </script></div>
 
   <h3>自主任务</h3>
-  <div class="w-py" id="py-3" data-title="5. 勒索软件：停止和删除" data-stdin="2000000\n12\n3\n1\n4" data-rows="14" data-desc="输入 （每个单独的行，整数）：小时收入 （金钱），服务器数量S，一个服务器恢复时间t （小时），并行团队数量k，准备时间h （小时）.">
+  <div class="w-py" id="py-3" data-title="5. Ransomware：停机与损失" data-stdin="2000000\n12\n3\n1\n4" data-rows="14" data-desc="输入（每项单独占一行，均为整数）：每小时收入（苏姆）、服务器数量 S、单台服务器恢复时间 t（小时）、并行团队数量 k、准备时间 h（小时）。输出“To‘xtash: X soat”和“Yo‘qotish: Y so‘m”。">
   <script type="text/plain" class="kod">
 import math
 daromad = int(input())
@@ -917,7 +917,7 @@ print(f"To‘xtash: {T} soat")
 print(f"Yo‘qotish: {T * daromad} so‘m")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="6. SLE 和 ALE 计算器" data-stdin="500000000\n40\n0.5" data-rows="12" data-desc="输入资产价值AV （总和，整数），损失比例EF （%，整数） 和年复制率ARO （分数）. SLE： X元和ALE：Y元 （取出整数圆：int（round...））">
+  <div class="w-py" id="py-4" data-title="6. SLE 与 ALE 计算器" data-stdin="500000000\n40\n0.5" data-rows="12" data-desc="输入资产价值 AV（苏姆，整数）、损失比例 EF（%，整数）和年发生率 ARO（小数）。输出“SLE: X so‘m”和“ALE: Y so‘m”（四舍五入为整数：int(round(...))）。">
   <script type="text/plain" class="kod">
 AV = int(input())
 EF = int(input())
@@ -935,20 +935,20 @@ print(f"ALE: {int(round(ALE))} so‘m")
   </script></div>
 </section>
 
-<section class="sec" data-toc="防护措施" data-sub="第五章">
-  <h2>为发现的漏洞制定防护和预防措施</h2>
-  <p class="lead-p">行动是无限的，预算也有限.因此我们根据每项行动"能减少人均风险的程度"来进行选择.</p>
+<section class="sec" data-toc="防护措施" data-sub="主题 5.5">
+  <h2>针对发现的漏洞制定防护和预防措施</h2>
+  <p class="lead-p">措施清单可以无限长，预算却是有限的。因此要按“每一苏姆能降低多少风险”这一标准来挑选措施。</p>
 
-  <h3>标题任务 . 行动计划</h3>
+  <h3>示例任务：措施计划</h3>
   <ol class="steps">
-    <li><div class="st-title">对每个危险和高风险的应对</div><p>网络鱼 → 教程 + 邮件过器 + DMARC;凭证填充 → MFA + 限制尝试;勒索软件 → 线下备份 + EDR + 分段化;CMS → 封存管理.</p></li>
-    <li><div class="st-title">选择活动类型</div><p><b>在前面的</b> （MFA，封面） <b>标识符</b> （西安，东京）， <b>恢复者</b> 一个好的计划可以做到这三种.</p></li>
-    <li><div class="st-title">估计成本和收益</div><p>降低风险/价格比率是第一个接近. 比率较高的措施优先进行.</p></li>
-    <li><div class="st-title">负责人及期限</div><p>让每个季度都有一个拥有者，期限和成功率 （例如，MFA覆盖率为100%到1个月结束）.</p></li>
+    <li><div class="st-title">为每个严重和高风险制定措施</div><p>Phishing → 培训 + 邮件过滤 + DMARC；credential stuffing → MFA + 限制尝试次数；ransomware → 离线备份 + EDR + 网络分段；CMS → 补丁管理。</p></li>
+    <li><div class="st-title">确定措施类型</div><p><b>预防性</b>（MFA、打补丁）、<b>检测性</b>（SIEM、EDR）、<b>恢复性</b>（备份、恢复预案）。好的计划应同时包含这三类。</p></li>
+    <li><div class="st-title">评估成本与收益</div><p>风险降低量与成本之比是第一步近似估计。比值越高的措施越优先。</p></li>
+    <li><div class="st-title">责任人与期限</div><p>每项措施都应有负责人、完成期限和成效指标（例如：“第 1 个月末 MFA 覆盖率达到 100%”）。</p></li>
   </ol>
 
   <h3>自主任务</h3>
-  <div class="w-py" id="py-5" data-title="7. 选择预算措施" data-stdin="100\n5\nMFA;20;40\nEDR;60;50\nZaxira;30;45\nOqitish;10;15\nWAF;50;30" data-rows="18" data-desc="预算B （千万元），有n个措施，然后是n行数;价格;降低.贪的方法：将这些措施按减少/降低比例排列 （如果名称等于字母表） ，您可以容纳预算.以+名形式输出选项 （至少没有选择任何东西），然后用Sarfed： X和 隐藏：Y">
+  <div class="w-py" id="py-5" data-title="7. 按预算选择措施" data-stdin="100\n5\nMFA;20;40\nEDR;60;50\nZaxira;30;45\nOqitish;10;15\nWAF;50;30" data-rows="18" data-desc="预算 B（百万苏姆）、措施数量 n，接着是 n 行“nom;narx;kamaytirish”。贪心（greedy）法：按降低量/成本之比从高到低（相等时按名称字母顺序）依次考察措施，预算够就选取。以“+ nom”的格式输出选中的措施（一个都没有则输出“Hech narsa tanlanmadi”），然后输出“Sarflandi: X”和“Kamaytirildi: Y”。">
   <script type="text/plain" class="kod">
 B = int(input())
 n = int(input())
@@ -980,9 +980,9 @@ for nom in tanlandi:
 print("Sarflandi:", sarf)
 print("Kamaytirildi:", kam)
   </script></div>
-  <div class="callout warn"><span class="ct">注意： 贪的方法并不总是最佳</span><p>在测试3中，贪的方法得到了Z （60）.但是X+Y=50万就得到55 更少.在其他数据中，情况可能是相反的：这是一个皮袋问题 （knapsack），需要动态编程才能获得准确的解决方案.多目标优化将在第9讲和实践14中进行深入研究.</p></div>
+  <div class="callout warn"><span class="ct">注意：贪心法并不总是最优的</span><p>在第 3 个测试中，贪心法选了 Z（60）。而 X + Y 花 5000 万只能得到 55——更少。换一组数据结果也可能相反：这就是“背包问题”（knapsack），要得到精确解需要动态规划。多目标优化将在第9讲和实践课 14 中深入讨论。</p></div>
 
-  <div class="w-match" data-title="8. 威胁 → 最适合的措施"><script type="application/json">
+  <div class="w-match" data-title="8. 威胁 → 最合适的措施类型"><script type="application/json">
   [["员工点击网络鱼链接","领先者： 教程和邮件过器"],["攻击者在网络上隐藏了数周","标识： SIEM 和 EDR 的监控"],["Serverlar shifrlandi","恢复器： 从线下备份恢复"],["使用破解的密码登录","领先的是： MFA"],["不知是谁调整了价格","检测：审计日志"],["火灾摧毁了数据中心","修复器： 另一个区域的备份站点"]]
   </script></div>
 </section>
@@ -990,28 +990,28 @@ print("Kamaytirildi:", kam)
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>仅测绘技术组件</td><td>人和过程 （会计，邮政） 被排除在分析之外.</td><td>在 DFD 包含员工角色和外部服务</td></tr>
-    <tr><td>用感觉来表示概率和影响</td><td>不同的分析师得到不同的结果</td><td>提前记录尺度标准 （例如，每月一次5）</td></tr>
-    <tr><td>把EF写成分数，而不是百分比 （0.4代替40），再除以100</td><td>损害将减少100倍</td><td>保持单位不变</td></tr>
-    <tr><td>增加并行组数，等待线性加速</td><td>不考虑连续部分和环绕</td><td>T = h + S/k × t; 安达尔定律</td></tr>
-    <tr><td>只有预防措施</td><td>如果攻击过去了，不会被发现或恢复</td><td>超越 + 检测 + 恢复</td></tr>
-    <tr><td>在 map-reduce 中错误计算段边界</td><td>某些日志记录会丢失或被计算两次</td><td>断片大小是n/K，最后一个断片可能更短请检查记录数</td></tr>
+    <tr><td>只绘制技术组件</td><td>人员和流程（会计、邮件）被排除在分析之外</td><td>把员工角色和外部服务也纳入 DFD</td></tr>
+    <tr><td>凭“感觉”给可能性和影响打分</td><td>不同分析人员得出不同结果</td><td>事先写明评分标准（例如“5 表示每月发生一次”）</td></tr>
+    <tr><td>把 EF 写成小数而非百分数（用 0.4 代替 40），又再除以 100</td><td>损失结果缩小了 100 倍</td><td>保持单位一致</td></tr>
+    <tr><td>增加并行团队就指望线性加速</td><td>没有考虑串行部分和取整</td><td>T = h + ⌈S/k⌉ × t；Amdahl 定律</td></tr>
+    <tr><td>只采取预防性措施</td><td>一旦攻击得手，既发现不了也无法恢复</td><td>预防 + 检测 + 恢复</td></tr>
+    <tr><td>在 map-reduce 中算错分块边界</td><td>部分日志记录被遗漏或重复计数</td><td>分块大小为 ⌈n/K⌉，最后一块可能较短——要核对记录数</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>管理层： 在登录日志中并行确定密码选择</h3>
-    <p>查看SavoPlus SIEM登录日志 <b>K</b> 输入：K，边界T，记录数为n，然后是n行 <code>ip natija</code> （结果为： <code>FAIL</code> 或根据 <code>OK</code>). <span class="xp">+ 60 XP 的时间</span></p>
+    <h3>Boss 关卡：在登录日志中并行检测密码猜测</h3>
+    <p>SavdoPlus 的 SIEM 把登录日志分给 <b>K</b> 个工作单元分析。输入：K、阈值 T、记录数 n，接着是 n 行 <code>ip natija</code>（natija：<code>FAIL</code> 或 <code>OK</code>）。<span class="xp">+60 XP</span></p>
     <ul>
-      <li>零件大小是n / K; i-工人接收了他们连续来的零件 （最后的工人可以空）. <code>工作记录</code> 让我们走.</li>
-      <li><b>在地图：</b> 每个工作人员都会在自己的分区计算每位IP的FAIL和OK数量. <b>减少：</b> 总结这些结果.</li>
-      <li>在FAIL数 ≥ T的IP上 <code>BLOK ip soni</code> （如果FAIL数量是相同的，则以IP字母顺序）.</li>
-      <li>其中至少有一个是OK （按顺序） <code>XAVF ip muvaffaqiyatli kirgan</code> 密码可能被发现了！</li>
-      <li>没有任何IP被封锁 <code>Shubhali IP yo‘q</code>.</li>
+      <li>分块大小为 ⌈n / K⌉；第 i 个工作单元取属于自己的那段连续记录（最后几个工作单元可能分不到）。对每个工作单元输出 <code>ishchi i: m yozuv</code>。</li>
+      <li><b>Map：</b>每个工作单元在自己的分块中按 IP 统计 FAIL 和 OK 的次数。<b>Reduce：</b>合并结果。</li>
+      <li>对 FAIL 次数 ≥ T 的 IP 输出 <code>BLOK ip soni</code>（按 FAIL 次数从高到低，相等时按 IP 字母顺序）。</li>
+      <li>对其中至少有一次 OK 的 IP（按同样顺序）输出 <code>XAVF ip muvaffaqiyatli kirgan</code>——密码可能已被猜中！</li>
+      <li>如果没有任何 IP 被封禁，输出 <code>Shubhali IP yo‘q</code>。</li>
     </ul>
-    <div class="w-py" id="py-6" data-title="平行暴力探测器" data-stdin="2\n3\n7\n1.1.1.1 FAIL\n1.1.1.1 FAIL\n2.2.2.2 OK\n1.1.1.1 FAIL\n3.3.3.3 FAIL\n1.1.1.1 OK\n3.3.3.3 FAIL" data-rows="22">
+    <div class="w-py" id="py-6" data-title="并行暴力破解（brute-force）检测器" data-stdin="2\n3\n7\n1.1.1.1 FAIL\n1.1.1.1 FAIL\n2.2.2.2 OK\n1.1.1.1 FAIL\n3.3.3.3 FAIL\n1.1.1.1 OK\n3.3.3.3 FAIL" data-rows="22">
     <script type="text/plain" class="kod">
 import math
 K = int(input())
@@ -1062,13 +1062,13 @@ for s, ip in blok:
     if OK.get(ip, 0) > 0:
         print("XAVF", ip, "muvaffaqiyatli kirgan")
     </script></div>
-    <p><b>讨论时间：</b> 如果日志按时间而不是根据IP进行分类，那么一个IP的尝试将被分散到多个工作人员中，因此在没有降低阶段的情况下不会产生正确的结果. 在实体SIEM （例如Kafka + Spark等流系统） 中，数据通常是 <b>根据密钥 （IP）</b> 一个 IP 一个员工. 这有什么好处和风险 （单一的IP 一个员工）？</p>
+    <p><b>讨论：</b>如果日志不是按 IP 而是按时间分块，同一个 IP 的尝试会分散到多个工作单元，因此没有 reduce 阶段就得不到正确结果。真实的 SIEM（例如 Kafka + Spark 这类流处理系统）中，数据常常<b>按键（IP）</b>分区：一个 IP 对应一个工作单元。这样做有什么优势，又有什么风险（某个“重型”IP 可能压垮单个工作单元）？</p>
   </div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"在DFD中，流量越过信任边界时首先需要什么？","o":["加密和身份验证","只有更快的频道","没有，如果流是内部的","Faqat loglash"],"a":0,"e":"在边境，攻击者可能会窃听或伪造交通."},
    {"q":"AV = 200 mln, EF = 25%, ARO = 4. ALE = ?","o":["200 mln so‘m","50 mln so‘m","800 mln so‘m","12,5 mln so‘m"],"a":0,"e":"SLE = 50 mln; ALE = 50 × 4 = 200 mln."},
    {"q":"离线储备可以减去风险公式中的哪个乘数？","o":["Ta’sirni","Ehtimollikni","两个都等","Hech birini"],"a":0,"e":"攻击会发生，但恢复速度更快，伤害也更小."},
@@ -1080,43 +1080,43 @@ for s, ip in blok:
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>给出电子商务系统的关键组件和信任区.</summary><p>客户端 （互联网），CDN和API （DMZ），数据库，CRM，会计 （内部），支付和邮件/短信提供商 （外部） 以及SIEM和备份系统.</p></details>
-    <details class="qa"><summary>为什么 DFD 需要用于威胁模型？</summary><p>它显示了数据的流向和可信度边界，而 STRIDE 则针对这些流程和组件提出问题.</p></details>
-    <details class="qa"><summary>质量风险评估 （E × T） 与数量风险评估 （ALE） 有什么不同？</summary><p>质量评价是快速的和比较的 （125分），数量评价是货币化的，直接与措施成本相对应，但需要更多信息.</p></details>
-    <details class="qa"><summary>如何计算SLE，ARO和ALE？</summary><p>SLE = AV × EF; ARO  年复数; ALE = SLE × ARO.</p></details>
-    <details class="qa"><summary>在评估勒索软件影响时，有哪些因素需要考虑？</summary><p>停机时间 （检查，清理和恢复），损失的收入，维修费用，数据泄露后果，罚款和声誉损失.</p></details>
-    <details class="qa"><summary>为什么增加恢复团队数量并不能带来无限的加速？</summary><p>连续部分 （清晰度，准备） 不会缩小，S/k将被圆形化，一个服务器的恢复时间是底值.</p></details>
-    <details class="qa"><summary>举个例子，说明哪些措施是预防性，检测性的和恢复性的.</summary><p>在线备份，恢复计划，备份数据中心.</p></details>
-    <details class="qa"><summary>在预算限制下选择措施时，贪的方法有什么缺点？</summary><p>它在每个步骤中获得最佳比例，但不能保证整体的最佳组合 （Ryukzak问题）;需要动态编程才能实现精确的解决方案.</p></details>
+    <details class="qa"><summary>请列出电子商务系统的主要组件和信任区域。</summary><p>顾客设备（互联网）、CDN 和 API（DMZ）、数据库、CRM、财务（内部）、支付和邮件/短信服务商（外部），以及 SIEM 和备份系统。</p></details>
+    <details class="qa"><summary>威胁建模为什么需要 DFD？</summary><p>它展示数据从哪里流向哪里以及信任边界——STRIDE 问题正是针对这些数据流和组件提出的。</p></details>
+    <details class="qa"><summary>定性（E × T）与定量（ALE）风险评估有何区别？</summary><p>定性评估快速、便于比较（1–25 分）；定量评估以金额表示，可直接与措施成本对比，但需要更多数据。</p></details>
+    <details class="qa"><summary>SLE、ARO 和 ALE 如何计算？</summary><p>SLE = AV × EF；ARO 是年发生率；ALE = SLE × ARO。</p></details>
+    <details class="qa"><summary>评估 ransomware 影响时要考虑哪些因素？</summary><p>停机时间（发现、清除、恢复）、损失的收入、恢复费用、数据泄露的后果、罚款以及声誉损失。</p></details>
+    <details class="qa"><summary>为什么增加恢复团队数量不能带来无限加速？</summary><p>串行部分（发现、准备）无法缩短，⌈S/k⌉ 要向上取整，恢复单台服务器的时间是下限——这就是 Amdahl 定律的逻辑。</p></details>
+    <details class="qa"><summary>举例说明预防性、检测性和恢复性措施。</summary><p>MFA、补丁、培训；SIEM、EDR、审计日志；离线备份、恢复预案、备用数据中心。</p></details>
+    <details class="qa"><summary>在预算约束下选择措施时，贪心法有什么缺点？</summary><p>它每一步都取当前最优比值，但不能保证整体组合最优（背包问题）；要得到精确解需要动态规划。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题 （6小时）： <b>开发并行算法和并行的方法</b>.</p>
-  <p>结合此实践：为您选择的电子商务划出 （1） DFD 和信任区; （2） 建立至少8个STRIDE威胁风险清单; （3） 为最危险的两种威胁计算SLE/ALE; （4） 执行一个安全任务 （分析日志，扫描邮件，检查文件完整性或从备份恢复） <b>进行并行</b>： 写出任务的分段方式 （根据数据/按任务），序列部分，预期加速 （Amdal） 和负载平衡问题; 将Boss level应用程序配置为该任务.</p>
-  <div class="w-variant" data-title="个人任务：电子商务项目"><script type="application/json">
+  <p>课程大纲中的自主学习题目（6 学时）：<b>“并行算法的设计与问题并行化方法”</b>。</p>
+  <p>请结合本次实践课完成：针对你所在变体的电子商务系统，(1) 绘制 DFD 和信任区域；(2) 按 STRIDE 建立至少包含 8 个威胁的风险登记册；(3) 为最危险的两个威胁计算 SLE/ALE；(4) 将一项安全任务（日志分析、邮件扫描、文件完整性校验或从备份恢复）<b>并行化</b>：写明任务的划分方式（按数据 / 按任务）、串行部分、预期加速比（Amdahl）和负载均衡问题；把 Boss 关卡的程序改造用于该任务。</p>
+  <div class="w-variant" data-title="个人作业：电子商务对象"><script type="application/json">
   ["本地服装品牌的在线商店","汽车租服务 （在线预订和付款）","连锁餐厅的传递应用","私人诊所的在线队列和支付系统","建筑材料B2B门户网站","在线讲习平台","旅游局的旅游网站","家具厂经销商办公室","电子书和音频书籍商店","健身俱乐部网络的订阅系统","农业产品出口平台","本地快递服务的跟踪系统"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>DFD，区域和危险流动被明确表示</td><td>1</td></tr>
-    <tr><td>STRIDE风险注册表 （8+威胁） 和SLE/ALE账户</td><td>1,5</td></tr>
-    <tr><td>平行化图，安达尔估值，负载平衡分析</td><td>1,5</td></tr>
-    <tr><td>已定制的应用程序可以运行并得到解释</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>清晰展示 DFD、区域和有风险的数据流</td><td>1</td></tr>
+    <tr><td>STRIDE 风险登记册（8 个以上威胁）及 SLE/ALE 计算</td><td>1,5</td></tr>
+    <tr><td>并行化方案、Amdahl 估算、负载均衡分析</td><td>1,5</td></tr>
+    <tr><td>改造后的程序可运行且有注释</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>首先是地图</b>资产，区域和流动 （DFD） 是分析的基础.</div>
-    <div><b>值得信赖的极限</b>任何穿越该区域的流程都需要加密和验证.</div>
-    <div><b>STRIDE + 矩阵</b>威胁被分类并按E × T进行排序;措施降低了残留风险.</div>
-    <div><b>货币语言</b>需要使用的语言是：SLE = AV × EF，ALE = SLE × ARO.</div>
-    <div><b>平行恢复</b>T = h + S/k × t：一个连续的部分和圆形限制了加速.</div>
-    <div><b>其他部分</b>提前 + 查找 + 恢复; 在预算中效率的比例.</div>
-    <div><b>删除的时间</b>这些日志被分为平行分析的部分，而回归则构建了一个整体视图.</div>
+    <div><b>先画地图</b>资产、区域和数据流（DFD）——分析的基石。</div>
+    <div><b>信任边界</b>每条跨区域的数据流都需要加密和身份认证。</div>
+    <div><b>STRIDE + 矩阵</b>威胁按类别划分并按 E × T 排序；防护措施降低剩余风险。</div>
+    <div><b>金钱的语言</b>SLE = AV × EF，ALE = SLE × ARO——用这种语言和管理层沟通。</div>
+    <div><b>并行恢复</b>T = h + ⌈S/k⌉ × t：串行部分和取整限制了加速比。</div>
+    <div><b>措施</b>预防 + 检测 + 恢复；预算有限时按效益比挑选。</div>
+    <div><b>Map-reduce</b>日志分块后并行分析，reduce 阶段再还原出整体图景。</div>
   </div>
 </section>
 <section class="final" id="natija">

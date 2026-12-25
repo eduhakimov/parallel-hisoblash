@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/15_Taqsimlangan_tizim_uchun_kompleks_kiberxavfsizlik_modelini_is.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/15_Taqsimlangan_tizim_uchun_kompleks_kiberxavfsizlik_modelini_is.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/15_Taqsimlangan_tizim_uchun_kompleks_kiberxavfsizlik_modelini_is.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/15_Taqsimlangan_tizim_uchun_kompleks_kiberxavfsizlik_modelini_is.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/15_Taqsimlangan_tizim_uchun_kompleks_kiberxavfsizlik_modelini_is.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "pth", "title": "Developing a comprehensive cybersecurity model for a distributed system. Identifying the information assets, components and security requirements of a distributed system. Analyzing the threats, vulnerabilities and risks in the system. Combining authentication, authorization, encryption, secure communication and monitoring mechanisms into a single security model. Evaluating the efficiency of the developed comprehensive cybersecurity model and defining ways to improve it", "lead": "The final practical brings everything you have learned in the course into one project. You will develop an integrated cybersecurity model for a fictional distributed payment system, “SmartPay”: take an inventory of assets and requirements, assess threats, vulnerabilities and risks using CVSS and asset criticality, combine authentication, authorization, encryption, secure communication and monitoring into a single layered model, then measure its effectiveness with MTTD, MTTR, residual risk and ROSI. In the boss level you write a parallel correlator for a distributed SIEM that detects the attack chain.", "duration": "2 academic hours (80 minutes)", "goals": ["You can inventory and classify the critical information assets, components, and requirements of a distributed system.", "You can prioritize threats, vulnerabilities and risks based on STRIDE, CVSS and asset criticality", "You can combine authentication, authorization, encryption, secure communication and monitoring into a single model through the coverage matrix.", "With layered protection , you can calculate the probability of an attack being successful and detected", "You can evaluate the effectiveness of a model with MTTD, MTTR, residual risk and ROSI indicators to determine ways to improve", "You can rework multiple node logs in parallel to correlate the attack chain."], "plan": ["Development of a complex cybersecurity model for distributed systems", "Identification of information assets, components and security requirements of a distributed system", "Analysis of system threats, vulnerabilities and risks", "Combining authentication, authorization, encryption, secure communication and monitoring mechanisms into a single security model", "Evaluation of the effectiveness of the developed complex cybersecurity model and identification of ways to improve it"], "file": "15_Taqsimlangan_tizim_uchun_kompleks_kiberxavfsizlik_modelini_is.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A15", "kind": "amaliy", "num": 15, "prog": "pth", "title": "Developing a comprehensive cybersecurity model for a distributed system. Identifying the information assets, components and security requirements of a distributed system. Analyzing the threats, vulnerabilities and risks in the system. Combining authentication, authorization, encryption, secure communication and monitoring mechanisms into a single security model. Evaluating the efficiency of the developed comprehensive cybersecurity model and defining ways to improve it", "lead": "The final practical brings everything you have learned in the course into one project. You will develop an integrated cybersecurity model for a fictional distributed payment system, “SmartPay”: take an inventory of assets and requirements, assess threats, vulnerabilities and risks using CVSS and asset criticality, combine authentication, authorization, encryption, secure communication and monitoring into a single layered model, then measure its effectiveness with MTTD, MTTR, residual risk and ROSI. In the boss level you write a parallel correlator for a distributed SIEM that detects the attack chain.", "duration": "2 academic hours (80 minutes)", "goals": ["inventory the information assets, components and CIA requirements of a distributed system and classify them by criticality", "prioritise threats, vulnerabilities and risks on the basis of STRIDE, CVSS and asset criticality", "combine authentication, authorization, encryption, secure communication and monitoring measures into a single model through a coverage matrix", "calculate the probability of attack success and of detection in a layered defence", "evaluate the model’s effectiveness with MTTD, MTTR, residual risk and ROSI, and define ways to improve it", "process the logs of several nodes in parallel and correlate an attack chain"], "plan": ["Developing a comprehensive cybersecurity model for a distributed system", "To identify the information assets, components and security requirements of a distributed system", "To analyse the threats, vulnerabilities and risks in the system", "To combine authentication, authorization, encryption, secure communication and monitoring mechanisms into a single security model", "To evaluate the effectiveness of the comprehensive cybersecurity model developed and to define ways of improving it"], "file": "15_Taqsimlangan_tizim_uchun_kompleks_kiberxavfsizlik_modelini_is.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">15</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can inventory and classify the critical information assets, components, and requirements of a distributed system.</li><li>You can prioritize threats, vulnerabilities and risks based on STRIDE, CVSS and asset criticality</li><li>You can combine authentication, authorization, encryption, secure communication and monitoring into a single model through the coverage matrix.</li><li>With layered protection , you can calculate the probability of an attack being successful and detected</li><li>You can evaluate the effectiveness of a model with MTTD, MTTR, residual risk and ROSI indicators to determine ways to improve</li><li>You can rework multiple node logs in parallel to correlate the attack chain.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Development of a complex cybersecurity model for distributed systems</li><li>Identification of information assets, components and security requirements of a distributed system</li><li>Analysis of system threats, vulnerabilities and risks</li><li>Combining authentication, authorization, encryption, secure communication and monitoring mechanisms into a single security model</li><li>Evaluation of the effectiveness of the developed complex cybersecurity model and identification of ways to improve it</li></ol></div></div><div class="pyto"><p>The complex model is not a list of measures. It answers three questions for each threat: <b>How do we prevent it, how do we detect it, how do we recover from it?</b> The model is incomplete if one column is left blank.</p></div></section>
-<div class="hook"><b class="q">You have MFA, you have encryption, you have SIEM.</b><p>Analysis of real events often concludes that it was not "there was no protection" but rather "there was protection, but there were no connections": SIEM warned nobody saw; there was a backup no recovery plan; MFA enabled service accounts excluded. In the 2021 Colonial Pipeline incident in the United States, it was reported that attackers accessed an old VPN account without a MFA. <b>to a single system</b> We're going to combine this into a complex model.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>inventory the information assets, components and CIA requirements of a distributed system and classify them by criticality</li><li>prioritise threats, vulnerabilities and risks on the basis of STRIDE, CVSS and asset criticality</li><li>combine authentication, authorization, encryption, secure communication and monitoring measures into a single model through a coverage matrix</li><li>calculate the probability of attack success and of detection in a layered defence</li><li>evaluate the model’s effectiveness with MTTD, MTTR, residual risk and ROSI, and define ways to improve it</li><li>process the logs of several nodes in parallel and correlate an attack chain</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Developing a comprehensive cybersecurity model for a distributed system</li><li>To identify the information assets, components and security requirements of a distributed system</li><li>To analyse the threats, vulnerabilities and risks in the system</li><li>To combine authentication, authorization, encryption, secure communication and monitoring mechanisms into a single security model</li><li>To evaluate the effectiveness of the comprehensive cybersecurity model developed and to define ways of improving it</li></ol></div></div><div class="pyto"><p>A comprehensive model is not a list of measures. For every threat it answers three questions: <b>how do we prevent it, how do we notice it, how do we recover?</b> If even one column is left empty, the model is incomplete.</p></div></section>
+<div class="hook"><b class="q">You have MFA, encryption and a SIEM. So why were you still hacked?</b><p>Analyses of real incidents often conclude not that “there was no protection” but that “there was protection, but it was not connected together”: the SIEM raised an alert — nobody saw it; there was a backup — there was no recovery plan; MFA was enabled — except for service accounts. In the 2021 Colonial Pipeline incident in the USA, the attackers were reported to have got in through an old VPN account left without MFA. Today we combine the measures into a <b>single system</b> — a comprehensive model.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -662,10 +662,10 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Theory notes" data-sub="Topic 15.1">
-  <h2>Development of a complex cybersecurity model for distributed systems</h2>
-  <p class="lead-p">A complex model is the sum of all pieces studied during a science: assets and threats (12 operations), vulnerabilities and risks (59), authentication and communication (10, 12, 13), SLAs and norms (11), optimization (14).</p>
+  <h2>Developing a comprehensive cybersecurity model for a distributed system</h2>
+  <p class="lead-p">A comprehensive model is the sum of all the parts studied in the course: assets and threats (Practical classes 1–2), vulnerabilities and risks (5–9), authentication and communication (10, 12, 13), SLA and standards (11), optimisation (14).</p>
   <figure class="fig">
-    <svg viewBox="0 0 720 230" role="img" aria-label="The stages of the complex cybersecurity model: assets, threats, risks, measures, monitoring, evaluation and improvement cycle">
+    <svg viewBox="0 0 720 230" role="img" aria-label="Stages of a comprehensive cybersecurity model: assets, threats, risks, measures, monitoring, and a cycle of evaluation and improvement">
       <defs><marker id="a15-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
       <g font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
         <g fill="#0D171C">
@@ -673,21 +673,21 @@ code{color:var(--accent)}
           <rect x="430" y="40" width="130" height="56" rx="10" stroke="#22E3A0"/><rect x="590" y="40" width="120" height="56" rx="10" stroke="#38BDF8"/>
           <rect x="290" y="150" width="140" height="50" rx="10" stroke="#A78BFA"/>
         </g>
-        <g fill="#E6F4EF"><text x="65" y="64">Other assets</text><text x="205" y="64">Threats and</text><text x="345" y="64">The Dangers</text><text x="495" y="64">Other instruments</text><text x="650" y="64">Monitoring</text><text x="360" y="172">Assessment and</text><text x="360" y="188">takomillashtirish</text></g>
-        <g fill="#A6C3BA" font-size="9"><text x="65" y="82">Requirements of the CIA</text><text x="205" y="82">STRIDE, weakness</text><text x="345" y="82">CVSS × critical</text><text x="495" y="82">AuthN·AuthZ·cipher·connection</text><text x="650" y="82">SIEM, IDS and EDR</text></g>
+        <g fill="#E6F4EF"><text x="65" y="64">Assets</text><text x="205" y="64">Threats</text><text x="345" y="64">Risks</text><text x="495" y="64">Measures</text><text x="650" y="64">Monitoring</text><text x="360" y="172">Evaluation and</text><text x="360" y="188">takomillashtirish</text></g>
+        <g fill="#A6C3BA" font-size="9"><text x="65" y="82">CIA requirements</text><text x="205" y="82">STRIDE, vulnerability</text><text x="345" y="82">CVSS × criticality</text><text x="495" y="82">AuthN·AuthZ·encryption·communication</text><text x="650" y="82">SIEM, IDS, EDR</text></g>
         <g stroke="#7FA89C" stroke-width="1.4" fill="none" marker-end="url(#a15-ar)"><path d="M120 68L148 68"/><path d="M260 68L288 68"/><path d="M400 68L428 68"/><path d="M560 68L588 68"/><path d="M650 96C650 150 520 175 432 175"/><path d="M290 175C120 175 65 150 65 98"/></g>
-        <text x="560" y="150" font-size="9" fill="#A6C3BA">MTTD, MTTR, residual risk</text><text x="150" y="150" font-size="9" fill="#A6C3BA">PDCA: reassessment is required</text>
+        <text x="560" y="150" font-size="9" fill="#A6C3BA">MTTD, MTTR, residual risk</text><text x="150" y="150" font-size="9" fill="#A6C3BA">PDCA: reassessment</text>
       </g>
     </svg>
-    <figcaption><b>This is the figure 15.1 .</b> Complex model closed loop: monitoring results back to evaluation, and evaluation returns to reconsidering assets and risks</figcaption>
+    <figcaption><b>Figure 15.1.</b> The comprehensive model is a closed loop: monitoring results feed into evaluation, and evaluation leads back to a review of assets and risks</figcaption>
   </figure>
-  <div class="table-wrap"><div class="cap">Table 15.1 - Operating formulas for the</div>
-  <table><thead><tr><th>Indicator</th><th>Formula</th><th>Example</th></tr></thead><tbody>
-    <tr><td>Priority</td><td>CVSS × critical weight</td><td>9,8 × 3 = 29,4</td></tr>
-    <tr><td>Probability of going through layers</td><td>P = ∏ (1 − pi)</td><td>0,9 · 0.5 · 0.3 = 0.135 (pi is equal to 0.1; 0.5; and 0.7)</td></tr>
-    <tr><td>Determine at least once</td><td>D = 1 − ∏ (1 − di)</td><td>d = 0.6 and 0.5 → 1 − 0.4 · 0.5 = 0.8</td></tr>
-    <tr><td>MTTD and MTTR</td><td>mean (clarify - start), median (neutral - clarify)</td><td>minutes or hours</td></tr>
-    <tr><td>ROSI</td><td>(including<sub>before</sub> - ALE is<sub>then</sub> - price) / cost</td><td>(200 − 50 − 60) / 60 = 1,5</td></tr>
+  <div class="table-wrap"><div class="cap">Table 15.1. Formulas for the practical</div>
+  <table><thead><tr><th>Characteristic</th><th>Formula</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Priority</td><td>CVSS × criticality weight</td><td>9,8 × 3 = 29,4</td></tr>
+    <tr><td>Probability of passing through the layers</td><td>P = ∏ (1 − pᵢ)</td><td>0.9 · 0.5 · 0.3 = 0.135 (pᵢ = 0.1; 0.5; 0.7)</td></tr>
+    <tr><td>Detection at least once</td><td>D = 1 − ∏ (1 − dᵢ)</td><td>d = 0.6 and 0.5 → 1 − 0.4 · 0.5 = 0.8</td></tr>
+    <tr><td>MTTD, MTTR</td><td>average (detection − start), average (remediation − detection)</td><td>in minutes or hours</td></tr>
+    <tr><td>ROSI</td><td>(ALE<sub>before</sub> − ALE<sub>after</sub> − cost) / cost</td><td>(200 − 50 − 60) / 60 = 1,5</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"Three independent layers, each with a 50% probability of stopping an attack, allow the attack to pass at 12.5%.","a":true,"e":"0,5³ = 0,125."},
@@ -697,24 +697,24 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Assets and Claims" data-sub="Topic 15.2">
-  <h2>Identification of information assets, components and security requirements of a distributed system</h2>
-  <p class="lead-p">You can't protect what you don't know, and the model starts with an inventory of what we have, where it is, who owns it, and how important it is.</p>
+<section class="sec" data-toc="Assets and requirements" data-sub="Topic 15.2">
+  <h2>To identify the information assets, components and security requirements of a distributed system</h2>
+  <p class="lead-p">You cannot protect what you do not know about. The model starts with an inventory: what there is, where it is, whose it is and how important it is.</p>
 
-  <h3>Sample assignment. SmartPay assets</h3>
-  <p><b>Condition (conditional):</b> SmartPay mobile payment service. The mobile app API accesses the gateway; 12 microservices inside run on three data centers; transactions pass through a queue of messages; account database is replicated by quorum; card tokens are in HSM; all logs flow into distributed SIEM.</p>
-  <div class="table-wrap"><div class="cap">Table 15.2.Inventory of assets (example; C, I, A: 1 lower, 3 higher)</div>
+  <h3>Sample task. SmartPay assets</h3>
+  <p><b>Situation (hypothetical):</b> SmartPay is a mobile payment service. The mobile app calls an API gateway; inside, 12 microservices run in three data centres; transactions pass through a message queue; the accounts database is replicated with a quorum; card tokens are kept in an HSM; all logs flow into a distributed SIEM.</p>
+  <div class="table-wrap"><div class="cap">Table 15.2. Asset inventory (sample; C, I, A: 1 — low, 3 — high)</div>
   <table><thead><tr><th>Asset</th><th>Owner</th><th>Location</th><th>C from</th><th>I to</th><th>The</th><th>Main requirement</th></tr></thead><tbody>
-    <tr><td>Base of accounts and balances</td><td>Department of Finance</td><td>3 DC, quorum replication</td><td>3</td><td>3</td><td>3</td><td>Ability (no two solutions), availability</td></tr>
-    <tr><td>Card tokens and keys (HSM)</td><td>Security section</td><td>Cluster of HSMs</td><td>3</td><td>3</td><td>2</td><td>Confidentiality and key management</td></tr>
-    <tr><td>Transaction queue</td><td>Platform team</td><td>3 DC</td><td>2</td><td>3</td><td>3</td><td>Efficiency, orderliness and non-repetition</td></tr>
-    <tr><td>Mobile app and API gateway</td><td>Product team</td><td>CDN + 3 to DC</td><td>2</td><td>2</td><td>3</td><td>Availability and authentication</td></tr>
-    <tr><td>The SIEM logs</td><td>SOC</td><td>Distributed Cluster</td><td>2</td><td>3</td><td>2</td><td>Eligibility (not subject to change), shelf life</td></tr>
-    <tr><td>The marketing site</td><td>The marketing</td><td>Public cloud</td><td>1</td><td>2</td><td>1</td><td>Basic hygiene</td></tr>
+    <tr><td>Accounts and balances database</td><td>Finance department</td><td>3 DCs, quorum replication</td><td>3</td><td>3</td><td>3</td><td>Integrity (no double debiting), availability</td></tr>
+    <tr><td>Card tokens and keys (HSM)</td><td>Security department</td><td>HSM cluster</td><td>3</td><td>3</td><td>2</td><td>Confidentiality, key management</td></tr>
+    <tr><td>Transaction queue</td><td>Platform team</td><td>3 DCs</td><td>2</td><td>3</td><td>3</td><td>Integrity, ordering, no duplication</td></tr>
+    <tr><td>Mobile app and API gateway</td><td>Product team</td><td>CDN + 3 DCs</td><td>2</td><td>2</td><td>3</td><td>Availability, authentication</td></tr>
+    <tr><td>SIEM logs</td><td>SOC</td><td>Distributed cluster</td><td>2</td><td>3</td><td>2</td><td>Integrity (tamper-proof), retention period</td></tr>
+    <tr><td>Marketing website</td><td>Marketing</td><td>Public cloud</td><td>1</td><td>2</td><td>1</td><td>Basic hygiene</td></tr>
   </tbody></table></div>
 
   <h3>Independent tasks</h3>
-  <div class="w-py" id="py-1" data-title="1.Classification of assets by criticality" data-stdin="6\nHisoblar_DB 3 3 3\nHSM_kalitlar 3 3 2\nNavbat 2 3 3\nAPI_shlyuz 2 2 3\nSIEM 2 3 2\nMarketing 1 2 1" data-rows="18" data-desc="Input: n, then n lines «aktiv C I A» (1–3). Criticality = max(C, I, A); sum S = C + I + A. Class: max = 3 and S ≥ 8 → «KRITIK»; max = 3 → «YUQORI»; max = 2 → «O‘RTA»; otherwise «PAST». Print the assets in descending order of S (if equal, by name alphabetically) as «sinf aktiv (S)», then «Kritik aktivlar: k» at the end.">
+  <div class="w-py" id="py-1" data-title="1. Classifying assets by criticality" data-stdin="6\nHisoblar_DB 3 3 3\nHSM_kalitlar 3 3 2\nNavbat 2 3 3\nAPI_shlyuz 2 2 3\nSIEM 2 3 2\nMarketing 1 2 1" data-rows="18" data-desc="Input: n, then n lines «aktiv C I A» (1–3). Criticality = max(C, I, A); sum S = C + I + A. Class: max = 3 and S ≥ 8 → «KRITIK»; max = 3 → «YUQORI»; max = 2 → «O‘RTA»; otherwise «PAST». Print the assets in descending order of S (if equal, by name alphabetically) as «sinf aktiv (S)», then «Kritik aktivlar: k» at the end.">
   <script type="text/plain" class="kod">
 n = int(input())
 A = []
@@ -746,28 +746,28 @@ for nom, c, i, a in A:
 print("Kritik aktivlar:", k)
   </script></div>
 
-  <div class="w-match" data-title="2.Active → first-quarter demand"><script type="application/json">
+  <div class="w-match" data-title="2. Asset → the foremost requirement"><script type="application/json">
   [["Base of accounts (replicas)","Capacity: quorum writing, transactions, avoiding double counting"],["HSM’dagi kalitlar","Confidentiality: the key will never leave the HSM open"],["Transaction queue","Non-repetition and order: idempotent key, signed messages"],["API shlyuz","Availability and authentication: rate limit, anti-DDoS, token checking"],["SIEM loglari","Ability: append-only , hash chain"],["Xodimlar noutbuklari","EDR, disk encryption and MFA"]]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Analysis of threats and risks" data-sub="Topic 15.3">
-  <h2>Analysis of system threats, vulnerabilities and risks</h2>
-  <p class="lead-p">The assets are known, and now each of them is affected by who, how (threat), through which hole (vulnerability) and with what consequences (danger).</p>
+  <h2>To analyse the threats, vulnerabilities and risks in the system</h2>
+  <p class="lead-p">The assets are known. Now, for each one: who can affect it, in what way (threat), through which hole (vulnerability) and how serious the consequences would be (risk).</p>
 
-  <h3>Sample assignment: List of risks related to SmartPay (fragment)</h3>
-  <div class="table-wrap"><div class="cap">Table 15.3 Threat → weakness → risk</div>
-  <table><thead><tr><th>Stride is</th><th>Vulnerability</th><th>Asset</th><th>CVSS / E×T</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Phishing → takeover of account (S)</td><td>No MFA on the internal portal</td><td>Admin panel</td><td>E 4 × T 5</td><td>directed to employees</td></tr>
-    <tr><td>Remote code execution (E)</td><td>Unlocked library</td><td>API gateway</td><td>CVSS 9,8 is</td><td>Open from the Internet</td></tr>
-    <tr><td>IDOR other account date (I)</td><td>Object owner not checked</td><td>API of the transaction</td><td>CVSS is 6.5</td><td>data breach</td></tr>
-    <tr><td>Sending a message to the recipient</td><td>No idempotent key in the queue</td><td>Queue</td><td>E 3 × T 5</td><td>double payment</td></tr>
-    <tr><td>DDoS (D) is</td><td>Rate limit is local only</td><td>API gateway</td><td>E 4 × T 4</td><td>holidays</td></tr>
-    <tr><td>The Insider (I, R)</td><td>Admin actions are not logged</td><td>Accounts database</td><td>E 2 × T 5</td><td>no accounting</td></tr>
+  <h3>Sample task. SmartPay risk register (excerpt)</h3>
+  <div class="table-wrap"><div class="cap">Table 15.3. Threat → vulnerability → risk</div>
+  <table><thead><tr><th>Threat (STRIDE)</th><th>Vulnerability</th><th>Asset</th><th>CVSS / E×T</th><th>Note</th></tr></thead><tbody>
+    <tr><td>Phishing → account takeover (S)</td><td>No MFA on the internal portal</td><td>Admin panel</td><td>E 4 × T 5</td><td>targeted at employees</td></tr>
+    <tr><td>Remote code execution (E)</td><td>Unpatched library</td><td>API gateway</td><td>CVSS 9.8</td><td>Exposed to the Internet</td></tr>
+    <tr><td>IDOR — another account’s history (I)</td><td>The object’s owner is not checked</td><td>Transactions API</td><td>CVSS 6.5</td><td>data leak</td></tr>
+    <tr><td>Message replay (T)</td><td>No idempotency key in the queue</td><td>Queue</td><td>E 3 × T 5</td><td>double payment</td></tr>
+    <tr><td>DDoS (D)</td><td>Rate limit is local only</td><td>API gateway</td><td>E 4 × T 4</td><td>holiday periods</td></tr>
+    <tr><td>Insider (I, R)</td><td>Admin actions are not logged</td><td>Accounts DB</td><td>E 2 × T 5</td><td>no accountability</td></tr>
   </tbody></table></div>
 
   <h3>Independent tasks</h3>
-  <div class="w-py" id="py-2" data-title="3 . Prioritizing the weaknesses" data-stdin="5\nCVE-A 9.8 1\nCVE-B 7.5 3\nCVE-C 6.5 3\nCVE-D 4.3 2\nCVE-E 9.1 2" data-rows="18" data-desc="Input: n, followed by n rows of id cvss critical (critical is 13 active). Weight (CVSS v3.1): 0 NONE, 0.13.9 LOW, 4.06.9 MEDIUM, 7.08.9 HIGH, 9.010.0 CRITICAL. Priority = cvss × critical (1 room). Outline the weight priority in descending order (if equal to id alphabet) id; number with a final priority ≥ 20: Immediate correction: k.">
+  <div class="w-py" id="py-2" data-title="3. Prioritising vulnerabilities" data-stdin="5\nCVE-A 9.8 1\nCVE-B 7.5 3\nCVE-C 6.5 3\nCVE-D 4.3 2\nCVE-E 9.1 2" data-rows="18" data-desc="Input: n, then n lines «id cvss kritiklik» (kritiklik 1–3 is that of the asset). Severity (CVSS v3.1): 0 — NONE, 0.1–3.9 LOW, 4.0–6.9 MEDIUM, 7.0–8.9 HIGH, 9.0–10.0 CRITICAL. Priority = cvss × kritiklik (1 decimal place). Print «id og‘irlik ustuvorlik» in descending order of priority (ties alphabetically by id); at the end, the number with priority ≥ 20: «Darhol tuzatish: k».">
   <script type="text/plain" class="kod">
 n = int(input())
 Z = []
@@ -803,21 +803,21 @@ for i, c, k in Z:
         d += 1
 print("Darhol tuzatish:", d)
   </script></div>
-  <div class="callout note"><span class="ct">Discussion of</span><p>CVE-A (9.8 CRITICAL) is not first on the list: it's on a marketing site (critical 1) and CVE-B (7.5) is in an account database.</p></div>
+  <div class="callout note"><span class="ct">Discussion</span><p>CVE-A (9.8 — CRITICAL) is not first in the list: it is on the marketing website (criticality 1). CVE-B (7.5), however, is in the accounts database. In practice one more factor is added to prioritisation: whether the vulnerability is being actively exploited right now (for example, whether it is in CISA’s “Known Exploited Vulnerabilities” catalogue) — such vulnerabilities are fixed first.</p></div>
 
-  <div class="w-quiz" data-title="4 . Stride class"><script type="application/json">
+  <div class="w-quiz" data-title="4. STRIDE category"><script type="application/json">
   [{"q":"The attacker intercepted the next payment message and resent it 10 times.","o":["Tampering (privacy) repeated message","Spoofing","Information disclosure","Elevation of privilege"],"a":0,"e":"Xabarlar oqimining yaxlitligi buzildi; yechim — idempotentlik kaliti va imzo."},
    {"q":"The administrator has changed the client balance and is denying it, no logs.","o":["Repudiation","Denial of service","Spoofing","Tampering emas"],"a":0,"e":"No accounting append-only audit log is required."},
    {"q":"A common user has changed the role field in an API request to access admin functions.","o":["Elevation of privilege","Repudiation","DoS","Information disclosure"],"a":0,"e":"The authorization is not verified on the server side."}]
   </script></div>
 </section>
 
-<section class="sec" data-toc="Unified Security Model" data-sub="Topic 15.4">
-  <h2>Combining authentication, authorization, encryption, secure communication and monitoring mechanisms into a single security model</h2>
-  <p class="lead-p">The model is the wall: for each threat, there are layers of prevention, detection and response that complement one another.</p>
+<section class="sec" data-toc="The unified security model" data-sub="Topic 15.4">
+  <h2>To combine authentication, authorization, encryption, secure communication and monitoring mechanisms into a single security model</h2>
+  <p class="lead-p">Individual measures are bricks. The model is the wall: every threat must have layers of prevention, detection and response, and they must complement one another.</p>
 
-  <h3>Interactive: constructor of complex models</h3>
-  <p>On the left are 13 measures in five layers (vs. conditional price, million soums/month). On the right is a coverage matrix: 8 threats × 3 functions (O prevention, A detection, J response/recovery). Model <b>fully</b> It is assumed that every threat has at least one O and an A. <b>The task:</b> Assemble a complete model without going over budget and minimize residual risk.</p>
+  <h3>Interactive: comprehensive model builder</h3>
+  <p>On the left are 13 measures across five layers (hypothetical cost in brackets, million soum/month). On the right is the coverage matrix: 8 threats × 3 functions (O — prevention, A — detection, J — response/recovery). The model counts as <b>complete</b> if every threat has at least one O and one A. <b>Task:</b> assemble a complete model without exceeding the budget and minimise the residual risk.</p>
   <div class="card" id="a15-mdl">
     <style>
       #a15-mdl .a15-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
@@ -833,10 +833,10 @@ print("Darhol tuzatish:", d)
       #a15-mdl .a15-bud{font:600 .84rem var(--f-mono);color:var(--text-2);margin-bottom:6px}
     </style>
     <h4 style="margin-top:0">:ik-qalqon: SmartPay: integrated model</h4>
-    <div class="a15-bud">The budget: <b class="a15-bv">25</b> million soums / month <input type="range" min="10" max="50" value="25" class="a15-b" aria-label="Budget"></div>
+    <div class="a15-bud">Budget: <b class="a15-bv">25</b> million soum/month <input type="range" min="10" max="50" value="25" class="a15-b" aria-label="Budget"></div>
     <div class="a15-g">
       <div class="a15-ctl"></div>
-      <div><div class="table-wrap"><table><thead><tr><th>Threat</th><th>Raw materials</th><th>It</th><th>The</th><th>J is</th><th>Remaining</th></tr></thead><tbody class="a15-t"></tbody></table></div></div>
+      <div><div class="table-wrap"><table><thead><tr><th>Threat</th><th>Raw materials</th><th>It</th><th>The</th><th>J is</th><th>Residual</th></tr></thead><tbody class="a15-t"></tbody></table></div></div>
     </div>
     <div class="a15-sum" aria-live="polite"></div>
   </div>
@@ -878,13 +878,13 @@ print("Darhol tuzatish:", d)
     draw();
   })();
   </script>
-  <div class="w-trials" data-title="Experience in the constructor"><script type="application/json">
+  <div class="w-trials" data-title="Experiment in the builder"><script type="application/json">
   [{"t":"Avoid only","task":"<p>Enable only the measures provided by O: MFA, rate limit, ABAC, KMS, mTLS, segmentation, CDN, SBOM.</p>","predict":{"q":"Model to‘liqmi?","o":["None No threat has been detected","Yes All threats are resolved","Yes, but over budget","DDoS only open"],"a":0},"result":"Not entirely: Column A is all red.","why":"Oldini olish 100% bo‘lmaydi; o‘tib ketgan hujum sezilmasa, hujumchi haftalab tizimda qoladi. Monitoring (SIEM, IDS, EDR) — modelning majburiy qatlami."},
    {"t":"Minimal full model","task":"<p>Budget 25.Find the cheapest package that is O and A for each threat.</p>","predict":{"q":"What's the approximate composition?","o":["It is also possible to use MFA, ABAC, mTLS, CDN, SBOM, PAM + SIEM, IDS, EDR","Faqat SIEM","MFA and KMS only","All 13 measures"],"a":0},"result":"Masalan: MFA 3 + ABAC 3 + PAM 4 + mTLS 3 + CDN 3 + SBOM 2 + SIEM 5 + IDS 4 + EDR 4 = 31. Eng arzon to‘liq variant ham 27 turadi: segmentatsiya (4) mTLS va PAM o‘rnini, rate limit (2) esa CDN o‘rnini bosadi. Har ikkisi ham 25 ga sig‘maydi!","why":"You can't assemble a complete model in Budget 25 this is the multi-purpose problem of Action 14: either increase the budget, or agree with management which threats to accept as residual risk (risk appetite). The cheaper option also has a cost: one measure (segmentation) closes two threats if it is defeated, both threats are opened. Check each substitution in the matrix and residual risk column."}]
   </script></div>
 
   <h3>Independent tasks</h3>
-  <div class="w-py" id="py-3" data-title="5. layered protection possibilities" data-stdin="4\nWAF 0.6 0.3\nMFA 0.9 0.0\nSegmentatsiya 0.5 0.0\nEDR 0.4 0.7" data-rows="16" data-desc="Input: n, followed by n rows layer p d layer p: probability of stopping the attack, d: probability of detecting the attack (assumed to be independent). The attack must pass through all layers. Output: Probability of passing: X% (∏(1 − p), 2 rooms), Probability for detection: Y% (1 − ∏(1 − d), 2 rooms) and Strongest layer: name (largest; next if p is equal).">
+  <div class="w-py" id="py-3" data-title="5. Probabilities in a layered defence" data-stdin="4\nWAF 0.6 0.3\nMFA 0.9 0.0\nSegmentatsiya 0.5 0.0\nEDR 0.4 0.7" data-rows="16" data-desc="Input: n, then n lines «qatlam p d» — p: the probability that the layer stops the attack, d: the probability that it detects the attack (assumed independent). The attack must pass through all the layers. Output: «O‘tish ehtimoli: X%» (∏(1 − p), 2 decimal places), «Aniqlash ehtimoli: Y%» (1 − ∏(1 − d), 2 decimal places) and «Eng kuchli qatlam: nom» (the largest p; on a tie, the earlier one).">
   <script type="text/plain" class="kod">
 n = int(input())
 L = []
@@ -912,9 +912,9 @@ print(f"O‘tish ehtimoli: {otish * 100:.2f}%")
 print(f"Aniqlash ehtimoli: {(1 - korinmaslik) * 100:.2f}%")
 print("Eng kuchli qatlam:", eng[0])
   </script></div>
-  <div class="callout warn"><span class="ct">Assumption of independence</span><p>The formula assumes that the layers are independent. If two layers have a single vulnerability (e.g., both WAFs from the same manufacturer, with the same rules), they will be overcome together. Therefore, in an enhanced protection <b>of different nature</b> The layers are network, identity, application, data, people.</p></div>
+  <div class="callout warn"><span class="ct">The independence assumption</span><p>The formula treats the layers as independent. If two layers share a weakness (for example, both WAFs come from the same vendor with the same rules), they are defeated together. That is why defence in depth uses layers <b>of different kinds</b>: network, identity, application, data, people.</p></div>
 
-  <div class="w-py" id="py-4" data-title="6 . Check the matrix of the slurry" data-stdin="phishing ransomware ddos idor\n5\nMFA O phishing\nSIEM A phishing,ransomware,idor\nCDN O ddos\nZaxira J ransomware,ddos\nABAC O idor" data-rows="18" data-desc="Row 1: threats. Then n and n rows chora function threat1,threat2,... (function: O prevention, A detection, J response). For each threat (in the input order) subtract threat: O=k A=k J=k and if there is a deficiency add next to it <- no O and/or <- no A (O check first). Finally Model complete or Model incomplete: There are a lot of flaws.">
+  <div class="w-py" id="py-4" data-title="6. Checking the coverage matrix" data-stdin="phishing ransomware ddos idor\n5\nMFA O phishing\nSIEM A phishing,ransomware,idor\nCDN O ddos\nZaxira J ransomware,ddos\nABAC O idor" data-rows="18" data-desc="Line 1: the threats. Then n and n lines «chora funksiya tahdid1,tahdid2,…» (funksiya: O — prevention, A — detection, J — response). For each threat (in input order) print «tahdid: O=k A=k J=k» and, if something is lacking, append « <- O yo‘q» and/or « <- A yo‘q» (the O check comes first). At the end print «Model to‘liq» or «Model to‘liq emas: m ta kamchilik».">
   <script type="text/plain" class="kod">
 tahdidlar = input().split()
 n = int(input())
@@ -947,26 +947,26 @@ print("Model to‘liq" if kam == 0 else f"Model to‘liq emas: {kam} ta kamchili
   </script></div>
 </section>
 
-<section class="sec" data-toc="Assessment of efficiency" data-sub="Subject 15.5 .">
-  <h2>Evaluation of the effectiveness of the developed complex cybersecurity model and identification of ways to improve it</h2>
-  <p class="lead-p">The model may look pretty on paper, but the real test is in the numbers: how quickly we detect incidents, how quickly we address them, how much of a risk has been reduced and whether it's worth the investment.</p>
+<section class="sec" data-toc="Evaluating effectiveness" data-sub="Topic 15.5">
+  <h2>To evaluate the effectiveness of the comprehensive cybersecurity model developed and to define ways of improving it</h2>
+  <p class="lead-p">A model may look fine on paper. The real test is in the numbers: how fast we notice incidents, how fast we remediate them, how much the risk has fallen and whether the investment paid off.</p>
 
-  <h3>Sample assignment. dashboard</h3>
-  <div class="table-wrap"><div class="cap">Table 15.4 . KPIs and targets (conditional)</div>
-  <table><thead><tr><th>Indicator</th><th>What it measures</th><th>Target (sample)</th></tr></thead><tbody>
-    <tr><td>MTTD</td><td>Detection rate (layer of the monitor)</td><td>for critical events &lt; 60 minutes</td></tr>
-    <tr><td>MTTR</td><td>Response and recovery rates</td><td>&lt; 4 hours (compatible with RTO in SLA)</td></tr>
-    <tr><td>Coverage of MFA</td><td>Completeness of the authentication layer</td><td>100% (both service and admin accounts)</td></tr>
-    <tr><td>Duration of critical patches</td><td>Manage vulnerabilities</td><td>critical within 7 days</td></tr>
-    <tr><td>Completeness of the Qamrov matrix</td><td>Integrity of model</td><td>O and A at each threat</td></tr>
-    <tr><td>Residual risk reduction and ROSI</td><td>Economic efficiency and</td><td>ROSI &gt; 0</td></tr>
+  <h3>Sample task. Indicator dashboard</h3>
+  <div class="table-wrap"><div class="cap">Table 15.4. Effectiveness indicators (KPIs) and targets (hypothetical)</div>
+  <table><thead><tr><th>Characteristic</th><th>What it measures</th><th>Target (sample)</th></tr></thead><tbody>
+    <tr><td>MTTD</td><td>Speed of detection (monitoring layer)</td><td>for critical incidents &lt; 60 minutes</td></tr>
+    <tr><td>MTTR</td><td>Speed of response and recovery</td><td>&lt; 4 hours (consistent with the RTO in the SLA)</td></tr>
+    <tr><td>MFA coverage</td><td>Completeness of the authentication layer</td><td>100% (including service and admin accounts)</td></tr>
+    <tr><td>Deadline for critical patches</td><td>Vulnerability management</td><td>critical — within 7 days</td></tr>
+    <tr><td>Completeness of the coverage matrix</td><td>Integrity of the model as a whole</td><td>O and A for every threat</td></tr>
+    <tr><td>Residual risk reduction and ROSI</td><td>Economic efficiency</td><td>ROSI &gt; 0</td></tr>
   </tbody></table></div>
-  <div class="w-order" data-title="The development cycle (PDCA)" data-desc="Describe the stages of model refinement."><script type="application/json">
+  <div class="w-order" data-title="The improvement cycle (PDCA)" data-desc="Put the stages of improving the model in order."><script type="application/json">
   ["Planning: identifying assets, risks and targeted KPIs","Performance: Implementation of measures and connection of monitoring","Tekshirish: MTTD, MTTR, qamrov, qoldiq xavfni o‘lchash; pentest va mashg‘ulotlar","Refinement: change of measures on deficiencies and update of model"]
   </script></div>
 
   <h3>Independent tasks</h3>
-  <div class="w-py" id="py-5" data-title="7 . DTT and RTD" data-stdin="60 240\n4\nH1 0 30 200\nH2 100 220 400\nH3 50 70 150\nH4 10 40 400" data-rows="18" data-desc="Row 1: MTTD and MTTR targets (minutes). Then row n and n id start identifying elimination (minutes). For each event, id: identify=a, answer=r and if the target is exceeded sideways [MTTD] and/or [MTTR]. Then MTTD: x minutes, MTTR: y minutes (1 room) and Matched to goal: k/n (events in which both goals were met).">
+  <div class="w-py" id="py-5" data-title="7. MTTD and MTTR" data-stdin="60 240\n4\nH1 0 30 200\nH2 100 220 400\nH3 50 70 150\nH4 10 40 400" data-rows="18" data-desc="Line 1: the MTTD and MTTR targets (minutes). Then n and n lines «id boshlanish aniqlash bartaraf» (minutes). For each incident print «id: aniqlash=a, javob=r», appending « [MTTD]» and/or « [MTTR]» if the target is exceeded. Then «MTTD: x daq», «MTTR: y daq» (1 decimal place) and «Maqsadga mos: k/n» (incidents that met both targets).">
   <script type="text/plain" class="kod">
 mt, mr = map(int, input().split())
 n = int(input())
@@ -997,7 +997,7 @@ print(f"MTTR: {sr / n:.1f} daq")
 print(f"Maqsadga mos: {mos}/{n}")
   </script></div>
 
-  <div class="w-py" id="py-6" data-title="8 . ROSI Calculator is" data-stdin="3\nSIEM 200 120 60\nMFA 150 30 25\nWAF 40 35 20" data-rows="16" data-desc="Input: n, followed by n rows chora ALE_oldin ALE_keyin price (million soums/year). ROSI = (ALE_oldin − ALE_keyin − price) /price. For each measure chora: ROSI = x (2 rooms), with positive side (white), otherwise (black). Finally the measure with highest ROSI: In the first row: name (no measure is justified unless the maximum ROSI is also positive)">
+  <div class="w-py" id="py-6" data-title="8. ROSI calculator" data-stdin="3\nSIEM 200 120 60\nMFA 150 30 25\nWAF 40 35 20" data-rows="16" data-desc="Input: n, then n lines «chora ALE_oldin ALE_keyin narx» (million soum/year). ROSI = (ALE_oldin − ALE_keyin − narx) / narx. For each measure print «chora: ROSI = x» (2 decimal places), appending « (oqlaydi)» if it is positive, otherwise « (oqlamaydi)». At the end, the measure with the highest ROSI: «Birinchi navbatda: nom» (if even the highest ROSI is not positive, «Hech bir chora o‘zini oqlamaydi»).">
   <script type="text/plain" class="kod">
 n = int(input())
 R = []
@@ -1023,34 +1023,34 @@ if eng[1] > 0:
 else:
     print("Hech bir chora o‘zini oqlamaydi")
   </script></div>
-  <div class="callout tip"><span class="ct">Routes of improvement</span><p>Typical decisions based on evaluation results are: MTTD high → SIEM correlation rules and increased distributed processing power (Boss level), MTTR high → automatic response (SOAR) and recovery exercises; ROSI negative measures → revision or cheaper alternative; blank cell in coverage → formal acceptance of a new measure or residual risk.</p></div>
+  <div class="callout tip"><span class="ct">Ways to improve</span><p>Typical decisions based on the evaluation results: high MTTD → SIEM correlation rules and more distributed processing capacity (Boss level); high MTTR → automated response (SOAR) and recovery drills; measures with negative ROSI → review them or find a cheaper alternative; an empty cell in the coverage → a new measure, or formal acceptance of the residual risk.</p></div>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Write the model as a list of measures</td><td>It is not clear which threats are open</td><td>The identity × function scope matrix</td></tr>
-    <tr><td>Only the CVSS correction procedure</td><td>A critical vulnerability on a less-important server takes time, while an important asset waits</td><td>CVSS × critical of the asset × operational status</td></tr>
-    <tr><td>Treating the layers as independent, but identical tools</td><td>Prospects overly optimistic</td><td>Layers of different nature</td></tr>
-    <tr><td>Delay the monitoring</td><td>MTTD is measured monthly</td><td>From the first day of SIEM/IDS/EDR model</td></tr>
-    <tr><td>Do not measure KPIs</td><td>Nobody knows if the model is effective</td><td>MTTD, MTTR, coverage, ROSI regular reporting</td></tr>
-    <tr><td>View as a one-time project</td><td>New threats and components are left out of the model</td><td>PDCA: reviewed quarterly</td></tr>
+    <tr><td>Writing the model as a list of measures</td><td>You cannot see which threat remains uncovered</td><td>A threat × function coverage matrix</td></tr>
+    <tr><td>Fixing in order of CVSS alone</td><td>Time goes on a critical vulnerability on an unimportant server while an important asset waits</td><td>CVSS × asset criticality × exploitation status</td></tr>
+    <tr><td>Treating layers as independent although they use the same tools</td><td>The probabilities are far too optimistic</td><td>Layers of different kinds</td></tr>
+    <tr><td>Leaving monitoring until last</td><td>MTTD is measured in months</td><td>SIEM/IDS/EDR from the model’s first day</td></tr>
+    <tr><td>Not measuring KPIs</td><td>Whether the model is effective, nobody knows</td><td>MTTD, MTTR, coverage, ROSI — regular reporting</td></tr>
+    <tr><td>Treating it as a one-off project</td><td>New threats and components remain outside the model</td><td>PDCA: a review every quarter</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: attack chain correlator for distributed SIEM</h3>
-    <p>What is SmartPay <b>K</b> Each of the SIEM nodes receives its own data center logs. A single attack leaves a trail in multiple hubs: phishing message on an email server, access on a VPN, sideways traffic on an internal network, output at the border. Input: K, then m and m rows for each node <code>time host stage</code> This is the first step in phishing, login, lateral and exfil. <span class="xp">+ 80 of XP</span></p>
+    <h3>Boss level: an attack chain correlator for a distributed SIEM</h3>
+    <p>Each of SmartPay’s <b>K</b> SIEM nodes receives the logs of its own data centre. A single attack leaves traces in different centres: the phishing email on the mail server, the login on the VPN, lateral movement on the internal network, data exfiltration at the perimeter. Input: K, then for each node m and m lines <code>vaqt host bosqich</code> (bosqich: phish, login, lateral, exfil). <span class="xp">+80 XP</span></p>
     <ul>
-      <li><b>The map</b> (each node separately, parallel): groups its records by host. <code>tugun i: m yozuv, h host</code>.</li>
-      <li><b>Reduce:</b> Combine the results of all nodes by host and sort each host event in time.</li>
-      <li>If phish → login → lateral → exfil stages occur in the host in this order (in chronological order, with other events possible in between): <code>HUJUM ZANJIRI: host (t1 -> t4)</code>, t1 first stage, t4 exfil time (earliest complete chain).</li>
-      <li>If the chain is not complete, but at least 2 steps match in order: <code>OGOH: host k/4</code> (k the most matching steps in a sequence).</li>
-      <li>Hosts are in alphabetical order; if nothing is found <code>Tahdid zanjirlari topilmadi</code>.</li>
+      <li><b>Map</b> (each node separately, in parallel): groups its own records by host. Output: <code>tugun i: m yozuv, h host</code>.</li>
+      <li><b>Reduce:</b> merge the results of all nodes by host and sort each host’s events by time.</li>
+      <li>If on a host the stages phish → login → lateral → exfil occur in this order (by time; other events may come in between): <code>HUJUM ZANJIRI: host (t1 -> t4)</code>, where t1 is the time of the first stage and t4 the time of exfil (the earliest complete chain).</li>
+      <li>If there is no complete chain but at least 2 stages match in order: <code>OGOH: host k/4</code> (k is the largest number of stages matched consecutively).</li>
+      <li>Hosts in alphabetical order; if nothing is found — <code>Tahdid zanjirlari topilmadi</code>.</li>
     </ul>
-    <div class="w-py" id="py-7" data-title="The parallel kill-chain correlator" data-stdin="3\n3\n10 ws-07 phish\n12 ws-11 phish\n95 ws-07 exfil\n2\n30 ws-07 login\n31 ws-11 login\n2\n50 ws-07 lateral\n60 db-01 lateral" data-rows="28">
+    <div class="w-py" id="py-7" data-title="Parallel kill-chain correlator" data-stdin="3\n3\n10 ws-07 phish\n12 ws-11 phish\n95 ws-07 exfil\n2\n30 ws-07 login\n31 ws-11 login\n2\n50 ws-07 lateral\n60 db-01 lateral" data-rows="28">
     <script type="text/plain" class="kod">
 K = int(input())
 tugunlar = []
@@ -1107,7 +1107,7 @@ for host in sorted(hammasi):
 if not topildi:
     print("Tahdid zanjirlari topilmadi")
     </script></div>
-    <p><b>The discussion:</b> no node separately sees the complete chain itself The four steps of ws-07 are spread over three different SIEM nodes. Therefore, in distributed SIEM a reduce (correlation) step is required. In real systems this works in streaming mode: events are routed to one worker by host key. If the clocks are not synchronized (lecture 8), the sequence may be broken and the chain cannot be found. How do you account for this? Does greedy early search work correctly in all cases (analyze test 4)?</p>
+    <p><b>Discussion:</b> no single node sees the complete chain on its own — the four stages of ws-07 are spread across three different SIEM nodes. That is why a reduce (correlation) stage is essential in a distributed SIEM. In real systems this runs in streaming mode: events are routed to one worker by host key. If clocks are not synchronised (Lecture 8), the sequence may be broken and the chain may go undetected — how would you take that into account? Does the greedy “earliest match” search work correctly in all cases (analyse Test 4)?</p>
   </div>
 </section>
 
@@ -1125,43 +1125,43 @@ if not topildi:
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What are the stages of a complex cybersecurity model?</summary><p>Assets and requirements → threat, vulnerability, risk → measures (authentication, authorization, encryption, communication) → monitoring → assessment (KPI) → improvement (PDCA).</p></details>
-    <details class="qa"><summary>What information should be included in an asset inventory?</summary><p>The name of the asset, its owner, location (which node/DC), C/I/A requirements, criticality, dependencies.</p></details>
-    <details class="qa"><summary>In addition to the CVSS, what factors are taken into account in prioritizing vulnerabilities?</summary><p>Active criticism, openness to the Internet, active exploitation, compensatory measures.</p></details>
-    <details class="qa"><summary>How is the molten matrix formed, and what does it show?</summary><p>Rows threats, columns prevention, detection, response; cells measures.</p></details>
-    <details class="qa"><summary>How are the probabilities of passing and detection in a layered protection calculated, based on what assumption?</summary><p>Transition ∏(1 − pi), determination 1 − ∏(1 − di); the assumption that the layers are independent.</p></details>
-    <details class="qa"><summary>What do MTTD and MTTR measure, and how can they be reduced?</summary><p>Detection and response rate; MTTD with monitoring coverage, correlation, and parallel processing; MTTR with automation (SOAR), recovery plan, and training.</p></details>
-    <details class="qa"><summary>What is the ROSI and when will it be implemented with a negative ROSI?</summary><p>(ALE_oldin − ALE_keyin − price) /price; when required by law or contract.</p></details>
-    <details class="qa"><summary>How does the detection of an attack chain parallel in distributed SIEM?</summary><p>Each node processes its own logs independently (map), combining by host and checking sequence reduce; in streaming systems, segmenting by host key.</p></details>
+    <details class="qa"><summary>What stages does a comprehensive cybersecurity model consist of?</summary><p>Assets and requirements → threats, vulnerabilities, risks → measures (authentication, authorization, encryption, communication) → monitoring → evaluation (KPIs) → improvement (PDCA).</p></details>
+    <details class="qa"><summary>What information should an asset inventory contain?</summary><p>Asset name, owner, location (which node/DC), C/I/A requirements, criticality, dependencies.</p></details>
+    <details class="qa"><summary>Besides CVSS, what is taken into account when prioritising vulnerabilities?</summary><p>Asset criticality, exposure to the Internet, active exploitation, compensating measures.</p></details>
+    <details class="qa"><summary>How is a coverage matrix built, and what does it show?</summary><p>Rows are threats, columns are prevention, detection and response; the cells hold the measures. Empty cells show the gaps in the model.</p></details>
+    <details class="qa"><summary>How are the probabilities of penetration and detection calculated in a layered defence, and what assumption do they rest on?</summary><p>Penetration ∏(1 − pᵢ), detection 1 − ∏(1 − dᵢ); the assumption that the layers are independent.</p></details>
+    <details class="qa"><summary>What do MTTD and MTTR measure, and how can they be reduced?</summary><p>The speed of detection and response; MTTD — through monitoring coverage, correlation and parallel processing; MTTR — through automation (SOAR), a recovery plan and drills.</p></details>
+    <details class="qa"><summary>How is ROSI calculated, and when is a measure introduced even with a negative ROSI?</summary><p>(ALE_oldin − ALE_keyin − narx)/narx; when there is a legal or contractual requirement.</p></details>
+    <details class="qa"><summary>How is attack chain detection in a distributed SIEM parallelised?</summary><p>Each node processes its own logs independently (map); merging by host and checking the sequence is reduce; streaming systems partition by host key.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program (8 hours): <b>Parallel computing in information security: IDS/IPS, SIEM and network monitoring</b>.</p>
-  <p>Perform as a final project: (1) an asset inventory and criticality classification for the distributed system of your choice; (2) a list of STRIDE-based threats and CVSS × critical priority vulnerabilities; (3) a five-layer (authentication, authorization, encryption, communication, monitoring) model and coverage matrix. (4) the objectives of SDG , RTD and ROSI; (5) <b>the monitoring part:</b> Based on where you put the IDS/IPS and SIEM nodes, how you segment the flow of logs in parallel (key-wise segmentation, stream processing, correlation rules), and how conductivity increases as the number of nodes increases (by Amdal's or Gustafson's law).</p>
-  <div class="w-variant" data-title="Individual assignment: the final project object"><script type="application/json">
+  <p>Independent study topic from the course syllabus (8 hours): <b>“Parallel computing in information security: IDS/IPS, SIEM and network monitoring”</b>.</p>
+  <p>Complete the following as your final project, for the distributed system in your variant: (1) an asset inventory and criticality classification; (2) a list of STRIDE-based threats and of vulnerabilities prioritised by CVSS × criticality; (3) a five-layer model (authentication, authorization, encryption, communication, monitoring) and a coverage matrix; (4) MTTD, MTTR and ROSI targets; (5) <b>monitoring part:</b> justify where you will place the IDS/IPS and SIEM nodes, how you will split the log stream and process it in parallel (partitioning by key, stream processing, correlation rules) and how throughput will grow as the number of nodes increases (using Amdahl’s or Gustafson’s law). Adapt the Boss level program to your own scenario.</p>
+  <div class="w-variant" data-title="Individual assignment: the final project system"><script type="application/json">
   ["Mobile banking and its microservices","Unified medical system of the city hospital network","University: LMS, exam, academic cluster and library","Electronic commerce marketplace","Unified portal of state services","Taxi and delivery platform","Telecom operator billing and network monitoring","Energy company (billing, smart meters and SCADA reporting)","Logistics and customs electronic system","Online training and certification platform","Airline reservation and check-in system","Smart city video surveillance and transport system"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Inventory of assets, requirements and criticality</td><td>1</td></tr>
-    <tr><td>Analysis of threats, vulnerabilities and risks, prioritization</td><td>1</td></tr>
-    <tr><td>Single-layer model and full coverage matrix</td><td>1,5</td></tr>
-    <tr><td>KPI, ROSI and parallel monitoring architecture are based; custom software runs</td><td>1,5</td></tr>
+    <tr><td>Asset inventory, requirements and criticality</td><td>1</td></tr>
+    <tr><td>Analysis and prioritisation of threats, vulnerabilities and risks</td><td>1</td></tr>
+    <tr><td>A unified layered model and a complete coverage matrix</td><td>1,5</td></tr>
+    <tr><td>KPIs, ROSI and the parallel monitoring architecture are justified; the adapted program works</td><td>1,5</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>The Inventory</b>Assets, ownership, location and the CIA's requirements are the foundation of the model.</div>
-    <div><b>Priority is</b>The CVSS × the active criticality (+ operating state) determines the correction order.</div>
-    <div><b>Single model</b>Each threat is examined in a prevention + detection (+ response) coverage matrix.</div>
-    <div><b>Layers</b>Transition ∏(1 − p), determination 1 − ∏(1 − d); the layers may be of different natures.</div>
-    <div><b>Scaling</b>MTTD, MTTR, coverage, residual risk, ROSI the numbers of efficiency in the model.</div>
-    <div><b>Improved</b>PDCA: The model is a continuous process, not a one-time document.</div>
-    <div><b>Parallel to SIEM</b>The logs run in parallel; the correlation reduces to a distributed attack chain.</div>
+    <div><b>Inventory</b>Assets, owners, location and CIA requirements are the foundation of the model.</div>
+    <div><b>Priority</b>CVSS × asset criticality (+ exploitation status) determines the order of fixing.</div>
+    <div><b>A unified model</b>Prevention + detection (+ response) for every threat — checked in the coverage matrix.</div>
+    <div><b>Layers</b>Penetration ∏(1 − p), detection 1 − ∏(1 − d); make the layers different in kind.</div>
+    <div><b>Measurement</b>MTTD, MTTR, coverage, residual risk, ROSI are the numbers of model effectiveness.</div>
+    <div><b>Improvement</b>PDCA: the model is an ongoing process, not a one-off document.</div>
+    <div><b>Parallel SIEM</b>Nodes process logs in parallel; correlation (reduce) uncovers a distributed attack chain.</div>
   </div>
 </section>
 <section class="final" id="natija">

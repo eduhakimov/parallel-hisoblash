@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "pth", "title": "Ensuring data integrity in a blockchain and analyzing transactions. Analyzing the blocks and transactions in a blockchain. Verifying data integrity with a cryptographic hash. Detecting how the hash value changes when a transaction is modified. Practically evaluating the immutability of data and the integrity of transactions in a blockchain", "lead": "Today you are a blockchain auditor. You will analyse the transactions in a block, recalculate balances to catch double spending, check integrity using transaction identifiers and Merkle proofs, see with your own eyes how almost half of the hash bits “flip” when a single letter changes, and find an altered transaction among millions of records in a few comparisons. In the boss level you compute the Merkle root in parallel with several workers.", "duration": "2 academic hours (80 minutes)", "goals": ["You can analyze block transactions by volume, commission and balances to identify double spending and repeat transactions.", "You can recalculate the transaction identifier (txid) by hashing it and finding the corrupted records.", "You can verify Merkle's proof and prove that the transaction is in a block without having to download the entire block.", "you can measure the hash effect in bits and explain how sensitive a hash is to change", "You can compare two Merkle trees and find the change in transaction log2n", "You can estimate the cost of breaking a chain by hashing and time, and then you can calculate the roots of Merkle in parallel."], "plan": ["Ensuring data integrity and analyzing transactions on the blockchain", "Analysis of blocks and transactions in the blockchain", "Verify data integrity using cryptographic hash", "Determining the change in hash value when a transaction is modified", "Practical assessment of data integrity and transaction integrity on the blockchain"], "file": "08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A08", "kind": "amaliy", "num": 8, "prog": "pth", "title": "Ensuring data integrity in a blockchain and analyzing transactions. Analyzing the blocks and transactions in a blockchain. Verifying data integrity with a cryptographic hash. Detecting how the hash value changes when a transaction is modified. Practically evaluating the immutability of data and the integrity of transactions in a blockchain", "lead": "Today you are a blockchain auditor. You will analyse the transactions in a block, recalculate balances to catch double spending, check integrity using transaction identifiers and Merkle proofs, see with your own eyes how almost half of the hash bits “flip” when a single letter changes, and find an altered transaction among millions of records in a few comparisons. In the boss level you compute the Merkle root in parallel with several workers.", "duration": "2 academic hours (80 minutes)", "goals": ["analyse a block’s transactions by volume, fees and balances and detect double spending and duplicate transactions", "recompute the transaction identifier (txid) with a hash and find corrupted records", "verify a Merkle proof and prove that a transaction is in a block without downloading the whole block", "measure the avalanche effect at the bit level and explain the hash’s sensitivity to change", "compare two Merkle trees and find the changed transaction in log₂n steps", "estimate the cost of breaking a chain in hashes and time and compute the Merkle root in parallel"], "plan": ["Ensuring data integrity in blockchain and analysing transactions", "Analysing the blocks and transactions in a blockchain", "Checking data integrity with a cryptographic hash", "Determining how the hash value changes when a transaction is modified", "Practical evaluation of data immutability and transaction integrity in blockchain"], "file": "08_Blokcheynda_malumotlar_yaxlitligini_taminlash_va_tranzaksiyal.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">08</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can analyze block transactions by volume, commission and balances to identify double spending and repeat transactions.</li><li>You can recalculate the transaction identifier (txid) by hashing it and finding the corrupted records.</li><li>You can verify Merkle's proof and prove that the transaction is in a block without having to download the entire block.</li><li>you can measure the hash effect in bits and explain how sensitive a hash is to change</li><li>You can compare two Merkle trees and find the change in transaction log2n</li><li>You can estimate the cost of breaking a chain by hashing and time, and then you can calculate the roots of Merkle in parallel.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Ensuring data integrity and analyzing transactions on the blockchain</li><li>Analysis of blocks and transactions in the blockchain</li><li>Verify data integrity using cryptographic hash</li><li>Determining the change in hash value when a transaction is modified</li><li>Practical assessment of data integrity and transaction integrity on the blockchain</li></ol></div></div><div class="pyto"><p>The rule of the auditor: <b>Don't believe anything without a word, recalculate everything</b>. the origin, the equilibrium, the Merkle root Write suspicious until your calculated value matches the stored value.</p></div></section>
-<div class="hook"><b class="q">How quickly can we detect one fake post in a million?</b><p>The auditor was given two copies of the ledger, one from a bank and one from a branch. They have different Merkle roots -- so there's at least one transaction that has changed somewhere. So instead of comparing a million records one by one, if you were to go downhill along the Merkle tree, you would get about <b>20 units</b> Today, we're going to write this and other integral methods by hand.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>analyse a block’s transactions by volume, fees and balances and detect double spending and duplicate transactions</li><li>recompute the transaction identifier (txid) with a hash and find corrupted records</li><li>verify a Merkle proof and prove that a transaction is in a block without downloading the whole block</li><li>measure the avalanche effect at the bit level and explain the hash’s sensitivity to change</li><li>compare two Merkle trees and find the changed transaction in log₂n steps</li><li>estimate the cost of breaking a chain in hashes and time and compute the Merkle root in parallel</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Ensuring data integrity in blockchain and analysing transactions</li><li>Analysing the blocks and transactions in a blockchain</li><li>Checking data integrity with a cryptographic hash</li><li>Determining how the hash value changes when a transaction is modified</li><li>Practical evaluation of data immutability and transaction integrity in blockchain</li></ol></div></div><div class="pyto"><p>The auditor’s rule: <b>trust nothing blindly, recompute everything</b>. txid, balance, Merkle root: a record is “suspicious” until the value you computed yourself matches the stored one.</p></div></section>
+<div class="hook"><b class="q">How can you quickly find one fake record among a million?</b><p>The auditor was given two copies of the registry: the bank’s and the branch’s. Their Merkle roots differ, so somewhere one transaction has changed. Instead of comparing a million records one by one, if you go down the Merkle tree from top to bottom, about <b>20</b> comparisons are enough (2²⁰ ≈ 1 million). Today we write this and other integrity methods by hand.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -662,22 +662,22 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Theory notes" data-sub="Topic 8.1">
-  <h2>Ensuring data integrity and analyzing transactions on the blockchain</h2>
-  <p class="lead-p">In practice 7, we built a chain of blocks and tested it at the block level. <b>of the</b> We're going to go into transactions.</p>
-  <div class="table-wrap"><div class="cap">Table 8.1 - Layers of conductivity</div>
-  <table><thead><tr><th>Layer</th><th>What it protects</th><th>Determines what</th></tr></thead><tbody>
-    <tr><td>Transaction</td><td>txid = H ((content), digital signature</td><td>The amount, recipient or sender has changed; the sender is false</td></tr>
-    <tr><td>Block composition</td><td>Merckle root in the header</td><td>Transaction added, deleted or replaced</td></tr>
-    <tr><td>PSU</td><td>Header hash + PoW</td><td>Whether header fields have changed</td></tr>
-    <tr><td>Chain</td><td>Previous block cache</td><td>Any changes in the history</td></tr>
-    <tr><td>Network</td><td>Consensus, multiple copies</td><td>Alternate date in one node</td></tr>
+  <h2>Ensuring data integrity in blockchain and analysing transactions</h2>
+  <p class="lead-p">In Practical class 7 we built a chain of blocks and checked it at the block level. Today we go one level down, to the transactions <b>inside</b> a block.</p>
+  <div class="table-wrap"><div class="cap">Table 8.1. Layers of integrity</div>
+  <table><thead><tr><th>Layer</th><th>How it is protected</th><th>What it detects</th></tr></thead><tbody>
+    <tr><td>Transaction</td><td>txid = H(content), digital signature</td><td>Changes of amount, recipient or sender; a fake sender</td></tr>
+    <tr><td>Block contents</td><td>Merkle root in the header</td><td>A transaction added, removed or reordered</td></tr>
+    <tr><td>PSU</td><td>Header hash + PoW</td><td>Changes of header fields</td></tr>
+    <tr><td>Chain</td><td>Previous block hash</td><td>Any change in history</td></tr>
+    <tr><td>Network</td><td>Consensus, many copies</td><td>An “alternative history” on one node</td></tr>
   </tbody></table></div>
-  <div class="table-wrap"><div class="cap">Table 8.2: Formats in the classroom</div>
+  <div class="table-wrap"><div class="cap">Table 8.2. Formats used in the lesson</div>
   <table><thead><tr><th>Object</th><th>Format</th></tr></thead><tbody>
-    <tr><td>Transaction row</td><td><code>txid kim kimga summa [komissiya|nonce]</code></td></tr>
-    <tr><td>txid</td><td>The first 16 characters of SHA-256 (kim cyakoraga , kikirimo, kikirimo, kikiraba)</td></tr>
-    <tr><td>Leaf of Merkle</td><td>H(tx text), the pair is: H ((left_hex + right_hex)</td></tr>
-    <tr><td>The Merkle proof step</td><td><code>L neighbour</code> — the neighbour is on the left: H(neighbour + current); <code>R neighbour</code> — on the right: H(current + neighbour)</td></tr>
+    <tr><td>Transaction string</td><td><code>txid kim kimga summa [komissiya|nonce]</code></td></tr>
+    <tr><td>txid</td><td>The first 16 characters of SHA-256(«kim|kimga|summa|nonce»)</td></tr>
+    <tr><td>Merkle leaf</td><td>H(tx text), pair: H(left_hex + right_hex)</td></tr>
+    <tr><td>Merkle proof step</td><td><code>L neighbour</code> — the neighbour is on the left: H(neighbour + current); <code>R neighbour</code> — on the right: H(current + neighbour)</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"For a block with 1024 transactions, the Merkle proof is made up of 10 hashes.","a":true,"e":"log₂1024 = 10."},
@@ -687,20 +687,20 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Blocks and Transactions" data-sub="Topic 8.2">
-  <h2>Analysis of blocks and transactions in the blockchain</h2>
-  <p class="lead-p">Block explorer sites analyze blocks exactly like this: number of transactions, total volume, commissions, largest transfers and balances.</p>
-  <h3>Sample assignment. composition of the block</h3>
+<section class="sec" data-toc="Blocks and transactions" data-sub="Topic 8.2">
+  <h2>Analysing the blocks and transactions in a blockchain</h2>
+  <p class="lead-p">Block explorer websites analyse blocks in exactly this way: number of transactions, total volume, fees, largest transfers and balances.</p>
+  <h3>Worked task. Block contents</h3>
   <pre class="code"><span class="code-cap">Block #1042 (hypothetical)</span>t1 Ali  Vali 500 2
 t2 Vali Gul  120 1
 t3 Gul  Sami 900 3
 t4 Sami Ali   50 1      <span class="tc"># txid kim kimga summa komissiya</span></pre>
   <ol class="steps">
-    <li><div class="st-title">Separate rows</div><p><code>input().split()</code> gives 5 fields; convert the amount and fee to <code>int</code>.</p></li>
-    <li><div class="st-title">Aggregates are</div><p>Volume = sum of the amounts (1570), commission = 7 it belongs to the excavator (validator).</p></li>
-    <li><div class="st-title">Anomalies are</div><p>Maximum overdraft (t3, 900), same expense, negative sum, spending more than the balance The auditor's first questions.</p></li>
+    <li><div class="st-title">Parsing the lines</div><p><code>input().split()</code> gives 5 fields; convert the amount and fee to <code>int</code>.</p></li>
+    <li><div class="st-title">Aggregates</div><p>Volume = sum of amounts (1570), fee = 7, which goes to the miner (validator).</p></li>
+    <li><div class="st-title">Anomalies</div><p>The largest transfer (t3, 900), identical txid, a negative amount, spending more than the balance: the auditor’s first questions.</p></li>
   </ol>
-  <div class="w-py" id="py-1" data-title="1 . Block statistics" data-stdin="4\nt1 Ali Vali 500 2\nt2 Vali Gul 120 1\nt3 Gul Sami 900 3\nt4 Sami Ali 50 1" data-rows="12" data-desc="Input: n and n row thid who to whom sum commission. Transactions: n, Volume: S, Commission: F, Largest: txid sum (the first occurrence if equal).">
+  <div class="w-py" id="py-1" data-title="1. Block statistics" data-stdin="4\nt1 Ali Vali 500 2\nt2 Vali Gul 120 1\nt3 Gul Sami 900 3\nt4 Sami Ali 50 1" data-rows="12" data-desc="Input: n and n lines “txid kim kimga summa komissiya”. Print “Tranzaksiyalar: n”, “Hajm: S”, “Komissiya: F”, “Eng katta: txid summa” (on a tie, the first one encountered).">
   <script type="text/plain" class="kod">
 n = int(input())
 hajm = 0
@@ -729,12 +729,12 @@ print("Komissiya:", komissiya)
 print("Eng katta:", eng[1], eng[0])
   </script></div>
 
-  <div class="w-trials" data-title="Test work: balance analysis is carried out"><script type="application/json">
+  <div class="w-trials" data-title="Test runs: balance analysis"><script type="application/json">
   [{"t":"Tartib muhim","task":"<p>Initial balance: Governor 200. sequence is t1 Governor→Governor 300, and t2 Governor→Council 600.</p>","predict":{"q":"t2 qabul qilinadimi?","o":["No, Vali has 500.","Ha","Faqat qisman — 500","t1 bekor qilinadi"],"a":0},"result":"t2 rad etiladi: 200 + 300 = 500 &lt; 600.","why":"The balance is calculated in the order of transactions. If the order is different (before t2), then the result is also different so consensus agrees on the order."},
    {"t":"Takroriy txid","task":"<p>The same t1 came a second time.</p>","predict":{"q":"What should be done?","o":["Discard this is a replay or double spend","Accept if funds are available","Cancel the first","Summani ikkilantirish"],"a":0},"result":"RAD: repeated chid.","why":"A transaction can only be executed once, and in Ethereum this is done by a token called the Expenditure of Outputs (ETO)."}]
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="2 . Validator of the balance (double spending)" data-stdin="3\nAli 1000\nVali 200\nGul 0\n5\nt1 Ali Vali 300\nt2 Vali Gul 600\nt3 Ali Gul 700\nt1 Ali Vali 300\nt4 Vali Gul 500" data-rows="18" data-desc="Input: m and m row num balance; n and n rows txid who to whom sum. Orderly: if the amount was previously accepted txid RAD: repeat payment; if the balance is less than the amount txid Rad: insufficient funds; otherwise update balances txid OK. Finally, alphabetically by name all balances num balance.">
+  <div class="w-py" id="py-2" data-title="2. Balance validator (double spending)" data-stdin="3\nAli 1000\nVali 200\nGul 0\n5\nt1 Ali Vali 300\nt2 Vali Gul 600\nt3 Ali Gul 700\nt1 Ali Vali 300\nt4 Vali Gul 500" data-rows="18" data-desc="Input: m and m lines “nom balans”; n and n lines “txid kim kimga summa”. In order: if the txid has already been accepted, “txid RAD: takroriy txid”; if the sender’s balance is less than the amount, “txid RAD: mablag‘ yetarli emas”; otherwise update the balances and print “txid OK”. At the end print all balances as “nom balans” in alphabetical order of names.">
   <script type="text/plain" class="kod">
 m = int(input())
 balans = {}
@@ -769,13 +769,13 @@ for _ in range(n):
 for nom in sorted(balans):
     print(nom, balans[nom])
   </script></div>
-  <div class="callout info"><span class="ct">Parallel analysis boundary</span><p>Statistics (task 1) is ideally parallel: divide transactions into K chunks, calculate the sum in each piece and reduce it. <b>order dependent</b>This is the problem of synchronization in distributed databases: if we give different workers transactions from one account, then not enough becomes incorrect. Real systems split accounts (one account one worker) or only perform parallel transactions that don't match each other this is the problem with synchronization in a distributed database.</p></div>
+  <div class="callout info"><span class="ct">The limit of parallel analysis</span><p>Statistics (task 1) parallelise ideally: split the transactions into K chunks, compute the sum in each and add them at the end (reduce). The balance check (task 2), however, <b>depends on order</b>: if we give transactions of one account to different workers, the “insufficient funds” verdict comes out wrong. Real systems partition by account (one account, one worker) or run in parallel only transactions that do not touch each other: this is exactly the synchronization problem of distributed databases.</p></div>
 </section>
 
-<section class="sec" data-toc="Checking with cache" data-sub="Topic 8.3">
-  <h2>Verify data integrity using cryptographic hash</h2>
-  <p class="lead-p">Hesh answers two questions: Has the writing changed? and Is the writing in the same block? (Merkle's proof).</p>
-  <div class="w-py" id="py-3" data-title="3. recalculation of expenses" data-stdin="3\n1382e47f3670d17e Ali Vali 500 1\n986d3403fcd6018e Vali Gul 120 2\nf5b6dcfe584bab7c Gul Sami 900 3" data-rows="14" data-desc="Input: n and n rows txid who to whom sum nonce. Count the first 16 characters of SHA-256 ((kim kimgajijejijesumma Gusa nonce) for each one; if it does not match the stored txid BUZILGAN: txid. Finally All broken: k.">
+<section class="sec" data-toc="Verification with a hash" data-sub="Topic 8.3">
+  <h2>Checking data integrity with a cryptographic hash</h2>
+  <p class="lead-p">A hash answers two questions: “has the record changed?” (txid) and “is the record in this block?” (Merkle proof). We check both with a few lines of code.</p>
+  <div class="w-py" id="py-3" data-title="3. Recomputing the txids" data-stdin="3\n1382e47f3670d17e Ali Vali 500 1\n986d3403fcd6018e Vali Gul 120 2\nf5b6dcfe584bab7c Gul Sami 900 3" data-rows="14" data-desc="Input: n and n lines “txid kim kimga summa nonce”. For each compute the first 16 characters of SHA-256(«kim|kimga|summa|nonce»); if they do not match the stored txid, print “BUZILGAN: txid”. At the end print “Jami buzilgan: k”.">
   <script type="text/plain" class="kod">
 import hashlib
 n = int(input())
@@ -798,10 +798,10 @@ for _ in range(n):
 print("Jami buzilgan:", buzilgan)
   </script></div>
 
-  <h3>Proof of Merckle: How the SPV client works</h3>
-  <p>The lightweight wallet on your phone doesn't load the entire blockchain (hundreds of gigabytes), it just stores the block headers and asks the full end: "Is my transaction in this block?" <b>The proof of Merkle</b> The wallet will recalculate the root and compare it to the root in the header.</p>
+  <h3>Merkle proof: how an SPV client works</h3>
+  <p>The light wallet on your phone does not download the whole blockchain (hundreds of gigabytes). It stores only the block headers and asks a full node: “is my transaction in this block?” The node attaches a <b>Merkle proof</b> to its answer: the sibling hashes on the path from the transaction to the root. The wallet recomputes the root and compares it with the root in the header.</p>
   <figure class="fig">
-    <svg viewBox="0 0 640 210" role="img" aria-label="The Merkle proof path">
+    <svg viewBox="0 0 640 210" role="img" aria-label="Path of a Merkle proof">
       <g font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">
         <rect x="270" y="10" width="100" height="30" rx="7" fill="#FBBF2433" stroke="#FBBF24"/><text x="320" y="30" fill="#FBBF24">root</text>
         <rect x="120" y="70" width="100" height="30" rx="7" fill="#38BDF833" stroke="#38BDF8"/><text x="170" y="90" fill="#38BDF8">H01</text>
@@ -811,11 +811,11 @@ print("Jami buzilgan:", buzilgan)
         <rect x="490" y="172" width="80" height="28" rx="7" fill="#22E3A033" stroke="#22E3A0"/><text x="530" y="191" fill="#22E3A0">tx3</text>
         <g stroke="#A7B4BC" stroke-width="1.5"><line x1="170" y1="70" x2="300" y2="40"/><line x1="470" y1="70" x2="340" y2="40"/><line x1="410" y1="125" x2="455" y2="100"/><line x1="530" y1="125" x2="485" y2="100"/><line x1="530" y1="172" x2="530" y2="155"/></g>
       </g>
-      <g font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#A7B4BC"><text x="20" y="150">Proof: [L H2, L H01]</text><text x="20" y="170">The wallet calculates: H3 = H(tx3),</text><text x="20" y="188">H23 = H(H2 + H3), where the root is H ((H01 + H23)</text></g>
+      <g font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#A7B4BC"><text x="20" y="150">Proof: [L H2, L H01]</text><text x="20" y="170">The wallet computes: H3 = H(tx3),</text><text x="20" y="188">H23 = H(H2 + H3), root = H(H01 + H23)</text></g>
     </svg>
-    <figcaption><b>Figure 8.1 is shown below.</b> Proof for tx3: the blue hashes come from the end, and the green ones are counted by the wallet</figcaption>
+    <figcaption><b>Figure 8.1.</b> Proof for tx3: the blue hashes come from the node, the green ones the wallet computes itself</figcaption>
   </figure>
-  <div class="w-py" id="py-4" data-title="4 Verify the proof of Merkle" data-stdin="t5\n3\nL a2f1a68a3cf7bab14245ba34e6a348b6822aceb4a9ec7ad04a86c2c93ca1a28a\nR 62e73375386730a44475e34f6ec6b491a0c74470b0ce2c5841c98e95f2ca57d7\nL a79134c800968a0a3abc8ea21812dc7eb31114e472b50d3627b0abb58b07b4c7\n92875584ae6e1202326b6739b0dcfa7cce9f2207fb348918bdd322079408ab80" data-rows="16" data-desc="Input: the transaction text, the number of proof steps k, k lines «L|R qo‘shni_xesh», the expected root (64 characters). h = H(tx); for «L», h = H(neighbour + h), for «R», h = H(h + neighbour). Print «ildiz: first 16 characters» and «ISBOT TO‘G‘RI» if it matches, otherwise «ISBOT XATO».">
+  <div class="w-py" id="py-4" data-title="4. Verifying a Merkle proof" data-stdin="t5\n3\nL a2f1a68a3cf7bab14245ba34e6a348b6822aceb4a9ec7ad04a86c2c93ca1a28a\nR 62e73375386730a44475e34f6ec6b491a0c74470b0ce2c5841c98e95f2ca57d7\nL a79134c800968a0a3abc8ea21812dc7eb31114e472b50d3627b0abb58b07b4c7\n92875584ae6e1202326b6739b0dcfa7cce9f2207fb348918bdd322079408ab80" data-rows="16" data-desc="Input: the transaction text, the number of proof steps k, k lines «L|R qo‘shni_xesh», the expected root (64 characters). h = H(tx); for «L», h = H(neighbour + h), for «R», h = H(h + neighbour). Print «ildiz: first 16 characters» and «ISBOT TO‘G‘RI» if it matches, otherwise «ISBOT XATO».">
   <script type="text/plain" class="kod">
 import hashlib
 def H(s):
@@ -843,13 +843,13 @@ ildiz = input()
 print("ildiz:", h[:16])
 print("ISBOT TO‘G‘RI" if h == ildiz else "ISBOT XATO")
   </script></div>
-  <div class="callout warn"><span class="ct">Security Sensitivity</span><p>Bitcoin's rule of duplicating the last element in an odd level on a Merkle tree allowed for two different lists of transactions with the same root (CVE-2012-2459) nodes to cover this by additional checking. Modern schemes (such as RFC 6962 Certificate Transparency) mark leaves and internal nodes with different prefixes: <code>H(0x00 ‖ barg)</code>, <code>H(0x01 ‖ chap ‖ o‘ng)</code>. Reason: even a valid hash function is incorrect <b>in construction</b> It can be weak.</p></div>
+  <div class="callout warn"><span class="ct">A security subtlety</span><p>In Bitcoin’s Merkle tree the rule of duplicating the last element on an odd level made it possible to build two different transaction lists with the same root (CVE-2012-2459); nodes closed this with an additional check. Modern schemes (for example, RFC 6962 Certificate Transparency) hash leaves and internal nodes with different prefixes: <code>H(0x00 ‖ leaf)</code>, <code>H(0x01 ‖ left ‖ right)</code>. The lesson: even a correct hash function can be weak in the wrong <b>construction</b>.</p></div>
 </section>
 
-<section class="sec" data-toc="Determine the change" data-sub="Topic 8.4">
-  <h2>Determining the change in hash value when a transaction is modified</h2>
-  <p class="lead-p">We replaced 100 with 900. is a single character, there are only a few bits. How many bits does it change per hex? And in the Merkle tree, which nodes will decrease?</p>
-  <h3>Laboratory of excellence</h3>
+<section class="sec" data-toc="Detecting a change" data-sub="Topic 8.4">
+  <h2>Determining how the hash value changes when a transaction is modified</h2>
+  <p class="lead-p">We replaced “100” with “900”: one character, just a few bits. How many bits change in the hash? And which nodes “turn red” in the Merkle tree?</p>
+  <h3>Integrity lab</h3>
   <div class="card" id="a08-lab">
     <style>
       #a08-lab .a08-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
@@ -864,11 +864,11 @@ print("ISBOT TO‘G‘RI" if h == ildiz else "ISBOT XATO")
       #a08-lab h5{margin:16px 0 4px;font:700 .95rem var(--f-mono);color:var(--accent)}
     </style>
     <h4 style="margin-top:0">:ik-qidiruv: Avalanche effect and Merkle tree</h4>
-    <h5>1 . Two text hashes at the bit level</h5>
-    <div class="a08-in"><input type="text" class="a08-a" value="Ali -> Vali: 100" aria-label="The original text"><input type="text" class="a08-b" value="Ali -> Vali: 900" aria-label="Changed text"></div>
+    <h5>1. Hashes of two texts at the bit level</h5>
+    <div class="a08-in"><input type="text" class="a08-a" value="Ali -> Vali: 100" aria-label="Original text"><input type="text" class="a08-b" value="Ali -> Vali: 900" aria-label="Modified text"></div>
     <div class="a08-grid"></div>
     <div class="a08-o a08-o1"></div>
-    <h5>Merckle tree: change the transaction as you wish</h5>
+    <h5>2. Merkle tree: change any transaction</h5>
     <div class="a08-tx"></div>
     <svg class="a08-sv" viewBox="0 0 640 230" role="img" aria-label="Merkle tree"></svg>
     <div class="a08-o a08-o2"></div>
@@ -907,12 +907,12 @@ print("ISBOT TO‘G‘RI" if h == ildiz else "ISBOT XATO")
     w.querySelector('.a08-tx').addEventListener('input',mk); mk();
   })();
   </script>
-  <div class="w-trials" data-title="Predict in the lab"><script type="application/json">
+  <div class="w-trials" data-title="Make a prediction in the lab"><script type="application/json">
   [{"t":"Bitta belgi","task":"<p>In Part 1, see 100 being changed to 900, and then align the second text exactly with the first.</p>","predict":{"q":"How many different bits are there?","o":["≈ 128 and 0 when the texts are equal","Faqat 1–2 bit","Har doim 256","Always accurate 128"],"a":0},"result":"Taxminan 120–140 bit; teng matnlarda 0.","why":"The hash is deterministic (same input → same output), but responds to a small change with a large change that appears random."},
    {"t":"How many nodes does a tree have?","task":"<p>In part 2, just change the tx5.</p>","predict":{"q":"How many nodes are red?","o":["4 (leaf + 2 inner + root)","15 ta","1 ta","8 ta"],"a":0},"result":"4 ta tugun.","why":"Faqat bargdan ildizgacha bo‘lgan yo‘l o‘zgaradi: log₂8 + 1 = 4. Qolgan 11 tugun o‘zgarmaydi — shuning uchun daraxtni qisman qayta hisoblash ham mumkin."}]
   </script></div>
 
-  <div class="w-py" id="py-5" data-title="5.Measuring the Effect of Movement" data-stdin="Ali Vali 100\nAli Vali 900" data-rows="10" data-desc="Enter two lines of text. Convert both SHA-256 hashes to an integer (int ((hex, 16)), do XOR and count the 1 bits. Extract different bits: k and Partition: p % (1 cell).">
+  <div class="w-py" id="py-5" data-title="5. Measuring the avalanche effect" data-stdin="Ali Vali 100\nAli Vali 900" data-rows="10" data-desc="Two lines of text are entered. Convert both SHA-256 hashes into integers (int(hex, 16)), XOR them and count the 1 bits. Print “Farqli bitlar: k” and “Ulush: p %” (1 decimal place).">
   <script type="text/plain" class="kod">
 import hashlib
 a = input()
@@ -931,7 +931,7 @@ print("Farqli bitlar:", farq)
 print(f"Ulush: {farq / 256 * 100:.1f} %")
   </script></div>
 
-  <div class="w-py" id="py-6" data-title="6. search for a changed transaction by Merkle" data-stdin="8\nt0\nt1\nt2\nt3\nt4\nt5\nt6\nt7\nt0\nt1\nt2\nt3\nt4\nt5*\nt6\nt7" data-rows="22" data-desc="Input: n (2's degree), n original transactions, n verifiable transactions. Build both trees with all of their levels. If the roots are equal No change. Otherwise go down the root: if j-tree's left child is different from (2j), go to it; otherwise go to its right child (2j+1), and sath s: subtract node j (s is the floor number, leaves 0). Finally Changed transaction: j and Solutions: c (root + one on each floor).">
+  <div class="w-py" id="py-6" data-title="6. Finding the changed transaction with a Merkle tree" data-stdin="8\nt0\nt1\nt2\nt3\nt4\nt5\nt6\nt7\nt0\nt1\nt2\nt3\nt4\nt5*\nt6\nt7" data-rows="22" data-desc="Input: n (a power of 2), n original transactions, n transactions to check. Build both trees with all levels. If the roots are equal, print “O‘zgarish yo‘q”. Otherwise descend from the root: if the left child (2j) of node j differs, go to it, otherwise to the right child (2j+1), and print “sath s: tugun j” (s is the level number, leaves are 0). At the end print “O‘zgargan tranzaksiya: j” and “Solishtirishlar: c” (the root + one per level).">
   <script type="text/plain" class="kod">
 import hashlib
 def H(s):
@@ -975,19 +975,19 @@ else:
     print("O‘zgargan tranzaksiya:", j)
     print("Solishtirishlar:", solishtirish)
   </script></div>
-  <p><b>The analysis:</b> 4 comparisons per 8 records, ≈ 21 per million records. Distributed databases (such as Cassandra and DynamoDB-style systems) are the idea that differentiates between replicas <b>anti-entropy with Merkle trees</b> Instead of sending the entire table across the network, it just swaps out different branches.</p>
+  <p><b>Analysis:</b> 4 comparisons for 8 records, ≈ 21 for a million records. Distributed databases (for example, Cassandra and DynamoDB-style systems) find differences between replicas with exactly this idea, <b>“anti-entropy” with Merkle trees</b>: without sending the whole table over the network, only the branches that differ are exchanged.</p>
 </section>
 
-<section class="sec" data-toc="Estimating consistency" data-sub="Topic 8.5">
-  <h2>Practical assessment of data integrity and transaction integrity on the blockchain</h2>
-  <p class="lead-p">The engineer thinks in terms of cost: how many hashes does an attacker need to compute and how long would it take him to change a transaction on the k-block?</p>
-  <div class="table-wrap"><div class="cap">Table 8.3 Break-even cost model of the</div>
+<section class="sec" data-toc="Evaluating immutability" data-sub="Topic 8.5">
+  <h2>Practical evaluation of data immutability and transaction integrity in blockchain</h2>
+  <p class="lead-p">“Immutable” is an absolute word. An engineer thinks in terms of cost: to change a transaction in block k, how many hashes must the attacker compute and how much time must he spend?</p>
+  <div class="table-wrap"><div class="cap">Table 8.3. Cost-of-breaking model</div>
   <table><thead><tr><th>Quantity</th><th>Formula</th></tr></thead><tbody>
-    <tr><td>Blocks to be re-excavated (blocks 1..L, broken block k)</td><td>B = L − k + 1</td></tr>
-    <tr><td>Required hashes (average)</td><td>N = B · 16<sup>and d</sup></td></tr>
-    <tr><td>Time (K of parallel devices, each H byte/s)</td><td>t = N / (H · K)</td></tr>
+    <tr><td>Blocks to be re-mined (blocks 1..L, tampered block k)</td><td>B = L − k + 1</td></tr>
+    <tr><td>Hashes required (on average)</td><td>N = B · 16<sup>and d</sup></td></tr>
+    <tr><td>Time (K parallel devices, each H hashes/s)</td><td>t = N / (H · K)</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-7" data-title="7 . The cost of breaking the chain" data-stdin="100\n95\n4\n1000000\n1" data-rows="12" data-desc="Input: L, k, d, H (single device rate, hash/s), K (number of devices). Blocks to be mined: B, Required hashes: N, Time: t s (1 room) Extract">
+  <div class="w-py" id="py-7" data-title="7. Cost of breaking the chain" data-stdin="100\n95\n4\n1000000\n1" data-rows="12" data-desc="Input: L, k, d, H (speed of one device, hashes/s), K (number of devices). Print “Qayta qaziladigan bloklar: B”, “Kerakli xeshlar: N”, “Vaqt: t s” (1 decimal place).">
   <script type="text/plain" class="kod">
 L = int(input())
 k = int(input())
@@ -1010,39 +1010,39 @@ print("Qayta qaziladigan bloklar:", bloklar)
 print("Kerakli xeshlar:", xesh)
 print(f"Vaqt: {vaqt:.1f} s")
   </script></div>
-  <div class="callout warn"><span class="ct">Limit of the model</span><p>In our learning chain, (d = 45) the GPU rewrites several chains in seconds . <b>low-complexity blockchain is not static</b>In a real network, there are two additional factors: (1) the complexity is so high that the entire network runs for an average of 10 minutes per block; and (2) the attacker has less time <b>forwarding of a legitimate network</b> So the conclusion is that constant = ratio of attacker power to network power, not the hash function itself.</p></div>
-  <h3>The sample assessment</h3>
+  <div class="callout warn"><span class="ct">Limitation of the model</span><p>In our study chain (d = 4–5) a few GPUs rewrite the chain in seconds, so <b>a low-difficulty blockchain is not immutable</b>. A real network has two additional factors: (1) the difficulty is so high that the whole network works about 10 minutes on average for one block; (2) the attacker must meanwhile <b>get ahead of the honest network</b>, since the chain keeps growing while he re-mines. Hence the conclusion: immutability is the ratio of attacker power to network power, not the hash function itself.</p></div>
+  <h3>Sample assessment</h3>
   <ul class="checklist">
-    <li data-pts="1">All tiles are recalculated and matched (Task 3).</li>
-    <li data-pts="1">Balances are replayed, double-spending and no duplication (Task 2).</li>
-    <li data-pts="1">The Merkle root matches the one in the header; proof checked for selected transactions (Task 4).</li>
-    <li data-pts="1">The blockchain is validated (the 7th process validator).</li>
-    <li data-pts="1">The cost of a breach is compared to the attacker ' s real resources (Task 7).</li>
+    <li data-pts="1">All txids have been recomputed and match (task 3).</li>
+    <li data-pts="1">Balances replayed, no double spending or duplicates (task 2).</li>
+    <li data-pts="1">The Merkle root matches the one in the header; proofs verified for selected transactions (task 4).</li>
+    <li data-pts="1">The chain of blocks is valid (validator from Practical class 7).</li>
+    <li data-pts="1">The cost of breaking has been compared with the attacker’s real resources (task 7).</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>The Merkle pair <code>H(a) + H(b)</code> to take (not re-hash)</td><td>Long row instead of root, proof does not work</td><td><code>H(a_hex + b_hex)</code></td></tr>
-    <tr><td>Confusing the L/R side of a proof</td><td>The correct proof is ERROR</td><td>L next to left: <code>H(qo‘shni + h)</code></td></tr>
-    <tr><td>Calculation of the balance without transaction order</td><td>Spend twice and it goes away</td><td>Successive application in the agreed manner</td></tr>
-    <tr><td>Add a rejected thread to requested</td><td>A later valid transaction is rejected</td><td>Remember only accepted ones</td></tr>
-    <tr><td>Counting bits by hex</td><td>Difference is not greater than 64, the effect was measured incorrectly</td><td>256 bit XOR and <code>count("1")</code></td></tr>
+    <tr><td>Taking a Merkle pair as <code>H(a) + H(b)</code> (without rehashing)</td><td>A long string instead of a root, and the proof does not work</td><td><code>H(a_hex + b_hex)</code></td></tr>
+    <tr><td>Mixing up the L/R side in a proof</td><td>A correct proof comes out as “XATO”</td><td>L means the sibling is on the left: <code>H(sibling + h)</code></td></tr>
+    <tr><td>Calculating the balance without the order of transactions</td><td>Double spending slips through</td><td>Apply them sequentially in the agreed order</td></tr>
+    <tr><td>Adding a rejected txid to the “seen” set</td><td>A genuine transaction arriving later is rejected</td><td>Remember only the accepted ones</td></tr>
+    <tr><td>Counting bits by hex characters</td><td>The difference cannot exceed 64, so the effect is measured wrongly</td><td>XOR over 256 bits and <code>count("1")</code></td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: Calculate the root of Merkle in parallel</h3>
-    <p>There are n transactions in the block (n is a power of 2). K workers (K is also a power of 2, where K ≤ n) divide the transactions into equal continuous chunks, each with its own piece <b>the following subparagraph</b> Map, then reduce the total root of the subroots. input: n, K, n transactions <span class="xp">+ 60 XP</span></p>
+    <h3>Boss level: computing the Merkle root in parallel</h3>
+    <p>A block has n transactions (n is a power of 2). K workers (K is also a power of 2, K ≤ n) split the transactions into equal contiguous chunks, each computes the <b>subroot</b> of its chunk (map), and then the overall root is assembled from the subroots (reduce). Input: n, K, n transactions. <span class="xp">+60 XP</span></p>
     <ul>
       <li>For each worker: <code>ishchi i: qism_ildizning dastlabki 12 belgisi</code>.</li>
-      <li><code>root: the first 16 characters of the common root</code>.</li>
-      <li>Comparing the sequence with the root: <code>MOS</code> or <code>MOS EMAS</code>.</li>
+      <li><code>ildiz: umumiy ildizning dastlabki 16 belgisi</code>.</li>
+      <li>Compared with the sequentially computed root: <code>MOS</code> or <code>MOS EMAS</code>.</li>
     </ul>
-    <div class="w-py" id="py-8" data-title="The Parallel Mercury" data-stdin="8\n4\nt0\nt1\nt2\nt3\nt4\nt5\nt6\nt7" data-rows="22">
+    <div class="w-py" id="py-8" data-title="Parallel Merkle" data-stdin="8\n4\nt0\nt1\nt2\nt3\nt4\nt5\nt6\nt7" data-rows="22">
     <script type="text/plain" class="kod">
 import hashlib
 def H(s):
@@ -1078,7 +1078,7 @@ ketma = ildiz([H(t) for t in tx])
 print("ildiz:", parallel[:16])
 print("MOS" if parallel == ketma else "MOS EMAS")
     </script></div>
-    <p><b>The discussion:</b> If n = 220 and K = 16, each worker counts about 2·216 hashes, and the reduction step is only 15 consecutive fractions so small that the acceleration is close to K. Why should K and the fraction size be powers of 2? If the pieces don't fit into tree nodes (e.g., n = 8, K = 3), the result of combining part-roots will be different from root in sequence check.</p>
+    <p><b>Discussion:</b> with n = 2²⁰ and K = 16, each worker computes about 2·2¹⁶ hashes, while the reduce stage needs just 15: the sequential part is very small and the speed-up is close to K. Why must K and the chunk size be powers of 2? If the chunks do not correspond to tree nodes (for example, n = 8, K = 3), the result of combining the subroots differs from the sequential root: check it.</p>
   </div>
 </section>
 
@@ -1096,30 +1096,30 @@ print("MOS" if parallel == ketma else "MOS EMAS")
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What are the layers and mechanisms by which blockchain integrity is maintained?</summary><p>A transaction (transaction, signature), a block structure (such as the Merkle root), a block (such as a header hash, PoW), a chain (such as a previous hash), and a network (such as a consensus or multiple copies).</p></details>
-    <details class="qa"><summary>What changes does a recalculation of the value reveal?</summary><p>You can see any variation in the content of a transaction: amount, recipient, sender, nonce.</p></details>
-    <details class="qa"><summary>How do you determine double spending?</summary><p>By applying transactions in the agreed order, checking for balance sufficiency and non-repeatability (that output has not been previously spent in a PTO model).</p></details>
-    <details class="qa"><summary>What is Merkel's proof, and why is it so effective?</summary><p>A neighbor hash on the path from a leaf to a root; size log2n, so that a lightweight client can check the entire block without loading.</p></details>
-    <details class="qa"><summary>What is a displacement effect, and how can it be measured?</summary><p>A small input change changes ≈ 50% of the output bits; measured as 1 bit in the XOR (Hamming distance) of two hashes.</p></details>
-    <details class="qa"><summary>How do we find the change in two registers using Merkle's tree?</summary><p>Going down to the root of a different child: log2n + 1 comparison.</p></details>
-    <details class="qa"><summary>How is the cost of breaking a chain estimated, and what does that tell us?</summary><p>(L − k + 1) · 16^d hash and t = N/(H·K) time; the constancy depends on the ratio of attacker power to network power.</p></details>
-    <details class="qa"><summary>What is the condition that must be met to compute the parabola of Merkle's radical?</summary><p>The pieces fit into tree nodes (a power of 2) so that map is the subroot, and reduce is their common root.</p></details>
+    <details class="qa"><summary>At which layers and by which mechanisms is blockchain integrity ensured?</summary><p>Transaction (txid, signature), block contents (Merkle root), block (header hash, PoW), chain (previous hash), network (consensus, many copies).</p></details>
+    <details class="qa"><summary>What changes does recomputing the txid detect?</summary><p>Any change in the transaction content: amount, recipient, sender, nonce.</p></details>
+    <details class="qa"><summary>How is double spending detected?</summary><p>By applying transactions in the agreed order and checking that the balance is sufficient and the txid does not repeat (in the UTXO model, that the output has not been spent before).</p></details>
+    <details class="qa"><summary>What is a Merkle proof and why is it efficient?</summary><p>The sibling hashes on the path from leaf to root; its size is log₂n, so a light client verifies without downloading the whole block.</p></details>
+    <details class="qa"><summary>What is the avalanche effect and how can it be measured?</summary><p>A small change in input changes ≈ 50% of the output bits; it is measured by the number of 1 bits in the XOR of two hashes (Hamming distance).</p></details>
+    <details class="qa"><summary>How can a changed record be found in two registries with the help of a Merkle tree?</summary><p>Descend from the root into the child that differs: log₂n + 1 comparisons.</p></details>
+    <details class="qa"><summary>How is the cost of breaking a chain estimated and what conclusion follows?</summary><p>(L − k + 1)·16^d hashes and time t = N/(H·K); immutability depends on the ratio of the attacker’s power to the network’s power.</p></details>
+    <details class="qa"><summary>What condition must hold when computing the Merkle root in parallel?</summary><p>The chunks must correspond to tree nodes (size a power of 2); then map gives the subroots and reduce the overall root from them.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program (8 hours): <b>Parallel and distributed processing of large volumes of security data</b>.</p>
-  <p>Combine this exercise with: (1) calculate the block salt and acid of at least 16 entries for a data set in your option; (2) modify 2 entries, then identify them using tasks 3 and 6 (expand task 6 to find multiple changes); (3) Calculate the Merkle root at K = 1, 2, 4, 8 with Boss level and measure time (<code>time.perf_counter</code>); (4) Create a parallel integrity audit scheme for the million record log: segmentation, workers, reduction, expected acceleration.</p>
-  <div class="w-variant" data-title="Individual assignment: data set"><script type="application/json">
+  <p>Independent study topic from the course syllabus (8 hours): <b>“Parallel and distributed processing of large volumes of security data”</b>.</p>
+  <p>Complete it in connection with this practical class: for the data set in your variant (1) build a “block” of at least 16 records and compute their txids; (2) change 2 records and detect them with the programs of tasks 3 and 6 (extend task 6 so that it finds several changes); (3) with the Boss level program compute the Merkle root for K = 1, 2, 4, 8 and measure the time (<code>time.perf_counter</code>); (4) draw up a parallel integrity audit scheme for a log of a million records: chunking, workers, reduce, expected speed-up.</p>
+  <div class="w-variant" data-title="Individual task: data set"><script type="application/json">
   ["Transfers between bank cards","The university's journal of grades (subject, student, and points)","Warehouse receipts","Firewall logs (source IP, port, and movement)","Electronic document circulation (document, signatory and date)","Pharmacy prescription records","Bus fare payments","Municipal charges (account number, amount, month)","Login log of the server (user, time and result)","Delivery orders","Kriptohamyon tranzaksiyalari","Protocol on the results of sports competition"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Blocks and tabs are correctly configured</td><td>1</td></tr>
-    <tr><td>Changes identified, task 6 expanded</td><td>1,5</td></tr>
+    <tr><td>The block and txids are built correctly</td><td>1</td></tr>
+    <tr><td>Changes are detected, task 6 is extended</td><td>1,5</td></tr>
     <tr><td>Parallel Merkle measurements and analysis</td><td>1,5</td></tr>
-    <tr><td>Million-entry audit scheme is based on</td><td>1</td></tr>
+    <tr><td>The audit scheme for a million records is justified</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -1127,12 +1127,12 @@ print("MOS" if parallel == ketma else "MOS EMAS")
   <h2>Summary</h2>
   <div class="takeaways">
     <div><b>Layers</b>txid → Merkle root → block hash → chain → consensus.</div>
-    <div><b>The analysis</b>The volume and commission are parallel; the balance check is orderly.</div>
-    <div><b>not used</b>Recalculation is the simplest and most reliable test.</div>
-    <div><b>The proof of Merkle</b>Proof that the log2n hash is in this block.</div>
-    <div><b>Moving</b>One character → ≈ changes by 128 bits; the hash does not tell us where.</div>
-    <div><b>Searching</b>Find the change along the meridian by comparing log2n + 1 (anti-entropy).</div>
-    <div><b>Unchanged</b>Cost of attack: (L − k + 1) · 16^d hash; security power ratio.</div>
+    <div><b>Analysis</b>Volume and fees are parallel; the balance check depends on order.</div>
+    <div><b>txid</b>Recomputation is the simplest and most reliable check.</div>
+    <div><b>Merkle proof</b>A proof that “the transaction is in this block” using log₂n hashes.</div>
+    <div><b>Avalanche</b>One character → ≈ 128 bits change; the hash does not tell “where”.</div>
+    <div><b>Search</b>Finding a change via the Merkle tree in log₂n + 1 comparisons (anti-entropy).</div>
+    <div><b>Immutability</b>Attack cost: (L − k + 1)·16^d hashes; security is the ratio of computing powers.</div>
   </div>
 </section>
 <section class="final" id="natija">

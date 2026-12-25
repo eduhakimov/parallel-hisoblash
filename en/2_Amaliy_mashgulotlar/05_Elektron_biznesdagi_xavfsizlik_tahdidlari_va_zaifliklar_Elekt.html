@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "pth", "title": "Security threats and vulnerabilities in e-business. Identifying the main components and information flows of an e-business system. Analyzing the vulnerabilities and security threats found in e-business systems. Assessing the impact of phishing, malware, ransomware and other threats. Developing protection and prevention measures for the identified vulnerabilities", "lead": "Today you are the security analyst of a fictional online shop, “SavdoPlus”. First you map the system components and information flows, then analyse vulnerabilities and threats by STRIDE, calculate the damage of phishing and ransomware in soum and choose the most useful safeguards on a limited budget. In the boss level you split login logs among several “workers” and detect a password guessing attack in parallel.", "duration": "2 academic hours (80 minutes)", "goals": ["Identify the components, trust zones and information flows of an e-business system to detect dangerous flows.", "With STRIDE and a risk matrix, you can analyze vulnerabilities and threats to rank risks.", "You can monetise the impact of phishing, ransomware through SLE, ARO, ALE metrics and latency.", "You can calculate how the number of parallel recovery teams affects downtime", "In a budget constraint , you can choose protection measures based on efficiency", "You can map-reduce the logs and write a program that detects password seizure attacks"], "plan": ["Security threats and vulnerabilities in e-business", "Identification of the main components and information flows of electronic business system", "Analysis of vulnerabilities and security threats in electronic business systems", "Assessing the impact of phishing, malware, ransomware and other threats", "Development of protection and prevention measures for the identified vulnerabilities"], "file": "05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A05", "kind": "amaliy", "num": 5, "prog": "pth", "title": "Security threats and vulnerabilities in e-business. Identifying the main components and information flows of an e-business system. Analyzing the vulnerabilities and security threats found in e-business systems. Assessing the impact of phishing, malware, ransomware and other threats. Developing protection and prevention measures for the identified vulnerabilities", "lead": "Today you are the security analyst of a fictional online shop, “SavdoPlus”. First you map the system components and information flows, then analyse vulnerabilities and threats by STRIDE, calculate the damage of phishing and ransomware in soum and choose the most useful safeguards on a limited budget. In the boss level you split login logs among several “workers” and detect a password guessing attack in parallel.", "duration": "2 academic hours (80 minutes)", "goals": ["identify the components, trust zones and information flows of an e-business system and find the risky flows", "analyse vulnerabilities and threats using STRIDE and a risk matrix and prioritise the risks", "assess the impact of phishing and ransomware in money using SLE, ARO, ALE and downtime", "calculate how the number of parallel recovery teams affects downtime", "select countermeasures by effectiveness under a budget constraint", "write a program that splits logs into chunks (map-reduce) and detects password guessing attacks"], "plan": ["Security threats and vulnerabilities in e-business", "Identifying the main components and information flows of an e-business system", "Analysing vulnerabilities and security threats found in e-business systems", "Assessing the impact of phishing, malware, ransomware and other threats", "Developing protection and prevention measures for the identified vulnerabilities"], "file": "05_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar_Elekt.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">05</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>Identify the components, trust zones and information flows of an e-business system to detect dangerous flows.</li><li>With STRIDE and a risk matrix, you can analyze vulnerabilities and threats to rank risks.</li><li>You can monetise the impact of phishing, ransomware through SLE, ARO, ALE metrics and latency.</li><li>You can calculate how the number of parallel recovery teams affects downtime</li><li>In a budget constraint , you can choose protection measures based on efficiency</li><li>You can map-reduce the logs and write a program that detects password seizure attacks</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Security threats and vulnerabilities in e-business</li><li>Identification of the main components and information flows of electronic business system</li><li>Analysis of vulnerabilities and security threats in electronic business systems</li><li>Assessing the impact of phishing, malware, ransomware and other threats</li><li>Development of protection and prevention measures for the identified vulnerabilities</li></ol></div></div><div class="pyto"><p>Code of Conduct: For each threat <b>three questions</b> where it enters (flow), what it damages (active vs. CIA), how much it costs (sum).</p></div></section>
-<div class="hook"><b class="q">How should the security department talk to the director?</b><p>"We have 47 vulnerabilities" doesn't mean anything to the CEO. "A ransomware attack will stop us for 40 hours and cost 80 million soums; a 15 million-soum backup system reduces that number fourfold".</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>identify the components, trust zones and information flows of an e-business system and find the risky flows</li><li>analyse vulnerabilities and threats using STRIDE and a risk matrix and prioritise the risks</li><li>assess the impact of phishing and ransomware in money using SLE, ARO, ALE and downtime</li><li>calculate how the number of parallel recovery teams affects downtime</li><li>select countermeasures by effectiveness under a budget constraint</li><li>write a program that splits logs into chunks (map-reduce) and detects password guessing attacks</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Security threats and vulnerabilities in e-business</li><li>Identifying the main components and information flows of an e-business system</li><li>Analysing vulnerabilities and security threats found in e-business systems</li><li>Assessing the impact of phishing, malware, ransomware and other threats</li><li>Developing protection and prevention measures for the identified vulnerabilities</li></ol></div></div><div class="pyto"><p>Rule of the practical class: <b>three questions</b> for each threat: where does it get in (flow), what does it damage (asset and CIA), and how much does it cost (soum). Without all three answers, the countermeasure remains guesswork.</p></div></section>
+<div class="hook"><b class="q">How should the security department talk to the director?</b><p>The statement “we have 47 vulnerabilities” tells a director nothing. “A ransomware attack will stop us for 40 hours and cost 80 million soum; a 15-million-soum backup system reduces this figure fourfold”: now that is enough to make a decision. Today we learn to translate technical analysis into the language of money and time.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -663,22 +663,22 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Topic 5.1">
   <h2>Security threats and vulnerabilities in e-business</h2>
-  <p class="lead-p">In lesson 3, you'll learn about the top 10 cyber threats (phishing, malware, ransomware, spyware, worms, Trojans), including the CIA triad, STRIDE and OWASP Top 10, as well as a set of formulas and rules for how they work.</p>
-  <div class="table-wrap"><div class="cap">Table 5.1 Formulas for the operation</div>
-  <table><thead><tr><th>Indicator</th><th>Formula</th><th>Example</th></tr></thead><tbody>
-    <tr><td>Valuation of quality</td><td>Risk = Probability (15) × Effect (15)</td><td>4 × 5 = 20 → critical</td></tr>
-    <tr><td>Loss for one event</td><td>SLE = AV × EF</td><td>500 million × 40% = 200 million soums</td></tr>
-    <tr><td>Annual loss</td><td>ALE = SLE by ARO</td><td>200 million × 0.5 = 100 million soums / year</td></tr>
-    <tr><td>Chora profit</td><td>ALE<sub>before</sub> - ALE is<sub>then</sub> - cost of the measure</td><td>100 - 25 - 15 = 60 million soums / year</td></tr>
-    <tr><td>Pause time (parallel recovery)</td><td>T = h + S / k × t</td><td>h = 4, S = 12, k = 4, t = 3 → 13 hours</td></tr>
-    <tr><td>Amdahl’s law</td><td>S(N) = 1 / ((1 − p) + p/N)</td><td>p = 0.9 , N = 8 → 4.7 times</td></tr>
+  <p class="lead-p">In Lecture 3 you met e-business threats (phishing, malware, ransomware, spyware, worm, trojan), the CIA triad, STRIDE and the OWASP Top 10. Let us gather the formulas and rules needed for the practical class in one place.</p>
+  <div class="table-wrap"><div class="cap">Table 5.1. Formulas for the practical class</div>
+  <table><thead><tr><th>Characteristic</th><th>Formula</th><th>Example</th></tr></thead><tbody>
+    <tr><td>Qualitative assessment</td><td>Risk = Likelihood (1–5) × Impact (1–5)</td><td>4 × 5 = 20 → critical</td></tr>
+    <tr><td>Loss from one incident</td><td>SLE = AV × EF</td><td>500 million × 40% = 200 million soum</td></tr>
+    <tr><td>Annual loss</td><td>ALE = SLE × ARO</td><td>200 million × 0.5 = 100 million soum/year</td></tr>
+    <tr><td>Countermeasure benefit</td><td>ALE<sub>before</sub> − ALE<sub>after</sub> − cost of the measure</td><td>100 − 25 − 15 = 60 million soum/year</td></tr>
+    <tr><td>Downtime (parallel recovery)</td><td>T = h + ⌈S / k⌉ × t</td><td>h = 4, S = 12, k = 4, t = 3 → 13 hours</td></tr>
+    <tr><td>Amdahl’s law</td><td>S(N) = 1 / ((1 − p) + p/N)</td><td>p = 0.9, N = 8 → 4.7 times</td></tr>
   </tbody></table></div>
-  <div class="table-wrap"><div class="cap">Table 5.2 . Levels of risk (in this practice)</div>
+  <div class="table-wrap"><div class="cap">Table 5.2. Risk levels (in this practical class)</div>
   <table><thead><tr><th>Points</th><th>Degree</th><th>Decision</th></tr></thead><tbody>
-    <tr><td>15–25</td><td>KRITIK</td><td>Immediate measures, management control</td></tr>
-    <tr><td>8–14</td><td>HIGH</td><td>Reducing in the near future</td></tr>
+    <tr><td>15–25</td><td>KRITIK</td><td>Immediate measures, management oversight</td></tr>
+    <tr><td>8–14</td><td>HIGH</td><td>Reduce in the near term</td></tr>
     <tr><td>4–7</td><td>MEDIUM</td><td>Planned measures, monitoring</td></tr>
-    <tr><td>1–3</td><td>LOW</td><td>Accepted</td></tr>
+    <tr><td>1–3</td><td>LOW</td><td>Can be accepted</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"AV = 300 mln, EF = 50%, ARO = 2 bo‘lsa, ALE = 300 mln so‘m.","a":true,"e":"SLE = 150 mln; ALE = 150 × 2 = 300 mln."},
@@ -689,19 +689,19 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Components and flows" data-sub="Topic 5.2">
-  <h2>Identification of the main components and information flows of electronic business system</h2>
-  <p class="lead-p">The analysis always starts with a map: what's there, where it is and how the data moves.</p>
+  <h2>Identifying the main components and information flows of an e-business system</h2>
+  <p class="lead-p">Analysis always begins with a map: what there is, where it sits and how data moves.</p>
 
-  <h3>Sample assignment TradePlus Map of information flows</h3>
-  <p><b>Condition (conditional):</b> SavdoPlus is a medium-sized online store. Customers place orders through the site and mobile application, payment is made via an external provider, orders are received in CRM, mail and SMS are sent to customers, accounting receives daily reports.</p>
+  <h3>Worked task. Map of “SavdoPlus” information flows</h3>
+  <p><b>Situation (hypothetical):</b> SavdoPlus is a medium-sized online shop. Customers order through the website and mobile app, payment goes through an external provider, orders go into the CRM, emails and SMS are sent to customers, and the accounting department receives a daily report.</p>
   <ol class="steps">
-    <li><div class="st-title">Counting assets</div><p>It has a customer database, an order database, the site and API, payment integration keys, CRM, employee email, backups.</p></li>
-    <li><div class="st-title">Select the Zones</div><p><b>The Internet</b> (customer browser) and <b>DMZ</b> (CDN, API serverlari), <b>the internal</b> (database, CRM and accounting), <b>external services</b> (payment provider, postal/SMS service)</p></li>
-    <li><div class="st-title">Draw the flows</div><p>Each arrow: source → receiver, what data, what protocol, whether it's encrypted.</p></li>
-    <li><div class="st-title">Find the confidence limits</div><p>Each arrow that crosses the zone is a checkpoint: encryption, authentication, input verification.</p></li>
+    <li><div class="st-title">List the assets</div><p>Customer database, order database, website and API, payment integration keys, CRM, staff email, backups.</p></li>
+    <li><div class="st-title">Define the zones</div><p><b>Internet</b> (the customer’s browser), <b>DMZ</b> (CDN, API servers), <b>internal</b> (database, CRM, accounting), <b>external services</b> (payment provider, email/SMS service).</p></li>
+    <li><div class="st-title">Draw the flows</div><p>Each arrow: source → receiver, what data, what protocol, is it encrypted.</p></li>
+    <li><div class="st-title">Find the trust boundaries</div><p>Every arrow that crosses between zones is a checkpoint: encryption, authentication, input validation.</p></li>
   </ol>
   <figure class="fig">
-    <svg viewBox="0 0 720 280" role="img" aria-label="SavdoPlus information flow diagrams and trust zones">
+    <svg viewBox="0 0 720 280" role="img" aria-label="SavdoPlus information flow diagram and trust zones">
       <defs><marker id="a05-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
       <g font-family="JetBrains Mono, monospace" font-size="11">
         <rect x="6" y="20" width="128" height="240" rx="12" fill="rgba(251,113,133,.06)" stroke="#FB7185" stroke-dasharray="6 4"/><text x="70" y="38" text-anchor="middle" fill="#FB7185">Internet</text>
@@ -723,15 +723,15 @@ code{color:var(--accent)}
         <g fill="#A6C3BA" font-size="10"><text x="140" y="104">image</text><text x="140" y="172">login, order</text><text x="318" y="172">order</text><text x="456" y="134">mijoz</text><text x="470" y="120">token</text><text x="470" y="232">message</text></g>
       </g>
     </svg>
-    <figcaption><b>Figure 5.1 is shown below.</b> SavdoPlus DFD: cross-sections confidence zones; checks for each arrow that crosses the zone</figcaption>
+    <figcaption><b>Figure 5.1.</b> SavdoPlus DFD: dashed lines are trust zones; every arrow crossing a zone is checked</figcaption>
   </figure>
 
   <h3>Independent tasks</h3>
-  <div class="w-match" data-title="1.Component and its function"><script type="application/json">
+  <div class="w-match" data-title="1. A component and its role"><script type="application/json">
   [["CDN","Distribute static files from nodes near the client and distribute DDoS load"],["API serveri","Performs order, cart and login logic"],["To‘lov provayderi","Receives card information and returns the token and result to the store"],["CRM","System of working with customers and order history"],["Zaxira ombori","Ransomware and backups for disaster recovery"],["SIEM","Collects logs of all components and correlates events"]]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="2.Find the dangerous currents" data-stdin="4\nbrauzer api login ha\napi baza buyurtma yoq\napi tolov karta ha\ncrm baza mijoz yoq" data-rows="16" data-desc="The number of flows in the first row is n, then the row n: source-receiving data encryption (encryption: yes/no). Zones are given in a dictionary. For a flow that crosses a zone (the source and receiver zones are different) and an unencrypted one, output RESPECT: source -> receive (data) , and finally Total hazardous flow: k.">
+  <div class="w-py" id="py-1" data-title="2. Find the risky flows" data-stdin="4\nbrauzer api login ha\napi baza buyurtma yoq\napi tolov karta ha\ncrm baza mijoz yoq" data-rows="16" data-desc="The first line holds the number of flows n, followed by n lines: “source receiver data cipher” (shifr: ha/yoq). The zones are given in a dictionary. For each unencrypted flow that crosses zones (source and receiver are in different zones) print “XAVF: manba -> qabul (ma’lumot)”, and at the end “Jami xavfli oqim: k”.">
   <script type="text/plain" class="kod">
 zona = {"brauzer": "internet", "cdn": "dmz", "api": "dmz", "baza": "ichki",
         "crm": "ichki", "tolov": "tashqi", "pochta": "tashqi"}
@@ -755,26 +755,26 @@ for _ in range(n):
         xavfli += 1
 print("Jami xavfli oqim:", xavfli)
   </script></div>
-  <div class="callout note"><span class="ct">Discussion of</span><p>The rule that "internal network encryption is unnecessary" has become obsolete today: in a Zero Trust approach, internal flows are also encrypted because the attacker often moves sideways from within.</p></div>
+  <div class="callout note"><span class="ct">Discussion</span><p>The rule “encryption is not needed inside the internal network” is outdated today: in the Zero Trust approach internal flows are encrypted too, because attackers often move laterally precisely inside. The rule in the task is a teaching simplification.</p></div>
 </section>
 
-<section class="sec" data-toc="Analysis of vulnerabilities and threats" data-sub="Topic 5.3">
-  <h2>Analysis of vulnerabilities and security threats in electronic business systems</h2>
-  <p class="lead-p">Now we're going to ask each component STRIDE questions, and place the threats that we find on a risk matrix.</p>
+<section class="sec" data-toc="Analysing vulnerabilities and threats" data-sub="Topic 5.3">
+  <h2>Analysing vulnerabilities and security threats found in e-business systems</h2>
+  <p class="lead-p">The map is ready. Now we ask the STRIDE questions of each component and place the threats found into the risk matrix.</p>
 
-  <h3>Sample assignment. STRIDE for the API server</h3>
-  <div class="table-wrap"><div class="cap">Table 5.3 - SavdoPlus API: STRIDE analysis (example) is used in the following table .</div>
-  <table><thead><tr><th>STRIDE</th><th>Threat detected</th><th>Vulnerability</th><th>E and</th><th>T by</th><th>Risk</th></tr></thead><tbody>
-    <tr><td>S is</td><td>Login with broken passwords (credential stuffing)</td><td>No MFA, not limited to attempts</td><td>4</td><td>4</td><td>16</td></tr>
-    <tr><td>T by</td><td>Change the basket price on request</td><td>Pricing from the browser</td><td>3</td><td>4</td><td>12</td></tr>
-    <tr><td>R is</td><td>Admin should deny price changes</td><td>There is no audit log</td><td>2</td><td>3</td><td>6</td></tr>
+  <h3>Worked task. STRIDE for the API server</h3>
+  <div class="table-wrap"><div class="cap">Table 5.3. SavdoPlus API: STRIDE analysis (sample)</div>
+  <table><thead><tr><th>STRIDE</th><th>Threat found</th><th>Vulnerability</th><th>E and</th><th>T by</th><th>Risk</th></tr></thead><tbody>
+    <tr><td>S is</td><td>Signing in with leaked passwords (credential stuffing)</td><td>No MFA, attempts not limited</td><td>4</td><td>4</td><td>16</td></tr>
+    <tr><td>T by</td><td>Changing the basket price in the request</td><td>The price is taken from the browser</td><td>3</td><td>4</td><td>12</td></tr>
+    <tr><td>R is</td><td>An admin denies having changed a price</td><td>No audit log</td><td>2</td><td>3</td><td>6</td></tr>
     <tr><td>I to</td><td>Stack trace and database name on the error page</td><td>Debug mode is enabled</td><td>3</td><td>3</td><td>9</td></tr>
-    <tr><td>D. Other</td><td>The flow of requests on the day of the campaign</td><td>No rate limiting</td><td>3</td><td>4</td><td>12</td></tr>
-    <tr><td>E and</td><td>Whether the seller sees another seller ' s order (IDOR)</td><td>Object owner not checked</td><td>2</td><td>4</td><td>8</td></tr>
+    <tr><td>D. Other</td><td>A flood of requests on a sale day</td><td>No rate limiting</td><td>3</td><td>4</td><td>12</td></tr>
+    <tr><td>E and</td><td>A seller seeing another seller’s order (IDOR)</td><td>The object’s owner is not checked</td><td>2</td><td>4</td><td>8</td></tr>
   </tbody></table></div>
 
-  <h3>Risk matrix: raw and residual risk</h3>
-  <p>In the interactive matrix below, you can see eight of the most common threats to TradePlus: Assess probability (E) and impact (T), then activate protection measures. <b>residual risk</b> The total risk score is the sum of all rows.</p>
+  <h3>Risk matrix: inherent and residual risk</h3>
+  <p>The interactive matrix below contains 8 main SavdoPlus threats. Rate the likelihood (E) and impact (T) yourself, then enable countermeasures and watch how the <b>residual risk</b> decreases. The total risk score is the sum of all rows.</p>
   <div class="card" id="a05-heat">
     <style>
       #a05-heat .a05-wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -795,7 +795,7 @@ print("Jami xavfli oqim:", xavfli)
       <div style="overflow-x:auto"><div class="table-wrap"><table><thead><tr><th>#</th><th>Threat</th><th>E and</th><th>T by</th><th>Countermeasure</th><th>Risk</th></tr></thead><tbody class="a05-tb"></tbody></table></div></div>
       <div>
         <div class="a05-grid"></div>
-        <p style="text-align:center;font-size:.8rem;color:var(--muted);margin:6px 0 0">Vertical probability (E), and horizontal effect (T)</p>
+        <p style="text-align:center;font-size:.8rem;color:var(--muted);margin:6px 0 0">vertical: likelihood (E), horizontal: impact (T)</p>
       </div>
     </div>
     <div class="a05-sum"></div>
@@ -807,9 +807,9 @@ print("Jami xavfli oqim:", xavfli)
       ['Phishing email to staff',5,4,'Phishing exercises + email filter','E',-2],
       ['Credential stuffing (client accounts)',4,4,'MFA and attempt limitation','E',-3],
       ['Ransomware (serverlar)',3,5,'Offline backup + recovery plan','T',-3],
-      ['Unlocked CMS Plugin',4,5,'The process of controlling the seals','E',-3],
+      ['An unpatched CMS plugin',4,5,'The process of controlling the seals','E',-3],
       ['Change the value on request',3,4,'Calculate the price on the server','E',-2],
-      ['DDoS on the day of action',3,4,'CDN + rate limiting','T',-2],
+      ['DDoS on the day of a sale',3,4,'CDN + rate limiting','T',-2],
       ['Client database is not available (incorrect configuration)',2,5,'Configuration audit and encryption','T',-2],
       ['Insider: employee copies the database',2,4,'Minimum rights + DLP + logs','E',-1]
     ];
@@ -832,20 +832,20 @@ print("Jami xavfli oqim:", xavfli)
     draw();
   })();
   </script>
-  <div class="w-trials" data-title="Experimenting with a Matrix"><script type="application/json">
+  <div class="w-trials" data-title="Experiment with the matrix"><script type="application/json">
   [{"t":"Bitta chora","task":"<p>Enable only the MFA on line 2.</p>","predict":{"q":"How does the risk of credential stuffing change?","o":["16 → 4 (Right to center)","16 → 12","O‘zgarmaydi","16 → 0"],"a":0},"result":"E 4 → 1, risk 16 → 4.","why":"MFA dramatically reduces the likelihood that you'll be able to log in with your password, but the effect (what happens if an account is compromised) stays the same."},
    {"t":"Ransomware","task":"<p>Turn on the option in row 3 (offline backup).</p>","predict":{"q":"Does the reserve decrease E or T?","o":["T is an attack, but the outcome is mitigated","E ni will be less of an attack","Ikkalasini","Hech birini"],"a":0},"result":"T 5 → 2, risk 15 → 6.","why":"The reserve does not stop the attack, it <b>to restore</b> Other measures (e.g., EDR, MFA) are needed to reduce the likelihood so protection is multi-layered."}]
   </script></div>
 
   <h3>Independent tasks</h3>
-  <div class="w-quiz" data-title="3 . Determine the category of STRIDE"><script type="application/json">
+  <div class="w-quiz" data-title="3. Determine the STRIDE category"><script type="application/json">
   [{"q":"Xaridor pochtasiga do‘kon nomidan, lekin <code>savdoplus-uz.shop</code> domenidan «buyurtmangizni tasdiqlang» xati keldi.","o":["Spoofing","Tampering","Repudiation","Elevation of privilege"],"a":0,"e":"The store's name is a fake."},
    {"q":"CRM’dagi oddiy operator so‘rovdagi <code>role=operator</code> ni <code>role=admin</code> ga o‘zgartirib, admin funksiyalariga kirdi.","o":["Elevation of privilege","Information disclosure","Denial of service","Spoofing"],"a":0,"e":"Permissions are not verified on the server side."},
    {"q":"The backup files are available to everyone through a public link.","o":["Information disclosure","Tampering","Repudiation","Denial of service"],"a":0,"e":"Maxfiylik buzilishi."},
    {"q":"The bot is slowing down the search engine with thousands of requests per second.","o":["Denial of service","Spoofing","Tampering","Repudiation"],"a":0,"e":"Mavjudlikka hujum."}]
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="4 . Register of risks" data-stdin="3\nPhishing;5;4\nDDoS;3;4\nIDOR;2;3" data-rows="16" data-desc="Enter n and n row num;E;T. For each of them, enter a risk level name: in decreasing order of risk, if equal then alphabetically by name. Level: 15+ CRITICAL, 814 HIGHER, 47 MIDDLE, 13 LOWER. Finally Critics: k.">
+  <div class="w-py" id="py-2" data-title="4. Risk register" data-stdin="3\nPhishing;5;4\nDDoS;3;4\nIDOR;2;3" data-rows="16" data-desc="n and n lines “nom;E;T” are entered. For each print “risk daraja nom”: in descending order of risk, ties in alphabetical order of names. Level: 15+ KRITIK, 8–14 YUQORI, 4–7 O‘RTA, 1–3 PAST. At the end print “Kritiklar: k”.">
   <script type="text/plain" class="kod">
 n = int(input())
 reyestr = []
@@ -879,15 +879,15 @@ print("Kritiklar:", kritik)
 
 <section class="sec" data-toc="Assessing the impact of threats" data-sub="Topic 5.4">
   <h2>Assessing the impact of phishing, malware, ransomware and other threats</h2>
-  <p class="lead-p">Impact Assessment: The number of hours that are interrupted, the amount of revenue lost, the cost of restoration, the number of records broken.</p>
+  <p class="lead-p">Impact assessment is a numerical answer to the question “how bad is it?”: downtime hours, lost revenue, recovery cost, number of leaked records.</p>
 
-  <h3>Ransomware: How much time does parallel recovery save?</h3>
-  <p><b>Condition (conditional):</b> 12 servers of SavdoPlus are encrypted. It takes 3 hours to restore each one from clean backup. It takes 4 hours (this part is not parallel) to detect, stop the spread and prepare a clean environment. The store brings in 2 million soums per hour.</p>
+  <h3>Worked task. Ransomware: how much time does parallel recovery save?</h3>
+  <p><b>Situation (hypothetical):</b> 12 SavdoPlus servers have been encrypted. Restoring each from a clean backup takes 3 hours. Detection, containing the spread and preparing a clean environment take 4 hours (this part cannot be parallelised). The shop earns 2 million soum of revenue per hour.</p>
   <ol class="steps">
-    <li><div class="st-title">Separate the sequential and parallel part</div><p>Standby time h = 4 hours sequentially. Server recovery each server is independent, so multiple teams can work in parallel.</p></li>
-    <li><div class="st-title">Formula</div><p>T = h + S / k × t. One team (k = 1): 4 + 12 × 3 = <b>40 hours</b>, the damage amounted to 80 million soums .</p></li>
-    <li><div class="st-title">Increase Groups</div><p>k = 4: 4 + 3 × 3 = 13 hours; k = 5: 12/5 = 3 → another 13 hours (!); k = 12: 4 + 3 = 7 hours.</p></li>
-    <li><div class="st-title">Summary</div><p>Even with 12 teams, it's going to take less than 7 hours sequential part (4 hours) and a single server set the time limit for recovery.</p></li>
+    <li><div class="st-title">Separate the sequential and parallel parts</div><p>Preparation h = 4 hours is sequential. Restoring the servers: each server is independent, so several teams can work in parallel.</p></li>
+    <li><div class="st-title">Formula</div><p>T = h + ⌈S / k⌉ × t. One team (k = 1): 4 + 12 × 3 = <b>40 hours</b>, a loss of 80 million soum.</p></li>
+    <li><div class="st-title">Add more teams</div><p>k = 4: 4 + 3 × 3 = 13 hours; k = 5: ⌈12/5⌉ = 3 → again 13 hours (!); k = 12: 4 + 3 = 7 hours.</p></li>
+    <li><div class="st-title">Summary</div><p>Even with 12 teams it will not go below 7 hours: the sequential part (4 hours) and the time to restore one server set the limit. This is Amdahl’s law in a “real-life” form.</p></li>
   </ol>
   <div class="w-trials" data-title="Predict"><script type="application/json">
   [{"t":"5 jamoa","task":"<p>S = 12, t = 3, h = 4, k = 5.</p>","predict":{"q":"To‘xtash vaqti?","o":["13 soat","11,2 soat","10 soat","7 soat"],"a":0},"result":"13 soat","why":"⌈12/5⌉ = 3 «to‘lqin»: 5 + 5 + 2 server. Oxirgi to‘lqinda 3 ta jamoa bo‘sh turadi. Butun songa yaxlitlash parallel samaradorlikni pasaytiradi (yuk muvozanati muammosi)."},
@@ -895,7 +895,7 @@ print("Kritiklar:", kritik)
   </script></div>
 
   <h3>Independent tasks</h3>
-  <div class="w-py" id="py-3" data-title="5. Ransomware: stop and remove" data-stdin="2000000\n12\n3\n1\n4" data-rows="14" data-desc="Inputs (each in a separate row, integers): hourly revenue (sounds), number of servers S, time to restore one server t (hours), number of parallel teams k, preparation time h (hours).">
+  <div class="w-py" id="py-3" data-title="5. Ransomware: downtime and loss" data-stdin="2000000\n12\n3\n1\n4" data-rows="14" data-desc="Input (each on a separate line, integers): hourly revenue (soum), number of servers S, time to restore one server t (hours), number of parallel teams k, preparation time h (hours). Print “To‘xtash: X soat” and “Yo‘qotish: Y so‘m”.">
   <script type="text/plain" class="kod">
 import math
 daromad = int(input())
@@ -917,7 +917,7 @@ print(f"To‘xtash: {T} soat")
 print(f"Yo‘qotish: {T * daromad} so‘m")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="6 . SLE and ALE calculator" data-stdin="500000000\n40\n0.5" data-rows="12" data-desc="Enter the asset value AV (total), the loss ratio EF (%, total) and the annual recurrence ARO (fraction). Subtract SLE: X sums and ALE: Y sums (rounded to an integer: int(round...))">
+  <div class="w-py" id="py-4" data-title="6. SLE and ALE calculator" data-stdin="500000000\n40\n0.5" data-rows="12" data-desc="The asset value AV (soum, integer), loss share EF (%, integer) and annual occurrence rate ARO (decimal) are entered. Print “SLE: X so‘m” and “ALE: Y so‘m” (rounded to an integer: int(round(...))).">
   <script type="text/plain" class="kod">
 AV = int(input())
 EF = int(input())
@@ -935,20 +935,20 @@ print(f"ALE: {int(round(ALE))} so‘m")
   </script></div>
 </section>
 
-<section class="sec" data-toc="Protective measures" data-sub="Subject 5.5 ,">
-  <h2>Development of protection and prevention measures for the identified vulnerabilities</h2>
-  <p class="lead-p">The list of measures is endless, and the budget is finite, so each measure is chosen based on how much risk it reduces per capita.</p>
+<section class="sec" data-toc="Protective measures" data-sub="Topic 5.5">
+  <h2>Developing protection and prevention measures for the identified vulnerabilities</h2>
+  <p class="lead-p">The list of countermeasures is endless, but the budget is limited. So each measure is chosen by the criterion “how much risk does it reduce per soum”.</p>
 
-  <h3>Model assignment. action plan</h3>
+  <h3>Worked task. Plan of countermeasures</h3>
   <ol class="steps">
-    <li><div class="st-title">Measure for each critical and high risk</div><p>Phishing → training + mail filter + DMARC; credential stuffing → MFA + restricting attempts; ransomware → offline backup + EDR + segmentation; CMS → patch management.</p></li>
-    <li><div class="st-title">Select the type of item</div><p><b>Preceded by</b> (MFA, close), <b>identifier</b> (SIEM, EDR) and <b>repairer</b> A good plan will cover all three.</p></li>
-    <li><div class="st-title">Evaluate cost and benefit</div><p>The risk-reward ratio is the first approximation.</p></li>
-    <li><div class="st-title">Responsible and term</div><p>Each quarter should have an owner, duration and success rate (e.g., MFA coverage 100% End of 1 month).</p></li>
+    <li><div class="st-title">A measure for every critical and high risk</div><p>Phishing → training + mail filter + DMARC; credential stuffing → MFA + attempt limits; ransomware → offline backup + EDR + segmentation; CMS → patch management.</p></li>
+    <li><div class="st-title">Determine the type of the measure</div><p><b>Preventive</b> (MFA, patching), <b>detective</b> (SIEM, EDR), <b>recovery</b> (backups, recovery plan). A good plan includes all three types.</p></li>
+    <li><div class="st-title">Estimate the cost and benefit</div><p>The ratio of risk reduction to cost is a first approximation. Measures with a higher ratio come first.</p></li>
+    <li><div class="st-title">Owner and deadline</div><p>Every measure should have an owner, a deadline and a success indicator (for example, “MFA coverage 100% by the end of month 1”).</p></li>
   </ol>
 
   <h3>Independent tasks</h3>
-  <div class="w-py" id="py-5" data-title="7 . Selection of budgetary measures" data-stdin="100\n5\nMFA;20;40\nEDR;60;50\nZaxira;30;45\nOqitish;10;15\nWAF;50;30" data-rows="18" data-desc="Budget B (million soums), number of measures n, followed by n rows number;price;reduction. Greedy method: see the measures in decreasing order of price/decreasing ratio (if equal to name alphabet) and you can fit into the budget. Select them as +name (at least none Nothing selected), then Serve: X and Signed: Y.">
+  <div class="w-py" id="py-5" data-title="7. Selecting measures within a budget" data-stdin="100\n5\nMFA;20;40\nEDR;60;50\nZaxira;30;45\nOqitish;10;15\nWAF;50;30" data-rows="18" data-desc="Budget B (million soum), number of measures n, then n lines “nom;narx;kamaytirish”. Greedy method: go through the measures in descending order of reduction/cost ratio (ties alphabetically by name) and take each one that fits the budget. Print the chosen ones as “+ nom” (if none, “Hech narsa tanlanmadi”), then “Sarflandi: X” and “Kamaytirildi: Y”.">
   <script type="text/plain" class="kod">
 B = int(input())
 n = int(input())
@@ -980,9 +980,9 @@ for nom in tanlandi:
 print("Sarflandi:", sarf)
 print("Kamaytirildi:", kam)
   </script></div>
-  <div class="callout warn"><span class="ct">Warning: the greedy approach is not always optimal</span><p>In test 3, the greedy method got Z (60). But X + Y = 50 million gives 55 less. The opposite may be true for other data: it's a "knapsack" problem and requires dynamic programming to find an exact solution. Multipurpose optimization is discussed in more depth in paper 9 and practice 14.</p></div>
+  <div class="callout warn"><span class="ct">Caution: the greedy method is not always optimal</span><p>In test 3 the greedy method took Z (60). But X + Y for 50 million gives 55, which is less. With other data it can be the other way round: this is the “knapsack problem”, and an exact solution requires dynamic programming. Multi-objective optimisation is covered in more depth in Lecture 9 and Practical class 14.</p></div>
 
-  <div class="w-match" data-title="8.Threat → the most appropriate form of action"><script type="application/json">
+  <div class="w-match" data-title="8. Threat → the most suitable type of measure"><script type="application/json">
   [["Employees click on a phishing link","Forwarding: training and mail filter"],["The attacker has been lurking in the network for weeks","Determining: SIEM and EDR monitoring"],["Serverlar shifrlandi","Recovery: recover from offline backup"],["Login with broken passwords","Former: MFA"],["Unknown who changed the price","Verifying: audit logs"],["A fire destroyed the data center","Restorer: a backup site in another region"]]
   </script></div>
 </section>
@@ -990,28 +990,28 @@ print("Kamaytirildi:", kam)
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Mapping only technical components</td><td>People and processes (accountant, mail) are left out of the analysis</td><td>Include employee roles and external services in DFD</td></tr>
-    <tr><td>Putting probability and impact in context</td><td>Different analysts get different results</td><td>Write down the scale criteria in advance (e.g., 5 once a month)</td></tr>
-    <tr><td>Write the EF as a fraction instead of a percentage (0.4 instead of 40) and divide by 100 again</td><td>The damage is 100 times less .</td><td>Keep units the same</td></tr>
-    <tr><td>Expect linear acceleration by increasing the number of parallel sets</td><td>Sequential part and rounding are not taken into account</td><td>T = h + S/k × t; Amdal law</td></tr>
-    <tr><td>Preventive measures only</td><td>If the attack passes, it will not be detected and restored</td><td>Getting ahead + detecting + recovering</td></tr>
-    <tr><td>Incorrect calculation of block boundaries in map-reduce</td><td>Some log entries will drop or be counted twice</td><td>Particle size n/K, last particle may be shorter check the number of records</td></tr>
+    <tr><td>Mapping only the technical components</td><td>People and processes (accountant, email) are left out of the analysis</td><td>include staff roles and external services in the DFD too</td></tr>
+    <tr><td>Setting likelihood and impact by “gut feeling”</td><td>Different analysts get different results</td><td>Write down the scale criteria in advance (for example, “5 means once a month”)</td></tr>
+    <tr><td>Entering EF as a fraction rather than a percentage (0.4 instead of 40) and then dividing by 100 again</td><td>The loss comes out 100 times too small</td><td>Keep the units consistent</td></tr>
+    <tr><td>Expecting linear speed-up from adding parallel teams</td><td>The sequential part and rounding are not taken into account</td><td>T = h + ⌈S/k⌉ × t; Amdahl’s law</td></tr>
+    <tr><td>Only preventive measures</td><td>If an attack gets through, it is neither noticed nor recovered from</td><td>Prevention + detection + recovery</td></tr>
+    <tr><td>Miscalculating chunk boundaries in map-reduce</td><td>Some log records are lost or counted twice</td><td>The chunk size is ⌈n/K⌉ and the last chunk may be shorter: check the number of records</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: parallel detection of password selection in logs</h3>
-    <p>The logs of the SavdoPlus SIEM <b>K</b> input: K, boundary T, number of records n, then row n <code>ip natija</code> (result: <code>FAIL</code> or <code>OK</code>). <span class="xp">+ 60 XP</span></p>
+    <h3>Boss level: parallel detection of password guessing in login logs</h3>
+    <p>The SavdoPlus SIEM analyses login logs by splitting them among <b>K</b> workers. Input: K, threshold T, number of records n, then n lines <code>ip natija</code> (natija: <code>FAIL</code> or <code>OK</code>). <span class="xp">+60 XP</span></p>
     <ul>
-      <li>Piece size n / K; the i-th worker gets their piece that came in last (the last workers can be left empty). <code>working i: m record</code> Let's get this out.</li>
-      <li><b>The map:</b> Each worker counts the number of FAILs and OKs per IP in their subdivision. <b>Reduce:</b> Combine the results.</li>
-      <li>For IPs with a FAIL number of ≥ T <code>BLOK ip soni</code> (In decreasing order, equal to the number of FAILs in alphabetical IP).</li>
-      <li>For at least one of these , with an OK (in the same order) <code>XAVF ip muvaffaqiyatli kirgan</code> password may have been found!</li>
-      <li>No IP blocked <code>Shubhali IP yo‘q</code>.</li>
+      <li>The chunk size is ⌈n / K⌉; worker i takes its own chunk of consecutive records (the last workers may be left empty). For each worker print <code>ishchi i: m yozuv</code>.</li>
+      <li><b>Map:</b> each worker counts FAIL and OK per IP in its chunk. <b>Reduce:</b> combine the results.</li>
+      <li>For IPs with a FAIL count ≥ T print <code>BLOK ip soni</code> (in descending order of FAIL count, ties in alphabetical order of IP).</li>
+      <li>For those of them that have at least one OK (in the same order) print <code>XAVF ip muvaffaqiyatli kirgan</code>: the password may have been found!</li>
+      <li>If no IP is blocked, print <code>Shubhali IP yo‘q</code>.</li>
     </ul>
-    <div class="w-py" id="py-6" data-title="Parallel brute force detector" data-stdin="2\n3\n7\n1.1.1.1 FAIL\n1.1.1.1 FAIL\n2.2.2.2 OK\n1.1.1.1 FAIL\n3.3.3.3 FAIL\n1.1.1.1 OK\n3.3.3.3 FAIL" data-rows="22">
+    <div class="w-py" id="py-6" data-title="Parallel brute-force detector" data-stdin="2\n3\n7\n1.1.1.1 FAIL\n1.1.1.1 FAIL\n2.2.2.2 OK\n1.1.1.1 FAIL\n3.3.3.3 FAIL\n1.1.1.1 OK\n3.3.3.3 FAIL" data-rows="22">
     <script type="text/plain" class="kod">
 import math
 K = int(input())
@@ -1062,7 +1062,7 @@ for s, ip in blok:
     if OK.get(ip, 0) > 0:
         print("XAVF", ip, "muvaffaqiyatli kirgan")
     </script></div>
-    <p><b>The discussion:</b> if the logs are segmented by time instead of IP, then attempts from a single IP will be spread over multiple workers so without the reduce step you can't get the right result. in real SIEMs (e.g., streaming systems like Kafka + Spark) data is often <b>by key (IP)</b> What's the benefit and what's the risk of one heavy IP overloading a single worker?</p>
+    <p><b>Discussion:</b> if the logs are split into chunks by time rather than by IP, the attempts of one IP are spread over several workers, so the correct result cannot be obtained without the reduce stage. In real SIEMs (for example, streaming systems such as Kafka + Spark) data is often partitioned <b>by key (IP)</b>: one IP, one worker. What advantage does this give, and what risk (one “heavy” IP may overload one worker)?</p>
   </div>
 </section>
 
@@ -1080,43 +1080,43 @@ for s, ip in blok:
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Count the key components of an e-business system and trust zones.</summary><p>The client device (Internet), CDN and API (DMZ), database, CRM, accounting (internal), payment and mail/SMS providers (external), as well as the SIEM and backup system.</p></details>
-    <details class="qa"><summary>Why is DFD important in threat modeling?</summary><p>It shows where the data flows from and to, and it shows confidence limits STRIDE questions are given to these flow components.</p></details>
-    <details class="qa"><summary>What is the difference between qualitative (E × T) and quantitative (ALE) risk assessment?</summary><p>Qualitative assessment is quick and comparative (125 points), while quantitative assessment is monetary and directly compared to the cost of measures, but requires more information.</p></details>
-    <details class="qa"><summary>How are SLE, ARO and ALE calculated?</summary><p>SLE = AV × EF; ARO annual recurrence; ALE = SLE × ARO.</p></details>
-    <details class="qa"><summary>What factors are considered when assessing the impact of ransomware?</summary><p>Downtime (clarification, cleanup, restoration), lost revenue, recovery costs, the consequences of data breaches, fines and reputational loss.</p></details>
-    <details class="qa"><summary>Why does increasing the number of recovery teams not give infinite acceleration?</summary><p>The sequential part (clarification, preparation) does not shrink, S/k is rounded off and the recovery time of a single server becomes the lower bound Amdal's law makes sense.</p></details>
-    <details class="qa"><summary>Give examples of preventative, corrective and remedial actions.</summary><p>MFA, patches, training; SIEM, EDR, audit logs; offline backup, recovery plan, data center of the back up.</p></details>
-    <details class="qa"><summary>What's wrong with the greedy approach to choosing measures in a budget constraint?</summary><p>It obtains the best ratio at each step, but does not guarantee an overall optimal combination (the Ryukzak problem); dynamic programming is required for a precise solution.</p></details>
+    <details class="qa"><summary>List the main components and trust zones of an e-business system.</summary><p>The customer’s device (Internet), CDN and API (DMZ), database, CRM, accounting (internal), payment and email/SMS providers (external), as well as SIEM and the backup system.</p></details>
+    <details class="qa"><summary>Why is a DFD needed for threat modelling?</summary><p>It shows where data flows from and to, and the trust boundaries; the STRIDE questions are asked precisely of these flows and components.</p></details>
+    <details class="qa"><summary>What is the difference between qualitative (E × T) and quantitative (ALE) risk assessment?</summary><p>Qualitative assessment is fast and comparative (1–25 points); quantitative assessment is expressed in money and compared directly with the cost of measures, but requires more data.</p></details>
+    <details class="qa"><summary>How are SLE, ARO and ALE calculated?</summary><p>SLE = AV × EF; ARO is the annual rate of occurrence; ALE = SLE × ARO.</p></details>
+    <details class="qa"><summary>What factors are taken into account when assessing the impact of ransomware?</summary><p>Downtime (detection, cleanup, recovery), lost revenue, recovery costs, consequences of data leakage, fines and reputational damage.</p></details>
+    <details class="qa"><summary>Why does increasing the number of recovery teams not give unlimited speed-up?</summary><p>The sequential part (detection, preparation) does not shrink, ⌈S/k⌉ is rounded up, and the time to restore one server is a lower bound: the logic of Amdahl’s law.</p></details>
+    <details class="qa"><summary>Give examples of preventive, detective and recovery measures.</summary><p>MFA, patches, training; SIEM, EDR, audit logs; offline backups, a recovery plan, a standby data centre.</p></details>
+    <details class="qa"><summary>What is the drawback of the greedy method when selecting measures under a budget constraint?</summary><p>It takes the best ratio at each step but does not guarantee the overall optimal combination (the knapsack problem); an exact solution requires dynamic programming.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program (6 hours): <b>Methods of developing parallel algorithms and parallelizing problems</b>.</p>
-  <p>Combine this practice with: (1) DFD and trust zones for your e-business of choice; (2) STRIDE risk registers for at least 8 threats; (3) calculate SLE/ALE for the two most dangerous threats; (4) one security task (log analysis, mail scanning, file integrity checking or backup recovery) <b>Parallelise with</b>Write down: the way to break a task into chunks (by data/task), sequential part, expected acceleration (Amdal) and load balance problems; configure the Boss level program for this task.</p>
-  <div class="w-variant" data-title="Individual assignment: e-business object"><script type="application/json">
+  <p>Independent study topic from the course syllabus (6 hours): <b>“Developing parallel algorithms and methods for parallelising problems”</b>.</p>
+  <p>Complete it in connection with this practical class: for the e-business in your variant (1) draw a DFD and trust zones; (2) build a risk register with at least 8 STRIDE threats; (3) calculate SLE/ALE for the two most dangerous threats; (4) <b>parallelise</b> one security task (log analysis, email scanning, file integrity checking or recovery from backups): describe how the task is split into chunks (by data / by task), the sequential part, the expected speed-up (Amdahl) and load balancing problems; adapt the Boss level program to this task.</p>
+  <div class="w-variant" data-title="Individual assignment: an e-business object"><script type="application/json">
   ["Online store of a local clothing brand","Car rental service (online booking and payment)","Delivery app for a restaurant chain","Online queue and payment system of the private clinic","B2B portal of construction materials","The online platform for tutoring","Tour sales site of the tourist agency","Cabinet of dealers of the furniture factory","Electronic books and audiobooks store","The subscription system of the fitness club network","Export platform for agricultural products","Tracking system of the local courier service"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>DFDs, zones and hazardous flows are clearly indicated</td><td>1</td></tr>
-    <tr><td>STRIDE risk register (threat 8+) and SLE/ALE accounts</td><td>1,5</td></tr>
-    <tr><td>Schematic of the parallelism, Amdal estimate and load balance analysis</td><td>1,5</td></tr>
-    <tr><td>The customized application will run and be annotated</td><td>1</td></tr>
+    <tr><td>DFD, zones and risky flows are clearly shown</td><td>1</td></tr>
+    <tr><td>STRIDE risk register (8+ threats) and SLE/ALE calculations</td><td>1,5</td></tr>
+    <tr><td>Parallelisation scheme, Amdahl estimate, load balancing analysis</td><td>1,5</td></tr>
+    <tr><td>The adapted program works and is commented</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Map first</b>Assets, zones and flows (DFD) the basis of analysis.</div>
-    <div><b>Confidence limit</b>Every stream that crosses the zone requires encryption and authentication.</div>
-    <div><b>STRIDE + matrix is</b>Threats are categorized and ordered by E × T; the measures reduce residual risk.</div>
-    <div><b>Currency language</b>SLE = AV × EF, ALE = SLE × ARO Speak this language with the management.</div>
-    <div><b>Parallel recovery</b>T = h + S/k × t: sequential part and rounding limits the acceleration.</div>
-    <div><b>Other instruments</b>Overhaul + identify + recover; in the budget by efficiency ratio.</div>
-    <div><b>Map-reduce</b>The logs are split into pieces and analyzed in parallel, while the grid recreates a holistic view.</div>
+    <div><b>Map first</b>Assets, zones and flows (DFD) are the foundation of the analysis.</div>
+    <div><b>Trust boundary</b>Every flow crossing a zone requires encryption and authentication.</div>
+    <div><b>STRIDE + matrix</b>Threats are categorised and ranked by E × T; countermeasures reduce the residual risk.</div>
+    <div><b>The language of money</b>SLE = AV × EF, ALE = SLE × ARO: speak to management in this language.</div>
+    <div><b>Parallel recovery</b>T = h + ⌈S/k⌉ × t: the sequential part and rounding limit the speed-up.</div>
+    <div><b>Countermeasures</b>Prevention + detection + recovery; within a budget, by effectiveness ratio.</div>
+    <div><b>Map-reduce</b>Logs are split into chunks and analysed in parallel, and reduce restores the whole picture.</div>
   </div>
 </section>
 <section class="final" id="natija">

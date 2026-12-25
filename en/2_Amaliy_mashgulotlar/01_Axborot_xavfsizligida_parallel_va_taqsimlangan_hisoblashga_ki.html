@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "amaliy", "num": 1, "prog": "pth", "title": "Introduction to parallel and distributed computing in information security. Identifying the main components of a parallel and distributed computing environment. Studying data exchange between the nodes of a distributed system and the computing processes. Setting up a simple distributed computing environment and observing how it works. Identifying the main security requirements that may arise in the system", "lead": "Today you are the “architect” of a small SOC cluster: you will assemble a distributed environment of a master and worker nodes, split log analysis and password hash searching across it, watch the messages between nodes, “switch off” one node, put an MITM attacker on the path and see how HMAC catches them. Finally you will draw up a list of security requirements for the system.", "duration": "2 academic hours (80 minutes)", "goals": ["You can identify and diagram the components of a parallel or distributed environment (sockets, networking, storage, scheduling, monitoring)", "You can write algorithms to break data into chunks and aggregate the results in a masterworker model", "You can calculate the transmission time using a model of α + m/β", "You can monitor distributed computing in a simulator and analyze the consequences of failures and attacks", "You can use HMAC to check the integrity of results from nodes", "you can form CIA-based security requirements for a simple distributed system"], "plan": ["Access to parallel and distributed computing in information security", "Identify the main components of parallel and distributed computing environments", "Studying information exchange and computational processes between nodes of a distributed system", "Organization of a simple distributed computing environment and monitoring its operation", "Identification of the main security requirements that may arise in a system"], "file": "01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A01", "kind": "amaliy", "num": 1, "prog": "pth", "title": "Introduction to parallel and distributed computing in information security. Identifying the main components of a parallel and distributed computing environment. Studying data exchange between the nodes of a distributed system and the computing processes. Setting up a simple distributed computing environment and observing how it works. Identifying the main security requirements that may arise in the system", "lead": "Today you are the “architect” of a small SOC cluster: you will assemble a distributed environment of a master and worker nodes, split log analysis and password hash searching across it, watch the messages between nodes, “switch off” one node, put an MITM attacker on the path and see how HMAC catches them. Finally you will draw up a list of security requirements for the system.", "duration": "2 academic hours (80 minutes)", "goals": ["identify the components of a parallel and distributed environment (nodes, network, storage, scheduler, monitoring) and show them on a diagram", "write algorithms that split data into chunks and collect results in the master–worker model", "calculate message transfer time with the α + m/β model", "observe distributed computing in a simulator and analyze the consequences of failures and attacks", "check the integrity of results coming from nodes using HMAC", "formulate CIA-based security requirements for a simple distributed system"], "plan": ["Introduction to parallel and distributed computing in information security", "Identifying the main components of a parallel and distributed computing environment", "Studying data exchange and computation processes between the nodes of a distributed system", "Setting up a simple distributed computing environment and observing how it works", "Identifying the main security requirements that may arise in the system"], "file": "01_Axborot_xavfsizligida_parallel_va_taqsimlangan_hisoblashga_ki.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">01</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can identify and diagram the components of a parallel or distributed environment (sockets, networking, storage, scheduling, monitoring)</li><li>You can write algorithms to break data into chunks and aggregate the results in a masterworker model</li><li>You can calculate the transmission time using a model of α + m/β</li><li>You can monitor distributed computing in a simulator and analyze the consequences of failures and attacks</li><li>You can use HMAC to check the integrity of results from nodes</li><li>you can form CIA-based security requirements for a simple distributed system</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Access to parallel and distributed computing in information security</li><li>Identify the main components of parallel and distributed computing environments</li><li>Studying information exchange and computational processes between nodes of a distributed system</li><li>Organization of a simple distributed computing environment and monitoring its operation</li><li>Identification of the main security requirements that may arise in a system</li></ol></div></div><div class="pyto"><p>Rule of thumb: in a distributed system <b>do not blindly trust any news</b>. Ask three questions for each outcome: who sent it (authenticity)? was there no change in the route (identity)? did it arrive on time (availability)?</p></div></section>
-<div class="hook"><b class="q">Are 4 computers four times faster than 1?</b><p>The SOC laboratory at the university has 40 million lines of logs to check overnight. one server runs for eight hours. they put four computers on a network and divided up the work - it took 2.5 hours, not two. plus, one computer got lost halfway through, while the result from another was... suspiciously small. Today, you're going to do exactly that.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>identify the components of a parallel and distributed environment (nodes, network, storage, scheduler, monitoring) and show them on a diagram</li><li>write algorithms that split data into chunks and collect results in the master–worker model</li><li>calculate message transfer time with the α + m/β model</li><li>observe distributed computing in a simulator and analyze the consequences of failures and attacks</li><li>check the integrity of results coming from nodes using HMAC</li><li>formulate CIA-based security requirements for a simple distributed system</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Introduction to parallel and distributed computing in information security</li><li>Identifying the main components of a parallel and distributed computing environment</li><li>Studying data exchange and computation processes between the nodes of a distributed system</li><li>Setting up a simple distributed computing environment and observing how it works</li><li>Identifying the main security requirements that may arise in the system</li></ol></div></div><div class="pyto"><p>Rule of the practical class: in a distributed system <b>never trust any message blindly</b>. Ask three questions about every result: who sent it (authenticity)? was it altered on the way (integrity)? did it arrive on time (availability)?</p></div></section>
+<div class="hook"><b class="q">Do 4 computers work 4 times faster than 1?</b><p>In a university SOC lab, a log of 40 million lines has to be checked overnight. One server takes 8 hours. The lab assistants connected four computers to a network and split the work — the result came out in 2.5 hours, not 2. On top of that, one computer “froze” halfway, and the result that came from another was… suspiciously small. Today you will solve exactly these problems with your own hands.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -661,19 +661,19 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Introduction and overview" data-sub="Topic 1.1">
-  <h2>Access to parallel and distributed computing in information security</h2>
-  <p class="lead-p">You saw in lesson 1 that the parallel force serves both the attacker and the defender, but in practice we're on the side of the defender: building a small distributed computing environment for SOC and making it secure.</p>
-  <div class="table-wrap"><div class="cap">Table 1.1: Formulas and concepts needed for practice</div>
+<section class="sec" data-toc="Introduction and theory" data-sub="Topic 1.1">
+  <h2>Introduction to parallel and distributed computing in information security</h2>
+  <p class="lead-p">In Lecture 1 you saw that parallel power serves both the attacker and the defender. In the practical class we stand on the defender’s side: we build a small distributed computing environment for a SOC and make it secure.</p>
+  <div class="table-wrap"><div class="cap">Table 1.1. Formulas and concepts needed for the practical class</div>
   <table><thead><tr><th>What?</th><th>Formula / rule</th><th>Example</th></tr></thead><tbody>
-    <tr><td>Acceleration and efficiency</td><td><code>S = T₁/T_N</code>, <code>E = S/N</code></td><td>8 hours → 2.5 hours, where N = 4: S = 3,2, E = 80%</td></tr>
-    <tr><td>The operation</td><td><code>S = 1/((1−p) + p/N)</code></td><td>p = 0.95, N = 4 → S ≈ 3.48 and</td></tr>
-    <tr><td>Message transmission time (Hockney model)</td><td><code>T = α + m/β</code></td><td>α = 2 ms, m = 10 MB and β = 100 MB/s → 102 ms</td></tr>
-    <tr><td>Block allocation</td><td>n elements to the operator P: n/P for each, remainder +1 for first</td><td>10 → 3 workers: 4, 3, 3</td></tr>
-    <tr><td>Round-robin allocation</td><td>i-element → working <code>i mod P</code></td><td>passwords: 0, 3, 6... → working one</td></tr>
-    <tr><td>Competency check</td><td><code>teg = HMAC-SHA256(K, xabar)</code>, comparison constant time</td><td><code>hmac.compare_digest(a, b)</code></td></tr>
+    <tr><td>Speedup and efficiency</td><td><code>S = T₁/T_N</code>, <code>E = S/N</code></td><td>8 hours → 2.5 hours, N = 4: S = 3.2, E = 80%</td></tr>
+    <tr><td>Amdahl</td><td><code>S = 1/((1−p) + p/N)</code></td><td>p = 0.95, N = 4 → S ≈ 3.48</td></tr>
+    <tr><td>Message transfer time (Hockney model)</td><td><code>T = α + m/β</code></td><td>α = 2 ms, m = 10 MB, β = 100 MB/s → 102 ms</td></tr>
+    <tr><td>Block partitioning</td><td>n elements to P workers: each gets ⌊n/P⌋, and the first ones get +1 from the remainder</td><td>10 items → 3 workers: 4, 3, 3</td></tr>
+    <tr><td>Round-robin distribution</td><td>element i → worker <code>i mod P</code></td><td>passwords: 0, 3, 6… → worker 1</td></tr>
+    <tr><td>Integrity check</td><td><code>tag = HMAC-SHA256(K, message)</code>, constant-time comparison</td><td><code>hmac.compare_digest(a, b)</code></td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">About Python in the Browser</span><p>Python on this page can't run actual flows and processes. <b>simulation</b> So what we're going to do is we're going to run the worker logic exactly like in a cluster, but it's done in sequence.</p></div>
+  <div class="callout info"><span class="ct">About Python in the browser</span><p>The Python on this page (Pyodide) cannot start real threads and processes. So we <b>simulate</b> parallelism: the logic of the workers is exactly as on a cluster, only executed one after another. Instructions for running real parallel code on your computer are given in section 1.4.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"If the acceleration is 3.2 at 4 identical knots, it's 80% efficient.","a":true,"e":"E = S/N = 3,2/4 = 0,8."},
    {"s":"In a distributed system, nodes share information through shared RAM.","a":false,"e":"Tugun is a separate computer: only via network messages."},
@@ -682,42 +682,42 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Components of environment" data-sub="Topic 1.2">
-  <h2>Identify the main components of parallel and distributed computing environments</h2>
-  <p class="lead-p">Any distributed environment -- whether it's a Hadoop cluster, cloud-based SIEM or blockchain network -- is built on the same building blocks, and identifying them is the first step in security auditing: you can't protect if you don't know what you're protecting.</p>
+<section class="sec" data-toc="Environment components" data-sub="Topic 1.2">
+  <h2>Identifying the main components of a parallel and distributed computing environment</h2>
+  <p class="lead-p">Any distributed environment — a Hadoop cluster, a SIEM in the cloud or a blockchain network — is built from the same “bricks”. Knowing them is the first step of a security audit: if you do not know what you are protecting, you cannot protect it.</p>
 
   <figure class="fig">
     <svg viewBox="0 0 700 250" role="img" aria-label="Components of a distributed computing environment">
       <g font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">
-        <rect x="20" y="20" width="150" height="54" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="95" y="44" fill="#38BDF8">Client / analytic</text><text x="95" y="62" fill="#A6C3BA" font-size="11">sends the task</text>
-        <rect x="250" y="20" width="200" height="54" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="350" y="44" fill="#22E3A0">Master / scheduler</text><text x="350" y="62" fill="#A6C3BA" font-size="11">becomes, distributes, collects</text>
-        <rect x="530" y="20" width="150" height="54" rx="10" fill="rgba(251,191,36,.12)" stroke="#FBBF24"/><text x="605" y="44" fill="#FBBF24">Monitoring</text><text x="605" y="62" fill="#A6C3BA" font-size="11">heartbeat, log and SIEM</text>
-        <rect x="120" y="120" width="460" height="34" rx="10" fill="rgba(255,255,255,.05)" stroke="#E6F4EF" stroke-dasharray="5 4"/><text x="350" y="142" fill="#E6F4EF">The network (TCP/IP, RPC, message queue) is secured with TLS</text>
+        <rect x="20" y="20" width="150" height="54" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="95" y="44" fill="#38BDF8">Client / analyst</text><text x="95" y="62" fill="#A6C3BA" font-size="11">sends a task</text>
+        <rect x="250" y="20" width="200" height="54" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="350" y="44" fill="#22E3A0">Master / scheduler</text><text x="350" y="62" fill="#A6C3BA" font-size="11">splits, distributes, collects</text>
+        <rect x="530" y="20" width="150" height="54" rx="10" fill="rgba(251,191,36,.12)" stroke="#FBBF24"/><text x="605" y="44" fill="#FBBF24">Monitoring</text><text x="605" y="62" fill="#A6C3BA" font-size="11">heartbeat, log, SIEM</text>
+        <rect x="120" y="120" width="460" height="34" rx="10" fill="rgba(255,255,255,.05)" stroke="#E6F4EF" stroke-dasharray="5 4"/><text x="350" y="142" fill="#E6F4EF">Network (TCP/IP, RPC, message queue) — protected with TLS</text>
         <g fill="rgba(34,227,160,.1)" stroke="#22E3A0"><rect x="40" y="186" width="120" height="44" rx="10"/><rect x="200" y="186" width="120" height="44" rx="10"/><rect x="360" y="186" width="120" height="44" rx="10"/><rect x="520" y="186" width="140" height="44" rx="10"/></g>
         <g fill="#E6F4EF"><text x="100" y="213">Worker 1</text><text x="260" y="213">Worker 2</text><text x="420" y="213">Worker 3</text><text x="590" y="206">Distributed</text><text x="590" y="222">storage (HDFS, S3)</text></g>
         <g stroke="#6B8880" stroke-width="2"><line x1="170" y1="47" x2="250" y2="47"/><line x1="450" y1="47" x2="530" y2="47"/><line x1="350" y1="74" x2="350" y2="120"/><line x1="100" y1="154" x2="100" y2="186"/><line x1="260" y1="154" x2="260" y2="186"/><line x1="420" y1="154" x2="420" y2="186"/><line x1="590" y1="154" x2="590" y2="186"/></g>
       </g>
     </svg>
-    <figcaption><b>Figure 1.1 is shown below.</b> Components of a simple distributed computing environment</figcaption>
+    <figcaption><b>Figure 1.1.</b> Components of a simple distributed computing environment</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">Table 1.2: Components, functions and associated risks</div>
+  <div class="table-wrap"><div class="cap">Table 1.2. Components, their tasks and specific risks</div>
   <table><thead><tr><th>Component</th><th>Purpose</th><th>Real example</th><th>Main risk</th></tr></thead><tbody>
-    <tr><td>Calculating nodes</td><td>Calculating chunks in the CPU/GPU cores</td><td>servers, VMs, containers and GPU cards</td><td>returns false if the node is infected</td></tr>
-    <tr><td>Planning officer (master)</td><td>share tasks, queue, try again</td><td>Slurm, YARN, Kubernetes and Spark drivers</td><td>single point of failure; if it occupies the entire cluster</td></tr>
-    <tr><td>Communication layer</td><td>messages, RPCs and queues</td><td>MPI, gRPC, Kafka and RabbitMQ</td><td>to listen, to fake, to repeat</td></tr>
-    <tr><td>Distributed storage</td><td>access data and results</td><td>HDFS, Ceph and S3</td><td>open storage, unauthorized modification</td></tr>
-    <tr><td>Identification and keys</td><td>verify who is who</td><td>certificates.</td><td>you lock → forge any node</td></tr>
-    <tr><td>Monitoring</td><td>state, heartbeat, log, and alert</td><td>Prometheus, ELK and SIEM</td><td>Hide permissions by deleting/pausing logs</td></tr>
+    <tr><td>Compute nodes</td><td>computing chunks on CPU/GPU cores</td><td>servers, VMs, containers, GPU cards</td><td>an infected node returns a false result</td></tr>
+    <tr><td>Scheduler (master)</td><td>splitting tasks, queueing, retrying</td><td>Slurm, YARN, Kubernetes, Spark driver</td><td>single point of failure; if seized — the whole cluster</td></tr>
+    <tr><td>Communication layer</td><td>messages, RPC, queues</td><td>MPI, gRPC, Kafka, RabbitMQ</td><td>eavesdropping, forging, replaying</td></tr>
+    <tr><td>Distributed storage</td><td>input data and results</td><td>HDFS, Ceph, S3</td><td>a storage left open, unauthorized modification</td></tr>
+    <tr><td>Identity and keys</td><td>confirming who is who</td><td>Kerberos, PKI/certificates, Vault</td><td>key leak → any node can be impersonated</td></tr>
+    <tr><td>Monitoring</td><td>state, heartbeat, logs, alerts</td><td>Prometheus, ELK, SIEM</td><td>hiding traces by deleting/stopping logs</td></tr>
   </tbody></table></div>
 
-  <h3>Sample assignment: Inventory of cluster resources</h3>
+  <h3>Sample task. Inventory of cluster resources</h3>
   <ol class="steps">
-    <li><div class="st-title">Gather data</div><p>Name and number of cores for each node (in Linux <code>nproc</code>, in Windows <code>echo %NUMBER_OF_PROCESSORS%</code>).</p></li>
-    <li><div class="st-title">Calculate the total power</div><p>The total number of nodes is the degree of theoretical parallelism. The strongest node is a candidate for planner (but from a security point of view, it's better to have master separately, protected).</p></li>
-    <li><div class="st-title">Filter by</div><p>Determine the number of nodes with at least k nuclei for more complex tasks (e.g., steganalysis).</p></li>
+    <li><div class="st-title">Gather the data</div><p>For every node, its name and number of cores (<code>nproc</code> on Linux, <code>echo %NUMBER_OF_PROCESSORS%</code> on Windows).</p></li>
+    <li><div class="st-title">Calculate the total capacity</div><p>The total number of cores is the theoretical degree of parallelism. The strongest node is a candidate for the scheduler (though from a security point of view it is better for the master to be separate and protected).</p></li>
+    <li><div class="st-title">Filter</div><p>For heavy tasks (for example, steganalysis), determine the number of nodes with at least k cores.</p></li>
   </ol>
-  <div class="w-py" id="py-1" data-title="1 . Inventory of the cluster" data-desc="The first row contains n, followed by a row of n num nuclei, and the last row contains k. Output: Total nuclei: X, Strongest: name (Y) (if equal to is the first occurrence), nodes with k+ nuclei: Z." data-stdin="4\nsoc-01 8\nsoc-02 16\ngpu-01 32\nsoc-03 8\n16">
+  <div class="w-py" id="py-1" data-title="1. Cluster inventory" data-desc="n on the first line, then n lines “nom yadro” (name, cores), and k on the last line. Output: «Jami yadro: X», «Eng kuchli: nom (Y)» (if tied, the first one encountered), «k+ yadroli tugunlar: Z»." data-stdin="4\nsoc-01 8\nsoc-02 16\ngpu-01 32\nsoc-03 8\n16">
   <script type="text/plain" class="kod">
 n = int(input())
 tugunlar = []
@@ -749,27 +749,27 @@ print("k+ yadroli tugunlar:", sum(1 for _, y in tugunlar if y >= k))
   </script></div>
 </section>
 
-<section class="sec" data-toc="Exchange of data" data-sub="Topic 1.3">
-  <h2>Studying information exchange and computational processes between nodes of a distributed system</h2>
-  <p class="lead-p">Distributed computing is computing + communication. Communication isn't free: each message requires a delay (α) and transmission time (m/β). Moreover, it is the communication channel that is most convenient for an attacker.</p>
+<section class="sec" data-toc="Data exchange" data-sub="Topic 1.3">
+  <h2>Studying data exchange and computation processes between the nodes of a distributed system</h2>
+  <p class="lead-p">Distributed computing is “computation + communication”. Communication is not free: every message costs latency (α) and transfer time (m/β). Besides, the communication channel itself is the most convenient target for an attacker.</p>
 
-  <h3>Basic connection patterns</h3>
-  <div class="table-wrap"><div class="cap">Table 1.3 - Collective communication operations (terminology of MPI) is defined as</div>
-  <table><thead><tr><th>Operation</th><th>What does it do?</th><th>Example in SOC</th></tr></thead><tbody>
-    <tr><td>send / recv</td><td>from one node to another</td><td>sends the working result to master</td></tr>
-    <tr><td>broadcast</td><td>one value all</td><td>new IDS signatures are sent to all sensors</td></tr>
-    <tr><td>scatter</td><td>into massive chunks, one for each</td><td>log file rows to workers</td></tr>
-    <tr><td>gather</td><td>one from each one button</td><td>partial accounts to master</td></tr>
-    <tr><td>reduce</td><td>action with addition (added, max)</td><td>the sum of FAIL numbers for all workers</td></tr>
+  <h3>Basic communication patterns</h3>
+  <div class="table-wrap"><div class="cap">Table 1.3. Collective communication operations (MPI terminology)</div>
+  <table><thead><tr><th>Operation</th><th>What does it do?</th><th>Example in a SOC</th></tr></thead><tbody>
+    <tr><td>send / recv</td><td>from one node to one node</td><td>a worker sends its result to the master</td></tr>
+    <tr><td>broadcast</td><td>one value to everyone</td><td>new IDS signatures to all sensors</td></tr>
+    <tr><td>scatter</td><td>an array is split into parts, one to each</td><td>log file lines to the workers</td></tr>
+    <tr><td>gather</td><td>one from each — to one node</td><td>partial counts to the master</td></tr>
+    <tr><td>reduce</td><td>collecting together with an operation (sum, max)</td><td>the sum of FAIL counts from all workers</td></tr>
   </tbody></table></div>
 
-  <h3>Sample assignment. time to split and transfer</h3>
+  <h3>Sample task. Partitioning into chunks and transfer time</h3>
   <ol class="steps">
-    <li><div class="st-title">Being Blocked</div><p>n elements to the operator P: <code>q, r = divmod(n, P)</code>So the first two workers get q plus 1, and then they all get q, so the difference between the pieces is not greater than 1.</p></li>
-    <li><div class="st-title">Calculate the Boundaries</div><p>i is the sum of what was before the beginning of the work; end = head + volume - 1 .</p></li>
-    <li><div class="st-title">Estimate the cost of a connection</div><p>Sending each slice: <code>α + m/β</code>. If all messages are sent through the same channel consecutively, their times will be added up.</p></li>
+    <li><div class="st-title">Block partitioning</div><p>n elements to P workers: <code>q, r = divmod(n, P)</code>; the first r workers get q+1 each, the rest get q. This way the chunks differ by no more than 1.</p></li>
+    <li><div class="st-title">Calculate the boundaries</div><p>The start of worker i is the sum of the previous ones; end = start + size − 1.</p></li>
+    <li><div class="st-title">Estimate the communication cost</div><p>Sending each chunk: <code>α + m/β</code>. If all messages go sequentially through one channel, their times add up.</p></li>
   </ol>
-  <div class="w-trace" data-title="Blocked by step">
+  <div class="w-trace" data-title="Block partitioning step by step">
   <script type="text/plain" class="kod">
 n, P = 10, 3
 q, r = divmod(n, P)
@@ -780,7 +780,7 @@ for i in range(P):
     boshi += hajm
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="2. Scatter: boundaries of chunks" data-desc="Input: n (number of elements, numbered from 0 to n−1) and P (workers). Divide the block and subtract worker i: a-b (h) ta for each worker. If an empty piece is left with (n < P), then worker i is empty." data-stdin="10\n3">
+  <div class="w-py" id="py-2" data-title="2. Scatter: chunk boundaries" data-desc="Input: n (number of elements, numbered from 0 to n−1) and P (workers). Partition into blocks and for each worker output «ishchi i: a-b (h ta)». If a chunk is empty (n < P) — «ishchi i: bo‘sh»." data-stdin="10\n3">
   <script type="text/plain" class="kod">
 n = int(input())
 P = int(input())
@@ -800,7 +800,7 @@ for i in range(P):
     boshi += hajm
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="3.Cost of the connection (α + m/β)" data-desc="Input: α (ms), β (MB/s), size of each bit m (MB), number of bits k each in a separate row (can be fractional, k integer). The bits are sent sequentially through one channel. Output: One message: X ms and Total: Y ms (2 rooms)." data-stdin="2\n100\n10\n4">
+  <div class="w-py" id="py-3" data-title="3. Communication cost (α + m/β)" data-desc="Input: α (ms), β (MB/s), the size of each chunk m (MB) and the number of chunks k — each on a separate line (may be fractional; k is an integer). The chunks are sent one after another through one channel. Output: «Bitta xabar: X ms» and «Jami: Y ms» (2 decimals)." data-stdin="2\n100\n10\n4">
   <script type="text/plain" class="kod">
 alfa = float(input())
 beta = float(input())
@@ -817,12 +817,12 @@ bitta = alfa + m / beta * 1000
 print(f"Bitta xabar: {bitta:.2f} ms")
 print(f"Jami: {bitta * k:.2f} ms")
   </script></div>
-  <div class="callout tip"><span class="ct">Conclusion</span><p>See test 2: 1000 micro-messages cost half a second for 1 KB of data almost all delay. <b>batch (batch)</b> But the accumulation delayed detection time -- that's a security compromise.</p></div>
+  <div class="callout tip"><span class="ct">Conclusion</span><p>See test 2: 1000 small messages “eat” half a second for 1 KB of data — almost all of it latency. That is why SIEM agents send logs <b>in batches (batch)</b>. But batching delays the detection of an incident — this too is a security trade-off.</p></div>
 </section>
 
-<section class="sec" data-toc="Organizing the environment" data-sub="Topic 1.4">
-  <h2>Organization of a simple distributed computing environment and monitoring its operation</h2>
-  <p class="lead-p">Now, we're going to run a simulation of the environment with master and four workers. Task: Count suspicious entries in 8 log sections that are sent to each worker and returned to the master. Observe first without modifying anything, then add failure and attack.</p>
+<section class="sec" data-toc="Setting up the environment" data-sub="Topic 1.4">
+  <h2>Setting up a simple distributed computing environment and observing how it works</h2>
+  <p class="lead-p">Now we “launch” in the simulator an environment consisting of a master and 4 workers. The task: count suspicious records in 8 log chunks. Each chunk is sent to a worker and the result returns to the master. First observe without changing anything, then add a failure and an attack.</p>
 
   <div class="card" id="a01-net">
     <style>
@@ -840,17 +840,17 @@ print(f"Jami: {bitta * k:.2f} ms")
     <h4 style="margin-top:0">:ik-tarmoq: SOC cluster simulator: master + 4 workers</h4>
     <canvas class="a01-cv" width="720" height="300"></canvas>
     <div class="a01-ctl">
-      <label><input type="checkbox" class="a01-f"> Employee leaves 3 jobs</label>
-      <label><input type="checkbox" class="a01-m"> MITM attacker on working channel 2</label>
-      <label><input type="checkbox" class="a01-h"> HMAC inspection</label>
+      <label><input type="checkbox" class="a01-f"> Worker 3 fails</label>
+      <label><input type="checkbox" class="a01-m"> MITM attacker on worker 2’s channel</label>
+      <label><input type="checkbox" class="a01-h"> HMAC verification</label>
       <label><input type="checkbox" class="a01-t"> TLS encryption</label>
     </div>
     <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn sm primary a01-go">:ik-ijro: Run</button><button type="button" class="btn sm a01-rs">:ik-takror: Again</button></div>
     <div class="a01-g">
-      <div><div class="a01-h">This is the Master Journal .</div><div class="a01-log" aria-live="polite"></div></div>
-      <div><div class="a01-h">Sniffer (working channel 2)</div><div class="a01-snf"></div></div>
+      <div><div class="a01-h">MASTER LOG</div><div class="a01-log" aria-live="polite"></div></div>
+      <div><div class="a01-h">ATTACKER’S SNIFFER (worker 2’s channel)</div><div class="a01-snf"></div></div>
     </div>
-    <div class="a01-res">We don't have a result yet.</div>
+    <div class="a01-res">No result yet.</div>
   </div>
   <script>
   (function(){
@@ -864,7 +864,7 @@ print(f"Jami: {bitta * k:.2f} ms")
     function reset(){
       if(raf) cancelAnimationFrame(raf); raf=null;
       st={t:0,queue:[0,1,2,3,4,5,6,7],msgs:[],wk:[0,1,2,3].map(function(i){return {busy:-1,until:0,dead:false,sent:0,bad:false};}),done:{},total:0,fin:false,suspect:{}};
-      logEl.textContent=''; snf.textContent=''; res.textContent='We don\'t have a result yet.'; draw();
+      logEl.textContent=''; snf.textContent=''; res.textContent='No result yet.'; draw();
     }
     function tag(v){ return ((v*2654435761)>>>0).toString(16).slice(0,8); }
     function send(from,to,kind,chunk,val){ st.msgs.push({from:from,to:to,kind:kind,chunk:chunk,val:val,p:0,tag:tag(val+chunk*1000),tampered:false}); }
@@ -934,17 +934,17 @@ print(f"Jami: {bitta * k:.2f} ms")
   })();
   </script>
 
-  <h3>Plan of Surveillance</h3>
+  <h3>Observation plan</h3>
   <ol class="steps">
-    <li><div class="st-title">Clean start</div><p>Turn all the characters off and on, watch how the pieces are distributed in the journal, which worker is faster, it should be right.</p></li>
-    <li><div class="st-title">Fault</div><p>Worker 3 quits Turn on. Master heartbeat When the waiting time is over, master will mark worker 3 as dead and pass the piece to another. <b>availability</b> and resilience to failure.</p></li>
-    <li><div class="st-title">The MITM attack</div><p>Now just turn on MITM. In Sniffer, the attacker reads all tasks and results openly (<b>confidentiality</b> broken) and replaces the result with a zero. Master won't notice this Final count is incorrect (<b>integrity</b> was broken).</p></li>
-    <li><div class="st-title">HMAC</div><p>MITM + HMAC: the corrupted result is rejected and the piece is passed to another worker.</p></li>
-    <li><div class="st-title">TLS</div><p>MITM + TLS: An attacker can only see the encrypted record; attempts to modify it will be rejected due to authenticated encryption.</p></li>
+    <li><div class="st-title">Clean run</div><p>Clear all the checkboxes and run. Watch in the log how the chunks are distributed and which worker is faster. The result must come out correct.</p></li>
+    <li><div class="st-title">Fault</div><p>Turn on “Worker 3 fails”. When the heartbeat timeout expires, the master marks worker 3 as dead and gives the chunk to another. The result is correct, but it takes longer — this is <b>availability</b> and fault tolerance.</p></li>
+    <li><div class="st-title">MITM attack</div><p>Now turn on only “MITM”. In the sniffer the attacker reads all tasks and results in plain form (<b>confidentiality</b> is broken) and replaces the result with 0. The master does not notice — the final count is wrong (<b>integrity</b> is broken).</p></li>
+    <li><div class="st-title">HMAC</div><p>MITM + HMAC: the corrupted result is rejected and the chunk is given to another worker. Integrity is restored, but the data is still visible in the sniffer.</p></li>
+    <li><div class="st-title">TLS</div><p>MITM + TLS: the attacker sees only encrypted records; an attempt to alter them is rejected thanks to authenticated encryption. Now both confidentiality and integrity are ensured.</p></li>
   </ol>
 
-  <h3>Run true parallel on your computer</h3>
-  <p>The following code is from the Python Standard Library <code>multiprocessing</code> It's a file that is stored on your computer, not in the browser. <code>parallel_log.py</code> save it as &amp; quot; % s &amp; quot; and run it in the terminal:</p>
+  <h3>Real parallel execution on your computer</h3>
+  <p>The code below runs in real processes using <code>multiprocessing</code> from the Python standard library (not in the browser but on your own computer). Save the file as <code>parallel_log.py</code> and run it in a terminal:</p>
   <pre class="code"><span class="code-cap">parallel_log.py</span><span class="tk">from</span> multiprocessing <span class="tk">import</span> Pool, cpu_count
 <span class="tk">import</span> random, time
 
@@ -961,19 +961,19 @@ print(f"Jami: {bitta * k:.2f} ms")
         sP = <span class="tb">sum</span>(pool.map(tekshir, bolaklar))    <span class="tc"># reduce</span>
     tP = time.perf_counter() - t0
     <span class="tb">print</span>(<span class="ts">f"1 jarayon: {t1:.2f} s, {P} jarayon: {tP:.2f} s, S = {t1/tP:.2f}"</span>, s1 == sP)</pre>
-  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>terminal actual start</span></div><pre>python parallel_log.py
+  <div class="term"><div class="tbar"><i></i><i></i><i></i><span>terminal — real execution</span></div><pre>python parallel_log.py
 # klasterda MPI bilan (mpi4py o‘rnatilgan bo‘lsa):
 mpiexec -n 4 python mpi_log.py</pre></div>
-  <div class="callout warn"><span class="ct">Attention</span><p>The resulting acceleration may be much less than P: the serialization of data into processes also takes time.</p></div>
+  <div class="callout warn"><span class="ct">Attention</span><p>The speedup in the result may turn out much smaller than P: copying data to the processes (serialization) also takes time. This is the Amdahl effect in practice — measure it and put it in your report.</p></div>
 
-  <div class="w-trials" data-title="Test in the simulator: predict first"><script type="application/json">
+  <div class="w-trials" data-title="Try it in the simulator: predict first"><script type="application/json">
   [{"t":"Ishchi 3 o‘chadi","task":"<p>Just turn on and run \"Worker 3 leaves work\".</p>","predict":{"q":"What will be the end result?","o":["True, but later","Noto‘g‘ri","Tizim to‘xtaydi","Tezroq"],"a":0},"result":"The result is, of course, more time.","why":"The master redistributed the part after a timeout. The power of a distributed system is partial failure resilience."},
    {"t":"MITM, himoyasiz","task":"<p>Just turn on the MITM.</p>","predict":{"q":"Does the Master sense a disturbance?","o":["No, the negative sum is accepted","Ha, darhol","Ishchi 2 o‘chadi","Double the result"],"a":0},"result":"Fewer than the real attacker left their mark.","why":"There's no merit test: the master believes any number that comes up."},
    {"t":"MITM + HMAC","task":"<p>Turn on MITM and HMAC.</p>","predict":{"q":"What does the sniffer see?","o":["Open text + hmac tag is used","Encrypted entries only","Hech narsa","Faqat vazifalar"],"a":0},"result":"The data will still be visible, but the corrupted result will be rejected.","why":"HMAC authenticates integrity and source, not privacy. Privacy requires encryption (TLS)."}]
   </script></div>
 
-  <h3>Independent assignments (1.4)</h3>
-  <div class="w-py" id="py-4" data-title="4 . Distributed password cache search" data-desc="Entry: candidate passwords with a target SHA-256 hash (hex) on line 1, number of workers P on line 2, and probel separation on line 3. Candidates are distributed round-robin (i-candidate → worker i mod P + 1), each worker checks their list in order (1 step = 1 candidate). The result of the lowest-step worker (smaller if equal) is Found: password, worker X, step Y; otherwise Not found." data-stdin="30ed565494bd0b529ad309779f4a6f42251dfc538ede50495cc1eec107fa4c51\n3\nparol 123456 qwerty qalqon2026 admin andijon">
+  <h3>Independent tasks (1.4)</h3>
+  <div class="w-py" id="py-4" data-title="4. Distributed password hash search" data-desc="Input: line 1 — the target SHA-256 hash (hex), line 2 — the number of workers P, line 3 — candidate passwords separated by spaces. The candidates are distributed round-robin (candidate i → worker i mod P + 1), and each worker checks its list in order (1 step = 1 candidate). Output the result of the worker that found it in the fewest steps (if tied, the one with the smaller number) as «Topildi: parol, ishchi X, qadam Y»; if not found — «Topilmadi»." data-stdin="30ed565494bd0b529ad309779f4a6f42251dfc538ede50495cc1eec107fa4c51\n3\nparol 123456 qwerty qalqon2026 admin andijon">
   <script type="text/plain" class="kod">
 import hashlib
 maqsad = input().strip()
@@ -1001,7 +1001,7 @@ else:
     print("Topilmadi")
   </script></div>
 
-  <div class="w-py" id="py-5" data-title="5 Load balancing (optical method)" data-desc="Input: P (workers) in row 1, task durations (integer numbers) in row 2.Sort the tasks by decreasing order, and assign each to the worker who has the least workload right now (equal to smaller)." data-stdin="3\n7 3 5 2 8 4">
+  <div class="w-py" id="py-5" data-title="5. Load balancing (greedy method)" data-desc="Input: line 1 — P (workers), line 2 — task durations (integers). Sort the tasks in descending order and give each to the currently least loaded worker (if tied, the one with the smaller number). Output each worker’s load as «ishchi i: X» and at the end «Makespan: Y» (the largest load)." data-stdin="3\n7 3 5 2 8 4">
   <script type="text/plain" class="kod">
 P = int(input())
 vazifalar = list(map(int, input().split()))
@@ -1021,27 +1021,27 @@ print("Makespan:", max(yuk))
 </section>
 
 <section class="sec" data-toc="Security requirements" data-sub="Topic 1.5">
-  <h2>Identification of the main security requirements that may arise in a system</h2>
-  <p class="lead-p">Each issue seen in the simulator is a single security requirement. The requirement must be specific, verifiable and measurable: not safe but all communications between client and master are encrypted with TLS 1.3 and authenticated by mutual certificate.</p>
+  <h2>Identifying the main security requirements that may arise in the system</h2>
+  <p class="lead-p">Every problem you saw in the simulator is one security requirement. A requirement must be precise, verifiable and measurable: not “let it be secure” but “all messages between worker and master are encrypted with TLS 1.3 and mutually authenticated with certificates”.</p>
 
-  <div class="table-wrap"><div class="cap">Table 1.4 - Security requirements for a simple SOC cluster (example)</div>
-  <table><thead><tr><th>№</th><th>Requirement</th><th>Property</th><th>How will it be tested?</th></tr></thead><tbody>
-    <tr><td>T1</td><td>Each node is authenticated with a mTLS certificate before joining the cluster</td><td>Authenticity</td><td>the connection of a node without certificate is denied</td></tr>
-    <tr><td>T2</td><td>All end-to-end messages are encrypted with TLS 1.3</td><td>Confidentiality</td><td>no open text in traffic analysis</td></tr>
-    <tr><td>T3</td><td>Each result is sent with an HMAC or signature, and a nonce.</td><td>Integrity</td><td>modified/repeated message will be rejected</td></tr>
-    <tr><td>T4</td><td>Heartbeat every 5 seconds; if it's not there 3 times, the knot is removed and the task redistributed</td><td>Availability</td><td>Test by deleting the node</td></tr>
-    <tr><td>T5</td><td>The worker can only read his own portion (minimum privilege)</td><td>Confidentiality</td><td>appeal to another section 403</td></tr>
-    <tr><td>T6</td><td>All actions of the master and workers are recorded in a central, immutable log</td><td>Accountability</td><td>attempt to delete the magazine will give a warning</td></tr>
-    <tr><td>T7</td><td>Important results are checked with at least 2 independent workers (against damaged tissue)</td><td>Integrity</td><td>Warning if results do not match</td></tr>
+  <div class="table-wrap"><div class="cap">Table 1.4. Security requirements for a simple SOC cluster (sample)</div>
+  <table><thead><tr><th>№</th><th>Requirement</th><th>Feature</th><th>How is it verified?</th></tr></thead><tbody>
+    <tr><td>T1</td><td>Every node is authenticated with a certificate before joining the cluster (mTLS)</td><td>Authenticity</td><td>a connection from a node without a certificate is rejected</td></tr>
+    <tr><td>T2</td><td>All messages between nodes are encrypted with TLS 1.3</td><td>Confidentiality</td><td>no plain text in traffic analysis</td></tr>
+    <tr><td>T3</td><td>Every result is sent with an HMAC or signature and an anti-replay number (nonce)</td><td>Integrity</td><td>an altered/replayed message is rejected</td></tr>
+    <tr><td>T4</td><td>Heartbeat every 5 s; if it is missed 3 times, the node is removed and the task redistributed</td><td>Availability</td><td>testing by switching off a node</td></tr>
+    <tr><td>T5</td><td>A worker can read only its own chunk (least privilege)</td><td>Confidentiality</td><td>access to another chunk — 403</td></tr>
+    <tr><td>T6</td><td>All actions of the master and the workers are written to a central, immutable log</td><td>Accountability</td><td>an attempt to delete the log raises an alert</td></tr>
+    <tr><td>T7</td><td>Important results are checked on at least 2 independent workers (against an infected node)</td><td>Integrity</td><td>if the results do not match — an alert</td></tr>
   </tbody></table></div>
 
-  <h3>Model assignment. Checking the integrity of results with HMAC</h3>
+  <h3>Sample task. Checking the integrity of results with HMAC</h3>
   <ol class="steps">
-    <li><div class="st-title">General key</div><p>The master and workers have a pre-configured private key K (in practice through certificates or KMS).</p></li>
-    <li><div class="st-title">Creating a working tag</div><p><code>teg = HMAC-SHA256(K, "natija=15")</code>; message and tag are sent together (here the first 16 hex signs of a tag for brevity).</p></li>
-    <li><div class="st-title">Checking the Master</div><p>And he said to them, <code>hmac.compare_digest</code> If it doesn't match, the message is rejected.</p></li>
+    <li><div class="st-title">Shared key</div><p>The master and the workers have a secret key K in advance (in practice — through certificates or a KMS).</p></li>
+    <li><div class="st-title">The worker creates a tag</div><p><code>teg = HMAC-SHA256(K, "natija=15")</code>; the message and the tag are sent together (here, for brevity, the first 16 hex characters of the tag).</p></li>
+    <li><div class="st-title">The master verifies</div><p>It computes the same tag itself and compares with <code>hmac.compare_digest</code>. If they do not match, the message is rejected.</p></li>
   </ol>
-  <div class="w-py" id="py-6" data-title="Template of the HMAC">
+  <div class="w-py" id="py-6" data-title="HMAC sample">
   <script type="text/plain" class="kod">
 import hmac, hashlib
 
@@ -1058,7 +1058,7 @@ for kelgan in ["natija=15", "natija=51", "natija=15 "]:
     print(f"{kelgan!r:14} ->", "OK" if ok else "BUZILGAN")
   </script></div>
 
-  <div class="w-py" id="py-7" data-title="6 . Inspector of the HMAC" data-desc="Input: key (text) in line 1, n in line 2, followed by a string of newsletters. The tag HMAC-SHA256 ((key, message)) is the first 16 characters of hexadecimal representation. For each row, extract OK or BUZILGAN, and at the end extract In decimal: k/n." data-stdin="a01\n3\nnatija=15|028f559a6150e11e\nnatija=17|028f559a6150e11e\nnatija=7|294ebd0d48841182">
+  <div class="w-py" id="py-7" data-title="6. HMAC verifier" data-desc="Input: line 1 — the key (text), line 2 — n, then n lines “message|tag” («xabar|teg»). The tag is the first 16 characters of the hex form of HMAC-SHA256(key, message). For each line output «OK» or «BUZILGAN», and at the end «Ishonchli: k/n»." data-stdin="a01\n3\nnatija=15|028f559a6150e11e\nnatija=17|028f559a6150e11e\nnatija=7|294ebd0d48841182">
   <script type="text/plain" class="kod">
 import hmac, hashlib
 kalit = input().encode()
@@ -1081,7 +1081,7 @@ for _ in range(n):
 print(f"Ishonchli: {ok}/{n}")
   </script></div>
 
-  <div class="w-py" id="py-8" data-title="7 . Heartbeat controller is" data-desc="Input: current time T (s) and wait limit D (s) in row 1, n in row 2, then the last_heartbeat_time of down by n nodes. Nodes with T − time > D are dead. Output order is down: ALIVE or down: DEAD (X s), output at the end Availability: Y% (share of surviving nodes, whole percentage, rounding down)." data-stdin="100 15\n4\nw1 95\nw2 80\nw3 85\nw4 60">
+  <div class="w-py" id="py-8" data-title="7. Heartbeat monitor" data-desc="Input: line 1 — the current time T (s) and the timeout threshold D (s), line 2 — n, then n lines “tugun oxirgi_heartbeat_vaqti” (node, time of last heartbeat). Nodes with T − time > D are dead. In input order output «tugun: TIRIK» or «tugun: O‘LIK (X s)», and at the end «Mavjudlik: Y%» (share of live nodes, whole percent, rounded down)." data-stdin="100 15\n4\nw1 95\nw2 80\nw3 85\nw4 60">
   <script type="text/plain" class="kod">
 T, D = map(int, input().split())
 n = int(input())
@@ -1102,7 +1102,7 @@ for _ in range(n):
 print(f"Mavjudlik: {tirik * 100 // n}%")
   </script></div>
 
-  <div class="w-order" data-title="Procedure for adding a secure node" data-desc="Outline the steps to safely add a new worker node to the cluster."><script type="application/json">
+  <div class="w-order" data-title="Procedure for securely adding a node" data-desc="Arrange the steps for securely adding a new worker node to the cluster."><script type="application/json">
   ["Update the entire OS and apply safe configuration defaults","Issuing a Personal Key and Certificate (PKI) for the whole","Authenticate to the master using mTLS","Assign the least privileged role (only its own section)","Connect the monitoring agent and check heartbeat","Comparing the result of a test task with another node"]
   </script></div>
 </section>
@@ -1110,21 +1110,21 @@ print(f"Mavjudlik: {tirik * 100 // n}%")
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td><code>n // P</code> share and forget the rest</td><td>the last items are not assigned to anyone log entries will be left unchecked</td><td><code>divmod</code> and the remainder to the first workers + 1</td></tr>
-    <tr><td>Tag name <code>==</code> Comparison with</td><td>probability of side channel attack based on time</td><td><code>hmac.compare_digest</code></td></tr>
-    <tr><td>Think of HMAC as encrypted</td><td>the message remains open</td><td>TLS/AES-GCM for confidentiality</td></tr>
-    <tr><td>Timeout is too small</td><td>A slow but strong knot is released as a "dead" knot, and the work is done twice.</td><td>timeout ≈ expected time + reserve</td></tr>
-    <tr><td>Complete confidence in the outcome of work</td><td>a corrupted node returns false</td><td>Re-testing of important results (T7)</td></tr>
-    <tr><td>Encoding the key</td><td>all tags will be spoofed if you</td><td>storing keys in the secret store</td></tr>
+    <tr><td>Dividing with <code>n // P</code> and forgetting the remainder</td><td>the last elements go to no one — log entries remain unchecked</td><td><code>divmod</code> and +1 from the remainder to the first workers</td></tr>
+    <tr><td>Comparing the tag with <code>==</code></td><td>possibility of a timing side-channel attack</td><td><code>hmac.compare_digest</code></td></tr>
+    <tr><td>Thinking that HMAC is encryption</td><td>the message remains in plain text</td><td>TLS/AES-GCM for confidentiality</td></tr>
+    <tr><td>Timeout too small</td><td>a slow but healthy node is removed as “dead” and the work is done twice</td><td>timeout ≈ expected time + margin</td></tr>
+    <tr><td>Fully trusting a worker’s result</td><td>an infected node gives a false result</td><td>re-checking important results (T7)</td></tr>
+    <tr><td>Writing the key into the code</td><td>if the code leaks, all tags can be forged</td><td>keeping keys in a secrets vault</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: reliable reduce</h3>
-    <p>The master obtained partial results from the workers in the form of ishchiN:sonぎょうteg. <code>soc-kalit</code>, tag HMAC-SHA256 first 16 hex characters (the part before the message . Reject results that have not passed HMAC, collect the rest. Output: Removed: worker2, worker4 (in input order, with comma+probel; if none is present Remoted: none), Total: X, Requires recalculation: k parts per share. <span class="xp">+ 50 of XP</span></p>
-    <div class="w-py" id="py-9" data-title="Trusted reduce" data-stdin="4\nishchi1:42|e953895eb2dd9215\nishchi2:71|464403fb617e0659\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|30f66d53a2bc33e1" data-rows="14">
+    <h3>Boss level: a reliable reduce</h3>
+    <p>The master has received partial results from the workers in the form «ishchiN:son|teg» (worker N : number | tag). Key: <code>soc-kalit</code>, teg = the first 16 characters of the HMAC-SHA256 hex (the message is the part before “|”). Reject the results that fail the HMAC check and add up the rest. Output: «Rad etildi: ishchi2, ishchi4» (in input order, separated by comma + space; if none — «Rad etildi: yo‘q»), «Jami: X», «Qayta hisoblash kerak: k ta bo‘lak». <span class="xp">+50 XP</span></p>
+    <div class="w-py" id="py-9" data-title="Reliable reduce" data-stdin="4\nishchi1:42|e953895eb2dd9215\nishchi2:71|464403fb617e0659\nishchi3:8|c7b31403dc0e6bd6\nishchi4:30|30f66d53a2bc33e1" data-rows="14">
     <script type="text/plain" class="kod">
 import hmac, hashlib
 K = b"soc-kalit"
@@ -1167,48 +1167,48 @@ print(f"Qayta hisoblash kerak: {len(rad)} ta bo‘lak")
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>List the main components of a distributed computing environment.</summary><p>It includes computing nodes, master scheduler, communication layer, distributed storage, identification and key management, monitoring.</p></details>
-    <details class="qa"><summary>What are the pros and cons of the Master Worker model?</summary><p>Pros: simple, easy to manage the load. Cons: master single point of failure and a target for attack that becomes a bottleneck in many workers.</p></details>
-    <details class="qa"><summary>What's the difference between Scatter, Gather and Reduce?</summary><p>Scatter splits the array; gather aggregates each value into a single node; reduce performs an action (aggregated, max) with aggregation.</p></details>
-    <details class="qa"><summary>What does the Hockney model (T = α + m/β) show?</summary><p>The message transmission time is the ratio of initial delay and volume to transmittance; small messages are dominated by α, so bulk messaging is useful.</p></details>
-    <details class="qa"><summary>When is block and round-robin distribution used?</summary><p>A round-robin is more uniform if the elements are independent and of unequal complexity (candidate passwords).</p></details>
-    <details class="qa"><summary>How did the system recover when a node failed in the simulator?</summary><p>Master heartbeat/outcome At the end of the waiting time, he marked the knot as dead and returned its piece to the queue for another worker.</p></details>
-    <details class="qa"><summary>What features do HMAC and TLS provide?</summary><p>HMAC integrity and source authentication (based on a shared key); TLS 1.3 privacy, integrity and server (double-sided in mTLS).</p></details>
-    <details class="qa"><summary>Why Tags <code>hmac.compare_digest</code> What's the difference?</summary><p>Regularly <code>==</code> may stop at the first differential character through a timing attack. compare_digest runs in constant time</p></details>
+    <details class="qa"><summary>List the main components of a distributed computing environment.</summary><p>Compute nodes, scheduler (master), communication layer, distributed storage, identity and key management, monitoring.</p></details>
+    <details class="qa"><summary>Advantages and disadvantages of the master–worker model?</summary><p>Advantage: simple, load is easy to manage. Disadvantage: the master is a single point of failure and an attack target, and with many workers it becomes a bottleneck.</p></details>
+    <details class="qa"><summary>Difference between the scatter, gather and reduce operations?</summary><p>Scatter — splitting an array and distributing it; gather — collecting a value from each onto one node; reduce — performing an operation (sum, max) while collecting.</p></details>
+    <details class="qa"><summary>What does the Hockney model (T = α + m/β) show?</summary><p>Message transfer time consists of the startup latency and the ratio of size to bandwidth; for small messages α dominates, so sending in batches is beneficial.</p></details>
+    <details class="qa"><summary>When are block and round-robin distribution used?</summary><p>Block — when neighbouring elements are needed together (logs within a time interval). Round-robin — when elements are independent and uneven in complexity (candidate passwords); the load comes out more even.</p></details>
+    <details class="qa"><summary>How did the system recover when a node failed in the simulator?</summary><p>When the heartbeat/result timeout expired, the master marked the node as dead, returned its chunk to the queue and gave it to another worker.</p></details>
+    <details class="qa"><summary>Which properties do HMAC and TLS provide?</summary><p>HMAC — integrity and source authenticity (based on a shared key); TLS 1.3 — confidentiality, integrity and authentication of the server (mutual in mTLS).</p></details>
+    <details class="qa"><summary>Why are tags compared with <code>hmac.compare_digest</code>?</summary><p>An ordinary <code>==</code> may stop at the first differing character — the tag can then be guessed bit by bit through the response time (timing attack). compare_digest works in constant time.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Designed computing systems, their architecture and principles of operation</b> (6 hours)</p>
+  <p>Independent work topic from the course syllabus: <b>“Distributed computing systems, their architecture and operating principles”</b> (6 hours).</p>
   <ol class="num-list">
-    <li>Draw a component diagram for your option system (as in Figure 1.1) and write the task and main hazard for each component in Table 1.2</li>
-    <li>In the Classroom <code>parallel_log.py</code> And then you can run it on your computer with 1, 2, 4, and all the cores, and make a graph of acceleration and efficiency.</li>
-    <li>Form at least 6 verifiable security requirements (such as Table 1.4) for the system.</li>
+    <li>Draw a component diagram for the system in your variant (like Figure 1.1) and, for each component, write its task and main risk in the form of Table 1.2.</li>
+    <li>Run <code>parallel_log.py</code> from the lesson on your computer with 1, 2, 4 and all cores, and draw up a table of speedup and efficiency.</li>
+    <li>Formulate at least 6 verifiable security requirements for the system (like Table 1.4).</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["Cluster of log analysis for the HEMIS system of the University (3 workers)","Fraud detection service of the bank: verification of transactions in real time","City video surveillance system: cameras → computing nodes → the center","Cluster of processing orders for the day of online store discounts","Antivirus firmware for checking files in the cloud","Provider DDoS traffic filtering nodes","Password audit on the GPU cluster (checking for company passwords to be robust)","Medical center: distributed storage of patient data","Email gateway: cluster of spam and phishing filters","Cryptocurrency exchange: order book and wallet services","Davlat portali (my.gov.uz kabi): autentifikatsiya va xizmatlar tugunlari","Scientific computing cluster (Slurm): perform the tasks of students"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Component diagram complete and correct, hazards are indicated</td><td>2</td></tr>
-    <tr><td>Acceleration measurements taken from actual operation and analyzed</td><td>1</td></tr>
-    <tr><td>The security requirements are clear, verifiable, covered by the CIA.</td><td>1</td></tr>
-    <tr><td>Reports are orderly, conclusions are reasoned</td><td>1</td></tr>
+    <tr><td>The component diagram is complete and correct, risks are shown</td><td>2</td></tr>
+    <tr><td>Speedup measurements are taken from real runs and analyzed</td><td>1</td></tr>
+    <tr><td>Security requirements are precise, verifiable and cover CIA</td><td>1</td></tr>
+    <tr><td>The report is well organized and the conclusions are justified</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Components</b>Tugun, master, communication, storage, identification, monitoring each of these is a separate threat.</div>
-    <div><b>Split up</b>Blocked (divmod, residual +1) or round-robin; assembled with reduce.</div>
-    <div><b>The price of the connection</b>T = α + m/β: small messages are delayed.</div>
-    <div><b>The Balance</b>The greedy approach (largest task → least available worker) reduces the timespan.</div>
-    <div><b>Unrefined</b>Heartbeat + timeout + redistribution is equal to availability.</div>
-    <div><b>Channel Protection</b>HMAC integrity, TLS confidentiality + integrity, and mTLS mutual authentication.</div>
-    <div><b>Trust the worker</b>Recalculation and minimum privilege against damaged seed.</div>
-    <div><b>Requirements</b>And the exact one that's being investigated, according to the CIA: T1T7.</div>
+    <div><b>Components</b>Nodes, master, communication, storage, identity, monitoring — each is a separate source of risk.</div>
+    <div><b>Partitioning</b>Block (divmod, remainder +1) or round-robin; collecting with reduce.</div>
+    <div><b>Communication cost</b>T = α + m/β: small messages are “swallowed” by latency.</div>
+    <div><b>Balancing</b>The greedy method (largest task → least busy worker) reduces the makespan.</div>
+    <div><b>Failure</b>Heartbeat + timeout + redistribution = availability.</div>
+    <div><b>Channel protection</b>HMAC — integrity, TLS — confidentiality + integrity, mTLS — mutual authentication.</div>
+    <div><b>Trust in a worker</b>Against an infected node — repeated computation and least privilege.</div>
+    <div><b>Requirements</b>Precise, verifiable, by CIA: T1–T7.</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "pth", "title": "Methods of ensuring cybersecurity in distributed systems. Identifying and analyzing the security mechanisms present in a distributed system. Organizing authentication and authorization mechanisms. Protecting data between system nodes and applying secure communication methods. Assessing the security level of a distributed system and developing improvement measures", "lead": "Today you are the security engineer of a fictional university payment and grades platform, “UniPay”. The system consists of microservices: API gateway, authentication, orders, payments, database and SIEM. First you audit the existing mechanisms and analyse logs in parallel, then rate passwords for resistance to GPU attacks, verify JWT tokens, write RBAC/ABAC rules, check certificate chains and stop attacks in the Zero Trust simulator. In the boss level you split a password audit among several workers and run it in parallel.", "duration": "2 academic hours (80 minutes)", "goals": ["audit existing security mechanisms across distributed system components to identify vulnerabilities", "You can map-reduce the logs into chunks and search for attack characters in parallel", "You can calculate the value of fast and slow hashes (PBKDF2, bcrypt, Argon2) based on password space and GPU speed", "You can verify the signature and expiration of JWT (HS256) tokens, and program RBAC- and ABAC-based authorization rules", "You can check the mTLS certificate chain to see which Zero Trust measures will stop an attack based on a simulator", "You can weigh the level of security and prioritize improvements"], "plan": ["Methods of ensuring cybersecurity in distributed systems", "Identification and analysis of existing security mechanisms in a distributed system", "Organization of authentication and authorization mechanisms", "Protect data between system nodes and use secure communication methods", "Evaluation and development of measures to improve the level of security of distributed systems"], "file": "10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "pth", "title": "Methods of ensuring cybersecurity in distributed systems. Identifying and analyzing the security mechanisms present in a distributed system. Organizing authentication and authorization mechanisms. Protecting data between system nodes and applying secure communication methods. Assessing the security level of a distributed system and developing improvement measures", "lead": "Today you are the security engineer of a fictional university payment and grades platform, “UniPay”. The system consists of microservices: API gateway, authentication, orders, payments, database and SIEM. First you audit the existing mechanisms and analyse logs in parallel, then rate passwords for resistance to GPU attacks, verify JWT tokens, write RBAC/ABAC rules, check certificate chains and stop attacks in the Zero Trust simulator. In the boss level you split a password audit among several workers and run it in parallel.", "duration": "2 academic hours (80 minutes)", "goals": ["audit the existing security mechanisms of the components of a distributed system and identify shortcomings", "split logs into chunks and search for attack indicators in parallel with the map-reduce method", "calculate, from the password space and GPU speed, how much it matters whether hashes are fast or slow (PBKDF2, bcrypt, Argon2)", "verify the signature and expiry of a JWT (HS256) token and program authorization rules based on RBAC and ABAC", "verify an mTLS certificate chain and justify in a simulator which attack each Zero Trust measure stops", "assess the security level with a weighted indicator and rank improvement measures by priority"], "plan": ["Methods of ensuring cybersecurity in distributed systems", "Identifying and analysing the security mechanisms present in a distributed system", "Organising authentication and authorization mechanisms", "Protecting data between system nodes and applying secure communication methods", "Assessing the security level of a distributed system and developing improvement measures"], "file": "10_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>audit existing security mechanisms across distributed system components to identify vulnerabilities</li><li>You can map-reduce the logs into chunks and search for attack characters in parallel</li><li>You can calculate the value of fast and slow hashes (PBKDF2, bcrypt, Argon2) based on password space and GPU speed</li><li>You can verify the signature and expiration of JWT (HS256) tokens, and program RBAC- and ABAC-based authorization rules</li><li>You can check the mTLS certificate chain to see which Zero Trust measures will stop an attack based on a simulator</li><li>You can weigh the level of security and prioritize improvements</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Methods of ensuring cybersecurity in distributed systems</li><li>Identification and analysis of existing security mechanisms in a distributed system</li><li>Organization of authentication and authorization mechanisms</li><li>Protect data between system nodes and use secure communication methods</li><li>Evaluation and development of measures to improve the level of security of distributed systems</li></ol></div></div><div class="pyto"><p>The principle today is: <b>Who are you? What can you do? Who will listen to you on the street?</b> Three questions correspond to three mechanisms: authentication, authorization, secure connection.</p></div></section>
-<div class="hook"><b class="q">If there's a firewall, are we safe?</b><p>UniPay's outer wall was strong, but the attacker got inside through an old library in the order server, and on the inside, the servers trusted each other implicitly: no encryption, no token verification, the database is open from any service. Today's practice is to move from a model of call and hold to a Zero Trust model where every request is verified.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>audit the existing security mechanisms of the components of a distributed system and identify shortcomings</li><li>split logs into chunks and search for attack indicators in parallel with the map-reduce method</li><li>calculate, from the password space and GPU speed, how much it matters whether hashes are fast or slow (PBKDF2, bcrypt, Argon2)</li><li>verify the signature and expiry of a JWT (HS256) token and program authorization rules based on RBAC and ABAC</li><li>verify an mTLS certificate chain and justify in a simulator which attack each Zero Trust measure stops</li><li>assess the security level with a weighted indicator and rank improvement measures by priority</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Methods of ensuring cybersecurity in distributed systems</li><li>Identifying and analysing the security mechanisms present in a distributed system</li><li>Organising authentication and authorization mechanisms</li><li>Protecting data between system nodes and applying secure communication methods</li><li>Assessing the security level of a distributed system and developing improvement measures</li></ol></div></div><div class="pyto"><p>Today’s principle: <b>“who are you?”, “what are you allowed to do?”, “who can hear you on the way?”</b> — three questions that map to three mechanisms: authentication, authorization and secure communication. Every service and every channel must have an answer to all three.</p></div></section>
+<div class="hook"><b class="q">We have a firewall — so are we safe?</b><p>UniPay’s outer wall is solid. But an attacker got in through an old library in the orders service. Inside, the services trust each other without question: there is no encryption, tokens are not verified, and the database is open to any service. Within an hour the attacker had reached the payments database. Today’s practical is about moving from the “castle and moat” model to Zero Trust, where every request is checked.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -663,17 +663,17 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Topic 10.1">
   <h2>Methods of ensuring cybersecurity in distributed systems</h2>
-  <p class="lead-p">In lesson 7, you learned about the security requirements of a distributed system, secure communication and SLAs, so here we map out mechanisms for practice: which questions each mechanism answers and where they stand.</p>
-  <div class="table-wrap"><div class="cap">Table 10.1 . Chart of mechanisms (fortified protection)</div>
-  <table><thead><tr><th>Layer</th><th>Mechanisms of</th><th>Against which threat</th></tr></thead><tbody>
-    <tr><td>Log in by user</td><td>Password + MFA, save with slow KDF, restrict attempts</td><td>Selecting a password, credential stuffing, phishing</td></tr>
-    <tr><td>Session and API</td><td>OAuth 2.0 / OIDC, short-lived JWT, refresh tokens</td><td>Theft of tokens, hijacking the session</td></tr>
-    <tr><td>Inter- services</td><td>mTLS, service identifier, token checks on each request</td><td>Listening, fake serve and lateral movement</td></tr>
-    <tr><td>Authorization</td><td>RBAC/ABAC, minimum right, banned by default</td><td>Increased rights, IDOR</td></tr>
-    <tr><td>Network</td><td>Microsegmentation, firewalls and rate limiting</td><td>Lateral movement, DDoS</td></tr>
-    <tr><td>Monitoring</td><td>Central logs, distributed IDS, and SIEM correlation</td><td>Unidentified attacks</td></tr>
+  <p class="lead-p">In Lecture 7 you met the security requirements of a distributed system, secure communication and SLAs. Here we draw up a map of mechanisms for practical work: which question each mechanism answers and where it sits.</p>
+  <div class="table-wrap"><div class="cap">Table 10.1. Map of mechanisms (defence in depth)</div>
+  <table><thead><tr><th>Layer</th><th>Mechanisms</th><th>Against which threat</th></tr></thead><tbody>
+    <tr><td>User login</td><td>Password + MFA, storage with a slow KDF, limits on attempts</td><td>Password guessing, credential stuffing, phishing</td></tr>
+    <tr><td>Session and API</td><td>OAuth 2.0 / OIDC, short-lived JWTs, refresh tokens</td><td>Token theft, session hijacking</td></tr>
+    <tr><td>Service to service</td><td>mTLS, service identity, token check on every request</td><td>Eavesdropping, fake services, lateral movement</td></tr>
+    <tr><td>Authorization</td><td>RBAC/ABAC, least privilege, “deny by default”</td><td>Privilege escalation, IDOR</td></tr>
+    <tr><td>Network</td><td>Microsegmentation, firewalls, rate limiting</td><td>Lateral movement, DDoS</td></tr>
+    <tr><td>Monitoring</td><td>Central logs, distributed IDS, SIEM correlation</td><td>Attacks that go unnoticed</td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">Reminder about Kerberos and OAuth</span><p>Active Directory classic distributed authentication <b>The Kerberos</b>: the user receives one ticket from KDC (TGT), then service tickets to access services password does not travel across the network. in web and mobile world <b>OAuth 2.0</b> (permitting) and its <b>OpenID Connect</b> The authorization server issues a temporary access token, which is verified by the servers.</p></div>
+  <div class="callout info"><span class="ct">A note on Kerberos and OAuth</span><p>In a corporate network (Active Directory), the classic distributed authentication is <b>Kerberos</b>: the user obtains a ticket from the KDC once (the TGT) and then gets service tickets to access individual services — the password never travels across the network. The web and mobile world uses <b>OAuth 2.0</b> (granting access) and, on top of it, <b>OpenID Connect</b> (identity): an authorization server issues a short-lived access token, and services verify it.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"In Kerberos, the user password is sent to each server.","a":false,"e":"Instead, the servers see the ticket and don't send the password across the network."},
    {"s":"mTLS authenticates a service, but it doesn't decide what the service is authorized to do.","a":true,"e":"This authorization task requires an RBAC/ABAC policy."},
@@ -682,17 +682,17 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Analyzing the mechanisms" data-sub="Topic 10.2">
-  <h2>Identification and analysis of existing security mechanisms in a distributed system</h2>
-  <p class="lead-p">An audit always starts with an inventory: what servers are there, how they talk, and what protections each one has.</p>
-  <h3>Sample assignment: Inventory of UniPay</h3>
+<section class="sec" data-toc="Analysing the mechanisms" data-sub="Topic 10.2">
+  <h2>Identifying and analysing the security mechanisms present in a distributed system</h2>
+  <p class="lead-p">An audit always starts with an inventory: which services exist, how they talk to each other and which protections are switched on in each.</p>
+  <h3>Sample task. UniPay inventory</h3>
   <ol class="steps">
     <li><div class="st-title">List of services</div><p>gateway (external entry), auth (tokens), orders, payments, reports, database, SIEM.</p></li>
-    <li><div class="st-title">Three questions for each service</div><p>Is the traffic encrypted (TLS), is the requestor authenticated, and are actions logged in audit logs?</p></li>
-    <li><div class="st-title">Automatically assemble the configuration</div><p>In the real world, this data is collected from Kubernetes manifests, service mesh policies and cloud configuration via scripts not manually.</p></li>
-    <li><div class="st-title">Weaknesses and Priorities</div><p>The list of shortcomings is included in the weighted assessment in Section 10.5.</p></li>
+    <li><div class="st-title">Three questions for each service</div><p>Is the traffic encrypted (TLS)? Is the caller authenticated? Are actions written to an audit log?</p></li>
+    <li><div class="st-title">Collecting the configuration automatically</div><p>In a real system this information is gathered by a script from Kubernetes manifests, service mesh policies and cloud configuration — not by hand.</p></li>
+    <li><div class="st-title">Gaps and priorities</div><p>The list of gaps feeds into the weighted assessment in Section 10.5.</p></li>
   </ol>
-  <div class="w-py" id="py-1" data-title="1 . Audit of the configuration" data-stdin="4\ngateway tls=ha auth=ha log=ha\norders tls=yoq auth=ha log=yoq\npayments tls=ha auth=yoq log=ha\nreports tls=yoq auth=yoq log=yoq" data-rows="14" data-desc="Enter: n and n rows of service tls=highlighted auth=highlighted log=highlighted. For each service, either service: disadvantages (in order: no TLS, no authentication, no audit log with commas and spaces) or servis: OK. Finally Disadvantages: k.">
+  <div class="w-py" id="py-1" data-title="1. Configuration audit" data-stdin="4\ngateway tls=ha auth=ha log=ha\norders tls=yoq auth=ha log=yoq\npayments tls=ha auth=yoq log=ha\nreports tls=yoq auth=yoq log=yoq" data-rows="14" data-desc="Input: n and n lines «servis tls=ha|yoq auth=ha|yoq log=ha|yoq». For each service print «servis: kamchiliklar» (in the order «TLS yo‘q», «autentifikatsiya yo‘q», «audit logi yo‘q», separated by a comma and a space) or «servis: OK». At the end print «Kamchiliklar: k».">
   <script type="text/plain" class="kod">
 n = int(input())
 jami_kam = 0
@@ -722,9 +722,9 @@ for _ in range(n):
 print("Kamchiliklar:", jami_kam)
   </script></div>
 
-  <h3>Distributed IDS: parallel scanning of logs</h3>
-  <p>UniPay records millions of requests per day. SIEM doesn't have the resources to scan them in a single stream, so logs are mapped into K workers, each worker counts attack tokens on their own partition, and the results are reduced. This is an application of the theme IDS/IPS, SIEM and network monitoring in independent learning.</p>
-  <div class="w-py" id="py-2" data-title="2 , Parallel log scanner" data-stdin="3\n7\n10.0.0.5 /login 401\n10.0.0.5 /login 401\n10.0.0.7 /kurs?id=1&#x27;OR1=1 200\n10.0.0.9 /../../etc/passwd 404\n10.0.0.5 /login 200\n10.0.0.8 /baho 200\n10.0.0.7 /api?q=&#x27; 500" data-rows="18" data-desc="Input: K, n, followed by n rows of ip path status. Partition size is n/K. Signs are: SQLi if the path has ' or OR1=1 when capitalized; ../ if it is traversal; status 401 401. For each worker i: m rows, a warning sign a (the sum of three signs a), then SQLi x, traversal y, 401 z.">
+  <h3>Distributed IDS: scanning logs in parallel</h3>
+  <p>UniPay records millions of requests a day. A SIEM cannot keep up if it scans them in a single stream, so the logs are split among K workers (map), each worker counts attack indicators in its own chunk, and the results are gathered (reduce). This is a practical view of the independent-study topic “IDS/IPS, SIEM and network monitoring”.</p>
+  <div class="w-py" id="py-2" data-title="2. Parallel log scanner" data-stdin="3\n7\n10.0.0.5 /login 401\n10.0.0.5 /login 401\n10.0.0.7 /kurs?id=1&#x27;OR1=1 200\n10.0.0.9 /../../etc/passwd 404\n10.0.0.5 /login 200\n10.0.0.8 /baho 200\n10.0.0.7 /api?q=&#x27; 500" data-rows="18" data-desc="Input: K, n, then n lines «ip yo‘l status». The chunk size is ⌈n/K⌉. Indicators: if the path contains «'», or contains «OR1=1» after being converted to upper case, it is SQLi; «../» is traversal; status 401 is «401». For each worker print «ishchi i: m qator, ogohlantirish a» (a is the sum of all three indicators), then «SQLi x», «traversal y», «401 z».">
   <script type="text/plain" class="kod">
 K = int(input())
 n = int(input())
@@ -757,15 +757,15 @@ for i in range(K):
 for k in jami:
     print(k, jami[k])
   </script></div>
-  <div class="callout warn"><span class="ct">Limit of signature-based detection</span><p>Searching for simple rows is a coded attack (<code>%27</code> Real IDSs (such as Snort, Suricata, Zeek) use normalization, protocol analysis and rule engines; systems such as Suricata process traffic in parallel across multiple streams.</p></div>
+  <div class="callout warn"><span class="ct">The limits of signature-based detection</span><p>Plain substring matching misses an encoded attack (<code>%27</code> is the URL encoding of «'») and raises false alarms on harmless requests. Real IDSs (Snort, Suricata, Zeek) use normalisation, protocol analysis and rule engines; systems such as Suricata process traffic in parallel on several threads.</p></div>
 </section>
 
 <section class="sec" data-toc="AuthN and AuthZ" data-sub="Topic 10.3">
-  <h2>Organization of authentication and authorization mechanisms</h2>
-  <p class="lead-p">How passwords are stored, how tokens are verified, and which rule determines who can do what all three tasks.</p>
-  <h3>Passwords and GPU: why you need a slow hash</h3>
-  <p>If the database is compromised, an attacker will take a password hash and start selecting offline. This ideally parallels: each GPU core checks its candidates. For fast hashes like MD5 or NTLM, one modern GPU can make billions of attempts per second; bcrypt, scrypt and Argon2 reduce the number of deliberately slow attempts by several orders of magnitude, while Argon2 requires additional memory to limit GPU parallelism.</p>
-  <div class="w-py" id="py-3" data-title="3 . Password phase and GPU farm" data-stdin="62\n8\n10000000000\n8" data-rows="12" data-desc="Input: alphabet size N, password length L, single GPU speed (inputs/s may be fractional), number of GPUs G. Time to view the entire space: Combinations: N^L, Time: ... s and Year: ... (both in .3g format), then year ≥ 100 is Brotherly, otherwise Zaif.">
+  <h2>Organising authentication and authorization mechanisms</h2>
+  <p class="lead-p">How passwords are stored, how a token is verified and which rule decides who may do what — in three tasks.</p>
+  <h3>Passwords and GPUs: why we need a “slow” hash</h3>
+  <p>If the database leaks, the attacker gets the password hashes and starts guessing offline. The problem parallelises perfectly: each GPU core tests its own candidates. Against fast hashes such as MD5 or NTLM, a single modern GPU can make billions of attempts per second; bcrypt, scrypt and Argon2 are deliberately slow, cutting the number of attempts by several orders of magnitude, and Argon2 also demands a lot of memory, which limits GPU parallelism.</p>
+  <div class="w-py" id="py-3" data-title="3. Password space and a GPU farm" data-stdin="62\n8\n10000000000\n8" data-rows="12" data-desc="Input: alphabet size N, password length L, the speed of one GPU (attempts/s, may be fractional), number of GPUs G. For the time needed to search the whole space, print «Kombinatsiyalar: N^L», «Vaqt: … s» and «Yil: …» (both in :.3g format), then «Bardoshli» if the number of years ≥ 100, otherwise «Zaif».">
   <script type="text/plain" class="kod">
 N = int(input())
 L = int(input())
@@ -787,16 +787,16 @@ print(f"Vaqt: {soniya:.3g} s")
 print(f"Yil: {yil:.3g}")
 print("Bardoshli" if yil >= 100 else "Zaif")
   </script></div>
-  <div class="w-trials" data-title="Explain the results"><script type="application/json">
+  <div class="w-trials" data-title="Interpret the results"><script type="application/json">
   [{"t":"8 characters, fast hash","task":"<p>Test 1: 62 characters of alphabet, 8 characters, 8 GPUs, 10 each<sup>10</sup> attempted/s</p>","predict":{"q":"How long will it take to consider all the options?","o":["Less than one hour","Several years","Asrlar","Several days"],"a":0},"result":"≈ 2730 seconds is about 45 minutes.","why":"62⁸ ≈ 2,2·10¹⁴; 8·10¹⁰ urinish/s bilan bu bir soatga ham yetmaydi. Tez xesh + qisqa parol = zaif."},
    {"t":"The same password, slow hash","task":"<p>Test 3: speed is 10<sup>4</sup> time/second (slow KDF).</p>","predict":{"q":"How does that change the outcome?","o":["Over 86 years million times slower","Half as Slow","O‘zgarmaydi","Tezroq bo‘ladi"],"a":0},"result":"≈ 86.5 years (but our limit is 100 years still Zaif).","why":"Har urinish qimmatlashsa, parallellik foydasi ham shuncha kamayadi. Lekin uzunroq parol (L = 12) fazoni yanada ko‘proq oshiradi — eng yaxshisi ikkalasi birga."}]
   </script></div>
 
-  <h3>JWT: signature and duration</h3>
+  <h3>JWT: signature and expiry</h3>
   <pre class="code"><span class="code-cap">JWT structure</span>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9 . eyJzdWIiOiJheml6Iiwicm9sZSI6InRhbGFiYSIsImV4cCI6MTgwMDAwMDAwMH0 . &lt;imzo&gt;
 <span class="tc"># sarlavha (alg, typ)            yuk: {"sub":"aziz","role":"talaba","exp":1800000000}     HMAC-SHA256(sir, sarlavha.yuk)</span></pre>
-  <p>Load encoded with base64url only <b>unencrypted</b>Security signature: If an attacker changes the role to "admin", the signature is invalid.</p>
-  <div class="w-py" id="py-4" data-title="4 . JWT (HS256) inspector is" data-stdin="ADU-sir\neyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJheml6Iiwicm9sZSI6InRhbGFiYSIsImV4cCI6MTgwMDAwMDAwMH0.8TvAQylpe2os1n3kzYrn4JOoRUvvOQkA2RIjjeB_ndo\n1750000000" data-rows="16" data-desc="Signature = base64url ((HMAC-SHA256 ((signature, title.top)) = you If not matched RAD: the signature is incorrect; if current time ≥ exp RAD: expired; otherwise LESS sub role">
+  <p>The payload is only base64url-encoded — it is <b>not encrypted</b>: anyone can read it. The security lies in the signature: if an attacker changes the role to “admin”, the signature no longer matches. Order of checks: first the signature, then the expiry (exp), then the role.</p>
+  <div class="w-py" id="py-4" data-title="4. JWT (HS256) verifier" data-stdin="ADU-sir\neyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJheml6Iiwicm9sZSI6InRhbGFiYSIsImV4cCI6MTgwMDAwMDAwMH0.8TvAQylpe2os1n3kzYrn4JOoRUvvOQkA2RIjjeB_ndo\n1750000000" data-rows="16" data-desc="Input: the secret, the token, the current time (Unix seconds). Signature = base64url(HMAC-SHA256(sir, «sarlavha.yuk»)) without «=». If it does not match, print «RAD: imzo xato»; if the current time ≥ exp, «RAD: muddati o‘tgan»; otherwise «YAROQLI sub role».">
   <script type="text/plain" class="kod">
 import base64, hmac, hashlib, json
 def b64d(s):
@@ -826,10 +826,10 @@ else:
     else:
         print("YAROQLI", yuk["sub"], yuk["role"])
   </script></div>
-  <div class="callout bad"><span class="ct">Classical JWT errors</span><p><b>al: none</b> Some older libraries accepted the token without a signature; <b>algorithm replacement</b> Specify HS256 instead of RS256, and use the public key as an HMAC secret; <b>weak secret</b> Short HS256 cipher can be selected offline with the GPU. Protection: server-side strict specification of expected algorithm, long random cipher or asymmetric signature, short exp.</p></div>
+  <div class="callout bad"><span class="ct">Classic JWT mistakes</span><p><b>alg: none</b> — some old libraries accepted unsigned tokens; <b>algorithm substitution</b> — declaring HS256 instead of RS256 and using the public key as the HMAC secret; <b>weak secret</b> — a short HS256 secret can be brute-forced offline with a GPU. Defence: fix the expected algorithm strictly on the server side, use a long random secret or an asymmetric signature, and a short exp.</p></div>
 
-  <h3>RBAC and ABAC</h3>
-  <div class="w-py" id="py-5" data-title="5 . The authorization engine" data-stdin="3\ntalaba baho_korish\noqituvchi baho_korish baho_qoyish\nbuxgalter tolov_korish tolov_tasdiq\n3\naziz talaba\nmalika oqituvchi\nsardor buxgalter\n5\naziz baho_qoyish 10\nmalika baho_qoyish 22\nsardor tolov_tasdiq 11\nsardor tolov_tasdiq 20\nhacker baho_korish 12" data-rows="20" data-desc="Input: r and r row rol permission1 permission2 ...; u and u row user role; q and q rows user action time. Ordered by: unknown user name action REQUIRED: unknown user; no role permission ... RECOVER: no role permission; operation started with tool, hour ≤ 9 hours &lt; At least 18 ... REQUIREMENT: Outside of working hours; otherwise, I have permission to work.">
+  <h3>RBAC + ABAC</h3>
+  <div class="w-py" id="py-5" data-title="5. Authorization engine" data-stdin="3\ntalaba baho_korish\noqituvchi baho_korish baho_qoyish\nbuxgalter tolov_korish tolov_tasdiq\n3\naziz talaba\nmalika oqituvchi\nsardor buxgalter\n5\naziz baho_qoyish 10\nmalika baho_qoyish 22\nsardor tolov_tasdiq 11\nsardor tolov_tasdiq 20\nhacker baho_korish 12" data-rows="20" data-desc="Input: r and r lines «rol ruxsat1 ruxsat2 …»; u and u lines «foydalanuvchi rol»; q and q lines «foydalanuvchi amal soat». Check in order: unknown user — «nom amal TAQIQ: noma’lum foydalanuvchi»; the role lacks the permission — «… TAQIQ: rolda ruxsat yo‘q»; the action starts with «tolov» and the hour does not satisfy 9 ≤ soat &lt; 18 — «… TAQIQ: ish vaqtidan tashqari»; otherwise «nom amal RUXSAT».">
   <script type="text/plain" class="kod">
 r = int(input())
 rollar = {}
@@ -872,11 +872,11 @@ for _ in range(q):
   </script></div>
 </section>
 
-<section class="sec" data-toc="Secure connection" data-sub="Topic 10.4">
-  <h2>Protect data between system nodes and use secure communication methods</h2>
-  <p class="lead-p">Now we're going to rebuild UniPay with Zero Trust, and then we'll test which measures will stop which attacks.</p>
-  <h3>The Zero Trust Simulator is</h3>
-  <p>Enable or disable actions, select an attack scenario and click the Attack button, or try all scenarios at once. <b>specifies</b>Some of them work against an attack that's not what they expected.</p>
+<section class="sec" data-toc="Secure communication" data-sub="Topic 10.4">
+  <h2>Protecting data between system nodes and applying secure communication methods</h2>
+  <p class="lead-p">Every line between services is a potential attack path. Now we rebuild UniPay on Zero Trust principles and test by experiment which measure stops which attack.</p>
+  <h3>Zero Trust simulator</h3>
+  <p>Switch measures on or off, choose an attack scenario and press the “Attack” button, or test all the scenarios at once. Note that some measures only <b>detect</b> and do not stop anything, while others work against a different attack from the one you might expect.</p>
   <div class="card" id="a10-zt">
     <style>
       #a10-zt .a10-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
@@ -890,20 +890,20 @@ for _ in range(q):
     <h4 style="margin-top:0">:ik-qalqon: UniPay: Zero Trust lab</h4>
     <div class="a10-g">
       <div class="a10-c">
-        <b style="font:700 .85rem var(--f-mono);color:var(--accent)">Other instruments</b>
-        <label><input type="checkbox" value="mfa"> MFA (entry by user)</label>
-        <label><input type="checkbox" value="rate"> Restrictions on searches / queries</label>
-        <label><input type="checkbox" value="mtls"> mTLS is cross-service</label>
-        <label><input type="checkbox" value="jwt"> Token checks on each service</label>
-        <label><input type="checkbox" value="short"> Short-term token + one time coin</label>
-        <label><input type="checkbox" value="seg"> Microsegmentation (only allowed pairs)</label>
-        <label><input type="checkbox" value="siem"> Correlation of the Central SIEM</label>
-        <select class="a10-s" aria-label="Scenario of the attack"></select>
-        <div class="a10-bt"><button type="button" class="btn sm primary a10-go">Attack</button><button type="button" class="btn sm a10-all">All the scenarios</button></div>
+        <b style="font:700 .85rem var(--f-mono);color:var(--accent)">Measures</b>
+        <label><input type="checkbox" value="mfa"> MFA (user login)</label>
+        <label><input type="checkbox" value="rate"> Limits on attempts / requests</label>
+        <label><input type="checkbox" value="mtls"> mTLS between services</label>
+        <label><input type="checkbox" value="jwt"> Token check in every service</label>
+        <label><input type="checkbox" value="short"> Short-lived token + one-time nonce</label>
+        <label><input type="checkbox" value="seg"> Microsegmentation (only permitted pairs)</label>
+        <label><input type="checkbox" value="siem"> Central SIEM correlation</label>
+        <select class="a10-s" aria-label="Attack scenario"></select>
+        <div class="a10-bt"><button type="button" class="btn sm primary a10-go">Attack</button><button type="button" class="btn sm a10-all">All scenarios</button></div>
       </div>
       <svg class="a10-sv" viewBox="0 0 420 300" role="img" aria-label="UniPay services"></svg>
     </div>
-    <div class="a10-o">Choose the pieces and start attacking.</div>
+    <div class="a10-o">Choose your measures and launch the attack.</div>
   </div>
   <script>
   (function(){
@@ -943,15 +943,15 @@ for _ in range(q):
     draw(null,'#22E3A0');
   })();
   </script>
-  <div class="w-trials" data-title="Predict in the simulator"><script type="application/json">
+  <div class="w-trials" data-title="Make a prediction in the simulator"><script type="application/json">
   [{"t":"mTLS and lateral motion","task":"<p>Just turn on mTLS and try scenario 4.</p>","predict":{"q":"Natija?","o":["Hujum muvaffaqiyatli","To‘xtatildi","Sekinlashtirildi","The simulator gives an error"],"a":0},"result":"Muvaffaqiyatli.","why":"The Certificate of Broken Orders is valid. mTLS verifies who's talking, not whether they can be accessed here - it's a segmentation and authorization function."},
    {"t":"Token checks and stolen tokens","task":"<p>Turn on token checker at each server and try scenario 5.</p>","predict":{"q":"Natija?","o":["Successful token is valid","To‘xtatildi","Sekinlashtirildi","Token is automatically cancelled"],"a":0},"result":"Muvaffaqiyatli.","why":"A token is accepted if the signature and expiration date are correct. A short-term, nonce or token must be linked to the device (e.g., with mTLS)."},
    {"t":"Barcha choralar","task":"<p>Turn on all options and click All scenarios.</p>","predict":{"q":"Will the maximum score be obtained?","o":["No DDoS only slowed down","Ha, 14/14","No, they're all successful.","Yes, thanks to SIEM."],"a":0},"result":"13 / 14.","why":"Application-level measures cannot fully stop attacks on availability — that is a matter of the SLA and the agreement with the provider (Lecture 7, Practical class 11)."}]
   </script></div>
 
-  <h3>Verify the mTLS certificate chain</h3>
-  <p>In mTLS , the certificate chain is displayed for each service connection: <b>service → intermediate CA → root CA</b>The receiver checks each node. In the real test, each signature is cryptographically verified; where we program its logical part term, who issued whom link and the trusted root .</p>
-  <div class="w-py" id="py-6" data-title="6 . Chain of certificates" data-stdin="RootUZ\n100\n3\napi.adu.uz OraliqCA 50 200\nOraliqCA RootUZ 10 400\nRootUZ RootUZ 1 1000" data-rows="14" data-desc="Input: name of the trusted root, today (integer), n, followed by n rows name-giving start end (from service to root). Sequence: if not within a day interval RAD: name expires invalid; if the name in the next row is the same as the name in the giver RAD: chain of names broken; if the last certificate is not a self-issuing trusted root RAD: It's not a reliable root.">
+  <h3>Verifying an mTLS certificate chain</h3>
+  <p>In mTLS every service presents a certificate chain when connecting: <b>service → intermediate CA → root CA</b>. The receiver checks each link. A real verification checks every signature cryptographically; here we program its logical part — validity period, the “who issued whom” linkage and the trusted root.</p>
+  <div class="w-py" id="py-6" data-title="6. Certificate chain" data-stdin="RootUZ\n100\n3\napi.adu.uz OraliqCA 50 200\nOraliqCA RootUZ 10 400\nRootUZ RootUZ 1 1000" data-rows="14" data-desc="Input: the trusted root’s name, today’s day (an integer), n, then n lines «nom beruvchi boshlanish tugash» (from the service up to the root). Check in order: if the day is outside the range — «RAD: nom muddati yaroqsiz»; if the issuer does not equal the name on the next line — «RAD: nom zanjiri uzilgan»; if the last certificate is not the self-issued trusted root — «RAD: ishonchli ildiz emas». If everything is correct — «ISHONCHLI».">
   <script type="text/plain" class="kod">
 ildiz = input()
 bugun = int(input())
@@ -982,19 +982,19 @@ print(xulosa)
   </script></div>
 </section>
 
-<section class="sec" data-toc="Evaluation and improvement" data-sub="subject 10.5">
-  <h2>Evaluation and development of measures to improve the level of security of distributed systems</h2>
-  <p class="lead-p">It's not that the audit is a bad thing, it's just <b>number</b> and <b>ordered plan</b>The first thing we do is reduce the risk.</p>
-  <div class="table-wrap"><div class="cap">Table 10.2 - Sample weights for UniPay</div>
-  <table><thead><tr><th>Countermeasure</th><th>Weight (15)</th><th>Basis</th></tr></thead><tbody>
-    <tr><td>MFA</td><td>5</td><td>Credential stuffing and phishing most common access</td></tr>
-    <tr><td>Offline backup</td><td>5</td><td>The only guarantee of recovery from ransomware</td></tr>
-    <tr><td>mTLS</td><td>4</td><td>Internal wiretapping and counterfeit services</td></tr>
-    <tr><td>SIEM</td><td>4</td><td>Reduces the time to detect an attack</td></tr>
-    <tr><td>Manage Jails</td><td>4</td><td>Access through known vulnerabilities</td></tr>
-    <tr><td>Microsegmentation is</td><td>3</td><td>Restricts lateral range of motion</td></tr>
+<section class="sec" data-toc="Assessment and improvement" data-sub="Topic 10.5">
+  <h2>Assessing the security level of a distributed system and developing improvement measures</h2>
+  <p class="lead-p">The result of an audit is not the verdict “everything is bad” but a <b>number</b> and a <b>prioritised plan</b>: which measure, introduced first, reduces the risk the most.</p>
+  <div class="table-wrap"><div class="cap">Table 10.2. Sample weighted score for UniPay</div>
+  <table><thead><tr><th>Countermeasure</th><th>Weight (1–5)</th><th>Basis</th></tr></thead><tbody>
+    <tr><td>MFA</td><td>5</td><td>Credential stuffing and phishing are the most common way in</td></tr>
+    <tr><td>Offline backup</td><td>5</td><td>The only guarantee of recovery after ransomware</td></tr>
+    <tr><td>mTLS</td><td>4</td><td>Internal eavesdropping and fake services</td></tr>
+    <tr><td>SIEM</td><td>4</td><td>Shortens the time needed to detect an attack</td></tr>
+    <tr><td>Patch management</td><td>4</td><td>Intrusion through known vulnerabilities</td></tr>
+    <tr><td>Microsegmentation</td><td>3</td><td>Limits the reach of lateral movement</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-7" data-title="7 . Level of security and priority measures" data-stdin="6\nMFA 5 ha\nmTLS 4 yoq\nSIEM 4 ha\nZaxira 5 yoq\nSegmentatsiya 3 yoq\nYamoqlar 4 ha" data-rows="14" data-desc="Input: n and n rows chora weighing weight × 100. Grade = current measures weight / total weight × 100: Grade: x % (1 room). Value: ≥ 85 Value: UP, ≥ 60 Value: MIDDLE, otherwise Value: PAST. Then from the non-implemented measures weight by the largest (equivalent name alphabet) at most 3 Form: Name weight.">
+  <div class="w-py" id="py-7" data-title="7. Security level and priority measures" data-stdin="6\nMFA 5 ha\nmTLS 4 yoq\nSIEM 4 ha\nZaxira 5 yoq\nSegmentatsiya 3 yoq\nYamoqlar 4 ha" data-rows="14" data-desc="Input: n and n lines «chora vazn ha|yoq». Level = weight of current measures / total weight × 100: «Daraja: x %» (1 decimal place). Rating: ≥ 85 — «Baho: YUQORI», ≥ 60 — «Baho: O‘RTA», otherwise «Baho: PAST». Then, of the measures not yet introduced, print at most 3 with the largest weight (ties broken alphabetically by name) as «Ustuvor: nom vazn».">
   <script type="text/plain" class="kod">
 n = int(input())
 jami = 0
@@ -1027,7 +1027,7 @@ else:
 for v, nom in sorted(yoqlar)[:3]:
     print("Ustuvor:", nom, -v)
   </script></div>
-  <div class="w-order" data-title="Order the improvement plan" data-desc="The logical implementation sequence for UniPay (from fast and inexpensive to complex).">
+  <div class="w-order" data-title="Put the improvement plan in order" data-desc="A logical rollout sequence for UniPay (from quick, cheap measures to more complex ones).">
   <script type="application/json">
   ["MFA for all administrators and users","Offline backup and recovery test","Central logs and SIEM correlation rules","Cross-service mTLS (through service mesh)","Microsegmentation and token testing on each server","Regular penetration testing and reassessment"]
   </script></div>
@@ -1036,23 +1036,23 @@ for v, nom in sorted(yoqlar)[:3]:
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Verify authorization on gateway only</td><td>Request from inside accesses everything</td><td>Each server checks itself</td></tr>
-    <tr><td>Set the JWT load to private</td><td>Private data is kept open inside the token</td><td>Load only necessary claims; confidential information on server</td></tr>
-    <tr><td>Check the deadline first, then the signature</td><td>Decisions are made based on the information in a fake token</td><td>Signature first, then content</td></tr>
-    <tr><td>Storing passwords with saltless or fast cache</td><td>GPU farm selects within hours</td><td>Argon2id / bcrypt / PBKDF2 + salt for each user</td></tr>
-    <tr><td>Checking for denial of access (default allow)</td><td>The new action is automatically open</td><td>Default denied</td></tr>
-    <tr><td>Ignore the block boundary in the log scanner</td><td>Do not see a split-sequence attack</td><td>Key (IP) segmentation or correlation in redirection</td></tr>
+    <tr><td>Checking authorization only at the gateway</td><td>A request coming from inside can reach everything</td><td>Every service checks for itself</td></tr>
+    <tr><td>Treating the JWT payload as secret</td><td>Personal data travels in the open inside the token</td><td>Only the necessary claims in the payload; secret data stays on the server</td></tr>
+    <tr><td>Checking the expiry first and the signature afterwards</td><td>Decisions are made on the basis of data from a forged token</td><td>Signature first, content second</td></tr>
+    <tr><td>Storing passwords without a salt or with a fast hash</td><td>A GPU farm cracks them within hours</td><td>Argon2id / bcrypt / PBKDF2 + a salt for every user</td></tr>
+    <tr><td>“Check what is not permitted” (default allow)</td><td>Every new action is left open automatically</td><td>Default deny</td></tr>
+    <tr><td>Ignoring chunk boundaries in the log scanner</td><td>A sequential attack split across two chunks goes unseen</td><td>Partitioning by key (IP) or correlating in reduce</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: performing a parallel audit of passwords</h3>
-    <p>The UniPay security team is trying to find vulnerable passwords for their users (an internal audit with permission). Passwords <code>PBKDF2-HMAC-SHA256(parol, tuz, it)</code> The dictionary is divided into equal parts (m/K) for each worker; each worker gets their own part. <b>all of them</b> Input: K, it, he, she row nom salt hash_hex, m, m ta word. <span class="xp">+ 60 XP</span></p>
+    <h3>Boss level: run a password audit in parallel</h3>
+    <p>The UniPay security team wants to find its users’ weak passwords (an internal audit carried out with permission). The passwords are stored as <code>PBKDF2-HMAC-SHA256(parol, tuz, it)</code>. The dictionary is split among K workers in equal chunks (⌈m/K⌉); each worker applies its chunk to <b>all</b> accounts (once a match is found for an account, it stops trying the remaining words for that account). Input: K, it, u, u lines «nom tuz xesh_hex», m, m words. <span class="xp">+60 XP</span></p>
     <ul>
-      <li>For each worker: <code>ishchi i: s urinish</code> (number of executed PBKDF2 accounts).</li>
-      <li>Reduce: accounts in ascending order, for found <code>ZAIF: nom -&gt; parol (ishchi i)</code> (the smallest digit if there are more than one employee).</li>
+      <li>For each worker: <code>ishchi i: s urinish</code> (the number of PBKDF2 computations performed).</li>
+      <li>Reduce: accounts in input order; for those found, print <code>ZAIF: nom -&gt; parol (ishchi i)</code> (if several workers find it, the one with the smallest number).</li>
       <li>At the End <code>Topildi: k / u</code>.</li>
     </ul>
     <div class="w-py" id="py-8" data-title="Parallel password audit" data-stdin="3\n1000\n4\naziz s1 76a8b3cb167f3ca61b6ef66c33596041e3e5ba4beba0facec1a03f82d63a6535\nmalika s2 566f6dea37a9333d3c9a751f5bbf4be25592b283b3511e037d61d520598e8b53\nsardor s3 603b4283ca263592f1af24385d0902f2a7d3a874b2044e9c94aa0d9fa71622b4\nnodira s4 359949c127594d43a1c05127be789faecbdca54956be20e98a2c13092d1042fc\n10\n123456\npassword\nqwerty\nadmin\n111111\nandijon\nandijon2007\ntoshkent\nsalom123\nparol" data-rows="24">
@@ -1096,7 +1096,7 @@ for nom, tuz, xesh in hisoblar:
         print(f"ZAIF: {nom} -> {topildi[nom][0]} (ishchi {topildi[nom][1]})")
 print("Topildi:", len(topildi), "/", u)
     </script></div>
-    <p><b>The discussion:</b> At k = 3, the workers made 12, 15, and 8 attempts The load is not equal, because the remaining words are discarded on the found count. If you increase the number of attempts from 1,000 to 600,000 (the current recommendation is hundreds of thousands of iterations for PBKDF2-SHA256), each attempt will cost that many times as much for both the attacker and the auditor. conduct such an audit only with written permission of the organization's management and only in your system.</p>
+    <p><b>Discussion:</b> with K = 3 the workers made 12, 15 and 8 attempts — the load is unequal because the remaining words are skipped for an account that has been cracked. The slowest worker determines the duration of the whole audit (a load-balancing problem). If you raise it from 1000 to 600,000 (modern recommendations call for hundreds of thousands of iterations for PBKDF2-SHA256), every attempt becomes that many times more expensive — for the attacker and the auditor alike. The dictionary did not find Malika’s long password: a slow hash plus a long password is the best defence. Important: carry out such an audit only with the written permission of the organisation’s management and only on your own system.</p>
   </div>
 </section>
 
@@ -1114,29 +1114,29 @@ print("Topildi:", len(topildi), "/", u)
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>How does a distributed system inventory security mechanisms?</summary><p>A list of services and channels is compiled, for each TLS, authentication, authorization, audit log status are automatically collected, vulnerabilities weighted.</p></details>
-    <details class="qa"><summary>What do the map and reduce steps do to parallelise log analysis?</summary><p>Map counts the characters in each worker's slice; reduce combines results and correlates between slices.</p></details>
-    <details class="qa"><summary>Why do passwords need a slow KDF, and how does it affect parallel attacks?</summary><p>It makes each attempt more expensive, proportionally reducing the advantage that GPU parallelism provides; Argon2 also limits the number of concurrent attempts on a GPU by its memory requirement.</p></details>
-    <details class="qa"><summary>How is JWT structured, and what flaws can be dangerous?</summary><p>Header.load.signature; the load is unencrypted.</p></details>
-    <details class="qa"><summary>Compare RBAC and ABAC by example.</summary><p>RBAC: teacher makes the estimate. ABAC: the bookkeeper verifies payment only at 9:0018:00 and from an internal network.</p></details>
-    <details class="qa"><summary>What does mTLS provide and what doesn't?</summary><p>Two-factor authentication and encrypted channel; but not authorization and protection from a compromised, but valid certificate server.</p></details>
-    <details class="qa"><summary>How is the certificate chain verified?</summary><p>The validity of the expiration date, signature and issuer for each certificate in the next clause, its end with a trusted root, as well as its name and whether it has been revoked.</p></details>
-    <details class="qa"><summary>What is the plan based on the outcome of a safety assessment?</summary><p>Unimplemented measures are ranked by weight (risk reduction) and cost, with the fastest and least expensive high-weight measures being implemented first and then reassessed.</p></details>
+    <details class="qa"><summary>How is an inventory of security mechanisms carried out in a distributed system?</summary><p>A list of services and channels is compiled, the status of TLS, authentication, authorization and audit logging is collected automatically for each, and the gaps are assessed with weights.</p></details>
+    <details class="qa"><summary>What do the map and reduce stages do when log analysis is parallelised?</summary><p>Map — each worker counts indicators in its own chunk; reduce — merges the results and correlates across chunks.</p></details>
+    <details class="qa"><summary>Why do passwords need a slow KDF, and how does it affect a parallel attack?</summary><p>It makes every attempt more expensive and proportionally reduces the advantage that GPU parallelism provides; Argon2’s memory requirement also limits the number of parallel attempts on a GPU.</p></details>
+    <details class="qa"><summary>How is a JWT structured, and which mistakes are dangerous?</summary><p>Header.payload.signature; the payload is not encrypted. Dangerous: alg none, algorithm substitution, a weak secret, a long lifetime, not verifying the signature.</p></details>
+    <details class="qa"><summary>Compare RBAC and ABAC with an example.</summary><p>RBAC: “a teacher gives grades”. ABAC: “an accountant approves a payment only between 9:00 and 18:00 and from the internal network”.</p></details>
+    <details class="qa"><summary>What does mTLS provide, and what does it not?</summary><p>Mutual authentication and an encrypted channel; but it does not provide authorization or protect against a compromised service that holds a genuine certificate.</p></details>
+    <details class="qa"><summary>How is a certificate chain verified?</summary><p>Each certificate’s validity period, signature and the match between its issuer and the next link are checked, the chain must end in a trusted root, and the name and revocation status are checked too.</p></details>
+    <details class="qa"><summary>What kind of plan is drawn up from the result of a security level assessment?</summary><p>The measures not yet introduced are ranked by weight (risk reduction) and cost; quick, cheap, high-weight measures are carried out first, and then the assessment is repeated.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program (8 hours): <b>Parallel computing in information security: IDS/IPS, SIEM and network monitoring</b>.</p>
-  <p>Link this exercise to: (1) a schematic of services and channels for the distributed system of your choice, with an AuthN/AuthZ/connection mechanism table for each; (2) extend the log scanner in task 2 by at least 2 new characters (e.g., SSH, sequence 401s) into IP segmentation and compare results; (3) Schematic of IDS/IPS and SIEM deployments: sensors, queues, parallel workers, correlation, SOC; (4) Calculate current and target security levels with Task 7 program and write a 5-step improvement plan.</p>
-  <div class="w-variant" data-title="Individual assignment: distributed system"><script type="application/json">
+  <p>Independent study topic from the course syllabus (8 hours): <b>“Parallel computing in information security: IDS/IPS, SIEM and network monitoring”</b>.</p>
+  <p>Complete the following in connection with this practical for the distributed system in your variant: (1) a diagram of services and channels and a table of AuthN/AuthZ/communication mechanisms for each; (2) extend the log scanner from Task 2 with at least 2 new indicators (for example, XSS or consecutive 401s), switch to partitioning by IP and compare the results; (3) a diagram showing where IDS/IPS and SIEM are placed in the system: sensors, queue, parallel workers, correlation, SOC; (4) use the program from Task 7 to calculate the current and target security levels and write a 5-step improvement plan.</p>
+  <div class="w-variant" data-title="Individual assignment: a distributed system"><script type="application/json">
   ["University LMS and grading system","Microservices of the mobile banking application","City video surveillance network","Online store and warehouse system","Medical card service of the network of clinics","Platform for calling a taxi","System of receipt of applications for state services","Logistics and cargo tracking platform","The smart home (IoT) cloud platform","Online exam and proctoring system","Utility payments portal","Corporate electronic document circulation system"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Mechanism table and schematic complete</td><td>1</td></tr>
-    <tr><td>Advanced parallel log scanner is running and analyzed</td><td>1,5</td></tr>
-    <tr><td>IDS/IPS and SIEM placement scheme based</td><td>1,5</td></tr>
+    <tr><td>The table of mechanisms and the diagram are complete</td><td>1</td></tr>
+    <tr><td>The extended parallel log scanner works and has been analysed</td><td>1,5</td></tr>
+    <tr><td>The IDS/IPS and SIEM placement diagram is justified</td><td>1,5</td></tr>
     <tr><td>Security level calculation and improvement plan</td><td>1</td></tr>
   </tbody></table></div>
 </section>
@@ -1144,13 +1144,13 @@ print("Topildi:", len(topildi), "/", u)
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>The Inventory</b>Each service and channel: TLS, AuthN, AuthZ, audit log is automatically collected.</div>
-    <div><b>Parallel IDS is</b>Logs are mapped, characters are reduced; the map key is important.</div>
-    <div><b>Passwords are</b>The fast hash + GPU = weak; the slow KDF + salt + long password = robust.</div>
-    <div><b>JWT</b>First the signature, then the deadline and role; the shipment is unencrypted.</div>
-    <div><b>RBAC and ABAC</b>Default deny, minimum rights, context is the condition.</div>
-    <div><b>Zero Trust is</b>The mTLS provides the identity, segmentation path, token verification rights and SIEM discovery.</div>
-    <div><b>Rate it</b>Weighted and Prioritized Measures Digital Improvement Plan.</div>
+    <div><b>Inventory</b>Every service and channel: TLS, AuthN, AuthZ, audit log — collected automatically.</div>
+    <div><b>Parallel IDS</b>Logs are split into chunks (map), indicators are gathered (reduce); the partitioning key matters.</div>
+    <div><b>Passwords</b>Fast hash + GPU = weak; slow KDF + salt + long password = resilient.</div>
+    <div><b>JWT</b>Signature first, then expiry and role; the payload is not encrypted.</div>
+    <div><b>RBAC + ABAC</b>Default deny, least privilege, contextual conditions.</div>
+    <div><b>Zero Trust</b>mTLS secures identity, segmentation the path, token checks the permissions, and SIEM the detection.</div>
+    <div><b>Assessment</b>A weighted level and priority measures — a numerical improvement plan.</div>
   </div>
 </section>
 <section class="final" id="natija">

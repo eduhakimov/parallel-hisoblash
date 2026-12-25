@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "pth", "title": "分布式计算系统中的信息安全：问题与难题", "lead": "保护一台服务器，就像锁上一扇门。而分布式系统是一栋有数百扇门窗、房间之间不停“对话”的大楼：节点通过网络交换消息，数据副本分布在各处，没有统一时钟，任何节点随时可能宕机或说谎。本课中你将借助模拟器和浏览器中的Python分析分布式计算系统特有的安全问题——CIA三要素、法定人数与拜占庭错误、身份认证、会话、访问控制和安全通信。", "duration": "2 个学时（80 分钟）", "goals": ["描述一个分布式计算系统，并说明它的特点 （透明度，可扩展性，部分故障，没有通用时钟） 是如何影响安全的", "能够通过复制、法定人数（R + W > N）和拜占庭界限（n ≥ 3f + 1）分析机密性、完整性和可用性问题", "通过计算k-of-n复制系统的存在，您可以估计每年停机时间", "通过将复制品与默克尔的哈希树并行，您可以找到不同的块.", "您可以识别并选择解决身份验证，会话，访问控制和安全连接问题 （比特币盗窃，重播，横向移动，分布式速率限制）.", "你还可以解释一些有前途的领域，比如零信任 （Zero Trust），保密计算，同态加密和后量子加密."], "plan": ["分布式计算系统的概念，特性和基本安全要求", "分布式计算系统的隐私，完整性和可用性的问题", "关于身份验证，会话管理，访问控制和安全连接的问题", "在分布式，云计算和其他现代化计算环境中提供信息安全的前景"], "file": "08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "pth", "title": "分布式计算系统中的信息安全：问题与难题", "lead": "保护一台服务器，就像锁上一扇门。而分布式系统是一栋有数百扇门窗、房间之间不停“对话”的大楼：节点通过网络交换消息，数据副本分布在各处，没有统一时钟，任何节点随时可能宕机或说谎。本课中你将借助模拟器和浏览器中的Python分析分布式计算系统特有的安全问题——CIA三要素、法定人数与拜占庭错误、身份认证、会话、访问控制和安全通信。", "duration": "2 个学时（80 分钟）", "goals": ["给出分布式计算系统的定义，并解释其特性（透明性、可扩展性、部分故障、没有全局时钟）如何影响安全", "通过复制、法定人数（R + W > N）和拜占庭界限（n ≥ 3f + 1）分析机密性、完整性和可用性问题", "计算 k-of-n 复制系统的可用性并估算年停机时间", "利用哈希树（默克尔树）思想并行比较副本，找出不一致的数据块", "识别身份认证、会话、访问控制和安全通信方面的问题（令牌被盗、重放、横向移动、分布式限流）并选择对策", "阐释零信任、机密计算、同态加密、后量子密码学等前沿方向的本质"], "plan": ["分布式计算系统的概念、特点与主要安全要求", "分布式计算系统中保障机密性、完整性和可用性的问题", "与身份认证、会话管理、访问控制和安全通信相关的问题", "分布式、云及其他现代计算环境中信息安全保障的发展方向"], "file": "08_Taqsimlangan_hisoblash_tizimlarida_axborot_xavfsizligi_muammo.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -636,19 +636,19 @@ code{color:var(--accent)}
   <p class="lead">保护一台服务器，就像锁上一扇门。而分布式系统是一栋有数百扇门窗、房间之间不停“对话”的大楼：节点通过网络交换消息，数据副本分布在各处，没有统一时钟，任何节点随时可能宕机或说谎。本课中你将借助模拟器和浏览器中的Python分析分布式计算系统特有的安全问题——CIA三要素、法定人数与拜占庭错误、身份认证、会话、访问控制和安全通信。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>讲座 8</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
-    <span class="chip">:ik-qalqon: <b>并行模拟器</b> · 浏览器中的Python</span>
-    <span class="chip">⚡ 节点多——入口也多</span>
+    <span class="chip">⏱ <b>2学时（80分钟）</b></span>
+    <span class="chip">:ik-qalqon: <b>并行模拟器</b> · 浏览器中的 Python</span>
+    <span class="chip">⚡ 节点越多——门越多</span>
   </div>
   <div class="num">08</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>描述一个分布式计算系统，并说明它的特点 （透明度，可扩展性，部分故障，没有通用时钟） 是如何影响安全的</li><li>能够通过复制、法定人数（R + W > N）和拜占庭界限（n ≥ 3f + 1）分析机密性、完整性和可用性问题</li><li>通过计算k-of-n复制系统的存在，您可以估计每年停机时间</li><li>通过将复制品与默克尔的哈希树并行，您可以找到不同的块.</li><li>您可以识别并选择解决身份验证，会话，访问控制和安全连接问题 （比特币盗窃，重播，横向移动，分布式速率限制）.</li><li>你还可以解释一些有前途的领域，比如零信任 （Zero Trust），保密计算，同态加密和后量子加密.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>分布式计算系统的概念，特性和基本安全要求</li><li>分布式计算系统的隐私，完整性和可用性的问题</li><li>关于身份验证，会话管理，访问控制和安全连接的问题</li><li>在分布式，云计算和其他现代化计算环境中提供信息安全的前景</li></ol></div></div><div class="pyto"><p>这个课程的基本规则是： <b>不信任网络</b>每个消息都可能被盗窃，更改，延迟或无法传递，这样你的系统就能在现实生活中生存.</p></div></section>
-<div class="hook"><b class="q">如果500个服务器中的一个开始撒谎，谁会发现呢？</b><p>当你点击支付或点击按时，你的请求不是在一个计算机上处理的，而是通过数十个服务链进行处理：API 接口，身份验证服务，欺诈检查，账户余额，通知...每个服务器都存在多个副本. 或是网络被分成两部分，而这两个半部分都不了解彼此的情况. 今天的课程就是这样，只是讨论分布式系统中的一些问题.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>给出分布式计算系统的定义，并解释其特性（透明性、可扩展性、部分故障、没有全局时钟）如何影响安全</li><li>通过复制、法定人数（R + W > N）和拜占庭界限（n ≥ 3f + 1）分析机密性、完整性和可用性问题</li><li>计算 k-of-n 复制系统的可用性并估算年停机时间</li><li>利用哈希树（默克尔树）思想并行比较副本，找出不一致的数据块</li><li>识别身份认证、会话、访问控制和安全通信方面的问题（令牌被盗、重放、横向移动、分布式限流）并选择对策</li><li>阐释零信任、机密计算、同态加密、后量子密码学等前沿方向的本质</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>分布式计算系统的概念、特点与主要安全要求</li><li>分布式计算系统中保障机密性、完整性和可用性的问题</li><li>与身份认证、会话管理、访问控制和安全通信相关的问题</li><li>分布式、云及其他现代计算环境中信息安全保障的发展方向</li></ol></div></div><div class="pyto"><p>本课的首要规则：<b>不要信任网络</b>。设计时要假定任何消息都可能被窃取、篡改、延迟，甚至根本送不到——这样你的系统才能在现实中活下来。</p></div></section>
+<div class="hook"><b class="q">如果500台服务器中有一台开始“说谎”，谁会发现？</b><p>当你在 Payme 或 Click 中按下支付按钮时，你的请求不是在一台计算机上处理的，而是经过几十个服务组成的链条：API 网关、身份认证服务、反欺诈检查、账户余额、通知……每个服务都以多个副本的形式运行在不同服务器上。现在设想其中一个副本被攻破，返回虚假的余额。或者网络一分为二，两半在彼此不知情的情况下扣款。今天这一课讲的正是这类分布式系统特有的问题。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <p class="lead-p">首先，请记住这个词的含义，然后点击查看.</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <p class="lead-p">先自己回想术语的含义，再点击卡片核对。</p>
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"分布系统 （distributed system）","d":"一组独立的计算机 （节点） 在网络上只交换信息，对用户来说看起来像一个单一的系统 （Tanenbaum定义）."},
    {"t":"Tugun (node)","d":"分布式系统的单独计算元素：服务器，容器，虚拟机或设备."},
@@ -664,32 +664,32 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="概念和要求" data-sub="主题 8.1">
-  <h2>分布式计算系统的概念，特性和基本安全要求</h2>
-  <p class="lead-p">当你打开Instagram视频时，图片来自最近的CDN服务端，注释来自数据中心，广告则来自另一个服务. 你认为这是一款应用程序，而这是分布式系统的主要目的： <b>隐藏复杂性</b>.</p>
+<section class="sec" data-toc="概念与要求" data-sub="主题 8.1">
+  <h2>分布式计算系统的概念、特点与主要安全要求</h2>
+  <p class="lead-p">当你打开 Instagram 信息流时，图片来自离你最近的 CDN 节点，评论来自某个数据中心，广告则来自另一个服务。在你看来它是一个应用——这正是分布式系统的主要目标：<b>隐藏复杂性</b>。</p>
 
-  <div class="callout def"><span class="ct">定义</span><p><strong>分布式计算系统</strong> 是一个独立的计算机集，没有共享内存和共享时钟，只通过通信在网络上进行交互，对用户来说看起来像一个连续系统. <b>在平行</b> 在并行系统中，处理器通常共享内存和一个时钟，而在分布式系统中，每个节点都是独立的，只能通过消息联系在一起.</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>分布式计算系统</strong>是一组独立的计算机，它们只通过网络交换消息来协作，没有共享内存和全局时钟，在用户看来却是一个统一、连贯的系统。它与<b>并行</b>系统的区别：并行系统中的处理器通常共享内存和同一时钟，而分布式系统中每个节点都是独立的，只通过消息相连。</p></div>
 
-  <h3>主要特征及其安全价格</h3>
-  <div class="table-wrap"><div class="cap">表8.1 . 分布式系统特性及其引发的安全问题</div>
-  <table><thead><tr><th>特性</th><th>内容</th><th>安全影响</th></tr></thead><tbody>
-    <tr><td>分享资源</td><td>文件，计算能力和服务可以共享</td><td>需要明确控制谁能访问什么 （授权）</td></tr>
-    <tr><td>透明度（transparency）</td><td>位置，复制和故障隐藏于用户</td><td>隐藏的东西也无法被监控：信息的位置不清楚</td></tr>
-    <tr><td>平行性 （对应）</td><td>在不同节点同时执行数千个请求</td><td>竞赛条件：两次取款，使用了两次的促销代码</td></tr>
-    <tr><td>可扩展性</td><td>增加一个新的节点，提高功率</td><td>每个新节点都会带来新的攻击点;设置难以保持一致</td></tr>
-    <tr><td>部分故障</td><td>一部分是失效的，其余部分则正常工作.</td><td>必须区分撒谎和说谎</td></tr>
-    <tr><td>没有总时钟</td><td>每个节点的时钟都有其特色，有所不同</td><td>代币的时间，日志序列和重播保护都与时钟同步</td></tr>
-    <tr><td>异质性</td><td>不同的OT，语言和提供商</td><td>监狱，图书馆和漏洞也不同单一的政策很难</td></tr>
+  <h3>主要特性及其“安全代价”</h3>
+  <div class="table-wrap"><div class="cap">表8.1 分布式系统的特性及其引发的安全问题</div>
+  <table><thead><tr><th>特性</th><th>内容</th><th>对安全的影响</th></tr></thead><tbody>
+    <tr><td>资源共享</td><td>文件、算力、服务向众多用户开放</td><td>必须精确控制谁能访问什么（授权）</td></tr>
+    <tr><td>透明性（transparency）</td><td>位置、复制、故障对用户隐藏</td><td>被隐藏的东西也躲过了监管：数据存放在哪里变得无从得知</td></tr>
+    <tr><td>并发（concurrency）</td><td>数千个请求同时在不同节点上执行</td><td>竞态条件（race condition）：重复扣款、优惠码被用两次</td></tr>
+    <tr><td>可扩展性</td><td>通过增加新节点来提升能力</td><td>每个新节点都是新的攻击点；保持配置一致很困难</td></tr>
+    <tr><td>部分故障</td><td>一部分失效，其余仍在运行</td><td>必须区分“宕机”的节点和“说谎”的节点</td></tr>
+    <tr><td>没有全局时钟</td><td>每个节点各有时钟，略有偏差</td><td>令牌有效期、日志顺序、防重放都依赖时钟同步</td></tr>
+    <tr><td>异构性</td><td>不同的操作系统、语言和服务商</td><td>补丁、库和漏洞也各不相同——难以实行统一策略</td></tr>
   </tbody></table></div>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 300" role="img" aria-label="分布式系统架构：客户端，API шлюз，微服务，复制和信任边界">
+    <svg viewBox="0 0 720 300" role="img" aria-label="分布式系统架构：客户端、API 网关、微服务、副本与信任边界">
       <defs><marker id="m08-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
       <g font-family="JetBrains Mono, monospace" font-size="11">
         <rect x="8" y="24" width="120" height="252" rx="12" fill="rgba(251,113,133,.06)" stroke="#FB7185" stroke-dasharray="6 4"/><text x="68" y="42" text-anchor="middle" fill="#FB7185">互联网</text>
         <rect x="150" y="24" width="130" height="252" rx="12" fill="rgba(251,191,36,.06)" stroke="#FBBF24" stroke-dasharray="6 4"/><text x="215" y="42" text-anchor="middle" fill="#FBBF24">阈值</text>
         <rect x="302" y="24" width="250" height="252" rx="12" fill="rgba(34,227,160,.06)" stroke="#22E3A0" stroke-dasharray="6 4"/><text x="427" y="42" text-anchor="middle" fill="#22E3A0">服务集群</text>
-        <rect x="574" y="24" width="138" height="252" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8" stroke-dasharray="6 4"/><text x="643" y="42" text-anchor="middle" fill="#38BDF8">数据 （复制品）</text>
+        <rect x="574" y="24" width="138" height="252" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8" stroke-dasharray="6 4"/><text x="643" y="42" text-anchor="middle" fill="#38BDF8">数据（副本）</text>
         <g fill="#E6F4EF" text-anchor="middle">
           <rect x="22" y="80" width="92" height="34" rx="8" fill="#0D171C" stroke="#FB7185"/><text x="68" y="101">电话</text>
           <rect x="22" y="180" width="92" height="34" rx="8" fill="#0D171C" stroke="#FB7185"/><text x="68" y="201">浏览器</text>
@@ -698,45 +698,45 @@ code{color:var(--accent)}
           <rect x="440" y="66" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="488" y="86">支付</text>
           <rect x="320" y="200" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="368" y="220">balans</text>
           <rect x="440" y="200" width="96" height="32" rx="8" fill="#0D171C" stroke="#22E3A0"/><text x="488" y="220">消息</text>
-          <rect x="596" y="70" width="94" height="30" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="643" y="90">DB-1 没有</text>
-          <rect x="596" y="135" width="94" height="30" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="643" y="155">在DB-2</text>
-          <rect x="596" y="200" width="94" height="30" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="643" y="220">在DB-3</text>
+          <rect x="596" y="70" width="94" height="30" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="643" y="90">DB-1</text>
+          <rect x="596" y="135" width="94" height="30" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="643" y="155">DB-2</text>
+          <rect x="596" y="200" width="94" height="30" rx="8" fill="#0D171C" stroke="#38BDF8"/><text x="643" y="220">DB-3</text>
         </g>
         <g stroke="#7FA89C" stroke-width="1.4" fill="none" marker-end="url(#m08-ar)">
           <path d="M114 97L160 140"/><path d="M114 197L160 160"/><path d="M268 140L318 86"/><path d="M268 156L318 214"/><path d="M416 82L438 82"/><path d="M416 216L438 216"/><path d="M536 82L594 85"/><path d="M416 210C480 180 540 160 594 152"/>
         </g>
         <g stroke="#38BDF8" stroke-dasharray="3 3" fill="none"><path d="M643 100L643 133"/><path d="M643 165L643 198"/></g>
-        <g fill="#A6C3BA" font-size="10"><text x="120" y="122">TLS</text><text x="275" y="104">mTLS</text><text x="275" y="196">token</text><text x="650" y="122">没有.</text><text x="650" y="187">没有.</text></g>
-        <text x="360" y="268" text-anchor="middle" fill="#A6C3BA" font-size="10">每个箭头 网络消息：可能会被监听，修改或延迟</text>
+        <g fill="#A6C3BA" font-size="10"><text x="120" y="122">TLS</text><text x="275" y="104">mTLS</text><text x="275" y="196">token</text><text x="650" y="122">同步</text><text x="650" y="187">同步</text></g>
+        <text x="360" y="268" text-anchor="middle" fill="#A6C3BA" font-size="10">每个箭头都是一条网络消息：可能被窃听、篡改、延迟</text>
       </g>
     </svg>
-    <figcaption><b>图 8.1 这里</b> 分布式支付系统：每个区的边界和每一个箭头 单独的安全检查点</figcaption>
+    <figcaption><b>图8.1</b> 分布式支付系统：每个区域边界和每个箭头都是一个独立的安全控制点</figcaption>
   </figure>
 
-  <h3>分布式计算的八个假设</h3>
-  <p>在1990年代，Sun Microsystems的工程师L. Peter Deutsch及其同事列出了编程人员在编写分布式系统时会无意识地做出的八个假设. 它们中的每一个都是安全漏洞的来源：</p>
+  <h3>分布式计算的八大“谬误”</h3>
+  <p>20世纪90年代，Sun Microsystems 的工程师（L. Peter Deutsch 及其同事）列出了程序员在编写分布式系统时无意中作出的八个假设。每一个都是安全漏洞的来源：</p>
   <div class="grid c2">
     <div class="card"><ol style="margin:0">
-      <li>网络是可靠的.</li><li>时间延迟为零.</li><li>它的传输能力是无限的.</li><li><b>网络是安全的.</b></li>
+      <li>网络是可靠的。</li><li>延迟为零。</li><li>带宽是无限的。</li><li><b>网络是安全的。</b></li>
     </ol></div>
     <div class="card"><ol start="5" style="margin:0">
-      <li>拓是不变的</li><li>只有一个管理员.</li><li>数据传输是免费的</li><li>网络是单性别的.</li>
+      <li>拓扑结构不会改变。</li><li>只有一个管理员。</li><li>传输数据没有代价。</li><li>网络是同构的。</li>
     </ol></div>
   </div>
-  <p>例如，第4个假设 （网络安全） 导致内部服务之间的流量无法加密;第6个假设 （单一的管理员），不同团队可能会在不知情的情况下使用不同的配置来破坏对方的保护;第5个假设，新添加的节点将被排除在旧的安全规则之外.</p>
+  <p>例如，第4个假设（网络是安全的）导致内部服务之间的流量不加密；第6个（只有一个管理员）导致不同团队设置各异，在不知情的情况下破坏彼此的防护；第5个则导致新加入的节点游离于旧的安全规则之外。</p>
 
-  <h3>基本安全要求</h3>
-  <div class="table-wrap"><div class="cap">表8.2 . 分布式系统的安全要求</div>
+  <h3>主要安全要求</h3>
+  <div class="table-wrap"><div class="cap">表8.2 对分布式系统的安全要求</div>
   <table><thead><tr><th>要求</th><th>问题</th><th>分布式系统中的机制</th></tr></thead><tbody>
-    <tr><td>保密性（Confidentiality）</td><td>只有被授权的人才能查看信息吗？</td><td>TLS/mTLS，存储加密，钥匙管理 （KMS）</td></tr>
-    <tr><td>完整性（Integrity）</td><td>在路径和副本中数据是否保持不变？</td><td>MAC/HMAC，数字签名，哈希树，共识</td></tr>
-    <tr><td>可用性：</td><td>服务是否会在需要的时候运行？</td><td>复制，定数，负载平衡和DDoS防护</td></tr>
-    <tr><td>认证时间</td><td>这篇文章是否真的是所谓的传说？</td><td>证书 （PKI），Kerberos，已签名的代币</td></tr>
-    <tr><td>授权</td><td>这个主体是否有权执行此操作？</td><td>RBAC/ABAC，中央政策，最小权原则</td></tr>
-    <tr><td>问责制 （Accountability）</td><td>谁，什么时候，做了什么？</td><td>集中，不可更改的日志，时间同步 （NTP）</td></tr>
+    <tr><td>机密性（Confidentiality）</td><td>数据是否只有获准者能看到？</td><td>TLS/mTLS、静态加密、密钥管理（KMS）</td></tr>
+    <tr><td>完整性（Integrity）</td><td>数据在传输途中和各副本中是否未被改动？</td><td>MAC/HMAC、数字签名、哈希树、共识</td></tr>
+    <tr><td>可用性（Availability）</td><td>需要时服务能否正常运行？</td><td>复制、法定人数（quorum）、负载均衡、DDoS 防护</td></tr>
+    <tr><td>真实性</td><td>消息是否真的来自其声称的节点？</td><td>证书（PKI）、Kerberos、签名令牌</td></tr>
+    <tr><td>授权</td><td>该主体是否有权执行此操作？</td><td>RBAC/ABAC、集中策略、最小权限原则</td></tr>
+    <tr><td>可追责性（Accountability）</td><td>能否证明谁在何时做了什么？</td><td>集中式不可篡改日志、时间同步（NTP）</td></tr>
   </tbody></table></div>
 
-  <div class="callout info"><span class="ct">与并行计算相关</span><p>分布性不仅是一个问题，而且是一种防御手段.每天收集太字节的日志，SIEM无法在一个服务器上分析它们. <b>平行 的</b> 同时，攻击者也会利用并行性：尸网络可以同时从数千个端子中选择密码.所以保护应该是"同样的规模".</p></div>
+  <div class="callout info"><span class="ct">与并行计算的联系</span><p>分布式不仅是问题，也是防护的武器。每天收集数 TB 日志的 SIEM 无法在一台服务器上分析它们——日志被分片，在数十个节点上<b>并行</b>处理（map-reduce）。与此同时，攻击者也在利用并行：僵尸网络从数千个节点同时破解口令。因此防护也必须具备“同等规模”。</p></div>
 
   <div class="w-tf" data-title="快速检测：主题 8.1"><script type="application/json">
   [{"s":"分布系统的节点通常具有共享内存和共享时钟.","a":false,"e":"相反，这些节点是独立的，只能交换信息，并且它们的时钟有所不同. 共同存储 （SMP） 是平行系统的特征."},
@@ -746,30 +746,30 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="美国中央情报局的问题" data-sub="主题 8.2">
-  <h2>分布式计算系统的隐私，完整性和可用性的问题</h2>
-  <p class="lead-p">在一个单一的服务器上，CIA有三个不同的任务.在分布式系统中，它们相互交叉：增加复制量以提高可用性;增加隐私风险;增强连续性;减少可用性.</p>
+<section class="sec" data-toc="CIA 问题" data-sub="主题 8.2">
+  <h2>分布式计算系统中保障机密性、完整性和可用性的问题</h2>
+  <p class="lead-p">在单台服务器上，CIA 三要素是三个彼此独立的任务。而在分布式系统中，它们互相“拉扯”：为提高可用性而增加副本——机密性风险上升；加强一致性——可用性下降。</p>
 
   <div class="grid c3">
-    <div class="feature"><div class="ic">C 类型</div><h4>隐私问题</h4><p>数据在节点之间不断流动;每次复制，备份和缓存都是一个切割点;加密密钥需要安全地分发给数百个节点;日志会保留隐私信息.</p></div>
-    <div class="feature"><div class="ic">第一个</div><h4>优势问题</h4><p>消息在路上被修改 （MITM）;复制品会出现差异;错误的节点会产生假回应 （Byzantine error）;同时记录发生冲突.</p></div>
-    <div class="feature"><div class="ic">一个</div><h4>可用性问题</h4><p>DDoS; 网络分裂; 一个弱点 （SPOF） 可以停止整个链; 式故障 一个缓慢的服务占用了其他人的资源.</p></div>
+    <div class="feature"><div class="ic">C 类型</div><h4>机密性问题</h4><p>数据不断在节点间流动；每个副本、备份和缓存都是泄露点；加密密钥要安全地分发给数百个节点；敏感数据会残留在日志里。</p></div>
+    <div class="feature"><div class="ic">第一个</div><h4>完整性问题</h4><p>消息在途中被篡改（MITM）；副本之间出现分歧；被攻陷的节点返回虚假应答（拜占庭错误）；并发写入冲突。</p></div>
+    <div class="feature"><div class="ic">一个</div><h4>可用性问题</h4><p>DDoS；网络分区；单个薄弱环节（SPOF）使整条链路停摆；级联故障——一个缓慢的服务占住其他服务的资源。</p></div>
   </div>
 
-  <h3>复制和定数： R + W &gt; 时间：</h3>
-  <p>将数据存储在N个副本中. 当W个副本确认时，将记录视为成功，当R个副本收到回复时，将读取视为成功. <b>在 R + W &gt; N</b> 这就是可调整的定数组概念，它在像Amazon Dynamo （2007） 和Apache Cassandra这样的系统中使用.</p>
-  <div class="table-wrap"><div class="cap">表 8.3 . 对于 N = 3 的定数设置</div>
-  <table><thead><tr><th>在W</th><th>时间：</th><th>在 R + W &gt; 这是什么？</th><th>结果</th></tr></thead><tbody>
-    <tr><td>1</td><td>1</td><td>否</td><td>最快，但可以读取过时的数据</td></tr>
-    <tr><td>2</td><td>2</td><td>ha</td><td>平衡：即使一个节点被移除 ， 读写都能继续</td></tr>
-    <tr><td>3</td><td>1</td><td>ha</td><td>读取速度快，但当一个节点移动时会停止写入 （可用性降低）</td></tr>
+  <h3>复制与法定人数：R + W &gt; N</h3>
+  <p>设数据保存在 N 个副本中。写操作在 W 个副本确认后算成功，读操作在收到 R 个副本应答后算成功。如果 <b>R + W &gt; N</b>，读到的副本集合必然与写入的副本集合相交——因此读操作能看到最新写入。这就是 Amazon Dynamo（2007）和 Apache Cassandra 等系统采用的可调法定人数思想。</p>
+  <div class="table-wrap"><div class="cap">表8.3 N = 3 时的法定人数设置</div>
+  <table><thead><tr><th>在W</th><th>时间：</th><th>R + W &gt; N？</th><th>结果</th></tr></thead><tbody>
+    <tr><td>1</td><td>1</td><td>否</td><td>速度最快，但可能读到过期数据</td></tr>
+    <tr><td>2</td><td>2</td><td>ha</td><td>均衡：即使一个节点宕机，读写仍可进行</td></tr>
+    <tr><td>3</td><td>1</td><td>ha</td><td>读取快，但一个节点宕机写入就会停止（可用性下降）</td></tr>
   </tbody></table></div>
 
-  <h3>拜占庭错误： n ≥ 3f + 1</h3>
-  <p>1982年，兰波特，肖斯塔克和皮兹描述了"拜占庭将军问题"：如果一些将领背叛并向其他将军发送不同的信息，那么忠诚的将军如何才能到达？ <b>在</b> 为了抵御叛逆 ，至少 <b>3f + 1 没有</b> 需要多个参与者，因此PBFT等协议可以承受4节点的1个和7节点的2个破碎节点.而对于简单的失踪错误 （crash），多数票只需 2f + 1节点就足够了 （Raft，Paxos）.</p>
+  <h3>拜占庭错误：n ≥ 3f + 1</h3>
+  <p>1982年，L. Lamport、R. Shostak 和 M. Pease 描述了“拜占庭将军问题”：如果部分将军是叛徒，向不同将军发送不同消息，忠诚者该如何达成一致？已证明的结论是：在消息未签名的情况下，要容忍 <b>f</b> 个叛徒，至少需要 <b>3f + 1</b> 个参与者。因此 PBFT 一类协议用4个节点可容忍1个、用7个节点可容忍2个被攻陷节点。对于单纯的宕机（crash）错误，多数表决即 2f + 1 个节点就够了（Raft、Paxos）。</p>
 
-  <h3>交互式：象限和拜占庭模拟器</h3>
-  <p>这里有N个副本. 点击下方来更换： <b>整体</b> → <b>已关闭</b> → <b>拜占庭</b> （假回复） 然后点击"写入"和"读取". 由于网络延迟，写入只能到达W随机键，而阅读只能从R随机键接收回复. 如果启用了"签名验证"，每条记录都会被HMAC签署，并丢弃虚拟回复.</p>
+  <h3>互动：法定人数与拜占庭模拟器</h3>
+  <p>下面有 N 个副本。点击节点切换状态：<b>正常</b> → <b>宕机</b> → <b>拜占庭</b>（回答虚假内容）。然后多次点击“写入”和“读取”。由于网络延迟，写操作只能到达随机的 W 个节点，读操作则从随机的 R 个节点获得应答。开启“签名验证”后，每次写入都用 HMAC 签名，虚假应答会被丢弃。</p>
   <div class="card" id="m08-kv">
     <style>
       #m08-kv .m08-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:6px 0}
@@ -791,10 +791,10 @@ code{color:var(--accent)}
     </style>
     <h4 style="margin-top:0">:ik-server: 副本、法定人数与说谎节点</h4>
     <div class="m08-row">
-      <label>时间 = <b class="m08-vn">5</b> <input type="range" min="3" max="9" value="5" class="m08-sn" aria-label="副本数量"></label>
-      <label>时间 = <b class="m08-vw">3</b> <input type="range" min="1" max="5" value="3" class="m08-sw" aria-label="写入的决数"></label>
-      <label>时间： <b class="m08-vr">3</b> <input type="range" min="1" max="5" value="3" class="m08-sr" aria-label="阅读准备群"></label>
-      <label><input type="checkbox" class="m08-sig"> 签名验证 （HMAC）</label>
+      <label>时间 = <b class="m08-vn">5</b> <input type="range" min="3" max="9" value="5" class="m08-sn" aria-label="副本数"></label>
+      <label>时间 = <b class="m08-vw">3</b> <input type="range" min="1" max="5" value="3" class="m08-sw" aria-label="写法定人数"></label>
+      <label>时间： <b class="m08-vr">3</b> <input type="range" min="1" max="5" value="3" class="m08-sr" aria-label="读法定人数"></label>
+      <label><input type="checkbox" class="m08-sig"> 签名验证（HMAC）</label>
     </div>
     <div class="m08-nodes"></div>
     <div class="m08-row">
@@ -865,17 +865,17 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <div class="w-trials" data-title="在模拟器上实验"><script type="application/json">
+  <div class="w-trials" data-title="用模拟器做实验"><script type="application/json">
   [{"t":"Kvorum yetmasa","task":"<p>N = 5, W = 1, R = 1. Uch marta «Yozish», so‘ng «20 marta o‘qish»ni bosing.</p>","predict":{"q":"Nima kuzatiladi?","o":["多读数返回过时值","所有的读数正确","拒绝记录","所有读数为假"],"a":0},"result":"通常会有20多个.","why":"R + W = 2 ≤ 5: o‘qilgan tugun so‘nggi yozuvni olmagan bo‘lishi ehtimoli katta. Ma’lumot «yo‘qolmagan», lekin izchillik buzilgan — bank balansida bu ikki marta pul yechishga olib kelishi mumkin."},
    {"t":"如果满足配额条件","task":"<p>Endi W = 3, R = 3 qiling, «Yozish» va «20 marta o‘qish».</p>","predict":{"q":"已过期的读数？","o":["0","Taxminan yarmi","Hammasi","Faqat 1–2 ta"],"a":0},"result":"所有的读数都是正确的.","why":"3 + 3 = 6 &gt; 5: har qanday 3 ta o‘qilgan tugun 3 ta yozilgan tugun bilan kamida bittada kesishadi, eng katta versiya esa so‘nggisi."},
    {"t":"Yolg‘onchi tugun","task":"<p>将 R2 按下两次，将其转换为 Byzantine 状态. 开启签名检查. 写字，然后 阅读 20 次.</p>","predict":{"q":"Nima bo‘ladi?","o":["每次 R2 读取 SOXTA 的值","什么都不会改变","拒绝记录","只有过时值"],"a":0},"result":"许多SOXTA结果.","why":"拜占庭节点的版本数量很大，并且由\"最新版本获胜\"规则来选择. 只有针对崩错误的定量会被确定."},
    {"t":"签名可以帮助","task":"<p>在同一个情况下，启动\"签名验证 （HMAC） \"并重复阅读20次.</p>","predict":{"q":"Soxta o‘qishlar?","o":["0 ga tushadi","O‘zgarmaydi","Ko‘payadi","所有被拒绝"],"a":0},"result":"结果会消失在左边.","why":"Yozuvni faqat kalitga ega yozuvchi imzolaydi; buzilgan replika to‘g‘ri imzo yasay olmaydi, shuning uchun uning javobi tashlanadi. Kriptografik yaxlitlik + kvorum birgalikda ishlaydi. Ba’zan bitta-ikkita ESKIRGAN natija chiqishi mumkin: tashlangan javob kvorumni amalda kichraytiradi — shuning uchun BFT tizimlarda kvorumlar kattaroq olinadi (masalan, 3f + 1 tugundan 2f + 1 ta javob). (Bu yerda yozuvchi ishonchli deb faraz qilingan; to‘liq BFT protokollar yozuvchini ham tekshiradi.)"}]
   </script></div>
 
-  <h3>计算可用性： k-of-n系统</h3>
-  <p>让每个节点独立地运行在p的概率下. 如果至少有k个节点，那么系统就能运行. 这时存在是二分法分布：</p>
-  <div class="callout note"><span class="ct">公式</span><p>A = Σ<sub>i=k..n</sub> ,i) · p<sup>在</sup> · (1 - p)<sup>在 n − i</sup>; &nbsp; 每年停机时间≈ （1 − A） × 8760小时. 独立性假设很重要：如果所有副本都在一个数据中心或一个弱库中，它们将一起灭，实际存在率远低于公式所指出的值.</p></div>
-  <div class="w-py" id="py-1" data-title="k-of-n存在量计算器" data-stdin="3\n2\n0.99" data-rows="12" data-desc="输入：n （复制品数），k （必须工作的最小数量），p （存在单个节点，例如0.99）. 输出： 占用率： X% （4间） 和 年休息时间： Y小时 （2间）.">
+  <h3>计算可用性：k-of-n 系统</h3>
+  <p>设每个节点独立地以概率 p 正常工作。至少有 k 个节点工作时系统即可运行。此时可用性按二项分布计算：</p>
+  <div class="callout note"><span class="ct">公式</span><p>A = Σ<sub>i=k..n</sub> C(n, i) · p<sup>i</sup> · (1 − p)<sup>n − i</sup>；&nbsp; 年停机时间 ≈ (1 − A) × 8760 小时。独立性假设很重要：如果所有副本位于同一数据中心或依赖同一个脆弱的库，它们会一起“倒下”，实际可用性远低于公式给出的值。</p></div>
+  <div class="w-py" id="py-1" data-title="k-of-n 可用性计算器" data-stdin="3\n2\n0.99" data-rows="12" data-desc="输入：n（副本数）、k（必须正常工作的最小数量）、p（单个节点的可用性，如 0.99）。输出：“Mavjudlik: X%”（4位小数）和“Yillik to‘xtash: Y soat”（2位小数）。">
   <script type="text/plain" class="kod">
 from math import comb
 n = int(input())
@@ -893,11 +893,11 @@ A = sum(comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k, n + 1))
 print(f"Mavjudlik: {A * 100:.4f}%")
 print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
   </script></div>
-  <div class="callout warn"><span class="ct">请注意</span><p>第4次测试： 4个 <b>总数</b> 如果它必须工作 （例如，数据被分成4个块并且没有副本），那么系统比单一的服务器更糟糕！ 分享本身不会增加可用性 <b>过剩的</b> 这样一来，我们就能实现更高的冗余性.</p></div>
+  <div class="callout warn"><span class="ct">请注意</span><p>第4个测试：如果4个节点必须<b>全部</b>工作（例如数据分成4份且没有副本），系统甚至比单台服务器还差！分布本身并不提高可用性——提高可用性的是<b>冗余</b>（redundancy）。</p></div>
 
-  <h3>平行检查复制品的完整性</h3>
-  <p>两个数据中心的副本是相同的吗？ 传送和比较整个数据库的千兆字节都很昂贵. <b>哈希树 （Merkle tree）</b> 它使用了这样一个想法：数据被分成块，每个块的哈希. <b>平行 的</b> 区块是不相关的 （理想平行问题），然后从这些散列中创建一个根散列. 如果根匹配，则不会发送任何东西;如果没有匹配，那么只有不同的区块会被同步.</p>
-  <div class="w-py" id="py-2" data-title="反透：找到不同的块" data-stdin="4\nalfa\nbeta\ngamma\ndelta\nalfa\nbeta\nGAMMA\ndelta" data-rows="18" data-desc="输入：n，然后是副本A的n个块，再是副本B的n个块。用map()计算每个块的SHA-256哈希（这一步可以并行执行）。根 = SHA-256(所有块哈希依次拼接)。若两个根相等，输出“Ildiz xeshlari mos: replikalar bir xil”，否则输出“Ildiz xeshlari farq qiladi”、“Farqli bloklar: i j …”（从1开始）和“Yuboriladi: m/n blok”。">
+  <h3>并行检查副本完整性</h3>
+  <p>两个数据中心里的副本是否一致？把数 TB 数据完整发送过去比较，代价太高。Dynamo、Cassandra 等系统采用<b>哈希树（Merkle tree）</b>思想：将数据分块，每块的哈希<b>并行</b>计算（各块互不依赖——理想的并行问题），再由这些哈希构造根哈希。根哈希一致则什么都不用传；不一致时只同步有差异的块。</p>
+  <div class="w-py" id="py-2" data-title="反熵：找出有差异的数据块" data-stdin="4\nalfa\nbeta\ngamma\ndelta\nalfa\nbeta\nGAMMA\ndelta" data-rows="18" data-desc="输入：n，然后是副本A的n个块，再是副本B的n个块。用map()计算每个块的SHA-256哈希（这一步可以并行执行）。根 = SHA-256(所有块哈希依次拼接)。若两个根相等，输出“Ildiz xeshlari mos: replikalar bir xil”，否则输出“Ildiz xeshlari farq qiladi”、“Farqli bloklar: i j …”（从1开始）和“Yuboriladi: m/n blok”。">
   <script type="text/plain" class="kod">
 import hashlib
 n = int(input())
@@ -932,23 +932,23 @@ else:
   <div class="callout info"><span class="ct">你知道吗？</span><p>浏览器中的Python（Pyodide）无法启动真正的线程和进程，因此这里的<code>map()</code>是顺序执行的。如果在自己的电脑上用<code>from multiprocessing import Pool</code>和<code>Pool().map(h, A)</code>编写同样的代码，各个块就会在所有核心上并行计算哈希——逻辑不变，因为块之间互不依赖。</p></div>
 </section>
 
-<section class="sec" data-toc="认证和会话" data-sub="主题 8.3">
-  <h2>关于身份验证，会话管理，访问控制和安全连接的问题</h2>
-  <p class="lead-p">你登录一个网站，它会记住你.在分布式系统中，你的"存储状态"将由几十个服务转发给其他服务.每一次传输都是被盗窃，伪造或重复使用的可能性.</p>
+<section class="sec" data-toc="身份认证与会话" data-sub="主题 8.3">
+  <h2>与身份认证、会话管理、访问控制和安全通信相关的问题</h2>
+  <p class="lead-p">你在一个网站登录，它就记住了你。在分布式系统中，几十个服务会彼此传递你这种“被记住”的状态。每一次传递都是窃取、伪造或重用的机会。</p>
 
-  <div class="table-wrap"><div class="cap">表8.4 四个领域：常见问题和解决方案</div>
-  <table><thead><tr><th>领域</th><th>分布系统的特定问题</th><th>主要措施</th></tr></thead><tbody>
-    <tr><td>身份认证</td><td>每个服务都会增加单独的登录密码; 服务相互不识别; 服务帐户的密码将保留在配置文件中</td><td>中央识别提供商 （SSO： OIDC/SAML），Kerberos，mTLS和服务的短期证书，MFA</td></tr>
-    <tr><td>会话</td><td>会话存储在哪个节点？ 如果代币被盗，则很难撤销; 由于时差错误的时间检查</td><td>短期访问令牌 + 可循环的刷新令牌，中央会话存储或取消清单，将令牌绑定到密钥 （DPoP，mTLS-bound）</td></tr>
-    <tr><td>访问控制</td><td>每个服务的政策都不同; chalkash代表 （confused deputy）：该服务使用其广泛权限来执行用户请求</td><td>中央政策引擎，RBAC/ABAC <code>aud</code> 和第 <code>scope</code> 检查，最少的权利</td></tr>
-    <tr><td>安全连接</td><td>内部流量未加密; 证书过期; MITM</td><td>TLS 1.3 / mTLS 无处不在 （服务网），自动转换证书，消息级签名</td></tr>
+  <div class="table-wrap"><div class="cap">表8.4 四个领域：常见问题与解决方案</div>
+  <table><thead><tr><th>领域</th><th>分布式系统特有的问题</th><th>主要措施</th></tr></thead><tbody>
+    <tr><td>身份认证</td><td>每个服务单独登录——口令越来越多；服务之间彼此无法识别；服务账户口令留在配置文件里</td><td>集中式身份提供方（SSO：OIDC/SAML）、Kerberos、服务间 mTLS 与短期证书、MFA</td></tr>
+    <tr><td>会话</td><td>会话保存在哪个节点？令牌被盗后难以撤销（revocation）；由于时钟偏差，有效期检查出错</td><td>短期 access token + 轮换 refresh token、集中式会话存储或撤销列表、令牌与密钥绑定（DPoP、mTLS-bound）</td></tr>
+    <tr><td>访问控制</td><td>各服务策略不一；“混淆代理”（confused deputy）：服务用自身的宽泛权限执行用户请求</td><td>集中策略（policy engine）、RBAC/ABAC、检查令牌中的 <code>aud</code> 和 <code>scope</code>、最小权限</td></tr>
+    <tr><td>安全通信</td><td>内部流量未加密；证书过期；MITM</td><td>处处使用 TLS 1.3 / mTLS（服务网格）、证书自动轮换、消息级签名</td></tr>
   </tbody></table></div>
 
-  <h3>Kerberos 和 代币： 中央信任</h3>
-  <p>创建于MIT在1980年代 <b>在 Kerberos 中</b> 在分布式网络中，使用户在不通过网络发送密码的情况下进行身份验证：用户从KDC获得临时"ticket"，并向服务提供该门票. Windows Active Directory域名仍然使用Kerberos. Kerberos需要严格的时间同步 （通常允许差距为5分钟），这是"没有普通时钟"问题的实际表现.</p>
-  <p>现代Web和微服务的想法也是一样的 <b>已签名的代币</b> 认证服务会签署代币，而其他服务只能提供签名，期限和对象 （<code>aud</code>优势是不需要访问中央数据库 （被调整）. 缺点是很难在代币过期之前退回.</p>
+  <h3>Kerberos 与令牌：集中式信任</h3>
+  <p><b>Kerberos</b> 于20世纪80年代诞生于 MIT，它在分布式网络中无需通过网络发送口令即可完成认证：用户从密钥分发中心（KDC）获得临时“票据”（ticket），并向各服务出示该票据。Windows Active Directory 域至今仍使用 Kerberos。Kerberos 要求严格的时间同步（通常只允许5分钟以内的偏差）——这正是“没有全局时钟”问题的实际表现。</p>
+  <p>在现代 Web 和微服务中，同一思想通过<b>签名令牌</b>实现：认证服务对令牌签名，其他服务只需检查签名、有效期和接收对象（<code>aud</code>）。优点是无需访问中心数据库（可扩展）。缺点是令牌到期前很难“收回”。</p>
 
-  <div class="w-py" id="py-3" data-title="验证已签名的代币" data-stdin="k1\n1600\n4\naziz.admin.1700.238c68bf2146bbcd\naziz.admin.1700.efae1f61b4096681\nmalika.user.1500.b205b6bbfa75d777\nbuzuq-token" data-rows="20" data-desc="代币： 用户名.rol.dat.signature，签名 = HMAC-SHA256 （（key， 用户名.roll.dat） 是十六进制形态的前16个符号.输入：密钥，当前时间 （整数）， m，然后是m个代币.对于每个代码：块数不是4 → RAD：格式;签名不匹配→ RAD：签名;期限 ≤ 当前时间 → RAD：：期限; 否则，请与 hmac.compare_digest 的签名进行比较.">
+  <div class="w-py" id="py-3" data-title="验证签名令牌" data-stdin="k1\n1600\n4\naziz.admin.1700.238c68bf2146bbcd\naziz.admin.1700.efae1f61b4096681\nmalika.user.1500.b205b6bbfa75d777\nbuzuq-token" data-rows="20" data-desc="令牌格式：“foydalanuvchi.rol.muddat.imzo”（用户.角色.有效期.签名），其中 imzo = HMAC-SHA256(密钥, “foydalanuvchi.rol.muddat”) 十六进制表示的前16个字符。输入：密钥、当前时间（整数）、m，然后是 m 个令牌。对每个令牌：段数不是4 → “RAD: format”；签名不符 → “RAD: imzo”；muddat ≤ 当前时间 → “RAD: muddat”；否则输出“OK foydalanuvchi rol”。签名请用 hmac.compare_digest 比较。">
   <script type="text/plain" class="kod">
 import hmac, hashlib
 kalit = input()
@@ -979,11 +979,11 @@ for _ in range(m):
     else:
         print("OK", user, rol)
   </script></div>
-  <div class="callout tip"><span class="ct">为什么要使用 compare_digest？</span><p>简单的 <code>==</code> 在第一个不同符号上停留; 测量响应时间数以百万计 （分布式尸网络可以并行），攻击者可能会发现标记的签名 <b>时间侧通道攻击</b> （时间攻击） <code>hmac.compare_digest</code> 在第二行中，攻击者发现用户签名已经被"转移到管理员"的角色上了.</p></div>
+  <div class="callout tip"><span class="ct">为什么用 compare_digest？</span><p>普通的 <code>==</code> 在第一个不同字符处停止；通过数百万次测量响应时间（分布式僵尸网络可以并行完成），攻击者能逐字符找出签名——这就是<b>时间侧信道攻击</b>（timing attack）。<code>hmac.compare_digest</code> 耗时总是相同的。在第2行，攻击者试图把普通用户的签名“搬”到 admin 角色上——签名也覆盖了角色，因此伪造被发现。</p></div>
 
-  <h3>分布率限制：平行攻击的性</h3>
-  <p>简单的密码防护  错误5次后就会被禁用. 但是，如果登录服务在4个节点上运行并且每个节点都有自己的 <b>在本地</b> 如果运行计算器呢？ 负载平衡器将请求分发到节点中，攻击者会得到4倍的尝试. <b>总的</b> 这导致了同步和竞赛状态的问题 （独立工作的主题）.</p>
-  <div class="w-py" id="py-4" data-title="本地和全球计数器" data-stdin="4\n5\n1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4" data-rows="14" data-desc="输入：K （节点数），L （限值），然后连续尝试到哪个节点 （1..K）. 在本地模式下，每个节点将其计量器转移到 L;在全球模式中，总计量器转移至 L. 本地：X次尝试， 全球：Y次尝试，  ？？ 攻击者收益： X - Y.">
+  <h3>分布式限流：并行攻击的狡猾之处</h3>
+  <p>防口令猜测的简单办法是“错5次后锁定”。但如果登录服务运行在4个节点上，每个节点各自维护<b>本地</b>计数器呢？负载均衡器把请求分发到各节点，攻击者就得到了4倍的尝试次数。计数器必须是<b>共享的</b>（例如放在支持原子递增的中心缓存服务中）——而这又引出同步和竞态条件问题（自主学习主题）。</p>
+  <div class="w-py" id="py-4" data-title="本地计数器与全局计数器" data-stdin="4\n5\n1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4" data-rows="14" data-desc="输入：K（节点数）、L（上限），然后在一行中给出每次尝试落到哪个节点（1..K）。本地模式下每个节点用自己的计数器最多放行 L 次；全局模式下共享计数器最多放行 L 次。输出“Lokal: X urinish o‘tdi”、“Global: Y urinish o‘tdi”、“Hujumchi foydasi: X - Y”。">
   <script type="text/plain" class="kod">
 K = int(input())
 L = int(input())
@@ -1006,8 +1006,8 @@ print(f"Global: {otdi_g} urinish o‘tdi")
 print("Hujumchi foydasi:", otdi_l - otdi_g)
   </script></div>
 
-  <h3>交互式：攻击和防御矩阵</h3>
-  <p>分享应用程序遇到六种典型的攻击. 通过启动或关闭防护措施，您可以确定哪些攻击是最常见的. <b>完全封锁</b>，其中只有 <b>减轻使用</b> 哪一个是 <b>打开的</b> 每一个小的举动都会增加成本和复杂性，所以尽量用最少的行动来实现最大的影响.</p>
+  <h3>互动：攻防矩阵</h3>
+  <p>一个分布式应用正遭受六种典型攻击。开启或关闭防护措施，观察哪种攻击被<b>完全阻断</b>、哪种只能被<b>缓解</b>、哪种仍然<b>敞开</b>。每项措施即便很小，也会增加成本和复杂度——试着用最少的措施实现最大的覆盖。</p>
   <div class="card" id="m08-ss">
     <style>
       #m08-ss .m08-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}
@@ -1051,35 +1051,35 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
     draw();
   })();
   </script>
-  <div class="w-quiz" data-title="分析情况"><script type="application/json">
+  <div class="w-quiz" data-title="分析情境"><script type="application/json">
   [{"q":"Buyurtma服务获取了用户代币，并通过其授权的服务帐户向Ombor服务请求其他用户信息.这是一个问题吗？","o":["混的代表 （confused deputy）  入境管制问题","Replay hujumi","DDoS","Steganografiya"],"a":0,"e":"服务在用户名下滥用了其权限.解决方案是将用户的环境 （代币交换，范围） 到底传输并检查每个阶段."},
    {"q":"两个服务器的时间差异为7分钟，Kerberos正在拒绝门票.","o":["时间同步失效 超过允许差距","Parol noto‘g‘ri","证书已过期","DNS xatosi"],"a":0,"e":"Kerberos replay himoyasi uchun vaqt belgilaridan foydalanadi; odatiy ruxsat etilgan farq — 5 daqiqa. Yechim — NTP orqali sinxronlash."},
    {"q":"微服务间的通信在内部网络上是未加密的.这是一个错误假设吗？","o":["«Tarmoq xavfsiz»","延迟为零","«Topologiya o‘zgarmaydi»","不限的传输容量"],"a":0,"e":"如果一个攻击者能够通过这个边界来窃听未加密的内部流量， 解决方案是mTLS."}]
   </script></div>
 </section>
 
-<section class="sec" data-toc="未来的发展方向" data-sub="主题 8.4">
-  <h2>在分布式，云计算和其他现代化计算环境中提供信息安全的前景</h2>
-  <p class="lead-p">在云，远程工作和微服务的时代，围墙模型已经被破坏了：没有"内部"，因此安全正在转移到数据本身，每个请求甚至计算过程中.</p>
-  <div class="table-wrap"><div class="cap">表8.5 未来发展方向</div>
-  <table><thead><tr><th>专业方向</th><th>思路</th><th>与并行/分布式计算相关</th></tr></thead><tbody>
-    <tr><td><b>没有信任</b> （NIST SP 800-207） 没有</td><td>每个请求都会被单独认证和授权; 网络上的位置不值得信赖; 微细分</td><td>政策决策必须在每一个请求中分散和扩展</td></tr>
-    <tr><td><b>机密计算</b></td><td>数据即使在处理中，也会被加密在硬件保护的封存 （TEE：Intel SGX，AMD SEV，ARM CCA） 中.</td><td>云服务提供商的管理员也无法读取内存  在陌生节点上进行安全并行计算</td></tr>
-    <tr><td><b>同态加密</b></td><td>在加密的数据上计算，而不是打开它 （完全同态图表  K. Gentry，2009）</td><td>计算非常艰难：GPU和并行加速器正在积极研究实用速度</td></tr>
-    <tr><td><b>安全的多边计算 （MPC）</b></td><td>多个组织在不公开数据的情况下计算总成绩</td><td>自然分布式协议： 节点只能交换加密的部分</td></tr>
-    <tr><td><b>联邦教育</b></td><td>模型在数据位置上被读取，只发送参数到中心</td><td>在成千上万的设备上进行并行训练; 新风险  毒害 更新</td></tr>
-    <tr><td><b>后量子密码学</b></td><td>量子计算机耐用的算法;NIST于2024年8月发布FIPS 203，204，205标准 （ML-KEM，ML-DSA，SLH-DSA）</td><td>更大的密钥和签名 更换数百个节点的TLS/mTLS 巨大的迁移任务</td></tr>
-    <tr><td><b>基于 SI 的 SOC</b></td><td>通过机器学习发现异常，自动响应 （SOAR）</td><td>在分布式系统 （如Kafka，Spark） 中实时并行分析日志流</td></tr>
-    <tr><td><b>供应链安全性</b></td><td>检查SBOM，已签名的构建和相关性</td><td>一个库中的漏洞会扩散到数千个系统中 （2021年12月的Log4Shell，CVE-2021-44228，这是一个很好的例子）</td></tr>
+<section class="sec" data-toc="发展方向" data-sub="主题 8.4">
+  <h2>分布式、云及其他现代计算环境中信息安全保障的发展方向</h2>
+  <p class="lead-p">在云、远程办公和微服务时代，边界（“城墙”）模型已经瓦解：所谓“内部”这个地方根本不存在了。因此安全正在“迁移”到数据本身、每一次请求，乃至计算过程之上。</p>
+  <div class="table-wrap"><div class="cap">表8.5 发展方向</div>
+  <table><thead><tr><th>方向</th><th>思路</th><th>与并行/分布式计算的联系</th></tr></thead><tbody>
+    <tr><td><b>零信任（Zero Trust）</b>（NIST SP 800-207）</td><td>每个请求单独认证与授权；网络位置不带来信任；微分段</td><td>每个请求都要做策略决策——策略引擎必须是分布式且可扩展的</td></tr>
+    <tr><td><b>机密计算</b></td><td>数据即使在处理过程中也在受硬件保护的安全飞地里保持加密（TEE：Intel SGX、AMD SEV、ARM CCA）</td><td>连云服务商的管理员也无法读取内存——在他人节点上安全地并行计算</td></tr>
+    <tr><td><b>同态加密</b></td><td>不解密即可对密文进行计算（全同态方案——C. Gentry，2009）</td><td>计算量极大：为达到实用速度，GPU 和并行加速器正被积极研究</td></tr>
+    <tr><td><b>安全多方计算（MPC）</b></td><td>多个组织在不公开各自数据的情况下计算出共同结果</td><td>天然分布式的协议：节点之间只交换加密份额</td></tr>
+    <tr><td><b>联邦学习</b></td><td>模型在数据所在地训练，只把参数发送到中心</td><td>在数千台设备上并行训练；新风险——“投毒”更新</td></tr>
+    <tr><td><b>后量子密码学</b></td><td>抗量子计算机的算法；NIST 于2024年8月发布 FIPS 203、204、205 标准（ML-KEM、ML-DSA、SLH-DSA）</td><td>密钥和签名更大——在数百个节点上更换 TLS/mTLS 是一项巨大的迁移工程</td></tr>
+    <tr><td><b>基于 AI 的 SOC</b></td><td>用机器学习检测异常、自动化响应（SOAR）</td><td>在分布式系统（如 Kafka、Spark）中对日志流进行实时并行分析</td></tr>
+    <tr><td><b>供应链安全</b></td><td>SBOM、签名构建、依赖项检查</td><td>一个库中的漏洞会扩散到数千个系统（2021年12月的 Log4Shell，CVE-2021-44228，就是明显的例子）</td></tr>
   </tbody></table></div>
 
   <div class="callout info"><span class="ct">乌兹别克斯坦背景</span><p>《网络安全法》（2022年）规定了一般性要求，例如保护网络安全主体和关键信息基础设施、响应网络安全事件。在设计云服务和分布式服务时，此类法律要求（以及个人数据方面的法律）要与技术要求一并考虑——该主题已在第7讲详细讨论，并在第9讲联邦云中继续。</p></div>
 
-  <div class="w-match" data-title="问题 → 有前途的解决方案"><script type="application/json">
+  <div class="w-match" data-title="问题 → 前沿解决方案"><script type="application/json">
   [["攻击者通过VPN入侵，让所有人都可以自由访问服务器.","零信任和微细分"],["云管理员可以查看客户端存储中的数据","机密计算 （TEE）"],["两家银行将在不透露客户的情况下寻找共同的欺诈者","安全的多边计算 （MPC）"],["需要对加密的医疗数据进行统计","Gomomorf shifrlash"],["未来的量子计算机可以打开今天记录的流量","后量子加密 （ML-KEM）"],["我们不知道哪个系统是图书馆的漏洞.","供应链和SBOM监管"]]
   </script></div>
 
-  <div class="w-order" data-title="如何检查Zero Trust的请求？" data-desc="从请求到授权，按顺序进行."><script type="application/json">
+  <div class="w-order" data-title="在零信任下如何检查一个请求？" data-desc="将步骤按从请求到达到授予权限的顺序排列。"><script type="application/json">
   ["输入请求 （用户 + 设备 + 资源）","确认身份 （SSO + MFA）","检查设备状态 （，EDR）","决策是基于环境的 （角色，时间，地点，风险程度）","只有必要的资源，只能在短时间内获取","在会话期间，行为被监视和登录"]
   </script></div>
 </section>
@@ -1087,25 +1087,25 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>内部网络安全，不需要加密</td><td>通过边界攻击者读取并更改所有流量</td><td>mTLS 无处不在，零信任</td></tr>
-    <tr><td>假设增加副本数量会自动增加存储量</td><td>所有副本都在一个区域里  一次停电会关掉所有</td><td>独立故障区 （不同数据中心，不同的提供商）</td></tr>
-    <tr><td>仅针对崩错误设定配数，而不考虑损坏的节点</td><td>一个假副本传播虚假信息</td><td>加密签名/MAC，BFT协议 （n ≥ 3f + 1）</td></tr>
-    <tr><td>长期代币 （一个月，一年）</td><td>盗窃的代币可以使用很长时间，无法取消</td><td>简短的访问令牌 + 刷新转换 + 取消列表</td></tr>
-    <tr><td>每个节点的局部速率限制</td><td>攻击者可以获得K倍的尝试</td><td>一般原子计数器或粘性路由</td></tr>
-    <tr><td>在令牌上 <code>aud</code> 没有检查</td><td>一个服务的代币可以在另一个服务上使用</td><td>每个服务只能接收它所使用的代币</td></tr>
-    <tr><td>不同步时间</td><td>代币被错误地拒绝或认为已过期，日志混乱</td><td>在NTP日志中使用UTC时间符号</td></tr>
+    <tr><td>“内网是安全的，不必加密”</td><td>越过边界的攻击者可读取并篡改全部流量</td><td>处处 mTLS、零信任</td></tr>
+    <tr><td>以为只要增加副本数，可用性就会自动提高</td><td>所有副本在同一可用区——一次停电就全部瘫痪</td><td>相互独立的故障域（不同数据中心、不同服务商）</td></tr>
+    <tr><td>只按宕机故障设置法定人数，不考虑被攻陷的节点</td><td>一个说谎的副本传播虚假数据</td><td>密码学签名/MAC、BFT 协议（n ≥ 3f + 1）</td></tr>
+    <tr><td>长期（一个月、一年）令牌</td><td>被盗令牌长期有效，无法撤销</td><td>短期 access token + refresh 轮换 + 撤销列表</td></tr>
+    <tr><td>每个节点各自限流</td><td>攻击者获得 K 倍的尝试次数</td><td>共享原子计数器或“粘性”（sticky）路由</td></tr>
+    <tr><td>不检查令牌中的 <code>aud</code></td><td>为某个服务签发的令牌在另一个服务上也能用</td><td>每个服务只接受发给自己的令牌</td></tr>
+    <tr><td>不同步时钟</td><td>令牌被误拒或过期令牌被接受，日志顺序混乱</td><td>NTP、日志使用 UTC 时间戳</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
-    <li>分布式系统：独立的节点 + 只有通讯 + 没有共享时钟;从外部来看，它是一个单一的系统.</li>
-    <li>每个特性 （透明度，平行性，扩展性，部分故障） 都会带来其自身的安全问题.</li>
-    <li>准数： R + W &gt; N 读取最后的记录;在拜占庭错误中，n ≥ 3f + 1 和签名.</li>
-    <li>增加了可用性，而不是分配本身;独立的故障区是必要的.</li>
-    <li>会话/代币：短期，签名，审核，关键绑定，取消; rate limit  global.</li>
-    <li>未来：零信任，TEE，同态加密，MPC，后量子加密，基于人工智能的SOC.</li>
+    <li>分布式系统：独立节点 + 仅靠消息交换 + 无全局时钟；从外部看是单一系统。</li>
+    <li>各项特性（透明性、并发性、规模、部分故障）各自引出相应的安全问题。</li>
+    <li>法定人数：R + W &gt; N——读操作能看到最新写入；应对拜占庭错误——n ≥ 3f + 1 和签名。</li>
+    <li>提高可用性靠的是冗余，而非分布本身；必须有独立的故障域。</li>
+    <li>会话/令牌：短有效期、签名、aud、与密钥绑定、撤销；限流——全局。</li>
+    <li>未来：零信任、TEE、同态加密、MPC、后量子密码学、基于 AI 的 SOC。</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-karta:</span><b>支付应用</b>余额保存在多个副本中；为避免重复扣款，写入由法定人数和事务保护。</div>
@@ -1140,53 +1140,53 @@ print("Hujumchi foydasi:", otdi_l - otdi_g)
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>描述一个分布式计算系统，以及它与并行计算机的区别.</summary><p>一组独立的计算机，没有共享内存和时钟，只能交换信息;对用户来说看起来像是一个单一系统.在并行 （SMP） 系统中，处理器通常共享了共享内存和时间.</p></details>
-    <details class="qa"><summary>透明和部分故障的特性带来了什么安全问题？</summary><p>透明度隐藏了数据的位置，这使得监管和法律要求变得更加困难. 在部分故障中，你需要区分关闭的节点和说谎的节点.</p></details>
-    <details class="qa"><summary>给出一个分布式系统的基本安全要求.</summary><p>隐私，整体性，存在性，真实性，授权性，责任感.</p></details>
-    <details class="qa"><summary>在 R + W &gt; 什么是N条件的保证，而代价又如何？</summary><p>读组与写组相交，最后一个记录显示.价格：随着W或R的增加，延迟会增加，并且当节点关闭时可用性会减少.</p></details>
-    <details class="qa"><summary>拜占庭式错误与普通删除有什么不同？ n ≥ 3f + 1 是什么意思？</summary><p>拜占庭节点会产生错误或有害的响应. f 需要至少 3f + 1 个节点来处理这样一个节点 （无签名消息模型）.</p></details>
-    <details class="qa"><summary>为什么一个应该支持4个服务器中的4个，却少于1台？</summary><p>存在率是p4 每一个附加条件都会降低概率. &lt; 增加了.</p></details>
-    <details class="qa"><summary>签名代币的优势和缺点是什么？</summary><p>优势在每个服务中都能被检查，没有中央数据库，可以很好地进行扩展.问题是，它很难在过期之前取消;如果它被盗了，就会继续使用.</p></details>
-    <details class="qa"><summary>解释分配率限制问题，并提出解决方案.</summary><p>如果每个节点都运行着本地计算器，攻击者将获得K × L的尝试. 解决方案是通用原子计算器 （中央缓存），或者通过用户引导一个节点.</p></details>
-    <details class="qa"><summary>什么是"人民代表问题"？</summary><p>宽权限服务代表用户执行超出其权利的操作.解决方案是： 用户上下文传输，范围和审核检查，最小权限.</p></details>
-    <details class="qa"><summary>零信任和机密计算将如何改变分布式系统的安全性？</summary><p>零信任可以在网络上取消对某个位置的信任，从而检查每一个请求;而机密计算则可以在数据处理过程中保护这些信息，减少对外部基础设施的依赖.</p></details>
+    <details class="qa"><summary>给出分布式计算系统的定义，并将其与并行系统区分开。</summary><p>只通过交换消息协作、没有共享内存和时钟的一组独立计算机；在用户看来是一个单一系统。并行（SMP）系统中的处理器通常共享内存和时钟。</p></details>
+    <details class="qa"><summary>透明性和部分故障会带来哪些安全问题？</summary><p>透明性隐藏了数据位置——监管和遵守法律要求变得更困难。出现部分故障时，需要区分宕机节点和说谎节点。</p></details>
+    <details class="qa"><summary>列举对分布式系统的主要安全要求。</summary><p>机密性、完整性、可用性、真实性、授权、可追责性（审计、不可否认）。</p></details>
+    <details class="qa"><summary>条件 R + W &gt; N 保证了什么？代价是什么？</summary><p>读集合与写集合相交——能看到最新写入。代价：W 或 R 越大，延迟越高，节点宕机时可用性越低。</p></details>
+    <details class="qa"><summary>拜占庭错误与单纯宕机有何不同？n ≥ 3f + 1 是什么意思？</summary><p>拜占庭节点会给出错误或恶意的应答。要容忍 f 个这样的节点，至少需要 3f + 1 个节点（消息未签名模型）。</p></details>
+    <details class="qa"><summary>为什么必须4个中4个都工作的系统，可用性反而不如单台服务器？</summary><p>可用性等于 p⁴——每多一个条件，概率就更低。提高可用性靠冗余（k &lt; n）。</p></details>
+    <details class="qa"><summary>签名令牌的优点和主要问题是什么？</summary><p>优点——各服务无需中心数据库即可验证，扩展性好。问题——到期前难以撤销；一旦被盗就能一直使用。</p></details>
+    <details class="qa"><summary>解释分布式限流问题并提出解决方案。</summary><p>如果每个节点维护本地计数器，攻击者就能得到 K × L 次尝试。解决办法是共享原子计数器（中心缓存），或按用户路由到同一节点。</p></details>
+    <details class="qa"><summary>什么是“混淆代理”问题？</summary><p>拥有宽泛权限的服务以用户名义执行超出该用户权限的操作。解决办法是传递用户上下文、检查 scope 和 aud、遵循最小权限。</p></details>
+    <details class="qa"><summary>零信任和机密计算如何改变分布式系统的安全？</summary><p>零信任取消了基于网络位置的信任，逐一检查每个请求；机密计算则让数据在处理时也在飞地中受保护——对他人基础设施的信任需求随之降低。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题 （10小时）： <b>使用GPU和高性能计算技术进行信息安全. 分布式系统的安全性，故障处理能力和现代网络安全问题</b>.</p>
+  <p>课程大纲中的自主学习主题（10学时）：<b>“GPU 与高性能计算技术在信息安全中的应用。分布式系统中的安全、容错与现代网络安全问题”</b>。</p>
   <p>通过链接到此报告：</p>
   <ol class="num-list">
-    <li>绘制你想要的系统架构图 （基点，模拟器和可信度边界） 并在表8.2中写出要求.</li>
-    <li>选择复制设置 （N，W，R） 并用k-of-n公式计算可用性和每年停机时间;基于故障区.</li>
-    <li>在表中列出至少 6 个问题和解决方案，包括身份验证，登录，访问控制和连接.</li>
-    <li><b>耐错性：</b> 系统可以承受多个维也纳或开的按？请计算.</li>
-    <li><b>GPU/HPC 的部分：</b> 如何破解您的系统密码？ 用你自己的话来解释SHA-256快速哈希和bcrypt/Argon2缓慢哈希之间的区别 （请不要在没有来源的情况下提供确切的速度数字）.</li>
+    <li>画出你题目中系统的架构示意图（节点、副本、信任边界），并按表8.2写出安全要求。</li>
+    <li>选择复制配置（N、W、R），用 k-of-n 公式计算可用性和年停机时间，并论证故障域的划分。</li>
+    <li>用表格列出身份认证、会话、访问控制和通信方面至少6个问题及对策。</li>
+    <li><b>容错能力：</b>系统能容忍多少个拜占庭节点或宕机节点？请用计算说明。</li>
+    <li><b>GPU/HPC 部分：</b>你系统中的口令是如何哈希的？请用自己的话解释：对拥有 GPU 的攻击者来说，快速哈希（SHA-256）与慢哈希（bcrypt/Argon2）有何区别（没有来源时不要引用具体速度数字）。</li>
   </ol>
-  <div class="w-variant" data-title="个人任务：分布式系统"><script type="application/json">
+  <div class="w-variant" data-title="个人作业：分布式系统"><script type="application/json">
   ["大学电子杂志 （3个分支机构的服务器）","城市公共汽车在线监控系统","银行的移动应用程序和微服务","在线市场 （卖家和买家）","远程医疗平台 （医生护士视频通讯）","公共事业缴费门户","物流公司的仓库管理系统","在线游戏服务器网络","出租车服务","电子图书馆和库","智能家居设备云平台","国家服务门户网站的认证服务"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>完整的架构图和安全要求</td><td>1</td></tr>
-    <tr><td>准数和可用性计算正确，故障区域有根据</td><td>1,5</td></tr>
-    <tr><td>认证，会话，访问控制，连接问题和解决方案</td><td>1,5</td></tr>
-    <tr><td>错误处理和GPU/缓慢哈希分析，引用</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>架构示意图和安全要求完整</td><td>1</td></tr>
+    <tr><td>法定人数和可用性计算正确，故障域划分有依据</td><td>1,5</td></tr>
+    <tr><td>身份认证、会话、访问控制和通信方面的问题及对策</td><td>1,5</td></tr>
+    <tr><td>容错与 GPU/慢哈希分析，并注明来源</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>描述：</b>独立的节点，只有通讯，没有共享时钟.</div>
-    <div><b>属性=问题</b>透明度，平行性，扩展和部分失灵都是新的安全问题.</div>
-    <div><b>美国中央情报局冲突</b>更多的副本高可用性，但更大的切割面;强烈的连续性低可用性.</div>
-    <div><b>准数和BFT</b>在 R + W &gt; 假结需要n ≥ 3f + 1和加密签名.</div>
-    <div><b>存在的数学</b>这就是 k-of-n 公式：多余和独立的故障区.</div>
-    <div><b>身份和会话</b>SSO，mTLS，简短的签名代币，审计，取消，全球限额利率.</div>
-    <div><b>在未来</b>零信任，TEE，同态加密，MPC，后量子密码学以及基于人工智能的SOC.</div>
-    <div><b>平行性 双面武器</b>攻击者与尸网络并行进行攻击;防御者则同时处理日志和哈希.</div>
+    <div><b>定义</b>独立节点、仅靠消息交换、无全局时钟——从外部看是单一系统。</div>
+    <div><b>特性即问题</b>透明性、并发性、规模和部分故障——每一项都是新的安全问题。</div>
+    <div><b>CIA 的矛盾</b>副本越多——可用性高，但泄露面大；强一致性——可用性低。</div>
+    <div><b>法定人数与 BFT</b>R + W &gt; N 保证一致性；应对说谎节点需要 n ≥ 3f + 1 和密码学签名。</div>
+    <div><b>可用性的数学</b>k-of-n 公式：起决定作用的是冗余和独立的故障域。</div>
+    <div><b>身份与会话</b>SSO、mTLS、短期签名令牌、aud、撤销、全局限流。</div>
+    <div><b>未来</b>零信任、TEE、同态加密、MPC、后量子密码学、基于 AI 的 SOC。</div>
+    <div><b>并行是一把双刃剑</b>攻击者用僵尸网络并行进攻；防守者并行处理日志和哈希。</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "pth", "title": "基于安全多目标优化在联邦云环境中分配组织", "lead": "银行、诊所和网店想把各自的系统部署在多家云服务商上：一家便宜，一家可靠，一家离用户近。不存在“最佳”方案——提高安全性，价格就上升；压低价格，风险就增加。本课中你将学习联邦云环境的架构以及组织与资源分配中的安全问题，然后借助多目标优化——帕累托前沿、标量化和进化算法——在模拟器和Python中完成安全且合理的组织分配。", "duration": "2 个学时（80 分钟）", "goals": ["描述一个联合的云环境，解释它的参与者 （提供商，经纪人，用户组织，身份联盟） 和架构.", "您可以确定组织的安全问题 （多租，合并，管辖权，利益冲突，信任度）", "您可以将分配问题描述为具有标准和限制的多目标优化问题", "通过计算帕雷托主导和前线，你可以解释重量积的限制.", "您可以在分布中检查BrewerNash （中国大墙） 和数据存储限制", "通过将搜索区分为工作组，并结合本地帕雷托阵线来实现平行优化."], "plan": ["联邦云环境的概念，其架构和主要特征", "相关组织和资源配置在联合云中的安全问题", "考虑安全性，成本，效率和其他标准的多重优化方法", "在联邦云环境中 ，最佳和安全的组织配置方法"], "file": "09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "pth", "title": "基于安全多目标优化在联邦云环境中分配组织", "lead": "银行、诊所和网店想把各自的系统部署在多家云服务商上：一家便宜，一家可靠，一家离用户近。不存在“最佳”方案——提高安全性，价格就上升；压低价格，风险就增加。本课中你将学习联邦云环境的架构以及组织与资源分配中的安全问题，然后借助多目标优化——帕累托前沿、标量化和进化算法——在模拟器和Python中完成安全且合理的组织分配。", "duration": "2 个学时（80 分钟）", "goals": ["给出联邦云环境的定义，并解释其参与方（服务商、代理方、用户组织、身份联邦）和架构", "识别将组织分配给服务商时的安全问题（多租户、共置、司法管辖、利益冲突、信任级别）", "将分配任务表述为带有目标和约束的多目标优化问题", "计算帕累托支配关系与帕累托前沿，并解释加权求和法的局限", "检查分配方案是否满足 Brewer–Nash（“中国墙”）约束和数据驻留约束", "将搜索空间划分给多个工作节点，通过合并局部帕累托前沿实现并行优化"], "plan": ["联邦云环境的概念、架构与主要特点", "联邦云中与组织和资源分配相关的安全问题", "兼顾安全、成本、性能等指标的多目标优化方法", "联邦云环境中组织最优且安全分配的方法"], "file": "09_Federatsiyalangan_bulutli_muhitlarda_xavfsizlikni_kop_maqsadl.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -642,13 +642,13 @@ code{color:var(--accent)}
   </div>
   <div class="num">09</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>描述一个联合的云环境，解释它的参与者 （提供商，经纪人，用户组织，身份联盟） 和架构.</li><li>您可以确定组织的安全问题 （多租，合并，管辖权，利益冲突，信任度）</li><li>您可以将分配问题描述为具有标准和限制的多目标优化问题</li><li>通过计算帕雷托主导和前线，你可以解释重量积的限制.</li><li>您可以在分布中检查BrewerNash （中国大墙） 和数据存储限制</li><li>通过将搜索区分为工作组，并结合本地帕雷托阵线来实现平行优化.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>联邦云环境的概念，其架构和主要特征</li><li>相关组织和资源配置在联合云中的安全问题</li><li>考虑安全性，成本，效率和其他标准的多重优化方法</li><li>在联邦云环境中 ，最佳和安全的组织配置方法</li></ol></div></div><div class="pyto"><p>最常见的优化错误是使用一个数字来寻找最佳解决方案. <b>设置一个 Pareto 前端</b> 找到那些已被证明是坏的选择，然后根据管理层的优先级来选择剩下的.</p></div></section>
-<div class="hook"><b class="q">一个云就是一个篮子里所有的蛋. 几个云是几个篮子，但是要把哪个蛋放在哪个篮子里？</b><p>想象一下，你是安第的IT园区里的一家公司的安全架构师.你的客户包括银行，私人诊所，网上商店和保险公司. 当地数据中心 （廉价，近距离），海外全球云 （强大的保护，但数据在国外） 和私有云 （可靠，但昂贵）. 银行和保险竞争者将它们放在一个服务器上是危险的. 诊所数据不应该离开国家. 你如何分配？ 今天我们将用数学来解决这个问题，而不是直觉.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>给出联邦云环境的定义，并解释其参与方（服务商、代理方、用户组织、身份联邦）和架构</li><li>识别将组织分配给服务商时的安全问题（多租户、共置、司法管辖、利益冲突、信任级别）</li><li>将分配任务表述为带有目标和约束的多目标优化问题</li><li>计算帕累托支配关系与帕累托前沿，并解释加权求和法的局限</li><li>检查分配方案是否满足 Brewer–Nash（“中国墙”）约束和数据驻留约束</li><li>将搜索空间划分给多个工作节点，通过合并局部帕累托前沿实现并行优化</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>联邦云环境的概念、架构与主要特点</li><li>联邦云中与组织和资源分配相关的安全问题</li><li>兼顾安全、成本、性能等指标的多目标优化方法</li><li>联邦云环境中组织最优且安全分配的方法</li></ol></div></div><div class="pyto"><p>优化中最常见的错误是用一个数字去找“最优”解。先求出<b>帕累托前沿</b>（剔除已证明较差的方案），再结合管理层的优先级来论证从剩余方案中的选择。</p></div></section>
+<div class="hook"><b class="q">一朵云——鸡蛋全放在一个篮子里。多朵云——多个篮子。但哪个鸡蛋放进哪个篮子？</b><p>设想你是安集延 IT 园区某入驻企业的安全架构师。你的客户是一家银行、一家私立诊所、一家网店和一家保险公司。你有三家服务商：本地数据中心（便宜、距离近）、国外全球云（防护强，但数据在境外）和私有云（可靠但昂贵）。银行和保险公司是竞争对手——把它们放在同一台服务器上有风险。诊所的数据不得出境。你会如何分配？今天我们不靠直觉，而用数学来解决。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <p class="lead-p">首先，请记住这个词的含义，然后点击查看.</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <p class="lead-p">先自己回想术语的含义，再点击卡片核对。</p>
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"联合云 （cloud federation）","d":"多个独立云提供商的联盟，根据协议和共同接口共享资源，服务和身份."},
    {"t":"云中介 （cloud broker）","d":"用户与提供商之间的中间人：选择，整合，分配和管理服务 （NIST SP 500-292中的角色）."},
@@ -664,75 +664,75 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="联邦建筑" data-sub="主题 9.1">
-  <h2>联邦云环境的概念，其架构和主要特征</h2>
-  <p class="lead-p">移动网络有"漫游"：您在国外使用其他运营商的网络，而账户则由本国的运营商管理.联合云：对于计算资源来说，类似的想法是：提供商可以根据协议使用彼此的资源.</p>
+<section class="sec" data-toc="联邦架构" data-sub="主题 9.1">
+  <h2>联邦云环境的概念、架构与主要特点</h2>
+  <p class="lead-p">移动通信有“漫游”：在国外你使用另一家运营商的网络，账单仍由你自己的运营商结算。联邦云就是算力资源上的同一思想：服务商依据协议使用彼此的资源。</p>
 
-  <div class="callout def"><span class="ct">定义</span><p><strong>联邦云环境</strong> 一个分布式环境，由多个独立的云提供商 （公共，私有，本地） 在共同标准，服务协议 （SLA），和联邦身份基础上结合在一起，为用户组织提供资源作为单一系统. 每个提供商都独立地管理其基础设施，但资源，负载和数据可以在提供商之间移动.</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>联邦云环境</strong>是一种分布式环境：多个独立的云服务商（公有、私有、本地）基于共同标准、服务级别协议（SLA）和联邦身份认证联合起来，像单一系统一样向用户组织提供资源。每个服务商独立管理自己的基础设施，但资源、负载和数据可以在服务商之间流动。</p></div>
 
-  <div class="table-wrap"><div class="cap">表 9.1. 多云方法的差异</div>
+  <div class="table-wrap"><div class="cap">表9.1 多种云方案的区别</div>
   <table><thead><tr><th>模型</th><th>内容</th><th>示例</th></tr></thead><tbody>
-    <tr><td>混合云</td><td>私有云+公共云，统一管理</td><td>银行：客户端在自己的服务器上，移动应用程序在公共云</td></tr>
-    <tr><td>多云服务</td><td>组织独立使用多个提供商;提供商不相互关联</td><td>邮件在一个提供商，CRM在另一个</td></tr>
-    <tr><td>联合云</td><td>服务提供商可以共享资源和身份;经纪人则会分担负载</td><td>科学和政府云倡议 （例如，欧洲的Gaia-X想法），提供商联盟</td></tr>
+    <tr><td>混合云</td><td>私有云 + 公有云，统一管理</td><td>银行：客户数据库在自有服务器上，手机应用前端在公有云上</td></tr>
+    <tr><td>多云（multi-cloud）</td><td>组织独立使用多个服务商；服务商之间互不相连</td><td>邮件在一家服务商，CRM 在另一家</td></tr>
+    <tr><td>联邦云</td><td>服务商按相互协议共享资源和身份；代理方分配负载</td><td>科研与政府云倡议（如欧洲的 Gaia-X 构想）、服务商联盟</td></tr>
   </tbody></table></div>
 
   <figure class="fig">
-    <svg viewBox="0 0 720 300" role="img" aria-label="联合云架构：组织，经纪人，身份联盟和三个提供商">
+    <svg viewBox="0 0 720 300" role="img" aria-label="联邦云架构：组织、代理方、身份联邦和三家服务商">
       <defs><marker id="m09-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA89C"/></marker></defs>
       <g font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
         <g fill="#E6F4EF">
           <rect x="14" y="40" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="61">银行</text>
-          <rect x="14" y="100" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="121">临床服务</text>
+          <rect x="14" y="100" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="121">诊所</text>
           <rect x="14" y="160" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="181">商店</text>
-          <rect x="14" y="220" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="241">保险</text>
+          <rect x="14" y="220" width="120" height="34" rx="8" fill="#0D171C" stroke="#FBBF24"/><text x="74" y="241">保险公司</text>
           <rect x="196" y="90" width="150" height="110" rx="12" fill="rgba(34,227,160,.08)" stroke="#22E3A0"/>
-          <text x="271" y="114" fill="#22E3A0">俄罗斯联邦</text><text x="271" y="130" fill="#22E3A0">brokeri</text>
-          <text x="271" y="152" font-size="10" fill="#A6C3BA">分配</text><text x="271" y="166" font-size="10" fill="#A6C3BA">在SLA监控中</text><text x="271" y="180" font-size="10" fill="#A6C3BA">siyosatlar</text>
-          <rect x="196" y="236" width="150" height="40" rx="10" fill="#0D171C" stroke="#A78BFA"/><text x="271" y="253" fill="#A78BFA">联邦工业部</text><text x="271" y="267" font-size="10" fill="#A6C3BA">SAML / OIDC 没有</text>
-          <rect x="420" y="24" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="48" fill="#38BDF8">P1 本地数据中心</text><text x="560" y="70" font-size="10" fill="#A6C3BA">便宜 · 近 （延迟较小） · 乌兹别克斯坦</text>
-          <rect x="420" y="114" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="138" fill="#38BDF8">P2  全球公共云</text><text x="560" y="160" font-size="10" fill="#A6C3BA">强有力的保护 · 远方 · 外国管辖权</text>
-          <rect x="420" y="204" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="228" fill="#38BDF8">P3  私有云</text><text x="560" y="250" font-size="10" fill="#A6C3BA">值得信赖的 · 有价值的 · Uzbekistan</text>
+          <text x="271" y="114" fill="#22E3A0">联邦</text><text x="271" y="130" fill="#22E3A0">brokeri</text>
+          <text x="271" y="152" font-size="10" fill="#A6C3BA">分配</text><text x="271" y="166" font-size="10" fill="#A6C3BA">SLA 监控</text><text x="271" y="180" font-size="10" fill="#A6C3BA">siyosatlar</text>
+          <rect x="196" y="236" width="150" height="40" rx="10" fill="#0D171C" stroke="#A78BFA"/><text x="271" y="253" fill="#A78BFA">联邦 IdP</text><text x="271" y="267" font-size="10" fill="#A6C3BA">SAML / OIDC</text>
+          <rect x="420" y="24" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="48" fill="#38BDF8">P1——本地数据中心</text><text x="560" y="70" font-size="10" fill="#A6C3BA">便宜 · 距离近（延迟低）· 乌兹别克斯坦</text>
+          <rect x="420" y="114" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="138" fill="#38BDF8">P2——全球公有云</text><text x="560" y="160" font-size="10" fill="#A6C3BA">防护强 · 距离远 · 外国司法管辖</text>
+          <rect x="420" y="204" width="280" height="72" rx="12" fill="rgba(56,189,248,.06)" stroke="#38BDF8"/><text x="560" y="228" fill="#38BDF8">P3——私有云</text><text x="560" y="250" font-size="10" fill="#A6C3BA">可靠 · 昂贵 · 乌兹别克斯坦</text>
         </g>
         <g stroke="#7FA89C" stroke-width="1.4" fill="none" marker-end="url(#m09-ar)">
           <path d="M134 57L194 112"/><path d="M134 117L194 132"/><path d="M134 177L194 160"/><path d="M134 237L194 184"/>
           <path d="M346 120L418 64"/><path d="M346 145L418 150"/><path d="M346 172L418 236"/>
         </g>
         <g stroke="#A78BFA" stroke-dasharray="4 3" fill="none"><path d="M346 256C390 256 400 270 418 262"/><path d="M346 250C380 200 400 180 418 172"/><path d="M346 246C390 160 400 90 418 80"/></g>
-        <text x="380" y="292" font-size="10" fill="#A6C3BA">连续的数据和信息流;点信任 （识别） 联系</text>
+        <text x="380" y="292" font-size="10" fill="#A6C3BA">实线——负载与数据流；虚线——信任（身份）关系</text>
       </g>
     </svg>
-    <figcaption><b>9.1 图</b> 联邦云：经纪人将组织的负担分发给提供商，而联合云计算为所有提供商提供一个统一的身份.</figcaption>
+    <figcaption><b>图9.1</b> 联邦云：代理方将各组织的负载分配给服务商，联邦 IdP 向所有服务商提供统一身份</figcaption>
   </figure>
 
-  <h3>主要参与者和特点</h3>
+  <h3>主要参与方与特点</h3>
   <div class="grid c2">
     <div class="card"><h4 style="margin-top:0">:ik-odamlar: 参与者（接近NIST角色）</h4><ul>
-      <li><b>用户组织</b> （租户） 工作量和知识.</li>
-      <li><b>提供者</b> 计算，存储和网络资源.</li>
-      <li><b>经纪人</b> 选择，分配，运输和SLA控制.</li>
-      <li><b>标识联合会</b> 互联网服务提供商和他们信任的供应商.</li>
-      <li><b>审计员</b> 独立评估安全性和合规性.</li>
+      <li><b>用户组织</b>（租户）——工作负载和数据的所有者。</li>
+      <li><b>服务商</b>——提供计算、存储和网络资源。</li>
+      <li><b>代理方</b>——选择、分配、负载迁移、SLA 监督。</li>
+      <li><b>身份联邦</b>——IdP 以及信任它的服务商。</li>
+      <li><b>审计方</b>——独立评估安全性与合规性。</li>
     </ul></div>
     <div class="card"><h4 style="margin-top:0">:ik-sozlama: 特性</h4><ul>
-      <li><b>互适应性</b> （互操作性） 通用的API和格式.</li>
-      <li><b>灵活性</b> 一个供应商满载时，负担会转移到另一个供应商.</li>
-      <li><b>地理分布</b> 靠近用户.</li>
-      <li><b>不依赖一个服务提供商</b> （减少供应商锁定）</li>
-      <li><b>异质性</b> 不同的价格，信任度，管辖权，SLA.</li>
+      <li><b>互操作性</b>（interoperability）——通用的 API 和格式。</li>
+      <li><b>弹性</b>——一家服务商容量用满时，负载会“流向”另一家。</li>
+      <li><b>地理分布</b>——就近部署在用户附近。</li>
+      <li><b>不依赖单一服务商</b>（减少厂商锁定）。</li>
+      <li><b>异构性</b>——价格、信任度、司法管辖、SLA 各不相同。</li>
     </ul></div>
   </div>
 
   <h3>责任分担</h3>
-  <p>在任何云端安全 <b>总体责任</b> 在一个联合会中，情况变得更加复杂：一个组织可以同时使用23个服务提供商的限制.</p>
-  <div class="table-wrap"><div class="cap">表9.2 . 谁对什么负责 （简化）</div>
+  <p>在任何云中，安全都按<b>责任共担</b>模型划分。在联邦中情况更复杂：对一个组织而言，2–3个服务商的责任边界同时生效。</p>
+  <div class="table-wrap"><div class="cap">表9.2 谁对什么负责（简化版）</div>
   <table><thead><tr><th>层</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr></thead><tbody>
     <tr><td>数据与访问权限</td><td>客户</td><td>客户</td><td>客户</td></tr>
-    <tr><td>应用</td><td>客户</td><td>客户</td><td>提供商</td></tr>
-    <tr><td>运行时代，中间件</td><td>客户</td><td>提供商</td><td>提供商</td></tr>
-    <tr><td>虚拟化，服务器，网络，建筑</td><td>提供商</td><td>提供商</td><td>提供商</td></tr>
+    <tr><td>应用</td><td>客户</td><td>客户</td><td>服务商</td></tr>
+    <tr><td>操作系统、运行时、中间件</td><td>客户</td><td>服务商</td><td>服务商</td></tr>
+    <tr><td>虚拟化、服务器、网络、机房建筑</td><td>服务商</td><td>服务商</td><td>服务商</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">注意</span><p>不管是哪个模型， <b>数据和访问权限</b> 大多数大规模的公共云故障不是由供应商故障造成，而是由于客户端的错误设置 （比如公开存储）.</p></div>
+  <div class="callout warn"><span class="ct">注意</span><p>无论采用哪种模型，<b>数据和访问权限</b>的责任始终在客户。公有云中的大型泄露事件多数并非服务商被攻破，而是客户侧配置错误所致（例如存储桶对所有人开放）。</p></div>
 
   <div class="w-tf" data-title="快速检测：主题 9.1"><script type="application/json">
   [{"s":"多云和联合云是一回事.","a":false,"e":"在多云中，提供商是独立的，而在联盟中，他们会根据协议共享资源和身份."},
@@ -742,25 +742,25 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="分布问题" data-sub="主题 9.2">
-  <h2>相关组织和资源配置在联合云中的安全问题</h2>
-  <p class="lead-p">经纪商决定将每个组织托管在哪个提供商 （和哪个服务器） 上. 这一决策不仅涉及价格和速度：错误的托管可能会导致漏洞，违法行为或数据泄露给竞争对手.</p>
+<section class="sec" data-toc="分配问题" data-sub="主题 9.2">
+  <h2>联邦云中与组织和资源分配相关的安全问题</h2>
+  <p class="lead-p">代理方决定把每个组织放到哪个服务商（哪台服务器）上。这个决定不只关乎价格和速度：放错位置会导致泄露、违法，或让数据“流向”竞争对手。</p>
 
-  <div class="table-wrap"><div class="cap">表 9.3 . 与分发相关的安全问题</div>
-  <table><thead><tr><th>问题</th><th>内容</th><th>分布中的限制 / 标准</th></tr></thead><tbody>
-    <tr><td>多租和共住</td><td>虚拟机在同一物理服务器上的数据可以通过副道 （缓存，内存） 来传输.2009年，T. Ristenpart和同事表明，在公共云中，攻击者VM可以被放置到目标VM旁边并通过副道进行监控</td><td>专用主机或单独的提供商用于高度隐私的组织</td></tr>
-    <tr><td>利益冲突</td><td>竞争对手组织 （两家银行） 在同一个环境中通过内幕或副道传递商业秘密</td><td>BrewerNash 限制：同一利益类别的组织不应在同一个提供商/主机上</td></tr>
-    <tr><td>管辖权和居民身份</td><td>如果数据存储在国外，其他国家的法律将适用. 乌兹别克斯坦的法律要求公民的个人信息应存放在国内服务器上</td><td>严格限制：只有UZ标志的组织可以向本地提供商</td></tr>
-    <tr><td>提供商的信任程度不同</td><td>不同的证书 （例如，ISO/IEC 27001），审计结果和事件日期</td><td>提供商可信度 ≥ 组织要求的水平</td></tr>
-    <tr><td>联邦识别风险</td><td>如果IDP被破坏或错误设置，所有服务提供商都会受到影响; 属性映射的错误会给出更多权限</td><td>最安全的IdP，最小的属性，短期代币</td></tr>
-    <tr><td>提供者间传输</td><td>传输时，数据会通过开放的网络传输，而密钥则转移到另一个提供商.</td><td>传输时加密，客户端控制钥匙 （BYOK/HYOK），移动次数也是一个风险标准</td></tr>
-    <tr><td>相关故障</td><td>一个提供商的全部服务  如果它断开，整个组织将会停机</td><td>在不同提供商的关键服务副本 （多元化）</td></tr>
-    <tr><td>政策不一致</td><td>不同提供商的日志存储时间，不同的加密标准</td><td>联邦级最低安全基准和SLA</td></tr>
+  <div class="table-wrap"><div class="cap">表9.3 与分配相关的安全问题</div>
+  <table><thead><tr><th>问题</th><th>内容</th><th>分配时的约束/指标</th></tr></thead><tbody>
+    <tr><td>多租户与共置</td><td>同一物理服务器上的虚拟机之间可能通过侧信道（缓存、内存）泄露数据。2009年 T. Ristenpart 及其同事证明：在公有云中，攻击者可以把自己的虚拟机放到目标虚拟机旁边，并通过侧信道进行观测</td><td>对高保密级别的组织使用专属（dedicated）主机或单独的服务商</td></tr>
+    <tr><td>利益冲突</td><td>相互竞争的组织（两家银行）处于同一环境——商业秘密可能经内部人员或侧信道泄露</td><td>Brewer–Nash 约束：同一利益冲突类的组织不得位于同一服务商/主机</td></tr>
+    <tr><td>司法管辖与数据驻留</td><td>数据存放在境外时适用他国法律。乌兹别克斯坦法律要求公民个人数据存储在境内服务器上</td><td>硬约束：标记为“仅限 UZ”的组织只能分给本地服务商</td></tr>
+    <tr><td>服务商的信任级别各不相同</td><td>认证证书（如 ISO/IEC 27001）、审计结果、事件历史各不相同</td><td>服务商信任级别 ≥ 组织要求的级别</td></tr>
+    <tr><td>联邦身份风险</td><td>IdP 一旦被攻破或配置错误，通往所有服务商的大门就敞开了；属性映射出错会赋予多余权限</td><td>对 IdP 实施最高级别防护、最少属性、短期令牌</td></tr>
+    <tr><td>服务商之间的传输</td><td>迁移负载时数据经过开放网络，密钥会“流”到另一个服务商</td><td>传输加密、密钥由客户管理（BYOK/HYOK）、迁移次数也作为风险指标</td></tr>
+    <tr><td>相关性故障</td><td>一切都在一家服务商——它一中断，所有组织都停摆</td><td>关键服务的副本分放在不同服务商（多样化）</td></tr>
+    <tr><td>策略不一致</td><td>各服务商的日志保存期限、加密标准各不相同</td><td>在联邦层面制定最低安全基线和 SLA</td></tr>
   </tbody></table></div>
 
-  <h3>检查 BrewerNash 的限制</h3>
-  <p>1989年，D.Brewer和M.Nash提出了金融咨询的"中国墙"模式：顾问只能看到一家银行的信息，而竞争对手则无法访问银行数据. <b>配置限制</b>关键在于，有着相同利益的组织不应该在同一主机 （或更确切地说是同一提供商） 上共存.</p>
-  <div class="w-py" id="py-1" data-title="分布审计" data-stdin="4\nBank moliya 4 ha P3\nKlinika tibbiyot 3 ha P1\nDokon savdo 2 yoq P2\nSugurta moliya 3 yoq P3" data-rows="20" data-desc="提供商在字典中列出了：可信度级别和国家.输入：n，接着是n行 号类要求 uz provider （uz： 是/否 数据仅限于乌兹别克斯坦）. 每次违规时按顺序排列出来：先为每个组织ISHONCH：名称 （供应商可信度） &lt; 需要） 和REZIDENTLIC：名字 （高=是，但不是提供商UZ），然后按输入顺序为每个对的DEVOR：名字1和名字2 （一个类，一个提供商）. 如果没有违规行为，那么安全. 最后违规行为： k.">
+  <h3>检查 Brewer–Nash 约束</h3>
+  <p>1989年，D. Brewer 和 M. Nash 为金融咨询业提出“中国墙”模型：顾问一旦看过某家银行的数据，就不能再访问其竞争银行的数据。在云中，这一思想变成<b>部署约束</b>：同一利益冲突类的组织不得共处于同一主机（更严格地说——同一服务商）。</p>
+  <div class="w-py" id="py-1" data-title="分配方案审计" data-stdin="4\nBank moliya 4 ha P3\nKlinika tibbiyot 3 ha P1\nDokon savdo 2 yoq P2\nSugurta moliya 3 yoq P3" data-rows="20" data-desc="服务商以字典形式给出：信任级别和国家。输入：n，然后是 n 行“nom sinf talab uz provayder”（名称、类别、要求、uz、服务商；uz: ha/yoq——数据是否必须只存放在乌兹别克斯坦）。按顺序输出所有违规：先对每个组织输出“ISHONCH: nom”（服务商信任度 &lt; 要求）和“REZIDENTLIK: nom”（uz=ha 但服务商不在 UZ），再按输入顺序对每一对组织输出“DEVOR: nom1 va nom2”（同类别、同服务商）。若无违规，输出“Taqsimot xavfsiz”。最后输出“Buzilishlar: k”。">
   <script type="text/plain" class="kod">
 P = {"P1": (3, "UZ"), "P2": (5, "XO"), "P3": (4, "UZ")}
 n = int(input())
@@ -796,35 +796,35 @@ for b in buz:
 print("Buzilishlar:", len(buz))
   </script></div>
 
-  <div class="w-quiz" data-title="什么问题？"><script type="application/json">
+  <div class="w-quiz" data-title="是哪个问题？"><script type="application/json">
   [{"q":"两个竞争对手的支付机构在同一台物理服务器上运行虚拟机. 主要风险？","o":["通过侧通道进行交易和利益冲突","只有价格上","Kechikish ortishi","数据存在的情况"],"a":0,"e":"Birga joylashish (co-residency) yon kanal hujumlari uchun shart-sharoit yaratadi; Brewer–Nash cheklovi buni taqiqlaydi."},
    {"q":"公共诊所的患者数据库被转移到海外供应商，因为成本低廉.","o":["违反司法管辖权和居民身份要求","侧通道攻击","DDoS","Vendor lock-in"],"a":0,"e":"对于个人数据来说，有本地化要求 - 这是一个严格的限制，而不是一个优化的标准."},
    {"q":"联邦中的所有 ISP 都信任一个 IP.IP 的管理员帐户被破坏了.结果是什么？","o":["攻击者可以访问所有提供商的资源","只有一个服务提供商受影响","无关任何事项 每个提供商都有不同的密码","只有邮件无法使用"],"a":0,"e":"联邦身份证所有信息都包含在一个密钥中：IDP是最有价值的标志，需要得到最大程度的保护."}]
   </script></div>
 </section>
 
-<section class="sec" data-toc="多目的优化" data-sub="主题 9.3">
-  <h2>考虑安全性，成本，效率和其他标准的多重优化方法</h2>
-  <p class="lead-p">记住你选择了手机：价格，摄像头，电池和内存. 在各个方面都最好 - 最便宜的 - 最脆弱的. 你不只是在找一个"最好的"， <b>和平协议</b> 在云端，我们也可以将组织配置到相同的位置.</p>
+<section class="sec" data-toc="多目标优化" data-sub="主题 9.3">
+  <h2>兼顾安全、成本、性能等指标的多目标优化方法</h2>
+  <p class="lead-p">回想一下挑手机：价格、摄像头、电池、内存。各方面最好的最贵，最便宜的最弱。你选的不是唯一的“最好”，而是在各种<b>权衡</b>中适合自己的那一个。在云中分配组织正是这样的问题。</p>
 
-  <h3>数学插入的例子</h3>
-  <div class="callout def"><span class="ct">整体外观</span><p>x 决策矢量 （例如，xj = j-企业所在的提供商号码）.最小化： <b>f ((x) = (f1(x), f2(x), ..., f<sub>k 在</sub>（九） 在</b>这里是f1 风险，f2 成本，f3 延迟，f4  （−耐性） 等.<sub>在</sub>（x） 容量≤0，信任度，居住地，BrewerNash.最大化标准 （耐受性，可用性） 被减小的符号带回最小化.</p></div>
+  <h3>问题的数学表述</h3>
+  <div class="callout def"><span class="ct">一般形式</span><p>x 为决策向量（例如 xⱼ = 组织 j 所在服务商的编号）。最小化：<b>F(x) = (f₁(x), f₂(x), …, f<sub>k</sub>(x))</b>，其中 f₁ 为风险，f₂ 为成本，f₃ 为延迟，f₄ 为（−性能）等。约束：g<sub>i</sub>(x) ≤ 0——容量、信任级别、数据驻留、Brewer–Nash。需要最大化的指标（性能、可用性）加负号后转化为最小化。</p></div>
 
-  <div class="table-wrap"><div class="cap">表 9.4 . 典型的标准及其测量</div>
-  <table><thead><tr><th>标准</th><th>专业方向</th><th>如何测量 （示例）</th></tr></thead><tbody>
-    <tr><td>安全风险</td><td>min</td><td>负载 × （6 − 提供商信任）;或基于CVSS，事件历史的分数</td></tr>
-    <tr><td>成本</td><td>min</td><td>月付：资源 × 价格 + 传输 （入口） 费用</td></tr>
-    <tr><td>延迟（latency）</td><td>min</td><td>从用户到提供商数据中心的平均ms</td></tr>
-    <tr><td>生产率</td><td>max</td><td>要求/秒，处理器功率</td></tr>
-    <tr><td>可用性</td><td>max</td><td>在SLA中的百分比 （99.9%， 99.99%）</td></tr>
-    <tr><td>能量 / 碳足迹</td><td>min</td><td>千瓦时</td></tr>
+  <div class="table-wrap"><div class="cap">表9.4 典型指标及其度量方式</div>
+  <table><thead><tr><th>评分标准</th><th>方向</th><th>如何度量（示例）</th></tr></thead><tbody>
+    <tr><td>安全风险</td><td>min</td><td>Σ 负载 ×（6 − 服务商信任度）；或基于 CVSS、事件历史的评分</td></tr>
+    <tr><td>成本</td><td>min</td><td>月费：资源 × 单价 + 传输（egress）费用</td></tr>
+    <tr><td>延迟（latency）</td><td>min</td><td>从用户到服务商数据中心的平均毫秒数</td></tr>
+    <tr><td>生产率</td><td>max</td><td>请求数/秒、处理器算力</td></tr>
+    <tr><td>是否有货</td><td>max</td><td>SLA 中的百分比（99.9%、99.99%）</td></tr>
+    <tr><td>能耗/碳足迹</td><td>min</td><td>千瓦时</td></tr>
   </tbody></table></div>
 
-  <h3>巴雷托主导和前线</h3>
-  <p>一个解决方案 B <b>在主导</b> （A  B） 只要 A 在所有标准上不比 B 更差，并且在至少一个方面明显更好.选择主导的解决方案永远不会是正确的. <b>巴雷托前沿</b>（名为意大利经济学家帕雷托）.</p>
+  <h3>帕累托支配与帕累托前沿</h3>
+  <p>如果 A 在所有指标上都不比 B 差，且至少在一项上严格更好，则称 A <b>支配</b> B（A ≺ B）。选择被支配的解永远是不对的——总有“各方面更好或相等”的方案。其余的解构成<b>帕累托前沿</b>（以意大利经济学家 V. Pareto 命名）。</p>
 
-  <h3>互动：帕雷托前线和重量积累</h3>
-  <p>下面的图表显示了经纪人创建的24个分配计划：每个方案的月度价格 （千万美元），风险分数和平均延迟 （ms）. 所有标准都被最小化. 选择箭头帕雷托前沿 （绿色） 是自动计算的. 移动权重滑块，看看权重总和认为哪一个计划是最好的. 点击一个点，看哪些图形占据主导地位.</p>
+  <h3>互动：帕累托前沿与加权求和</h3>
+  <p>下面的图中有代理方制定的24个分配方案：每个方案有月费（百万苏姆）、风险评分和平均延迟（毫秒）。所有指标均越小越好。选择坐标轴——帕累托前沿（绿色）会自动计算。拖动权重滑块，观察加权求和认为哪个方案“最好”。点击某个点，查看哪些方案支配它。</p>
   <div class="card" id="m09-pf">
     <style>
       #m09-pf .m09-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -839,12 +839,12 @@ print("Buzilishlar:", len(buz))
     </style>
     <h4 style="margin-top:0">:ik-grafik: 方案选择实验室</h4>
     <div class="m09-row">
-      <label>在 x 轴上： <select class="m09-x"><option value="0" selected>价格</option><option value="1">xavf</option><option value="2">延迟</option></select></label>
-      <label>在Y轴上： <select class="m09-y"><option value="0">价格</option><option value="1" selected>xavf</option><option value="2">延迟</option></select></label>
-      <label>重量： X <b class="m09-wv">0.50</b> · 没有 <b class="m09-wy">0.50</b> <input type="range" min="0" max="100" value="50" class="m09-w" aria-label="标准重量X"></label>
+      <label>X 轴： <select class="m09-x"><option value="0" selected>narx</option><option value="1">xavf</option><option value="2">延迟</option></select></label>
+      <label>Y 轴： <select class="m09-y"><option value="0">narx</option><option value="1" selected>xavf</option><option value="2">延迟</option></select></label>
+      <label>权重：X <b class="m09-wv">0.50</b> · Y <b class="m09-wy">0.50</b> <input type="range" min="0" max="100" value="50" class="m09-w" aria-label="指标 X 的权重"></label>
     </div>
     <div class="m09-g">
-      <svg class="m09-plot" viewBox="0 0 460 340" role="img" aria-label="图形散射和帕雷托前线"></svg>
+      <svg class="m09-plot" viewBox="0 0 460 340" role="img" aria-label="方案散点图与帕累托前沿"></svg>
       <div class="m09-info" aria-live="polite"></div>
     </div>
   </div>
@@ -890,23 +890,23 @@ print("Buzilishlar:", len(buz))
   })();
   </script>
 
-  <div class="w-trials" data-title="实验室中的试验"><script type="application/json">
+  <div class="w-trials" data-title="在实验室中做实验"><script type="application/json">
   [{"t":"在前面有多少计划？","task":"<p>箭头：价格风险. 在绿色的点上数一下.</p>","predict":{"q":"在这24个计划中，有多少是巴雷托最佳方案？","o":["6 ta","24 ta","1 ta","12 ta"],"a":0},"result":"6 ta: 1, 2, 3, 4, 5, 6.","why":"另外18个方案中的每一个都有一个不错的价格和风险. 决策者只能从6种选择中做出选择，这使得分析简化了4倍."},
    {"t":"Botiq nuqta","task":"<p>慢慢地将滑块从0移动到100，然后在黄色圆圈上写下哪些平面.</p>","predict":{"q":"3计划 （价格为 40，风险为 50） 是否会被选中？","o":["没有，即使他在前线，重量总和永远不会选择他.","Ha, vazn 0.5 da","Ha, vazn 1.0 da","总是选择"],"a":0},"result":"计划3从来没有被选中.","why":"计划3 在连接第二和第四的直线上方 <b>这里</b> 重量积只能在前沿的状皮层上找到点. 这种解决方案需要一个e-metering方法或进化算法."},
    {"t":"Uchinchi mezon","task":"<p>将y轴转换为\"延迟\". 数据显示了三个标准的帕雷托数.</p>","predict":{"q":"随着标准的增加，帕雷托最佳方案的数量通常是...","o":["ko‘payadi","kamayadi","o‘zgarmaydi","nolga tushadi"],"a":0},"result":"在3个标准中，帕雷托计划数量超过了2个标准.","why":"标准越多，在某个方面败的计划就难以主宰. 在多项问题上，前线变得越大，需要更多的选择方法 （TOPSIS，优先级）."}]
   </script></div>
 
-  <h3>方法图</h3>
-  <div class="table-wrap"><div class="cap">表 9.5 多目的优化方法</div>
+  <h3>方法图谱</h3>
+  <div class="table-wrap"><div class="cap">表9.5 多目标优化方法</div>
   <table><thead><tr><th>方法</th><th>思路</th><th>优点 / 缺点</th></tr></thead><tbody>
-    <tr><td>权重累计</td><td>F = Σ wi· f̂i （f̂  的规范化标准）</td><td>简单的，快速/斜不找到前部件，很难证明重量</td></tr>
-    <tr><td>预期值</td><td>一个标准是最小化的，其余的则是局限性的： 让风险≤30，最小化成本</td><td>查找整个前面 （包括部分） / 需要选择 ε</td></tr>
-    <tr><td>词典编辑</td><td>最重要的一项是第一，如果它等于第二个则是下一个</td><td>如果优先级是明确的 ， 便于 / 小差额的大损失</td></tr>
-    <tr><td>进化 （NSGA-II等）</td><td>解决方案的群体因其统治程度和多样性而被排序，并从一代到另一代得到改进 （K. Deb et al.， 2002）</td><td>在一次发射中接近整个前线，自然并行/精确的最佳不保证</td></tr>
-    <tr><td>选择方法 （TOPSIS）</td><td>距离理想点最近的线和最低点最远的线</td><td>从前端选择一个解决方案</td></tr>
+    <tr><td>加权求和</td><td>F = Σ wᵢ·f̂ᵢ（f̂ 为归一化指标）</td><td>简单、快速 / 找不到前沿的凹部分，权重难以论证</td></tr>
+    <tr><td>ε-约束法</td><td>最小化一个指标，其余设上限：“风险 ≤ 30，最小化价格”</td><td>能找到整个前沿（包括凹部分）/ 需要选取 ε 值</td></tr>
+    <tr><td>字典序法</td><td>先看最重要的指标，相同时再看下一个</td><td>优先级明确时方便 / 为微小差异付出巨大代价</td></tr>
+    <tr><td>进化算法（NSGA-II 等）</td><td>解的种群按支配层级和多样性排序，逐代改进（K. Deb 等，2002）</td><td>一次运行即可逼近整个前沿，天然可并行 / 不保证精确最优</td></tr>
+    <tr><td>决策选择方法（TOPSIS）</td><td>前沿上距理想点最近、距最差点最远的解</td><td>用于从前沿中有依据地选出一个解</td></tr>
   </tbody></table></div>
 
-  <div class="w-py" id="py-2" data-title="查找帕雷托前线" data-stdin="5\nR1 30 40 20\nR2 20 50 25\nR3 35 45 30\nR4 20 50 20\nR5 50 10 40" data-rows="16" data-desc="输入：n，接着是n行 数风险价格延迟 （整数，所有最小化）. 在输入顺序中，按一行取出帕雷托-最佳计划名称的试题，然后是Pareto：k/n.">
+  <div class="w-py" id="py-2" data-title="求帕累托前沿" data-stdin="5\nR1 30 40 20\nR2 20 50 25\nR3 35 45 30\nR4 20 50 20\nR5 50 10 40" data-rows="16" data-desc="输入：n，然后是 n 行“nom xavf narx kechikish”（名称、风险、价格、延迟；均为整数，全部求最小）。按输入顺序在一行中以空格分隔输出帕累托最优方案的名称，然后输出“Pareto: k/n”。">
   <script type="text/plain" class="kod">
 n = int(input())
 R = []
@@ -933,33 +933,33 @@ front = [nom for nom, v in R if not any(dominatsiya(u, v) for _, u in R)]
 print(*front)
 print(f"Pareto: {len(front)}/{n}")
   </script></div>
-  <div class="callout info"><span class="ct">与并行计算相关</span><p>每个计划的评估 （风险，成本，延迟计算，有时通过模拟） 不依赖于其他计划 - 这是一个令人尬地平行的问题.在NSGA-II等算法中，每个世代的人口被分为工作节点并进行平行评估; <b>岛屿模型</b>几个群体可以在不同的结节中发展，偶尔交换最佳解决方案.</p></div>
+  <div class="callout info"><span class="ct">与并行计算的联系</span><p>每个方案的评估（计算风险、成本、延迟，有时需要仿真）与其他方案无关——这是一个“易并行”（embarrassingly parallel）问题。在 NSGA-II 等算法中，每一代种群被分给各工作节点并行评估；而在<b>岛屿模型</b>中，多个种群在不同节点上分别进化，并不时交换最优解。</p></div>
 </section>
 
-<section class="sec" data-toc="最佳和安全的配置" data-sub="主题 9.4">
-  <h2>在联邦云环境中 ，最佳和安全的组织配置方法</h2>
-  <p class="lead-p">现在把所有这些组织，服务提供商，严格的安全限制和相互矛盾的目标都纳入一个模型中，结果是：一组允许的安全性帕雷托-最佳分布.</p>
+<section class="sec" data-toc="最优且安全的分配" data-sub="主题 9.4">
+  <h2>联邦云环境中组织最优且安全分配的方法</h2>
+  <p class="lead-p">现在把一切纳入一个模型：组织、服务商、硬性安全约束和相互冲突的目标。结果是一组满足安全要求的帕累托最优分配方案。</p>
 
-  <h3>分布模型</h3>
+  <h3>分配模型</h3>
   <ol class="steps">
-    <li><div class="st-title">收集数据</div><p>组织：运输量，所需的信任度，居住要求，利益类别，延迟要求.提供商：信任度 （审计，证书），价格，管辖权，容量，延迟.</p></li>
-    <li><div class="st-title">严格限制 （安全）</div><p>信任≥需求; 居住地; BrewerNash （一个不同类型的供应商）; 容量. <b>没有损坏</b> 不是一个尺度，而是一个过器.</p></li>
-    <li><div class="st-title">目标函数</div><p>风险 = Σ货物 × （6 − 可靠性），成本 = Σ货物 ×费用，延误，搬运数等.</p></li>
-    <li><div class="st-title">搜索</div><p>小问题是列出所有选项 （pm ta）;大问题是高清易学，整数线性编程或NSGA-II.</p></li>
-    <li><div class="st-title">选择和理由</div><p>从前线选择一个管理优先级 （权重， ε-边界，TOPSIS） 的计划;记录剩余风险和SLA.</p></li>
+    <li><div class="st-title">收集数据</div><p>组织：负载量、所需信任级别、数据驻留要求、利益冲突类别、延迟要求。服务商：信任级别（审计、证书）、价格、司法管辖、容量、延迟。</p></li>
+    <li><div class="st-title">硬约束（安全）</div><p>信任度 ≥ 要求；数据驻留；Brewer–Nash（同一类——不同服务商）；容量。它们<b>不可违反</b>——不作为指标，而作为过滤条件。</p></li>
+    <li><div class="st-title">目标函数</div><p>风险 = Σ 负载 ×（6 − 信任度），成本 = Σ 负载 × 单价，以及延迟、迁移次数等。</p></li>
+    <li><div class="st-title">搜索</div><p>小规模问题——枚举全部方案（共 pᵐ 个）；大规模问题——贪心启发式、整数线性规划或 NSGA-II。</p></li>
+    <li><div class="st-title">选择与论证</div><p>按管理层优先级（权重、ε 界、TOPSIS）从前沿中选定一个方案；记录剩余风险和 SLA。</p></li>
   </ol>
 
-  <div class="table-wrap"><div class="cap">表 9.6 . 分布方法的比较</div>
-  <table><thead><tr><th>方法</th><th>何时</th><th>复杂性</th></tr></thead><tbody>
-    <tr><td>完全进行排序 （brute force）</td><td>m ≤ 1012 组织，34 提供商</td><td>pm： 310 = 59 049 容易; 330 不可能</td></tr>
-    <tr><td>贪的元音</td><td>如果需要快速估计解决方案</td><td>速度太快，不理想</td></tr>
-    <tr><td>整数编程 （ILP）</td><td>一个线性模型，一个标准或 ε-预期</td><td>与消费程序相比 ， 中等清晰度</td></tr>
-    <tr><td>澳大利亚</td><td>大型，有形的多尺寸</td><td>大致的正面，很好的平行化</td></tr>
+  <div class="table-wrap"><div class="cap">表9.6 分配方法比较</div>
+  <table><thead><tr><th>方法</th><th>适用场合</th><th>复杂度</th></tr></thead><tbody>
+    <tr><td>穷举（brute force）</td><td>m ≤ 10–12个组织、3–4个服务商</td><td>pᵐ：3¹⁰ = 59 049——容易；3³⁰——不可能</td></tr>
+    <tr><td>贪心启发式</td><td>需要快速近似解时</td><td>非常快，但非最优</td></tr>
+    <tr><td>整数规划（ILP）</td><td>线性模型、单一指标或 ε-约束</td><td>借助求解器可在中等规模上求精确解</td></tr>
+    <tr><td>NSGA-II、MOPSO</td><td>大规模、非线性、多指标</td><td>近似前沿，易于并行</td></tr>
   </tbody></table></div>
 
-  <h3>完全并行排序： 将本地阵线结合起来</h3>
-  <p>3个供应商和4个组织： 34=81种选择.在真实问题中，这是数以百万计的结果，因此搜索区被分为K个员工等于各个部分.每个员工可以在自己的部分找到允许的选项， <b>在本地 Pareto 阵线</b> 返回值.一个重要的特性是： <b>所有局部阵线的联合阵线 = 全球阵线</b>因为在全球战线上，没有人会主导解决方案，所以它也会在当地工人的战线上存在. 这就是为什么只有少数的工人战线才会被推出，而不是数以百万计的选择.</p>
-  <div class="w-py" id="py-3" data-title="安全分配与并行排序" data-stdin="2" data-rows="30" data-desc="输入：工人数 K. 每个选项被编码为索引 （0..80）. 分量大小是81/K. 每个工人的工作 i： v， r允许的选择，取出局部前线 f，然后取出全球帕雷托前线：和每个前线解决方案的价格=...风险=... -&gt; 不管K是什么，确保全球阵线的输出相同.">
+  <h3>并行穷举：合并局部前沿</h3>
+  <p>3个服务商、4个组织：3⁴ = 81种方案。实际问题中方案数以百万计，因此把搜索空间均分给 K 个工作节点。每个节点在自己那一部分中找出可行方案，返回<b>局部帕累托前沿</b>。一个重要性质：<b>所有局部前沿并集的前沿 = 全局前沿</b>。因为全局前沿上的解不被任何解支配——所以它必然也在所属节点的局部前沿中。因此节点间只需传递很小的前沿，而不是数百万个方案。</p>
+  <div class="w-py" id="py-3" data-title="通过并行枚举实现安全分配" data-stdin="2" data-rows="30" data-desc="输入：工作节点数 K。每个方案编码为一个索引（0..80）。分块大小为 ⌈81/K⌉。对每个工作节点输出“ishchi i: v variant, r ruxsat, lokal front f”，然后输出“Global Pareto fronti:”，并对前沿上的每个解输出“  narx=… xavf=… -&gt; provayderlar”。请验证无论 K 取何值，全局前沿都相同。">
   <script type="text/plain" class="kod">
 K = int(input())
 P = [("Mahalliy", 3, 10, "UZ"), ("Global", 5, 16, "XO"), ("Xususiy", 4, 22, "UZ")]
@@ -1030,9 +1030,9 @@ print("Global Pareto fronti:")
 for narx, xavf, t in umumiy:
     print(f"  narx={narx} xavf={xavf} ->", " ".join(P[k][0] for k in dekod(t)))
   </script></div>
-  <div class="callout note"><span class="ct">我们读取结果</span><p>在所有5个前沿解决方案中，银行是"私有云"：它需要信任4并且数据必须留在乌兹别克斯坦. 只有私有云才能做到这一点. 保险 （与银行的利益类别相同） 从来没有与银行同一个提供商. 在前线的最初四步中，每1200万苏姆额外费用将降低风险4分，而在最后一步中，2400万苏姆只能提供2分 （不减少效果） 管理层需要显示这个项目价格. 此外，工作区块4没有任何允许的选项： 虽然它们大小相同，但效果不一样. <b>负载平衡</b> 问题 （动态分发或工作盗窃是通过工作偷窃来解决的）.</p></div>
+  <div class="callout note"><span class="ct">解读结果</span><p>在全部5个前沿解中，银行都位于“私有”云：它要求信任级别4且数据必须留在乌兹别克斯坦——只有私有云能满足。保险公司（与银行属同一利益冲突类）从不与银行处于同一服务商。在前沿的前四步中，每增加1200万苏姆成本，风险降低4分；而最后一步花2400万苏姆仅降低2分（收益递减）——应当向管理层展示的正是这个“权衡代价”。此外，工作节点4的分块中没有任何可行方案：分块大小相等，但有效工作量不等——这就是<b>负载均衡</b>问题（可用动态分配或工作窃取 work stealing 解决）。</p></div>
 
-  <div class="w-order" data-title="分配过程的顺序" data-desc="规范经纪公司的配置流程."><script type="application/json">
+  <div class="w-order" data-title="分配流程的顺序" data-desc="请将代理方部署组织的流程按顺序排列。"><script type="application/json">
   ["收集组织和提供商的信息 （负载，要求，信任，价格，管辖权）","设置强制性的安全限制 （信任，居住地，BrewerNash，容量）","确定和规范目标函数 （风险，价格，延迟）","执行搜索 （并行排序或NSGA-II） 并获得帕雷托阵线","在战线内以领导为优先选择解决方案 （重量， ε-边界， TOPSIS）","Joylashtirish, SLA va monitoring; o‘zgarishlarda qayta optimallashtirish"]
   </script></div>
 </section>
@@ -1040,24 +1040,24 @@ for narx, xavf, t in umumiy:
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>安全要求的权重标准 （ 居住权重为0.2）</td><td>为了便宜，违法行为被认为是"最佳的".</td><td>法律和严格的要求是限制而不是标准</td></tr>
-    <tr><td>添加参数而不进行规范化</td><td>价格在百万中可以换毫秒的延迟</td><td>与最小值或理想点相对正常化</td></tr>
-    <tr><td>仅依赖权重和值</td><td>不能看到横向的正面部分的良好平衡</td><td>首先选择前线，然后使用 ε-limit 或 TOPSIS</td></tr>
-    <tr><td>≤和在主导下&lt;的混</td><td>同等的解决方案会相互消灭或被主导</td><td>所有 ≤ 至少一个 &lt;</td></tr>
-    <tr><td>将所有内容安装到最便宜的服务提供商</td><td>相关性缺陷和利益冲突</td><td>多样化和酒公司的限制</td></tr>
-    <tr><td>在并行排序中，选择最好的结果而不是将局部阵线结合起来</td><td>丢失了交互选项</td><td>从局部阵线组合计算出新的阵线</td></tr>
+    <tr><td>把安全要求当作加权指标（“数据驻留权重0.2”）</td><td>为图便宜，违法方案反而成了“最优”</td><td>法律要求和硬性要求是约束，而不是指标</td></tr>
+    <tr><td>不做归一化就把指标相加</td><td>以百万苏姆计的价格会“淹没”以毫秒计的延迟</td><td>采用 min-max 或相对理想点的归一化</td></tr>
+    <tr><td>只依赖加权求和</td><td>看不到前沿凹部分中的优秀权衡方案</td><td>先求前沿，再用 ε-约束或 TOPSIS 进行选择</td></tr>
+    <tr><td>在支配关系中混淆“≤”和“&lt;”</td><td>相等的解互相淘汰，或被支配的解被保留下来</td><td>全部指标 ≤ 且至少一项 &lt;</td></tr>
+    <tr><td>把所有组织都放到最便宜的服务商</td><td>相关性故障与利益冲突</td><td>多样化与 Brewer–Nash 约束</td></tr>
+    <tr><td>并行枚举时不合并局部前沿，而直接取“最好的一个”</td><td>权衡方案丢失</td><td>对局部前沿的并集再求一次前沿</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
-    <li>联盟：独立的提供商 + 协议 + 经纪人 + 联合身份.</li>
-    <li>分享的风险包括：聚居，利益冲突，居住权，信任差距，IPR，传输和相关失效.</li>
-    <li>严格的要求是限制;风险，成本和延迟是标准.</li>
-    <li>A  B：全部 ≤，至少一个 &lt;没有主导.</li>
-    <li>重量积不能找到子;它可以找出 ε-限制和 NSGA-II.</li>
-    <li>平行搜索：局部阵线的结合 = 全球阵线.</li>
+    <li>联邦：独立服务商 + 协议 + 代理方 + 联邦身份认证。</li>
+    <li>分配风险：共置、利益冲突、数据驻留、信任差异、IdP、传输、相关性故障。</li>
+    <li>硬性要求是约束；风险、价格、延迟是指标。</li>
+    <li>A ≺ B：全部指标 ≤，至少一项 &lt;。前沿即未被支配的解。</li>
+    <li>加权求和找不到凹部分；ε-约束法和 NSGA-II 可以。</li>
+    <li>并行搜索：局部前沿并集的前沿 = 全局前沿。</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-telefon:</span><b>挑选手机</b>价格、相机、电池——淘汰“各方面都更差”的机型，再从剩下的里面挑选。这就是帕累托前沿。</div>
@@ -1092,52 +1092,52 @@ for narx, xavf, t in umumiy:
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>描述一个联合云环境，并列举其中的参与者.</summary><p>基于协议，SLA和联邦身份的独立提供商协会.参与者：用户组织，供应商，经纪人，IPP，审计师.</p></details>
-    <details class="qa"><summary>混合云，多云和联合云有什么区别？</summary><p>混合式：私有+公共在一个统一的管理中;多云：几个独立提供商;联合体：供应商共享资源和身份.</p></details>
-    <details class="qa"><summary>租房或同居可能带来哪些危险？</summary><p>在同一实体主机的虚拟机之间通过侧通道传输，利益冲突; 解决方案：  分离的主机， BrewerNash限制.</p></details>
-    <details class="qa"><summary>数据的居住地和管辖权如何影响分发？</summary><p>只有在合适国家/地区的供应商才可以提供居住要求，这是一个严格的限制.</p></details>
-    <details class="qa"><summary>定义帕雷托主导和帕雷托阵线.</summary><p>如果A在所有标准上都不差，并且至少有一项是好的，那么前面的解决方案是没有人主导的.</p></details>
-    <details class="qa"><summary>为什么安全要求是限制而不是标准？</summary><p>它们不能被任何其他标准所混：如果违反了法律或信任的最低限度，不管解决方案需要付出多少代价都无效.</p></details>
-    <details class="qa"><summary>比较权重总和，值和NSGA-II方法.</summary><p>重量总和是简单的，无法找到斜面; ε-limit 可以找到整个前线，需要选择边界; NSGA-II 与人口接近前线，对于较大的问题来说，很好地平行.</p></details>
-    <details class="qa"><summary>为什么在平行选中将局部阵线结合在一起是正确的？</summary><p>全球阵线的解决方案是没有人主导的，包括他们自己的部分 - - 这意味着它是在本地阵线上; 通过联合阵线将被主宰者淘汰.</p></details>
-    <details class="qa"><summary>在优化之后，如何从前线中选择一个解决方案？</summary><p>管理优先级：权重， ε-边界 （危险 ≤ X），TOPSIS （接近理想） 或预算限制;选择文件.</p></details>
+    <details class="qa"><summary>给出联邦云环境的定义，并列举其参与方。</summary><p>独立服务商基于协议、SLA 和联邦身份认证组成的联合体。参与方：用户组织、服务商、代理方、IdP、审计方。</p></details>
+    <details class="qa"><summary>混合云、多云和联邦云有什么区别？</summary><p>混合云——私有 + 公有，统一管理；多云——多个独立服务商；联邦——服务商之间共享资源和身份。</p></details>
+    <details class="qa"><summary>多租户和共置会带来什么风险？</summary><p>同一物理主机上虚拟机之间经侧信道泄露、利益冲突；解决办法是专属主机和 Brewer–Nash 约束。</p></details>
+    <details class="qa"><summary>数据驻留和司法管辖如何影响分配？</summary><p>有数据驻留要求的组织只能部署在相应国家的服务商处——这是硬约束。</p></details>
+    <details class="qa"><summary>给出帕累托支配和帕累托前沿的定义。</summary><p>若 A 在所有指标上都不更差且至少一项更好，则 A ≺ B。前沿是不被任何解支配的解。</p></details>
+    <details class="qa"><summary>为什么安全要求以约束而不是指标的形式给出？</summary><p>它们不能用其他指标来“交换”：一旦违法或低于最低信任级别，无论价格多少，方案都不可用。</p></details>
+    <details class="qa"><summary>比较加权求和、ε-约束和 NSGA-II 方法。</summary><p>加权求和——简单，找不到凹部分；ε-约束——能找到整个前沿，需要选取界限；NSGA-II——用种群逼近前沿，适合大规模问题，易于并行。</p></details>
+    <details class="qa"><summary>为什么并行枚举中合并局部前沿能得到正确结果？</summary><p>全局前沿上的解不被任何解支配，包括同一分块内的解——所以它在局部前沿中；对并集求前沿会剔除被支配的解。</p></details>
+    <details class="qa"><summary>优化之后如何从前沿中选出一个解？</summary><p>依据管理层优先级：权重、ε 界（“风险 ≤ X”）、TOPSIS（与理想解的接近度）或预算约束；并将选择记录在案。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题 （8小时）： <b>在信息安全方面应用集群，网格和云计算技术</b>.</p>
+  <p>课程大纲中的自主学习主题（8学时）：<b>“集群、网格与云计算技术在信息安全中的应用”</b>。</p>
   <p>通过链接到此报告：</p>
   <ol class="num-list">
-    <li>建立一个表格，从安全角度来比较集群，网格和云计算 （资源所有者，信任边界，多租，典型威胁）.</li>
-    <li>描述您的情况中的3个提供商和至少4个组织/工作负担 （负载，信任要求，居住权，利益类别）.</li>
-    <li>写出一个严格的限制和至少2个标准，然后按照9.4中的程序来找到帕雷托阵线.</li>
-    <li>从前面选择一个解决方案 （重量或 ε-边界） 并写出剩余的风险.</li>
-    <li>在k=1，2，4的工人群中进行搜索：说明全球阵线是不变的，以及工作人员负载是不平衡的.</li>
+    <li>从安全角度制作集群、网格和云计算的对比表（资源所有者、信任边界、多租户、典型威胁）。</li>
+    <li>针对你题目中的情境，描述3个服务商和至少4个组织/工作负载（负载、信任要求、数据驻留、利益冲突类别）。</li>
+    <li>写出硬约束和至少2个指标；改写9.4中的程序，求出帕累托前沿。</li>
+    <li>有依据地（权重或 ε 界）从前沿中选出一个解，并写明剩余风险。</li>
+    <li>分别用 K = 1、2、4 个工作节点运行搜索：说明全局前沿保持不变，以及各节点负载不均的现象。</li>
   </ol>
-  <div class="w-variant" data-title="个人任务：联合场景"><script type="application/json">
+  <div class="w-variant" data-title="个人作业：联邦场景"><script type="application/json">
   ["地区医院网络 （病人库，远程医学，实验室）","三家商业银行和微型金融机构","大学联盟 （LMS，科学计算集群，图书馆）","物流公司和海关门户","在线游戏工作室 （游戏服务器，支付，分析）","城市智能交通系统 （摄像头，收费，调度）","保险公司和汽车沙龙","国家服务和公证机构","在线教育平台和测试中心","能源公司 （SCADA报告，计费，客户门户）","电子商务市场和卖家","科学研究机构 （基因组数据，GPU计算）"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>集群/电网/云安全比较表</td><td>1</td></tr>
-    <tr><td>有明确的场景，限制和标准</td><td>1</td></tr>
-    <tr><td>应用程序已配置，Pareto前沿被正确检测</td><td>1,5</td></tr>
-    <tr><td>解决方案选择是合理的;并行和负载平衡分析</td><td>1,5</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>集群/网格/云安全对比表</td><td>1</td></tr>
+    <tr><td>场景、约束和指标表述清晰</td><td>1</td></tr>
+    <tr><td>程序改写得当，帕累托前沿正确</td><td>1,5</td></tr>
+    <tr><td>解的选择有依据；分析了并行划分和负载均衡</td><td>1,5</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>俄罗斯联邦</b>独立的服务提供商将通过协议，经纪人和联合身份统一到一个单一的环境中.</div>
-    <div><b>责任：</b>信息和访问权限始终由客户负责; 在联邦中，限制越来越多.</div>
-    <div><b>分享的风险</b>位，利益冲突，居住地，信任差距，劳动力生产率，转移和相关失效.</div>
-    <div><b>限制和标准</b>法律和最低可靠性是限制;风险，成本，延迟是优化标准.</div>
-    <div><b>参数表示</b>只有在战线内才能做出决定.</div>
-    <div><b>方法：</b>重量总和简单， ε-限制完整，NSGA-II对于较大的问题;TOPSIS在选择中.</div>
-    <div><b>一致性</b>独立的搜索将被分开，局部阵线将被合并.</div>
-    <div><b>负载平衡</b>平等的份额并不意味着同等的工作，而是需要动态分配.</div>
+    <div><b>联邦</b>独立服务商通过协议、代理方和联邦身份认证组成统一环境。</div>
+    <div><b>责任</b>数据和访问权限始终由客户负责；在联邦中边界更多。</div>
+    <div><b>分配风险</b>共置、利益冲突、数据驻留、信任差异、IdP、传输、相关性故障。</div>
+    <div><b>约束与指标</b>法律和最低信任级别是约束；风险、价格、延迟是待优化的指标。</div>
+    <div><b>帕累托</b>剔除被支配的解；只在前沿内部做决策。</div>
+    <div><b>方法</b>加权求和简单，ε-约束完整，NSGA-II 用于大规模问题；选择时用 TOPSIS。</div>
+    <div><b>并行性</b>各方案评估相互独立——划分搜索，合并局部前沿。</div>
+    <div><b>负载均衡</b>分块相等不等于工作量相等——需要动态分配。</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "pth", "title": "Analyzing security threats in parallel and distributed systems. Identifying and classifying security threats for a distributed system. Identifying vulnerabilities in system components and assessing potential attack vectors. Analyzing threats that affect confidentiality, integrity and availability. Developing appropriate protective measures for the identified threats", "lead": "Today you play the role of a threat modeler. For “UniLog”, the university’s distributed log analysis platform, you will read the data flow diagram, classify threats by STRIDE, assess vulnerabilities in the CVSS calculator, build a risk matrix and detect a distributed password attack by combining logs from several nodes. At the end comes a protection plan that calculates the residual risk.", "duration": "2 academic hours (80 minutes)", "goals": ["You can identify the concepts of threat, vulnerability, attack vector and risk, and use them to model threats.", "You can identify and classify STRIDE threats for data flow diagram (DFD) elements", "you can assess component vulnerabilities based on open ports and the CVSS v3.1 vector", "You can analyze the impact of threats on privacy, integrity and availability with a threat matrix", "map-reduce multiple node logs to detect distributed attacks", "You can calculate the residual risk by selecting protective measures for threats"], "plan": ["Analysis of security threats in parallel and distributed systems", "identification and classification of security threats for the flooded system", "Identify vulnerabilities in system components and evaluate potential attack vectors", "Analyzing threats to privacy, integrity and existence", "Developing appropriate protection measures for identified threats"], "file": "02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A02", "kind": "amaliy", "num": 2, "prog": "pth", "title": "Analyzing security threats in parallel and distributed systems. Identifying and classifying security threats for a distributed system. Identifying vulnerabilities in system components and assessing potential attack vectors. Analyzing threats that affect confidentiality, integrity and availability. Developing appropriate protective measures for the identified threats", "lead": "Today you play the role of a threat modeler. For “UniLog”, the university’s distributed log analysis platform, you will read the data flow diagram, classify threats by STRIDE, assess vulnerabilities in the CVSS calculator, build a risk matrix and detect a distributed password attack by combining logs from several nodes. At the end comes a protection plan that calculates the residual risk.", "duration": "2 academic hours (80 minutes)", "goals": ["distinguish the concepts of threat, vulnerability, attack vector and risk, and apply the threat modelling process", "identify and classify threats for data flow diagram (DFD) elements using STRIDE", "assess component vulnerabilities based on open ports and the CVSS v3.1 vector", "analyze the impact of threats on confidentiality, integrity and availability with a risk matrix", "detect distributed attacks by combining the logs of several nodes (map-reduce)", "choose countermeasures for threats and calculate the residual risk"], "plan": ["Analyzing security threats in parallel and distributed systems", "Identifying and classifying security threats to a distributed system", "Identifying vulnerabilities in system components and assessing potential attack vectors", "Analyzing threats that affect confidentiality, integrity and availability", "Developing appropriate countermeasures for the identified threats"], "file": "02_Parallel_va_taqsimlangan_tizimlarda_xavfsizlik_tahdidlarini_t.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">02</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can identify the concepts of threat, vulnerability, attack vector and risk, and use them to model threats.</li><li>You can identify and classify STRIDE threats for data flow diagram (DFD) elements</li><li>you can assess component vulnerabilities based on open ports and the CVSS v3.1 vector</li><li>You can analyze the impact of threats on privacy, integrity and availability with a threat matrix</li><li>map-reduce multiple node logs to detect distributed attacks</li><li>You can calculate the residual risk by selecting protective measures for threats</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Analysis of security threats in parallel and distributed systems</li><li>identification and classification of security threats for the flooded system</li><li>Identify vulnerabilities in system components and evaluate potential attack vectors</li><li>Analyzing threats to privacy, integrity and existence</li><li>Developing appropriate protection measures for identified threats</li></ol></div></div><div class="pyto"><p>Four questions are enough to construct a threat model (A. Shostack): <b>1)</b> What are we building? <b>2)</b> What could go wrong? <b>3)</b> What do we do about it? <b>4)</b> Today in each section, we'll answer one of those questions.</p></div></section>
-<div class="hook"><b class="q">Does the attacker know your system better than you do?</b><p>In many cases, yes. The programmers see the system from a perspective of how it should work, and the attacker sees it from a perspective of how to break it. In distributed systems, this difference is even greater: dozens of nodes, queues, APIs, warehouses -- each one a door. Modeling threats is the art of looking at an attacker through his eyes before you do.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>distinguish the concepts of threat, vulnerability, attack vector and risk, and apply the threat modelling process</li><li>identify and classify threats for data flow diagram (DFD) elements using STRIDE</li><li>assess component vulnerabilities based on open ports and the CVSS v3.1 vector</li><li>analyze the impact of threats on confidentiality, integrity and availability with a risk matrix</li><li>detect distributed attacks by combining the logs of several nodes (map-reduce)</li><li>choose countermeasures for threats and calculate the residual risk</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Analyzing security threats in parallel and distributed systems</li><li>Identifying and classifying security threats to a distributed system</li><li>Identifying vulnerabilities in system components and assessing potential attack vectors</li><li>Analyzing threats that affect confidentiality, integrity and availability</li><li>Developing appropriate countermeasures for the identified threats</li></ol></div></div><div class="pyto"><p>Four questions are enough to build a threat model (A. Shostack): <b>1)</b> What are we building? <b>2)</b> What can go wrong? <b>3)</b> What are we going to do about it? <b>4)</b> Did we do a good job? Today in each section we answer one of these questions.</p></div></section>
+<div class="hook"><b class="q">Does the attacker know your system better than you do?</b><p>Often — yes. Developers look at a system from the point of view of “how it should work”, the attacker from the point of view of “how it can be broken”. In a distributed system this gap is even bigger: dozens of nodes, queues, APIs, storage — each is a door. Threat modelling is the art of looking through the attacker’s eyes before the attacker does.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -661,30 +661,30 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Introduction and overview" data-sub="Topic 2.1">
-  <h2>Analysis of security threats in parallel and distributed systems</h2>
-  <p class="lead-p">Threat analysis is not a random chemical attack, it's an iterative process that costs less to do at the beginning of a project and more expensive after launch.</p>
+<section class="sec" data-toc="Introduction and theory" data-sub="Topic 2.1">
+  <h2>Analyzing security threats in parallel and distributed systems</h2>
+  <p class="lead-p">Threat analysis is not a random “brainstorm” but a repeatable process. Doing it at the start of a project is cheap; after launch it is very expensive.</p>
 
-  <div class="table-wrap"><div class="cap">Table 2.1 Modeling the process of risk</div>
+  <div class="table-wrap"><div class="cap">Table 2.1. The threat modelling process</div>
   <table><thead><tr><th>Step</th><th>Question</th><th>Result</th></tr></thead><tbody>
-    <tr><td>1.Description of the system</td><td>What are we building?</td><td>list of assets, DFDs, limits of confidence</td></tr>
-    <tr><td>2.Identify the threats</td><td>What could go wrong?</td><td>List of threats by STRIDE</td></tr>
-    <tr><td>3 . Assessment is</td><td>Which is the most dangerous?</td><td>CVSS, probability × effect matrix</td></tr>
-    <tr><td>4 . Chores</td><td>What are we going to do?</td><td>mitigation, transfer (insurance), acceptance and removal</td></tr>
-    <tr><td>5 . Examination</td><td>Did we do well?</td><td>pentest, residual risk, and reconsideration</td></tr>
+    <tr><td>1. Describing the system</td><td>What are we building?</td><td>asset list, DFD, trust boundaries</td></tr>
+    <tr><td>2. Identifying threats</td><td>What can go wrong?</td><td>list of threats by STRIDE</td></tr>
+    <tr><td>3. Assessment</td><td>Which one is the most dangerous?</td><td>CVSS, likelihood × impact matrix</td></tr>
+    <tr><td>4. Countermeasures</td><td>What do we do?</td><td>mitigate, transfer (insurance), accept, eliminate</td></tr>
+    <tr><td>5. Verification</td><td>Did we do a good job?</td><td>pentest, residual risk, review</td></tr>
   </tbody></table></div>
 
-  <h3>Relation between STRIDE and CIA</h3>
-  <div class="table-wrap"><div class="cap">Table 2.2 STRIDE: type of threat → vulnerability → main measure</div>
-  <table><thead><tr><th>Letter</th><th>Threat</th><th>Property violated</th><th>Main countermeasure</th></tr></thead><tbody>
-    <tr><td><b>S</b></td><td>Spoofing Pretending to be someone else</td><td>Authenticity</td><td>strong authentication, MFA and mTLS</td></tr>
-    <tr><td><b>T</b></td><td>Tampering changes the data</td><td>Integrity</td><td>HMAC, digital signature and access control</td></tr>
-    <tr><td><b>R</b></td><td>Repudiation Deny the action</td><td>Non-repudiation</td><td>protected audit journal, signed</td></tr>
-    <tr><td><b>I</b></td><td>Information disclosure release</td><td>Confidentiality</td><td>encryption, the least privileged</td></tr>
-    <tr><td><b>D</b></td><td>Denial of service Stop service</td><td>Availability</td><td>limits, scaling, filtering and backup</td></tr>
-    <tr><td><b>E</b></td><td>Elevation of privilege</td><td>Authorization</td><td>minimum benefit, insulation and patches</td></tr>
+  <h3>How STRIDE and CIA are linked</h3>
+  <div class="table-wrap"><div class="cap">Table 2.2. STRIDE: threat type → violated property → main countermeasure</div>
+  <table><thead><tr><th>Letter</th><th>Threat</th><th>Property violated</th><th>Main measure</th></tr></thead><tbody>
+    <tr><td><b>S</b></td><td>Spoofing — pretending to be someone else</td><td>Authenticity</td><td>strong authentication, MFA, mTLS</td></tr>
+    <tr><td><b>T</b></td><td>Tampering — altering data</td><td>Integrity</td><td>HMAC, digital signature, access control</td></tr>
+    <tr><td><b>R</b></td><td>Repudiation — denying an action</td><td>Non-repudiation</td><td>protected audit log, signature</td></tr>
+    <tr><td><b>I</b></td><td>Information disclosure — leakage</td><td>Confidentiality</td><td>encryption, least privilege</td></tr>
+    <tr><td><b>D</b></td><td>Denial of service — stopping the service</td><td>Availability</td><td>limits, scaling, filtering, redundancy</td></tr>
+    <tr><td><b>E</b></td><td>Elevation of privilege — raising privileges</td><td>Authorization</td><td>least privilege, isolation, patches</td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">Distributed system-specific</span><p>In parallel and distributed environments , additional questions are added to the classic STRIDE list: <b>Byzantine knots</b> (the damaged node gives a false result T), <b>race conditions</b> (parallel flows bypass the clearance check E), <b>the exchange of information between tenants</b> (general apparatus, cache I) and <b>cascade failure</b> (one node pulls the others behind it D), <b>distributed attacks</b> (botnet, password cracking from multiple IPs S, D).</p></div>
+  <div class="callout info"><span class="ct">Specific to distributed systems</span><p>In a parallel and distributed environment extra questions are added to the classic STRIDE list: <b>Byzantine nodes</b> (an infected node gives a false result — T), <b>race conditions</b> (parallel threads bypass the permission check — E), <b>leakage between tenants</b> (shared hardware, cache — I), <b>cascading failure</b> (one node drags others down with it — D), <b>distributed attacks</b> (botnet, password spraying from many IPs — S, D).</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"A failed Windows server is the threat.","a":false,"e":"It's a vulnerability, and the threat is an event that exploits it."},
    {"s":"This is consistent with the failure of R in STRIDE to be non-repudiating.","a":true,"e":"Repudiation The entity performing the action can deny it because there is no reliable trace."},
@@ -694,8 +694,8 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Classifying threats" data-sub="Topic 2.2">
-  <h2>identification and classification of security threats for the flooded system</h2>
-  <p class="lead-p">Object of analysis <b>UniLog is</b>: a platform that collects and analyzes server logs across university campuses in parallel. Click on each element of the diagram and classify the threats therein by STRIDE letter.</p>
+  <h2>Identifying and classifying security threats to a distributed system</h2>
+  <p class="lead-p">The object of analysis is <b>UniLog</b>: a platform that collects logs from servers in university departments and analyzes them with parallel workers. Click each element in the diagram and classify its threats by STRIDE letter.</p>
 
   <div class="card" id="a02-str">
     <style>
@@ -717,14 +717,14 @@ code{color:var(--accent)}
     <div class="a02-g">
       <svg class="a02-dfd" viewBox="0 0 460 330" role="img" aria-label="UniLog data flow diagram">
         <g font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
-          <rect x="150" y="8" width="302" height="314" rx="12" fill="none" stroke="#FB7185" stroke-dasharray="6 4"/><text x="300" y="316" fill="#FB7185" font-size="10">boundary of confidence: UniLog cluster</text>
+          <rect x="150" y="8" width="302" height="314" rx="12" fill="none" stroke="#FB7185" stroke-dasharray="6 4"/><text x="300" y="316" fill="#FB7185" font-size="10">trust boundary: UniLog cluster</text>
           <g stroke="#6B8880" stroke-width="1.6" fill="none"><path d="M118 60 L170 60"/><path d="M290 60 L330 60"/><path d="M380 82 L380 128"/><path d="M380 170 L380 214"/><path d="M330 236 L262 236"/><path d="M226 60 L226 214"/></g>
           <g fill="#A6C3BA" font-size="9"><text x="144" y="52">HTTPS</text><text x="310" y="52">log</text><text x="398" y="108">task</text><text x="398" y="195">result</text><text x="296" y="228">action</text><text x="242" y="140">query</text></g>
-          <g class="a02-el" data-i="0"><rect x="10" y="38" width="108" height="44" fill="rgba(56,189,248,.1)" stroke="#38BDF8"/><text x="64" y="58" fill="#38BDF8">User</text><text x="64" y="72" fill="#A6C3BA" font-size="9">external object</text></g>
+          <g class="a02-el" data-i="0"><rect x="10" y="38" width="108" height="44" fill="rgba(56,189,248,.1)" stroke="#38BDF8"/><text x="64" y="58" fill="#38BDF8">User</text><text x="64" y="72" fill="#A6C3BA" font-size="9">external entity</text></g>
           <g class="a02-el" data-i="1"><ellipse cx="230" cy="60" rx="60" ry="24" fill="rgba(34,227,160,.1)" stroke="#22E3A0"/><text x="230" y="58" fill="#22E3A0">API gateway</text><text x="230" y="72" fill="#A6C3BA" font-size="9">process</text></g>
           <g class="a02-el" data-i="2"><rect x="330" y="38" width="110" height="44" rx="4" fill="rgba(251,191,36,.1)" stroke="#FBBF24"/><text x="385" y="58" fill="#FBBF24">Message queue</text><text x="385" y="72" fill="#A6C3BA" font-size="9">data flow</text></g>
-          <g class="a02-el" data-i="3"><ellipse cx="380" cy="150" rx="66" ry="22" fill="rgba(34,227,160,.1)" stroke="#22E3A0"/><text x="380" y="148" fill="#22E3A0">Working nodes</text><text x="380" y="161" fill="#A6C3BA" font-size="9">process × N</text></g>
-          <g class="a02-el" data-i="4"><rect x="330" y="214" width="110" height="44" fill="rgba(167,139,250,.1)" stroke="#A78BFA"/><text x="385" y="234" fill="#A78BFA">The event database</text><text x="385" y="248" fill="#A6C3BA" font-size="9">ombor</text></g>
+          <g class="a02-el" data-i="3"><ellipse cx="380" cy="150" rx="66" ry="22" fill="rgba(34,227,160,.1)" stroke="#22E3A0"/><text x="380" y="148" fill="#22E3A0">Worker nodes</text><text x="380" y="161" fill="#A6C3BA" font-size="9">process ×N</text></g>
+          <g class="a02-el" data-i="4"><rect x="330" y="214" width="110" height="44" fill="rgba(167,139,250,.1)" stroke="#A78BFA"/><text x="385" y="234" fill="#A78BFA">Event database</text><text x="385" y="248" fill="#A6C3BA" font-size="9">ombor</text></g>
           <g class="a02-el" data-i="5"><rect x="160" y="214" width="102" height="44" fill="rgba(167,139,250,.1)" stroke="#A78BFA"/><text x="211" y="234" fill="#A78BFA">Audit log</text><text x="211" y="248" fill="#A6C3BA" font-size="9">ombor</text></g>
         </g>
       </svg>
@@ -779,18 +779,18 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>The STRIDE rule for each element</h3>
-  <p>Each DFD element type typically has only certain STRIDE categories (the Microsoft approach). This rule helps to systematically count threats:</p>
-  <div class="table-wrap"><div class="cap">Table 2.3 Type of element → related threat categories</div>
+  <h3>The STRIDE-per-element rule</h3>
+  <p>Usually only certain STRIDE categories apply to each type of DFD element (the Microsoft approach). This rule helps to enumerate threats systematically:</p>
+  <div class="table-wrap"><div class="cap">Table 2.3. Element type → applicable threat categories</div>
   <table><thead><tr><th>Element</th><th>S is</th><th>T by</th><th>R is</th><th>I to</th><th>D. Other</th><th>E and</th></tr></thead><tbody>
-    <tr><td>External object</td><td>✓</td><td></td><td>✓</td><td></td><td></td><td></td></tr>
+    <tr><td>External entity</td><td>✓</td><td></td><td>✓</td><td></td><td></td><td></td></tr>
     <tr><td>Process</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-    <tr><td>Storage of data</td><td></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
+    <tr><td>Data store</td><td></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
     <tr><td>Data flow</td><td></td><td>✓</td><td></td><td>✓</td><td>✓</td><td></td></tr>
   </tbody></table></div>
 
-  <h3>Independent assignments (2.2)</h3>
-  <div class="w-py" id="py-1" data-title="1. statistics of STRIDE" data-desc="In the first row, there are n threats; then a row of N letters (N S, T, R, I, D or E). Subtract each category number in the order C S: k , followed by Most: HARF (first in the order STRIDE if it is equal)." data-stdin="5\nSoxta token;S\nDDoS;D\nLog o‘zgartirish;T\nBotnet;D\nCookie o‘g‘irlash;S">
+  <h3>Independent tasks (2.2)</h3>
+  <div class="w-py" id="py-1" data-title="1. STRIDE statistics" data-desc="n on the first line, then n lines “tahdid;HARF” (threat;letter) (HARF is S, T, R, I, D or E). Output the count of each category in S T R I D E order as «S: k», and at the end «Eng ko‘p: HARF» (if tied, the first in STRIDE order)." data-stdin="5\nSoxta token;S\nDDoS;D\nLog o‘zgartirish;T\nBotnet;D\nCookie o‘g‘irlash;S">
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
@@ -807,7 +807,7 @@ eng = max("STRIDE", key=lambda h: sana[h])
 print("Eng ko‘p:", eng)
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="2 . STRIDE-per-element is defined as" data-desc="In the first row, list n, followed by a sequence of n number types (type: external, process, warehouse, flow). From Table 2.3, list names for each element: letters (letters in STRIDE order, without commas, e.g., SR). Finally, list Total threats to be checked: k (total number of characters)." data-stdin="4\nbrauzer tashqi\napi jarayon\nbaza ombor\nkafka oqim">
+  <div class="w-py" id="py-2" data-title="2. STRIDE-per-element" data-desc="n on the first line, then n lines “nom tur” (name, type) (tur: tashqi, jarayon, ombor, oqim — external, process, store, flow). For each element, according to Table 2.3, output «nom: harflar» (letters in STRIDE order, without commas, e.g. SR). At the end «Jami tekshiriladigan tahdidlar: k» (the total number of letters)." data-stdin="4\nbrauzer tashqi\napi jarayon\nbaza ombor\nkafka oqim">
   <script type="text/plain" class="kod">
 n = int(input())
 qoida = {"tashqi": "SR", "jarayon": "STRIDE", "ombor": "TRID", "oqim": "TID"}
@@ -825,19 +825,19 @@ print("Jami tekshiriladigan tahdidlar:", jami)
   </script></div>
 </section>
 
-<section class="sec" data-toc="Weaknesses and attack vectors" data-sub="Topic 2.3">
-  <h2>Identify vulnerabilities in system components and evaluate potential attack vectors</h2>
-  <p class="lead-p">The challenge can be what, the vulnerability can be why. Searching for vulnerabilities in a distributed system is parallel: scanners scan hundreds of nodes at once, and the results are combined centrally.</p>
+<section class="sec" data-toc="Vulnerabilities and attack vectors" data-sub="Topic 2.3">
+  <h2>Identifying vulnerabilities in system components and assessing potential attack vectors</h2>
+  <p class="lead-p">A threat is “what can happen”, a vulnerability is “why it can happen”. In a distributed system the search for vulnerabilities is also parallel: scanners check hundreds of nodes at once and the results are combined centrally.</p>
 
-  <h3>The attack secret: open ports</h3>
-  <div class="table-wrap"><div class="cap">Table 2.4 - Services with a network exposure risk (examples)</div>
+  <h3>Attack surface: open ports</h3>
+  <div class="table-wrap"><div class="cap">Table 2.4. Services that are dangerous to expose to the network (examples)</div>
   <table><thead><tr><th>Port</th><th>Service</th><th>Why is it dangerous?</th></tr></thead><tbody>
-    <tr><td>21, 23</td><td>FTP and Telnet</td><td>password and information will be transmitted in plaintext</td></tr>
-    <tr><td>445</td><td>SMB</td><td>Worms like WannaCry are spread through SMBs</td></tr>
-    <tr><td>3389</td><td>RDP</td><td>the favorite target of password seizure attacks</td></tr>
-    <tr><td>6379, 9200, 27017</td><td>Redis, Elasticsearch and MongoDB</td><td>Open without authentication if set incorrectly Causes a lot of data loss</td></tr>
+    <tr><td>21, 23</td><td>FTP, Telnet</td><td>passwords and data are transmitted in plain text</td></tr>
+    <tr><td>445</td><td>SMB</td><td>worms such as WannaCry spread precisely through SMB</td></tr>
+    <tr><td>3389</td><td>RDP</td><td>a favourite target of password-guessing attacks</td></tr>
+    <tr><td>6379, 9200, 27017</td><td>Redis, Elasticsearch, MongoDB</td><td>if misconfigured, they remain open without authentication — the cause of many data leaks</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-3" data-title="3 . Audit of the offensive secret" data-desc="The first row has n nodes, followed by a sequence of n nodes port1,port2,.... Dangerous ports: 21, 23, 445, 3389, 6379, 9200, 27017. If there are dangerous ports for each node node: HAVF 23,445 (in ascending order), then node: ok. Finally Hazardous ports total: k." data-stdin="3\nweb01 80,443,22\ndb01 5432,6379\nold01 23,21,445">
+  <div class="w-py" id="py-3" data-title="3. Attack surface audit" data-desc="n (nodes) on the first line, then n lines “tugun port1,port2,…” (node, ports). Dangerous ports: 21, 23, 445, 3389, 6379, 9200, 27017. For each node, if it has dangerous ports output «tugun: XAVF 23,445» (in ascending order), otherwise «tugun: ok». At the end «Xavfli portlar jami: k»." data-stdin="3\nweb01 80,443,22\ndb01 5432,6379\nold01 23,21,445">
   <script type="text/plain" class="kod">
 XAVFLI = {21, 23, 445, 3389, 6379, 9200, 27017}
 n = int(input())
@@ -858,8 +858,8 @@ for _ in range(n):
 print("Xavfli portlar jami:", jami)
   </script></div>
 
-  <h3>This is a vulnerability assessment: CVSS v3.1</h3>
-  <p>The CVSS base is calculated from eight metrics: <b>attack vector</b> (AV network, neighboring network, local, physical), <b>complexity of attack</b> (AC) and <b>the required privilege</b> (PR) and <b>user participation</b> (UI) and <b>scale</b> (Will the S vulnerability affect another component) and <b>Effect on C, I, A</b>The result is converted to a quality scale: 0 no, 0.1 3.9 low, 4.0 6.9 medium, 7.0 8.9 high, 9.0 10.0 critical. (In 2023, CVSS v4.0 was released, but v3.1 is still widely used.)</p>
+  <h3>Assessing vulnerabilities: CVSS v3.1</h3>
+  <p>The CVSS base score is computed from eight metrics: <b>attack vector</b> (AV — network, adjacent network, local, physical), <b>attack complexity</b> (AC), <b>privileges required</b> (PR), <b>user interaction</b> (UI), <b>scope</b> (S — whether the vulnerability affects another component) and <b>impact on C, I, A</b>. The result is mapped to a qualitative scale: 0 — none, 0.1–3.9 — low, 4.0–6.9 — medium, 7.0–8.9 — high, 9.0–10.0 — critical. (CVSS v4.0 was released in 2023, but v3.1 is still widely used.)</p>
 
   <div class="card" id="a02-cvss">
     <style>
@@ -876,9 +876,9 @@ print("Xavfli portlar jami:", jami)
     </style>
     <h4 style="margin-top:0">:ik-kalkulyator: CVSS v3.1 base score calculator</h4>
     <div class="a02-pr">
-      <button type="button" data-v="AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">Run remote code without authentication</button>
-      <button type="button" data-v="AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N">Reversed CSS</button>
-      <button type="button" data-v="AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H">Increase of local preferences</button>
+      <button type="button" data-v="AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">Unauthenticated remote code execution</button>
+      <button type="button" data-v="AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N">Reflected XSS</button>
+      <button type="button" data-v="AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H">Local privilege escalation</button>
       <button type="button" data-v="AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H">Remote DoS</button>
     </div>
     <div class="a02-cg"></div>
@@ -911,13 +911,13 @@ print("Xavfli portlar jami:", jami)
   })();
   </script>
 
-  <div class="w-trials" data-title="Test on the calculator: predict first"><script type="application/json">
+  <div class="w-trials" data-title="Try it in the calculator: predict first"><script type="application/json">
   [{"t":"Tarmoqdan fizikka","task":"<p>Select the preset Run remote code without authentication, then change the AV from N to P (Physical).</p>","predict":{"q":"How does the ball change?","o":["Drops from 9.8 to 6.8","O‘zgarmaydi","10 ga chiqadi","0 ga tushadi"],"a":0},"result":"6,8 (O‘rta)","why":"If physical access is required, the probability of exploitation drops dramatically: AV decreases from 0.85 to 0.2."},
    {"t":"Ko‘lam o‘zgarishi","task":"<p>Again, take the RCE preset and change S from U to C.</p>","predict":{"q":"Natija?","o":["10,0","9,8","8,1","7,5"],"a":0},"result":"10,0 (Kritik)","why":"When a vulnerability affects outside of its component (e.g., from container to host), the scale changes and the score increases."},
    {"t":"Faqat mavjudlik","task":"<p>Select the preset of Different DoS</p>","predict":{"q":"Og‘irlik toifasi?","o":["Yuqori (7,5)","Kritik","Past","Medium"],"a":0},"result":"7,5 (Yuqori)","why":"C and I are unaffected, but can be terminated without authentication from the network critical to availability."}]
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="4 . Points from the CVSS vector" data-desc="The CVSS v3.1 vector in one row (for example, AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H). Calculate the score and get X.X Category (Categories: No, Low, Medium, High, Critical). Formula: ISS = 1−(1−C) ((1−I) ((1−A); Impact at S:U = 6.42·ISS, 7.52·(ISS−0.029) at S:C − 3.25·(ISS−0.02) ^15; Expl = 8.22·AV·AC·PR·UI; If Impact is ≤ 0, then 0 otherwise roundup ((min ((Impact+Expl, 10)) (S:C is multiplied by 1.08). Coefficients and roundup are given in the code." data-stdin="AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">
+  <div class="w-py" id="py-4" data-title="4. Score from a CVSS vector" data-desc="A CVSS v3.1 vector on one line (for example, AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H). Compute the score and output «X.X Toifa» (Toifa, category: Yo‘q, Past, O‘rta, Yuqori, Kritik). Formula: ISS = 1−(1−C)(1−I)(1−A); for S:U Impact = 6.42·ISS, for S:C 7.52·(ISS−0.029) − 3.25·(ISS−0.02)^15; Expl = 8.22·AV·AC·PR·UI; 0 if Impact ≤ 0; otherwise roundup(min(Impact+Expl, 10)) (for S:C the sum is multiplied by 1.08). The coefficients and roundup are given in the code." data-stdin="AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">
   <script type="text/plain" class="kod">
 import math
 
@@ -979,19 +979,19 @@ print(f"{s:.1f} {t}")
   </script></div>
 </section>
 
-<section class="sec" data-toc="Influence on the CIA" data-sub="Topic 2.4">
-  <h2>Analyzing threats to privacy, integrity and existence</h2>
-  <p class="lead-p">Each threat impacts some feature of the CIA, but the degree of damage depends on the asset: integrity is paramount to a student's grade base; availability for test systems on exam day; privacy for medical records.</p>
+<section class="sec" data-toc="Impact on CIA" data-sub="Topic 2.4">
+  <h2>Analyzing threats that affect confidentiality, integrity and availability</h2>
+  <p class="lead-p">Every threat strikes at some CIA property, but the degree of damage depends on the asset. For a student grades database integrity matters most, for the testing system on exam day — availability, for medical records — confidentiality.</p>
 
   <h3>Risk matrix</h3>
-  <div class="table-wrap"><div class="cap">Table 2.5 Probability × Effect (15) matrix and levels of risk</div>
-  <table><thead><tr><th>Ball (L × I)</th><th>Degree</th><th>Action</th></tr></thead><tbody>
-    <tr><td>1–4</td><td>Low</td><td>can be received, observed</td></tr>
+  <div class="table-wrap"><div class="cap">Table 2.5. Likelihood × impact (1–5) matrix and risk levels</div>
+  <table><thead><tr><th>Score (L×I)</th><th>Degree</th><th>Action</th></tr></thead><tbody>
+    <tr><td>1–4</td><td>Low</td><td>acceptable, monitor</td></tr>
     <tr><td>5–9</td><td>Medium</td><td>planned measures</td></tr>
-    <tr><td>10–14</td><td>High</td><td>measures as soon as possible, notify the management</td></tr>
+    <tr><td>10–14</td><td>High</td><td>measures soon, inform management</td></tr>
     <tr><td>15–25</td><td>Critical</td><td>immediate measures</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-5" data-title="5 . Risk register is established by" data-desc="In the first row, there are n threats;L;I rows (L, I 1.5). Calculate Risk = L×I and degree (Table 2.5) and subtract threat:Danger (Grade) in decreasing order of risk (if equal to )." data-stdin="4\nDDoS;4;4\nLog o‘zgartirish;2;5\nCookie o‘g‘irlash;3;3\nFizik o‘g‘irlik;1;3">
+  <div class="w-py" id="py-5" data-title="5. Risk register" data-desc="n on the first line, then n lines “tahdid;L;I” (threat;L;I) (L, I — 1..5). Compute risk = L×I and the level (Table 2.5), and output «tahdid: xavf (Daraja)» in descending order of risk (if tied, in input order)." data-stdin="4\nDDoS;4;4\nLog o‘zgartirish;2;5\nCookie o‘g‘irlash;3;3\nFizik o‘g‘irlik;1;3">
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
@@ -1014,9 +1014,9 @@ for nom, x in sorted(reestr, key=lambda t: -t[1]):
     print(f"{nom}: {x} ({daraja(x)})")
   </script></div>
 
-  <h3>Detecting a distributed attack: password spraying</h3>
-  <p>The attacker doesn't have multiple passwords per account, <b>one or two passwords for multiple accounts</b> and the <b>from multiple IP addresses</b> Each server sees one or two errors in its logs and doesn't notice anything. Just reduce all the node logs, every multiple account <b>different IPs</b>An attack appears only when it is believed that an attempt has been made to access the account. It's a threat to privacy (account hijacking) and existence (account blocking).</p>
-  <div class="w-py" id="py-6" data-title="6. distributed log correlation" data-desc="In the first row, list n logins followed by a sequence of n login result (result: OK/FAIL), and in the last row, list k. For all nodes, count the number of FALSE IPs for each login. List no fewer than k logins in alphabetical order as login: m IP; otherwise No attack detected." data-stdin="7\nsrv1 10.1.1.1 aziz FAIL\nsrv2 10.1.1.2 aziz FAIL\nsrv3 10.1.1.3 aziz FAIL\nsrv1 10.1.1.4 malika FAIL\nsrv2 10.1.1.1 aziz FAIL\nsrv3 10.2.2.2 malika OK\nsrv1 10.1.1.5 aziz FAIL\n3">
+  <h3>Detecting a distributed attack: password spraying (password spraying)</h3>
+  <p>The attacker tries not many passwords against one account but <b>one or two passwords against many accounts</b> and from <b>many IP addresses</b>. Each server sees one or two errors in its own log and notices nothing. Only by combining the logs of all nodes (reduce) and counting how many <b>different IPs</b> attempted each account does the attack become visible — it is a threat to confidentiality (account takeover) and availability (account lockout).</p>
+  <div class="w-py" id="py-6" data-title="6. Distributed log correlation" data-desc="n on the first line, then n lines “tugun ip login natija” (node, IP, login, result) (natija: OK/FAIL), and k on the last line. Across all nodes, count for each login the number of DIFFERENT IPs with FAIL. Output the logins whose number is at least k, in alphabetical order, as «login: m ta IP»; if there are none — «Hujum aniqlanmadi»." data-stdin="7\nsrv1 10.1.1.1 aziz FAIL\nsrv2 10.1.1.2 aziz FAIL\nsrv3 10.1.1.3 aziz FAIL\nsrv1 10.1.1.4 malika FAIL\nsrv2 10.1.1.1 aziz FAIL\nsrv3 10.2.2.2 malika OK\nsrv1 10.1.1.5 aziz FAIL\n3">
   <script type="text/plain" class="kod">
 n = int(input())
 yozuvlar = [input().split() for _ in range(n)]
@@ -1039,26 +1039,26 @@ else:
     print("Hujum aniqlanmadi")
   </script></div>
 
-  <div class="w-match" data-title="Threat → main vulnerability"><script type="application/json">
+  <div class="w-match" data-title="Threat → the property mainly harmed"><script type="application/json">
   [["The event database cache is left open","Confidentiality"],["Injured worker returns a false result","Yaxlitlik"],["Botnet completes the API gateway","Mavjudlik"],["Admin actions will not be logged","Non-repudiation"],["Upload from container to host","Avtorizatsiya (imtiyoz)"]]
   </script></div>
 </section>
 
-<section class="sec" data-toc="Protective measures" data-sub="Subject 2.5 of the">
-  <h2>Developing appropriate protection measures for identified threats</h2>
-  <p class="lead-p">There are four types of risk responses: <b>softening</b> (the use of a cross), <b>transferring</b> (insurance, outsourcing), <b>receiving</b> (low risk, high cost) and <b>to delete</b> After the instrument is selected <b>residual risk</b> is considered.</p>
+<section class="sec" data-toc="Protective measures" data-sub="Topic 2.5">
+  <h2>Developing appropriate countermeasures for the identified threats</h2>
+  <p class="lead-p">There are four ways to respond to risk: <b>mitigation</b> (applying a countermeasure), <b>transfer</b> (insurance, outsourcing), <b>acceptance</b> (the risk is low and the countermeasure is expensive) and <b>avoidance</b> (dropping the risky feature). Once a countermeasure is chosen, the <b>residual risk</b> is calculated.</p>
 
-  <div class="table-wrap"><div class="cap">Table 2.6 - Protection plan for UniLog (example)</div>
+  <div class="table-wrap"><div class="cap">Table 2.6. Protection plan for UniLog (sample)</div>
   <table><thead><tr><th>Threat</th><th>STRIDE</th><th>Countermeasure</th><th>Type</th></tr></thead><tbody>
-    <tr><td>Fake JWT</td><td>S is</td><td>Compulsory verification of signature and term, key rotation</td><td>prevention of</td></tr>
-    <tr><td>DDoS</td><td>D. Other</td><td>rate limit, CDN/WAF, auto-switching</td><td>prevent + respond</td></tr>
-    <tr><td>Injured worker</td><td>T by</td><td>random recount, signature of the results</td><td>detection</td></tr>
-    <tr><td>Listen to the channel</td><td>I to</td><td>TLS 1.3 or mTLS</td><td>prevention of</td></tr>
-    <tr><td>Out of the container</td><td>E and</td><td>Container without root, seccomp/AppArmor, patches</td><td>prevention of</td></tr>
-    <tr><td>Edit the log</td><td>T, R</td><td>append-only journal, hash chain, real time transmission to SIEM</td><td>detection</td></tr>
+    <tr><td>Forged JWT</td><td>S is</td><td>mandatory verification of signature and expiry, key rotation</td><td>prevention</td></tr>
+    <tr><td>DDoS</td><td>D. Other</td><td>rate limiting, CDN/WAF, autoscaling</td><td>prevention + response</td></tr>
+    <tr><td>Compromised worker</td><td>T by</td><td>random redundant computation, signing of results</td><td>detection</td></tr>
+    <tr><td>Channel eavesdropping</td><td>I to</td><td>TLS 1.3, mTLS</td><td>prevention</td></tr>
+    <tr><td>Container escape</td><td>E and</td><td>rootless container, seccomp/AppArmor, patches</td><td>prevention</td></tr>
+    <tr><td>Log tampering</td><td>T, R</td><td>append-only log, hash chain, real-time forwarding to SIEM</td><td>detection</td></tr>
   </tbody></table></div>
 
-  <div class="w-py" id="py-7" data-title="7 . DDoS resilience and" data-desc="Input (each in a separate row): number of bots B, request rate per bot r, replication capacity per server c (requests/s), number of replicas n, filter efficiency (WAF) f (%; that's how much percent of attack traffic is discarded). Traffic reaching the server = B·r·(100−f)/100. If it doesn't exceed n·c gives Bratosh, otherwise Insufficient: You need at least X replicas (X = rounded up)." data-stdin="20000\n50\n100000\n4\n70">
+  <div class="w-py" id="py-7" data-title="7. DDoS resilience" data-desc="Input (each on a separate line): number of bots B, request rate of one bot r (req/s), capacity of one server replica c (req/s), number of replicas n, filter (WAF) effectiveness f (%; that percentage of attack traffic is dropped). Traffic reaching the server = B·r·(100−f)/100. If it does not exceed n·c, print “Bardosh beradi”, otherwise “Yetarli emas: kamida X replika kerak” (X = rounded up). The first line is “Trafik: T so‘rov/s” (an integer)." data-stdin="20000\n50\n100000\n4\n70">
   <script type="text/plain" class="kod">
 import math
 B = int(input())
@@ -1083,7 +1083,7 @@ else:
     print(f"Yetarli emas: kamida {math.ceil(trafik / c)} replika kerak")
   </script></div>
 
-  <div class="w-order" data-title="Compilation of the threat model"><script type="application/json">
+  <div class="w-order" data-title="How to build a threat model"><script type="application/json">
   ["Assets and their valuation","Draw DFD and set confidence limits","Counting the number of STRIDE threats for each element","Identifying and assessing vulnerabilities with a CVSS/hazard matrix","Selection of measures and calculation of residual risk","Verify with Pentest and update the model"]
   </script></div>
 </section>
@@ -1091,12 +1091,12 @@ else:
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Mixing threat, vulnerability and risk</td><td>incorrect priority: open port is written as a threat</td><td>vulnerability → threat exploits it → risk = L × I</td></tr>
-    <tr><td>Accounting for external attackers only</td><td>internal worker, damaged node, supply chain is forgotten</td><td>drawing the boundaries of trust internally</td></tr>
-    <tr><td>Considering a CVSS score as a risk</td><td>environment and asset value are not taken into account</td><td>CVSS + significance of the asset + probability of exploitation</td></tr>
-    <tr><td>Analyze each node log separately</td><td>distributed attacks (burst, low and slow scan) are not visible</td><td>the central SIEM correlation</td></tr>
-    <tr><td>Calculate the risk to 0 after applying a parameter</td><td>false peace of mind</td><td>calculation and monitoring of residual risk</td></tr>
-    <tr><td>Build the threat model once</td><td>model becomes obsolete when new components and APIs are added</td><td>review each change</td></tr>
+    <tr><td>Confusing threat, vulnerability and risk</td><td>wrong priorities: “open port” is recorded as a threat</td><td>vulnerability → a threat exploits it → risk = L × I</td></tr>
+    <tr><td>Considering only external attackers</td><td>insiders, compromised nodes and the supply chain are forgotten</td><td>draw trust boundaries inside the system too</td></tr>
+    <tr><td>Treating the CVSS score as the risk</td><td>the environment and asset value are not taken into account</td><td>CVSS + asset criticality + likelihood of exploitation</td></tr>
+    <tr><td>Analysing each node’s log separately</td><td>distributed attacks (password spraying, low-and-slow scanning) go unnoticed</td><td>central SIEM correlation</td></tr>
+    <tr><td>Assuming the risk is 0 once a countermeasure is applied</td><td>false sense of security</td><td>calculate and monitor residual risk</td></tr>
+    <tr><td>Building the threat model only once</td><td>the model becomes outdated once new components and APIs are added</td><td>review it after every change</td></tr>
   </tbody></table></div>
 </section>
 
@@ -1104,7 +1104,7 @@ else:
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level: residual risk and protection plan</h3>
-    <p>For each threat, the probability is given as L, the impact I (15) and the effectiveness of the planned action e (%). Initial risk R = L×I, residual risk R′ = R·(100−e)/100 (with 1 room precision). List threats in decreasing order by R′ (in order of inclusion if equal to ) as nom: R -> R′. Then Acceptable: k/n (where R′ ≤ 4) and for the most dangerous residual threat. <span class="xp">+ 50 of XP</span></p>
+    <p>For each threat you are given likelihood L, impact I (1–5) and the effectiveness e (%) of the planned countermeasure. Initial risk R = L×I, residual risk R′ = R·(100−e)/100 (to 1 decimal place). Print the threats in descending order of R′ (ties in input order) in the form “nom: R -> R′”. Then print “Qabul qilinadigan: k/n” (those with R′ ≤ 4) and, for the most dangerous residual threat, “Ustuvor: nom”. <span class="xp">+50 XP</span></p>
     <div class="w-py" id="py-8" data-title="Residual risk" data-stdin="4\nDDoS;4;4;75\nSoxta JWT;3;5;90\nZararlangan ishchi;2;5;40\nKanalni tinglash;3;4;95" data-rows="14">
     <script type="text/plain" class="kod">
 n = int(input())
@@ -1142,48 +1142,48 @@ print("Ustuvor:", t[0][0])
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Differentiate the concepts of threat, vulnerability, attack vector and risk by example.</summary><p>Vulnerability open Redis port; threat data theft; attack vector direct connection to the Internet; risk likelihood of this × damage.</p></details>
-    <details class="qa"><summary>What are the steps in the threat modeling process?</summary><p>The system is described (assets, DFD), threats are identified (STRIDE), evaluated (CVSS, matrix), measures taken, verified and updated.</p></details>
-    <details class="qa"><summary>What characteristic does each letter of STRIDE correspond to?</summary><p>C is authenticity, T is integrity, R is non-repudiation, I is privacy, D is presence, E is authorization.</p></details>
-    <details class="qa"><summary>What is a confidence limit, and why does it matter?</summary><p>A line where the confidence level fluctuates; when data crosses this line, it needs to be verified This is where most threats are.</p></details>
-    <details class="qa"><summary>What are the metrics that determine a CVSS baseline score?</summary><p>AV, AC, PR, UI, S and C, I, A. The result is 010, the quality categories are: none, low, medium, high, critical.</p></details>
-    <details class="qa"><summary>What are the additional threats inherent in a distributed system?</summary><p>Byzantine nodes, race conditions, side channels between tenants, cascading failure, attacks from multiple sources (botnet, spray).</p></details>
-    <details class="qa"><summary>Name four types of reactions to danger.</summary><p>Softening, transferring, receiving, and destroying (renouncing risky activities).</p></details>
-    <details class="qa"><summary>What is residual risk and how is it calculated?</summary><p>Risk remaining after measures are applied; in the simplified model , R′ = R·(1 − efficiency).</p></details>
+    <details class="qa"><summary>Distinguish the concepts of threat, vulnerability, attack vector and risk with an example.</summary><p>Vulnerability: an open Redis port; threat: data theft; attack vector: a direct connection from the Internet; risk: the likelihood of this × the damage.</p></details>
+    <details class="qa"><summary>What are the stages of the threat modelling process?</summary><p>Describing the system (assets, DFD), identifying threats (STRIDE), assessing them (CVSS, matrix), countermeasures, verification and updating.</p></details>
+    <details class="qa"><summary>Which property does each letter of STRIDE correspond to?</summary><p>S: authentication, T: integrity, R: non-repudiation, I: confidentiality, D: availability, E: authorization.</p></details>
+    <details class="qa"><summary>What is a trust boundary and why is it important?</summary><p>A line where the level of trust changes; data must be checked when it crosses this line, and most threats are found there.</p></details>
+    <details class="qa"><summary>Which metrics determine the CVSS base score?</summary><p>AV, AC, PR, UI, S and the impact on C, I, A. The result is 0–10, with qualitative ratings: none, low, medium, high, critical.</p></details>
+    <details class="qa"><summary>What additional threats are specific to a distributed system?</summary><p>Byzantine nodes, race conditions, cross-tenant side channels, cascading failure, multi-source (botnet, password spraying) attacks.</p></details>
+    <details class="qa"><summary>Name the four types of risk response.</summary><p>Mitigation, transfer, acceptance, avoidance (dropping the risky activity).</p></details>
+    <details class="qa"><summary>What is residual risk and how is it calculated?</summary><p>The risk that remains after countermeasures are applied; in the simplified model R′ = R·(1 − effectiveness).</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Parallel computing in information security: IDS/IPS, SIEM and network monitoring</b> (8 hours)</p>
+  <p>Independent study topic from the course syllabus: <b>“Parallel computing in information security: IDS/IPS, SIEM and network monitoring”</b> (8 hours).</p>
   <ol class="num-list">
-    <li>Draw a DFD for your system, define confidence limits and write at least 10 threats per STRIDE-per-element.</li>
-    <li>Give a risk matrix and CVSS vector (if there is a vulnerability) for the top 5 threats, calculate measures and residual risks.</li>
-    <li>How are IDS/IPS and SIEM in the system <b>parallel to</b> Describe how it works: sensors, flow separation, correlation nodes; show which distributed attack is the only correlation approach as in task 6.</li>
+    <li>Draw a DFD for the system in your variant, mark the trust boundaries and write at least 10 threats using STRIDE-per-element.</li>
+    <li>For the 5 most dangerous threats, provide a risk matrix and (where there is a vulnerability) a CVSS vector; calculate countermeasures and residual risk.</li>
+    <li>Describe how the system’s IDS/IPS and SIEM work in <b>parallel</b>: sensors, partitioning of streams, correlation nodes; as in task 6, show which distributed attack only correlation can catch.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["HEMIS portal of the University and its distributed database","Mobile banking app and microservices","Smart lighting network of cities (IoT nodes)","Online exam platform (with a proctoring)","The cloud-based electronic card system of the Medical Center","Taxi order service (with driver and passenger attachments)","Cluster of DNS servers from the provider","Kriptovalyuta birjasi","Portal of state services (access through ID)","Corporate mail and document exchange","Video surveillance cameras and central storage","The scientific GPU cluster (student tasks)"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>DFD is correct, confidence limits are set, ≥10 STRIDE threat</td><td>2</td></tr>
-    <tr><td>Risk matrix and CVSS are correct, residual risk is calculated</td><td>1</td></tr>
-    <tr><td>IDS/SIEM parallel architecture and an example of correlation</td><td>1</td></tr>
-    <tr><td>Reports, measures are justified</td><td>1</td></tr>
+    <tr><td>Correct DFD, trust boundaries marked, ≥10 STRIDE threats</td><td>2</td></tr>
+    <tr><td>Risk matrix and CVSS correct, residual risk calculated</td><td>1</td></tr>
+    <tr><td>Parallel IDS/SIEM architecture and a correlation example</td><td>1</td></tr>
+    <tr><td>Report well organised, countermeasures justified</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>The process</b>Threats are defined as the following: Description → threats → assessment → measures → verification.</div>
-    <div><b>STRIDE</b>It's called S-authenticity, T-secrecy, R-proof, I-confidentiality, D-presence and E-preference.</div>
-    <div><b>Per-element is</b>External: SR, process is STRIDE, warehouse is TRID, flow is TID.</div>
-    <div><b>The attack secret</b>Open ports, APIs, trust boundaries audit with parallel scanning.</div>
-    <div><b>CVSS</b>AV, AC, PR, UI, S, C/I/A → 010; 9.0+ is critical.</div>
-    <div><b>The Danger</b>L × I matrix; the asset value is important.</div>
-    <div><b>Correlation between</b>Distributed attacks are only visible when all node logs are combined.</div>
-    <div><b>Other instruments</b>Soften, pass, accept, eliminate; keep an eye on the residual risk.</div>
+    <div><b>Process</b>Describe → threats → assessment → countermeasures → verification.</div>
+    <div><b>STRIDE</b>S: authentication, T: integrity, R: proof, I: confidentiality, D: availability, E: privilege.</div>
+    <div><b>Per-element</b>External entity: SR, process: STRIDE, data store: TRID, data flow: TID.</div>
+    <div><b>Attack surface</b>Open ports, APIs, trust boundaries: audit them with parallel scanning.</div>
+    <div><b>CVSS</b>AV, AC, PR, UI, S, C/I/A → 0–10; 9.0+ is critical.</div>
+    <div><b>Risk</b>L × I matrix; asset value matters.</div>
+    <div><b>Correlation</b>Distributed attacks become visible only when the logs of all nodes are combined.</div>
+    <div><b>Countermeasures</b>Mitigation, transfer, acceptance, avoidance; monitor residual risk.</div>
   </div>
 </section>
 <section class="final" id="natija">

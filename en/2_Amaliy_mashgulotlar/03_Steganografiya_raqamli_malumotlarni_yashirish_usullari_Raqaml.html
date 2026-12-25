@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/03_Steganografiya_raqamli_malumotlarni_yashirish_usullari_Raqaml.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/03_Steganografiya_raqamli_malumotlarni_yashirish_usullari_Raqaml.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/03_Steganografiya_raqamli_malumotlarni_yashirish_usullari_Raqaml.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/03_Steganografiya_raqamli_malumotlarni_yashirish_usullari_Raqaml.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/03_Steganografiya_raqamli_malumotlarni_yashirish_usullari_Raqaml.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "pth", "title": "Steganography: methods of hiding digital data. Studying the process of embedding hidden information in a digital image. Embedding data into a digital image using a steganographic method such as LSB. Analyzing the size and visual quality of the resulting stego-image. Evaluating the hiding capacity and efficiency of a steganographic method", "lead": "Today is not theory — it is a hands-on hiding day. You will embed text in your own image (or a ready one), compare 1-, 2- and 3-bit LSB, scatter the data randomly with a key, download the stego image as PNG and measure MSE, PSNR, file size and capacity. You will also work out how the job is split among parallel workers.", "duration": "2 academic hours (80 minutes)", "goals": ["You can use it to hide the structure of a digital image (pixel, channel, byte order) and bit operations (AND, OR, scroll).", "With the LSB and k-LSB header methods, you can place text in a pixel array and reopen it", "You can place and unlock in pseudo-random order based on the key", "you can calculate the file size (BMP, PNG) and visual quality (MSE, PSNR) of a stego image", "You can evaluate the storage capacity (bit, byte, bpp) and embedding efficiency", "you can divide the image into rows and distribute the bit ranges correctly for parallel workers"], "plan": ["Steganography: methods for hiding digital data", "Learning how to place hidden information in a digital image", "Placing data in a digital image using steganographic methods such as LSB", "Analysis of the volume and visual quality of the produced stego-image", "Evaluation of concealment capacity and efficiency of steganographic method"], "file": "03_Steganografiya_raqamli_malumotlarni_yashirish_usullari_Raqaml.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "pth", "title": "Steganography: methods of hiding digital data. Studying the process of embedding hidden information in a digital image. Embedding data into a digital image using a steganographic method such as LSB. Analyzing the size and visual quality of the resulting stego-image. Evaluating the hiding capacity and efficiency of a steganographic method", "lead": "Today is not theory — it is a hands-on hiding day. You will embed text in your own image (or a ready one), compare 1-, 2- and 3-bit LSB, scatter the data randomly with a key, download the stego image as PNG and measure MSE, PSNR, file size and capacity. You will also work out how the job is split among parallel workers.", "duration": "2 academic hours (80 minutes)", "goals": ["apply the structure of a digital image (pixel, channel, byte order) and bit operations (AND, OR, shift) to data hiding", "embed text into a pixel array and recover it using LSB and k-LSB methods with a length header", "implement embedding and extraction in a key-based pseudorandom order", "calculate the file size (BMP, PNG) and visual quality (MSE, PSNR) of a stego image", "evaluate hiding capacity (bits, bytes, bpp) and embedding efficiency", "split an image by rows and correctly distribute bit ranges among parallel workers"], "plan": ["Steganography: methods of hiding digital data", "Studying the process of embedding hidden data in a digital image", "Embedding data into a digital image with a steganographic method such as LSB", "Analysing the size and visual quality of the resulting stego image", "Evaluating the hiding capacity and efficiency of the steganographic method"], "file": "03_Steganografiya_raqamli_malumotlarni_yashirish_usullari_Raqaml.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,8 +642,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can use it to hide the structure of a digital image (pixel, channel, byte order) and bit operations (AND, OR, scroll).</li><li>With the LSB and k-LSB header methods, you can place text in a pixel array and reopen it</li><li>You can place and unlock in pseudo-random order based on the key</li><li>you can calculate the file size (BMP, PNG) and visual quality (MSE, PSNR) of a stego image</li><li>You can evaluate the storage capacity (bit, byte, bpp) and embedding efficiency</li><li>you can divide the image into rows and distribute the bit ranges correctly for parallel workers</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Steganography: methods for hiding digital data</li><li>Learning how to place hidden information in a digital image</li><li>Placing data in a digital image using steganographic methods such as LSB</li><li>Analysis of the volume and visual quality of the produced stego-image</li><li>Evaluation of concealment capacity and efficiency of steganographic method</li></ol></div></div><div class="pyto"><p>Three magic expressions are enough to work with LSB: <code>x &amp; 1</code> reading the smallest bit, <code>x &amp; 254</code> cleaning it, <code>(x &gt;&gt; k) &lt;&lt; k</code> The rest is order and calculation.</p></div></section>
-<div class="hook"><b class="q">Why do two PNG files that look the same have different sizes?</b><p>You've hidden 5 KB of text in the image The eye can't tell a difference, and the pixels have only changed by ±1. But the PNG file size has changed It increases dramatically, especially for smooth graphics and screenshots. Reason: The PNG compression algorithm likes regularity And bits encoded in LSB are irregular noise. Steganograph rule one: <b>It's easy to fool the eye, hard to do statistics.</b>So today we're going to measure that.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>apply the structure of a digital image (pixel, channel, byte order) and bit operations (AND, OR, shift) to data hiding</li><li>embed text into a pixel array and recover it using LSB and k-LSB methods with a length header</li><li>implement embedding and extraction in a key-based pseudorandom order</li><li>calculate the file size (BMP, PNG) and visual quality (MSE, PSNR) of a stego image</li><li>evaluate hiding capacity (bits, bytes, bpp) and embedding efficiency</li><li>split an image by rows and correctly distribute bit ranges among parallel workers</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Steganography: methods of hiding digital data</li><li>Studying the process of embedding hidden data in a digital image</li><li>Embedding data into a digital image with a steganographic method such as LSB</li><li>Analysing the size and visual quality of the resulting stego image</li><li>Evaluating the hiding capacity and efficiency of the steganographic method</li></ol></div></div><div class="pyto"><p>Three magic expressions are enough for working with LSB: <code>x &amp; 1</code> reads the least significant bit, <code>x &amp; 254</code> clears it, <code>(x &gt;&gt; k) &lt;&lt; k</code> clears the k lowest bits. The rest is ordering and arithmetic.</p></div></section>
+<div class="hook"><b class="q">Why do two PNG files that look identical have different sizes?</b><p>You hid 5 KB of text in a picture: the eye notices no difference, and pixels changed by only ±1. But the size of the PNG file changed, growing noticeably, especially for smooth graphics and screenshots. The reason: the PNG compression algorithm “loves” regularities, while the encrypted bits written into the LSBs are patternless noise. The steganographer’s first rule: <b>fooling the eye is easy, fooling statistics is hard</b>. Today we will measure this.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -661,24 +661,24 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Introduction and overview" data-sub="Topic 3.1">
-  <h2>Steganography: methods for hiding digital data</h2>
-  <p class="lead-p">In lesson 2, we've looked at the idea of steganography, LSB, DCT, and so on.</p>
-  <div class="table-wrap"><div class="cap">Table 3.1 Formulas for the operation</div>
+<section class="sec" data-toc="Introduction and theory" data-sub="Topic 3.1">
+  <h2>Steganography: methods of hiding digital data</h2>
+  <p class="lead-p">In Lecture 2 we looked at the idea of steganography and at LSB, DCT and other methods. In the practical class we focus on the spatial-domain LSB method: it is the simplest, has a large capacity, and every step can be followed “by eye”.</p>
+  <div class="table-wrap"><div class="cap">Table 3.1. Formulas for the practical class</div>
   <table><thead><tr><th>What?</th><th>Formula / expression</th><th>Example</th></tr></thead><tbody>
-    <tr><td>Write to LSB</td><td><code>y = (x &amp; 254) | b</code></td><td>154, where b=1 → 155</td></tr>
-    <tr><td>write to k-LSB</td><td><code>y = ((x &gt;&gt; k) &lt;&lt; k) | v</code>, 0 ≤ v &lt; 2 to the k</td><td>154, where k=2, v=3 → 155</td></tr>
-    <tr><td>Unlocking</td><td><code>b = y &amp; 1</code>, <code>v = y &amp; (2^k − 1)</code></td><td>155 &amp; 3 = 3</td></tr>
-    <tr><td>Capacity</td><td><code>W·H·kanallar·k</code> bit (minus header)</td><td>640×480, RGB, where k=1 → 921 600 bits = 115 200 bytes</td></tr>
-    <tr><td>The size of the BMP (24 bit)</td><td><code>54 + ((24·W + 31) // 32)·4 · H</code> byte</td><td>3×2 → 54 + 12·2 = 78</td></tr>
-    <tr><td>MSE and PSNR</td><td><code>MSE = Σ(x−y)²/n</code>; <code>PSNR = 10·log10(65025/MSE)</code></td><td>MSE = 0,5 → 51,14 dB is</td></tr>
+    <tr><td>LSB writing</td><td><code>y = (x &amp; 254) | b</code></td><td>154, b=1 → 155</td></tr>
+    <tr><td>k-LSB writing</td><td><code>y = ((x &gt;&gt; k) &lt;&lt; k) | v</code>, 0 ≤ v &lt; 2^k</td><td>154, k=2, v=3 → 155</td></tr>
+    <tr><td>Extraction</td><td><code>b = y &amp; 1</code>, <code>v = y &amp; (2^k − 1)</code></td><td>155 &amp; 3 = 3</td></tr>
+    <tr><td>Capacity</td><td><code>W·H·channels·k</code> bits (minus the header)</td><td>640×480, RGB, k=1 → 921,600 bits = 115,200 bytes</td></tr>
+    <tr><td>BMP (24-bit) size</td><td><code>54 + ((24·W + 31) // 32)·4 · H</code> bytes</td><td>3×2 → 54 + 12·2 = 78</td></tr>
+    <tr><td>MSE, PSNR</td><td><code>MSE = Σ(x−y)²/n</code>; <code>PSNR = 10·log10(65025/MSE)</code></td><td>MSE = 0.5 → 51.14 dB</td></tr>
   </tbody></table></div>
-  <div class="table-wrap"><div class="cap">Table 3.2 Container formats and LSBs</div>
-  <table><thead><tr><th>Format</th><th>Compression</th><th>Is it good for LGBTQ?</th></tr></thead><tbody>
-    <tr><td>BMP</td><td>uncompressed</td><td>yes; file size does not change</td></tr>
-    <tr><td>PNG</td><td>without loss (DEFLATE)</td><td>yes; but the volume usually increases</td></tr>
-    <tr><td>JPEG</td><td>lossless (DCT + quantized)</td><td>no LSB is lost in re-saving (DCT methods required)</td></tr>
-    <tr><td>GIF</td><td>palette (≤ 256 colors) or</td><td>Changing the pixel index can drastically change the color You need to sort the palette</td></tr>
+  <div class="table-wrap"><div class="cap">Table 3.2. Container formats and LSB</div>
+  <table><thead><tr><th>Format</th><th>Compression</th><th>Suitable for LSB?</th></tr></thead><tbody>
+    <tr><td>BMP</td><td>uncompressed</td><td>yes; the file size does not change</td></tr>
+    <tr><td>PNG</td><td>lossless (DEFLATE)</td><td>yes; but the size usually grows</td></tr>
+    <tr><td>JPEG</td><td>lossy (DCT + quantization)</td><td>no: the LSBs are lost on re-saving (DCT methods are needed)</td></tr>
+    <tr><td>GIF</td><td>palette (≤ 256 colours)</td><td>changing a pixel index can change the colour drastically: the palette must be sorted</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"<code>201 &amp; 1</code> ning qiymati 1.","a":true,"e":"201 is an odd number LSB 1."},
@@ -688,33 +688,33 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Location process" data-sub="Topic 3.2">
-  <h2>Learning how to place hidden information in a digital image</h2>
-  <p class="lead-p">An array of one-dimensional bytes in image memory: row-major, R, G, B per pixel (A again on canvas). Location is the process of moving along this array and replacing small bits of selected bytes with message bits.</p>
+<section class="sec" data-toc="The embedding process" data-sub="Topic 3.2">
+  <h2>Studying the process of embedding hidden data in a digital image</h2>
+  <p class="lead-p">In memory an image is a one-dimensional byte array: row by row (row-major), with R, G, B in each pixel (plus A on a canvas). Embedding means walking through this array and replacing the low bits of the selected bytes with message bits.</p>
   <figure class="fig">
-    <svg viewBox="0 0 700 170" role="img" aria-label="Process of placing LSBs">
+    <svg viewBox="0 0 700 170" role="img" aria-label="The LSB embedding process">
       <g font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">
-        <rect x="10" y="20" width="120" height="50" rx="10" fill="rgba(251,113,133,.12)" stroke="#FB7185"/><text x="70" y="42" fill="#FB7185">The message is "Hi"</text><text x="70" y="60" fill="#A6C3BA" font-size="10">UTF-8 bytes</text>
-        <rect x="165" y="20" width="150" height="50" rx="10" fill="rgba(251,191,36,.12)" stroke="#FBBF24"/><text x="240" y="42" fill="#FBBF24">bit stream</text><text x="240" y="60" fill="#A6C3BA" font-size="10">the title + 01001000 01101001</text>
-        <rect x="350" y="20" width="150" height="50" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="425" y="42" fill="#38BDF8">pozitsiyalar</text><text x="425" y="60" fill="#A6C3BA" font-size="10">sequential or key</text>
-        <rect x="535" y="20" width="155" height="50" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="612" y="42" fill="#22E3A0">(x) &amp; 254); and</text><text x="612" y="60" fill="#A6C3BA" font-size="10">per byte</text>
+        <rect x="10" y="20" width="120" height="50" rx="10" fill="rgba(251,113,133,.12)" stroke="#FB7185"/><text x="70" y="42" fill="#FB7185">Message "Hi"</text><text x="70" y="60" fill="#A6C3BA" font-size="10">UTF-8 bytes</text>
+        <rect x="165" y="20" width="150" height="50" rx="10" fill="rgba(251,191,36,.12)" stroke="#FBBF24"/><text x="240" y="42" fill="#FBBF24">bit stream</text><text x="240" y="60" fill="#A6C3BA" font-size="10">header + 01001000 01101001</text>
+        <rect x="350" y="20" width="150" height="50" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="425" y="42" fill="#38BDF8">pozitsiyalar</text><text x="425" y="60" fill="#A6C3BA" font-size="10">sequential or keyed</text>
+        <rect x="535" y="20" width="155" height="50" rx="10" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="612" y="42" fill="#22E3A0">(x &amp; 254) | b</text><text x="612" y="60" fill="#A6C3BA" font-size="10">for each byte</text>
         <g stroke="#6B8880" stroke-width="2"><line x1="130" y1="45" x2="165" y2="45"/><line x1="315" y1="45" x2="350" y2="45"/><line x1="500" y1="45" x2="535" y2="45"/></g>
         <g font-size="12"><text x="120" y="118" fill="#E6F4EF">R=154</text><text x="120" y="138" fill="#A6C3BA">1001101<tspan fill="#FB7185">0</tspan></text>
         <text x="250" y="118" fill="#E6F4EF">G=87</text><text x="250" y="138" fill="#A6C3BA">0101011<tspan fill="#FB7185">1</tspan></text>
         <text x="380" y="118" fill="#E6F4EF">B=200</text><text x="380" y="138" fill="#A6C3BA">1100100<tspan fill="#FB7185">0</tspan></text>
-        <text x="560" y="118" fill="#22E3A0">bit 0,1,0 → 154, 87, 200 is the</text><text x="560" y="138" fill="#A6C3BA">(in this case, none of them have changed!)</text></g>
+        <text x="560" y="118" fill="#22E3A0">bits 0,1,0 → 154, 87, 200</text><text x="560" y="138" fill="#A6C3BA">(in this case none of them changed!)</text></g>
       </g>
     </svg>
-    <figcaption><b>Figure 3.1 is shown below.</b> Replace message → bits → positions → LSBs. In a random message, about half of the bytes remain unchanged</figcaption>
+    <figcaption><b>Figure 3.1.</b> Message → bits → positions → LSB replacement. For a random message about half of the bytes stay unchanged</figcaption>
   </figure>
 
-  <h3>Sample assignment: Place one byte</h3>
+  <h3>Worked task. Embedding into a single byte</h3>
   <ol class="steps">
-    <li><div class="st-title">Convert the icon to bits</div><p><code>format(ord("H"), "08b")</code> → <code>01001000</code>. The receiver of the MSB first must also read in this order.</p></li>
-    <li><div class="st-title">Write each bit as one byte</div><p>You need 8 bytes (≈ 2.7 pixels) for 8 bits.</p></li>
-    <li><div class="st-title">Count changes</div><p>If the byte LSB is already equal to a bit, the value doesn't change.</p></li>
+    <li><div class="st-title">Convert the character to bits</div><p><code>format(ord("H"), "08b")</code> → <code>01001000</code>. The most significant bit comes first (MSB first), and the receiver must read in the same order.</p></li>
+    <li><div class="st-title">Write each bit into one byte</div><p>8 bits need 8 bytes (≈ 2.7 pixels).</p></li>
+    <li><div class="st-title">Count the changes</div><p>If a byte’s LSB already equals the bit, the value does not change. On average half of them change.</p></li>
   </ol>
-  <div class="w-trace" data-title="Place the letter H into 8 bytes">
+  <div class="w-trace" data-title="Embedding the letter H into 8 bytes">
   <script type="text/plain" class="kod">
 baytlar = [154, 87, 200, 33, 64, 129, 250, 18]
 bitlar = format(ord("H"), "08b")
@@ -734,7 +734,7 @@ print(baytlar, "o'zgardi:", ozgardi)
    {"t":"2-LSB","task":"<p>x = 154 (10011010), k = 2, v = 1 (01): <code>((154 &gt;&gt; 2) &lt;&lt; 2) | 1</code></p>","predict":{"q":"Natija?","o":["153","155","154","157"],"a":0},"result":"153","why":"154 &gt;&gt; 2 = 38, 38 &lt;&lt; 2 = 152, 152 | 1 = 153. Farq −1, lekin k = 2 da farq ±3 gacha bo‘lishi mumkin."}]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="1 . Bit actions" data-desc="In the first row, subtract x -> y (xxxxxxxx -> yyyyyy) for each of n, then n rows of x b (x 0..255, b 0 or 1). &amp; 254) b; the binary form is 8-digit." data-stdin="3\n154 1\n87 1\n255 0">
+  <div class="w-py" id="py-1" data-title="1. Bit operations" data-desc="The first line holds n, followed by n lines “x b” (x from 0..255, b is 0 or 1). For each one print “x -> y (xxxxxxxx -> yyyyyyyy)”, where y = (x &amp; 254) | b; the binary form has 8 digits. At the end print “O‘zgardi: k/n”." data-stdin="3\n154 1\n87 1\n255 0">
   <script type="text/plain" class="kod">
 n = int(input())
   </script>
@@ -752,9 +752,9 @@ print(f"O‘zgardi: {ozg}/{n}")
   </script></div>
 </section>
 
-<section class="sec" data-toc="Placement with LSB" data-sub="Topic 3.3">
-  <h2>Placing data in a digital image using steganographic methods such as LSB</h2>
-  <p class="lead-p">Now the process is complete: image → header + message → k-LSB → stego-image → download. In the lab, you can also use your own image: it doesn't go out of the browser, all calculations are done on this page.</p>
+<section class="sec" data-toc="LSB embedding" data-sub="Topic 3.3">
+  <h2>Embedding data into a digital image with a steganographic method such as LSB</h2>
+  <p class="lead-p">Now the full process: image → header + message → k-LSB → stego image → extraction. In the lab you can also use your own image: it never leaves the browser, all computation is done on this page.</p>
 
   <div class="card" id="a03-emb">
     <style>
@@ -774,25 +774,25 @@ print(f"O‘zgardi: {ozg}/{n}")
     </style>
     <h4 style="margin-top:0">:ik-rasm: Stego workshop</h4>
     <div class="a03-cvs">
-      <div><div class="a03-lb">The original container</div><canvas class="a03-cv a03-c1" width="300" height="190"></canvas></div>
+      <div><div class="a03-lb">ORIGINAL COVER</div><canvas class="a03-cv a03-c1" width="300" height="190"></canvas></div>
       <div><div class="a03-lb a03-l2">STEGO</div><canvas class="a03-cv a03-c2" width="300" height="190"></canvas></div>
     </div>
     <div class="a03-ctl">
       <label>Your own image (optional)<input type="file" class="a03-file" accept="image/*"></label>
-      <label>Number of bits<select class="a03-k"><option value="1">LB 1</option><option value="2">2nd LB</option><option value="3">LB 3 to</option></select></label>
-      <label>Order<select class="a03-mode"><option value="seq">sequential</option><option value="key">random key</option></select></label>
+      <label>Number of bits k<select class="a03-k"><option value="1">1-LSB</option><option value="2">2-LSB</option><option value="3">3-LSB</option></select></label>
+      <label>Procedure<select class="a03-mode"><option value="seq">sequential</option><option value="key">keyed random</option></select></label>
       <label>Key (password)<input type="text" class="a03-key" value="andijon2026" spellcheck="false"></label>
       <label>Parallel workers<select class="a03-p"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
-      <label>Right window<select class="a03-view"><option value="stego">stego image</option><option value="diff">difference (enhanced)</option><option value="lsb">LSB flatness</option></select></label>
+      <label>In the right pane<select class="a03-view"><option value="stego">stego image</option><option value="diff">difference (amplified)</option><option value="lsb">LSB plane</option></select></label>
     </div>
-    <label style="display:block;margin-top:8px">Hide the message<textarea class="a03-msg" spellcheck="false">Cybersecurity is a team effort.</textarea></label>
+    <label style="display:block;margin-top:8px">Secret message<textarea class="a03-msg" spellcheck="false">Cybersecurity is teamwork. SOC duty shift: 21:00–09:00.</textarea></label>
     <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
       <button type="button" class="btn sm primary a03-go">:ik-qulf: Hide</button>
       <button type="button" class="btn sm a03-ex">:ik-qulf-ochiq: Extract</button>
       <button type="button" class="btn sm a03-dl">:ik-saqlash: Download stego PNG</button>
     </div>
-    <div class="a03-st" aria-live="polite">Write the message and click Hide.</div>
-    <div class="table-wrap"><table class="a03-lupa"><thead><tr><th>#</th><th>pozitsiya</th><th>channel</th><th>before</th><th>after</th><th>bitlar</th></tr></thead><tbody><tr><td colspan="6">Pixel magnifier: shows the first 6 positions after hiding</td></tr></tbody></table></div>
+    <div class="a03-st" aria-live="polite">Write a message and press “Hide”.</div>
+    <div class="table-wrap"><table class="a03-lupa"><thead><tr><th>#</th><th>pozitsiya</th><th>channel</th><th>before</th><th>after</th><th>bitlar</th></tr></thead><tbody><tr><td colspan="6">Pixel magnifier: after hiding, the first 6 positions are shown</td></tr></tbody></table></div>
   </div>
   <script>
   (function(){
@@ -887,11 +887,11 @@ print(f"O‘zgardi: {ozg}/{n}")
     genCover();
   })();
   </script>
-  <div class="callout tip"><span class="ct">Tasks of the laboratory</span><p><b>1)</b> k = 1, sequence: hide, LSB select plane Shows the noise line in the upper rows. <b>2)</b> Change the order to quality so that the trace is spread over the entire image. <b>3)</b> With the wrong key, Remove will corrupt the header. <b>4)</b> Write the size of PSNR and PNG at k = 3. <b>5)</b> Download Stego PNG, send it to Telegram as a picture and download again: will the message open after you compress it? (What if sent as a file?)</p></div>
+  <div class="callout tip"><span class="ct">Lab tasks</span><p><b>1)</b> k = 1, sequential: hide, then select “LSB plane”; a noise stripe appears in the top rows. <b>2)</b> Change the order to “keyed”: the trace spreads over the whole image. <b>3)</b> Press “Extract” with a wrong key: the header gets garbled. <b>4)</b> With k = 3, note down the PSNR and the PNG size. <b>5)</b> Download the stego PNG, send it to Telegram as a “photo” and download it again: can the message still be extracted after compression? (And if it is sent as a file?)</p></div>
 
-  <div class="callout note"><span class="ct">Parallels</span><p>Workers in the simulator <b>to the horizontal poles</b> Each worker will be assigned to his / her work area in a sequential order . <b>the bit range</b> If the polygon has rows r0...r1, its bits are <code>[r₀·W·3·k, r₁·W·3·k)</code>. Due to the non-crossing of poles , workers are not allowed to enter a common mass <b>unlocked</b> In the lock-free case, one worker's bits are transferred to the whole picture: work is distributed by permutation and records don't intersect anyway because permutation is a one-value matching.</p></div>
+  <div class="callout note"><span class="ct">Parallel embedding</span><p>The workers in the simulator split the image into <b>horizontal stripes</b>. In sequential order each worker must know the <b>bit range</b> that falls on its stripe: if a stripe occupies rows r₀…r₁, its bits are <code>[r₀·W·3·k, r₁·W·3·k)</code>. Since the stripes do not overlap, the workers write into the shared array <b>without locks</b> (lock-free), so there is no race condition. In keyed order, however, one worker’s bits are scattered over the whole image: the work is divided along the permutation, and the writes still do not collide, because a permutation is a one-to-one mapping.</p></div>
 
-  <div class="w-py" id="py-2" data-title="2 . Placement of headline LSB" data-desc="Line 1 is pixel bytes (with a probel), line 2 is an ASCII message. First, the 8-bit-long header (number of message bytes), then the message bits (large bit first) are written to the LSBs of consecutive bytes. Remove stego bytes with a probel. If capacity is insufficient Not enough capacity" data-stdin="154 87 200 33 64 129 250 18 77 91 140 42 199 3 66 120\nA">
+  <div class="w-py" id="py-2" data-title="2. LSB embedding with a header" data-desc="Line 1 holds the pixel bytes (space-separated), line 2 an ASCII message. First an 8-bit length header (the number of message bytes), then the message bits (most significant bit first) are written into the LSBs of consecutive bytes. Print the stego bytes separated by spaces. If the capacity is insufficient, print “Sig‘im yetarli emas”." data-stdin="154 87 200 33 64 129 250 18 77 91 140 42 199 3 66 120\nA">
   <script type="text/plain" class="kod">
 px = list(map(int, input().split()))
 xabar = input()
@@ -909,7 +909,7 @@ else:
     print(" ".join(map(str, px)))
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="3 . Location of k-LSB" data-desc="Line 1 is k (1..4), line 2 is the pixel bytes, and line 3 is a row of bits (0/1, multiplied by length k). The bits are grouped into groups of k, each group being written in sequence to k sub-bits: y = ((x &gt;&gt; (c) the &lt;&lt; k) v. Stego bytes, and then in the next row, subtract maximum difference: d." data-stdin="2\n154 87 200 33\n11010010">
+  <div class="w-py" id="py-3" data-title="3. k-LSB embedding" data-desc="Line 1 holds k (1..4), line 2 the pixel bytes, line 3 a bit string (0/1, its length is a multiple of k). The bits are grouped k at a time and each group is written into the k lowest bits of the next byte: y = ((x &gt;&gt; k) &lt;&lt; k) | v. Print the stego bytes and, on the next line, “Maksimal farq: d”." data-stdin="2\n154 87 200 33\n11010010">
   <script type="text/plain" class="kod">
 k = int(input())
 px = list(map(int, input().split()))
@@ -928,7 +928,7 @@ print(" ".join(map(str, px)))
 print("Maksimal farq:", max(abs(a - b) for a, b in zip(asl, px)))
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="4. bit ranges for parallel workers" data-desc="Input: W H k P B image width, height, k, number of workers and total bits to be written (with a caption). Rows are divided by blocks (subject, residual first workers +1). For each worker: worker i: rows a-b, bits x-y (n) where x-y is the index bit that falls on its bandwidth and smaller than B; if it does not fall on it worker i rows a-b, no work." data-stdin="100 10 1 4 2000">
+  <div class="w-py" id="py-4" data-title="4. Bit ranges for parallel workers" data-desc="Input: W H k P B, that is, image width, height, k, number of workers and total number of bits to write (header included). Rows are divided into blocks (divmod, the first workers get +1 from the remainder). For each worker print “ishchi i: qatorlar a-b, bitlar x-y (n ta)”, where x-y are the bit indices that fall on its stripe and are less than B; if no bits fall on it, print “ishchi i: qatorlar a-b, ish yo‘q”." data-stdin="100 10 1 4 2000">
   <script type="text/plain" class="kod">
 W, H, k, P, B = map(int, input().split())
   </script>
@@ -950,17 +950,17 @@ for i in range(P):
   </script></div>
 </section>
 
-<section class="sec" data-toc="Volume and visual quality" data-sub="Topic 3.4">
-  <h2>Analysis of the volume and visual quality of the produced stego-image</h2>
-  <p class="lead-p">Two questions: has the file size changed (which is questionable?) and how much quality has been degraded?</p>
+<section class="sec" data-toc="Size and visual quality" data-sub="Topic 3.4">
+  <h2>Analysing the size and visual quality of the resulting stego image</h2>
+  <p class="lead-p">Two questions: did the file size change (does it arouse suspicion?) and how badly was the quality damaged? The format answers the first; MSE, PSNR and SSIM answer the second.</p>
 
   <h3>File size</h3>
   <ul>
-    <li><b>BMP</b>: volume depends only on the size 54 bytes header + rows (each row is filled in multiples of 4 bytes). LSB entry does not change the volume.</li>
-    <li><b>PNG</b>: DEFLATE compression summarizes the rules. Random bits in LSB are not compressed increases size: more in smooth graphics and screenshots, less in noisy photos (whose LSBs are already close to noise). Hide a large message in the workspace and measure it. For steganalytic this is also a sign: the file is too big for such an image</li>
-    <li><b>JPEG</b>to re-save the message.</li>
+    <li><b>BMP</b>: the size depends only on the dimensions: a 54-byte header + the rows (each row padded to a multiple of 4 bytes). LSB writing does not change the size.</li>
+    <li><b>PNG</b>: DEFLATE compression compacts regularities. Random bits in the LSBs do not compress, so the size grows: a lot for smooth graphics and screenshots, little for a noisy photograph (its LSBs are already close to noise). Hide a large message in the workshop and measure it. For a steganalyst this is a clue too: “the file is far too large for such a picture”.</li>
+    <li>Re-saving as <b>JPEG</b> destroys the message.</li>
   </ul>
-  <div class="w-py" id="py-5" data-title="5.Volume and capacity of BMP" data-desc="Input: W H (24 bit BMP). Output: Row: r byte (with padding), File: s byte (54 + r·H), Volume (1-LSB): c byte (W·H·3 // 8), Ratio: p% (volume / file · 100, 1 room)." data-stdin="3 2">
+  <div class="w-py" id="py-5" data-title="5. BMP size and capacity" data-desc="Input: W H (24-bit BMP). Output: “Qator: r bayt” (including padding), “Fayl: s bayt” (54 + r·H), “Sig‘im (1-LSB): c bayt” (W·H·3 // 8), “Nisbat: p%” (capacity / file · 100, 1 decimal place)." data-stdin="3 2">
   <script type="text/plain" class="kod">
 W, H = map(int, input().split())
   </script>
@@ -977,15 +977,15 @@ print(f"Nisbat: {c / s * 100:.1f}%")
   </script></div>
 
   <h3>Visual quality: MSE and PSNR</h3>
-  <div class="table-wrap"><div class="cap">Table 3.3 k-LSB, fully random load: expected failure</div>
-  <table><thead><tr><th>k</th><th>Capacity (bpp, RGB)</th><th>Expected MSE = (4^k − 1) / 6</th><th>PSNR</th><th>With the eyes</th></tr></thead><tbody>
-    <tr><td>1</td><td>3</td><td>0,5</td><td>≈ 51.1 dB and</td><td>imperceptible</td></tr>
-    <tr><td>2</td><td>6</td><td>2,5</td><td>≈ 44.2 dB and</td><td>imperceptible</td></tr>
-    <tr><td>3</td><td>9</td><td>10,5</td><td>≈ 37.9 dB and</td><td>Noise in slippery areas</td></tr>
-    <tr><td>4</td><td>12</td><td>42,5</td><td>≈ 31.9 dB and</td><td>clearly visible</td></tr>
+  <div class="table-wrap"><div class="cap">Table 3.3. k-LSB with a fully random payload: expected distortion</div>
+  <table><thead><tr><th>k</th><th>Capacity (bpp, RGB)</th><th>Expected MSE = (4^k − 1)/6</th><th>PSNR</th><th>To the eye</th></tr></thead><tbody>
+    <tr><td>1</td><td>3</td><td>0,5</td><td>≈ 51.1 dB</td><td>imperceptible</td></tr>
+    <tr><td>2</td><td>6</td><td>2,5</td><td>≈ 44.2 dB</td><td>imperceptible</td></tr>
+    <tr><td>3</td><td>9</td><td>10,5</td><td>≈ 37.9 dB</td><td>noise noticeable in smooth areas</td></tr>
+    <tr><td>4</td><td>12</td><td>42,5</td><td>≈ 31.9 dB</td><td>clearly visible</td></tr>
   </tbody></table></div>
-  <p>(Formula: The mean squared of the difference is 2·(4^k − 1) / 12 when the old and new k-bit parts are independently and evenly distributed.) PSNR is an average; SSIM gives a more human-readable estimate, taking into account structure, lighting, and contrast.</p>
-  <div class="w-py" id="py-6" data-title="6 . MSE and PSNR" data-desc="Line 1 is the original bytes, line 2 is the stego bytes (of equal length). Subtract MSE = x.xxxx (4 digits) and PSNR = y.yy dB (2 digits); if MSE = 0, subtract PSNR = infinite" data-stdin="154 87 200 33\n155 87 201 32">
+  <p>(Formula: if the old and new k-bit parts are independent and uniformly distributed, the mean square of their difference is 2·(4^k − 1)/12.) PSNR is an average measure, while SSIM takes structure, luminance and contrast into account and gives an estimate closer to human perception.</p>
+  <div class="w-py" id="py-6" data-title="6. MSE and PSNR" data-desc="Line 1 holds the original bytes, line 2 the stego bytes (same length). Print “MSE = x.xxxx” (4 decimal places) and “PSNR = y.yy dB” (2 decimal places); if MSE = 0, print “PSNR = cheksiz”." data-stdin="154 87 200 33\n155 87 201 32">
   <script type="text/plain" class="kod">
 import math
 a = list(map(int, input().split()))
@@ -1005,20 +1005,20 @@ else:
   </script></div>
 </section>
 
-<section class="sec" data-toc="Capacity and efficiency" data-sub="Subject 3.5">
-  <h2>Evaluation of concealment capacity and efficiency of steganographic method</h2>
-  <p class="lead-p">Effectiveness in two senses: <b>capacity efficiency</b> (how many bits it holds) and <b>efficiency of concealment</b> The second is more important for security: the fewer changes, the weaker the statistical trail.</p>
-  <div class="table-wrap"><div class="cap">Table 3.4 - Indicators of the assessment</div>
-  <table><thead><tr><th>Indicator</th><th>Formula</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Raw capacity</td><td><code>W·H·C·k</code> bit byte</td><td>C number of channels</td></tr>
-    <tr><td>Useful capacity</td><td>raw - header (32 bits)</td><td>in bytes: ·/8</td></tr>
-    <tr><td>Relative load</td><td>hidden / raw capacity</td><td>Hold down for safety (the law of the square root of n)</td></tr>
-    <tr><td>bpp</td><td>hidden bits and pixels</td><td>In studies , the load is given as</td></tr>
-    <tr><td>Efficiency of concealment e</td><td>hidden bit / changed byte</td><td>LSB ≈ 2; higher with matrix encoding (F5, Hamming)</td></tr>
+<section class="sec" data-toc="Capacity and efficiency" data-sub="Topic 3.5">
+  <h2>Evaluating the hiding capacity and efficiency of the steganographic method</h2>
+  <p class="lead-p">“Efficiency” has two meanings: <b>capacity efficiency</b> (how many bits fit) and <b>embedding efficiency</b>, meaning how many bits are hidden per single change. The second matters more for security: the fewer the changes, the weaker the statistical trace.</p>
+  <div class="table-wrap"><div class="cap">Table 3.4. Evaluation metrics</div>
+  <table><thead><tr><th>Characteristic</th><th>Formula</th><th>Note</th></tr></thead><tbody>
+    <tr><td>Raw capacity</td><td><code>W·H·C·k</code> bit byte</td><td>C is the number of channels</td></tr>
+    <tr><td>Usable capacity</td><td>raw − header (32 bits)</td><td>in bytes: ⌊·/8⌋</td></tr>
+    <tr><td>Relative payload</td><td>hidden / raw capacity</td><td>keep it low for security (the √n law)</td></tr>
+    <tr><td>bpp</td><td>hidden bits / pixels</td><td>this is how payload is stated in research</td></tr>
+    <tr><td>Embedding efficiency e</td><td>hidden bits / changed bytes</td><td>LSB ≈ 2; higher with matrix encoding (F5, Hamming)</td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">The idea of matrix coding</span><p>In the Hamming (7,4) code-based method, 7 LSBs receive a 3-bit message with at most <b>1 unit</b> The capacity is reduced, but the efficiency increases and it's harder to detect F5 algorithm uses this idea.</p></div>
+  <div class="callout info"><span class="ct">The idea of matrix encoding</span><p>In a method based on the Hamming (7,4) code, 3 message bits are written into 7 LSBs, and at most <b>1</b> byte changes (sometimes none). Capacity decreases, but efficiency rises and detection becomes harder; the F5 algorithm uses this idea.</p></div>
 
-  <div class="w-py" id="py-7" data-title="7 . Sigma Calculator" data-desc="Input: W H C k L size, channels, number of bits, message length (bytes). Header is 32 bits. Output: Raw capacity: X bit, Useful: Y byte, Load: Z% ((32+8L) /X·100, 2 chambers), bpp: V (3 chambers) and Readable or not readable." data-stdin="300 190 3 1 64">
+  <div class="w-py" id="py-7" data-title="7. Capacity calculator" data-desc="Input: W H C k L: dimensions, channels, number of bits, message length (bytes). The header is 32 bits. Output: “Xom sig‘im: X bit”, “Foydali: Y bayt”, “Yuklama: Z%” ((32+8L)/X·100, 2 decimal places), “bpp: V” (3 decimal places) and “Sig‘adi” or “Sig‘maydi”." data-stdin="300 190 3 1 64">
   <script type="text/plain" class="kod">
 W, H, C, k, L = map(int, input().split())
   </script>
@@ -1035,7 +1035,7 @@ print(f"bpp: {kerak / (W * H):.3f}")
 print("Sig‘adi" if kerak <= xom else "Sig‘maydi")
   </script></div>
 
-  <div class="w-py" id="py-8" data-title="8 . Efficiency of concealment" data-desc="Line 1 is the original bytes, line 2 is the stego bytes, and line 3 is the number of hidden bits in m. Calculate d as the number of changed bytes Changed: d, Effectiveness: e (m/d, 2 cells; if d = 0, then infinite)." data-stdin="154 87 200 33 64 129 250 18\n155 87 200 32 65 129 250 18\n8">
+  <div class="w-py" id="py-8" data-title="8. Embedding efficiency" data-desc="Line 1 holds the original bytes, line 2 the stego bytes, line 3 the number of hidden bits m. Count the number of changed bytes d and print “O‘zgargan: d” and “Samaradorlik: e” (m/d, 2 decimal places; if d = 0, “cheksiz”)." data-stdin="154 87 200 33 64 129 250 18\n155 87 200 32 65 129 250 18\n8">
   <script type="text/plain" class="kod">
 a = list(map(int, input().split()))
 b = list(map(int, input().split()))
@@ -1051,8 +1051,8 @@ print("O‘zgargan:", d)
 print("Samaradorlik:", f"{m / d:.2f}" if d else "cheksiz")
   </script></div>
 
-  <h3>On your computer: place parallel streams</h3>
-  <p>The following code (use it on your computer) divides the image bytes into tiles, <code>ThreadPoolExecutor</code> In flows, it writes LSB. There is no need for a lock because the poles do not intersect. Note: Because of GIL in CPython, pure Python cycles are not accelerated in flows for true acceleration <code>ProcessPoolExecutor</code> or NumPy's vector operations (there is also a GIL-free experimental suite from Python 3.13). It is an open laboratory for the topic of flows and synchronization in independent work.</p>
+  <h3>On your computer: parallel embedding with threads</h3>
+  <p>The code below (run it on your own computer) splits the image bytes into stripes and writes the LSBs in <code>ThreadPoolExecutor</code> threads. Since the stripes do not overlap, no lock is needed. Note: in CPython, because of the GIL, pure Python loops do not speed up with threads; for real speed-up use <code>ProcessPoolExecutor</code> or NumPy’s vector operations (since Python 3.13 there is also an experimental free-threaded build without the GIL). This is a ready-made lab for the independent study topic “threads and synchronization”.</p>
   <pre class="code"><span class="code-cap">parallel_lsb.py</span><span class="tk">from</span> concurrent.futures <span class="tk">import</span> ThreadPoolExecutor
 
 <span class="tk">def</span> <span class="tb">ishchi</span>(baytlar, bitlar, a, b):           <span class="tc"># [a, b) — shu ishchining pozitsiyalari</span>
@@ -1072,21 +1072,21 @@ print("Samaradorlik:", f"{m / d:.2f}" if d else "cheksiz")
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td><code>x | b</code> (without pre-cleaning)</td><td>LSB remains 1 when b = 0</td><td><code>(x &amp; 254) | b</code></td></tr>
-    <tr><td>The bit sequence is different at the sender and receiver</td><td>Defective characters like ¤Ñ€</td><td>agreed order: first major bit</td></tr>
-    <tr><td>Hide without header length</td><td>the receiver doesn ' t know where to stop</td><td>32-bit length or an endpoint</td></tr>
-    <tr><td>Write to Canvas alpha channel</td><td>the browser can change color in transparent pixels (premultiplied alpha)</td><td>only R, G, B; leaving alpha 255</td></tr>
-    <tr><td>Send the stego image in JPEG or Messenger pictures</td><td>message will disappear</td><td>Send as PNG/BMP, file</td></tr>
-    <tr><td>Invalid bit range assignment to parallel workers</td><td>bits are written twice or omitted</td><td>polish → <code>[r₀·W·3·k, r₁·W·3·k)</code></td></tr>
+    <tr><td><code>x | b</code> (without clearing first)</td><td>if b = 0, an LSB of 1 stays 1</td><td><code>(x &amp; 254) | b</code></td></tr>
+    <tr><td>Different bit order in the sender and the receiver</td><td>garbled characters like “Ã¤Ñ€”</td><td>agreed order: most significant bit first</td></tr>
+    <tr><td>Hiding without a length header</td><td>the receiver does not know where to stop</td><td>a 32-bit length or an end marker</td></tr>
+    <tr><td>Writing into the canvas alpha channel</td><td>in transparent pixels the browser may alter the colour (premultiplied alpha)</td><td>only R, G, B; leave alpha at 255</td></tr>
+    <tr><td>Sending the stego image as JPEG or in a messenger’s “photo” mode</td><td>the message is lost</td><td>PNG/BMP, sent as a “file”</td></tr>
+    <tr><td>Giving parallel workers the wrong bit range</td><td>bits are written twice or skipped</td><td>stripe → <code>[r₀·W·3·k, r₁·W·3·k)</code></td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: unlock the LSB message with key</h3>
+    <h3>Boss level: recovering a keyed LSB message</h3>
     <p>You are given the stego bytes you captured and a key (an integer). The order of positions: <code>pos = list(range(n)); random.Random(kalit).shuffle(pos)</code>. The LSBs of the first 16 positions are the message length L (bytes, most significant bit first), the next 8·L positions are the UTF-8 message. Print the message. If 16 + 8·L &gt; n, print «Kalit noto‘g‘ri yoki xabar yo‘q». <span class="xp">+50 XP</span></p>
-    <div class="w-py" id="py-9" data-title="Unlocking the lock" data-stdin="2026\n55 164 225 214 36 84 50 146 214 135 140 186 117 220 73 44 144 27 232 118 130 175 214 217 20 199 134 88 205 224 78 171 46 101 26 25 27 187 158 23 116 195 74 128 205 26 155 77 214 132 147 160 78 109 78 193 77 215 136 94 25 126 235 162" data-rows="14">
+    <div class="w-py" id="py-9" data-title="Keyed extraction" data-stdin="2026\n55 164 225 214 36 84 50 146 214 135 140 186 117 220 73 44 144 27 232 118 130 175 214 217 20 199 134 88 205 224 78 171 46 101 26 25 27 187 158 23 116 195 74 128 205 26 155 77 214 132 147 160 78 109 78 193 77 215 136 94 25 126 235 162" data-rows="14">
     <script type="text/plain" class="kod">
 import random
 kalit = int(input())
@@ -1127,48 +1127,48 @@ else:
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>How is the color image stored in memory, and what bytes are written to the LSB?</summary><p>A row-by-row array of bytes, R, G, B per pixel (A again on the canvas). LSB is written to only R, G, B bytes, leaving alpha 255.</p></details>
-    <details class="qa"><summary>Why does the message have a full-length header in front of it?</summary><p>So that the receiver knows how many bits to read; otherwise, it is impossible to determine the end of the message.</p></details>
-    <details class="qa"><summary>Write write and read expressions in k-LSB.</summary><p>Write to: <code>((x &gt;&gt; k) &lt;&lt; k) | v</code>; read: <code>x &amp; (2^k − 1)</code>.</p></details>
-    <details class="qa"><summary>What's the advantage of a random key sequence?</summary><p>The message is sprayed across the image visual attack and sequential chi-square curve does not work; it's hard to find the correct order without a key.</p></details>
-    <details class="qa"><summary>How does the file size change after writing LSB in BMP and PNG formats?</summary><p>BMP is uncompressed; PNG typically grows because random LSB bits are not compressed.</p></details>
-    <details class="qa"><summary>What is an MSE and a PSNR, and what are the limitations of a PSNR?</summary><p>MSE = Σ(x−y)²/n, PSNR = 10·log10(255²/MSE). PSNR shows only the average distortion; it does not measure statistical detectability.</p></details>
-    <details class="qa"><summary>What is the efficiency of cloaking, and how can it be improved?</summary><p>Hidden bits / changed bytes. ≈2 in plain LSB; multiplied by matrix encoding (Hamming, F5).</p></details>
-    <details class="qa"><summary>How does a worker determine its bit range in parallel positioning?</summary><p>If the array is r0...r1, bits <code>[r₀·W·C·k, r₁·W·C·k)</code> and B (total bits).</p></details>
+    <details class="qa"><summary>How is a colour image stored in memory and into which bytes is LSB written?</summary><p>As a byte array, row by row, with R, G, B in each pixel (plus A on a canvas). LSB is written only into the R, G, B bytes; alpha is left at 255.</p></details>
+    <details class="qa"><summary>Why is a length header written before the message?</summary><p>So that the receiver knows how many bits to read; otherwise the end of the message cannot be determined.</p></details>
+    <details class="qa"><summary>Write the write and read expressions for k-LSB.</summary><p>Write: <code>((x &gt;&gt; k) &lt;&lt; k) | v</code>; read: <code>x &amp; (2^k − 1)</code>.</p></details>
+    <details class="qa"><summary>What is the advantage of keyed random order?</summary><p>The message is spread across the image: the visual attack and the sequential chi-square curve do not work, and the correct order is hard to find without the key.</p></details>
+    <details class="qa"><summary>How does the file size change after LSB writing in BMP and PNG formats?</summary><p>BMP: unchanged (uncompressed); PNG: usually grows, because random LSB bits do not compress.</p></details>
+    <details class="qa"><summary>How are MSE and PSNR calculated, and what is the limitation of PSNR?</summary><p>MSE = Σ(x−y)²/n, PSNR = 10·log10(255²/MSE). PSNR shows only the average distortion; it does not measure statistical detectability.</p></details>
+    <details class="qa"><summary>What is embedding efficiency and how can it be increased?</summary><p>Hidden bits / changed bytes. About 2 for plain LSB; it is increased by matrix encoding (Hamming, F5).</p></details>
+    <details class="qa"><summary>In parallel embedding, how does a worker determine its bit range?</summary><p>If the stripe is rows r₀…r₁, its bits are <code>[r₀·W·C·k, r₁·W·C·k)</code>, capped at B (the total number of bits).</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Threads, threads and how to manage them.</b> (6 hours)</p>
+  <p>Independent study topic from the course syllabus: <b>“Processes, threads and managing them. Synchronization methods”</b> (6 hours).</p>
   <ol class="num-list">
-    <li>In the Classroom <code>parallel_lsb.py</code> Create a program that writes an LSB to the drawing (with Pillow library): 1, 2, 4, 8 streams and 1, 2, 4, 8 processes<code>ProcessPoolExecutor</code>) to measure time.</li>
-    <li>Give the intersecting ranges and state of the race; then <code>threading.Lock</code> or correct the ranges by being straight. Explain the result.</li>
-    <li>Create custom stego-images, and provide capacity, PSNR, file size, and time in the table.</li>
+    <li>Based on the lesson’s <code>parallel_lsb.py</code>, write a program that writes LSBs into an image (using the Pillow library) and measure the time with 1, 2, 4, 8 threads and with 1, 2, 4, 8 processes (<code>ProcessPoolExecutor</code>).</li>
+    <li>Deliberately assign overlapping ranges to demonstrate a race condition; then fix it with <code>threading.Lock</code> or by splitting the ranges correctly (without overlap). Explain the result.</li>
+    <li>Create stego images for your variant and give capacity, PSNR, file size and time in a table.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["1-LSB, sequentially 512×512 images, 1/4/8 current","2-LSB, sequence, 1024×768 images, comparing flows and processes","1-LSB, kalitli tartib (random.Random), 4 jarayon","3-LSB, only blue channel, image 800×600","Gray image (1 channel), 1-LSB, comparing capacity with RGB","Hide a text file with AES encryption first and then 1-LSB","Hamming (7,4) matrix coding: comparison of efficiency with simple LSB","Writing the LSB adjustment method (± 1) and comparing PSNR with LSB replacement","Divide a large image into 16 tiles, processing each tile separately","Write 1-LSB to sample WAV audio files (wave module)","Send Stego PNG as a drawing and file in Telegram to check the result","Producer/Consumer model: one stream reads, N streams writes"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>The program will hide and open the message correctly</td><td>2</td></tr>
-    <tr><td>Flow/process measurements and race condition experience</td><td>1</td></tr>
-    <tr><td>Capacity, PSNR, file size table is correct</td><td>1</td></tr>
-    <tr><td>Conclusion (GIL, synchronization, security) is based on</td><td>1</td></tr>
+    <tr><td>The program hides and recovers the message correctly</td><td>2</td></tr>
+    <tr><td>Thread/process measurements and the race condition experiment</td><td>1</td></tr>
+    <tr><td>Table of capacity, PSNR and file size is correct</td><td>1</td></tr>
+    <tr><td>Conclusions (GIL, synchronization, security) are well supported</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Bit actions</b><code>x &amp; 1</code>, <code>(x &amp; 254) | b</code>, <code>((x &gt;&gt; k) &lt;&lt; k) | v</code>.</div>
-    <div><b>Title</b>Length (16/32 bits) denotes the message boundary.</div>
-    <div><b>The procedure</b>A sequence is easy, but the trace is collected; a key is traced.</div>
-    <div><b>Formatting</b>BMP does not change size; PNG increases; JPEG loses message.</div>
-    <div><b>Attribute</b>k = 1: ≈ 51 dB, k = 2: ≈ 44 dB, and k = 3: ≈ 38 dB.</div>
-    <div><b>The Sigma</b>W·H·C·k bit minus header; bpp and the relative load.</div>
-    <div><b>Efficiency</b>LSB ≈ 2 bits/switch; matrix coding is more common.</div>
-    <div><b>Parallels</b>The poles do not intersect → write without locking; the range is [r0·W·C·k, r1·W·C·K].</div>
+    <div><b>Bit operations</b><code>x &amp; 1</code>, <code>(x &amp; 254) | b</code>, <code>((x &gt;&gt; k) &lt;&lt; k) | v</code>.</div>
+    <div><b>Header</b>The length (16/32 bit) marks the message boundary.</div>
+    <div><b>Order</b>Sequential: easy, but the trace is concentrated; keyed: the trace is scattered.</div>
+    <div><b>Format</b>BMP: size unchanged; PNG: grows; JPEG: the message is lost.</div>
+    <div><b>Quality</b>k = 1: ≈ 51 dB, k = 2: ≈ 44 dB, k = 3: ≈ 38 dB.</div>
+    <div><b>Capacity</b>W·H·C·k bits minus the header; bpp and relative payload.</div>
+    <div><b>Efficiency</b>LSB ≈ 2 bits per change; matrix encoding gives more.</div>
+    <div><b>Parallel</b>Stripes do not overlap → lock-free writing; range [r₀·W·C·k, r₁·W·C·k).</div>
   </div>
 </section>
 <section class="final" id="natija">

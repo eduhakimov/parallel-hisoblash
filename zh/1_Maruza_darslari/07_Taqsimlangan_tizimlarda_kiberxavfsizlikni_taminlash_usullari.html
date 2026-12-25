@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "pth", "title": "分布式系统中保障网络安全的方法、服务水平协议（SLA）及其他网络安全规范性文件", "lead": "一个银行应用的背后是数十个微服务、多个数据中心和一家云服务商。它们通过不可信的网络相互通信，任何一个都可能随时故障。本讲你将学习如何保护分布式系统、如何证明消息在途中未被篡改、如何与服务商签订“应运行多长时间、出故障由谁负责”的协议（SLA），以及规范这些工作的法律和标准。", "duration": "2 个学时（80 分钟）", "goals": ["能够解释分布式系统特有的安全需求与问题（部分故障、不可信网络、巨大的攻击面、拜占庭故障）", "能够区分哈希、MAC（HMAC）和数字签名，并解释TLS/mTLS如何保证消息的机密性、完整性和防重放", "能够在模拟器中测试MITM攻击，并证明加密并不保证完整性", "能够列举SLA的类型和组成部分，并把可用性百分比换算成年停机时间以及RTO/RPO、MTTR指标", "能够计算复制（并联冗余）如何提高系统可用性", "能够区分《网络安全法》、ISO/IEC 27001、NIST CSF等规范性文件以及内部安全文件的层级"], "plan": ["分布式系统中的网络安全概念、安全需求与主要问题", "分布式系统中的安全通信，保证消息完整性与机密性的方法", "服务级别协议（SLA）及其类型、组成部分和在安全中的作用", "规范网络安全的标准、法律要求及其他网络安全文件"], "file": "07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "pth", "title": "分布式系统中保障网络安全的方法、服务水平协议（SLA）及其他网络安全规范性文件", "lead": "一个银行应用的背后是数十个微服务、多个数据中心和一家云服务商。它们通过不可信的网络相互通信，任何一个都可能随时故障。本讲你将学习如何保护分布式系统、如何证明消息在途中未被篡改、如何与服务商签订“应运行多长时间、出故障由谁负责”的协议（SLA），以及规范这些工作的法律和标准。", "duration": "2 个学时（80 分钟）", "goals": ["解释分布式系统特有的安全需求与问题（部分故障、不可信网络、巨大的攻击面、拜占庭故障）", "区分哈希、MAC（HMAC）和数字签名，并解释TLS/mTLS如何保证消息的机密性、完整性和防重放", "在模拟器中测试MITM攻击，并证明加密并不保证完整性", "列举SLA的类型和组成部分，并把可用性百分比换算成年停机时间以及RTO/RPO、MTTR指标", "计算复制（并联冗余）如何提高系统可用性", "区分《网络安全法》、ISO/IEC 27001、NIST CSF等规范性文件以及内部安全文件的层级"], "plan": ["分布式系统中的网络安全概念、安全需求与主要问题", "分布式系统中的安全通信，保证消息完整性与机密性的方法", "服务级别协议（SLA）及其类型、组成部分和在安全中的作用", "规范网络安全的标准、法律要求及其他网络安全文件"], "file": "07_Taqsimlangan_tizimlarda_kiberxavfsizlikni_taminlash_usullari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -642,13 +642,13 @@ code{color:var(--accent)}
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够解释分布式系统特有的安全需求与问题（部分故障、不可信网络、巨大的攻击面、拜占庭故障）</li><li>能够区分哈希、MAC（HMAC）和数字签名，并解释TLS/mTLS如何保证消息的机密性、完整性和防重放</li><li>能够在模拟器中测试MITM攻击，并证明加密并不保证完整性</li><li>能够列举SLA的类型和组成部分，并把可用性百分比换算成年停机时间以及RTO/RPO、MTTR指标</li><li>能够计算复制（并联冗余）如何提高系统可用性</li><li>能够区分《网络安全法》、ISO/IEC 27001、NIST CSF等规范性文件以及内部安全文件的层级</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>分布式系统中的网络安全概念、安全需求与主要问题</li><li>分布式系统中的安全通信，保证消息完整性与机密性的方法</li><li>服务级别协议（SLA）及其类型、组成部分和在安全中的作用</li><li>规范网络安全的标准、法律要求及其他网络安全文件</li></ol></div></div><div class="pyto"><p>分布式系统有两个黄金规则： <b>不信任网络</b> （每个消息都经过认证和完整性检查） 和 <b>用数字写出承诺</b> （SLA中的每个要求都是可量化的）.</p></div></section>
-<div class="hook"><b class="q">服务器运行率为99.9% 这是好还是坏？</b><p>表面上看起来很好，但99.9%的存在时间大约是 <b>8 小时 46 分钟</b> 假如黑色星期五的8个小时，或者如果客户数量下降了，网络服务提供商会在几个小时内通知谁呢？ 分布式系统安全不仅仅是加密：它还包括技术保护，可测量的协议和监管要求.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>解释分布式系统特有的安全需求与问题（部分故障、不可信网络、巨大的攻击面、拜占庭故障）</li><li>区分哈希、MAC（HMAC）和数字签名，并解释TLS/mTLS如何保证消息的机密性、完整性和防重放</li><li>在模拟器中测试MITM攻击，并证明加密并不保证完整性</li><li>列举SLA的类型和组成部分，并把可用性百分比换算成年停机时间以及RTO/RPO、MTTR指标</li><li>计算复制（并联冗余）如何提高系统可用性</li><li>区分《网络安全法》、ISO/IEC 27001、NIST CSF等规范性文件以及内部安全文件的层级</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>分布式系统中的网络安全概念、安全需求与主要问题</li><li>分布式系统中的安全通信，保证消息完整性与机密性的方法</li><li>服务级别协议（SLA）及其类型、组成部分和在安全中的作用</li><li>规范网络安全的标准、法律要求及其他网络安全文件</li></ol></div></div><div class="pyto"><p>分布式系统有两条黄金法则：<b>不要信任网络</b>（每条消息都要通过认证和完整性检查）和<b>用数字写下承诺</b>（SLA 中的每项要求都必须可度量）。</p></div></section>
+<div class="hook"><b class="q">“服务器 99.9% 的时间正常运行”——这是好还是坏？</b><p>乍一看很出色。但 99.9% 的可用性允许每年停机约<b>8小时46分钟</b>。如果这8小时正好赶上“黑色星期五”大促那天呢？或者那时客户数据库泄露了，服务商要在几小时内通知谁？分布式系统的安全不只是加密：它是技术防护、清晰可度量的协议和法律要求的结合。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <p class="lead-p">首先，请记住这个词的意思，然后点击查看.</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"Taqsimlangan tizim","d":"Tarmoq orqali xabar almashuvchi va foydalanuvchiga yagona tizim bo‘lib ko‘rinadigan mustaqil kompyuterlar (tugunlar) to‘plami."},
    {"t":"Nol ishonch (Zero Trust)","d":"Tarmoqdagi joylashuvi tufayli hech bir tugun yoki foydalanuvchiga avtomatik ishonilmaydi: har so‘rov alohida autentifikatsiya va avtorizatsiya qilinadi (NIST SP 800-207)."},
@@ -664,35 +664,35 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="问题与理解" data-sub="主题 7.1">
+<section class="sec" data-toc="概念与问题" data-sub="主题 7.1">
   <h2>分布式系统中的网络安全概念、安全需求与主要问题</h2>
-  <p class="lead-p">保护一个计算机就像保护一所房子，而保护一个分布式系统就像保护整个城市：街道 （网络） 是开放的，房屋 （区块链），其中一些总是在维修.</p>
+  <p class="lead-p">保护一台计算机就像看守一栋房子。而保护分布式系统就像守卫整座城市：街道（网络）是开放的，房屋（节点）很多，其中总有一部分在维修。</p>
 
-  <div class="callout def"><span class="ct">定义</span><p><strong>分布式系统中的网络安全</strong> 通过网络交互的节点，它们之间的通道，以及保护数据和管理流程不被侵犯隐私，完整性和存在性的技术，组织和法律措施. 它的特征是： <b>没有任何组件是完全可靠的</b> 和第 <b>一定可能的部分故障</b>.</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>分布式系统的网络安全</strong>是保护通过网络交互的节点、节点间的通信信道、数据和管理过程免遭机密性、完整性和可用性破坏的技术、组织与法律措施的总和。其特殊性在于<b>任何组件都不能完全信任</b>，并且存在<b>部分故障的持续可能</b>。</p></div>
 
   <h3>安全要求</h3>
-  <div class="table-wrap"><div class="cap">表7.1. 基本安全要求和分布式环境中的含量</div>
-  <table><thead><tr><th>要求</th><th>在分布式系统中的含义</th><th>通常的机制</th></tr></thead><tbody>
-    <tr><td>保密性（confidentiality）</td><td>消息在节点之间传输或存储时是隐蔽的</td><td>TLS 1.3，磁盘加密，KMS</td></tr>
-    <tr><td>完整性（integrity）</td><td>消息或副本在传输/保存时没有变化</td><td>HMAC，AEAD，数字签名，哈希链</td></tr>
-    <tr><td>Mavjudlik (availability)</td><td>尽管有些节点失效 ，服务仍然有效</td><td>复制，负载平衡和DDoS防护</td></tr>
-    <tr><td>身份认证</td><td>每个节点，服务和用户都是自己声称的主体</td><td>mTLS 证书，Kerberos，OAuth 2.0 / OIDC 代币</td></tr>
-    <tr><td>授权</td><td>检查每个请求的权限</td><td>RBAC/ABAC，政策引擎，最少的权利</td></tr>
-    <tr><td>问责和不排除</td><td>可以证明谁做了什么</td><td>集中式不可更改的审计日志，数字签名</td></tr>
+  <div class="table-wrap"><div class="cap">表7.1 主要安全要求及其在分布式环境中的含义</div>
+  <table><thead><tr><th>要求</th><th>在分布式系统中的含义</th><th>常用机制</th></tr></thead><tbody>
+    <tr><td>机密性（confidentiality）</td><td>消息在节点间传输和存储时都不被外人窥见</td><td>TLS 1.3、磁盘加密、KMS</td></tr>
+    <tr><td>完整性（integrity）</td><td>消息或副本在传输/存储过程中未被改动</td><td>HMAC、AEAD、数字签名、哈希链</td></tr>
+    <tr><td>Mavjudlik (availability)</td><td>即使部分节点失效，服务仍能运行</td><td>复制、负载均衡、DDoS 防护</td></tr>
+    <tr><td>身份认证</td><td>每个节点、服务和用户确实是其声称的主体</td><td>mTLS 证书、Kerberos、OAuth 2.0 / OIDC 令牌</td></tr>
+    <tr><td>授权</td><td>对每个请求单独检查权限</td><td>RBAC/ABAC、策略引擎、最小权限</td></tr>
+    <tr><td>可追责性与不可否认性</td><td>能够证明谁做了什么</td><td>集中式不可篡改的审计日志、数字签名</td></tr>
   </tbody></table></div>
 
   <h3>主要问题</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">:ik-tarmoq: 网络不可信</h4><p>描述性计算的误解 （Peter Deutsch等） 包括网络可靠和网络安全，而实际上数据包会丢失，延迟，被拦截或伪造.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-ogoh: 部分故障</h4><p>如果没有完整的响应，就无法确定它是否关闭了，减速了或网络断开了. 攻击者会利用这种不确定性 （例如，将节点盲）.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-aralash: 拜占庭故障</h4><p>破碎的节点不仅会停下来，还会向不同的节点说谎. 一个有n个节点的系统通常需要n ≥ 3f + 1才能承受每一个这样的节点.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-strelka: 横向移动</h4><p>如果一个微软服务被破坏，攻击者就会通过内部网络进入邻居. 边界模型"在里面都是朋友"，因此需要过时的"零信任".</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-soat: 时间与共识</h4><p>时钟不一样：证书的有效期，代币的有效时间和日志的相关性取决于时钟同步. CAP定理：当网络被分割时，在连续性和可用性之间进行选择.</p></div>
-    <div class="card"><h4 style="margin-top:0">:ik-quti: 供应链</h4><p>容器图像，开放库和第三方API都是潜在的入口.越多组件，攻击隐私就越大.</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-tarmoq: 网络不可信</h4><p>“分布式计算的谬误”清单（Peter Deutsch 等人）中列有“网络是可靠的”和“网络是安全的”这两种错误认识。实际上数据包会丢失、延迟、被截获和被伪造。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-ogoh: 部分故障</h4><p>如果节点没有响应，无法确知它是宕机、变慢还是网络中断。攻击者会利用这种不确定性（例如让节点“失明”）。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-aralash: 拜占庭故障</h4><p>被攻陷的节点不会简单地停止工作，而是对不同节点说不同的谎话。要使 n 个节点的系统容忍 f 个这样的节点，通常需要 n ≥ 3f + 1。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-strelka: 横向移动</h4><p>一个薄弱的微服务被攻破后，攻击者就能沿内部网络渗透到相邻服务。因此“内部皆朋友”的边界模型已经过时——需要零信任（Zero Trust）。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-soat: 时间与共识</h4><p>各处时钟并不一致：证书有效期、令牌有效时间和日志关联都依赖时钟同步。CAP 定理：网络分区时，须在一致性与可用性之间做出取舍。</p></div>
+    <div class="card"><h4 style="margin-top:0">:ik-quti: 供应链</h4><p>容器镜像、开源库、第三方 API——每一个都是潜在的入口。组件越多，攻击面越大。</p></div>
   </div>
 
-  <h3>平行和分布式保护</h3>
-  <p>悖论在于，为了保护分布式系统，安全本身也必须是分布式的.每个节点都会生成日志;它们无法在一个服务器上连续分析.因此 SIEM 和分布式IDS <b>在map-reduce中</b> 逻辑是：记录按密钥 （比如IP地址或用户） 分类，并行分析分段，结果与之相关联. 在独立学习中的"平行计算：IDS/IPS，SIEM和网络监控"这个主题就是这样的.</p>
+  <h3>并行与分布式防护</h3>
+  <p>矛盾之处在于：要保护分布式系统，防护本身也必须是分布式的。每个节点都在产生日志；一台服务器顺序分析根本忙不过来。因此 SIEM 和分布式 IDS 按 <b>map-reduce</b> 的思路工作：日志按键（如 IP 或用户）分片，各分片并行分析，再对结果做关联。自主学习主题“信息安全中的并行计算：IDS/IPS、SIEM 与网络监控”讲的正是这一点。</p>
 
   <div class="w-tf" data-title="快速检测：主题 7.1"><script type="application/json">
   [{"s":"Zero Trust modelida ichki tarmoqdagi so‘rovlar avtomatik ishonchli hisoblanadi.","a":false,"e":"Aksincha: joylashuv ishonch manbai emas, har so‘rov tekshiriladi."},
@@ -702,22 +702,22 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="安全连接" data-sub="主题 7.2">
+<section class="sec" data-toc="安全通信" data-sub="主题 7.2">
   <h2>分布式系统中的安全通信，保证消息完整性与机密性的方法</h2>
-  <p class="lead-p">一个Payme应用程序告诉服务器转移100，000. 在路上，有人能把它换成900，000吗？ 能读到吗？ 可以在一小时后再次发送相同的信息吗？ 三个问题三种保护.</p>
+  <p class="lead-p">Payme 应用告诉服务器“转账 100 000 苏姆”。途中有人能把它改成“900 000”吗？能读到它吗？一小时后能把这条消息原样重发吗？三个问题——三种不同的防护。</p>
 
-  <h3>哈希，MAC 和数字签名</h3>
-  <div class="table-wrap"><div class="cap">表7.2 . 导向机制的比较</div>
-  <table><thead><tr><th>机制</th><th>键</th><th>保证什么</th><th>当没有足够时</th></tr></thead><tbody>
-    <tr><td>缓冲 （SHA-256）</td><td>否</td><td>检测随机变更 （当文件下载时）</td><td>攻击者可以更改消息和哈希</td></tr>
-    <tr><td>在MAC （HMAC-SHA256）</td><td>使用通用密钥</td><td>善良 + 消息来自密钥持有者</td><td>没有否定：钥匙在两边</td></tr>
-    <tr><td>数字签名 （ECDSA，Ed25519，RSA-PSS）</td><td>私钥/公钥对</td><td>善良 + 认证 + 不否认</td><td>计算更昂贵;需要密钥管理 （PKI）</td></tr>
-    <tr><td>AEAD （AES-GCM，ChaCha20-Poly1305） 提供一个</td><td>对称键</td><td>隐私 + 整合在一个实践中 （TLS 1.3 的强制性）</td><td>如果nonce重复 ，则会破坏安全性</td></tr>
+  <h3>哈希、MAC 与数字签名</h3>
+  <div class="table-wrap"><div class="cap">表7.2 完整性机制比较</div>
+  <table><thead><tr><th>机制</th><th>键</th><th>保证什么</th><th>何时不够用</th></tr></thead><tbody>
+    <tr><td>哈希（SHA-256）</td><td>否</td><td>发现偶然改动（下载文件时）</td><td>攻击者可以同时替换消息和哈希</td></tr>
+    <tr><td>MAC（HMAC-SHA256）</td><td>共享密钥</td><td>完整性 + 消息来自密钥持有者</td><td>不具备不可否认性：双方都持有密钥</td></tr>
+    <tr><td>数字签名（ECDSA、Ed25519、RSA-PSS）</td><td>私钥/公钥对</td><td>完整性 + 身份认证 + 不可否认性</td><td>计算代价更高；需要密钥管理（PKI）</td></tr>
+    <tr><td>AEAD（AES-GCM、ChaCha20-Poly1305）</td><td>对称密钥</td><td>一次操作同时实现机密性 + 完整性（TLS 1.3 中强制要求）</td><td>一旦 nonce 重复，安全性即被破坏</td></tr>
   </tbody></table></div>
-  <p>HMAC的计算方法如下： <code>HMAC(K, m) = H((K ⊕ opad) ‖ H((K ⊕ ipad) ‖ m))</code>. 两层结构简单 <code>H(K ‖ m)</code> 保护我们免受长度扩展的弱点.</p>
+  <p>HMAC 的计算方式如下：<code>HMAC(K, m) = H((K ⊕ opad) ‖ H((K ⊕ ipad) ‖ m))</code>。这种两层结构可避免简单的 <code>H(K ‖ m)</code> 所具有的“长度扩展”（length extension）弱点。</p>
 
   <h3>MITM 实验室</h3>
-  <p>节点A向节点B发送付款命令，而攻击者M （马洛里） 就在路上.选择防护模式和攻击类型，看看会发生什么.特别注意加密，没有MAC的模式：攻击者不知道密钥，但仍然改变了数量！</p>
+  <p>节点 A 向节点 B 发送支付指令，而途中坐着攻击者 M（Mallory）。选择防护模式和攻击类型，观察会发生什么。请特别注意“加密但无 MAC”模式：攻击者不知道密钥，却照样能改金额！</p>
   <div class="card" id="m07-mitm">
     <style>
       #m07-mitm .m07-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:10px}
@@ -734,16 +734,16 @@ code{color:var(--accent)}
     </style>
     <h4 style="margin-top:0">:ik-ayg-oqchi: A → M → B：中间人攻击</h4>
     <div class="m07-ctl">
-      <fieldset><legend>保护模式</legend>
-        <label><input type="radio" name="m07-r" value="ochiq" checked> 打开文本 （HTTP）</label>
-        <label><input type="radio" name="m07-r" value="xor"> 没有 MAC 的加密 （流动的 XOR）</label>
-        <label><input type="radio" name="m07-r" value="hmac"> HMAC-SHA256 （没有加密）</label>
-        <label><input type="radio" name="m07-r" value="tls"> TLS 方式：密码 + MAC + 序列号</label>
+      <fieldset><legend>防护模式</legend>
+        <label><input type="radio" name="m07-r" value="ochiq" checked> 明文（HTTP）</label>
+        <label><input type="radio" name="m07-r" value="xor"> 加密但无 MAC（流式 XOR）</label>
+        <label><input type="radio" name="m07-r" value="hmac"> HMAC-SHA256（不加密）</label>
+        <label><input type="radio" name="m07-r" value="tls"> TLS 方式：加密 + MAC + 序列号</label>
       </fieldset>
-      <fieldset><legend>攻击者的行动</legend>
+      <fieldset><legend>攻击者的行为</legend>
         <label><input type="radio" name="m07-h" value="tinglash" checked> 仅监听</label>
-        <label><input type="radio" name="m07-h" value="ozgart"> 转换为 100000 → 900000</label>
-        <label><input type="radio" name="m07-h" value="replay"> 再发送消息 （重播）</label>
+        <label><input type="radio" name="m07-h" value="ozgart"> 将金额由 100000 改为 900000</label>
+        <label><input type="radio" name="m07-h" value="replay"> 再次发送消息（重放）</label>
       </fieldset>
     </div>
     <button type="button" class="btn sm primary m07-go">发送消息</button>
@@ -815,21 +815,21 @@ code{color:var(--accent)}
     });
   })();
   </script>
-  <div class="w-trials" data-title="在实验室预测"><script type="application/json">
+  <div class="w-trials" data-title="在实验室中做出预测"><script type="application/json">
   [{"t":"Shifr bor, MAC yo‘q","task":"<p>«Shifrlash, MACsiz» + «Summani o‘zgartirish» ni tanlang.</p>","predict":{"q":"B o‘zgarishni sezadimi?","o":["Yo‘q, 900000 ni qabul qiladi","Ha, shifr ochilmaydi","Ha, xabar buziladi va o‘qib bo‘lmaydi","Hujumchi kalitsiz hech narsa qilolmaydi"],"a":0},"result":"B «sum=900000» ni oladi.","why":"Oqimli shifrda shifrmatn biti o‘zgarsa, ochiq matnning aynan o‘sha biti o‘zgaradi. Ochiq matn tuzilmasini bilgan hujumchi kalitsiz ham «nishonga» tegadi."},
    {"t":"HMAC va replay","task":"<p>«HMAC» + «Qayta yuborish» ni tanlang.</p>","predict":{"q":"Natija?","o":["B to‘lovni ikkinchi marta bajaradi","B rad etadi, chunki MAC xato","Hujumchi MAC ni o‘zgartirishi kerak","Xabar shifrlanadi"],"a":0},"result":"MAC to‘g‘ri — xabar qabul qilinadi.","why":"MAC xabar mazmunini tasdiqlaydi, uning «yangiligini» emas. Takrordan himoya uchun nonce, vaqt oynasi yoki ketma-ketlik raqami kerak."},
    {"t":"TLS uslubi","task":"<p>«TLS uslubi» + istalgan hujum.</p>","predict":{"q":"Qaysi hujum o‘tadi?","o":["Hech biri","仅监听","Faqat replay","Faqat o‘zgartirish"],"a":0},"result":"Uchala hujum ham to‘xtatildi.","why":"AEAD maxfiylik va yaxlitlikni, ketma-ketlik raqami esa takrorni to‘sadi. TLS 1.3 aynan shu kombinatsiyani beradi."}]
   </script></div>
 
-  <h3>TLS 1.3 和 mTLS</h3>
+  <h3>TLS 1.3 与 mTLS</h3>
   <ol class="steps">
-    <li><div class="st-title">客户端Hello / 服务器</div><p>双方同意密码套件，并启动临时的DiffieHellman （ECDHE） 密钥交换. 每次会话都需要一个新的密钥向前保密：即使服务器密钥被盗后，旧记录的流量也无法打开.</p></li>
-    <li><div class="st-title">证书和签名</div><p>服务器将显示其证书并签署握手记录. 在mTLS中，客户端 （例如其他微服务） 也会显示该证书双重身份验证.</p></li>
-    <li><div class="st-title">加密的记录</div><p>数据通过AEAD （AES-GCM或ChaCha20-Poly1305） 传输;每条记录都有一个隐含的序列号，并被重复检测.</p></li>
+    <li><div class="st-title">ClientHello / ServerHello</div><p>双方协商密码套件，并开始临时 Diffie–Hellman（ECDHE）密钥交换。这样每个会话都有新密钥——即前向保密（forward secrecy）：即使服务器密钥日后被盗，此前录下的流量也无法解密。</p></li>
+    <li><div class="st-title">证书与签名</div><p>服务器出示自己的证书，并对握手（handshake）记录签名。在 mTLS 中，客户端（例如另一个微服务）也要出示证书——即双向认证。</p></li>
+    <li><div class="st-title">加密记录</div><p>数据用 AEAD（AES-GCM 或 ChaCha20-Poly1305）传输；每条记录都有隐式序列号——改动和重放都能被发现。</p></li>
   </ol>
-  <div class="callout tip"><span class="ct">服务网</span><p>在数百个微服务中，无法手动为每个服务配置TLS. 服务网 （例如Istio，Linkerd） 将代理程序放在每个服务旁边，并从中心控制mTLS，自动交换证书和服务间访问权限政策. 这是Zero Trust的实用形式.</p></div>
+  <div class="callout tip"><span class="ct">服务网格（service mesh）</span><p>当微服务多达数百个时，逐一手动配置 TLS 是不可能的。服务网格（如 Istio、Linkerd）在每个服务旁放置代理，集中管理 mTLS、证书自动轮换以及服务间的访问策略。这就是零信任的实际形态。</p></div>
 
-  <div class="w-py" id="py-1" data-title="任务1 . HMAC检查员" data-stdin="maxfiy-kalit\nseq=17;sum=100000\n80d8e7e0b8e8a920227512a10103c05f62c177b530dea920bf1d4b693e295019" data-rows="12" data-desc="输入：密钥，消息和来自的MAC （hex）. 计算HMAC-SHA256并与 hmac.compare_digest进行比较. 如果匹配，则是&quot;可接受&quot;，否则是&quot;RAD：完整性被破坏&quot;.">
+  <div class="w-py" id="py-1" data-title="任务1：HMAC 校验器" data-stdin="maxfiy-kalit\nseq=17;sum=100000\n80d8e7e0b8e8a920227512a10103c05f62c177b530dea920bf1d4b693e295019" data-rows="12" data-desc="输入：密钥、消息和收到的 MAC（十六进制）。计算 HMAC-SHA256，用 hmac.compare_digest 进行比较。若一致输出“QABUL”，否则输出“RAD: yaxlitlik buzilgan”。">
   <script type="text/plain" class="kod">
 import hmac, hashlib
 kalit = input()
@@ -849,9 +849,9 @@ if hmac.compare_digest(togri, mac):
 else:
     print("RAD: yaxlitlik buzilgan")
   </script></div>
-  <div class="callout note"><span class="ct">为什么要使用 compare_digest？</span><p>简单的 <code>==</code> 在第一个区分符上停下来.通过测量响应时间太多次，攻击者可能会以标记估计正确的MAC （即时侧通道攻击）. <code>hmac.compare_digest</code> 在常态时间内进行比较.</p></div>
+  <div class="callout note"><span class="ct">为什么用 compare_digest？</span><p>普通的 <code>==</code> 在第一个不同的字符处停止。攻击者大量测量响应时间，便可逐字符“猜出”正确的 MAC（时间侧信道攻击）。<code>hmac.compare_digest</code> 以恒定时间进行比较。</p></div>
 
-  <div class="w-py" id="py-2" data-title="任务二：防止重复" data-stdin="30\n5\n100 95 n1\n110 108 n2\n120 118 n1\n200 150 n3\n210 205 n3" data-rows="16" data-desc="输入：时间窗口 W （秒），邮件数 n，接着是n行到的_时间_标记 nonce. &gt; 如果W是i RAD过时; 否则，如果nonce已经被接受了 ，那么它会重复i RAD; 否则 ，它会记住 （只记住已接受的nonce）.">
+  <div class="w-py" id="py-2" data-title="任务2：防重放" data-stdin="30\n5\n100 95 n1\n110 108 n2\n120 118 n1\n200 150 n3\n210 205 n3" data-rows="16" data-desc="输入：时间窗口 W（秒）、消息数 n，然后是 n 行“kelgan_vaqt vaqt_belgisi nonce”（到达时间、时间戳、nonce）。若 |kelgan − belgi| &gt; W，输出“i RAD eskirgan”；否则，若该 nonce 此前已被接受（QABUL），输出“i RAD takror”；否则输出“i QABUL”（只记住已接受的 nonce）。">
   <script type="text/plain" class="kod">
 W = int(input())
 n = int(input())
@@ -876,44 +876,44 @@ for i in range(1, n + 1):
         korilgan.add(nonce)
         print(i, "QABUL")
   </script></div>
-  <p><b>分布的分差：</b> 如果服务有 10 个复制品，那么所见的子数组也 <b>总的</b> 时间窗口需要时钟同步 （NTP），这对安全有直接影响. 如果一个攻击者在某个模拟器上使用了 NTP，那么它将会向其发送重复消息.</p>
+  <p><b>分布式带来的细节：</b>如果服务有10个副本，“已见过的 nonce”集合也必须是<b>共享的</b>（例如 Redis 这类分布式缓存），否则攻击者会把重放消息发给另一个副本。而时间窗口要求时钟同步（NTP）——这就是分布式特性对安全的直接影响。</p>
 </section>
 
 <section class="sec" data-toc="SLA" data-sub="主题 7.3">
   <h2>服务级别协议（SLA）及其类型、组成部分和在安全中的作用</h2>
-  <p class="lead-p">大学将远程学习平台安装在云计算提供商上. 考试当天，该平台停机了3个小时. 谁是错误的？ 考试提供商支付什么费用？ 为防止这种情况再次发生做些什么？ 所有这些都应该写在SLA中.</p>
+  <p class="lead-p">某大学把远程教学平台部署在云服务商处。考试当天平台停机3小时。责任在谁？服务商赔什么？又会做什么以免再次发生？这一切的答案都应写在 SLA 里。</p>
 
-  <div class="callout def"><span class="ct">定义</span><p><strong>SLA</strong> （服务水平协议） <i>服务于水域的协议</i>） 服务提供商与客户之间的正式协议，规定了服务的规范，可测量的质量指标 （SLO），其测量方法，各方的义务以及在不履行指标时采取的措施.</p></div>
-  <p>三个常被误解的词： <b>SLI</b> （indicator） 一个可测量的指标 （例如成功请求的比率）; <b>SLO</b> （objective） 目标 （≥ 99.9% 在一个月内）; <b>SLA</b> SLO，责任和赔偿书.</p>
+  <div class="callout def"><span class="ct">定义</span><p><strong>SLA</strong>（Service Level Agreement，俄语为 <i>соглашение об уровне обслуживания</i>，即服务级别协议）是服务提供方与客户之间的正式协议，规定服务描述、可度量的质量指标（SLO）、指标的测量方法、双方义务以及指标未达成时采取的措施。</p></div>
+  <p>三个常被混淆的术语：<b>SLI</b>（indicator）——被测量的指标（如成功请求占比）；<b>SLO</b>（objective）——为其设定的目标（一个月内 ≥ 99.9%）；<b>SLA</b>——写明 SLO、责任和补偿的合同。</p>
 
   <h3>SLA 的类型</h3>
-  <div class="table-wrap"><div class="cap">表7.3 . SLA类型 （根据ITIL实践） 和相关协议</div>
+  <div class="table-wrap"><div class="cap">表7.3 SLA 类型（依据 ITIL 实践）及相关协议</div>
   <table><thead><tr><th>类型</th><th>内容</th><th>示例</th></tr></thead><tbody>
-    <tr><td>基于服务的</td><td>一个服务为所有客户提供同样的条件</td><td>云对象存储的通用SLA</td></tr>
-    <tr><td>基于客户的</td><td>一个客户使用的所有服务</td><td>银行托管 + 备份 + SOC监控</td></tr>
-    <tr><td>多级</td><td>企业级别，客户级别和服务层</td><td>大控股及其分公司</td></tr>
-    <tr><td>获取 （内部）</td><td>一个组织内部的部门之间的协议</td><td>网络部分 → 应用程序组</td></tr>
-    <tr><td>合同单位 （承包商）</td><td>与外部供应商签订的合同 提供SLA的后期协议</td><td>提供者  数据中心电源</td></tr>
+    <tr><td>基于服务</td><td>针对某一项服务，对所有客户条款相同</td><td>云对象存储的通用 SLA</td></tr>
+    <tr><td>基于客户</td><td>涵盖某一客户所使用的全部服务</td><td>为银行提供：托管 + 备份 + SOC 监控</td></tr>
+    <tr><td>多层级</td><td>企业级、客户级和服务级的分层</td><td>大型控股集团及其分支机构</td></tr>
+    <tr><td>OLA（内部）</td><td>同一组织内部部门之间的协议</td><td>网络部门 → 应用团队</td></tr>
+    <tr><td>UC（支撑合同）</td><td>与外部供应商的合同——支撑 SLA 的“后方”协议</td><td>服务商 ↔ 数据中心供电</td></tr>
   </tbody></table></div>
 
   <h3>组成部分</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">:ik-hujjat: 主体部分</h4><ul><li>服务描述和限制 （包括什么，不包含什么）</li><li>可用性，效率 （延迟，传导） 的指标</li><li>支持：响应和解决时间按优先级</li><li>测量，监控和报告的程序</li><li>规划技术工作，突击</li><li>赔偿 （服务信用），罚款，取消条件</li></ul></div>
-    <div class="card"><h4 style="margin-top:0">:ik-qalqon: 安全部分</h4><ul><li>加密要求 （在路上和存储时）， 谁拥有钥匙</li><li>访问管理，MFA，优惠入口期刊</li><li>报告事件的时间和通道</li><li>RTO/RPO，备份频率和恢复测试</li><li>数据位置 （国家），在合同结束时删除</li><li>审计权，证书 （例如ISO/IEC 27001），修复漏洞的时间</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-hujjat: 主体部分</h4><ul><li>服务描述与范围（包括什么、不包括什么）</li><li>可用性与性能指标（延迟、吞吐量）</li><li>技术支持：按严重级别划分的响应与解决时间</li><li>测量、监控与报告流程</li><li>例外情形：计划内维护、不可抗力</li><li>补偿（service credit）、罚则、终止条件</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">:ik-qalqon: 安全部分</h4><ul><li>加密要求（传输中与静态存储）、密钥由谁掌握</li><li>访问控制、MFA、特权访问日志</li><li>事件通报的时限与渠道</li><li>RTO/RPO、备份频率与恢复演练</li><li>数据存放地（哪个国家）、合同终止时删除</li><li>审计权、认证证书（如 ISO/IEC 27001）、漏洞修补期限</li></ul></div>
   </div>
 
-  <h3>存在的数学</h3>
-  <div class="table-wrap"><div class="cap">表7.4 . 九和允许停留时间 （365天年）</div>
-  <table><thead><tr><th>可用性</th><th>每年</th><th>每月（30 天）</th><th>每周</th></tr></thead><tbody>
-    <tr><td>99 %</td><td>3.65天 （87.6小时）</td><td>7,2 小时</td><td>1.68 小时</td></tr>
-    <tr><td>99,5 %</td><td>43.8小时</td><td>3,6 小时</td><td>50.4 分钟</td></tr>
-    <tr><td>99,9 %</td><td>8.76小时</td><td>43,2 分钟</td><td>10.1 分钟</td></tr>
-    <tr><td>99,95 %</td><td>4.38 小时</td><td>21.6 分钟</td><td>5，04 分钟</td></tr>
-    <tr><td>99,99 %</td><td>52.6分钟</td><td>4,32 分钟</td><td>1，01 分钟</td></tr>
-    <tr><td>99,999 %</td><td>时间： 5.26 分钟</td><td>25，9 秒</td><td>6，05 秒钟</td></tr>
+  <h3>可用性的数学</h3>
+  <div class="table-wrap"><div class="cap">表7.4 “几个9”与允许停机时间（按365天计）</div>
+  <table><thead><tr><th>是否有货</th><th>每年</th><th>每月（30 天）</th><th>每周</th></tr></thead><tbody>
+    <tr><td>99 %</td><td>3.65天（87.6小时）</td><td>7.2 小时</td><td>1.68小时</td></tr>
+    <tr><td>99,5 %</td><td>43.8小时</td><td>3.6小时</td><td>50.4分钟</td></tr>
+    <tr><td>99,9 %</td><td>8.76小时</td><td>43.2 分钟</td><td>10.1分钟</td></tr>
+    <tr><td>99,95 %</td><td>4.38小时</td><td>21.6分钟</td><td>5.04分钟</td></tr>
+    <tr><td>99,99 %</td><td>52.6分钟</td><td>4.32 分钟</td><td>1.01分钟</td></tr>
+    <tr><td>99,999 %</td><td>5.26分钟</td><td>25.9秒</td><td>6.05秒</td></tr>
   </tbody></table></div>
-  <p>也可以从故障统计数据计算可用性： <code>A = MTBF / (MTBF + MTTR)</code>. 例如，如果服务器平均每1000小时中断一次并在2小时内恢复，那么A = 1000 / 1002 ≈ 99.8%.增加可用性的两种方法是：减少故障 （MTBF ↑） 或更快地恢复 （MTTR ↓） 后者通常是更便宜.</p>
-  <p><b>分布的架构密钥：</b> 连接组件的可用性增加 （<code>A = A₁·A₂·A₃</code> 每一个额外的关节都会削弱系统），而并行副本 <code>A = 1 − (1 − a)ⁿ</code> 每次多复制，就增加了 （1 − a） 的失败率，也就是减少了 1/（1 − a）. <b>独立的</b> 在一个数据中心的三个副本将在一次停电中被关闭.</p>
+  <p>可用性也可由故障统计数据算出：<code>A = MTBF / (MTBF + MTTR)</code>。例如，服务器平均每1000小时故障一次、2小时恢复，则 A = 1000 / 1002 ≈ 99.8%。提高可用性有两条路：少出故障（MTBF ↑）或更快恢复（MTTR ↓）——后者往往更便宜。</p>
+  <p><b>分布式架构的关键：</b>串联组件的可用性相乘（<code>A = A₁·A₂·A₃</code>——每多一个环节，系统就更弱一分），而并联副本为 <code>A = 1 − (1 − a)ⁿ</code>——每多一个副本，停机概率就乘以 (1 − a)，即缩小为原来的 (1 − a) 倍。这些公式假设故障是<b>相互独立的</b>；同一数据中心里的三个副本会在一次停电中一起宕掉。</p>
 
   <div class="card" id="m07-sla">
     <style>
@@ -926,9 +926,9 @@ for i in range(1, n + 1):
       #m07-sla .m07-big{font:700 1.3rem var(--f-mono);color:var(--accent)}
     </style>
     <h4 style="margin-top:0">:ik-kalkulyator: SLA架构计算器</h4>
-    <p style="font-size:.88rem;margin-top:0">三层服务：web → app → database （连续）. 选择每个层有多少个独立的副本，以及是否有一个. 目标是提供商承诺的SLO.</p>
+    <p style="font-size:.88rem;margin-top:0">三层服务：Web → 应用 → 数据库（串联）。请选择每一层有多少个独立副本，以及单个副本的可用性。目标是达到服务商承诺的 SLO。</p>
     <div class="m07-g"></div>
-    <label style="display:block;margin-top:10px;font-size:.86rem">目标SLO： <select class="m07-slo"><option value="99.5">99,5 %</option><option value="99.9" selected>99,9 %</option><option value="99.95">99,95 %</option><option value="99.99">99,99 %</option></select></label>
+    <label style="display:block;margin-top:10px;font-size:.86rem">目标 SLO： <select class="m07-slo"><option value="99.5">99,5 %</option><option value="99.9" selected>99,9 %</option><option value="99.95">99,95 %</option><option value="99.99">99,99 %</option></select></label>
     <div class="m07-o"></div>
   </div>
   <script>
@@ -950,7 +950,7 @@ for i in range(1, n + 1):
     w.addEventListener('change',calc); calc();
   })();
   </script>
-  <div class="w-py" id="py-3" data-title="第3个任务：将9转换为分钟" data-stdin="99.9" data-rows="8" data-desc="输入A （%） 的可用性.以每分钟的精度计算年 （365天） 和月 （30天） 的允许停机： 年： X 分钟和 月： Y 分钟.">
+  <div class="w-py" id="py-3" data-title="任务3：把“几个9”换算成分钟" data-stdin="99.9" data-rows="8" data-desc="输入可用性 A（%）。以分钟为单位、保留一位小数输出每年（365天）和每月（30天）允许的停机时间：“Yil: X daqiqa”和“Oy: Y daqiqa”。">
   <script type="text/plain" class="kod">
 A = float(input())
 # davom ettiring
@@ -964,7 +964,7 @@ print(f"Yil: {yil:.1f} daqiqa")
 print(f"Oy: {oy:.1f} daqiqa")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="任务4 . 有复制系统" data-stdin="3\n2 99.5\n3 99\n2 99.9" data-rows="12" data-desc="输入：k个层次，然后 k行n a （复制品数，一个复制品的存在率%）. 层次存在率为1 − （1 − a） n，系统是层次的乘法. 服务：X % （4间房） 和 年停机时间：Y小时 （2间房，8760小时）.">
+  <div class="w-py" id="py-4" data-title="任务4：复制系统的可用性" data-stdin="3\n2 99.5\n3 99\n2 99.9" data-rows="12" data-desc="输入：层数 k，然后是 k 行“n a”（副本数、单个副本的可用性 %）。每层可用性为 1 − (1 − a)ⁿ，系统可用性为各层的乘积。输出“Tizim: X %”（4位小数）和“Yillik to‘xtash: Y soat”（2位小数，按8760小时）。">
   <script type="text/plain" class="kod">
 k = int(input())
 A = 1.0
@@ -982,59 +982,59 @@ print(f"Tizim: {A * 100:.4f} %")
 print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
   </script></div>
 
-  <h3>安全性中的SLA角色</h3>
-  <p>安全性和可用性是相互关联的：DDoS和勒索软件对可用性的攻击，因此在SLA中的可用性和RTO/RPO数量也是直接安全要求.一个好的SLA明确规定了以下几点：</p>
-  <div class="table-wrap"><div class="cap">表7.5 . 不确定的和可测量的安全条款</div>
-  <table><thead><tr><th>不清楚 （不好）</th><th>可测量 （好）</th></tr></thead><tbody>
-    <tr><td>提供者保证数据安全</td><td>存储数据时使用AES-256加密;客户端管理的KMS中提供密钥</td></tr>
-    <tr><td>事件将得到快速通报</td><td>在发现个人数据泄露后24小时内向客户的安全部门发送消息</td></tr>
-    <tr><td>备份的获取</td><td>RPO ≤ 15 分钟，RTO ≤ 4 小时;恢复测试和季度报告</td></tr>
-    <tr><td>修复漏洞</td><td>CVSS≥9.0的弱点在72小时，7.08.914天内被修复</td></tr>
+  <h3>SLA 在安全中的地位</h3>
+  <p>安全与可用性相互关联：DDoS 和勒索软件打击的正是可用性，因此 SLA 中的可用性和 RTO/RPO 数字也直接就是安全要求。好的 SLA 会清楚写明以下内容：</p>
+  <div class="table-wrap"><div class="cap">表7.5 模糊的与可度量的安全条款</div>
+  <table><thead><tr><th>模糊（差）</th><th>可度量（好）</th></tr></thead><tbody>
+    <tr><td>“服务商安全地保存数据”</td><td>“静态数据用 AES-256 加密；密钥存放在由客户管理的 KMS 中”</td></tr>
+    <tr><td>“发生事件时尽快通知”</td><td>“发现个人数据泄露后24小时内书面通知客户的安全部门”</td></tr>
+    <tr><td>“进行备份”</td><td>“RPO ≤ 15分钟，RTO ≤ 4小时；每季度做一次恢复演练并提交报告”</td></tr>
+    <tr><td>“修复漏洞”</td><td>“CVSS ≥ 9.0 的漏洞在72小时内修补，7.0–8.9 的在14天内修补”</td></tr>
   </tbody></table></div>
 </section>
 
-<section class="sec" data-toc="标准文件" data-sub="主题 7.4">
+<section class="sec" data-toc="规范性文件" data-sub="主题 7.4">
   <h2>规范网络安全的标准、法律要求及其他网络安全文件</h2>
-  <p class="lead-p">技术保护是什么，SLA是多少，法律和标准是为什么强制性的. 专业士必须能够在三种层面上说话.</p>
+  <p class="lead-p">技术防护回答“怎么做”，SLA 回答“做到多少”，法律和标准回答“什么是强制的”。硕士层次的专业人员应能在这三个层面上都讲清楚。</p>
 
-  <h3>根据</h3>
+  <h3>乌兹别克斯坦的法律法规</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">" 关于网络安全的法律 （2022）</h4><p>确定了网络安全领域的基本概念，国家政策，授权政府机构，网络安全主体的权利和义务，保护重要信息基础设施对象，以及应对网络攻击和网络事件的程序.</p></div>
-    <div class="card"><h4 style="margin-top:0">《个人数据保护法》（2019）</h4><p>因此，收集，处理和保护个人数据的规则，主体同意. 云SLA中的信息存储条款具有重要意义，该条款规定了对公民的个人数据在共和国境内的技术工具上进行存储的要求.</p></div>
+    <div class="card"><h4 style="margin-top:0">《网络安全法》（2022年）</h4><p>规定网络安全领域的基本概念、国家政策、主管国家机关、网络安全主体的权利和义务、关键信息基础设施的保护，以及应对网络攻击和网络事件的程序。</p></div>
+    <div class="card"><h4 style="margin-top:0">《个人数据法》（2019）</h4><p>规定个人数据的收集、处理和保护规则以及数据主体的同意。后续修订要求公民个人数据须存储在共和国境内的技术设施上——因此云服务 SLA 中的数据存放地条款很重要。</p></div>
   </div>
-  <p>此外，有关信息化和电子文档流通的法律以及行业监管机构 （例如中央银行的支付系统） 的要求也适用. 请始终从官方来源 lex.uz国家立法数据库中查看具体条款和数字.</p>
+  <p>此外，还适用关于信息化和电子文件流转的法律以及行业监管机构的要求（例如中央银行对支付系统的要求）。具体条款和数字务必在官方来源——国家法律数据库 lex.uz 上核对。</p>
 
-  <h3>国际标准和框架</h3>
-  <div class="table-wrap"><div class="cap">表7.6 . 分布式和云系统的重要文件</div>
-  <table><thead><tr><th>文件</th><th>内容</th><th>连接到分布式系统</th></tr></thead><tbody>
-    <tr><td>在ISO/IEC 27001：2022</td><td>ISMS要求： 93项控制措施，分为4个主题 （组织，人力，物理，技术）</td><td>通过认证为提供商建立信任</td></tr>
-    <tr><td>在ISO/IEC 27002</td><td>实施监管措施指南</td><td>每项措施的实际建议</td></tr>
-    <tr><td>根据ISO/IEC 27017 / 27018标准</td><td>云服务的控制措施 / 在云中保护个人数据</td><td>供应商与客户之间的责任分配</td></tr>
-    <tr><td>在ISO/IEC 20000-1</td><td>IT 服务管理系统 （SLA 在此处）</td><td>在SLA，OLA和UC过程中</td></tr>
-    <tr><td>在 NIST CSF 2.0 （2024） 中</td><td>6个功能：管理，识别，保护，检测，响应和恢复</td><td>构建安全程序和评估成熟度</td></tr>
-    <tr><td>在 NIST SP 800-207</td><td>零信任架构</td><td>微服务和混合云的信任模型</td></tr>
-    <tr><td>在PCI DSS v4.0中</td><td>保护支付卡数据</td><td>覆盖所有节点的地图数据</td></tr>
-    <tr><td>GDPR （欧盟第2016/679号）</td><td>保护个人数据;在72小时内向监管机构报告泄露</td><td>任何处理欧洲公民数据的系统</td></tr>
+  <h3>国际标准与框架</h3>
+  <div class="table-wrap"><div class="cap">表7.6 分布式与云系统的重要文件</div>
+  <table><thead><tr><th>文件</th><th>内容</th><th>与分布式系统的关系</th></tr></thead><tbody>
+    <tr><td>ISO/IEC 27001:2022</td><td>ISMS 要求；附录 A 含93项控制措施，分为4个主题（组织、人员、物理、技术）</td><td>通过认证成为信任服务商的依据</td></tr>
+    <tr><td>ISO/IEC 27002</td><td>控制措施实施指南</td><td>针对每项控制措施的实用建议</td></tr>
+    <tr><td>ISO/IEC 27017 / 27018</td><td>云服务控制措施 / 云中个人数据保护</td><td>服务商与客户之间的责任划分</td></tr>
+    <tr><td>ISO/IEC 20000-1</td><td>IT 服务管理体系（SLA 管理属于此）</td><td>SLA、OLA、UC 流程</td></tr>
+    <tr><td>NIST CSF 2.0（2024）</td><td>6项功能：Govern、Identify、Protect、Detect、Respond、Recover</td><td>构建安全计划并评估成熟度</td></tr>
+    <tr><td>NIST SP 800-207</td><td>零信任架构</td><td>面向微服务和混合云的信任模型</td></tr>
+    <tr><td>PCI DSS v4.0</td><td>支付卡数据保护</td><td>卡数据流经的所有节点都在适用范围内</td></tr>
+    <tr><td>GDPR（欧盟，2016/679）</td><td>个人数据保护；发生泄露须在72小时内通知监管机构</td><td>任何处理欧洲公民数据的系统</td></tr>
   </tbody></table></div>
 
-  <h3>组织内部文件的层次结构</h3>
+  <h3>组织内部文件层级</h3>
   <figure class="fig">
     <svg viewBox="0 0 620 230" role="img" aria-label="安全文件金字塔">
       <g font-family="IBM Plex Sans, sans-serif" font-size="14" text-anchor="middle">
         <polygon points="310,10 380,60 240,60" fill="#FB718533" stroke="#FB7185"/><text x="310" y="50" fill="#FB7185" font-weight="700">策略</text>
         <polygon points="240,64 380,64 440,108 180,108" fill="#FBBF2433" stroke="#FBBF24"/><text x="310" y="92" fill="#FBBF24" font-weight="700">标准</text>
-        <polygon points="180,112 440,112 500,156 120,156" fill="#38BDF833" stroke="#38BDF8"/><text x="310" y="140" fill="#38BDF8" font-weight="700">程序 （流程）</text>
-        <polygon points="120,160 500,160 560,210 60,210" fill="#22E3A033" stroke="#22E3A0"/><text x="310" y="190" fill="#22E3A0" font-weight="700">指南和使用说明</text>
+        <polygon points="180,112 440,112 500,156 120,156" fill="#38BDF833" stroke="#38BDF8"/><text x="310" y="140" fill="#38BDF8" font-weight="700">程序（规程）</text>
+        <polygon points="120,160 500,160 560,210 60,210" fill="#22E3A033" stroke="#22E3A0"/><text x="310" y="190" fill="#22E3A0" font-weight="700">作业指导书与指南</text>
       </g>
-      <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#A7B4BC"><text x="400" y="30">为什么要这样做 ，领导会批准</text><text x="455" y="80">强制性技术要求</text><text x="510" y="128">谁，什么时候，如何</text></g>
+      <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#A7B4BC"><text x="400" y="30">“做什么、为什么”——由管理层批准</text><text x="455" y="80">强制性技术要求</text><text x="510" y="128">谁、何时、如何</text></g>
     </svg>
-    <figcaption><b>图7.1 这里</b> 安全文档的层次结构：从上到下，精确度增加，更改频率也增加</figcaption>
+    <figcaption><b>图7.1</b> 安全文件层级：自上而下越来越具体，变更频率也越来越高</figcaption>
   </figure>
-  <p>分布式系统最需要的文件： 信息安全政策，访问管理政策，密码和密钥标准，事件响应计划 （IRP），业务连续性和恢复计划 （BCP/DRP），优惠使用规则 （AUP），与供应商签订的NDA和数据处理协议 （DPA） 和SLA.</p>
-  <div class="w-match" data-title="文件及其功能"><script type="application/json">
+  <p>分布式系统最常需要的文件有：信息安全策略、访问控制策略、密码与密钥标准、事件响应计划（IRP）、业务连续性与灾难恢复计划（BCP/DRP）、可接受使用政策（AUP）、与供应商签订的保密协议（NDA）和数据处理协议（DPA），以及 SLA。</p>
+  <div class="w-match" data-title="文件及其作用"><script type="application/json">
   [["Insidentga javob berish rejasi (IRP)","Hujum aniqlanganda kim, nima va qaysi tartibda qiladi"],["BCP / DRP","Katta nosozlikdan keyin xizmatni RTO/RPO doirasida tiklash"],["ISO/IEC 27001","ISMS ga sertifikatlanadigan talablar"],["NIST CSF 2.0","Govern–Identify–Protect–Detect–Respond–Recover freymvorki"],["DPA","Provayder shaxsga doir ma’lumotni qanday qayta ishlashi bo‘yicha kelishuv"],["«Kiberxavfsizlik to‘g‘risida»gi Qonun","Milliy darajada kiberxavfsizlik subyektlari va muhim infratuzilma himoyasi"]]
   </script></div>
-  <div class="w-order" data-title="快速排列文件"><script type="application/json">
+  <div class="w-order" data-title="将文件按从总体到具体的顺序排列"><script type="application/json">
   ["Axborot xavfsizligi siyosati","Parollar va MFA standarti","Foydalanuvchi hisobini bloklash protsedurasi","Admin uchun «MFA ni yoqish» qadam-baqadam yo‘riqnomasi"]
   </script></div>
 </section>
@@ -1042,24 +1042,24 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>为什么危险</th><th>正确方法</th></tr></thead><tbody>
-    <tr><td>如果已加密，则将视为不可更改</td><td>比特交换攻击 （在模拟器上看到）</td><td>AEAD 或 加密 + MAC</td></tr>
-    <tr><td>在内部服务之间不使用TLS</td><td>侧向移动和交通监听</td><td>mTLS，零信任</td></tr>
-    <tr><td>在 MAC 中 <code>==</code> 标签： 城市</td><td>时间侧通道</td><td>常规时间对比</td></tr>
-    <tr><td>在每个副本中分别存储nonce缓冲</td><td>在另一个副本中接收重复消息</td><td>总分布式缓存</td></tr>
-    <tr><td>在 SLA 中仅写出可用性百分比</td><td>安全事件，故障和恢复都不包括在内</td><td>安全条款：通报，RTO/RPO，加密，审计</td></tr>
-    <tr><td>在一个数据中心存储三个副本，承诺 99.999%</td><td>错误不是独立的</td><td>不同区域/地区，经过测试的紧急交换</td></tr>
+    <tr><td>认为只要加了密就无法篡改</td><td>比特翻转攻击（你在模拟器中见过）</td><td>AEAD 或“加密 + MAC”</td></tr>
+    <tr><td>内网服务之间不使用 TLS</td><td>横向移动与流量窃听</td><td>mTLS、零信任</td></tr>
+    <tr><td>用 <code>==</code> 比较 MAC</td><td>时间侧信道</td><td>恒定时间比较</td></tr>
+    <tr><td>每个副本单独保存 nonce 缓存</td><td>重放消息在另一个副本上被接受</td><td>共享分布式缓存</td></tr>
+    <tr><td>SLA 中只写可用性百分比</td><td>安全事件、泄露和恢复被排除在范围之外</td><td>安全条款：通报、RTO/RPO、加密、审计</td></tr>
+    <tr><td>把三个副本放在同一数据中心却承诺 99.999%</td><td>故障并非相互独立</td><td>不同可用区/地域、经过演练的故障切换</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
-    <li>分布式系统的问题：网络不稳定，部分故障，维桑蒂安节点 （n ≥ 3f + 1），横向运动，时间，供应链.</li>
-    <li>哈希是随机变换;HMAC是整体 + 钥匙持有者;签名是 + 不否认;AEAD是隐私 + 整体.</li>
-    <li>防重复：子，时间窗口，序列号 （对于副本来说是很常见的！）.</li>
-    <li>类型：以服务为导向，以客户为导向，多层次; OLA，UC.</li>
-    <li>99.9%=8.76小时/年. 连续：A1·A2;并行：1− （1 − a） n.</li>
-    <li>法律 （2022， 2019） →标准 （ISO/IEC 27001，NIST CSF 2.0） →内部文件 （政策 → 标准 → 程序 → 指南）.</li>
+    <li>分布式系统的问题：不可靠的网络、部分故障、拜占庭节点（n ≥ 3f + 1）、横向移动、时间、供应链。</li>
+    <li>哈希——偶然改动；HMAC——完整性 + 密钥持有者；签名——再加不可否认性；AEAD——机密性 + 完整性。</li>
+    <li>防重放：nonce、时间窗口、序列号（副本间须共享状态！）。</li>
+    <li>SLI → SLO → SLA。类型：基于服务、基于客户、多层级；OLA、UC。</li>
+    <li>99.9% = 每年8.76小时。串联：A₁·A₂；并联：1 − (1 − a)ⁿ。</li>
+    <li>法律（2022、2019）→ 标准（ISO/IEC 27001、NIST CSF 2.0）→ 内部文件（策略 → 标准 → 程序 → 指导书）。</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-telefon:</span><b>手机银行</b>每个请求都经过TLS，交易还带有签名和一次性验证码——机密性、完整性和防重放。</div>
@@ -1094,46 +1094,46 @@ print(f"Yillik to‘xtash: {(1 - A) * 8760:.2f} soat")
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>为什么网络安全在分布式系统中更复杂？</summary><p>网络不稳定，节点多且部分故障常见，攻击隐性很大，可能有拜占庭节点，时间和状态的同步难以实现.</p></details>
-    <details class="qa"><summary>给出一个分布式系统的基本安全要求.</summary><p>隐私，完整性，存在，认证，授权，问责和不否认.</p></details>
-    <details class="qa"><summary>解释一下hash，HMAC和数字签名的区别.</summary><p>没有密钥的只能随机变化;与HMAC共享密钥的整体性和源代码;签名私钥的额外不否认.</p></details>
-    <details class="qa"><summary>为什么加密本身并不能保证完整性？</summary><p>在某些模式 （流动加密，CTR） 中，更改密码会以可预测的方式改变打开的文本;整体性需要MAC或AEAD.</p></details>
-    <details class="qa"><summary>如何抵御重播攻击，在分布式系统中面临的挑战？</summary><p>时间表窗口，序列号. 在复制品中所见的分数必须保持共享，并且时钟应该是同步的.</p></details>
-    <details class="qa"><summary>SLI、SLO 和 SLA 有什么区别？</summary><p>SLI 测量，SLO 目标价值，SLA 包含SLO，测量的方法，责任和补偿的合同.</p></details>
-    <details class="qa"><summary>给出SLA的基本组成部分和安全条款.</summary><p>服务描述，指标，支持，测量，异常，补偿;安全：加密，访问，事件通知期限，RTO/RPO，数据的位置，审计权限，粘贴时间.</p></details>
-    <details class="qa"><summary>复制是如何增加可用性，在什么情况下公式会错误？</summary><p>n 个平行复制： 1 − （1 − a） n. 如果错误是独立的 （同一个核心，相同的电源，相同的编程错误），实际存在率要低得多.</p></details>
-    <details class="qa"><summary>"网络安全法"规范了什么？</summary><p>国家网络安全政策，主管机构的权利和义务，保护重要信息基础设施，应对网络事件.</p></details>
-    <details class="qa"><summary>举例说明安全文件的层次结构.</summary><p>政策 （系统连接 MFA），标准 （TOTP 或 FIDO2），程序 （如何在创建帐户时连接 MFA），指南 （步骤与屏幕图）.</p></details>
+    <details class="qa"><summary>为什么分布式系统的网络安全比集中式系统更复杂？</summary><p>网络不可靠，节点多且部分故障时有发生，攻击面大，可能存在拜占庭节点，时间和状态难以同步。</p></details>
+    <details class="qa"><summary>列举对分布式系统的主要安全要求。</summary><p>机密性、完整性、可用性、身份认证、授权、可追责性和不可否认性。</p></details>
+    <details class="qa"><summary>说明哈希、HMAC 和数字签名的区别。</summary><p>哈希无密钥——只能发现偶然改动；HMAC 使用共享密钥——保证完整性和来源；用私钥签名——额外提供不可否认性。</p></details>
+    <details class="qa"><summary>为什么仅靠加密不能保证完整性？</summary><p>在某些模式下（流密码、CTR），篡改密文会以可预测的方式改变明文；要保证完整性需要 MAC 或 AEAD。</p></details>
+    <details class="qa"><summary>如何防御重放攻击？在分布式系统中有什么难点？</summary><p>nonce、时间戳窗口、序列号。各副本须共享已见过的 nonce，且时钟要同步。</p></details>
+    <details class="qa"><summary>SLI、SLO 和 SLA 有什么区别？</summary><p>SLI 是测量值，SLO 是目标值，SLA 是包含 SLO、测量方法、责任和补偿的合同。</p></details>
+    <details class="qa"><summary>说出 SLA 的主要组成部分和安全条款。</summary><p>服务描述、指标、支持、测量、例外、补偿；安全方面：加密、访问、事件通报时限、RTO/RPO、数据存放地、审计权、修补期限。</p></details>
+    <details class="qa"><summary>复制如何提高可用性？在什么条件下公式不成立？</summary><p>n 个并联副本：1 − (1 − a)ⁿ。如果故障并非独立（同一数据中心、共用电源、相同的软件缺陷），实际可用性会低得多。</p></details>
+    <details class="qa"><summary>《网络安全法》调整哪些内容？</summary><p>网络安全领域的国家政策、主管机关、主体的权利和义务、关键信息基础设施保护、网络事件响应。</p></details>
+    <details class="qa"><summary>举例说明安全文件的层级。</summary><p>策略（“访问系统须使用 MFA”）、标准（“TOTP 或 FIDO2”）、程序（“创建账户时启用 MFA 的流程”）、指导书（带截图的操作步骤）。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题 （10小时）： <b>使用GPU和高性能计算技术进行信息安全. 分布式系统的安全性，故障处理能力和现代网络安全问题</b>.</p>
+  <p>课程大纲中的自主学习主题（10学时）：<b>“GPU 与高性能计算技术在信息安全中的应用。分布式系统中的安全、容错与现代网络安全问题”</b>。</p>
   <p>与本文相关： （1） 架构图和可信度边界，用于您选择的分布式服务; （2） 每个通道的隐私/隐私/重复保护机制 （表格）; （3） 耐错性：对应数量，区域以及由任务 4 计算的可用性. （4） 服务SLA的安全条款 （至少有6个可测量条款）; （5） 为什么GPU的密码选择速度需要使用bcrypt/Argon2来存储密码.</p>
-  <div class="w-variant" data-title="个人任务： 分布服务"><script type="application/json">
+  <div class="w-variant" data-title="个人作业：分布式服务"><script type="application/json">
   ["Universitet masofaviy ta’lim platformasi (LMS)","Shahar avtobuslari onlayn chipta va kuzatuv tizimi","Klinikalar tarmog‘ining elektron tibbiy karta xizmati","Onlayn to‘lov shlyuzi (savdo nuqtalari uchun API)","Bank mobil ilovasining mikroservisli backend’i","Davlat xizmatlari portaliga ulangan ariza qabul qilish tizimi","Logistika kompaniyasining yuk kuzatuv platformasi","Taksi chaqirish xizmati (haydovchi va yo‘lovchi ilovalari)","Elektron kutubxona va ilmiy maqolalar repozitoriysi","Aqlli uy qurilmalari (IoT) boshqaruv buluti","Videokuzatuv kameralari arxivini saqlash xizmati","Onlayn imtihon va proktoring tizimi"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>建筑和运河保护图表</td><td>1,5</td></tr>
-    <tr><td>可用性计算和错误耐受性的理由</td><td>1</td></tr>
-    <tr><td>SLA 安全条款可测量且完整</td><td>1,5</td></tr>
-    <tr><td>基于GPU和密码查的结论，与标准文档相关联</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>按架构和通信信道列出的防护表</td><td>1,5</td></tr>
+    <tr><td>可用性计算与容错论证</td><td>1</td></tr>
+    <tr><td>SLA 安全条款可度量且完整</td><td>1,5</td></tr>
+    <tr><td>关于 GPU 与口令哈希的有依据结论，并引用规范性文件</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>特殊性</b>不可靠的网络，部分和拜占庭式故障，需要一个巨大的攻击秘密 - 零信任.</div>
-    <div><b>优势</b>密码 → HMAC → 签名; AEAD提供了隐私与完整性.</div>
-    <div><b>符号≠整体</b>没有MAC，也可以有针对性地更改加密.</div>
-    <div><b>重复使用</b>时间窗口，序列号在复制中是常见的.</div>
-    <div><b>SLA</b>SLI → SLO → SLA; 让安全条款可以被测量.</div>
-    <div><b>九个</b>99.9% = 8.76小时/年; 复制： 1 − （1 − a） n，仅在独立故障中.</div>
-    <div><b>标准：</b>法律 （2022， 2019），ISO/IEC 27001/27017/27018/20000-1，NIST CSF 2.0，PCI DSS，GDPR. 在美国，我们已经通过了该法案.</div>
-    <div><b>文件：</b>政策 → 标准 → 程序 → 指南; IRP，BCP/DRP，DPA，SLA.</div>
+    <div><b>特殊性</b>不可靠的网络、部分故障和拜占庭故障、攻击面大——必须采用零信任。</div>
+    <div><b>完整性</b>哈希 → HMAC → 签名；AEAD 同时提供机密性和完整性。</div>
+    <div><b>加密 ≠ 完整性</b>没有 MAC 的密文可以被有针对性地篡改。</div>
+    <div><b>重放</b>nonce、时间窗口、序列号——副本间须共享状态。</div>
+    <div><b>SLA</b>SLI → SLO → SLA；安全条款应可度量。</div>
+    <div><b>几个9</b>99.9% = 8.76小时/年；副本：1 − (1 − a)ⁿ，仅适用于独立故障。</div>
+    <div><b>规范</b>法律（2022、2019）、ISO/IEC 27001/27017/27018/20000-1、NIST CSF 2.0、PCI DSS、GDPR。</div>
+    <div><b>文件</b>策略 → 标准 → 程序 → 指导书；IRP、BCP/DRP、DPA、SLA。</div>
   </div>
 </section>
 <section class="final" id="natija">

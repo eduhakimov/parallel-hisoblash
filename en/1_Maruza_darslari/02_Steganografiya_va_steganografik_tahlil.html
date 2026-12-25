@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/02_Steganografiya_va_steganografik_tahlil.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/02_Steganografiya_va_steganografik_tahlil.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/02_Steganografiya_va_steganografik_tahlil.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/02_Steganografiya_va_steganografik_tahlil.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/02_Steganografiya_va_steganografik_tahlil.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "M02", "kind": "maruza", "num": 2, "prog": "pth", "title": "Steganography and steganalysis", "lead": "An ordinary landscape photo uploaded to Instagram may hide an entire document inside — completely imperceptible to the eye. Cryptography hides the <b>content</b> of a message, while steganography hides its very <b>existence</b>. In this lesson you will study methods of hiding data in digital images, audio, text and network protocols, the steganalysis that exposes them (visual attack, chi-square, RS analysis, machine learning) and the parallel checking of millions of files.", "duration": "2 academic hours (80 minutes)", "goals": ["Steganography can be distinguished from cryptography and digital watermarking by Simmons' model of the prisoner problem.", "You can compare the methods of LSB replacement, LSB alignment, DCT (JPEG) and other objects (audio, text, network) hiding", "You can analyze the image's bit patterns and use a visual attack to detect hidden LSB.", "You can explain the idea behind the even-value (PoV) xi-square attack, RS analysis and SRM+classifier approaches", "you can evaluate the steganographic system by capacity (bpp), MSE , PSNR and detectability criteria", "you can design a parallel stagnanalysis scheme for large sets of images"], "plan": ["Concept of steganography, its purpose and the main principles of concealing information", "Methods of hiding data in digital images and other digital objects", "The concept of steganalysis, its functions and methods for detecting hidden data", "The safety, efficiency of steganographic systems and the importance of steganographic analysis in information security"], "file": "02_Steganografiya_va_steganografik_tahlil.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M02", "kind": "maruza", "num": 2, "prog": "pth", "title": "Steganography and steganalysis", "lead": "An ordinary landscape photo uploaded to Instagram may hide an entire document inside — completely imperceptible to the eye. Cryptography hides the <b>content</b> of a message, while steganography hides its very <b>existence</b>. In this lesson you will study methods of hiding data in digital images, audio, text and network protocols, the steganalysis that exposes them (visual attack, chi-square, RS analysis, machine learning) and the parallel checking of millions of files.", "duration": "2 academic hours (80 minutes)", "goals": ["distinguish steganography from cryptography and digital watermarking and explain it using Simmons's “prisoners' problem” model", "compare LSB replacement, LSB matching, DCT (JPEG) and hiding methods in other objects (audio, text, network)", "analyse an image's bit planes and detect LSB embedding by means of a visual attack", "explain the ideas behind the chi-square attack on pairs of values (PoV), RS analysis and the SRM+classifier approach", "evaluate a steganographic system by capacity (bpp), MSE, PSNR and detectability criteria", "design a scheme for parallel steganalysis of a large image collection"], "plan": ["The concept of steganography, its goal and the core principles of information hiding", "Methods of hiding data in digital images and other digital objects", "The concept of steganalysis, its tasks and methods of detecting hidden data", "Security and efficiency of steganographic systems and the importance of steganalysis for information security"], "file": "02_Steganografiya_va_steganografik_tahlil.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>Parallel and Distributed Computing in Information Security</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">02</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>Steganography can be distinguished from cryptography and digital watermarking by Simmons' model of the prisoner problem.</li><li>You can compare the methods of LSB replacement, LSB alignment, DCT (JPEG) and other objects (audio, text, network) hiding</li><li>You can analyze the image's bit patterns and use a visual attack to detect hidden LSB.</li><li>You can explain the idea behind the even-value (PoV) xi-square attack, RS analysis and SRM+classifier approaches</li><li>you can evaluate the steganographic system by capacity (bpp), MSE , PSNR and detectability criteria</li><li>you can design a parallel stagnanalysis scheme for large sets of images</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Concept of steganography, its purpose and the main principles of concealing information</li><li>Methods of hiding data in digital images and other digital objects</li><li>The concept of steganalysis, its functions and methods for detecting hidden data</li><li>The safety, efficiency of steganographic systems and the importance of steganographic analysis in information security</li></ol></div></div><div class="pyto"><p>The most important question in steganography is: <b>How much did I hide?</b> and <b>How easy is it for them to spot me?</b>In the simulator, increase the load size and see how the xi-square curve plummets -- this is a key moment in the lesson.</p></div></section>
-<div class="hook"><b class="q">There's 13 KB of text in one image, but no one can see it.</b><p>Each pixel is colored by three numbers (R, G, B) ranging from 0 to 255. When the smallest bit of a number (LSB) changes, the color only changes by 1/255 The human eye never notices this. In one 240×150 image there are 108,000 such bits. If we write bit messages onto them the picture is the same and inside is a confidential document. But statistical analysis can reveal exactly the same thing.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>distinguish steganography from cryptography and digital watermarking and explain it using Simmons's “prisoners' problem” model</li><li>compare LSB replacement, LSB matching, DCT (JPEG) and hiding methods in other objects (audio, text, network)</li><li>analyse an image's bit planes and detect LSB embedding by means of a visual attack</li><li>explain the ideas behind the chi-square attack on pairs of values (PoV), RS analysis and the SRM+classifier approach</li><li>evaluate a steganographic system by capacity (bpp), MSE, PSNR and detectability criteria</li><li>design a scheme for parallel steganalysis of a large image collection</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of steganography, its goal and the core principles of information hiding</li><li>Methods of hiding data in digital images and other digital objects</li><li>The concept of steganalysis, its tasks and methods of detecting hidden data</li><li>Security and efficiency of steganographic systems and the importance of steganalysis for information security</li></ol></div></div><div class="pyto"><p>The most important question in steganography is not <b>“how much did I hide?”</b> but <b>“how easily will I be noticed?”</b>. Increase the payload size in the simulator and watch how the chi-square curve “jumps” — this is the most important moment of the lesson.</p></div></section>
+<div class="hook"><b class="q">One image holds 13 KB of text, yet nobody can see it. How?</b><p>The colour of every pixel is three numbers (R, G, B) from 0 to 255. If the least significant bit (LSB) of a number changes, the colour changes by just 1/255 — the human eye will never notice. A single 240×150 image has 108 000 such bits. If we write the message bits into them, the picture stays “exactly the same”, yet inside it there is a secret document. But statistical analysis can expose that “exactly the same”. Today we will try both sides.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">First, try to memorize the meaning of a term and then click on it to check.</p>
+  <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Steganografiya","d":"Greek hidden inscription: concealing a message inside another, less suspicious object so that it can be seen by others. <b>the existence of</b> The art and science of keeping secrets."},
@@ -664,57 +664,57 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Concept of steganography" data-sub="Topic 2.1">
-  <h2>Concept of steganography, its purpose and the main principles of concealing information</h2>
-  <p class="lead-p">An encrypted message that screams "There's a secret in here!" prevents anyone who sees it from trying to open or send it, while steganography tries to be completely unobtrusive -- a simple painting, a simple song, a simple letter.</p>
+<section class="sec" data-toc="The concept of steganography" data-sub="Topic 2.1">
+  <h2>The concept of steganography, its goal and the core principles of information hiding</h2>
+  <p class="lead-p">An encrypted message stands there shouting “There is a secret here!”: whoever sees it tries to break it or forbids sending it. Steganography, on the other hand, tries not to attract any attention at all — an ordinary picture, an ordinary song, an ordinary letter.</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Steganography and</strong> A set of methods for enclosing a secret message in an apparently innocuous object (container) that is transmitted over an open communication channel, so that the presence of hidden communications cannot be detected by a third party.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>Steganography</strong> is the set of methods for placing a secret message inside a harmless-looking object (a cover) sent over an open communication channel in such a way that a third party cannot even detect that hidden communication exists.</p></div>
 
-  <h3>Short history of the file</h3>
+  <h3>A brief history</h3>
   <div class="timeline">
-    <div class="tl"><div class="yr">5th century B.C.E. · Herodotus</div><p>Gestius shaved his servant's head and wrote a message on it, and when the hair grew back he sent him to Aristarco. Demaratos broke off the wax of the board and wrote the message on a piece of wood, over which he put more wax.</p></div>
-    <div class="tl"><div class="yr">1499 · Tritemic</div><p>The Steganographia by Johann Tritemius was written (published in 1606) and the term itself became popular.</p></div>
-    <div class="tl"><div class="yr">20th century · invisible ink and microdots</div><p>During World War II, one page of text was reduced to the size of a dot and replaced the regular letter with a period.</p></div>
-    <div class="tl"><div class="yr">1983 by Simmons</div><p>G. Simmons defined the "prisoner problem" as a theoretical model of modern digital steganography.</p></div>
-    <div class="tl"><div class="yr">1996 · Hiding information</div><p>The first international seminar on Hiding Information was held in Cambridge; R. Anderson discussed the boundaries of steganography and the idea of open-key steganography in his work Stretching the Limits of Steganography (literature 4 in the science program).</p></div>
+    <div class="tl"><div class="yr">5th century BC · Herodotus</div><p>Histiaeus shaves a slave's head, has a message written on the scalp and, once the hair has grown back, sends him to Aristagoras. Demaratus, for his part, scraped the wax off a writing tablet, wrote the message on the wood and covered it with wax again.</p></div>
+    <div class="tl"><div class="yr">1499 · Trithemius</div><p>Johannes Trithemius wrote his work “Steganographia” (published in 1606) — this is where the term itself spread from.</p></div>
+    <div class="tl"><div class="yr">20th century · invisible ink and microdots</div><p>In the Second World War a page of text was shrunk to the size of a single dot and placed instead of a punctuation mark in an ordinary letter.</p></div>
+    <div class="tl"><div class="yr">1983 · Simmons</div><p>G. Simmons formulated the “prisoners' problem” — the theoretical model of modern digital steganography.</p></div>
+    <div class="tl"><div class="yr">1996 · Information Hiding</div><p>The first international workshop on “Information Hiding” was held in Cambridge; in his paper “Stretching the Limits of Steganography” R. Anderson discussed the limits of steganography and the idea of public-key steganography (reference 4 in the course syllabus).</p></div>
   </div>
 
-  <h3>Model: Simmons Prisoners issue</h3>
-  <p>Alice and Bob can only communicate in prison through letters that are reviewed by the warden, Wendy, who stops communication if she sees anything suspicious.</p>
+  <h3>The model: Simmons's “prisoners' problem”</h3>
+  <p>Alice and Bob are in prison and can communicate only through letters that are inspected by the warden, Wendy. If Wendy sees anything suspicious, she cuts off their communication. Alice must pass the escape plan to Bob in such a way that Wendy sees nothing but ordinary words in the letter.</p>
   <figure class="fig">
-    <svg viewBox="0 0 700 200" role="img" aria-label="Steganographic system model">
+    <svg viewBox="0 0 700 200" role="img" aria-label="Model of a steganographic system">
       <g font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">
-        <rect x="10" y="30" width="120" height="44" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="70" y="57" fill="#38BDF8">Container C</text>
-        <rect x="10" y="90" width="120" height="44" rx="10" fill="rgba(251,113,133,.12)" stroke="#FB7185"/><text x="70" y="117" fill="#FB7185">Message name</text>
+        <rect x="10" y="30" width="120" height="44" rx="10" fill="rgba(56,189,248,.12)" stroke="#38BDF8"/><text x="70" y="57" fill="#38BDF8">Cover C</text>
+        <rect x="10" y="90" width="120" height="44" rx="10" fill="rgba(251,113,133,.12)" stroke="#FB7185"/><text x="70" y="117" fill="#FB7185">Message M</text>
         <rect x="10" y="150" width="120" height="40" rx="10" fill="rgba(251,191,36,.12)" stroke="#FBBF24"/><text x="70" y="175" fill="#FBBF24">Key K</text>
-        <rect x="170" y="70" width="120" height="64" rx="12" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="230" y="98" fill="#22E3A0">Location</text><text x="230" y="118" fill="#A6C3BA" font-size="11">Emb ((C,M,K)</text>
+        <rect x="170" y="70" width="120" height="64" rx="12" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="230" y="98" fill="#22E3A0">Embedding</text><text x="230" y="118" fill="#A6C3BA" font-size="11">Emb(C,M,K)</text>
         <g stroke="#6B8880" stroke-width="2" fill="none"><path d="M130 52 L170 86"/><path d="M130 112 L170 102"/><path d="M130 170 L170 122"/><path d="M290 102 L330 102"/><path d="M450 102 L490 102"/></g>
-        <rect x="330" y="60" width="120" height="84" rx="12" fill="rgba(255,255,255,.05)" stroke="#E6F4EF" stroke-dasharray="5 4"/><text x="390" y="88" fill="#E6F4EF">Link</text><text x="390" y="108" fill="#FBBF24" font-size="12">Wendy (guard) is</text><text x="390" y="126" fill="#A6C3BA" font-size="11">steganaliz</text>
-        <rect x="490" y="70" width="120" height="64" rx="12" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="550" y="98" fill="#22E3A0">Unlocking</text><text x="550" y="118" fill="#A6C3BA" font-size="11">Ext ((S,K)</text>
+        <rect x="330" y="60" width="120" height="84" rx="12" fill="rgba(255,255,255,.05)" stroke="#E6F4EF" stroke-dasharray="5 4"/><text x="390" y="88" fill="#E6F4EF">Link</text><text x="390" y="108" fill="#FBBF24" font-size="12">Wendy (warden)</text><text x="390" y="126" fill="#A6C3BA" font-size="11">steganaliz</text>
+        <rect x="490" y="70" width="120" height="64" rx="12" fill="rgba(34,227,160,.14)" stroke="#22E3A0"/><text x="550" y="98" fill="#22E3A0">Extraction</text><text x="550" y="118" fill="#A6C3BA" font-size="11">Ext(S,K)</text>
         <path d="M610 102 L650 102" stroke="#6B8880" stroke-width="2"/><text x="672" y="107" fill="#FB7185">and M</text>
         <text x="310" y="92" fill="#E6F4EF" font-size="12">S is</text>
       </g>
     </svg>
-    <figcaption><b>Figure 2.1 shows the</b> Steganographic system: S = Emb(C, M, K) passes through the channel, guard checks it, receiver receives M = Ext(S, K)</figcaption>
+    <figcaption><b>Figure 2.1.</b> A steganographic system: S = Emb(C, M, K) passes through the channel, the warden inspects it, and the receiver obtains M = Ext(S, K)</figcaption>
   </figure>
-  <p>There can be three types of guards: <b>and passive</b> (only observes and stops if in doubt) <b>active</b> (alters the object slightly against all odds: squeezes it, changes its size) and <b>badly</b> (Sending fake stego-messages, trying to deceive the parties).</p>
+  <p>The warden can be of three kinds: <b>passive</b> (only observes and stops communication if suspicious), <b>active</b> (slightly alters the object just in case: compresses or resizes it) and <b>malicious</b> (tries to deceive the parties by sending a forged stego message).</p>
 
-  <h3>Basic principles and requirements</h3>
+  <h3>Core principles and requirements</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">:ik-koz:</div><h4>Not detected</h4><p>Stego-object eyes, ears and <b>and statistics</b> It should be identical to the original container.</p></div>
-    <div class="feature"><div class="ic">:ik-quti:</div><h4>Capacity</h4><p>A container should hold as much data (bpp, bytes) as possible.</p></div>
-    <div class="feature"><div class="ic">:ik-qalqon:</div><h4>Stability</h4><p>Pressure, size changes, message persistence after noise (especially in watermarks).</p></div>
+    <div class="feature"><div class="ic">:ik-koz:</div><h4>Imperceptibility</h4><p>The stego object must be indistinguishable from the original cover to the eye, the ear and to <b>statistics</b>.</p></div>
+    <div class="feature"><div class="ic">:ik-quti:</div><h4>Capacity</h4><p>The cover should hold as much data as possible (bpp, bytes).</p></div>
+    <div class="feature"><div class="ic">:ik-qalqon:</div><h4>Stability</h4><p>The message must survive compression, resizing and noise (especially in watermarks).</p></div>
   </div>
-  <p>These three requirements contradict each other: as capacity increases, invisibility decreases; extra (encoded) information is added for stability capacity decreases. <b>The principle of Kerkhov</b> Steganography: the algorithm is assumed to be known by the attacker, and the secret only exists in the key.</p>
+  <p>These three requirements conflict with one another: if capacity grows, imperceptibility falls; for robustness, redundant (coded) data is added — capacity falls. This “triangle of trade-offs” is taken into account when designing any system. Also, <b>Kerckhoffs's principle</b> applies to steganography too: the algorithm is assumed to be known to the attacker, and the only secret is the key.</p>
 
-  <div class="table-wrap"><div class="cap">Steganography, cryptography and digital watermarking</div>
-  <table><thead><tr><th>Criterion</th><th>Cryptography</th><th>Steganography and</th><th>Digital watermark</th></tr></thead><tbody>
-    <tr><td>What is hidden?</td><td>Content of the message</td><td>Whether the message exists</td><td>None Added property character</td></tr>
-    <tr><td>Main requirement</td><td>Do not read without the key</td><td>Don ' t get noticed</td><td>Cannot be deleted (stability)</td></tr>
-    <tr><td>Failure</td><td>Encryption is broken</td><td>Hidden connection detected</td><td>The badge has been removed</td></tr>
-    <tr><td>Example</td><td>AES-256 and RSA</td><td>LSB, F5, and S-UNIWARD</td><td>Invisible ID on the movie copy</td></tr>
+  <div class="table-wrap"><div class="cap">Table 2.1. Steganography, cryptography and digital watermarking</div>
+  <table><thead><tr><th>Criterion</th><th>Cryptography</th><th>Steganography</th><th>Digital watermark</th></tr></thead><tbody>
+    <tr><td>What is hidden?</td><td>The content of the message</td><td>The existence of the message</td><td>Nothing — a mark of ownership is added</td></tr>
+    <tr><td>Main requirement</td><td>Cannot be read without the key</td><td>Cannot be detected</td><td>Cannot be removed (robustness)</td></tr>
+    <tr><td>Failure</td><td>The cipher is broken</td><td>The presence of hidden communication is detected</td><td>The mark is removed</td></tr>
+    <tr><td>Example</td><td>AES-256, RSA</td><td>LSB, F5, S-UNIWARD</td><td>An invisible ID in a copy of a film</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">Practical rule</span><p>Message on professional systems <b>first encrypted, then hidden</b>The encrypted data looks like random bits making it difficult to distinguish LSB bits from natural noise, and even if the message is found, it cannot be read.</p></div>
+  <div class="callout tip"><span class="ct">Practical rule</span><p>In professional systems the message is <b>encrypted first and then hidden</b>. Encrypted data looks like random bits — this makes it harder to distinguish the LSB bits from natural noise, and even if the message is found it cannot be read.</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 2.1"><script type="application/json">
   [{"s":"The purpose of steganography is to make the contents of a message unreadable without a key.","a":false,"e":"That's the purpose of cryptography -- steganography hides the existence of a message."},
@@ -724,26 +724,26 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Hide methods" data-sub="Topic 2.2">
+<section class="sec" data-toc="Hiding methods" data-sub="Topic 2.2">
   <h2>Methods of hiding data in digital images and other digital objects</h2>
-  <p class="lead-p">A digital image is a matrix of numbers. In a color image, three bytes per pixel: R, G, B. Hiding methods are generally divided into two groups: <b>space sector</b> (changing the pixel values themselves) and <b>change field</b> (Changing the DCT, DWT coefficients).</p>
+  <p class="lead-p">A digital image is a matrix of numbers. In a colour picture every pixel has three bytes: R, G, B. Hiding methods fall mainly into two groups: the <b>spatial domain</b> (changing the pixel values themselves) and the <b>transform domain</b> (changing DCT or DWT coefficients).</p>
 
   <h3>LSB replacement</h3>
-  <p>The simplest and most popular method is to replace the smallest bit of a pixel byte with a message bit.</p>
+  <p>The simplest and best-known method: the least significant bit of a pixel byte is replaced with a message bit.</p>
   <pre class="code"><span class="code-cap">LSB substitution</span>piksel = 154 = 1001101<b>0</b>₂     xabar biti = 1
 stego  = (154 &amp; 0b11111110) | 1 = 1001101<b>1</b>₂ = 155     <span class="tc"># +1, ko‘zga sezilmaydi</span>
 
 <span class="tc"># ochib olish: bit = piksel &amp; 1</span></pre>
-  <div class="table-wrap"><div class="cap">Table 2.2 Important property of LSB replacement</div>
-  <table><thead><tr><th>Actual value</th><th>If bit = 0 is written</th><th>Bit = 1 written</th><th>Summary</th></tr></thead><tbody>
-    <tr><td>Pair (2k)</td><td>2k (not changed)</td><td>2k + 1</td><td>only upwards</td></tr>
-    <tr><td>Flat (2k + 1)</td><td>2k is</td><td>2k + 1 (not changed)</td><td>down only</td></tr>
+  <div class="table-wrap"><div class="cap">Table 2.2. An important property of LSB replacement</div>
+  <table><thead><tr><th>Original value</th><th>If bit = 0 is written</th><th>If bit = 1 is written</th><th>Summary</th></tr></thead><tbody>
+    <tr><td>Even (2k)</td><td>2k (unchanged)</td><td>2k + 1</td><td>only upwards</td></tr>
+    <tr><td>Odd (2k+1)</td><td>2k is</td><td>2k + 1 (unchanged)</td><td>only downwards</td></tr>
   </tbody></table></div>
-  <p>That is , the values are only <b>within a pair</b> swaps: 154 155, 200 201, but never 155 → 156. When written with a completely random message both values of each pair are equally likely to appear in the histogram as aligned pairs. This is the basis for the xi-square attack (Table 2.3).</p>
-  <p><b>LSB matching (LSB match, ±1)</b>: if the bit does not match, a +1 or −1 is randomly added to the value. LSB gives the same result but loses the asymmetry of pairs The chi-squared attack is ineffective, but other methods (such as histogram characteristic function, SRM) detect it.</p>
+  <p>That is, values swap only <b>within a pair</b>: 154 ↔ 155, 200 ↔ 201, but never 155 → 156. When the image is fully filled with a random message, the two values of each pair end up equally probable — “flattened pairs” appear in the histogram. This very sign is the basis of the chi-square attack (topic 2.3).</p>
+  <p><b>LSB matching (±1)</b>: if the bit does not match, +1 or −1 is added to the value at random. The LSB gives the same result, but the asymmetry of the pairs disappears — the chi-square attack becomes ineffective, although other methods (for example, the histogram characteristic function, SRM) can detect it.</p>
 
-  <h3>Simulator: LSB cloaking, bit-leveling and the xi-square attack</h3>
-  <p>Below is a picture of an artificially created "scene". Type text, select the random upload share (like encrypted data) and <b>Hide and Shut</b>Click on the option . Then change the view: <b>LSB flatness</b> and <b>difference × 255</b> mode, the hidden field is exposed. <b>xy squared</b> And the regime is going to draw out Westfeldt-Pfitzmann's attack.</p>
+  <h3>Simulator: LSB hiding, bit planes and the chi-square attack</h3>
+  <p>Below is an artificially generated “landscape” picture. Type a text, choose the share of random payload (resembling encrypted data) and press <b>Hide</b>. Then switch the view: in the <b>LSB plane</b> and <b>difference ×255</b> modes the hidden area is clearly visible, and the <b>chi-square</b> mode plots the result of the Westfeld–Pfitzmann attack.</p>
 
   <div class="card" id="m02-lsb">
     <style>
@@ -767,23 +767,23 @@ stego  = (154 &amp; 0b11111110) | 1 = 1001101<b>1</b>₂ = 155     <span class="
         <div class="m02-cap"></div>
         <div class="m02-views">
           <button type="button" data-v="cover" class="on">The original</button>
-          <button type="button" data-v="stego">The Stego</button>
-          <button type="button" data-v="p0">LSB flatness</button>
-          <button type="button" data-v="p7">Level 7 is</button>
-          <button type="button" data-v="diff">Difference × 255</button>
-          <button type="button" data-v="chi">Xi-square</button>
-          <button type="button" data-v="hist">The histogram</button>
+          <button type="button" data-v="stego">Stego</button>
+          <button type="button" data-v="p0">LSB plane</button>
+          <button type="button" data-v="p7">Plane 7</button>
+          <button type="button" data-v="diff">Difference ×255</button>
+          <button type="button" data-v="chi">Chi-square</button>
+          <button type="button" data-v="hist">Histogram</button>
         </div>
       </div>
       <div>
-        <label>Hidden text is<textarea class="m02-msg" spellcheck="false">Meeting place: Bobur Park, at 18:00. password is qalqon.</textarea></label>
-        <label>Randomly loaded (encrypted data) = <b class="m02-rv">0%</b> from capacity<input type="range" class="m02-r" min="0" max="100" value="0" aria-label="share of load"></label>
+        <label>Hidden text<textarea class="m02-msg" spellcheck="false">Meeting place: Babur Park, 18:00. The password is “qalqon”.</textarea></label>
+        <label>Random payload (encrypted data) = <b class="m02-rv">0%</b> of capacity<input type="range" class="m02-r" min="0" max="100" value="0" aria-label="payload share"></label>
         <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn sm primary m02-emb">:ik-qulf: Hide</button>
           <button type="button" class="btn sm m02-ext">:ik-qulf-ochiq: Extract</button>
           <button type="button" class="btn sm m02-rst">:ik-takror: Original state</button>
         </div>
-        <div class="m02-st" aria-live="polite">Nothing is hidden yet.</div>
+        <div class="m02-st" aria-live="polite">Nothing has been hidden yet.</div>
       </div>
     </div>
   </div>
@@ -878,11 +878,11 @@ stego  = (154 &amp; 0b11111110) | 1 = 1001101<b>1</b>₂ = 155     <span class="
     setView('cover');
   })();
   </script>
-  <div class="callout tip"><span class="ct">Sequence of experiments</span><p><b>1)</b> Just hide the text and open Xi-square: The 64-byte message is too small The curve stays almost entirely at 0 (the tiny upload isn ' t statistically visible). <b>2)</b> Hide the image again at 50% load: p ≈ 1 up to half of the image. <b>3)</b> 100% of the time, it's going to look like a whole picture. <b>4)</b> In a histogram, see how the pairs are equalized while the PSNR stays around 50 dB.</p></div>
+  <div class="callout tip"><span class="ct">Order of the experiment</span><p><b>1)</b> Hide only the text and open “Chi-square”: a 64-byte message is very small — the curve stays almost entirely at 0 (a small payload is statistically invisible). <b>2)</b> Set the payload to 50% and hide again: p ≈ 1 up to the middle of the image. <b>3)</b> At 100% the whole image is detected as “stego”. <b>4)</b> Look in “Histogram” at how the pairs have levelled out. Meanwhile the PSNR stays around 50 dB — the eye notices nothing, but statistics see everything.</p></div>
 
   <h3>LSB in Python</h3>
-  <p>The logic in the simulator is represented by a small pixel array in Python, where the code converts each character to 8 bits and writes them into sequential pixel LSBs.</p>
-  <div class="w-py" id="py-1" data-title="LSB: hide and uncover">
+  <p>We will look at the simulator's logic in Python on a small array of pixels. The code turns each character into 8 bits and writes them into the LSBs of consecutive pixels.</p>
+  <div class="w-py" id="py-1" data-title="LSB: hiding and extracting">
   <script type="text/plain" class="kod">
 def matn_bitlar(matn):
     return [int(b) for ch in matn.encode("utf-8") for b in format(ch, "08b")]
@@ -910,21 +910,21 @@ print("O'zgargan piksellar:", ozgargan, "/", n)
 print("Ochib olindi:", och(stego, n))
   </script></div>
 
-  <h3>Change field: JPEG and DCT</h3>
-  <p>The JPEG image is not a pixel, it's an 8×8 block <b>DCT coefficients</b> So in JPEG , the message is written to quantized coefficients: JSteg (coefficient replaces LSB), OutGuess (attempts to recover statistics), F5 (coefficient reduces modulus and decreases number of variations by matrix coding). Spatial LSB is completely lost when compressing back to JPEG so LSB is only suitable for lossless formats (PNG, BMP).</p>
-  <p>Contemporary <b>contextually flexible</b> methods (HUGO, WOW, S-UNIWARD) calculate the cost of conversion for each pixel and write a message primarily on spheres with complex textures (grass, tree leaves), not smooth areas (sky).</p>
+  <h3>Transform domain: JPEG and DCT</h3>
+  <p>A JPEG image is stored not as pixels but as the <b>DCT coefficients</b> of 8×8 blocks. So in JPEG the message is written into the quantised coefficients: JSteg (replaces the coefficient LSB), OutGuess (tries to restore the statistics), F5 (decreases the absolute value of a coefficient and uses matrix encoding to reduce the number of changes). Spatial LSB, on the other hand, is completely lost when recompressed to JPEG — that is why LSB is suitable only for lossless formats (PNG, BMP).</p>
+  <p>Modern <b>content-adaptive</b> methods (HUGO, WOW, S-UNIWARD) calculate a “cost of change” for every pixel and write the message mainly into areas with complex texture (grass, tree leaves), leaving smooth areas (the sky) untouched.</p>
 
   <h3>Other digital objects</h3>
-  <div class="table-wrap"><div class="cap">Table 2.3 . Methods of concealment in various containers</div>
+  <div class="table-wrap"><div class="cap">Table 2.3. Hiding methods in different covers</div>
   <table><thead><tr><th>Container</th><th>Methods</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Audio</td><td>examples are LSB, cloaking with echo, phase encoding, spread spectrum</td><td>Human uses hearing aids</td></tr>
-    <tr><td>Video</td><td>within frames, vectors of motion</td><td>The capacity is too big, but the compression is strong</td></tr>
-    <tr><td>Text</td><td>number of spaces, invisible Unicode characters (such as U+200B), synonym selection</td><td>The stain is small, disappears with simple cleaning</td></tr>
-    <tr><td>Network protocols are</td><td>IP ID, TCP header fields, time between packets, DNS requests</td><td>Covert channel: for data suppression and botnet management</td></tr>
-    <tr><td>The file structure</td><td>to add after the end of a file, metadata (EXIF), polyglot files</td><td>It's easy to find, but very common.</td></tr>
+    <tr><td>Audio</td><td>LSB of samples, echo hiding, phase coding, spread spectrum</td><td>Exploits the properties of human hearing</td></tr>
+    <tr><td>Video</td><td>inside frames, in motion vectors</td><td>Capacity is very large, but compression is strong</td></tr>
+    <tr><td>Text</td><td>number of spaces, invisible Unicode characters (for example, U+200B), choice of synonyms</td><td>Capacity is small and it is lost with simple cleanup</td></tr>
+    <tr><td>Network protocols</td><td>IP ID, TCP header fields, inter-packet timing, DNS queries</td><td>A covert channel: for data exfiltration and botnet control</td></tr>
+    <tr><td>File structure</td><td>appending after the end of the file, metadata (EXIF), polyglot files</td><td>Easy to find, but very widespread</td></tr>
   </tbody></table></div>
 
-  <div class="w-py" id="py-2" data-title="Task: Open text from the LSB" data-desc="The first row is the pixel values separated by probes (a number multiplied by 8). Take each pixel's LSB and convert it into groups of 8 ASCII characters (large bit first). Stop when a 0-value byte occurs. Extract the resulting text." data-stdin="128 91 90 128 33 90 200 154 90 65 91 64 201 32 90 129 0 0 0 0 0 0 0 0">
+  <div class="w-py" id="py-2" data-title="Task: extract text from the LSBs" data-desc="The first line contains pixel values separated by spaces (their number is a multiple of 8). Take the LSB of each pixel, group them in eights (most significant bit first) and convert them into ASCII characters. If a byte with value 0 occurs, stop (end of message). Print the resulting text." data-stdin="128 91 90 128 33 90 200 154 90 65 91 64 201 32 90 129 0 0 0 0 0 0 0 0">
   <script type="text/plain" class="kod">
 px = list(map(int, input().split()))
 # LSB larni yig'ing va baytlarga aylantiring
@@ -945,39 +945,39 @@ print(natija)
   </script></div>
 </section>
 
-<section class="sec" data-toc="Steganaliz is" data-sub="Topic 2.3">
-  <h2>The concept of steganalysis, its functions and methods for detecting hidden data</h2>
-  <p class="lead-p">The company's servers send out thousands of images every day. Which one has a hidden customer base? Steganalytic Digital Guardian Wendy whose job is not just to say yes/no.</p>
+<section class="sec" data-toc="Steganalysis" data-sub="Topic 2.3">
+  <h2>The concept of steganalysis, its tasks and methods of detecting hidden data</h2>
+  <p class="lead-p">Every day thousands of images leave the company server. In which of them is the customer database hidden? The steganalyst is the “digital warden Wendy”. The job does not stop at saying “yes or no”.</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Steganaliz is</strong> The domain that deals with detecting the presence of a hidden message on an object (the main task), as well as determining the method of concealment, the size of the upload, the location of the message and if possible the message itself.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>Steganalysis</strong> is the field concerned with detecting the presence of a hidden message in an object (the main task), as well as determining the hiding method, the payload size, the location of the message and, if possible, the message itself.</p></div>
 
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">Steganalysis tasks are</h4><ol>
-      <li><b>Determine the</b> pure or stego (dual classification).</li>
-      <li><b>Quantitative estimate is</b> What is the percent load (bpp)?</li>
-      <li><b>Determine the method</b> LSB, F5, S-UNIWARD...? -</li>
-      <li><b>Localization</b> What pixels are in the message?</li>
-      <li><b>Unlocking</b> Find the key and read the message (along with cryptanalysis).</li>
+    <div class="card"><h4 style="margin-top:0">Tasks of steganalysis</h4><ol>
+      <li><b>Detection</b> — clean or stego (binary classification).</li>
+      <li><b>Quantitative estimation</b> — what percentage is the payload (bpp)?</li>
+      <li><b>Method identification</b> — LSB, F5, S-UNIWARD…?</li>
+      <li><b>Localisation</b> — in which pixels is the message?</li>
+      <li><b>Extraction</b> — finding the key and reading the message (together with cryptanalysis).</li>
     </ol></div>
     <div class="card"><h4 style="margin-top:0">Approaches</h4><ul>
-      <li><b>Targeted</b> looks for a specific algorithm trace: LSB to replace xi-square, RS, SPA.</li>
-      <li><b>Blind or Universal</b> doesn't know the algorithm: many statistical features are taken, and machine learning classifiers categorize them as clean/stego.</li>
-      <li><b>The visual</b> Visualizing bit-levels (for simplicity only)</li>
+      <li><b>Targeted</b> — looks for the trace of a specific algorithm: chi-square, RS, SPA for LSB replacement.</li>
+      <li><b>Blind / universal</b> — does not know the algorithm: many statistical features are extracted and a machine learning classifier separates “clean” from “stego”.</li>
+      <li><b>Visual</b> — inspecting bit planes by eye (only for simple cases).</li>
     </ul></div>
   </div>
 
-  <h3>1 . Visual attack is</h3>
-  <p>As you can see in the simulator, a natural image on an LSB plane typically has some structure (especially in smooth areas), while a sequentially written message turns it into white noise.</p>
+  <h3>1. Visual attack</h3>
+  <p>As you saw in the simulator, in the LSB plane a natural image usually has some structure (especially in smooth areas), whereas a sequentially written message turns it into “white noise”. The drawback: it does not work on noisy photographs or when the message is scattered over random pixels.</p>
 
-  <h3>2. the xi-square attack of paired values (Westfeld and Pfitzmann, 1999)</h3>
-  <p>In LSB swapping, the values are only exchanged within a pair of (2k, 2k+1) and when fully written out, the frequencies within the pair will be equal. <code>e<sub>k</sub> = (h<sub>2k</sub> + h<sub>2k+1</sub>) / 2</code> and is deemed</p>
+  <h3>2. Chi-square attack on pairs of values (Westfeld and Pfitzmann, 1999)</h3>
+  <p>With LSB replacement, values swap only within a (2k, 2k+1) pair, and when the image is fully written the frequencies within a pair become equal. The test: the expected frequency is taken as <code>e<sub>k</sub> = (h<sub>2k</sub> + h<sub>2k+1</sub>) / 2</code> and</p>
   <pre class="code"><span class="code-cap">PoV chi-square</span>χ² = Σ (h[2k] − e_k)² / e_k ,  k = 0 … 127  (e_k > 4 bo‘lganlar)
 p  = 1 − F_χ²(χ², d−1)        <span class="tc"># d — hisobga olingan juftliklar soni</span>
 p ≈ 1  →  juftliklar tekislangan: LSB yashirilgan ehtimoli yuqori
 p ≈ 0  →  toza rasm</pre>
-  <p>This test finds the message sequence correctly and calculates p for a larger portion of the image starting from the beginning, showing also the load limit (the curve in the simulator).</p>
+  <p>This test is good at finding a sequentially written message, and by computing p for an increasingly large part of the image starting from its beginning it also shows the payload boundary (the curve in the simulator).</p>
 
-  <div class="w-py" id="py-3" data-title="Task: statistics of xi-square" data-desc="For the pairs (h0,h1), (h2,h3)... calculate χ2 = Σ (a−e)2/e for all pairs where e > 0. chi2 = X.XX (2 cells), and if the next row has a value of χ2 < number of pairs, then Suspect: LSB, otherwise output as Clear (simplified rule)." data-stdin="100 40 80 20 60 30">
+  <div class="w-py" id="py-3" data-title="Task: the chi-square statistic" data-desc="One line contains the histogram values h0 h1 h2 … (an even number of them). For the pairs (h0,h1), (h2,h3)… let e = (a+b)/2; over the pairs with e > 0 compute χ² = Σ (a−e)²/e. Print «chi2 = X.XX» (2 decimal places) and, on the next line, «Shubhali: LSB» if χ² < the number of pairs, otherwise «Toza» (a simplified rule)." data-stdin="100 40 80 20 60 30">
   <script type="text/plain" class="kod">
 h = list(map(int, input().split()))
   </script>
@@ -999,31 +999,31 @@ else:
     print("Toza")
   </script></div>
 
-  <h3>3. RS analysis (Friedrich, Goljan and Du, 2001) is the</h3>
-  <p>The image is divided into small groups (e.g., 4 adjacent pixels) and the notation of each group is measured (the sum of the adjacent differences f). Then two different differentiations are applied to the group: <b>F1 to</b> (2k 2k+1, which is the inverse of LSB) and <b>F−1</b> (2k−1 2k). Groups with increased unevenness (f) <b>R</b> (regular), reduced groups <b>S</b> (singles) In a clean image , R is<sub>and M</sub> ≈ R is<sub>- M</sub> and S<sub>and M</sub> ≈ S<sub>- M</sub>; R as LSB is written<sub>and M</sub> and S<sub>and M</sub> approach each other, R<sub>- M</sub> and S<sub>- M</sub> It's moving away from these curves. <b>load size</b> The method also finds a randomly scattered LBS record and is explored in more depth in Practice 4.</p>
+  <h3>3. RS analysis (Fridrich, Goljan, Du, 2001)</h3>
+  <p>The image is divided into small groups (for example, 4 neighbouring pixels) and the “roughness” of each group (the sum of neighbouring differences, f) is measured. Then two kinds of “flipping” are applied to the group: <b>F₁</b> (2k ↔ 2k+1, i.e. inverting the LSB) and <b>F₋₁</b> (2k−1 ↔ 2k). Groups whose roughness (f) increases are counted as <b>R</b> (regular), those where it decreases as <b>S</b> (singular). In a clean image R<sub>M</sub> ≈ R<sub>−M</sub> and S<sub>M</sub> ≈ S<sub>−M</sub>; as more LSB data is written, R<sub>M</sub> and S<sub>M</sub> move closer to each other, while R<sub>−M</sub> and S<sub>−M</sub> move apart. The <b>payload size</b> can also be estimated from these curves. The method also finds randomly scattered LSB embedding and is examined in more depth in Practical class 4.</p>
 
-  <h3>Blind steganalysis and machine learning</h3>
-  <p>The modern practice is to extract a lot of statistics from the image. <b>SRM</b> (Spatial Rich Model, Fridrich and Kodovský, 2012) calculates tens of thousands of characters based on residual filters. Then an ensemble classifier or convolutional neural network (such as architectures like SRNet) is trained to distinguish between clean and stego images. This requires a lot of computation right here <b>parallel and GPU computing</b> And I think that's the key.</p>
+  <h3>4. Blind steganalysis and machine learning</h3>
+  <p>Modern practice: a great many statistical features are extracted from an image — for example, <b>SRM</b> (Spatial Rich Model, Fridrich and Kodovský, 2012) computes tens of thousands of features based on residual filters. Then an ensemble classifier or a convolutional neural network (for example, architectures such as SRNet) is trained to separate clean images from stego ones. This requires a very large amount of computation — this is exactly where <b>parallel and GPU computing</b> plays a decisive role.</p>
 
   <div class="w-match" data-title="Method → its idea"><script type="application/json">
   [["Vizual hujum","Visual representation of LSB bit level"],["Xi-kvadrat (PoV)","(2k, 2k+1) juftliklarining tekislanishi"],["RS tahlil","Ratio of the smoothness groups in rotations F1 and F−1"],["SRM + klassifikator","Multiple residuals and machine learning (blind steganalysis)"],["Analysis of the file structure","Excess bytes and metadata after the end of a file"]]
   </script></div>
 </section>
 
-<section class="sec" data-toc="Safety and Efficiency" data-sub="Topic 2.4">
-  <h2>The safety, efficiency of steganographic systems and the importance of steganographic analysis in information security</h2>
-  <p class="lead-p">How good is a steganographic system? The answer depends on three metrics: how long it hides (signature), how much of the quality it degrades (breach) and how easy it is to detect (safety).</p>
+<section class="sec" data-toc="Security and efficiency" data-sub="Topic 2.4">
+  <h2>Security and efficiency of steganographic systems and the importance of steganalysis for information security</h2>
+  <p class="lead-p">How “good” is a steganographic system? The answer depends on three measures: how much it hides (capacity), how much it spoils the quality (distortion) and how easily it is detected (security).</p>
 
-  <div class="table-wrap"><div class="cap">Table 2.4 . Criteria for the assessment of steganographic system</div>
+  <div class="table-wrap"><div class="cap">Table 2.4. Criteria for evaluating a steganographic system</div>
   <table><thead><tr><th>Criterion</th><th>Measure</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Capacity</td><td>bpp (bit / pixel), byte; relative load</td><td>The theoretical maximum of 3 bpp in 24-bit image with 1-LSB method</td></tr>
-    <tr><td>Breaches</td><td><code>MSE = (1/n)·Σ(x−y)²</code>, <code>PSNR = 10·log10(255²/MSE)</code>and SSIM</td><td>When the PSNR is greater than about 40 dB, the difference usually isn't noticeable</td></tr>
-    <tr><td>Security (uncertainty)</td><td>The probability of failure of the steganalizator; theoretically KulbakLeybler distance between container and stego distributions (C. Cachin, ε-safety)</td><td>Ideally , the steganalizator doesn ' t perform better than a coin flip .</td></tr>
-    <tr><td>Stability</td><td>Bit error ratio (BER) after compression, size change, and noise</td><td>The main criteria in watermarks</td></tr>
-    <tr><td>Computing cost</td><td>Hide/open time</td><td>Flexible methods and blind steganalysis are heavily parallel</td></tr>
+    <tr><td>Capacity</td><td>bpp (bits/pixel), bytes; relative payload</td><td>the theoretical maximum with the 1-LSB method in a 24-bit image is 3 bpp</td></tr>
+    <tr><td>Distortion</td><td><code>MSE = (1/n)·Σ(x−y)²</code>, <code>PSNR = 10·log10(255²/MSE)</code>and SSIM</td><td>if PSNR is above about 40 dB, the difference is usually invisible to the eye</td></tr>
+    <tr><td>Security (undetectability)</td><td>the steganalyser's error probability; theoretically, the Kullback–Leibler distance between the cover and stego distributions (C. Cachin, ε-security)</td><td>Ideally, the steganalyser cannot do better than tossing a coin</td></tr>
+    <tr><td>Stability</td><td>bit error rate (BER) after compression, resizing and noise</td><td>The main criterion for watermarks</td></tr>
+    <tr><td>Computing cost</td><td>Embedding/extraction time</td><td>adaptive methods and blind steganalysis are heavy — they are parallelised</td></tr>
   </tbody></table></div>
 
-  <p>Important theoretical result <b>square root law</b> (square root law): if the statistics of containers are not completely known, then the amount of data that can be safely stored in an n-element container is approximately <code>√n</code> So if you're hiding too many lines in the big picture, it reduces security.</p>
+  <p>An important theoretical result is the <b>square root law</b>: if the cover statistics are not fully known, the amount of data that can be safely hidden in a cover of n elements grows roughly in proportion to <code>√n</code>, not to n. That is, hiding “linearly” more in a large image lowers security.</p>
 
   <div class="w-trials" data-title="Predict"><script type="application/json">
   [{"t":"PSNR of the complete LSB record","task":"<p>A random bit (100% load) is written to the LSB of each byte.</p>","predict":{"q":"What's the approximate PSNR?","o":["≈ 51 dB","≈ 20 dB","≈ 3 dB","∞"],"a":0},"result":"MSE ≈ 0,5 → PSNR = 10·log10(65025/0,5) ≈ 51,1 dB","why":"The error is so small that the eye can't tell the difference, but statistical tests (xi-square, RS) find such an entry easily.","more":"So PSNR is a measure of quality, not safety!"},
@@ -1031,18 +1031,18 @@ else:
    {"t":"Encrypted message and square","task":"<p>The message was first encrypted with AES and then written to the entire image in LCBS.</p>","predict":{"q":"What is the result of an x-square attack?","o":["p ≈ 1 — baribir payqaladi","p ≈ 0 — payqalmaydi","Test ishlamaydi","Xabar o‘qiladi"],"a":0},"result":"p ≈ 1: the fact of concealment is detected, but the content is not read.","why":"Encryption makes the bits random -- that is, it equates those pairs -- and encryption creates privacy, not anonymity."}]
   </script></div>
 
-  <h3>Importance in information security</h3>
+  <h3>Importance for information security</h3>
   <ul>
-    <li><b>Preventing data leakage (DLP)</b>: an internal attacker may try to extract confidential files from inside images or audio.</li>
-    <li><b>Malware and malware</b>: instances of configuration, commands or malicious code hidden within images have been noted by security researchers; the network filter skips a normal image.</li>
-    <li><b>Hidden network channels</b>: Control the botnet through DNS queries or packet fields.</li>
-    <li><b>Digital forensics</b>To search millions of files on devices seized in the investigation.</li>
-    <li><b>Positively applied</b>It's about: watermarks for copyright, authenticity of documents, secure communication in the face of censorship.</li>
+    <li><b>Data loss prevention (DLP)</b>: an insider may try to take confidential files out inside an image or audio file.</li>
+    <li><b>Malware</b>: security researchers have recorded cases where configuration, commands or pieces of malicious code were hidden inside images; a network filter lets the “ordinary picture” through.</li>
+    <li><b>Covert network channels</b>: controlling a botnet through DNS queries or packet fields.</li>
+    <li><b>Digital forensics</b>: checking millions of files on devices seized during an investigation.</li>
+    <li><b>Positive uses</b>: copyright watermarks, document authenticity, secure communication under censorship.</li>
   </ul>
 
-  <h3>Parallel steganalysis: how can you examine millions of images?</h3>
-  <p>Checking each image is independent of the others <b>Embarrassingly parallel</b> problem: p ≈ 1. In a cluster, the image set is divided into workers (data parallelism), each worker performs character sorting and classification, and the results are stored in a central database. Heavy-duty character computation such as SRM and neural network inference is performed on the GPU. A mesh node typically does not compute <b>read from disk and network</b> It becomes I/O.</p>
-  <div class="w-py" id="py-4" data-title="Evaluation of the time for parallel steganalysis">
+  <h3>Parallel steganalysis: how can millions of images be checked?</h3>
+  <p>Checking each image does not depend on any other — this is an <b>“embarrassingly parallel”</b> problem: p ≈ 1. On a cluster the image set is divided among workers (data parallelism), each worker performs feature extraction and classification, and the results are gathered into a central database. Computing heavy features such as SRM and neural network inference run on GPUs. The bottleneck is usually not the computation but <b>reading from disk and network</b> (I/O).</p>
+  <div class="w-py" id="py-4" data-title="Estimating the time of parallel steganalysis">
   <script type="text/plain" class="kod">
 rasmlar = 2_000_000          # tekshiriladigan rasmlar
 t_rasm = 0.040               # 1 rasm uchun belgi ajratish + klassifikatsiya, s (shartli)
@@ -1059,34 +1059,34 @@ for n in [8, 32, 128, 512]:
 p = rasmlar * t_rasm / t1
 print(f"Parallel ulush p = {p:.5f}, Amdahl chegarasi = {1/(1-p):.0f}x")
   </script></div>
-  <div class="callout note"><span class="ct">Connection</span><p>This account is a direct example of the topic How to develop parallel algorithms and how to parallelize problems in independent learning: <b>decomposition by data</b> (sharing of images), <b>decomposition by tasks</b> (conveying signal separation and classification to different nodes) and load balancing.</p></div>
+  <div class="callout note"><span class="ct">Connection</span><p>This calculation is a direct example for the independent study topic “Developing parallel algorithms and methods of parallelising problems”: <b>data decomposition</b> (splitting the images), <b>task decomposition</b> (pipelining feature extraction and classification across different nodes) and load balancing.</p></div>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Misconception</th><th>Why is it wrong?</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>A high PSNR means the system is secure</td><td>The PSNR measures only distortion; a full 51 dB LSB record is immediately detected by xi-square</td><td>Evaluate security by steganalizator error</td></tr>
-    <tr><td>You can also write LSB to JPEGs</td><td>Loses pixel LSBs when compressing JPEG</td><td>DCT coefficients (F5 and so on) for JPEG or PNG/BMP</td></tr>
-    <tr><td>Hide the encrypted message and it won't be detectable</td><td>Encryption hides content, not statistical authority</td><td>Low load + flexible method + key-dependent random path</td></tr>
-    <tr><td>Steganography and watermarking Something</td><td>The opposite of goals: secrecy stability</td><td>Recalling table 2.1</td></tr>
-    <tr><td>Xi-square finds all the ways</td><td>LSB matching does not equalize (±1) pairs</td><td>Blind steganalysis (SRM + classifier) is performed</td></tr>
-    <tr><td>Steganalysis is purely a scientific issue</td><td>DLP, malware and hidden channels real SOC tasks</td><td>Automatic checks at border gates</td></tr>
+    <tr><td>“PSNR is high, so the system is secure”</td><td>PSNR measures only distortion; full LSB embedding at 51 dB is detected immediately by chi-square</td><td>Judge security by the steganalyser's error</td></tr>
+    <tr><td>“LSB can be written into JPEG too”</td><td>Pixel LSBs are lost in JPEG recompression</td><td>For JPEG use DCT coefficients (F5 etc.), or use PNG/BMP</td></tr>
+    <tr><td>“If we hide an encrypted message, it cannot be detected”</td><td>Encryption hides the content, not the statistical trace</td><td>Low payload + an adaptive method + a key-dependent random path</td></tr>
+    <tr><td>“Steganography and a watermark are the same thing”</td><td>Their goals are opposite: secrecy ↔ robustness</td><td>Recall Table 2.1</td></tr>
+    <tr><td>“Chi-square finds all methods”</td><td>LSB matching (±1) does not level out the pairs</td><td>Blind steganalysis (SRM + classifier)</td></tr>
+    <tr><td>“Steganalysis is only an academic problem”</td><td>DLP, malware and covert channels are real SOC tasks</td><td>Automated checks at border gateways</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>Cryptography hides the meaning, steganography conceals the existence; the Simmons model: Alice, Bob, the guard.</li>
-    <li>The demand triangle is imperceptibility capacity stability.</li>
-    <li>Replace the LSB: <code>(x &amp; 254) | bit</code>; the values only change within (2k, 2k+1).</li>
-    <li>Steganalysis: visual, chi-squared (PoV), RS, SPA, SRM + ML (blinded by the eye).</li>
-    <li>PSNR is quality, not security.</li>
+    <li>Cryptography hides the content, steganography hides the existence; Simmons's model: Alice, Bob, the warden.</li>
+    <li>The triangle of requirements: imperceptibility ↔ capacity ↔ robustness.</li>
+    <li>LSB replacement: <code>(x &amp; 254) | bit</code>; values swap only within (2k, 2k+1).</li>
+    <li>Steganalysis: visual, chi-square (PoV), RS, SPA, SRM + ML (blind).</li>
+    <li>PSNR is quality, not security. Steganalysis of large collections is an almost perfectly parallel problem.</li>
   </ol></div>
   <div class="hayot">
     <div><span class="e">:ik-rasm:</span><b>Social networks</b>Instagram and Telegram recompress images — a simple LSB message gets destroyed (the active warden effect).</div>
     <div><span class="e">:ik-video:</span><b>Cinema and streaming</b>An invisible watermark in copies of films — to find the source of a leak.</div>
-    <div><span class="e">:ik-server:</span><b>Corporate DLP</b>Automatic checking of images and documents in outgoing mail.</div>
+    <div><span class="e">:ik-server:</span><b>Corporate DLP</b>Automatically checking images and documents in outgoing email.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"The value of 155 can be converted to 156 in the LSB swap.","a":false,"e":"155 odd: can only go to 154 or remain the same."},
@@ -1116,50 +1116,50 @@ print(f"Parallel ulush p = {p:.5f}, Amdahl chegarasi = {1/(1-p):.0f}x")
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What's the difference between steganography, cryptography and digital watermarking?</summary><p>Cryptography makes the content unreadable, steganography hides the existence of a message, and watermarking adds an indelible mark of ownership (stability is a basic requirement).</p></details>
-    <details class="qa"><summary>Describe three types of guards in the Simmons model.</summary><p>Passive monitors and stops the suspicious email; active slightly modifies the object (heat, size); malicious sends fake stego-messages to deceive.</p></details>
-    <details class="qa"><summary>The three main requirements for a steganographic system and their reconciliation.</summary><p>Insensibility, capacity, stability. As one increases, the other decreases: many bits increase writeability, excess capacity decreases for stability.</p></details>
-    <details class="qa"><summary>What is the difference between LSB replacement and LSB adjustment (±1)?</summary><p>In swapping, the LSB is directly equated to a bit (producing pair asymmetry); in matching, an arbitrary ±1 is added if it does not match xi-square attack fails.</p></details>
-    <details class="qa"><summary>Where is the information hidden in a JPEG image?</summary><p>The quantum DCT coefficients are JSteg, OutGuess, F5 (with matrix coding).</p></details>
-    <details class="qa"><summary>Give examples of hiding in text and network protocols.</summary><p>Text: spaces, invisible Unicode characters, synonyms. network: IP ID, TCP address fields, time between packets, tunneling of the DNS.</p></details>
-    <details class="qa"><summary>How does a chi-square attack work, and when is it ineffective?</summary><p>Checks the equality of frequencies for pairs (2k, 2k+1): p ≈ 1 written LSB. LSB is inefficient with adaptive and context-sensitive methods.</p></details>
-    <details class="qa"><summary>Explain the idea of RS analysis.</summary><p>R and S are listed according to how the smoothness of the pixel groups changes after rotations F1 and F−1; in a clean image , R<sub>and M</sub>≈R is<sub>- M</sub>When written in LSB, they differ the estimated load volume.</p></details>
-    <details class="qa"><summary>By what criteria is a steganographic system evaluated?</summary><p>This is the ratio of capacity (bpp), failure (MSE, PSNR, SSIM), safety (steganalizator error, KL distance), stability (BER), and computational cost.</p></details>
-    <details class="qa"><summary>How do you parallelise a large volume of steganalysis?</summary><p>Data-driven decomposition: the images are divided into workers, each performing character separation and classification independently (GPU), results are compiled; sequential part model loading, merging and I/O.</p></details>
+    <details class="qa"><summary>What is the difference between steganography, cryptography and digital watermarking?</summary><p>Cryptography makes the content unreadable, steganography hides the existence of a message, and a watermark adds a mark of ownership that cannot be removed (robustness is the main requirement).</p></details>
+    <details class="qa"><summary>Describe the three kinds of warden in Simmons's model.</summary><p>Passive — observes and stops a suspicious letter; active — slightly alters the object (compression, resizing); malicious — deceives by sending forged stego messages.</p></details>
+    <details class="qa"><summary>The three main requirements for a steganographic system and the trade-off between them.</summary><p>Imperceptibility, capacity, robustness. When one rises, another falls: writing many bits strengthens the trace, and redundancy for robustness reduces capacity.</p></details>
+    <details class="qa"><summary>What is the difference between LSB replacement and LSB matching (±1)?</summary><p>In replacement the LSB is set directly to the bit (the asymmetry of pairs appears); in matching, if there is a mismatch a random ±1 is added — the chi-square attack does not work.</p></details>
+    <details class="qa"><summary>Where is data hidden in JPEG images? Give examples of methods.</summary><p>In the quantised DCT coefficients: JSteg, OutGuess, F5 (with matrix encoding).</p></details>
+    <details class="qa"><summary>Give examples of hiding in text and in network protocols.</summary><p>Text: spaces, invisible Unicode characters, synonyms. Network: IP ID, TCP header fields, inter-packet timing, DNS tunnelling.</p></details>
+    <details class="qa"><summary>How does the chi-square attack work and when is it ineffective?</summary><p>It checks whether the frequencies of the (2k, 2k+1) pairs are equal: p ≈ 1 means LSB data has been written. It is ineffective against LSB matching and content-adaptive methods.</p></details>
+    <details class="qa"><summary>Explain the idea of RS analysis.</summary><p>R and S groups are counted according to how the smoothness of pixel groups changes after the F₁ and F₋₁ flips; in a clean image R<sub>M</sub>≈R<sub>−M</sub>, and when LSB data is written they diverge — the payload size is estimated.</p></details>
+    <details class="qa"><summary>By which criteria is a steganographic system evaluated?</summary><p>Capacity (bpp), distortion (MSE, PSNR, SSIM), security (steganalyser error, KL distance), robustness (BER), computational cost.</p></details>
+    <details class="qa"><summary>How is large-scale steganalysis parallelised?</summary><p>Data decomposition: the images are divided among workers, each independently performs feature extraction and classification (GPU), and the results are gathered; the sequential part is model loading, merging and I/O.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The subject of independent education in the science program is: <b>Methods of developing parallel algorithms and parallelizing problems</b> (6 hours)</p>
+  <p>Independent study topic from the course syllabus: <b>“Developing parallel algorithms and methods of parallelising problems”</b> (6 hours).</p>
   <ol class="num-list">
-    <li>Create a plan to parallelise the steganography or steganalysis problem of your choice: type of decomposition (data/task/conveyor), communication between workers, sequential part.</li>
-    <li>Replace the Parallel steganalysis time estimation in class code with your own parameters and get an acceleration table for N = 1...512.</li>
-    <li>In the simulator, multiply the load by 10%, 50%, 100% and write down the PSNR and p-value of xi squared on a table to draw conclusions.</li>
+    <li>Draw up a plan for parallelising the steganography or steganalysis problem in your variant: the type of decomposition (data / task / pipeline), communication between workers, the sequential part.</li>
+    <li>Modify the code from the lesson, “Estimating the time of parallel steganalysis”, with your own parameters and obtain a speedup table for N = 1…512.</li>
+    <li>In the simulator set the payload to 10%, 50% and 100%, record the PSNR and the chi-square p-value in a table and draw a conclusion.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
   ["Testing 10,000 PNG images with a chi-square test (each image is independent)","Performing a single large 8K image in tiles with parallel LSB masking","Compute the LSB statistics in parallel by dividing a 1-hour WAV audio file into chunks","Conveyor for real-time checking of outgoing images in the corporate mail slot","Calculating SRM characters on the GPU and performing classification on the CPU (conveyor)","Parallel steganalysis of each frame in the video stream","Search DNS logs for hidden tunnels with map-reduce","Digital forensics: checking 500,000 files on the seized disk for attachments","Multi-stream search for hidden Unicode characters in text documents","Comparing different versions of the same image (Telegram, Instagram after compression)","Hiding LSB in a random order (key-based) and performing it on many workers","Creating a database of stego-images: 5 different uploads × 2000 images, with parallel generation"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>The decomposition is correctly selected and shown in the diagram</td><td>2</td></tr>
-    <tr><td>Acceleration table and calculated Amdahl limit</td><td>1</td></tr>
-    <tr><td>The results of the simulator experiment (PSNR, p) are shown in table</td><td>1</td></tr>
-    <tr><td>Conclusion-based, safety aspects highlighted</td><td>1</td></tr>
+    <tr><td>The decomposition is chosen correctly and shown in the diagram</td><td>2</td></tr>
+    <tr><td>The speedup table and the Amdahl limit are calculated</td><td>1</td></tr>
+    <tr><td>The results of the simulator experiment (PSNR, p) are in a table</td><td>1</td></tr>
+    <tr><td>The conclusion is justified and the security aspect is covered</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>The target</b>Steganography hiding the existence of a message; used in conjunction with cryptography.</div>
+    <div><b>Goal</b>Steganography hides the existence of a message; it is used together with cryptography.</div>
     <div><b>Model</b>S = Emb(C, M, K); the warden is passive, active or malicious.</div>
-    <div><b>The Murosa</b>Insensibility capacity steadiness.</div>
-    <div><b>Methods</b>Spatial (LSB, ±1), DCT (JSteg, F5), flexible (S-UNIWARD); audio, text, and network channels are also available.</div>
-    <div><b>LSB footprint</b>Values are the basis for a xi-squared attack only in pairs (2k, 2k+1).</div>
-    <div><b>Steganaliz is</b>Visual, chi-squared, RS, SPA, SRM + ML (blinded by the camera).</div>
-    <div><b>Rate it</b>bpp, MSE/PSNR quality; undetectability safety; law of √n.</div>
-    <div><b>Parallels</b>The steganalysis of large sets is embarrassingly parallel: GPU + cluster, narrow band I/O.</div>
+    <div><b>Trade-off</b>Imperceptibility ↔ capacity ↔ robustness.</div>
+    <div><b>Methods</b>Spatial (LSB, ±1), DCT (JSteg, F5), adaptive (S-UNIWARD); audio, text, network channels.</div>
+    <div><b>The LSB trace</b>Values stay only within a (2k, 2k+1) pair — the basis of the chi-square attack.</div>
+    <div><b>Steganalysis</b>Visual, chi-square, RS, SPA, SRM + ML (blind).</div>
+    <div><b>Evaluation</b>bpp, MSE/PSNR — quality; undetectability — security; the √n law.</div>
+    <div><b>Parallel</b>Steganalysis of large collections is embarrassingly parallel: GPU + cluster, the bottleneck is I/O.</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -611,7 +611,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/2_Amaliy_mashgulotlar/07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/2_Amaliy_mashgulotlar/07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/2_Amaliy_mashgulotlar/07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/2_Amaliy_mashgulotlar/07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html">
 </head>
 <body data-prog="pth">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "pth", "title": "区块链技术入门", "lead": "今天你是一个小型区块链网络的工程师。你将在Python中计算区块哈希，挖掘nonce构建区块链，编写检查链有效性的验证器，然后在共识实验室中测试51%攻击和拜占庭节点。最后评估一个真实场景——大学文凭登记册——的安全性，并在Boss关卡中把nonce范围分给多个工作节点，编写并行挖矿程序。", "duration": "2 个学时（80 分钟）", "goals": ["能够按“索引|前一哈希|数据|nonce”格式计算区块哈希，并用Proof of Work挖出区块", "你可以创建一个区块链，然后写出一个验证器来检查它的hash，复杂性和连接.", "通过变更的影响，您可以分析区块，交易和哈希之间的关系.", "最困难的链条规则，PoS验证器选择和BFT准数", "在模拟器上，你可以用蒙特卡洛法测量攻击的51%概率，然后与Nakamoto的估值进行比较.", "你可以编写一个程序，并将子空间分为工作人员，然后分析加速."], "plan": ["进入区块链技术及其安全机制", "学习简单的区块链网络结构和运行原理", "分析区块，交易和加密哈希的相关性", "研究共识机制在区块链安全中的作用", "通过实例评估区块链系统的基本安全特性"], "file": "07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "pth", "title": "区块链技术入门", "lead": "今天你是一个小型区块链网络的工程师。你将在Python中计算区块哈希，挖掘nonce构建区块链，编写检查链有效性的验证器，然后在共识实验室中测试51%攻击和拜占庭节点。最后评估一个真实场景——大学文凭登记册——的安全性，并在Boss关卡中把nonce范围分给多个工作节点，编写并行挖矿程序。", "duration": "2 个学时（80 分钟）", "goals": ["按“索引|前一哈希|数据|nonce”格式计算区块哈希，并用Proof of Work挖出区块", "构建区块链，并编写按哈希、难度和链接关系进行检查的验证器", "通过修改带来的影响分析区块、交易与哈希之间的关系", "计算最重链规则、PoS 验证者选择和 BFT 法定人数", "在模拟器中用蒙特卡洛方法测量 51% 攻击的成功概率，并与 Nakamoto 估计值比较", "编写把 nonce 范围分给各工作单元的并行挖矿程序，并分析加速比"], "plan": ["区块链技术及其安全机制入门", "学习简单区块链网络的结构和工作原理", "分析区块、交易与密码学哈希之间的关系", "学习共识机制在区块链安全中的作用", "通过实例评估区块链系统的主要安全特性"], "file": "07_Blokcheyn_texnologiyasiga_kirish_va_uning_xavfsizlik_mexanizm.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">∥</span><span>信息安全中的并行与分布式计算</span></a>
@@ -642,12 +642,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>能够按“索引|前一哈希|数据|nonce”格式计算区块哈希，并用Proof of Work挖出区块</li><li>你可以创建一个区块链，然后写出一个验证器来检查它的hash，复杂性和连接.</li><li>通过变更的影响，您可以分析区块，交易和哈希之间的关系.</li><li>最困难的链条规则，PoS验证器选择和BFT准数</li><li>在模拟器上，你可以用蒙特卡洛法测量攻击的51%概率，然后与Nakamoto的估值进行比较.</li><li>你可以编写一个程序，并将子空间分为工作人员，然后分析加速.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>进入区块链技术及其安全机制</li><li>学习简单的区块链网络结构和运行原理</li><li>分析区块，交易和加密哈希的相关性</li><li>研究共识机制在区块链安全中的作用</li><li>通过实例评估区块链系统的基本安全特性</li></ol></div></div><div class="pyto"><p>今天的主要问题是： <b>为什么我相信这个链？</b> 在每一个任务之后，用一句话写出答案：哈希，复杂性，联系或共识.</p></div></section>
-<div class="hook"><b class="q">谁可以伪造你的文凭？</b><p>想象一下：美国大学毕业生证书的哈希记录在一个由四所大学管理的区块链上.雇主将文件加载到该区块链中，然后系统将哈希与注册表进行比较. 如果攻击者破坏了一个节点并修改了这些数据，会发生什么？如果他们破坏两个节点呢？ 今天，我们将用代码和模拟器来解决这个问题.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>按“索引|前一哈希|数据|nonce”格式计算区块哈希，并用Proof of Work挖出区块</li><li>构建区块链，并编写按哈希、难度和链接关系进行检查的验证器</li><li>通过修改带来的影响分析区块、交易与哈希之间的关系</li><li>计算最重链规则、PoS 验证者选择和 BFT 法定人数</li><li>在模拟器中用蒙特卡洛方法测量 51% 攻击的成功概率，并与 Nakamoto 估计值比较</li><li>编写把 nonce 范围分给各工作单元的并行挖矿程序，并分析加速比</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>区块链技术及其安全机制入门</li><li>学习简单区块链网络的结构和工作原理</li><li>分析区块、交易与密码学哈希之间的关系</li><li>学习共识机制在区块链安全中的作用</li><li>通过实例评估区块链系统的主要安全特性</li></ol></div></div><div class="pyto"><p>今天的核心问题：<b>“我为什么相信这条链？”</b>每完成一个任务，用一句话写下答案：哈希、难度、链接还是共识——是哪一个保护了你？</p></div></section>
+<div class="hook"><b class="q">谁能伪造你的毕业证？</b><p>设想一下：ADU 毕业生毕业证的哈希值被写入一个由四个大学节点运行的区块链。雇主上传毕业证文件——系统把哈希值与登记册比对。如果攻击者攻破一个节点并篡改记录会怎样？攻破两个节点呢？今天我们不靠猜测，而是用代码和模拟器找出答案。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"Tugun (node)","d":"计算机运行区块链程序，保存和检查区块的注册表副本."},
    {"t":"Murakkablik (difficulty)","d":"Blok xeshi qanchalik «kichik» bo‘lishi kerakligi. Darsimizda: xesh boshidagi hex nollar soni d; o‘rtacha 16^d urinish kerak."},
@@ -662,25 +662,25 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="理论提示" data-sub="主题 7.1">
-  <h2>进入区块链技术及其安全机制</h2>
-  <p class="lead-p">在第五讲中，我们介绍了区块链的历史，类型，区块链结构和主要攻击方式. 我们将这些机制和公式汇集到一个整体.</p>
-  <div class="table-wrap"><div class="cap">表7.1. 区块链安全机制及其保护特性</div>
-  <table><thead><tr><th>机制</th><th>如何工作</th><th>可以保护</th></tr></thead><tbody>
-    <tr><td>缓冲链</td><td>每个区块保存前一个区块的哈希</td><td>优点： 可以看到历史更改</td></tr>
-    <tr><td>默克尔的根</td><td>将所有交易汇集到一个根哈希</td><td>区块内交易的整体性</td></tr>
-    <tr><td>数字签名</td><td>每笔交易都必须使用其所有者的私钥</td><td>验证，没有否定</td></tr>
-    <tr><td>在线服务</td><td>有权为工作或抵押而加块</td><td>塞比尔袭击，便宜地重写历史</td></tr>
-    <tr><td>进行P2P复制</td><td>每个完整节点的完整副本</td><td>可用性，没有单一故障点</td></tr>
-    <tr><td>经济激励</td><td>奖励和佣金可以使开采更有效率</td><td>关闭攻击</td></tr>
+  <h2>区块链技术及其安全机制入门</h2>
+  <p class="lead-p">在第5讲中，你已经了解了区块链的历史、类型、区块结构和主要攻击。现在把实践课需要的机制和公式集中列出。</p>
+  <div class="table-wrap"><div class="cap">表 7.1 区块链安全机制及其保护的特性</div>
+  <table><thead><tr><th>机制</th><th>工作原理</th><th>保护什么</th></tr></thead><tbody>
+    <tr><td>哈希链</td><td>每个区块保存前一区块的哈希</td><td>完整性：篡改历史会被发现</td></tr>
+    <tr><td>Merkle 根</td><td>所有交易汇总为一个根哈希</td><td>区块内交易的完整性</td></tr>
+    <tr><td>数字签名</td><td>每笔交易用所有者的私钥签名</td><td>身份认证、不可否认性</td></tr>
+    <tr><td>PoW / PoS</td><td>凭工作量或质押获得出块权</td><td>女巫攻击（Sybil）、低成本改写历史</td></tr>
+    <tr><td>P2P 复制</td><td>每个全节点都有完整副本</td><td>可用性，无单点故障</td></tr>
+    <tr><td>经济激励</td><td>奖励和手续费使诚实挖矿有利可图</td><td>让攻击无利可图</td></tr>
   </tbody></table></div>
-  <div class="table-wrap"><div class="cap">表7.2 运算公式</div>
+  <div class="table-wrap"><div class="cap">表 7.2 实践课公式</div>
   <table><thead><tr><th>指标</th><th>公式</th><th>示例</th></tr></thead><tbody>
-    <tr><td>区块哈希 （在我们的课程中）</td><td>SHA-256(“索引|前一哈希|数据|nonce”)</td><td><code>1|00b6…|Ali Vali 5|64</code></td></tr>
-    <tr><td>一次尝试成功</td><td>p = 16 个<sup>-d 时间</sup></td><td>d = 3 → 1/4096</td></tr>
-    <tr><td>平均尝试</td><td>E = 16 个<sup>在</sup></td><td>d = 4 → 65 536 在</td></tr>
-    <tr><td>区块</td><td>W = 16 个<sup>在</sup>; 连锁工作已收集</td><td>3个d = 2个块 → 768</td></tr>
-    <tr><td>BFT 的耐久性</td><td>在<sub>最多的</sub> = （n − 1）/3，一个定量 Q = 2f<sub>最多的</sub> + 1</td><td>n = 7 → f = 2 ， Q = 5 在</td></tr>
-    <tr><td>平行挖掘</td><td>平均值：S = 1/（s + （1 − s） /K</td><td>K = 8 ， s = 0.05 → 5.9 倍</td></tr>
+    <tr><td>区块哈希（本课中）</td><td>SHA-256(“索引|前一哈希|数据|nonce”)</td><td><code>1|00b6…|Ali Vali 5|64</code></td></tr>
+    <tr><td>单次尝试成功概率</td><td>p = 16<sup>−d</sup></td><td>d = 3 → 1/4096</td></tr>
+    <tr><td>平均尝试次数</td><td>E = 16<sup>d</sup></td><td>d = 4 → 65536</td></tr>
+    <tr><td>区块的“工作量”</td><td>W = 16<sup>d</sup>；链的工作量为总和</td><td>3 个 d = 2 的区块 → 768</td></tr>
+    <tr><td>BFT 容错能力</td><td>f<sub>max</sub> = ⌊(n − 1)/3⌋，法定人数 Q = 2f<sub>max</sub> + 1</td><td>n = 7 → f = 2，Q = 5</td></tr>
+    <tr><td>并行挖矿</td><td>T(K) ≈ T(1)/K（平均），Amdahl：S = 1/(s + (1 − s)/K)</td><td>K = 8，s = 0.05 → 5.9 倍</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"d = 2 bo‘lganda o‘rtacha 256 ta urinish kerak.","a":true,"e":"16² = 256."},
@@ -691,29 +691,29 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="网络结构" data-sub="主题 7.2">
-  <h2>学习简单的区块链网络结构和运行原理</h2>
-  <p class="lead-p">四所大学--安迪，纳曼甘，费尔干娜和塔什金--都在管理一个统一的学位注册表.每一个都有一个节点.首先我们编程这个节点做什么.</p>
+  <h2>学习简单区块链网络的结构和工作原理</h2>
+  <p class="lead-p">四所大学——安集延、纳曼干、费尔干纳和塔什干——共同维护一个毕业证登记册。每所大学有一个节点。首先我们用程序实现单个节点要做的工作。</p>
   <figure class="fig">
-    <svg viewBox="0 0 600 220" role="img" aria-label="四个节点的 P2P 网络">
+    <svg viewBox="0 0 600 220" role="img" aria-label="四节点 P2P 网络">
       <g stroke="#22E3A0" stroke-width="2" opacity=".55"><line x1="120" y1="60" x2="480" y2="60"/><line x1="120" y1="60" x2="120" y2="170"/><line x1="480" y1="60" x2="480" y2="170"/><line x1="120" y1="170" x2="480" y2="170"/><line x1="120" y1="60" x2="480" y2="170"/><line x1="480" y1="60" x2="120" y2="170"/></g>
       <g font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">
         <circle cx="120" cy="60" r="34" fill="#0B1418" stroke="#22E3A0" stroke-width="2"/><text x="120" y="57" fill="#22E3A0">安集延</text><text x="120" y="73" fill="#A7B4BC" font-size="11">节点 A</text>
         <circle cx="480" cy="60" r="34" fill="#0B1418" stroke="#22E3A0" stroke-width="2"/><text x="480" y="57" fill="#22E3A0">纳曼干</text><text x="480" y="73" fill="#A7B4BC" font-size="11">节点 B</text>
         <circle cx="120" cy="170" r="34" fill="#0B1418" stroke="#22E3A0" stroke-width="2"/><text x="120" y="167" fill="#22E3A0">费尔干纳</text><text x="120" y="183" fill="#A7B4BC" font-size="11">节点 C</text>
         <circle cx="480" cy="170" r="34" fill="#0B1418" stroke="#22E3A0" stroke-width="2"/><text x="480" y="167" fill="#22E3A0">塔什干</text><text x="480" y="183" fill="#A7B4BC" font-size="11">节点 D</text>
-        <rect x="235" y="98" width="130" height="36" rx="8" fill="#FBBF2422" stroke="#FBBF24"/><text x="300" y="121" fill="#FBBF24">清单 × 4</text>
+        <rect x="235" y="98" width="130" height="36" rx="8" fill="#FBBF2422" stroke="#FBBF24"/><text x="300" y="121" fill="#FBBF24">登记册 × 4</text>
       </g>
     </svg>
-    <figcaption><b>图7.1 这里</b> 完全连接的四个节点网络：每个节点都有一个完整的注册表，新区块将被分发给所有邻里</figcaption>
+    <figcaption><b>图 7.1</b> 全连接的四节点网络：每个节点都有登记册的完整副本，新区块广播给所有相邻节点</figcaption>
   </figure>
 
-  <h3>模拟任务：一个节点的循环</h3>
+  <h3>示例任务：单个节点的工作循环</h3>
   <ol class="steps">
-    <li><div class="st-title">接受交易</div><p>接收完整的交易 （例如，ADU-2026-0147文凭哈希=9f2c...），检查签名并将其放入mempool.</p></li>
-    <li><div class="st-title">构建一个区块候选</div><p>索引=最后一个块+1，前面的哈希=最后一个块的哈希，数据=交易.</p></li>
-    <li><div class="st-title">挖掘时间</div><p>nonce = 0， 1， 2， ...  的哈希 <code>"0" * d</code> 现在，我们将在下面的页面上</p></li>
-    <li><div class="st-title">分发和检查</div><p>一个区块被发送给一个邻居;每个人都会重新计算哈希，检查其复杂性以及前者是否连接.</p></li>
-    <li><div class="st-title">添加到链</div><p>如果所有交易都通过了验证，那么块将被添加到注册表的末尾，并从mempool中删除相关交易.</p></li>
+    <li><div class="st-title">接收交易</div><p>节点收到一笔交易（例如“ADU-2026-0147 的毕业证哈希 = 9f2c…”），验证其签名后放入 mempool。</p></li>
+    <li><div class="st-title">构造候选区块</div><p>索引 = 最后区块 + 1，前一哈希 = 最后区块的哈希，数据 = 交易。</p></li>
+    <li><div class="st-title">挖矿</div><p>nonce = 0, 1, 2, …——直到哈希以 <code>"0" * d</code> 开头。</p></li>
+    <li><div class="st-title">广播与验证</div><p>区块发送给相邻节点；各节点重新计算哈希，检查难度以及与前一哈希的链接。</p></li>
+    <li><div class="st-title">上链</div><p>若所有检查都通过，区块被追加到登记册末尾，相应交易从 mempool 中删除。</p></li>
   </ol>
   <pre class="code"><span class="code-cap">本课使用的区块哈希格式</span><span class="tb">import</span> hashlib
 matn = <span class="ts">f"{indeks}|{oldingi}|{malumot}|{nonce}"</span>
@@ -725,7 +725,7 @@ xesh = hashlib.sha256(matn.encode()).hexdigest()   <span class="tc"># 64 ta hex 
   </script></div>
 
   <h3>自主任务</h3>
-  <div class="w-py" id="py-1" data-title="1 ， 区块哈希" data-stdin="1\nabc\nAli Vali 5\n42" data-rows="10" data-desc="输入 （每一个单独行）：索引，前面的哈希，数据，nonce. 将SHA-256 （（index是什么意思前面的数据是什么意思nonce） 的第16个字符取出.">
+  <div class="w-py" id="py-1" data-title="1. 区块哈希" data-stdin="1\nabc\nAli Vali 5\n42" data-rows="10" data-desc="输入（每项单独占一行）：索引、前一哈希、数据、nonce。输出 SHA-256(«indeks|oldingi|ma’lumot|nonce») 的前 16 个字符。">
   <script type="text/plain" class="kod">
 import hashlib
 i = input()
@@ -745,7 +745,7 @@ h = hashlib.sha256(f"{i}|{prev}|{data}|{nonce}".encode()).hexdigest()
 print(h[:16])
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="2. 挖掘工作证明" data-stdin="2\nabc\nGul Ali 1\n2" data-rows="12" data-desc="输入：索引，前面的哈希，数据，复杂度 d. 从 nonce = 0 开始搜索直到 hash 0·d 开始搜索. nonce： N 和 hesh：最初的 16 个字符.">
+  <div class="w-py" id="py-2" data-title="2. 挖区块（Proof of Work）" data-stdin="2\nabc\nGul Ali 1\n2" data-rows="12" data-desc="输入：索引、前一哈希、数据、难度 d。从 nonce = 0 开始搜索，直到哈希以 «0»·d 开头。输出“nonce: N”和“xesh: dastlabki 16 belgi”。">
   <script type="text/plain" class="kod">
 import hashlib
 i = input()
@@ -772,7 +772,7 @@ print("nonce:", nonce)
 print("xesh:", h[:16])
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="3 ， 链条建设" data-stdin="2\n3\nGenezis\nAli Vali 5\nVali Gul 2" data-rows="14" data-desc="输入：d，数量为n个区块，然后是n个数据.从索引0开始，基因组的前边有64个0.挖掘每一个区块，取出指数nonce hash12;下一个区块的前边有完全64个符号的hash.">
+  <div class="w-py" id="py-3" data-title="3. 构建区块链" data-stdin="2\n3\nGenezis\nAli Vali 5\nVali Gul 2" data-rows="14" data-desc="输入：d、区块数 n，接着是 n 条数据。索引从 0 开始，创世区块的前一哈希为 64 个«0»。逐个挖出区块并输出“indeks nonce xesh12”；下一区块的前一哈希为完整的 64 字符哈希。">
   <script type="text/plain" class="kod">
 import hashlib
 d = int(input())
@@ -799,19 +799,19 @@ for i in range(n):
   </script></div>
 </section>
 
-<section class="sec" data-toc="一个区块，一个交易，一个哈希" data-sub="主题 7.3">
-  <h2>分析区块，交易和加密哈希的相关性</h2>
-  <p class="lead-p">链中的每个哈希都与多个物体相关. 当一个字段发生变化时，知道哪个检查将是第一个被删除的关键在于编写验证器.</p>
-  <div class="table-wrap"><div class="cap">表7.3 . 变化和控制的检查</div>
-  <table><thead><tr><th>攻击者改变了什么</th><th>什么会首先坏掉</th><th>攻击者需要做些什么来隐藏它</th></tr></thead><tbody>
-    <tr><td>区块信息 （交易）</td><td>存储的哈希与重新计算的哈希不匹配</td><td>重复计算散列</td></tr>
-    <tr><td>数据 + 哈希重新计算</td><td>新的哈希不满足复杂性条件</td><td>区块重新挖掘 （平均16<sup>在</sup> 试图）</td></tr>
-    <tr><td>重新挖掘块</td><td>下一个块的前一组哈希不匹配</td><td>挖掘所有下一个块</td></tr>
-    <tr><td>重挖整个尾部</td><td>它的链条不同于其他节点 ， 需要更少的工作</td><td>挖掘速度快于正规网络 51% 的功率</td></tr>
+<section class="sec" data-toc="区块、交易、哈希" data-sub="主题 7.3">
+  <h2>分析区块、交易与密码学哈希之间的关系</h2>
+  <p class="lead-p">链中的每个哈希都与好几样东西“绑定”在一起。知道哪个字段被改时哪项检查最先“亮红灯”，是编写验证器的关键。</p>
+  <div class="table-wrap"><div class="cap">表 7.3 改动与发现它的检查</div>
+  <table><thead><tr><th>攻击者改了什么</th><th>最先被破坏的是什么</th><th>攻击者要“掩盖”必须做什么</th></tr></thead><tbody>
+    <tr><td>区块数据（交易）</td><td>保存的哈希与重新计算的哈希不符</td><td>重新计算哈希</td></tr>
+    <tr><td>改了数据并重算哈希</td><td>新哈希不满足难度条件</td><td>重新挖该区块（平均尝试 16<sup>d</sup> 次）</td></tr>
+    <tr><td>重新挖了该区块</td><td>下一区块的“前一哈希”字段不匹配</td><td>重新挖后续所有区块</td></tr>
+    <tr><td>重新挖了整个后续链段</td><td>他的链与其他节点的链不同，且累积工作量更少</td><td>挖得比诚实网络更快——需要 51% 算力</td></tr>
   </tbody></table></div>
-  <p>可以看到，验证器的检查过程是这样一个表： <b>1)</b> 哈希可以被重新计算， <b>2)</b> 复杂性得到检查， <b>3)</b> 检查前一个哈希连接. 检查是区块独立的 （第三个检查只读到邻近区块的哈希），因此我们可以将长链分成小部分 <b>平行检查</b> 当一个新的节点加入网络并加载上百万个区块时，它就会得到这样的加速.</p>
+  <p>可以看到，验证器的检查顺序与本表完全对应：<b>1)</b> 重新计算哈希，<b>2)</b> 检查难度，<b>3)</b> 检查与前一哈希的链接。各区块的检查相互独立（第 3 项检查只需读取相邻区块的哈希），因此可以把长链分块<b>并行验证</b>——新节点加入网络、下载数百万区块时正是这样加速的。</p>
 
-  <div class="w-py" id="py-4" data-title="4. 链接验证器" data-stdin="2\n3\n0|0000000000000000000000000000000000000000000000000000000000000000|Genezis|198|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2\n1|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2|Ali Vali 5|64|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76\n2|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76|Vali Gul 2|90|00ea037c3430864864af7c696bdeff79aad2239f8049181466cd9aec8ee9a6a5" data-rows="22" data-desc="输入：d，n，然后 n 行 指数后的数据是什么？nonce是什么xeshesh. 按顺序检查区块： （1） 重复计算等于存储了hash;否则，hash不匹配; （2） hash开始时为0·d;否则，Hash并未完成复杂性; （3） 前一个哈希等于前一个区块的哈希 （64个0） 否则，错误是链断了. 在第一个错误时停下来. 如果没有错误，链可以行.">
+  <div class="w-py" id="py-4" data-title="4. 区块链验证器" data-stdin="2\n3\n0|0000000000000000000000000000000000000000000000000000000000000000|Genezis|198|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2\n1|00b65daa327d50d69ac997de3e19beaf918dd5cb0b8442e2b0a8a499329242a2|Ali Vali 5|64|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76\n2|00b770c1f45d15d429fba3adcc3d6970b90f7e7bf8932ab898fd81c61d2cdc76|Vali Gul 2|90|00ea037c3430864864af7c696bdeff79aad2239f8049181466cd9aec8ee9a6a5" data-rows="22" data-desc="输入：d、n，接着是 n 行“indeks|oldingi|ma’lumot|nonce|xesh”。按顺序检查区块：(1) 重新计算的哈希等于保存的哈希——否则输出“XATO i xesh mos emas”；(2) 哈希以 «0»·d 开头——否则输出“XATO i murakkablik bajarilmagan”；(3) 前一哈希等于上一区块的哈希（创世区块为 64 个«0»）——否则输出“XATO i zanjir uzilgan”。遇到第一个错误即停止。若无错误，输出“ZANJIR YAROQLI”。">
   <script type="text/plain" class="kod">
 import hashlib
 d = int(input())
@@ -847,27 +847,27 @@ for b in bloklar:
 if not xato:
     print("ZANJIR YAROQLI")
   </script></div>
-  <div class="callout tip"><span class="ct">分析</span><p>验证器的四个测试模拟了四种类型的攻击者：dangasa （只改变数据），半完成 （重新计算 hash，但没有挖掘）， laborious but alone （重挖单块而不是尾部） 和一个清晰的链. 每一个都与表中的一行相匹配.</p></div>
-  <div class="w-quiz" data-title="5. 什么样的检查？"><script type="application/json">
+  <div class="callout tip"><span class="ct">分析</span><p>验证器的四个测试模拟了四种情形：“懒惰型”（只改数据）、“半成品型”（重算了哈希但没挖矿）、“勤快但孤军型”（重挖了一个区块但没挖后续链段），以及诚实链。每一种都对应表中的一行。</p></div>
+  <div class="w-quiz" data-title="5. 哪项检查能发现？"><script type="application/json">
   [{"q":"攻击者改变了第二块的数量，并重新计算了哈希值，但没有挖掘出来.验证器说什么？","o":["错误 2 不执行复杂度","错误 2 的哈希不匹配","错误 3链断了","ZANJIR YAROQLI"],"a":0,"e":"哈希现在是正确的，但不会从0开始."},
    {"q":"攻击者完全重新挖掘了第二块，但没有碰到第三块.","o":["错误 3链断了","错误 2 的哈希不匹配","ZANJIR YAROQLI","错误 2 不执行复杂度"],"a":0,"e":"区块3的前一个哈希保留了旧区块2的哈希."},
    {"q":"区块数据没有变化，但子字段已经改变了.结果？","o":["错误的缓冲不匹配","ZANJIR YAROQLI","错误链断了","Hech narsa"],"a":0,"e":"子也可以被切割."}]
   </script></div>
 </section>
 
-<section class="sec" data-toc="一致性作用" data-sub="主题 7.4">
-  <h2>研究共识机制在区块链安全中的作用</h2>
-  <p class="lead-p">验证器可以检查一个节点的正确性，但是如果这些节点彼此不信任并且同时出现两个"正确"块，那么哪个将被登记？这是共识函数.</p>
-  <div class="table-wrap"><div class="cap">表7.4 . 从安全角度对比共识机制</div>
-  <table><thead><tr><th>机制</th><th>谁可以添加块</th><th>持久度极限</th><th>最终性</th><th>主要风险</th></tr></thead><tbody>
-    <tr><td>波 （比特币）</td><td>首先发现匹配哈希的挖掘者</td><td>攻击者 &lt; 50% 的计算能力</td><td>可能 （随证据增加）</td><td>51%，挖掘者池的集中，能源</td></tr>
-    <tr><td>时间 （以太坊）</td><td>随机选择的验证器与押注相对应</td><td>大部分的押金是合法的 （为结局 2⁄3）</td><td>经济终结性</td><td>注的集中度，即"没有什么在中" （减小以斜率）</td></tr>
-    <tr><td>PBFT</td><td>领导者提出了两种声音.</td><td>在 &lt; n / 3 拜占庭的结局</td><td>立即 （决定性）</td><td>多个节点的消息数 O（n2）， 领导攻击</td></tr>
-    <tr><td>架子</td><td>被选中的领导人</td><td>只有停机故障 （不是 Byzantine）</td><td>立即</td><td>仅在可信环境中</td></tr>
+<section class="sec" data-toc="共识的作用" data-sub="主题 7.4">
+  <h2>学习共识机制在区块链安全中的作用</h2>
+  <p class="lead-p">验证器检查的是单个节点内部的正确性。但如果节点之间互不信任，同时出现两个不同的“正确”区块，哪一个写入登记册？这就是共识要解决的问题。</p>
+  <div class="table-wrap"><div class="cap">表 7.4 从安全角度比较共识机制</div>
+  <table><thead><tr><th>机制</th><th>由谁出块</th><th>容错上限</th><th>最终性</th><th>主要风险</th></tr></thead><tbody>
+    <tr><td>PoW（Bitcoin）</td><td>最先找到合格哈希的矿工</td><td>攻击者算力 &lt; 50%</td><td>概率性（随确认数增加）</td><td>51% 攻击、矿池中心化、能耗</td></tr>
+    <tr><td>PoS（Ethereum）</td><td>按质押比例随机选出的验证者</td><td>大部分质押是诚实的（最终确认需 ⅔）</td><td>经济最终性</td><td>质押集中、“无利害关系”（nothing at stake，用 slashing 缓解）</td></tr>
+    <tr><td>PBFT</td><td>领导者提议，两阶段投票</td><td>拜占庭节点 f &lt; n/3</td><td>即时（确定性）</td><td>节点多时消息数为 O(n²)、针对领导者的攻击</td></tr>
+    <tr><td>Raft</td><td>选举出的领导者</td><td>只容忍崩溃故障（不含拜占庭故障）</td><td>立即</td><td>无法容忍说谎节点——只适用于可信环境</td></tr>
   </tbody></table></div>
 
-  <h3>协商一致实验室</h3>
-  <p><b>第1面板</b> 选择攻击者的权力比率为 q，以及交易员所期望的验证值为 z.模拟器将进行3000次攻击比赛 （每一个新的区块都是攻击者q的概率），并通过纳卡莫托公式来计算成功率. <b>第二面板</b> 按一下子，让它们变成 Byzantine （虚假），然后检查 PBFT 的定数组是否安全.</p>
+  <h3>共识实验室</h3>
+  <p><b>面板 1。</b>选择攻击者的算力占比 q 和商家等待的确认数 z。模拟器进行 3000 次攻击竞赛（每个新区块以概率 q 属于攻击者），并把成功比例与 Nakamoto 公式比较。<b>面板 2。</b>点击节点把它们设为拜占庭（说谎）节点，检验 PBFT 法定人数的安全性。</p>
   <div class="card" id="a07-kons">
     <style>
       #a07-kons .a07-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
@@ -885,20 +885,20 @@ if not xato:
       #a07-kons svg.a07-sv{width:100%;max-width:360px;display:block;margin:0 auto;cursor:pointer}
     </style>
     <h4 style="margin-top:0">:ik-tarozi: 共识实验室</h4>
-    <div class="a07-tabs"><button type="button" class="btn sm primary" data-t="pow">1. 战斗机：进攻赛</button><button type="button" class="btn sm" data-t="bft">2 ， 拜占庭结</button></div>
+    <div class="a07-tabs"><button type="button" class="btn sm primary" data-t="pow">1. PoW：攻击竞赛</button><button type="button" class="btn sm" data-t="bft">2. PBFT：拜占庭节点</button></div>
     <div class="a07-p on" data-p="pow">
       <div class="a07-ctl">
-        <label>攻击者的比例为： <b class="a07-qv">25</b> % <input type="range" class="a07-q" min="5" max="45" step="5" value="25"></label>
-        <label>验证 z <select class="a07-z"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>8</option><option>10</option></select></label>
-        <button type="button" class="btn sm primary a07-run">3000 个</button>
+        <label>攻击者占比 q：<b class="a07-qv">25</b> % <input type="range" class="a07-q" min="5" max="45" step="5" value="25"></label>
+        <label>确认数 z <select class="a07-z"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>8</option><option>10</option></select></label>
+        <button type="button" class="btn sm primary a07-run">3000 次竞赛</button>
       </div>
       <div class="a07-res"></div>
-      <div class="a07-out a07-o1">3000场比赛的按.</div>
+      <div class="a07-out a07-o1">点击“3000 次竞赛”按钮。</div>
     </div>
     <div class="a07-p" data-p="bft">
       <div class="a07-ctl">
-        <label>鱼的数量 n <select class="a07-n"><option>4</option><option>5</option><option selected>7</option><option>10</option><option>13</option></select></label>
-        <button type="button" class="btn sm a07-clr">解决所有问题</button>
+        <label>节点数 n <select class="a07-n"><option>4</option><option>5</option><option selected>7</option><option>10</option><option>13</option></select></label>
+        <button type="button" class="btn sm a07-clr">全部设为诚实节点</button>
       </div>
       <svg class="a07-sv" viewBox="0 0 300 300" role="img" aria-label="PBFT 节点"></svg>
       <div class="a07-out a07-o2"></div>
@@ -948,13 +948,13 @@ if not xato:
     drawB();
   })();
   </script>
-  <div class="w-trials" data-title="在实验室预测"><script type="application/json">
+  <div class="w-trials" data-title="在实验室中做出预测"><script type="application/json">
   [{"t":"Tasdiqlar ko‘paysa","task":"<p>1-panel: q = 25 %. Avval z = 1, keyin z = 6 bilan ishga tushiring.</p>","predict":{"q":"攻击的成功将会有什么不同？","o":["显著下降 （从几十% 到几个百分点）","Deyarli o‘zgarmaydi","Oshadi","绝对等于零"],"a":0},"result":"z = 1 da taxminan har ikkinchi poyga, z = 6 da esa bir necha foiz (Nakamoto bahosi ≈ 5 %).","why":"当攻击者落后z个街区时，其追赶的可能性会减少 （q/p） ^ z."},
    {"t":"q yarimga yaqinlashsa","task":"<p>q = 45 %, z = 10.</p>","predict":{"q":"Natija?","o":["尽管经过多次验证 ，攻击往往是成功的","攻击几乎不可能","Aniq 50 %","0 %"],"a":0},"result":"Ehtimol 60–70 % atrofida.","why":"q/p = 0,82 — 1 ga yaqin, shuning uchun ortda qolish deyarli «unutiladi». Taqsimlanganlik yo‘qolsa, tasdiqlar ham yordam bermaydi."},
    {"t":"Uchinchi yolg‘onchi","task":"<p>2-panel: n = 7. Ikki tugunni, keyin uchinchisini Vizantiya qiling.</p>","predict":{"q":"什么时候会有安全漏洞？","o":["3-tugun qo‘shilganda","1-tugundayoq","Hech qachon","只有7个"],"a":0},"result":"f = 3 &gt; f_max = 2 — xavfsizlik va jonlilik buziladi.","why":"n = 7 uchun 2Q − n − f = 10 − 7 − 3 = 0: kvorumlar kesishmasida birorta ham halol tugun kafolatlanmaydi."}]
   </script></div>
 
-  <div class="w-py" id="py-5" data-title="6. 选择最重的链" data-stdin="2\nhalol 2 2 2 2 2\nhujumchi 3 3" data-rows="12" data-desc="输入：分离数为 k，接着是 k 行号 d1 d2 ... （每个块的复杂度）. 区块工作 16^d. 每个分离的名称： m 块，工作=W，最后选择了：名字 （最多的工作;如果等于它，则名字会先在字母表中出现）.">
+  <div class="w-py" id="py-5" data-title="6. 选择最重链" data-stdin="2\nhalol 2 2 2 2 2\nhujumchi 3 3" data-rows="12" data-desc="输入：分叉数 k，接着是 k 行“nom d1 d2 …”（各区块的难度）。区块工作量为 16^d。对每个分叉输出“nom: m blok, ish=W”，最后输出“Tanlandi: nom”（工作量最大者；相等时取名称字母顺序靠前者）。">
   <script type="text/plain" class="kod">
 k = int(input())
 eng = None
@@ -975,9 +975,9 @@ for _ in range(k):
         eng = (ish, nom)
 print("Tanlandi:", eng[1])
   </script></div>
-  <div class="callout warn"><span class="ct">注意</span><p>在第一个测试中，网络选择了攻击者的链条！所以在现实网络中，复杂性由每个节点根据规则进行检查：攻击者无法"声明其所需的复杂度".我们的简化模型没有这个检查.我们需要找到安全评估中的这些差距.</p></div>
+  <div class="callout warn"><span class="ct">注意</span><p>在第一个测试中，网络选中了攻击者的链！因此在真实网络中，难度由每个节点按规则校验：攻击者无法随意“宣称”自己想要的难度。我们的简化模型没有这项检查——安全评估正是要发现这类漏洞。</p></div>
 
-  <div class="w-py" id="py-6" data-title="7 ， 核准人数" data-stdin="10\n4" data-rows="10" data-desc="输入：节点数n和实际的拜占庭节点数f. f_max：X， kvorum：Q，然后如果 f ≤ f_max，则取出 RESPECTIONAL，否则 RESPECTIVE：协议不保证.">
+  <div class="w-py" id="py-6" data-title="7. PBFT 法定人数" data-stdin="10\n4" data-rows="10" data-desc="输入：节点数 n 和实际拜占庭节点数 f。输出“f_max: X”、“kvorum: Q”，然后若 f ≤ f_max 输出“XAVFSIZ”，否则输出“XAVF: kelishuv kafolatlanmaydi”。">
   <script type="text/plain" class="kod">
 n = int(input())
 f = int(input())
@@ -996,7 +996,7 @@ else:
     print("XAVF: kelishuv kafolatlanmaydi")
   </script></div>
 
-  <div class="w-py" id="py-7" data-title="8. PoS： 选择验证人作为押注" data-stdin="3\nAli 50\nVali 30\nGul 20\nblok\n5" data-rows="16" data-desc="输入：验证器数 n，n行号押注，种子行，插槽数 m. 每个 （1..m） 插槽 s 的 r = int （（SHA-256 （（seed + str （s）））， 16） mod总_押注;在给定顺序中加上验证器的押注后得到 r &lt; 选择第一个和. slot s：取名">
+  <div class="w-py" id="py-7" data-title="8. PoS：按质押选择验证者" data-stdin="3\nAli 50\nVali 30\nGul 20\nblok\n5" data-rows="16" data-desc="输入：验证者数 n、n 行“nom garov”、种子（seed）字符串、时隙数 m。对每个时隙 s（1..m），r = int(SHA-256(seed + str(s)), 16) mod jami_garov；按给定顺序累加各验证者的质押，选出第一个使 r &lt; 累加和的验证者。输出“slot s: nom”。">
   <script type="text/plain" class="kod">
 import hashlib
 n = int(input())
@@ -1028,23 +1028,23 @@ for slot in range(1, m + 1):
             print(f"slot {slot}: {nom}")
             break
   </script></div>
-  <p><b>讨论时间：</b> 在第1次测试中，最低的注者Gul从5个插槽中获得了4个子.这是随机的;当插槽增加时，股份会接近 （大数定律）.在Real PoS中，任何验证员都不能预先知道和更改种子，否则他将选择适合自己的种子. 因此，种子从许多参与者的贡献中分摊收集 （例如RANDAO）.</p>
+  <p><b>讨论：</b>测试 1 中质押最少的 Gul 拿到了 5 个时隙中的 4 个——这是偶然；时隙增多后，各自占比会趋近质押比例（大数定律）。真实的 PoS 中，任何验证者都不能事先知道或改变种子——否则他会挑选对自己有利的种子。因此种子由众多参与者的贡献以分布式方式汇集而成（例如 RANDAO）。</p>
 </section>
 
-<section class="sec" data-toc="安全性评估" data-sub="主题 7.5">
-  <h2>通过实例评估区块链系统的基本安全特性</h2>
-  <p class="lead-p">现在我们将这些知识应用到一个真实的场景中：谷大学的文凭目录 （有条件） 4个大学按，PoW （d=4），每天一块.</p>
-  <h3>样本作业.评估表</h3>
-  <div class="table-wrap"><div class="cap">表7.5 . 评估文凭注册表的安全性</div>
+<section class="sec" data-toc="安全评估" data-sub="主题 7.5">
+  <h2>通过实例评估区块链系统的主要安全特性</h2>
+  <p class="lead-p">现在把学到的知识应用到一个现实场景：“谷地各大学毕业证登记册”（假设）——4 个大学节点，PoW（d = 4），每天一个区块。</p>
+  <h3>示例任务：评估表</h3>
+  <div class="table-wrap"><div class="cap">表 7.5 毕业证登记册的安全评估</div>
   <table><thead><tr><th>特性</th><th>问题</th><th>发现</th><th>评分</th></tr></thead><tbody>
-    <tr><td>完整性</td><td>能否在不知名的情况下更改内容？</td><td>链和验证器会捕获更改</td><td>好</td></tr>
-    <tr><td>协商一致的持久性</td><td>如果有多少个节点被打破，系统就会受到欺骗.</td><td>只有4个节点，PoW：一个大学可以用大型GPU集群来占据大多数电力.</td><td>弱</td></tr>
-    <tr><td>共识类型的兼容性</td><td>知道参与者吗？</td><td>是  PBFT （n = 4 → f = 1） 更适合联盟而不是 PoW ，并且节能</td><td>改进</td></tr>
-    <tr><td>身份认证</td><td>谁可以添加文字？</td><td>如果交易没有签名，任何一个节点都会添加假证书</td><td>关键的</td></tr>
-    <tr><td>机密性</td><td>登记册中包含个人信息吗？</td><td>只有文件的缓冲值需要保存，而不是个人身份信息</td><td>要求</td></tr>
-    <tr><td>可用性</td><td>如果一个节点掉了？</td><td>其他3个工作; PBFT有1个可以承受故障</td><td>好</td></tr>
+    <tr><td>完整性</td><td>能否偷偷篡改记录？</td><td>哈希链和验证器能发现改动</td><td>好的写法</td></tr>
+    <tr><td>共识容错能力</td><td>攻破几个节点就能骗过系统？</td><td>仅 4 个节点且用 PoW：一所大学凭大型 GPU 集群就可能掌握多数算力</td><td>弱</td></tr>
+    <tr><td>共识类型是否合适</td><td>参与者是否已知？</td><td>是——对联盟链而言，PBFT（n = 4 → f = 1）比 PoW 更合适，而且节能</td><td>改进</td></tr>
+    <tr><td>身份认证</td><td>谁能添加记录？</td><td>如果交易不签名，任何节点都能添加假毕业证</td><td>严重</td></tr>
+    <tr><td>机密性</td><td>登记册中是否含个人数据？</td><td>只应存储文件哈希，而不是姓名</td><td>要求</td></tr>
+    <tr><td>是否有货</td><td>如果一个节点宕机呢？</td><td>其余 3 个照常运行；PBFT 可容忍 1 个故障</td><td>好的写法</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-8" data-title="9 . 评估二次支出风险" data-stdin="30\n6" data-rows="14" data-desc="输入：最大挖掘者比例 q （%） 和预期验证值 z. 从纳卡莫托公式中取出 P 的 6 位数，如P = ... （如果q ≥ 50%）. 然后估计： P &lt; 0.001  价格：高，P &lt; 0.05  高价：中价，否则高价：过去.">
+  <div class="w-py" id="py-8" data-title="9. 评估双重花费风险" data-stdin="30\n6" data-rows="14" data-desc="输入：最大矿工的占比 q（%）和预期确认数 z。按 Nakamoto 公式以“P = …”的格式输出 P（6 位小数；若 q ≥ 50% 则为 1）。然后给出评级：P &lt; 0.001 输出“Baho: YUQORI”，P &lt; 0.05 输出“Baho: O‘RTA”，否则输出“Baho: PAST”。">
   <script type="text/plain" class="kod">
 import math
 q = float(input()) / 100
@@ -1073,7 +1073,7 @@ elif P < 0.05:
 else:
     print("Baho: PAST")
   </script></div>
-  <div class="w-quiz" data-title="10 ， 完善措施"><script type="application/json">
+  <div class="w-quiz" data-title="10. 改进措施"><script type="application/json">
   [{"q":"毕业证书表中最关键的缺陷是什么？","o":["交易未签署 ，可以添加假记录","每天挖掘一个区块","SHA-256 ishlatiladi","有 4 个节点"],"a":0,"e":"如果不能证明谁添加了标记，那么完整性也就没有意义：假标志将会不变."},
    {"q":"对于一个特定的财团，哪个共识是最合适的？","o":["PBFT","Ochiq PoW","Konsensussiz","仅限单架 （尽管预计会出现维桑蒂亚式故障）"],"a":0,"e":"没有特定的节点，有决定性的终极性，没有能量消耗."},
    {"q":"我应该写些什么？","o":["毕业证档案的哈希和大学签名","学生的全部个人信息","学位的PDF文件","Talaba paroli"],"a":0,"e":"Xesh tekshirishga yetarli va shaxsiy ma’lumotni oshkor qilmaydi; blokcheyndan ma’lumotni o‘chirib bo‘lmaydi."}]
@@ -1083,27 +1083,27 @@ else:
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>标签： <code>f"{i}{prev}{data}{nonce}"</code> 不使用分离器</td><td>1+23和12+3给出相同的行数 模糊性攻击</td><td>区分符或固定的长度</td></tr>
-    <tr><td>在验证器中仅检查前一个缓冲区</td><td>数据已被更改，但连接正确的块已经通过</td><td>三重检查：哈希，复杂性和连接</td></tr>
-    <tr><td>查看标签 <code>h[:12]</code> 标签： 城市</td><td>在缩小的哈希中更容易找到冲突</td><td>始终使用完整的64个字符</td></tr>
-    <tr><td><code>nonce</code> 在循环中不返回0</td><td>挖下一个块从错误的nance开始 （测试不匹配）</td><td>每个块 <code>nonce = 0</code></td></tr>
-    <tr><td>计算最长链的区块数</td><td>选择一个长链条</td><td>按工作总量进行选择</td></tr>
-    <tr><td>构建n = 3个节点的BFT网络</td><td>没有一个可以承受拜占庭帝国的毁灭</td><td>至少 n = 3f + 1 = 4</td></tr>
+    <tr><td>用 <code>f"{i}{prev}{data}{nonce}"</code> 构造哈希输入而不加分隔符</td><td>«1»+«23» 与 «12»+«3» 得到相同字符串——歧义（ambiguity）攻击</td><td>使用分隔符或定长字段</td></tr>
+    <tr><td>验证器只检查前一哈希</td><td>数据被改但链接正确的区块会蒙混过关</td><td>三项检查齐全：哈希、难度、链接</td></tr>
+    <tr><td>用 <code>h[:12]</code> 比较哈希</td><td>在截断的哈希中找碰撞容易得多</td><td>始终使用完整的 64 个字符</td></tr>
+    <tr><td>在循环中没有把 <code>nonce</code> 重置为 0</td><td>下一区块从错误的 nonce 开始挖（测试结果对不上）</td><td>每个区块都从 <code>nonce = 0</code> 开始</td></tr>
+    <tr><td>按区块数量来认定“最长链”</td><td>会选中工作量小的长链</td><td>按总工作量选择</td></tr>
+    <tr><td>搭建 n = 3 个节点的 BFT 网络</td><td>一个拜占庭节点也容忍不了</td><td>至少 n = 3f + 1 = 4</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>主层： 挖平行以分开的点位</h3>
-    <p>挖掘场有K个GPU，即Nonce的面积 <b>在不间断的间隔</b> 分为： i-工人 （0个） <code>[i·R, (i+1)·R)</code> 检查范围. 哈希： <code>SHA-256(ma’lumot + str(nonce))</code>条件开始于 0·d.输入：数据， d， K， R. <span class="xp">+ 60 XP 的时间</span></p>
+    <h3>Boss 关卡：划分 nonce 范围并行挖矿</h3>
+    <p>矿场有 K 个工作单元（GPU）。nonce 空间划分为<b>连续区间</b>：第 i 个工作单元（从 0 起）检查区间<code>[i·R, (i+1)·R)</code>。哈希：<code>SHA-256(ma’lumot + str(nonce))</code>，条件是以 «0»·d 开头。输入：数据、d、K、R。<span class="xp">+60 XP</span></p>
     <ul>
-      <li>每个员工在自己的间隔 <b>第一个</b> 搜索一个相应的元件： <code>ishchi i: nonce N (s qadam)</code>， 在此 s  是从中间开始的步数 （1个）; 如果没有 <code>没有工作i：</code>.</li>
-      <li>所有的员工都在同时工作，所以赢家是 <b>最小步数</b> 工作人员 （小数等于）： <code>获胜者：工作人员i，nonce N</code>.</li>
-      <li><code>顺序步骤： X</code> 一个工人从0开始搜索需要多少步骤 （最小的 nonce + 1）; <code>Parallel qadam: Y</code>; <code>Tezlanish: X/Y</code> （2 房）</li>
-      <li>如果没有人找到 <code>Topilmadi: oraliqni kengaytiring</code>.</li>
+      <li>每个工作单元在自己的区间内查找<b>第一个</b>合格的 nonce：<code>ishchi i: nonce N (s qadam)</code>，其中 s 是从区间起点算起的步数（从 1 开始）；找不到则输出 <code>ishchi i: topilmadi</code>。</li>
+      <li>所有工作单元同时运行，因此胜者是<b>步数最少</b>的工作单元（相等时取编号较小者）：<code>G‘olib: ishchi i, nonce N</code>。</li>
+      <li><code>Ketma-ket qadam: X</code>——单个工作单元从 0 开始搜索需要的步数（找到的最小 nonce + 1）；<code>Parallel qadam: Y</code>；<code>Tezlanish: X/Y</code>（2 位小数）。</li>
+      <li>若没有任何工作单元找到，输出 <code>Topilmadi: oraliqni kengaytiring</code>。</li>
     </ul>
-    <div class="w-py" id="py-9" data-title="平行挖掘场" data-stdin="blok-7\n3\n4\n3000" data-rows="24">
+    <div class="w-py" id="py-9" data-title="并行矿场" data-stdin="blok-7\n3\n4\n3000" data-rows="24">
     <script type="text/plain" class="kod">
 import hashlib
 data = input()
@@ -1140,13 +1140,13 @@ else:
     print(f"Parallel qadam: {off + 1}")
     print(f"Tezlanish: {(eng_kichik + 1) / (off + 1):.2f}")
     </script></div>
-    <p><b>讨论时间：</b> 四个工人得到了10.8倍的加速度 超直线！ 这是一个好运：恰当的分子随机出现在第4区间的前面. 因为相应的分子是随机分配的，平均加速度等于≈K. 在模拟器中，在第5讲中，工人们可以把分子 <b>顺序执行</b> （0，K，2K...） ，加速总是明显的≈ K. 在负载平衡方面，在工作人员之间的沟通 （当他们发现其他人的停止信号） 和间隔结束时，哪种方法更为方便？ 对于真正的ASIC来说，nonce区块 （32位） 会很快耗尽，因此挖掘者也会改变区块模板中的其他区块 （例如在coinbase交易中添加额外的nonce）.</p>
+    <p><b>讨论：</b>4 个工作单元带来了 10.8 倍加速——“超线性”！这是运气：合格的 nonce 恰好落在第 4 个区间起点附近。平均而言加速比 ≈ K，因为合格 nonce 是随机分布的。在第5讲的模拟器中，工作单元是<b>轮流</b>取 nonce 的（0、K、2K…）——那里的加速比总是恰好 ≈ K。从负载均衡、工作单元间通信（找到后通知其他单元停止的信号）和区间耗尽的角度看，哪种划分方式更好？对真实的 ASIC 来说，nonce 字段（32 位）很快就会用尽——因此矿工还会修改区块模板的其他字段（例如 coinbase 交易中的额外 nonce）。</p>
   </div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"d = 3 da bitta xeshning mos kelish ehtimoli?","o":["1/4096","1/3","1/256","1/65536"],"a":0,"e":"16⁻³ = 1/4096."},
    {"q":"正确的验证顺序是什么？","o":["复杂度 → 前一个值的哈希重算","仅使用前一个缓冲","复杂度 → 签名 → 没有","只有块数"],"a":0,"e":"每一次检查都会发现攻击者的下一个隐藏步骤."},
    {"q":"在解脱过程中，节点会选择哪个链？","o":["最多个链的总值","始终使用最多块链","永远的第一眼","Tasodifiyni"],"a":0,"e":"这是一条最艰难的链路."},
@@ -1158,43 +1158,43 @@ else:
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>区块链端子的循环是什么？</summary><p>接收和验证交易，将其放入mempool中，创建候选区块，挖掘 （或等待被选择），分配区块，并通过检查其他人的区块来加入链.</p></details>
-    <details class="qa"><summary>为什么在切割行里面的字段之间会有分隔符？</summary><p>否则，不同的字段组合可能会产生相同的行数，进攻者可以改变值并保留散列.</p></details>
-    <details class="qa"><summary>验证器执行了哪三种检查，它们抓住了什么攻击？</summary><p>哈希重计算 （数据变化），复杂性 （未挖掘的块），连接 （下面的块没有被挖掘）.</p></details>
-    <details class="qa"><summary>如何将链检查平行化？</summary><p>每个区块的哈希和复杂性检查是独立的;链接检查只需要一个邻近的区块的哈希. 链条被分成部分，并交给工作人员，边界连接在最后进行检查.</p></details>
-    <details class="qa"><summary>为什么最重的链条规则比最长的链条更为正确？</summary><p>安全性取决于工作量，而不是块数量; 否则我们可以快速地制造轻质的块来构建更长的链.</p></details>
-    <details class="qa"><summary>在 PBFT 中，n ≥ 3f + 1 的条件是什么？</summary><p>两个定数组 （2f + 1） 的交叉点至少有 f + 1 个节点，其中至少有一个是正确的不存在二元决策;同时 n − f 正确的节点可以积累定数组.</p></details>
-    <details class="qa"><summary>为什么种子在PoS中选择验证器时很重要？</summary><p>鉴定者可以预先知道或控制种子，从而确保自己有了合适的选择;因此，它以一种分布式和耐操纵的方式进行组装.</p></details>
-    <details class="qa"><summary>在本文中，我们发现了哪些缺陷？ 如何解决这些缺点？</summary><p>交易没有签名，只有大学的签名;个人信息只能存储哈希.</p></details>
+    <details class="qa"><summary>区块链节点执行怎样的工作循环？</summary><p>接收并验证交易，放入 mempool，构造候选区块，挖矿（或等待被选中），广播区块，验证他人的区块并加入链中。</p></details>
+    <details class="qa"><summary>为什么在待哈希的字符串中要在字段之间加分隔符？</summary><p>否则不同的字段组合可能得到相同字符串，攻击者就能改变含义而保持哈希不变。</p></details>
+    <details class="qa"><summary>验证器执行哪三项检查？它们分别能发现什么攻击？</summary><p>重算哈希（数据被改）、难度（区块未挖矿）、链接（后续区块未重挖）。</p></details>
+    <details class="qa"><summary>链的验证如何并行化？</summary><p>每个区块的哈希和难度检查相互独立；链接检查只需相邻区块的哈希。把链分块交给各工作单元，边界处的链接最后再检查。</p></details>
+    <details class="qa"><summary>为什么最重链规则比“最长链”更正确？</summary><p>安全性依赖于投入的工作量而非区块数量；否则就能快速生成大量轻区块、堆出一条长链。</p></details>
+    <details class="qa"><summary>PBFT 的 n ≥ 3f + 1 条件从何而来？</summary><p>两个法定人数（2f + 1）的交集至少有 f + 1 个节点，其中至少一个是诚实的——不会通过两个不同决定；同时 n − f 个诚实节点足以凑齐法定人数。</p></details>
+    <details class="qa"><summary>PoS 选择验证者时，种子（seed）为什么重要？</summary><p>事先知道或能操控种子的验证者可以让选择对自己有利；因此种子要以分布式、抗操纵的方式汇集。</p></details>
+    <details class="qa"><summary>毕业证登记册案例中发现了哪些缺陷？如何修复？</summary><p>节点少且 PoW 不适合 → 改用 PBFT；交易未签名 → 大学签名；个人数据 → 只存哈希。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目课程中的独立教育主题 （6小时）： <b>开发并行算法和并行的方法</b>.</p>
-  <p>结合本练习： （1） 为您选择的区块链应用程序创建节点图和共识选择 （基于）; （2） 将课程中的第3项和第4项项目整合起来，并使用自己的数据构建5个区块链，并在验证器中显示3种类型的漏洞; （3） 绘制连锁检查或挖掘任务的并行图表：分路方式 （顺序或间隔），连接 （发现时停止），载荷平衡，Amdal价格; （4） 填写评估单如7.5表.</p>
+  <p>课程大纲中的自主学习题目（6 学时）：<b>“并行算法的设计与问题并行化方法”</b>。</p>
+  <p>请结合本次实践课完成：针对你所在变体的区块链应用，(1) 画出节点示意图并选择共识机制（说明理由）；(2) 合并课上任务 3 和任务 4 的程序，用自己的数据构建 5 个区块的链，并在验证器中展示 3 种篡改；(3) 为链验证或挖矿任务设计并行化方案：划分方式（轮流或区间）、通信（找到后停止）、负载均衡、Amdahl 估算；(4) 仿照表 7.5 填写评估表。</p>
   <div class="w-variant" data-title="个人任务：区块链应用"><script type="application/json">
   ["大学文凭目录 （5所大学）","药物批发的跟踪 （制造商，仓库，药房）","棉花集团供应链","汽车行驶历史 （STO和YHBB）","银行间清算联盟","SIEM日志整体 （3个SOC）","学生委员会选举","房地产 кадастр记录","版权时间标志 （音乐工作室）","电力P2P交易 （社区太阳能板）","实验室分析结果 （诊所）","国家采购招标报价"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>结尾图和共识选择是有根据的</td><td>1</td></tr>
-    <tr><td>5 个区块链和 3 个漏洞在验证器中显示</td><td>1,5</td></tr>
-    <tr><td>平行化图，安达尔价格，载荷平衡</td><td>1,5</td></tr>
-    <tr><td>评价表和改进措施</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>节点示意图和共识选择有理有据</td><td>1</td></tr>
+    <tr><td>在验证器中展示了 5 个区块的链和 3 种篡改</td><td>1,5</td></tr>
+    <tr><td>并行化方案、Amdahl 估算、负载均衡</td><td>1,5</td></tr>
+    <tr><td>评估表与改进措施</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>区块缓冲</b>这里是分数行， 64 个字符;每次改变一个小数点时，哈希值也会完全变化.</div>
-    <div><b>在 PoW</b>平均值是16d次，每增加一个零就增加了16倍.</div>
-    <div><b>验证器</b>每个人都抓住另一个攻击者.</div>
-    <div><b>达成共识</b>最严重的链;PBFT：n ≥3f + 1，定量2f + 1;PoS：选择比例.</div>
-    <div><b>51 %</b>攻击的可能性会随着验证而降低，但在 q → 50% 的情况下，验证也没有帮助.</div>
-    <div><b>评价</b>尽管这种行为很好，但未经签名的入侵和错误的共识会使整个系统变得脆弱.</div>
-    <div><b>平行挖掘</b>分纳斯场得到平均加速值≈K;在特殊情况下，这是运气的决定.</div>
+    <div><b>区块哈希</b>带分隔符的字符串、完整的 64 个字符；nonce 一变，哈希就完全改变。</div>
+    <div><b>PoW</b>平均 16^d 次尝试；每多一个零，工作量增大 16 倍。</div>
+    <div><b>验证器</b>哈希 → 难度 → 链接；每项检查能抓住不同的攻击者。</div>
+    <div><b>共识</b>最重链；PBFT：n ≥ 3f + 1，法定人数 2f + 1；PoS：按质押比例选择。</div>
+    <div><b>51%</b>攻击成功概率随确认数增加而下降，但当 q → 50% 时，确认也无济于事。</div>
+    <div><b>评估</b>即使完整性良好，无签名写入和不当的共识机制也会让整个系统变得脆弱。</div>
+    <div><b>并行挖矿</b>划分 nonce 空间平均带来 ≈ K 的加速；单次情况则看运气。</div>
   </div>
 </section>
 <section class="final" id="natija">
