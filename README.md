@@ -2,7 +2,7 @@
 
 Axborot xavfsizligida parallel va taqsimlangan hisoblash – interaktiv darslik
 
-**Ochish:** https://eduhakimov.github.io/parallel-hisoblash/
+**Ochish:** https://eduhakimov.uz/parallel-hisoblash/
 
 O'rnatish talab qilinmaydi: brauzerda ishlaydi.
 

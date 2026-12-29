@@ -6,7 +6,7 @@
 <title>讲座 5. 区块链技术入门 — 信息安全中的并行与分布式计算</title>
 <meta name="description" content="同一本账簿同时在一千台计算机上记录，而要改动其中一个数字需要超过全世界一半的算力——这就是区块链。本讲你将学习区块链如何诞生、有哪些类型和层次、区块与交易如何连接成哈希链，以及这项技术能抵御哪些攻击、又对哪些攻击脆弱。每一步你都会在模拟器中看到并行与分布式计算如何工作。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html">
+<link rel="canonical" href="https://eduhakimov.uz/parallel-hisoblash/zh/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html">
 <meta name="theme-color" content="#070D10">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('ph26:theme')||'dark')}catch(e){}</script>
@@ -608,7 +608,7 @@ code{color:var(--accent)}
 .pyto:before{content:""!important;flex:0 0 30px;width:30px;height:30px;margin-top:2px;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM9 9v6M12 9v6M15 9v6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM9 9v6M12 9v6M15 9v6'/%3E%3C/svg%3E") center/contain no-repeat}
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/parallel-hisoblash/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/parallel-hisoblash/en/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/parallel-hisoblash/ru/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/parallel-hisoblash/zh/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/parallel-hisoblash/1_Maruza_darslari/05_Blokcheyn_texnologiyasiga_kirish.html">
 </head>
 <body data-prog="pth">
 <script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "pth", "title": "区块链技术入门", "lead": "同一本账簿同时在一千台计算机上记录，而要改动其中一个数字需要超过全世界一半的算力——这就是区块链。本讲你将学习区块链如何诞生、有哪些类型和层次、区块与交易如何连接成哈希链，以及这项技术能抵御哪些攻击、又对哪些攻击脆弱。每一步你都会在模拟器中看到并行与分布式计算如何工作。", "duration": "2课时（80分钟）", "goals": ["给区块链下定义，并解释它从 1991 年时间戳构想到 Bitcoin 和 Ethereum 的发展阶段", "从特性和应用场景两方面比较公有链、私有链、联盟链和混合链", "解释区块头字段、Merkle 根和交易的生命周期，并用 Python 构建哈希链", "计算 Proof of Work 挖矿如何通过在工作单元之间划分 nonce 范围实现并行化，以及 Amdahl 定律给出的上限", "评估 51 % 攻击、双重支付、Sybil 攻击和智能合约漏洞等威胁，并用中本聪公式计算攻击成功的概率", "批判性地评估区块链的实际应用领域与前景（扩容、量子威胁、能源）"], "plan": ["区块链技术的概念、起源与发展历史", "区块链的主要特性、类型与体系结构", "区块、交易与分布式账本的工作机制", "区块链技术的安全特性、应用领域与发展前景"], "file": "05_Blokcheyn_texnologiyasiga_kirish.html"}</script>
@@ -1156,7 +1156,7 @@ print(f"{P:.4f}")
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="04_Kiberurush_xavfining_yuzaga_kelishi.html"><small>← 上一课</small><b>讲座 4. 网络战风险的产生</b></a><a class="next" href="06_Elektron_tijorat_xavfsizligi_tahdidlar_muammolar_va_himoyalas.html"><small>下一课 →</small><b>讲座 6. 电子商务安全：威胁、问题与防护方法</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《信息安全中的并行与分布式计算》课程大纲（AXPTH2204） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《信息安全中的并行与分布式计算》课程大纲（AXPTH2204） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>

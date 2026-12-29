@@ -6,7 +6,7 @@
 <title>讲座 4. 网络战风险的产生 — 信息安全中的并行与分布式计算</title>
 <meta name="description" content="2015年12月，乌克兰多个州停电——原因不是风暴，而是远程侵入配电公司控制系统的攻击者。在数字世界里，不用坦克和导弹就能让一个国家的能源、银行和医院停摆。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html">
+<link rel="canonical" href="https://eduhakimov.uz/parallel-hisoblash/zh/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html">
 <meta name="theme-color" content="#070D10">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('ph26:theme')||'dark')}catch(e){}</script>
@@ -608,7 +608,7 @@ code{color:var(--accent)}
 .pyto:before{content:""!important;flex:0 0 30px;width:30px;height:30px;margin-top:2px;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM9 9v6M12 9v6M15 9v6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM9 9v6M12 9v6M15 9v6'/%3E%3C/svg%3E") center/contain no-repeat}
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/parallel-hisoblash/en/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/parallel-hisoblash/ru/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/parallel-hisoblash/zh/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/parallel-hisoblash/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/parallel-hisoblash/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/parallel-hisoblash/en/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/parallel-hisoblash/ru/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/parallel-hisoblash/zh/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/parallel-hisoblash/1_Maruza_darslari/04_Kiberurush_xavfining_yuzaga_kelishi.html">
 </head>
 <body data-prog="pth">
 <script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "pth", "title": "网络战风险的产生", "lead": "2015年12月，乌克兰多个州停电——原因不是风暴，而是远程侵入配电公司控制系统的攻击者。在数字世界里，不用坦克和导弹就能让一个国家的能源、银行和医院停摆。本讲我们将探讨什么是<b>网络战</b>、它因何产生、应从Stuxnet、WannaCry、NotPetya和Colonial Pipeline等真实案例中学到什么，以及国家和组织如何防御。你将在模拟器中亲手尝试阻止一个在网络中扩散的蠕虫。", "duration": "2课时（80分钟）", "goals": ["区分网络战、网络犯罪、网络间谍活动和黑客行动主义，解释网络战的成因和特点", "按照 Cyber Kill Chain 的各阶段分析复杂攻击", "评估网络攻击对国家、组织和关键基础设施的影响，包括连锁（级联）后果", "讲述 Stuxnet、WannaCry、NotPetya、Colonial Pipeline 事件的基本事实与教训", "编写合并分布式传感器日志并识别 DDoS 来源的程序", "基于 NIST CSF 功能和国家层面措施，提出降低网络战风险的方案"], "plan": ["网络战的概念、成因与主要特点", "网络攻击对国家、组织和关键基础设施的影响", "勒索软件及其他网络攻击在网络战中的作用与真实案例", "降低网络战风险，完善国家和组织的网络安全措施"], "file": "04_Kiberurush_xavfining_yuzaga_kelishi.html"}</script>
@@ -1097,7 +1097,7 @@ for ip, iz in sorted(ip_tugun.items()):
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="03_Elektron_biznesdagi_xavfsizlik_tahdidlari_va_zaifliklar.html"><small>← 上一课</small><b>讲座 3. 电子商务中的安全威胁与漏洞</b></a><a class="next" href="05_Blokcheyn_texnologiyasiga_kirish.html"><small>下一课 →</small><b>讲座 5. 区块链技术入门</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《信息安全中的并行与分布式计算》课程大纲（AXPTH2204） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《信息安全中的并行与分布式计算》课程大纲（AXPTH2204） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>
