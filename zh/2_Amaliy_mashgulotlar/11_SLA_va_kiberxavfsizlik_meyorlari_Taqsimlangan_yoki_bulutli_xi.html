@@ -808,10 +808,10 @@ print(f"Global p95: {p95(hammasi)} ms")
   <h2>在 SLA 中规定保密性、可用性、数据保护和事件响应要求</h2>
   <p class="lead-p">现在我们为这四个方面分别写出具体条款，并计算其履行情况。</p>
   <div class="tabs">
-    <div class="tab" data-label="Maxfiylik"><ul><li>数据传输时使用 TLS 1.2 或更高版本加密（建议 TLS 1.3），存储时使用 AES-256 加密。</li><li>加密密钥存放在由客户管理的 KMS 中；服务商员工只有经客户许可并记录日志才能访问。</li><li>服务商员工已签署 NDA，特权访问须经 MFA 验证。</li><li>公开分包商（次级处理者）名单，名单变更须提前通知。</li></ul></div>
-    <div class="tab" data-label="Mavjudlik"><ul><li>月度可用性 ≥ 99.9%，由独立的合成监控从至少 3 个地区进行测量。</li><li>计划内维护：每月 ≤ 4 小时，仅限 01:00–05:00，提前 72 小时公告。</li><li>考试周期间禁止计划内维护。</li><li>DDoS 防护由服务商提供。</li></ul></div>
-    <div class="tab" data-label="Ma’lumotlarni himoyalash"><ul><li>个人数据存储在乌兹别克斯坦共和国境内的服务器上。</li><li>备份：每 15 分钟一次（RPO ≤ 15 分钟），RTO ≤ 4 小时，每季度进行一次恢复演练。</li><li>合同终止后 30 天内归还数据，并以书面证明确认数据已删除。</li></ul></div>
-    <div class="tab" data-label="Insidentlar"><ul><li>严重级别：P1（服务完全中断或数据泄露）、P2、P3、P4。</li><li>响应时限：P1——15 分钟，P2——1 小时，P3——4 小时，P4——1 个工作日。</li><li>一旦发现个人数据泄露，须在 24 小时内向客户发出书面通知并提交初步报告。</li><li>P1 事件后 5 个工作日内完成根本原因分析（RCA）。</li></ul></div>
+    <div class="tab" data-label="保密性"><ul><li>数据传输时使用 TLS 1.2 或更高版本加密（建议 TLS 1.3），存储时使用 AES-256 加密。</li><li>加密密钥存放在由客户管理的 KMS 中；服务商员工只有经客户许可并记录日志才能访问。</li><li>服务商员工已签署 NDA，特权访问须经 MFA 验证。</li><li>公开分包商（次级处理者）名单，名单变更须提前通知。</li></ul></div>
+    <div class="tab" data-label="可用性"><ul><li>月度可用性 ≥ 99.9%，由独立的合成监控从至少 3 个地区进行测量。</li><li>计划内维护：每月 ≤ 4 小时，仅限 01:00–05:00，提前 72 小时公告。</li><li>考试周期间禁止计划内维护。</li><li>DDoS 防护由服务商提供。</li></ul></div>
+    <div class="tab" data-label="数据保护"><ul><li>个人数据存储在乌兹别克斯坦共和国境内的服务器上。</li><li>备份：每 15 分钟一次（RPO ≤ 15 分钟），RTO ≤ 4 小时，每季度进行一次恢复演练。</li><li>合同终止后 30 天内归还数据，并以书面证明确认数据已删除。</li></ul></div>
+    <div class="tab" data-label="事件"><ul><li>严重级别：P1（服务完全中断或数据泄露）、P2、P3、P4。</li><li>响应时限：P1——15 分钟，P2——1 小时，P3——4 小时，P4——1 个工作日。</li><li>一旦发现个人数据泄露，须在 24 小时内向客户发出书面通知并提交初步报告。</li><li>P1 事件后 5 个工作日内完成根本原因分析（RCA）。</li></ul></div>
   </div>
 
   <div class="w-py" id="py-4" data-title="4. 事件响应时限" data-stdin="4\nI1 P1 0 10 200\nI2 P1 100 130 400\nI3 P2 50 100 600\nI4 P3 0 200 2000" data-rows="16" data-desc="输入：n，然后是 n 行 «id daraja aniqlandi javob hal»（单位为分钟）。响应上限：P1 15、P2 60、P3 240、P4 1440；解决上限：P1 240、P2 480、P3 2880、P4 10080。每次超时输出 «id daraja javob kechikdi: X daqiqa» 和/或 «id daraja hal qilish kechikdi: Y daqiqa»（X、Y 为实际耗时）。最后输出 «Buzilishlar: k» 和 «MTTR: m daqiqa»（hal − aniqlandi 的平均值，1 位小数）。">
